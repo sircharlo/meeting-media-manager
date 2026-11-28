@@ -177,8 +177,8 @@ describe('remote view', () => {
     expect((await get(port, '/app.js')).response.status).toBe(200);
     expect((await get(port, '/app.css')).response.status).toBe(200);
     expect((await get(port, '/nope')).response.status).toBe(404);
-    // Only the page's own files: the routes are looked up in a Map, so no
-    // built-in object member answers (CodeQL js/unvalidated-dynamic-method-call).
+    // Only the page's own files: no built-in object member answers (CodeQL
+    // js/unvalidated-dynamic-method-call).
     for (const path of ['/constructor', '/__proto__', '/toString']) {
       expect((await get(port, path)).response.status).toBe(404);
     }

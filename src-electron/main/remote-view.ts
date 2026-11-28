@@ -380,26 +380,25 @@ const handleEvents = (req: IncomingMessage, res: ServerResponse) => {
   });
 };
 
-const pageRoute = () => ({
-  body: htmlWithText(pageText),
-  type: 'text/html; charset=utf-8',
-});
-
-// A Map, not an object: the path comes from the request, and an object would
-// also answer "/constructor" or "/__proto__" with its own built-in members.
-const STATIC_ROUTES = new Map<
-  string,
-  () => { body: Buffer | string; type: string }
->([
-  ['/', pageRoute],
-  ['/app.css', () => ({ body: PAGE_CSS, type: 'text/css; charset=utf-8' })],
-  [
-    '/app.js',
-    () => ({ body: PAGE_JS, type: 'text/javascript; charset=utf-8' }),
-  ],
-  ['/awake.mp4', () => ({ body: AWAKE_VIDEO, type: 'video/mp4' })],
-  ['/index.html', pageRoute],
-]);
+// The page's own files, by path. A switch rather than a lookup table: the
+// path comes from the request, and nothing it names gets called.
+const staticFile = (
+  path: string,
+): null | { body: Buffer | string; type: string } => {
+  switch (path) {
+    case '/':
+    case '/index.html':
+      return { body: htmlWithText(pageText), type: 'text/html; charset=utf-8' };
+    case '/app.css':
+      return { body: PAGE_CSS, type: 'text/css; charset=utf-8' };
+    case '/app.js':
+      return { body: PAGE_JS, type: 'text/javascript; charset=utf-8' };
+    case '/awake.mp4':
+      return { body: AWAKE_VIDEO, type: 'video/mp4' };
+    default:
+      return null;
+  }
+};
 
 const handleRequest = async (
   req: IncomingMessage,
@@ -420,9 +419,9 @@ const handleRequest = async (
     res.writeHead(405, BASE_HEADERS).end();
     return;
   }
-  const route = STATIC_ROUTES.get(path);
-  if (route) {
-    const { body, type } = route();
+  const file = staticFile(path);
+  if (file) {
+    const { body, type } = file;
     res
       .writeHead(200, {
         ...BASE_HEADERS,
