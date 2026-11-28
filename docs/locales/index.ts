@@ -43,6 +43,9 @@ import ty from './ty.json' with { type: 'json' };
 // 99.2% translated as of 2026-11-28
 import pt from './pt.json' with { type: 'json' };
 
+// 99.2% translated as of 2026-11-28
+import ptPt from './pt-pt.json' with { type: 'json' };
+
 // 99.1% translated as of 2026-11-28
 import it from './it.json' with { type: 'json' };
 
@@ -58,10 +61,7 @@ import de from './de.json' with { type: 'json' };
 // 98.3% translated as of 2026-11-28
 import ilo from './ilo.json' with { type: 'json' };
 
-// 35.4% translated as of 2026-11-28
-import ptPt from './pt-pt.json' with { type: 'json' };
-
-// 15.4% translated as of 2026-11-28
+// 97.8% translated as of 2026-11-28
 import tl from './tl.json' with { type: 'json' };
 
 // 0.8% translated as of 2026-11-28
