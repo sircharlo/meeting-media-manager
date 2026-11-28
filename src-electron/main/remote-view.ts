@@ -380,25 +380,26 @@ const handleEvents = (req: IncomingMessage, res: ServerResponse) => {
   });
 };
 
-const STATIC_ROUTES: Record<
+const pageRoute = () => ({
+  body: htmlWithText(pageText),
+  type: 'text/html; charset=utf-8',
+});
+
+// A Map, not an object: the path comes from the request, and an object would
+// also answer "/constructor" or "/__proto__" with its own built-in members.
+const STATIC_ROUTES = new Map<
   string,
   () => { body: Buffer | string; type: string }
-> = {
-  '/': () => ({
-    body: htmlWithText(pageText),
-    type: 'text/html; charset=utf-8',
-  }),
-  '/app.css': () => ({ body: PAGE_CSS, type: 'text/css; charset=utf-8' }),
-  '/app.js': () => ({
-    body: PAGE_JS,
-    type: 'text/javascript; charset=utf-8',
-  }),
-  '/awake.mp4': () => ({ body: AWAKE_VIDEO, type: 'video/mp4' }),
-  '/index.html': () => ({
-    body: htmlWithText(pageText),
-    type: 'text/html; charset=utf-8',
-  }),
-};
+>([
+  ['/', pageRoute],
+  ['/app.css', () => ({ body: PAGE_CSS, type: 'text/css; charset=utf-8' })],
+  [
+    '/app.js',
+    () => ({ body: PAGE_JS, type: 'text/javascript; charset=utf-8' }),
+  ],
+  ['/awake.mp4', () => ({ body: AWAKE_VIDEO, type: 'video/mp4' })],
+  ['/index.html', pageRoute],
+]);
 
 const handleRequest = async (
   req: IncomingMessage,
@@ -419,7 +420,7 @@ const handleRequest = async (
     res.writeHead(405, BASE_HEADERS).end();
     return;
   }
-  const route = STATIC_ROUTES[path];
+  const route = STATIC_ROUTES.get(path);
   if (route) {
     const { body, type } = route();
     res
