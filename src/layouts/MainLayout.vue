@@ -26,6 +26,7 @@
     <DialogFeatureNudge />
     <DialogMissingDates />
     <DialogMeetingSongCheck />
+    <DialogRemoteViewPairing />
     <DialogMusicStartConfirm />
     <DialogTimerPartCounts v-if="currentSettings?.enableTimerDisplay" />
     <MediaConversionConfirm />
@@ -117,6 +118,7 @@ import DialogFeatureNudge from 'components/dialog/DialogFeatureNudge.vue';
 import DialogMeetingSongCheck from 'components/dialog/DialogMeetingSongCheck.vue';
 import DialogMissingDates from 'components/dialog/DialogMissingDates.vue';
 import DialogMusicStartConfirm from 'components/dialog/DialogMusicStartConfirm.vue';
+import DialogRemoteViewPairing from 'components/dialog/DialogRemoteViewPairing.vue';
 import DialogTimerPartCounts from 'components/dialog/DialogTimerPartCounts.vue';
 import DialogZoomAutomationOverlay from 'components/dialog/DialogZoomAutomationOverlay.vue';
 import DialogZoomCheckPrompt from 'components/dialog/DialogZoomCheckPrompt.vue';
@@ -185,8 +187,8 @@ import {
   notifyDiskFull,
   notifyYeartextPreviewFailed,
 } from 'src/helpers/notifications';
+import { syncRemoteView } from 'src/helpers/remote-view';
 import { remindToConnectSnapInterfaces } from 'src/helpers/snap-connections';
-import { syncTimerRemote } from 'src/helpers/timer-remote';
 import { createWatchFolderEventQueue } from 'src/helpers/watch-folder-event-queue';
 import { takeYeartextPreviewOffer } from 'src/helpers/yeartext-preview';
 import {
@@ -2011,19 +2013,25 @@ watchImmediate(
   },
 );
 
-// Serve the timer remote page whenever it's turned on (and restart it on a
-// new port), stop it otherwise.
+// Serve the remote view whenever it's turned on (and restart it on a new
+// port), stop it otherwise; a change to what it shows is pushed to it.
 watchImmediate(
   () => [
     currentCongregation.value,
     currentSettings.value?.enableTimerDisplay,
-    currentSettings.value?.timerRemoteEnable,
-    currentSettings.value?.timerRemoteFocusLayout,
-    currentSettings.value?.timerRemotePort,
+    currentSettings.value?.remoteViewEnable,
+    currentSettings.value?.remoteViewShowTimer,
+    currentSettings.value?.remoteViewShowCountdown,
+    currentSettings.value?.remoteViewCountdownMinutes,
+    currentSettings.value?.remoteViewShowHands,
+    currentSettings.value?.remoteViewFocusLayout,
+    currentSettings.value?.remoteViewPort,
+    currentSettings.value?.zoomMeetingManagerEnable,
+    currentSettings.value?.zoomMeetingManagerHandAlert,
     locale.value,
   ],
   () => {
-    void syncTimerRemote();
+    void syncRemoteView();
   },
 );
 

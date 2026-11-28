@@ -1,0 +1,388 @@
+import type { RemoteViewEvent } from 'src/types';
+
+import { getHttpServer } from 'app/test/vitest/mocks/http';
+import { http, passthrough } from 'msw';
+import { createServer, request as httpRequest } from 'node:http';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+vi.mock('src-electron/main/utils', () => ({ captureElectronError: vi.fn() }));
+vi.mock('electron', () => ({ app: { getPath: () => 'user-data' } }));
+// The paired devices stay in memory here.
+vi.mock('src-electron/main/resilient-storage', () => ({
+  readJsonResilient: vi.fn(async () => null),
+  writeJsonResilient: vi.fn(async () => undefined),
+}));
+
+const freePort = () =>
+  new Promise<number>((resolve, reject) => {
+    const probe = createServer();
+    probe.once('error', reject);
+    probe.listen(0, '127.0.0.1', () => {
+      const address = probe.address();
+      const port = typeof address === 'object' && address ? address.port : 0;
+      probe.close(() => resolve(port));
+    });
+  });
+
+const get = async (port: number, path: string, cookie = '') => {
+  const response = await fetch(`http://127.0.0.1:${port}${path}`, {
+    headers: cookie ? { Cookie: cookie } : {},
+  });
+  return { body: await response.text(), response };
+};
+
+const pair = async (port: number, body: Record<string, unknown>) => {
+  const response = await fetch(`http://127.0.0.1:${port}/api/pair`, {
+    body: JSON.stringify(body),
+    headers: { 'Content-Type': 'application/json' },
+    method: 'POST',
+  });
+  return {
+    body: (await response.json()) as Record<string, unknown>,
+    cookie: (response.headers.get('set-cookie') ?? '').split(';')[0] ?? '',
+    status: response.status,
+  };
+};
+
+/** A raw request, for the headers fetch won't let a test set. */
+const rawRequest = (
+  port: number,
+  path: string,
+  headers: Record<string, string>,
+  method = 'GET',
+) =>
+  new Promise<number>((resolve, reject) => {
+    const req = httpRequest(
+      { headers, host: '127.0.0.1', method, path, port },
+      (res) => {
+        res.resume();
+        resolve(res.statusCode ?? 0);
+      },
+    );
+    req.on('error', reject);
+    req.end(method === 'POST' ? '{}' : undefined);
+  });
+
+/** Reads server-sent events until one carries JSON data. */
+const readFirstEvent = async (
+  port: number,
+  cookie: string,
+  timeoutMs = 5000,
+) => {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetch(`http://127.0.0.1:${port}/events`, {
+      headers: { Cookie: cookie },
+      signal: controller.signal,
+    });
+    const reader = response.body?.getReader();
+    if (!reader) throw new Error('No body');
+    let buffer = '';
+    const decoder = new TextDecoder();
+    while (!buffer.includes('data: ')) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+    }
+    const line = buffer.split('\n').find((l) => l.startsWith('data: '));
+    return line ? (JSON.parse(line.slice(6)) as Record<string, unknown>) : null;
+  } finally {
+    clearTimeout(timeout);
+    controller.abort();
+  }
+};
+
+const waitFor = async (check: () => boolean, timeoutMs = 3000) => {
+  const start = Date.now();
+  while (!check()) {
+    if (Date.now() - start > timeoutMs) throw new Error('Timed out');
+    await new Promise((resolve) => {
+      setTimeout(resolve, 20);
+    });
+  }
+};
+
+/** Starts the remote view on a free port, with M3's pairing screen open. */
+const startPairing = async () => {
+  const remoteView = await import('../remote-view');
+  const events: RemoteViewEvent[] = [];
+  remoteView.setRemoteViewEvents((event) => events.push(event));
+  const port = await freePort();
+  await remoteView.startRemoteView(port);
+  const state = remoteView.openRemoteViewPairing();
+  if (!state.open) throw new Error('Pairing did not open');
+  return { events, port, remoteView, state };
+};
+
+// The tests talk to the real local server: let MSW pass those requests on.
+beforeEach(() => {
+  getHttpServer()?.use(
+    http.all(/^http:\/\/127\.0\.0\.1:/, () => passthrough()),
+  );
+});
+
+afterEach(async () => {
+  const { setRemoteViewEvents, stopRemoteView } =
+    await import('../remote-view');
+  stopRemoteView();
+  setRemoteViewEvents(undefined);
+  const devices = await import('../remote-view-devices');
+  devices.__testables.reset();
+  const pairing = await import('../remote-view-pairing');
+  pairing.__testables.reset();
+});
+
+describe('remote view', () => {
+  it('refuses ports outside the unprivileged range', async () => {
+    const { isValidRemoteViewPort, startRemoteView } =
+      await import('../remote-view');
+    expect(isValidRemoteViewPort(80)).toBe(false);
+    expect(isValidRemoteViewPort(8787)).toBe(true);
+    expect(isValidRemoteViewPort('8787')).toBe(false);
+    expect(isValidRemoteViewPort(70_000)).toBe(false);
+    expect(await startRemoteView(80)).toEqual({
+      error: 'invalid-port',
+      running: false,
+      urls: [],
+    });
+  });
+
+  it('serves the page and its assets to any device', async () => {
+    const { setRemoteViewText, startRemoteView } =
+      await import('../remote-view');
+    const port = await freePort();
+    setRemoteViewText({
+      lang: 'fr',
+      meetingStartsIn: 'La réunion commence dans',
+    });
+
+    const status = await startRemoteView(port);
+    expect(status.running).toBe(true);
+
+    const page = await get(port, '/');
+    expect(page.response.status).toBe(200);
+    expect(page.response.headers.get('content-type')).toContain('text/html');
+    expect(page.response.headers.get('content-security-policy')).toContain(
+      "script-src 'self'",
+    );
+    expect(page.body).toContain('lang="fr"');
+    expect(page.body).toContain('La réunion commence dans');
+    expect(page.body).toContain('/app.js');
+    expect(page.body).toContain('id="awake"');
+    // The pairing screen, and the display hidden until paired.
+    expect(page.body).toContain('id="pairCode"');
+    expect(page.body).toMatch(/<main id="display" class="display" hidden>/);
+
+    expect((await get(port, '/app.js')).response.status).toBe(200);
+    expect((await get(port, '/app.css')).response.status).toBe(200);
+    expect((await get(port, '/nope')).response.status).toBe(404);
+
+    // The silent clip the page plays when Wake Lock isn't available.
+    const clip = await fetch(`http://127.0.0.1:${port}/awake.mp4`);
+    expect(clip.status).toBe(200);
+    expect(clip.headers.get('content-type')).toBe('video/mp4');
+    const clipBytes = new Uint8Array(await clip.arrayBuffer());
+    // A real MP4 starts with a 4-byte box size, then "ftyp".
+    expect(new TextDecoder().decode(clipBytes.slice(4, 8))).toBe('ftyp');
+  });
+
+  it("gives a device that isn't paired nothing of the meeting", async () => {
+    const { startRemoteView, updateRemoteView } =
+      await import('../remote-view');
+    const port = await freePort();
+    await startRemoteView(port);
+    updateRemoteView({ handAlertNames: ['Sophie R.'], running: true });
+
+    const events = await get(port, '/events');
+    expect(events.response.status).toBe(401);
+    expect(events.body).not.toContain('Sophie');
+
+    const session = await get(port, '/api/session');
+    expect(JSON.parse(session.body)).toEqual({
+      paired: false,
+      pairing: false,
+    });
+    // No code works while M3 doesn't show one.
+    expect(await pair(port, { code: '000000' })).toMatchObject({
+      body: { error: 'closed' },
+      status: 403,
+    });
+  });
+
+  it('pairs a device with the code M3 shows, then streams to it', async () => {
+    const { events, port, remoteView, state } = await startPairing();
+    remoteView.updateRemoteView({
+      mode: 'countdown',
+      paused: false,
+      running: true,
+      time: '04:59',
+    });
+
+    const session = JSON.parse((await get(port, '/api/session')).body);
+    expect(session).toEqual({ paired: false, pairing: true });
+
+    const paired = await pair(port, { code: state.code, device: 'iPad' });
+    expect(paired.status).toBe(200);
+    expect(paired.cookie).toMatch(/^m3_remote_view=[\w-]{20,}$/);
+
+    expect(
+      JSON.parse((await get(port, '/api/session', paired.cookie)).body),
+    ).toMatchObject({ paired: true });
+    // A page connecting later still gets the latest state straight away.
+    expect(await readFirstEvent(port, paired.cookie)).toMatchObject({
+      running: true,
+      time: '04:59',
+    });
+
+    const pairedEvent = events.find((event) => event.type === 'paired');
+    expect(pairedEvent).toMatchObject({ device: { name: 'iPad' } });
+    expect(remoteView.getRemoteViewDevices()).toHaveLength(1);
+  });
+
+  it('counts wrong codes, and takes the QR key only once', async () => {
+    const { port, state } = await startPairing();
+    const wrongCode = state.code === '111111' ? '222222' : '111111';
+
+    expect(await pair(port, { code: wrongCode })).toMatchObject({
+      body: { error: 'wrong', triesLeft: 4 },
+      status: 401,
+    });
+
+    expect((await pair(port, { key: state.key })).status).toBe(200);
+    // Whoever photographed the QR code is too late.
+    expect((await pair(port, { key: state.key })).status).toBe(401);
+  });
+
+  it('cuts off a forgotten device at once', async () => {
+    const { port, remoteView, state } = await startPairing();
+    const { cookie } = await pair(port, { code: state.code });
+    const [device] = remoteView.getRemoteViewDevices();
+    if (!device) throw new Error('Not paired');
+
+    const controller = new AbortController();
+    const stream = await fetch(`http://127.0.0.1:${port}/events`, {
+      headers: { Cookie: cookie },
+      signal: controller.signal,
+    });
+    expect(stream.status).toBe(200);
+    await waitFor(() => remoteView.__testables.getClientCount() === 1);
+
+    expect(await remoteView.forgetRemoteViewDeviceById(device.id)).toBe(true);
+    expect(remoteView.__testables.getClientCount()).toBe(0);
+    expect(
+      JSON.parse((await get(port, '/api/session', cookie)).body),
+    ).toMatchObject({ paired: false });
+    expect((await get(port, '/events', cookie)).response.status).toBe(401);
+    controller.abort();
+  });
+
+  it('turns away requests through a domain name, and pairing from another site', async () => {
+    const { port } = await startPairing();
+    // DNS rebinding: a page on some domain that resolves to this computer.
+    expect(
+      await rawRequest(port, '/api/session', { Host: 'evil.example' }),
+    ).toBe(421);
+    expect(
+      await rawRequest(
+        port,
+        '/api/pair',
+        {
+          'Content-Type': 'application/json',
+          Host: `127.0.0.1:${port}`,
+          Origin: 'http://evil.example',
+        },
+        'POST',
+      ),
+    ).toBe(403);
+  });
+
+  it('names a new device from its browser', async () => {
+    const { describeDevice } = await import('../remote-view');
+    const ipadSafari =
+      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15';
+    // iPads say they're Macs: the page tells which.
+    expect(describeDevice(ipadSafari, 'iPad')).toBe('iPad · Safari');
+    expect(describeDevice(ipadSafari, 'Toaster')).toBe('Mac · Safari');
+    expect(
+      describeDevice(
+        'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36',
+        '',
+      ),
+    ).toBe('Android phone · Chrome');
+    expect(describeDevice('', undefined)).toBe('Device');
+  });
+
+  it('keeps hidden elements hidden, the hand alert included', async () => {
+    const { startRemoteView } = await import('../remote-view');
+    const port = await freePort();
+    await startRemoteView(port);
+
+    const page = await get(port, '/');
+    expect(page.body).toMatch(/<div id="hand" class="hand" hidden>/);
+    expect(page.body).toMatch(/<aside id="hands" class="hands" hidden>/);
+    // .hand and .hands set display: flex, which beats the browser's own [hidden] rule.
+    const css = (await get(port, '/app.css')).body;
+    expect(css).toMatch(/\.hand \{[^}]*display: flex/);
+    expect(css).toMatch(/\.hands \{[^}]*display: flex/);
+    expect(css).toMatch(/\[hidden\] \{ display: none !important; \}/);
+  });
+
+  it('serves the focus layout: a progress ring, and the raised hands beside it', async () => {
+    const { startRemoteView } = await import('../remote-view');
+    const port = await freePort();
+    await startRemoteView(port);
+
+    const page = (await get(port, '/')).body;
+    expect(page).toContain('id="ringProgress"');
+    expect(page).toContain('id="handBanner"');
+    expect(page).toContain('id="handList"');
+
+    const css = (await get(port, '/app.css')).body;
+    expect(css).toMatch(/\.display\.focus\.has-hands \{ padding-right:/);
+    expect(css).toMatch(/\.hand-banner\.flash \{ animation:/);
+  });
+
+  // The clock before the meeting (with seconds, and AM/PM) is twice as long
+  // as a countdown, and ran off both sides of the screen at a countdown's
+  // size.
+  it('sizes the time to its length, so the clock fits the width', async () => {
+    const { startRemoteView } = await import('../remote-view');
+    const port = await freePort();
+    await startRemoteView(port);
+
+    const css = (await get(port, '/app.css')).body;
+    expect(css).toContain(
+      '.time { font-size: max(1rem, min(26vw, 40vh, calc(94vw / (var(--chars, 5) * .62))));',
+    );
+    const js = (await get(port, '/app.js')).body;
+    expect(js).toContain("el.time.style.setProperty('--chars'");
+  });
+
+  it('reports a port already in use', async () => {
+    const { startRemoteView } = await import('../remote-view');
+    const port = await freePort();
+    const blocker = createServer();
+    await new Promise<void>((resolve) => {
+      blocker.listen(port, resolve);
+    });
+    try {
+      expect(await startRemoteView(port)).toEqual({
+        error: 'port-in-use',
+        running: false,
+        urls: [],
+      });
+    } finally {
+      await new Promise<void>((resolve) => {
+        blocker.close(() => resolve());
+      });
+    }
+  });
+
+  it('stops serving, stops pairing and forgets the last state', async () => {
+    const { port, remoteView } = await startPairing();
+    remoteView.stopRemoteView();
+    expect(remoteView.__testables.getPairingState()).toEqual({ open: false });
+    await expect(fetch(`http://127.0.0.1:${port}/`)).rejects.toThrow();
+  });
+});

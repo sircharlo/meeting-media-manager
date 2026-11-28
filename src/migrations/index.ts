@@ -12,6 +12,7 @@ import { newMediaSections } from './new-media-sections';
 import { refreshDynamicMedia } from './refresh-dynamic-media';
 import { refreshDynamicMediaSignLanguage } from './refresh-dynamic-media-sign-language';
 import { resetYeartextPreview2026 } from './reset-yeartext-preview-2026';
+import { timerRemoteToRemoteView } from './timer-remote-to-remote-view';
 
 // In the migration registry, the version is the one that was live when the migration was added
 export const MIGRATION_REGISTRY: Record<string, MigrationFunction> = {
@@ -31,6 +32,7 @@ export const MIGRATION_REGISTRY: Record<string, MigrationFunction> = {
   '26.4.6 emptyFontsFolder': emptyFontsFolder,
   '26.7.5 refreshDynamicMedia': refreshDynamicMedia,
   '26.7.9 refreshDynamicMediaSignLanguage': refreshDynamicMediaSignLanguage,
+  '26.11.6 timerRemoteToRemoteView': timerRemoteToRemoteView,
   addBaseUrlToAllCongregations,
   firstRun,
   localStorageToPiniaPersist,

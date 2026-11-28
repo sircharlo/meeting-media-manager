@@ -1,18 +1,18 @@
 <template>
-  <div class="timer-remote-addresses">
+  <div class="remote-view-addresses">
     <div class="text-caption text-dark-grey q-mb-xs">
       {{
-        timerRemoteUrls.length
+        remoteViewUrls.length
           ? t('timer-remote-open-on-device')
           : t('timer-remote-no-network')
       }}
     </div>
     <div
-      v-for="url in timerRemoteUrls"
+      v-for="url in remoteViewUrls"
       :key="url"
       class="row items-center no-wrap q-gutter-x-sm"
     >
-      <code class="col ellipsis timer-remote-addresses__url">{{ url }}</code>
+      <code class="col ellipsis remote-view-addresses__url">{{ url }}</code>
       <q-btn
         :aria-label="t('timer-remote-copy')"
         dense
@@ -63,31 +63,29 @@ import { copyToClipboard } from 'quasar';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { getRendererPlatform } from 'src/helpers/fs';
 import { createTemporaryNotification } from 'src/helpers/notifications';
-import { parseTimerRemotePort } from 'src/helpers/timer-remote';
+import { parseRemoteViewPort } from 'src/helpers/remote-view';
 import { log } from 'src/shared/vanilla';
 import { useCurrentStateStore } from 'stores/current-state';
 import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-// Where to open the timer remote on a tablet or phone, in the timer popup
-// and under the timer remote's settings. On Windows, also whether Windows
+// Where to open the remote view on a tablet or phone, on its pairing screen
+// and under its settings. On Windows, also whether Windows
 // Firewall lets those devices in, with a button to allow it.
 
 const { t } = useI18n();
 
-const { currentSettings, timerRemoteUrls } = storeToRefs(
-  useCurrentStateStore(),
-);
+const { currentSettings, remoteViewUrls } = storeToRefs(useCurrentStateStore());
 
 const port = computed(() =>
-  parseTimerRemotePort(currentSettings.value?.timerRemotePort),
+  parseRemoteViewPort(currentSettings.value?.remoteViewPort),
 );
 
 const copyRemoteUrl = async (url: string) => {
   try {
     await copyToClipboard(url);
     createTemporaryNotification({
-      group: 'timer-remote',
+      group: 'remote-view',
       icon: 'mmm-link',
       message: t('timer-remote-copied'),
       type: 'positive',
@@ -107,7 +105,7 @@ const isWindows = getRendererPlatform() === 'win32';
 let checkId = 0;
 const checkFirewall = async () => {
   const id = ++checkId;
-  if (!isWindows || port.value === null || !timerRemoteUrls.value.length) {
+  if (!isWindows || port.value === null || !remoteViewUrls.value.length) {
     firewallState.value = null;
     return;
   }
@@ -118,7 +116,7 @@ const checkFirewall = async () => {
     if (id === checkId) firewallState.value = status.state;
   } catch (error) {
     // Only a hint: without it, the page still works wherever it's allowed.
-    log('Could not check Windows Firewall', 'timer', 'warn', error);
+    log('Could not check Windows Firewall', 'remoteView', 'warn', error);
     if (id === checkId) firewallState.value = null;
   }
 };
@@ -186,17 +184,17 @@ const allowThroughFirewall = async () => {
 // Once on opening, then again when the port or the addresses (the networks)
 // change, after a second without changes: typing a port changes it on each
 // keystroke, and each check starts PowerShell. The main process also shares
-// one check between the timer popup and Settings.
+// one check between the pairing screen and Settings.
 onMounted(checkFirewall);
 watchDebounced(
-  [port, () => timerRemoteUrls.value.join(' ')],
+  [port, () => remoteViewUrls.value.join(' ')],
   () => checkFirewall(),
   { debounce: 1000 },
 );
 </script>
 
 <style scoped>
-.timer-remote-addresses__url {
+.remote-view-addresses__url {
   font-size: 0.85em;
   min-width: 0;
 }

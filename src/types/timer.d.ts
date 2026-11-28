@@ -58,12 +58,7 @@ export interface MeetingPartTimings {
 
 /** The parts a student gives, each followed by a minute of counsel. */
 export type StudentMeetingPart =
-  | 'ayfm-1'
-  | 'ayfm-2'
-  | 'ayfm-3'
-  | 'ayfm-4'
-  | 'ayfm-5'
-  | 'bible-reading';
+  'ayfm-1' | 'ayfm-2' | 'ayfm-3' | 'ayfm-4' | 'ayfm-5' | 'bible-reading';
 
 export type TimerCountdownDisplay =
   'analog' | 'analog-clock' | 'analog-digital' | 'digital';
@@ -101,7 +96,6 @@ export interface TimerData {
   timerOvertimeTextColor?: string;
   /** The planned length of the part being timed, in both timer modes. */
   timerPartTargetSeconds?: number;
-  timerRemoteFocusLayout?: boolean;
   timerTextColor?: string;
   timerTextSize?: string;
   timerTimeOfDayDisplay?: TimerTimeOfDayDisplay;

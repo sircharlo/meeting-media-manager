@@ -126,7 +126,8 @@ export type SettingsGroupKey =
   | 'integrations'
   | 'interfaceShortcuts'
   | 'mediaRetrievalPlayback'
-  | 'meetingTimer';
+  | 'meetingTimer'
+  | 'remoteView';
 
 export type SettingsGroups = Record<SettingsGroupKey, SettingsGroup>;
 
@@ -156,6 +157,7 @@ export interface SettingsItem {
 export type SettingsItemAction =
   | 'obsConnect'
   | 'openCongregationLookup'
+  | 'openRemoteViewPairing'
   | 'openZoomSetupAssistant'
   | 'openZoomSetupAssistantIfNeeded'
   | 'openZoomWindowLayout'
@@ -205,6 +207,9 @@ export type SettingsItemSubgroup =
   | 'playback'
   | 'quickActions'
   | 'remoteParticipants'
+  | 'remoteViewAccess'
+  | 'remoteViewDisplay'
+  | 'remoteViewNetwork'
   | 'setupWizard'
   | 'setupWizard.backgroundMusic'
   | 'specialDates'
@@ -316,6 +321,25 @@ export interface SettingsValues {
   recordingStartShortcut: null | string;
   recordingStopShortcut: null | string;
   relinkCongregationButton: boolean;
+  /**
+   * The remote view's countdown to the meeting's start, from this many
+   * minutes before it (from the meeting schedule, not the timer).
+   */
+  remoteViewCountdownMinutes: number;
+  /** A read-only page on the local network for paired tablets and phones. */
+  remoteViewEnable: boolean;
+  remoteViewFocusLayout: boolean;
+  /** Button: opens the pairing screen (code, QR code, paired devices). */
+  remoteViewPair: null;
+  /**
+   * On meeting days, show the pairing screen after the Zoom steps and the
+   * song check, unless a paired device has already connected that day.
+   */
+  remoteViewPairBeforeMeeting: boolean;
+  remoteViewPort: null | string;
+  remoteViewShowCountdown: boolean;
+  remoteViewShowHands: boolean;
+  remoteViewShowTimer: boolean;
   resetFeatureSuggestions: null;
   reSyncMeetingScheduleButton: boolean;
   settingsPin: null | string;
@@ -343,9 +367,6 @@ export interface SettingsValues {
   timerOvertimeIndicator: boolean;
   timerOvertimeShowAmountOnly: boolean;
   timerOvertimeTextColor: string;
-  timerRemoteEnable: boolean;
-  timerRemoteFocusLayout: boolean;
-  timerRemotePort: null | string;
   /**
    * Time the minute of counsel after the Bible reading and each Apply
    * Yourself part as a part of its own. The schedule stays the same.

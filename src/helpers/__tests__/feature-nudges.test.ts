@@ -188,11 +188,33 @@ describe('FEATURE_NUDGES', () => {
       'shared-folder',
       'meeting-timer',
       'timer-counsel',
+      'remote-view',
       'songbook-videos',
       'auto-start',
       'obs',
       'settings-pin',
     ]);
+  });
+
+  it('suggests the remote view where the timer or Zoom hands are used', () => {
+    expect(eligible('remote-view', {}, { enableTimerDisplay: true })).toBe(
+      true,
+    );
+    expect(
+      eligible(
+        'remote-view',
+        {},
+        { zoomMeetingManagerEnable: true, zoomMeetingManagerHandAlert: true },
+      ),
+    ).toBe(true);
+    expect(eligible('remote-view')).toBe(false);
+    expect(
+      eligible(
+        'remote-view',
+        {},
+        { enableTimerDisplay: true, remoteViewEnable: true },
+      ),
+    ).toBe(false);
   });
 
   it('has a title and a plain-language body for each suggestion', () => {

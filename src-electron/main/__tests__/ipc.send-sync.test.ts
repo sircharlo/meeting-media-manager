@@ -63,7 +63,10 @@ vi.mock('src-electron/main/screen', () => ({}));
 vi.mock('src-electron/main/session', () => ({}));
 vi.mock('src-electron/main/shortcuts', () => ({}));
 vi.mock('src-electron/main/sqlite', () => ({}));
-vi.mock('src-electron/main/timer-remote', () => ({}));
+vi.mock('src-electron/main/remote-view', () => ({
+  setRemoteViewEvents: () => undefined,
+}));
+vi.mock('src-electron/main/remote-view-devices', () => ({}));
 vi.mock('src-electron/main/timer-remote-firewall', () => ({}));
 vi.mock('src-electron/main/updater', () => ({}));
 vi.mock('src-electron/main/waf-challenge', () => ({}));

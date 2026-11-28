@@ -12,7 +12,7 @@ import { useCurrentStateStore } from 'stores/current-state';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
 
-import TimerRemoteAddresses from '../TimerRemoteAddresses.vue';
+import RemoteViewAddresses from '../RemoteViewAddresses.vue';
 
 const { errorCatcherMock, notifyMock, platform } = vi.hoisted(() => ({
   errorCatcherMock: vi.fn(),
@@ -45,7 +45,7 @@ let wrapper: undefined | VueWrapper;
 
 const mountAddresses = async (state: TimerRemoteFirewallState) => {
   getStatusMock.mockResolvedValue({ state });
-  wrapper = mount(TimerRemoteAddresses);
+  wrapper = mount(RemoteViewAddresses);
   await flushPromises();
 };
 
@@ -61,12 +61,12 @@ beforeEach(() => {
     [CONGREGATION_ID]: {
       ...defaultSettings,
       enableTimerDisplay: true,
-      timerRemoteEnable: true,
-      timerRemotePort: '8787',
+      remoteViewEnable: true,
+      remoteViewPort: '8787',
     },
   };
   useCurrentStateStore().currentCongregation = CONGREGATION_ID;
-  useCurrentStateStore().timerRemoteUrls = ['http://192.168.1.2:8787/'];
+  useCurrentStateStore().remoteViewUrls = ['http://192.168.1.2:8787/'];
 });
 
 afterEach(() => {
@@ -75,7 +75,7 @@ afterEach(() => {
   wrapper = undefined;
 });
 
-describe('TimerRemoteAddresses', () => {
+describe('RemoteViewAddresses', () => {
   it('lists the addresses, with a copy button', async () => {
     await mountAddresses('allowed');
 
@@ -131,7 +131,8 @@ describe('TimerRemoteAddresses', () => {
     expect(allowMock).toHaveBeenCalledWith(8787);
     expect(notifyMock).toHaveBeenCalledWith(
       expect.objectContaining({
-        message: 'Windows Firewall now lets other devices open the timer page.',
+        message:
+          'Windows Firewall now lets other devices open the remote view.',
         type: 'positive',
       }),
     );
@@ -142,7 +143,7 @@ describe('TimerRemoteAddresses', () => {
     [
       'still-blocked',
       'warning',
-      'Windows Firewall still blocks the timer page',
+      'Windows Firewall still blocks the remote view',
     ],
     ['failed', 'negative', "M³ couldn't change Windows Firewall's settings."],
   ] as const)('warns when it %s afterwards', async (outcome, type, message) => {
@@ -195,7 +196,7 @@ describe('TimerRemoteAddresses', () => {
   });
 
   it("doesn't check the firewall without an address to open", async () => {
-    useCurrentStateStore().timerRemoteUrls = [];
+    useCurrentStateStore().remoteViewUrls = [];
     await mountAddresses('not-allowed');
 
     expect(getStatusMock).not.toHaveBeenCalled();
@@ -211,7 +212,7 @@ describe('TimerRemoteAddresses', () => {
       CONGREGATION_ID
     ] as typeof defaultSettings;
     for (const value of ['1', '10', '102', '1025', '10250']) {
-      settings.timerRemotePort = value;
+      settings.remoteViewPort = value;
       await nextTick();
     }
     await vi.advanceTimersByTimeAsync(999);

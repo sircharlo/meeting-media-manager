@@ -10,14 +10,15 @@ import { readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { APP_STORE, PLATFORM } from 'src-electron/constants';
 import {
-  getTimerRemoteUrls,
-  isValidTimerRemotePort,
-} from 'src-electron/main/timer-remote';
+  getRemoteViewUrls,
+  isValidRemoteViewPort,
+} from 'src-electron/main/remote-view';
 import { captureElectronError } from 'src-electron/main/utils';
 import { log } from 'src/shared/vanilla';
 import { join } from 'upath';
 
-// Windows Firewall and the timer remote. Windows asks once whether M³ may
+// Windows Firewall and the remote view (once the timer remote, hence the
+// rule's name, kept so existing rules still count). Windows asks once whether M³ may
 // accept connections, the first time it listens. When that question was
 // dismissed (which saves a rule blocking M³), or M³ was allowed only on
 // private networks while the computer's network is public (the default for a
@@ -67,7 +68,7 @@ export interface FirewallSnapshot {
  * ports, or `*`, covers them all; a rule with no program only counts when it
  * names the port (or `*`), as other programs' rules are left out.
  * @param localPorts The rule's LocalPorts, such as `8787`, `8000-9000,80`.
- * @param port The timer remote's port.
+ * @param port The remote view's port.
  * @param forProgram Whether the rule is for M³ itself.
  * @returns Whether the rule covers the port.
  */
@@ -94,11 +95,11 @@ const STATE_ORDER: TimerRemoteFirewallState[] = [
 ];
 
 /**
- * Whether other devices can reach the timer remote through Windows Firewall,
+ * Whether other devices can reach the remote view through Windows Firewall,
  * on every network type the computer is on now. A block wins over an allow,
  * as in Windows Firewall.
  * @param snapshot What the check read.
- * @param port The timer remote's port.
+ * @param port The remote view's port.
  * @returns The worst state across those network types, or `unknown` when
  * the computer isn't on a network.
  */
@@ -205,7 +206,7 @@ $rules = foreach ($rule in $fw.Rules) {
  * to M³ on the port, on every network type. Replaces its own rule of an
  * earlier port. Writes `ok`, or what went wrong, to the result file.
  * @param program M³'s executable.
- * @param port The timer remote's port.
+ * @param port The remote view's port.
  * @param resultPath Where to write the outcome.
  * @returns The script.
  */
@@ -342,7 +343,7 @@ const checkFirewall = async (
 // A check under way, or one made in the last minute for the same port and
 // networks, else a new one.
 const getSharedCheck = (port: number) => {
-  const key = `${port} ${getTimerRemoteUrls(port).join(' ')}`;
+  const key = `${port} ${getRemoteViewUrls(port).join(' ')}`;
   if (
     cachedCheck?.key === key &&
     Date.now() - cachedCheck.at < CHECK_CACHE_MS
@@ -355,10 +356,10 @@ const getSharedCheck = (port: number) => {
 };
 
 /**
- * Whether Windows Firewall lets other devices reach the timer remote. Shares
+ * Whether Windows Firewall lets other devices reach the remote view. Shares
  * a check under way, or one made in the last minute for the same port and
  * networks.
- * @param port The timer remote's port.
+ * @param port The remote view's port.
  * @returns `unsupported` outside Windows and in the Microsoft Store build,
  * `unknown` when the check couldn't tell.
  */
@@ -366,14 +367,14 @@ export const getTimerRemoteFirewallStatus = async (
   port: unknown,
 ): Promise<TimerRemoteFirewallStatus> => {
   if (!isChecked()) return { state: 'unsupported' };
-  if (!isValidTimerRemotePort(port)) return { state: 'unknown' };
+  if (!isValidRemoteViewPort(port)) return { state: 'unknown' };
   return getSharedCheck(port);
 };
 
 /**
- * Allows other devices to reach the timer remote through Windows Firewall,
+ * Allows other devices to reach the remote view through Windows Firewall,
  * after Windows asks for permission, then checks again that it did.
- * @param port The timer remote's port.
+ * @param port The remote view's port.
  * @returns `allowed`, `cancelled` (permission refused), `still-blocked`
  * (done, but something else still blocks it, such as an organization's rule)
  * or `failed`, with the state found afterwards.
@@ -381,7 +382,7 @@ export const getTimerRemoteFirewallStatus = async (
 export const allowTimerRemoteThroughFirewall = async (
   port: unknown,
 ): Promise<TimerRemoteFirewallAllowResult> => {
-  if (!isChecked() || !isValidTimerRemotePort(port)) {
+  if (!isChecked() || !isValidRemoteViewPort(port)) {
     return { outcome: 'failed', status: { state: 'unsupported' } };
   }
   const resultPath = join(tmpdir(), `m3-firewall-${randomUUID()}.txt`);

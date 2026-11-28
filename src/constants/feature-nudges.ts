@@ -124,6 +124,21 @@ export const FEATURE_NUDGES: FeatureNudge[] = [
   },
   {
     acceptLabel: 'feature-nudge-show-me',
+    action: { setting: 'remoteViewEnable', type: 'settings' },
+    getBody: () => 'feature-nudge-remote-view-body',
+    icon: 'mmm-lectern',
+    id: 'remote-view',
+    // For congregations with something worth seeing at the lectern: the
+    // timer, or Zoom's raised hands.
+    isEligible: ({ settings }) =>
+      !settings.remoteViewEnable &&
+      (settings.enableTimerDisplay ||
+        (settings.zoomMeetingManagerEnable &&
+          settings.zoomMeetingManagerHandAlert)),
+    title: 'feature-nudge-remote-view-title',
+  },
+  {
+    acceptLabel: 'feature-nudge-show-me',
     action: { setting: 'enableExtraCache', type: 'settings' },
     getBody: () => 'feature-nudge-songbook-videos-body',
     icon: 'mmm-music-note',

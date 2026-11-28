@@ -39,6 +39,7 @@ import {
   MAX_AYFM_PARTS,
   MAX_LAC_PARTS,
 } from 'src/helpers/meeting-parts';
+import { isRemoteViewOn, toRemoteViewData } from 'src/helpers/remote-view-data';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useHandAlertStore } from 'stores/hand-alert';
 import { computed, effectScope, ref, watch } from 'vue';
@@ -928,7 +929,6 @@ const createTimer = () => {
         currentSettings.value?.timerOvertimeShowAmountOnly,
       timerOvertimeTextColor: currentSettings.value?.timerOvertimeTextColor,
       timerPartTargetSeconds: getPartDurationSeconds(currentPart.value),
-      timerRemoteFocusLayout: currentSettings.value?.timerRemoteFocusLayout,
       timerTextColor: currentSettings.value?.timerTextColor,
       timerTextSize: currentSettings.value?.timerTextSize,
       timerTimeOfDayDisplay: currentSettings.value?.timerTimeOfDayDisplay,
@@ -937,12 +937,16 @@ const createTimer = () => {
     };
 
     safePostTimerData(timerData);
-    if (currentSettings.value?.timerRemoteEnable) {
+    // The remote view gets what it shows (the timer only when it shows it,
+    // the countdown and Zoom's hands either way).
+    if (isRemoteViewOn(currentSettings.value)) {
       try {
-        globalThis.electronApi.timerRemoteUpdate(timerData);
+        globalThis.electronApi.remoteViewUpdate(
+          toRemoteViewData(timerData, currentSettings.value),
+        );
       } catch (error) {
         errorCatcher(error, {
-          contexts: { fn: { name: 'timerRemoteUpdate' } },
+          contexts: { fn: { name: 'remoteViewUpdate' } },
         });
       }
     }

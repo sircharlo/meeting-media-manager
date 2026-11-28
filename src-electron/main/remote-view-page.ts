@@ -1,78 +1,44 @@
-import type { TimerData, TimerRemoteStatus } from 'src/types';
-
-import { createServer, type Server, type ServerResponse } from 'node:http';
-import { networkInterfaces } from 'node:os';
-import { captureElectronError } from 'src-electron/main/utils';
-import { log } from 'src/shared/vanilla';
-
-// The timer remote: a small read-only web page, served on the local network,
-// that mirrors the meeting timer in real time. Meant for a tablet at the
-// lectern, so the speaker sees the remaining time without it being on the
-// congregation's screen or in a Zoom share. All the controls stay in M3.
-//
-// The renderer pushes every timer broadcast here (timerRemoteUpdate); the
-// page holds a server-sent events stream open and redraws on each one. It
-// computes the clock and the pre-meeting countdown itself, the same way the
-// timer window does, so an idle timer costs no traffic.
-//
-// Two layouts: the classic one (a large time, with a hand overlay when
-// someone raises their hand) and, when the profile turns it on, the focus
-// layout: a progress ring around the time, and a panel listing the raised
-// hands beside it. The words come from the renderer in M3's language.
-
-const MIN_PORT = 1024;
-const MAX_PORT = 65_535;
-const KEEPALIVE_MS = 20_000;
-
-let server: null | Server = null;
-let serverPort = 0;
-let latestData: null | TimerData = null;
-const clients = new Set<ServerResponse>();
-let keepaliveTimer: ReturnType<typeof setInterval> | undefined;
-
-export const isValidTimerRemotePort = (port: unknown): port is number =>
-  typeof port === 'number' &&
-  Number.isInteger(port) &&
-  port >= MIN_PORT &&
-  port <= MAX_PORT;
-
-/** The addresses the page can be opened at from other devices. */
-export const getTimerRemoteUrls = (port: number): string[] => {
-  const urls: string[] = [];
-  for (const addresses of Object.values(networkInterfaces())) {
-    for (const address of addresses ?? []) {
-      if (address.internal || address.family !== 'IPv4') continue;
-      urls.push(`http://${address.address}:${port}/`);
-    }
-  }
-  return urls;
-};
+// The remote view's page (see remote-view.ts): its HTML, stylesheet and
+// script, served as they are. Plain script, no build step, so older tablets
+// run it too.
 
 const HAND_PATH =
   'M22 58c-5 0-9-3-11-7L4 36c-1-3 1-6 4-6s4 2 5 4l4 8V12c0-2 2-4 4-4s4 2 4 4v18h2V7c0-2 2-4 4-4s4 2 4 4v23h2V10c0-2 2-4 4-4s4 2 4 4v20h2V17c0-2 2-4 4-4s4 2 4 4v27c0 8-6 14-14 14H22z';
 
 // A two-second, 32x32 silent H.264 clip (1.5 KB), played hidden by the page
 // when the Wake Lock API isn't available. Browsers only expose Wake Lock to
-// secure pages, and the timer remote is served over plain HTTP on the LAN, so
+// secure pages, and the remote view is served over plain HTTP on the LAN, so
 // on a tablet the video is what holds the screen awake.
-const AWAKE_VIDEO = Buffer.from(
+export const AWAKE_VIDEO = Buffer.from(
   'AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAMxbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAB9AAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAlx0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAB9AAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAACAAAAAgAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAfQAAAAAAABAAAAAAHUbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAABAAAAAgABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABf21pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAT9zdGJsAAAAt3N0c2QAAAAAAAAAAQAAAKdhdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAACAAIABIAAAASAAAAAAAAAABFUxhdmM2MS4xOS4xMDEgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAALWF2Y0MBQsAe/+EAFmdCwB7ZCWwEQAAAAwBAAAADAQPFi5IBAARoy4yyAAAAEHBhc3AAAAABAAAAAQAAABRidHJ0AAAAAAAAF3AAAArQAAAAGHN0dHMAAAAAAAAAAQAAAAQAACAAAAAAFHN0c3MAAAAAAAAAAQAAAAEAAAAcc3RzYwAAAAAAAAABAAAAAQAAAAQAAAABAAAAJHN0c3oAAAAAAAAAAAAAAAQAAAKWAAAACgAAAAoAAAAKAAAAFHN0Y28AAAAAAAAAAQAAA2EAAABhdWR0YQAAAFltZXRhAAAAAAAAACFoZGxyAAAAAAAAAABtZGlyYXBwbAAAAAAAAAAAAAAAACxpbHN0AAAAJKl0b28AAAAcZGF0YQAAAAEAAAAATGF2ZjYxLjcuMTAzAAAACGZyZWUAAAK8bWRhdAAAAn4GBf//etxF6b3m2Ui3lizYINkj7u94MjY0IC0gY29yZSAxNjUgcjMyMjNNIDA0ODBjYjAgLSBILjI2NC9NUEVHLTQgQVZDIGNvZGVjIC0gQ29weWxlZnQgMjAwMy0yMDI1IC0gaHR0cDovL3d3dy52aWRlb2xhbi5vcmcveDI2NC5odG1sIC0gb3B0aW9uczogY2FiYWM9MCByZWY9MyBkZWJsb2NrPTE6MDowIGFuYWx5c2U9MHgxOjB4MTExIG1lPWhleCBzdWJtZT03IHBzeT0xIHBzeV9yZD0xLjAwOjAuMDAgbWl4ZWRfcmVmPTEgbWVfcmFuZ2U9MTYgY2hyb21hX21lPTEgdHJlbGxpcz0xIDh4OGRjdD0wIGNxbT0wIGRlYWR6b25lPTIxLDExIGZhc3RfcHNraXA9MSBjaHJvbWFfcXBfb2Zmc2V0PS0yIHRocmVhZHM9MSBsb29rYWhlYWRfdGhyZWFkcz0xIHNsaWNlZF90aHJlYWRzPTAgbnI9MCBkZWNpbWF0ZT0xIGludGVybGFjZWQ9MCBibHVyYXlfY29tcGF0PTAgY29uc3RyYWluZWRfaW50cmE9MCBiZnJhbWVzPTAgd2VpZ2h0cD0wIGtleWludD0yNTAga2V5aW50X21pbj0yIHNjZW5lY3V0PTQwIGludHJhX3JlZnJlc2g9MCByY19sb29rYWhlYWQ9NDAgcmM9YWJyIG1idHJlZT0xIGJpdHJhdGU9NiByYXRldG9sPTEuMCBxY29tcD0wLjYwIHFwbWluPTAgcXBtYXg9NjkgcXBzdGVwPTQgaXBfcmF0aW89MS40MCBhcT0xOjEuMDAAgAAAABBliIQGf///D0UAAU9/J114AAAABkGaOA15YAAAAAZBmlQDXlgAAAAGQZpgGvLA',
   'base64',
 );
 
-const PAGE_HTML = `<!doctype html>
+const ICON_LOCK =
+  '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+
+export const PAGE_HTML = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Timer - M³</title>
+<title>Remote view - M³</title>
 <link rel="stylesheet" href="/app.css">
 </head>
 <body>
 <video id="awake" class="awake" aria-hidden="true" loop muted playsinline preload="none"></video>
-<main id="display" class="display">
+<section id="pair" class="pair" hidden>
+  <div id="pairIcon" class="pair__icon">${ICON_LOCK}</div>
+  <h1 id="pairTitle" class="pair__title"></h1>
+  <form id="pairForm" class="pair__form" autocomplete="off" hidden>
+    <input id="pairCode" class="pair__code" aria-labelledby="pairTitle" autocomplete="one-time-code" inputmode="numeric" maxlength="7" placeholder="000 000" type="text">
+  </form>
+  <p id="pairMsg" class="pair__msg" role="status"></p>
+  <p id="pairAlt" class="pair__alt"><span id="pairSpin" class="spin" hidden></span><span id="pairAltText"></span></p>
+</section>
+<main id="display" class="display" hidden>
   <div id="clock" class="clock" hidden></div>
   <div id="label" class="label"></div>
   <div id="dial" class="dial">
@@ -109,7 +75,7 @@ const PAGE_HTML = `<!doctype html>
 </body>
 </html>`;
 
-const PAGE_CSS = `
+export const PAGE_CSS = `
 html, body { height: 100%; margin: 0; }
 /* The classes below set display, which would otherwise beat the hidden attribute. */
 [hidden] { display: none !important; }
@@ -179,15 +145,36 @@ body { background: #000; color: #fff; font-family: -apple-system, "Segoe UI", Ro
   .hands__row { min-height: 5.2vh; }
   .hands__name { font-size: clamp(.9rem, 2.2vh, 1.6rem); }
 }
+
+/* ---- Pairing: what a device sees until it's paired ---- */
+.pair { align-items: center; box-sizing: border-box; display: flex; flex-direction: column; gap: 2.6vmin; height: 100%; justify-content: center; padding: 4vmin; position: relative; text-align: center; z-index: 2; }
+.pair__icon { align-items: center; background: rgba(255,255,255,.06); border-radius: 50%; box-shadow: inset 0 0 0 .25vmin rgba(255,255,255,.18); display: flex; height: max(3rem, 11vmin); justify-content: center; width: max(3rem, 11vmin); }
+.pair__icon svg { fill: none; height: 52%; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; width: 52%; }
+.pair__icon.ok { background: rgba(48,209,88,.14); box-shadow: inset 0 0 0 .3vmin #30d158; color: #30d158; }
+.pair__icon.bad { background: rgba(255,69,58,.12); box-shadow: inset 0 0 0 .3vmin #ff453a; color: #ff453a; }
+.pair__title { font-size: clamp(1.3rem, 5vmin, 3rem); font-weight: 800; margin: 0; }
+.pair__form { margin: 0; }
+.pair__code { background: rgba(255,255,255,.06); border: .3vmin solid rgba(255,255,255,.25); border-radius: 2vmin; box-sizing: border-box; color: #fff; font: 700 clamp(2rem, 10vmin, 6rem)/1.2 ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; letter-spacing: .12em; max-width: 92vw; padding: .12em .2em .12em .32em; text-align: center; width: 6.4em; -webkit-user-select: text; user-select: text; }
+.pair__code::placeholder { color: rgba(255,255,255,.18); }
+.pair__code:focus { border-color: #2ee6d6; box-shadow: 0 0 3vmin rgba(46,230,214,.35); outline: none; }
+.pair__code.bad { border-color: #ff453a; color: #ffb3ad; }
+.pair__code:disabled { opacity: .35; }
+.pair__msg { color: rgba(255,255,255,.75); font-size: clamp(.95rem, 3vmin, 1.6rem); margin: 0; max-width: 40em; }
+.pair__msg.bad { color: #ff8f87; }
+.pair__alt { align-items: center; color: rgba(255,255,255,.5); display: flex; font-size: clamp(.85rem, 2.4vmin, 1.3rem); gap: .6em; margin: 0; }
+.spin { animation: spin 1s linear infinite; border: .18em solid rgba(255,255,255,.2); border-radius: 50%; border-top-color: #2ee6d6; flex: none; height: 1em; width: 1em; }
+@keyframes spin { to { transform: rotate(360deg); } }
 `;
 
-// Plain script (no build step): the same display rules as the timer window.
-const PAGE_JS = String.raw`(function () {
+export const PAGE_JS = String.raw`(function () {
   'use strict';
   var FLASH_MS = 3000;
   var MAX_HANDS = 4;
+  var POLL_MS = 3000;
+  var SUCCESS_MS = 1500;
   var data = null;
   var connected = false;
+  var source = null;
   var flashUntil = 0;
   var previousNames = null;
   var renderedNamesKey = null;
@@ -233,8 +220,11 @@ const PAGE_JS = String.raw`(function () {
     d.setHours(h, m, 0, 0);
     return d;
   }
+  // Counts down to the meeting's start from the meeting schedule: it doesn't
+  // need the meeting timer.
   function meetingCountdown(now) {
-    if (!data || !data.timerEnableMeetingCountdown || !data.timerMeetingCountdownMinutes) return null;
+    var minutes = data && data.countdownMinutes;
+    if (!minutes) return null;
     var today = now.getDay() === 0 ? 6 : now.getDay() - 1;
     var start = null;
     if (parseInt(data.mwDay || '-1', 10) === today && data.mwStartTime) start = data.mwStartTime;
@@ -242,7 +232,7 @@ const PAGE_JS = String.raw`(function () {
     if (!start) return null;
     var meeting = parseTime(start, now);
     var minutesUntil = (meeting.getTime() - now.getTime()) / 60000;
-    if (minutesUntil <= 0 || minutesUntil > data.timerMeetingCountdownMinutes) return null;
+    if (minutesUntil <= 0 || minutesUntil > minutes) return null;
     return Math.max(0, Math.floor((meeting.getTime() - now.getTime()) / 1000));
   }
   function partTargetSeconds() {
@@ -269,7 +259,7 @@ const PAGE_JS = String.raw`(function () {
     for (var j = 0; j < nameEls.length; j++) nameEls[j].textContent = visible[j];
   }
   function renderHands(now, names, handsOn) {
-    if (!(data && data.timerRemoteFocusLayout)) {
+    if (!(data && data.focusLayout)) {
       el.hands.hidden = true;
       el.hand.hidden = !handsOn;
       el.handNames.textContent = handsOn && names.length ? names.join(' ' + String.fromCharCode(183) + ' ') : '';
@@ -305,8 +295,9 @@ const PAGE_JS = String.raw`(function () {
     el.handMore.textContent = names.length > MAX_HANDS ? '+' + (names.length - MAX_HANDS) : '';
   }
   function render() {
+    if (el.display.hidden) return;
     var now = new Date();
-    var focus = !!(data && data.timerRemoteFocusLayout);
+    var focus = !!(data && data.focusLayout);
     var running = !!(data && data.running);
     var countdown = running ? null : meetingCountdown(now);
     var active = running || countdown !== null;
@@ -316,7 +307,7 @@ const PAGE_JS = String.raw`(function () {
     var overtime = running && typeof data.time === 'string' && data.time.charAt(0) === '-';
     var target = partTargetSeconds();
     var remaining = target - ((data && data.timerElapsedSeconds) || 0);
-    var ringTotal = running ? target : (data && data.timerMeetingCountdownMinutes ? data.timerMeetingCountdownMinutes * 60 : 0);
+    var ringTotal = running ? target : (data && data.countdownMinutes ? data.countdownMinutes * 60 : 0);
     var ringRemaining = running ? remaining : (countdown || 0);
     var useOvertime = overtime && data.timerOvertimeIndicator;
 
@@ -373,8 +364,221 @@ const PAGE_JS = String.raw`(function () {
     el.status.hidden = connected;
     el.status.textContent = connected ? '' : (text.reconnecting || 'Reconnecting...');
   }
+
+  // ---- Pairing ----
+  var ICONS = {
+    cast: '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
+    lock: '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+    ok: '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    unlink: '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M9 15l-2 2a3 3 0 0 1-4-4l3-3a3 3 0 0 1 4 0M15 9l2-2a3 3 0 0 1 4 4l-3 3a3 3 0 0 1-4 0M4 4l16 16"/></svg>'
+  };
+  var pairEl = {
+    alt: document.getElementById('pairAltText'),
+    code: document.getElementById('pairCode'),
+    form: document.getElementById('pairForm'),
+    icon: document.getElementById('pairIcon'),
+    msg: document.getElementById('pairMsg'),
+    root: document.getElementById('pair'),
+    spin: document.getElementById('pairSpin'),
+    title: document.getElementById('pairTitle')
+  };
+  // What the pairing screen shows: whether M3 shows a code (open), whether
+  // this device was paired before and got forgotten (revoked), the last
+  // answer to a code, and the short "Connected" moment.
+  var pair = { busy: false, error: '', iconName: '', lockUntil: 0, open: false, paired: false, pollTimer: null, revoked: false, success: false, triesLeft: 0 };
+
+  function t(key, fallback) { return text[key] || fallback; }
+
+  function api(method, path, body) {
+    var init = { cache: 'no-store', credentials: 'same-origin', headers: {}, method: method };
+    if (body) {
+      init.headers['Content-Type'] = 'application/json';
+      init.body = JSON.stringify(body);
+    }
+    return fetch(path, init).then(function (response) {
+      return response.json().catch(function () { return {}; });
+    });
+  }
+
+  // Helps M3 name the device ("iPad, Safari"): iPads say they're Macs.
+  function deviceHint() {
+    var ua = navigator.userAgent || '';
+    if (/iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'iPad';
+    if (/iPhone/.test(ua)) return 'iPhone';
+    if (/Android/.test(ua)) return /Mobile/.test(ua) ? 'Android phone' : 'Android tablet';
+    return '';
+  }
+
+  function setIcon(name, className) {
+    if (pair.iconName === name) return;
+    pair.iconName = name;
+    pairEl.icon.className = 'pair__icon' + (className ? ' ' + className : '');
+    pairEl.icon.innerHTML = ICONS[name];
+  }
+
+  function pairMessage(locked) {
+    if (pair.success) return t('pairRemembered', 'This device is remembered: no code next time.');
+    if (locked) {
+      var left = Math.ceil((pair.lockUntil - Date.now()) / 1000);
+      return t('pairLocked', 'Too many tries. Try again in {time}.').replace('{time}', formatCountdown(left));
+    }
+    if (pair.error === 'wrong') {
+      return t('pairWrong', 'That code didn’t match. Check M³ and try again: {count} tries left.').replace('{count}', String(pair.triesLeft));
+    }
+    if (pair.revoked) return t('pairRevoked', 'This device was forgotten in M³. Enter a new code to connect again.');
+    if (pair.open) return t('pairCodeChanges', 'The code changes every minute.');
+    return t('pairAsk', 'Ask the A/V operator for the code. In M³: Remote view, then Pair a device. It also shows by itself before each meeting.');
+  }
+
+  function pairTitle() {
+    if (pair.success) return t('pairConnected', 'Connected to M³');
+    if (pair.revoked) return t('pairRevokedTitle', 'Disconnected in M³');
+    if (pair.open) return t('pairEnter', 'Enter the code shown in M³');
+    return t('pairConnect', 'Connect to M³');
+  }
+
+  function renderPair() {
+    var locked = pair.lockUntil > Date.now();
+    if (pair.success) setIcon('ok', 'ok');
+    else if (pair.revoked) setIcon('unlink', 'bad');
+    else if (pair.open) setIcon('lock', '');
+    else setIcon('cast', '');
+    pairEl.title.textContent = pairTitle();
+    pairEl.form.hidden = !pair.open || pair.success;
+    pairEl.code.disabled = locked;
+    pairEl.code.className = 'pair__code' + (pair.error === 'wrong' ? ' bad' : '');
+    pairEl.msg.textContent = pairMessage(locked);
+    pairEl.msg.className = 'pair__msg' + (locked || pair.error === 'wrong' ? ' bad' : '');
+    pairEl.spin.hidden = pair.open || pair.success;
+    pairEl.alt.textContent = pair.open
+      ? t('pairScan', 'Or scan the QR code in M³ with this device’s camera.')
+      : t('pairWaiting', 'This page asks for the code as soon as M³ shows it.');
+    pairEl.alt.parentNode.hidden = pair.success;
+  }
+
+  function showPairing() {
+    el.display.hidden = true;
+    pairEl.root.hidden = false;
+    renderPair();
+    if (!pair.pollTimer) pair.pollTimer = setInterval(checkSession, POLL_MS);
+  }
+
+  function showDisplay() {
+    if (pair.pollTimer) clearInterval(pair.pollTimer);
+    pair.pollTimer = null;
+    pairEl.root.hidden = true;
+    el.display.hidden = false;
+    render();
+  }
+
+  function checkSession() {
+    if (pair.success) return Promise.resolve();
+    return api('GET', '/api/session').then(function (session) {
+      if (session.paired) {
+        pair.paired = true;
+        pair.revoked = false;
+        showDisplay();
+        if (!source) connect();
+        return;
+      }
+      if (pair.paired) {
+        pair.paired = false;
+        pair.revoked = true;
+        if (source) source.close();
+        source = null;
+      }
+      var wasOpen = pair.open;
+      pair.open = !!session.pairing;
+      showPairing();
+      if (pair.open && !wasOpen) {
+        try { pairEl.code.focus(); } catch (e) { /* no keyboard */ }
+      }
+    }).catch(function () {
+      connected = false;
+      render();
+    });
+  }
+
+  function onPaired() {
+    pair.success = true;
+    pair.error = '';
+    pair.revoked = false;
+    pairEl.code.value = '';
+    pairEl.code.blur();
+    showPairing();
+    setTimeout(function () {
+      pair.success = false;
+      checkSession();
+    }, SUCCESS_MS);
+  }
+
+  function onPairAnswer(answer) {
+    if (answer.paired) {
+      onPaired();
+      return;
+    }
+    if (answer.error === 'closed') {
+      pair.open = false;
+      pair.error = '';
+    } else if (answer.error === 'locked') {
+      pair.error = 'locked';
+      pair.lockUntil = Date.now() + (answer.retryAfterMs || 60000);
+      pairEl.code.value = '';
+    } else {
+      pair.error = 'wrong';
+      pair.triesLeft = answer.triesLeft || 0;
+      pairEl.code.value = '';
+    }
+    renderPair();
+  }
+
+  function sendPairing(body) {
+    if (pair.busy) return Promise.resolve();
+    pair.busy = true;
+    body.device = deviceHint();
+    return api('POST', '/api/pair', body).then(onPairAnswer).catch(function () {
+      pair.error = '';
+      renderPair();
+    }).then(function () {
+      pair.busy = false;
+    });
+  }
+
+  function codeDigits() { return pairEl.code.value.replace(/\D/g, '').slice(0, 6); }
+
+  pairEl.code.addEventListener('input', function () {
+    var digits = codeDigits();
+    pairEl.code.value = digits.length > 3 ? digits.slice(0, 3) + ' ' + digits.slice(3) : digits;
+    if (pair.error === 'wrong') {
+      pair.error = '';
+      renderPair();
+    }
+    if (digits.length === 6) sendPairing({ code: digits });
+  });
+  pairEl.form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var digits = codeDigits();
+    if (digits.length === 6) sendPairing({ code: digits });
+  });
+  setInterval(function () {
+    if (!pairEl.root.hidden && pair.lockUntil) renderPair();
+  }, 1000);
+
+  // The QR code's link carries a one-time key after the #: it pairs the
+  // device without typing. It's taken off the address right away.
+  function pairFromLink() {
+    var match = /[#&]k=([\w-]{10,64})/.exec(location.hash || '');
+    if (!match) return Promise.resolve(false);
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* old browser */ }
+    return api('POST', '/api/pair', { device: deviceHint(), key: match[1] }).then(function (answer) {
+      if (!answer.paired) return false;
+      onPaired();
+      return true;
+    }).catch(function () { return false; });
+  }
+
   function connect() {
-    var source = new EventSource('/events');
+    source = new EventSource('/events');
     source.onopen = function () { connected = true; render(); };
     source.onmessage = function (event) {
       try { data = JSON.parse(event.data); } catch (e) { return; }
@@ -383,13 +587,18 @@ const PAGE_JS = String.raw`(function () {
     source.onerror = function () {
       connected = false;
       render();
-      source.close();
-      setTimeout(connect, 2000);
+      if (source) source.close();
+      source = null;
+      // Still paired (M3 restarted, Wi-Fi blip)? Then it reconnects; if
+      // this device was forgotten in M3, the pairing screen comes back.
+      setTimeout(checkSession, 2000);
     };
   }
+
   setInterval(render, 500);
-  render();
-  connect();
+  pairFromLink().then(function (paired) {
+    if (!paired) checkSession();
+  });
 
   // Keep the lectern's screen awake while the page is open. Browsers only
   // expose the Wake Lock API to secure pages, and the tablet opens this page
@@ -437,184 +646,3 @@ const PAGE_JS = String.raw`(function () {
   document.addEventListener('pointerdown', playAwakeVideo, { passive: true });
   keepAwake();
 })();`;
-
-const sendJsonEvent = (client: ServerResponse, data: TimerData) => {
-  client.write(`data: ${JSON.stringify(data)}\n\n`);
-};
-
-const htmlWithText = (text: Record<string, string>) =>
-  PAGE_HTML.replace(
-    '<html lang="en">',
-    `<html lang="${escapeAttribute(text.lang ?? 'en')}" data-text="${escapeAttribute(JSON.stringify(text))}">`,
-  );
-
-const escapeAttribute = (value: string) =>
-  value
-    .replaceAll('&', '&amp;')
-    .replaceAll('"', '&quot;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;');
-
-let pageText: Record<string, string> = {};
-
-/** The page's few words, in M3's language (sent by the renderer). */
-export const setTimerRemoteText = (text: unknown) => {
-  if (!text || typeof text !== 'object') return;
-  const safe: Record<string, string> = {};
-  for (const [key, value] of Object.entries(text)) {
-    if (typeof value === 'string' && value.length <= 200) safe[key] = value;
-  }
-  pageText = safe;
-};
-
-export const updateTimerRemote = (data: unknown) => {
-  if (!data || typeof data !== 'object') return;
-  latestData = data as TimerData;
-  for (const client of clients) {
-    try {
-      sendJsonEvent(client, latestData);
-    } catch {
-      clients.delete(client);
-    }
-  }
-};
-
-const handleRequest = (
-  url: string,
-  method: string,
-  res: ServerResponse,
-): void => {
-  const headers = {
-    'Cache-Control': 'no-store',
-    'Content-Security-Policy':
-      "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; media-src 'self'",
-    'X-Content-Type-Options': 'nosniff',
-  };
-  if (method !== 'GET' && method !== 'HEAD') {
-    res.writeHead(405, headers).end();
-    return;
-  }
-  if (url === '/' || url === '/index.html') {
-    res
-      .writeHead(200, {
-        ...headers,
-        'Content-Type': 'text/html; charset=utf-8',
-      })
-      .end(htmlWithText(pageText));
-    return;
-  }
-  if (url === '/app.css') {
-    res
-      .writeHead(200, { ...headers, 'Content-Type': 'text/css; charset=utf-8' })
-      .end(PAGE_CSS);
-    return;
-  }
-  if (url === '/app.js') {
-    res
-      .writeHead(200, {
-        ...headers,
-        'Content-Type': 'text/javascript; charset=utf-8',
-      })
-      .end(PAGE_JS);
-    return;
-  }
-  if (url === '/awake.mp4') {
-    res
-      .writeHead(200, {
-        ...headers,
-        'Content-Length': AWAKE_VIDEO.length,
-        'Content-Type': 'video/mp4',
-      })
-      .end(AWAKE_VIDEO);
-    return;
-  }
-  if (url === '/events') {
-    res.writeHead(200, {
-      ...headers,
-      Connection: 'keep-alive',
-      'Content-Type': 'text/event-stream',
-    });
-    res.write(': connected\n\n');
-    clients.add(res);
-    if (latestData) sendJsonEvent(res, latestData);
-    res.on('close', () => clients.delete(res));
-    return;
-  }
-  res.writeHead(404, headers).end();
-};
-
-export const startTimerRemote = (port: unknown): Promise<TimerRemoteStatus> => {
-  if (!isValidTimerRemotePort(port)) {
-    return Promise.resolve({ error: 'invalid-port', running: false, urls: [] });
-  }
-  if (server && serverPort === port) {
-    return Promise.resolve({
-      running: true,
-      urls: getTimerRemoteUrls(port),
-    });
-  }
-  stopTimerRemote();
-
-  return new Promise((resolve) => {
-    const httpServer = createServer((req, res) => {
-      try {
-        handleRequest(req.url ?? '/', req.method ?? 'GET', res);
-      } catch (error) {
-        captureElectronError(error, {
-          contexts: { fn: { name: 'timerRemoteRequest' } },
-        });
-        if (!res.headersSent) res.writeHead(500);
-        res.end();
-      }
-    });
-    httpServer.once('error', (error: NodeJS.ErrnoException) => {
-      log('[timerRemote] Could not start', 'timer', 'error', error);
-      if (server === httpServer) server = null;
-      resolve({
-        error: error.code === 'EADDRINUSE' ? 'port-in-use' : 'start-failed',
-        running: false,
-        urls: [],
-      });
-    });
-    httpServer.listen(port, () => {
-      server = httpServer;
-      serverPort = port;
-      keepaliveTimer = setInterval(() => {
-        for (const client of clients) {
-          try {
-            client.write(': keepalive\n\n');
-          } catch {
-            clients.delete(client);
-          }
-        }
-      }, KEEPALIVE_MS);
-      log('[timerRemote] Listening', 'timer', 'log', { port });
-      resolve({ running: true, urls: getTimerRemoteUrls(port) });
-    });
-  });
-};
-
-export const stopTimerRemote = () => {
-  if (keepaliveTimer) clearInterval(keepaliveTimer);
-  keepaliveTimer = undefined;
-  for (const client of clients) {
-    try {
-      client.end();
-    } catch {
-      // The client is already gone.
-    }
-  }
-  clients.clear();
-  if (server) {
-    server.close();
-    log('[timerRemote] Stopped', 'timer', 'log');
-  }
-  server = null;
-  serverPort = 0;
-  latestData = null;
-};
-
-export const __testables = {
-  getClientCount: () => clients.size,
-  getServerPort: () => serverPort,
-};

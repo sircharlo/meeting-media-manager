@@ -152,6 +152,8 @@ export const performActions = (actions: SettingsItemAction[] | undefined) => {
             detail: { step: 'layout' },
           }),
         );
+      } else if (action === 'openRemoteViewPairing') {
+        globalThis.dispatchEvent(new CustomEvent('openRemoteViewPairing'));
       } else if (action === 'resetFeatureNudges') {
         resetFeatureNudgesForCurrentProfile();
       } else if (action === 'openZoomSetupAssistantIfNeeded') {

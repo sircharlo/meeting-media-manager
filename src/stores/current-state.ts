@@ -8,6 +8,7 @@ import type {
   MediaLink,
   MediaSectionIdentifier,
   MeetingCheckStatuses,
+  RemoteViewDevice,
   SettingsGroupKey,
   SettingsItem,
   SettingsItems,
@@ -134,13 +135,15 @@ interface Store {
    */
   pendingSectionImports: MediaSectionIdentifier[];
   pinyinActive: boolean;
+  /** The devices paired with the remote view, and which are connected. */
+  remoteViewDevices: RemoteViewDevice[];
+  /** Where the remote view can be opened, best first, while it's served. */
+  remoteViewUrls: string[];
   selectedDate: string;
   /** Wrong settings PINs entered per profile, since M³ started. */
   settingsPinFailedAttempts: Record<string, number>;
   /** The settings PIN was entered; never persisted, so it locks on restart. */
   settingsUnlocked: boolean;
-  /** Where the timer remote page can be opened, while it's served. */
-  timerRemoteUrls: string[];
   timerWindowVisible: boolean;
   websiteSelection: JwSite;
   zoomHelperLogs: string[];
@@ -407,8 +410,11 @@ export const useCurrentStateStore = defineStore('current-state', {
 
       return this.getInvalidSettings(newCongregation).length > 0;
     },
-    setTimerRemoteUrls(urls: string[]) {
-      this.timerRemoteUrls = urls;
+    setRemoteViewDevices(devices: RemoteViewDevice[]) {
+      this.remoteViewDevices = devices;
+    },
+    setRemoteViewUrls(urls: string[]) {
+      this.remoteViewUrls = urls;
     },
     setTimerWindowVisible(visible: boolean) {
       this.timerWindowVisible = visible;
@@ -753,10 +759,11 @@ export const useCurrentStateStore = defineStore('current-state', {
       onlyShowInvalidSettings: false,
       pendingSectionImports: [],
       pinyinActive: false,
+      remoteViewDevices: [],
+      remoteViewUrls: [],
       selectedDate: formatDate(new Date(), 'YYYY/MM/DD'),
       settingsPinFailedAttempts: {},
       settingsUnlocked: false,
-      timerRemoteUrls: [],
       timerWindowVisible: false,
       websiteSelection: undefined,
       zoomHelperLogs: [],

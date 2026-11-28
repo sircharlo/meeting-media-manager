@@ -384,12 +384,11 @@
                       />
                     </q-item-section>
                   </q-item>
-                  <!-- Where to open the timer remote, as in the timer popup -->
-                  <TimerRemoteAddresses
+                  <!-- Where to open the remote view, as on its pairing screen -->
+                  <RemoteViewAddresses
                     v-if="
-                      settingId === 'timerRemotePort' &&
-                      currentSettings.enableTimerDisplay &&
-                      currentSettings.timerRemoteEnable
+                      settingId === 'remoteViewPort' &&
+                      currentSettings.remoteViewEnable
                     "
                     class="q-px-md q-pb-sm"
                   />
@@ -436,7 +435,7 @@ import type {
 import { useEventListener, whenever } from '@vueuse/core';
 import { useRouteParams } from '@vueuse/router';
 import BaseInput from 'components/form-inputs/BaseInput.vue';
-import TimerRemoteAddresses from 'components/media/TimerRemoteAddresses.vue';
+import RemoteViewAddresses from 'components/media/RemoteViewAddresses.vue';
 import SettingsMeetingChecklists from 'components/settings/SettingsMeetingChecklists.vue';
 import SettingsPinCard from 'components/settings/SettingsPinCard.vue';
 import SettingsPinGate from 'components/settings/SettingsPinGate.vue';

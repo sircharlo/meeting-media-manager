@@ -141,8 +141,12 @@ const redactCurrentState = (store: unknown) => {
     );
   }
   // Addresses on the local network.
-  if ('timerRemoteUrls' in redacted) {
-    redacted.timerRemoteUrls = countEntries(redacted.timerRemoteUrls);
+  if ('remoteViewUrls' in redacted) {
+    redacted.remoteViewUrls = countEntries(redacted.remoteViewUrls);
+  }
+  // Paired devices' names (people may name them after someone).
+  if ('remoteViewDevices' in redacted) {
+    redacted.remoteViewDevices = countEntries(redacted.remoteViewDevices);
   }
   // The Zoom helper's output, which can name a meeting or its participants.
   if ('zoomHelperLogs' in redacted) {

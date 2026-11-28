@@ -150,6 +150,8 @@ export interface ElectronApi {
   cancelPlaybackConversion: (id: string) => Promise<boolean>;
   changeExt: typeof changeExt;
   checkForUpdates: () => void;
+  /** Stops accepting pairing codes (M3's pairing screen closed). */
+  closeRemoteViewPairing: () => void;
   closeSqliteConnection: (dbPath: string) => Promise<void>;
   closeSqliteConnections: () => Promise<void>;
   closeWebsiteWindow: () => void;
@@ -238,6 +240,8 @@ export interface ElectronApi {
   fileUrlToPath: (url?: string) => string;
   focusMainWindow: () => void;
   focusMediaWindow: () => void;
+  /** Forgets a paired device: its open remote view stops at once. */
+  forgetRemoteViewDevice: (id: string) => Promise<boolean>;
   fs: ElectronFsApi;
   getAllScreens: () => Promise<Display[]>;
   getAppDataPath: () => Promise<string>;
@@ -268,6 +272,8 @@ export interface ElectronApi {
    * time. Null if there's no media window (or it's been destroyed).
    */
   getMediaWindowCaptureSourceId: () => Promise<null | string>;
+  /** The devices paired with the remote view (kept per computer). */
+  getRemoteViewDevices: () => Promise<RemoteViewDevice[]>;
   getScreenAccessStatus: () => Promise<MediaAccessStatus>;
   /**
    * The main process's tags for Sentry events (see getSentryTags in
@@ -402,6 +408,8 @@ export interface ElectronApi {
     callback: (args: { reloading: boolean }) => void,
   ) => void;
   onPathProbeNetworkWarning: (callback: () => void) => void;
+  /** What the remote view does: devices pairing, the code changing... */
+  onRemoteViewEvent: (callback: (event: RemoteViewEvent) => void) => () => void;
   onShortcut: (
     callback: (args: { shortcut: keyof SettingsValues }) => void,
   ) => void;
@@ -451,6 +459,8 @@ export interface ElectronApi {
   ) => Promise<Electron.OpenDialogReturnValue | undefined>;
   openFolder: (path: string) => Promise<string>;
   openFolderDialog: () => Promise<Electron.OpenDialogReturnValue | undefined>;
+  /** Starts showing pairing codes (M3's pairing screen opened). */
+  openRemoteViewPairing: () => Promise<RemoteViewPairingOpened>;
   openWebsiteWindow: (websiteParams?: JwSiteParams) => void;
   parse: typeof parse;
   parseMediaFile: (
@@ -485,7 +495,12 @@ export interface ElectronApi {
   ) => Promise<FileItem[]>;
   registerShortcut: (name: keyof SettingsValues, shortcut: string) => void;
   relaunchApp: () => void;
+  /** The remote view page's few words, in M3's language. */
+  remoteViewText: (text: Record<string, string>) => void;
+  /** The latest state, pushed to every paired remote view. */
+  remoteViewUpdate: (data: RemoteViewData) => void;
   removeListeners: (channel: ElectronIpcListenKey) => void;
+  renameRemoteViewDevice: (id: string, name: string) => Promise<boolean>;
   resolve: typeof resolve;
   restartZoomHelper: () => Promise<ZoomHelperStartResult>;
   resumeAllDownloads: () => void;
@@ -523,15 +538,11 @@ export interface ElectronApi {
   setHardwareAcceleration: (disabled: boolean) => void;
   setPathProbeNotificationPaths: (paths: string[]) => void;
   showFileOnWindows: (filePath: string) => Promise<void>;
-  /** Serves the read-only timer page on the local network. */
-  startTimerRemote: (port: number) => Promise<TimerRemoteStatus>;
+  /** Serves the remote view (a read-only page) on the local network. */
+  startRemoteView: (port: number) => Promise<RemoteViewStatus>;
   startZoomHelper: () => Promise<ZoomHelperStartResult>;
-  stopTimerRemote: () => void;
+  stopRemoteView: () => void;
   stopZoomHelper: () => void;
-  /** The timer page's few words, in M3's language. */
-  timerRemoteText: (text: Record<string, string>) => void;
-  /** The latest timer state, pushed to every open timer page. */
-  timerRemoteUpdate: (data: TimerData) => void;
   toggleAuthorizedClose: (authorized: boolean) => void;
   toggleMediaWindow: (show: boolean, enableFadeTransitions?: boolean) => void;
   toggleTimerWindow: (show: boolean) => void;
@@ -638,6 +649,7 @@ export type ElectronIpcInvokeKey =
   | 'executeQuery'
   | 'exportHtmlToPdf'
   | 'extractNestedZipEntry'
+  | 'forgetRemoteViewDevice'
   | 'getAllScreens'
   | 'getAppDataPath'
   | 'getBetaUpdatesPath'
@@ -647,6 +659,7 @@ export type ElectronIpcInvokeKey =
   | 'getLowDiskSpaceStatus'
   | 'getMediaWindowCaptureSize'
   | 'getMediaWindowCaptureSourceId'
+  | 'getRemoteViewDevices'
   | 'getScreenAccessStatus'
   | 'getSharedDataPath'
   | 'getSnapConnections'
@@ -664,14 +677,16 @@ export type ElectronIpcInvokeKey =
   | 'openFileDialog'
   | 'openFolder'
   | 'openFolderDialog'
+  | 'openRemoteViewPairing'
   | 'passWafChallenge'
   | 'registerShortcut'
+  | 'renameRemoteViewDevice'
   | 'restartZoomHelper'
   | 'saveFileDialog'
   | 'set-hardware-acceleration'
   | 'setExecutable'
+  | 'startRemoteView'
   | 'startSecurityScopedAccess'
-  | 'startTimerRemote'
   | 'startZoomHelper'
   | 'unwatchFolders'
   | 'unzip'
@@ -694,6 +709,7 @@ export type ElectronIpcListenKey =
   | 'media-window-renderer-gone'
   | 'mediaConversionProgress'
   | 'pathProbeNetworkWarning'
+  | 'remoteViewEvent'
   | 'screenChange'
   | 'screenPrefsChange'
   | 'setShouldQuit'
@@ -717,6 +733,7 @@ export type ElectronIpcSendKey =
   | 'cancelAllDownloads'
   | 'capturePreloadError'
   | 'checkForUpdates'
+  | 'closeRemoteViewPairing'
   | 'dev-emit'
   | 'dev-menu-state'
   | 'dev-set-fault'
@@ -732,13 +749,13 @@ export type ElectronIpcSendKey =
   | 'pauseAllDownloads'
   | 'quitAndInstall'
   | 'relaunchApp'
+  | 'remoteViewText'
+  | 'remoteViewUpdate'
   | 'resumeAllDownloads'
   | 'setElectronUrlVariables'
   | 'setPathProbeNotificationPaths'
-  | 'stopTimerRemote'
+  | 'stopRemoteView'
   | 'stopZoomHelper'
-  | 'timerRemoteText'
-  | 'timerRemoteUpdate'
   | 'toggleMediaWindow'
   | 'toggleOpenAtLogin'
   | 'toggleTimerWindow'
@@ -809,6 +826,60 @@ export interface PreloadErrorReport {
   error: SerializedPreloadError;
 }
 
+/**
+ * What the remote view's page shows: the timer's state (when the remote view
+ * shows the timer), the raised hands, and the remote view's own settings.
+ */
+export interface RemoteViewData extends TimerData {
+  /**
+   * Counts down to the meeting's start from this many minutes before it
+   * (from the meeting schedule, not the timer); 0 or absent: no countdown.
+   */
+  countdownMinutes?: number;
+  /** The focus layout: a progress ring, and the raised hands beside it. */
+  focusLayout?: boolean;
+}
+
+/** A device paired with the remote view (see remote-view-devices.ts). */
+export interface RemoteViewDevice {
+  /** The browser's user agent when it paired. */
+  agent: string;
+  /** Whether it has the remote view open right now. */
+  connected: boolean;
+  id: string;
+  lastSeenAt: number;
+  name: string;
+  pairedAt: number;
+}
+
+/** What the remote view tells M3 as it happens. */
+export type RemoteViewEvent =
+  | { address: string; failures: number; type: 'guessing' }
+  | { device: RemoteViewDevice; type: 'paired' }
+  | { devices: RemoteViewDevice[]; type: 'devices' }
+  | { state: RemoteViewPairingState; type: 'pairing' };
+
+/** The pairing state when M3 opens its pairing screen, with the addresses. */
+export type RemoteViewPairingOpened = RemoteViewPairingState & {
+  urls: string[];
+};
+
+/**
+ * The code a device can pair with, while M3 shows it: 6 digits, a new one
+ * every minute; the key goes in the QR code's link and works once.
+ */
+export type RemoteViewPairingState =
+  | { code: string; expiresAt: number; key: string; open: true }
+  | { open: false };
+
+export interface RemoteViewStatus {
+  /** `invalid-port`, `port-in-use` or `start-failed`. */
+  error?: string;
+  running: boolean;
+  /** Where the page can be opened from other devices on the network, best first. */
+  urls: string[];
+}
+
 export interface SerializedPreloadError {
   code?: string;
   message: string;
@@ -859,14 +930,6 @@ export type TimerRemoteFirewallState =
 
 export interface TimerRemoteFirewallStatus {
   state: TimerRemoteFirewallState;
-}
-
-export interface TimerRemoteStatus {
-  /** `invalid-port`, `port-in-use` or `start-failed`. */
-  error?: string;
-  running: boolean;
-  /** Where the page can be opened from other devices on the network. */
-  urls: string[];
 }
 
 export interface UnzipOptions {

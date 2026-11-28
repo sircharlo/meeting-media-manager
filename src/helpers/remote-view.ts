@@ -2,27 +2,46 @@ import { i18n } from 'boot/i18n';
 import useTimer from 'src/composables/useTimer';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { createTemporaryNotification } from 'src/helpers/notifications';
+import { isRemoteViewOn } from 'src/helpers/remote-view-data';
 import { log } from 'src/shared/vanilla';
 import { useCurrentStateStore } from 'stores/current-state';
 
-// Starts and stops the timer remote (src-electron/main/timer-remote.ts) to
+// Starts and stops the remote view (src-electron/main/remote-view.ts) to
 // match the settings, and keeps the main process told of the page's words
 // in M3's language.
 
-const t = (key: string) => (i18n.global.t as (key: string) => string)(key);
+const t = (key: string, named?: Record<string, unknown>) =>
+  (i18n.global.t as (key: string, named?: Record<string, unknown>) => string)(
+    key,
+    named ?? {},
+  );
 
 const getPageText = (): Record<string, string> => ({
   elapsed: t('elapsed'),
   handRaised: t('hand-raised'),
   lang: i18n.global.locale.value,
   meetingStartsIn: t('meeting-starts-in'),
+  overtime: t('overtime'),
+  pairAsk: t('remote-view-device-ask'),
+  pairCodeChanges: t('remote-view-device-code-changes'),
+  pairConnect: t('remote-view-device-connect'),
+  pairConnected: t('remote-view-device-connected'),
+  pairEnter: t('remote-view-device-enter'),
+  // The page puts in the time and the count itself.
+  pairLocked: t('remote-view-device-locked', { time: '{time}' }),
+  pairRemembered: t('remote-view-device-remembered'),
+  pairRevoked: t('remote-view-device-forgotten'),
+  pairRevokedTitle: t('remote-view-device-forgotten-title'),
+  pairScan: t('remote-view-device-scan'),
+  pairWaiting: t('remote-view-device-waiting'),
+  pairWrong: t('remote-view-device-wrong', { count: '{count}' }),
   paused: t('paused'),
   raisedHands: t('raised-hands'),
   reconnecting: t('timer-remote-reconnecting'),
   remaining: t('remaining'),
 });
 
-export const parseTimerRemotePort = (value: null | string | undefined) => {
+export const parseRemoteViewPort = (value: null | string | undefined) => {
   const port = Number.parseInt(value ?? '', 10);
   if (!Number.isInteger(port) || port < 1024 || port > 65_535) return null;
   return port;
@@ -33,12 +52,12 @@ let syncInProgress: null | Promise<void> = null;
 
 const notifyStartFailed = (error: string | undefined) => {
   createTemporaryNotification({
-    group: 'timer-remote',
+    group: 'remote-view',
     icon: 'mmm-error',
     message: t(
       error === 'port-in-use'
-        ? 'timer-remote-port-in-use'
-        : 'timer-remote-start-failed',
+        ? 'remote-view-port-in-use'
+        : 'remote-view-start-failed',
     ),
     type: 'negative',
   });
@@ -47,48 +66,47 @@ const notifyStartFailed = (error: string | undefined) => {
 const applySettings = async () => {
   const currentState = useCurrentStateStore();
   const settings = currentState.currentSettings;
-  const wanted =
-    !!settings?.enableTimerDisplay && !!settings?.timerRemoteEnable
-      ? parseTimerRemotePort(settings.timerRemotePort)
-      : null;
+  const wanted = isRemoteViewOn(settings)
+    ? parseRemoteViewPort(settings?.remoteViewPort)
+    : null;
 
   if (wanted === null) {
     if (runningPort !== null) {
-      globalThis.electronApi.stopTimerRemote();
+      globalThis.electronApi.stopRemoteView();
       runningPort = null;
-      currentState.setTimerRemoteUrls([]);
-      log('Timer remote stopped', 'timer', 'info');
+      currentState.setRemoteViewUrls([]);
+      log('Remote view stopped', 'remoteView', 'info');
     }
     return;
   }
 
-  globalThis.electronApi.timerRemoteText(getPageText());
+  globalThis.electronApi.remoteViewText(getPageText());
   if (runningPort === wanted) {
     // A setting that only changes what the page draws needs no restart:
     // push the current state so an idle page picks it up too.
-    if (wanted !== null) useTimer().updateTimerWindow();
+    useTimer().updateTimerWindow();
     return;
   }
 
-  const status = await globalThis.electronApi.startTimerRemote(wanted);
+  const status = await globalThis.electronApi.startRemoteView(wanted);
   if (!status.running) {
     runningPort = null;
-    currentState.setTimerRemoteUrls([]);
+    currentState.setRemoteViewUrls([]);
     notifyStartFailed(status.error);
     return;
   }
   runningPort = wanted;
-  currentState.setTimerRemoteUrls(status.urls);
-  log('Timer remote started', 'timer', 'info', status.urls);
+  currentState.setRemoteViewUrls(status.urls);
+  log('Remote view started', 'remoteView', 'info', status.urls.length);
   // Pages opened before the first part is timed need the current state.
   useTimer().updateTimerWindow();
 };
 
-/** Starts, restarts (new port) or stops the timer remote per the settings. */
-export const syncTimerRemote = async () => {
+/** Starts, restarts (new port) or stops the remote view per the settings. */
+export const syncRemoteView = async () => {
   if (syncInProgress) await syncInProgress;
   syncInProgress = applySettings().catch((error) => {
-    errorCatcher(error, { contexts: { fn: { name: 'syncTimerRemote' } } });
+    errorCatcher(error, { contexts: { fn: { name: 'syncRemoteView' } } });
   });
   try {
     await syncInProgress;
@@ -96,6 +114,9 @@ export const syncTimerRemote = async () => {
     syncInProgress = null;
   }
 };
+
+/** Whether the remote view's server runs (on the given port, if any). */
+export const isRemoteViewRunning = () => runningPort !== null;
 
 export const __testables = {
   reset: () => {

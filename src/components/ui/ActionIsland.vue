@@ -15,6 +15,7 @@
         <ObsStatus v-model="obsPopup" />
         <RecordingStatus v-model="recordingPopup" />
         <TimerButton v-model="timerPopup" />
+        <RemoteViewButton />
         <q-separator class="bg-semi-white-24" vertical />
         <MediaDisplayButton v-model="displayPopup" />
         <ZoomMeetingManagerButton v-model="zoomMeetingManagerPopup" />
@@ -42,6 +43,7 @@ import MediaDisplayButton from 'components/media/MediaDisplayButton.vue';
 import MusicButton from 'components/media/MusicButton.vue';
 import ObsStatus from 'components/media/ObsStatus.vue';
 import RecordingStatus from 'components/media/RecordingStatus.vue';
+import RemoteViewButton from 'components/media/RemoteViewButton.vue';
 import SubtitlesButton from 'components/media/SubtitlesButton.vue';
 import TimerButton from 'components/media/TimerButton.vue';
 import ZoomMeetingManagerButton from 'components/media/ZoomMeetingManagerButton.vue';
