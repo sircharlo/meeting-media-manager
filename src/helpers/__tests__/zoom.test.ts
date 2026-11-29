@@ -1586,6 +1586,48 @@ describe('the host microphone while media plays', () => {
     );
   });
 
+  // The notification goes nowhere else: Sentry hears of it too, with what
+  // Zoom showed then, once per way and error in a session.
+  it("tells Sentry what Zoom showed when it can't mute it, once", async () => {
+    const snapshot = {
+      shareToolbar: ['Mute, currently unmuted, Alt+A', 'Stop Share'],
+      sharing: true,
+      windows: ['ZPFloatToolbarClass', 'ConfMultiTabContentWndClass'],
+      zoomVersion: '7.2.5.51704',
+    };
+    const respond = zoomCommandMock.getMockImplementation();
+    zoomCommandMock.mockImplementation(async (command) =>
+      command.type === 'set-mic'
+        ? { error: 'meeting-toolbar-not-found', ok: false, snapshot }
+        : (respond?.(command) ?? { ok: true }),
+    );
+    const { automateZoomMediaSharing, play } = await loadZoom();
+
+    await automateZoomMediaSharing(true);
+    await play(VIDEO, [0, 6]);
+    // The next media fails the same way.
+    await play(SONG, [0, 6]);
+
+    expect(micCommands()).toEqual([false, false]);
+    await vi.waitFor(() =>
+      expect(sentryMocks.captureMessage).toHaveBeenCalled(),
+    );
+    expect(sentryMocks.captureMessage).toHaveBeenCalledTimes(1);
+    expect(sentryMocks.captureMessage).toHaveBeenCalledWith(
+      'Zoom host microphone not switched for media',
+      expect.objectContaining({
+        extra: expect.objectContaining({
+          ...snapshot,
+          error: 'meeting-toolbar-not-found',
+          wanted: 'mute',
+        }),
+        fingerprint: ['zoom-host-mic-for-media', 'meeting-toolbar-not-found'],
+        level: 'warning',
+        tags: { feature: 'zoom-meeting-manager', zoomVersion: '7.2.5.51704' },
+      }),
+    );
+  });
+
   it.each(['audio-not-joined', 'cancelled'])(
     'says nothing when it could not mute it for %s',
     async (error) => {
@@ -1599,6 +1641,7 @@ describe('the host microphone while media plays', () => {
       expect(notifyMock).not.toHaveBeenCalledWith(
         expect.objectContaining({ group: 'zoom-host' }),
       );
+      expect(sentryMocks.captureMessage).not.toHaveBeenCalled();
     },
   );
 
@@ -1618,6 +1661,17 @@ describe('the host microphone while media plays', () => {
         timeout: 0,
         type: 'negative',
       }),
+    );
+    await vi.waitFor(() =>
+      expect(sentryMocks.captureMessage).toHaveBeenCalledWith(
+        'Zoom host microphone not switched for media',
+        expect.objectContaining({
+          extra: expect.objectContaining({
+            error: 'share-toolbar-mic-button-not-found',
+            wanted: 'unmute',
+          }),
+        }),
+      ),
     );
   });
 
