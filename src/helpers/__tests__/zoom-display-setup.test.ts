@@ -12,6 +12,7 @@ import {
   finishZoomDisplaySetup,
   getDueZoomDisplaySetup,
   hasMeetingStarted,
+  hasZoomSecondWindow,
   isMediaOnItsOwnScreen,
   keepZoomSecondWindowOnTv,
   restoreMediaAfterZoomDisplaySetup,
@@ -40,6 +41,7 @@ const state = vi.hoisted(() => ({
 const mocks = vi.hoisted(() => ({
   getMediaScreenForZoom: vi.fn(),
   getMeetingStartToday: vi.fn<(now?: Date) => Date | null>(),
+  getZoomWindowLayout: vi.fn(),
   isMwMeetingDay: vi.fn<(now?: Date) => boolean>(),
   isPresentationScreen: vi.fn(),
   putZoomSecondWindowFullScreen: vi.fn(),
@@ -63,6 +65,7 @@ vi.mock('src/helpers/mediaPlayback', () => ({
   toggleMediaWindowVisibility: mocks.toggleMediaWindowVisibility,
 }));
 vi.mock('src/helpers/zoom', () => ({
+  getZoomWindowLayout: mocks.getZoomWindowLayout,
   putZoomSecondWindowFullScreen: mocks.putZoomSecondWindowFullScreen,
 }));
 vi.mock('src/helpers/zoom-layout', () => ({
@@ -214,6 +217,47 @@ describe('isMediaOnItsOwnScreen', () => {
   });
 });
 
+describe('hasZoomSecondWindow', () => {
+  const zoomWindow = {
+    arranged: false,
+    frame: { height: 1032, width: 1193, x: 100, y: 100 },
+    fullScreen: false,
+    handle: 1,
+    maximized: false,
+    minimized: false,
+  };
+  const layout = (more: object) => ({
+    meeting: zoomWindow,
+    miniView: false,
+    participants: null,
+    second: null,
+    sharing: false,
+    userMovedListMsAgo: null,
+    userMovedMsAgo: null,
+    userMoving: false,
+    ...more,
+  });
+
+  it("tells Zoom's Dual window from its single window", async () => {
+    mocks.getZoomWindowLayout.mockResolvedValue(
+      layout({ second: { ...zoomWindow, handle: 2 } }),
+    );
+    expect(await hasZoomSecondWindow()).toBe(true);
+
+    mocks.getZoomWindowLayout.mockResolvedValue(layout({}));
+    expect(await hasZoomSecondWindow()).toBe(false);
+  });
+
+  it.each([
+    ['without an answer', null],
+    ['without a meeting window', layout({ meeting: null })],
+    ['while sharing', layout({ meeting: null, sharing: true })],
+  ])("can't tell %s", async (_, answer) => {
+    mocks.getZoomWindowLayout.mockResolvedValue(answer);
+    expect(await hasZoomSecondWindow()).toBeNull();
+  });
+});
+
 describe('canPlaceZoomForDisplaySetup', () => {
   it('needs the Zoom Meeting Manager, on Windows, with its automations running', () => {
     expect(canPlaceZoomForDisplaySetup()).toBe(false);
@@ -268,6 +312,17 @@ describe('revealZoomForDisplaySetup', () => {
     settings().zoomMeetingManagerEnable = true;
     mocks.putZoomSecondWindowFullScreen.mockResolvedValue(result);
     expect(await reveal()).toBe(placement);
+  });
+
+  // The user chose to go on without Zoom's Dual window.
+  it('only hides the media display when told not to place Zoom', async () => {
+    settings().zoomMeetingManagerEnable = true;
+    const revealing = revealZoomForDisplaySetup({ place: false });
+    await vi.advanceTimersByTimeAsync(2000);
+
+    expect(await revealing).toBeNull();
+    expect(state.events).toEqual(['media hidden']);
+    expect(mocks.putZoomSecondWindowFullScreen).not.toHaveBeenCalled();
   });
 
   it('fails without asking Zoom when the TV is not found', async () => {

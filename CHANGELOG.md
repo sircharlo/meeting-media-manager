@@ -6,6 +6,10 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 
 ## UPCOMING VERSION
 
+### 🛠️ Improvements and Tweaks
+
+- 🛠️ **Zoom on the TV**: With the Zoom Meeting Manager on, when you answer **Yes** to the question about Zoom on the TV while Zoom shows the meeting in a single window, M³ now says so first, and how to turn on Zoom's **Dual window**, which shows the participants in a window of their own that M³ puts full screen on the TV. Once it's on, **Check again** goes on with the setup. **We won't use Dual window for now** goes on with you putting Zoom's meeting window on the TV yourself, which isn't the recommended setup: it's more for the operator to handle, and more distracting for the audience.
+
 ### 🐞 Bug Fixes
 
 - 🐞 **Zoom Meeting Manager**: With Zoom's **Dual window** on, M³ now mutes the host microphone while it shares a video or an audio file, and unmutes it afterwards, instead of saying it couldn't. While sharing, M³ also no longer takes Zoom's second window for its meeting window, so its window layout no longer moves the second window to where the meeting window goes.
