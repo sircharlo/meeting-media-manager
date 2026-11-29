@@ -36,8 +36,10 @@ const TIMING_LINE =
 // How long the window check may take once Zoom shares. It gets about a
 // second to watch the annotation layer move over what's shared
 // (ShareWindowGraceMs), then stops waiting for it rather than waiting out
-// the whole timeout, as it used to for four seconds.
-const MAX_AFTER_CLICK_MS = 2500;
+// the whole timeout, as it used to for four seconds. With Zoom's "Dual
+// window" on, Zoom itself takes longer to settle the share: 2.5 to 4.6 s
+// after the click (Zoom 7.2.5, 2026-11-29).
+const MAX_AFTER_CLICK_MS = 5000;
 
 type Rect = ReturnType<typeof getWindowRect>;
 
