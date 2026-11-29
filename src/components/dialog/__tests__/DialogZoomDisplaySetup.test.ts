@@ -13,8 +13,10 @@ import { useDialogStateStore } from 'stores/dialog-state';
 import { useZoomDisplaySetupStore } from 'stores/zoom-display-setup';
 import { useZoomStateStore } from 'stores/zoom-state';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { defineComponent, h } from 'vue';
 import { createMemoryHistory, createRouter } from 'vue-router';
 
+import ZoomDisplaySetupTour from '../../ui/ZoomDisplaySetupTour.vue';
 import DialogZoomDisplaySetup from '../DialogZoomDisplaySetup.vue';
 
 const meeting = vi.hoisted(() => ({
@@ -83,10 +85,23 @@ const MEETING_START = new Date(2026, 9, 15, 19, 30);
 
 let wrapper: undefined | VueWrapper;
 
+interface MountOptions {
+  route?: string;
+  settings?: Partial<SettingsValues>;
+  /** With the tour next to it, as in the main layout (in its order). */
+  withTour?: boolean;
+}
+
+// The dialog and its tour, side by side as in the main layout.
+const SetupWithTour = defineComponent({
+  setup: () => () => [h(DialogZoomDisplaySetup), h(ZoomDisplaySetupTour)],
+});
+
 const mountSetup = async ({
   route = '/media-calendar',
   settings = {},
-}: { route?: string; settings?: Partial<SettingsValues> } = {}) => {
+  withTour = false,
+}: MountOptions = {}) => {
   const congregationSettings = useCongregationSettingsStore();
   congregationSettings.congregations = {
     [CONGREGATION_ID]: {
@@ -113,7 +128,7 @@ const mountSetup = async ({
   });
   await router.push(route);
   useCurrentStateStore().currentCongregation = CONGREGATION_ID;
-  wrapper = mount(DialogZoomDisplaySetup, {
+  wrapper = mount(withTour ? SetupWithTour : DialogZoomDisplaySetup, {
     attachTo: document.body,
     global: { plugins: [router] },
   });
@@ -138,16 +153,16 @@ const click = async (label: string) => {
 };
 
 /** Mounts the dialog and waits for its question. */
-const askQuestion = async (settings: Partial<SettingsValues> = {}) => {
-  await mountSetup({ settings });
+const askQuestion = async (options: MountOptions = {}) => {
+  await mountSetup(options);
   await wait(FIRST_TRY_MS);
 };
 
 const store = () => useZoomDisplaySetupStore();
 
 /** Answers yes up to the setup's last step, Zoom being full screen. */
-const reachTheEnd = async () => {
-  await askQuestion();
+const reachTheEnd = async (options: MountOptions = {}) => {
+  await askQuestion(options);
   await click('Yes');
   await click('Hide the media display');
   await click('Yes');
@@ -461,6 +476,51 @@ describe('DialogZoomDisplaySetup: the answers', () => {
     expect(text()).toContain('Will the speaker be on Zoom today?');
     expect(text()).not.toContain("Great, you're all set!");
   });
+});
+
+describe('DialogZoomDisplaySetup: what waits for it', () => {
+  // Today's song check (or a feature tip) asked for its turn while the setup
+  // showed: going from the setup to its tour isn't a moment for it to open
+  // in, under the tour.
+  it.each([
+    ['"Show me"', () => reachTheEnd({ withTour: true }), 'Show me', READY],
+    [
+      '"Skip for now"',
+      async () => {
+        await askQuestion({ withTour: true });
+        await click('Yes');
+        await click('Hide the media display');
+        await click('No');
+      },
+      'Skip for now',
+      LATER,
+    ],
+  ])(
+    'waits for the tour after %s, then for the last screen',
+    async (_, reachTourButton, tourButton, finale) => {
+      await reachTourButton();
+      const opened: string[] = [];
+      useAttentionStore().request('meeting-song-check', {
+        open: (): undefined => {
+          opened.push('song check');
+          useDialogStateStore().openDialog('meeting-song-check', 'BaseDialog');
+        },
+        priority: SCREEN_PRIORITY.meetingSongCheck,
+      });
+      expect(opened).toEqual([]);
+
+      await click(tourButton);
+      expect(store().tourStep).toBe(0);
+      expect(opened).toEqual([]);
+
+      await endTour();
+      expect(text()).toContain(finale);
+      expect(opened).toEqual([]);
+
+      await wait(FINALE_MS + TRANSITION_MS);
+      expect(opened).toEqual(['song check']);
+    },
+  );
 });
 
 describe('DialogZoomDisplaySetup: with the Zoom Meeting Manager', () => {
