@@ -1121,13 +1121,17 @@ namespace M3.ZoomHelper
         /// keeps a hidden spare) that holds the toolbar. Zoom hides its toolbar
         /// a few seconds after the mouse stops moving over it, and a hidden
         /// toolbar vanishes from UI Automation too, but it stays a child window
-        /// of the meeting's (see MeetingWindowHandles). With Zoom's "Use dual
-        /// monitors" on, the other one, often the bigger, is its second window.
-        /// A minimized meeting window still counts (Focus brings it back).</summary>
+        /// of the meeting's (see MeetingWindowHandles). With Zoom's "Dual
+        /// window" on ("Use dual monitors" in older versions), the other one,
+        /// often the bigger, is its second window, never the meeting window,
+        /// even while sharing hides the latter (see IsSecondWindow). A
+        /// minimized meeting window still counts (Focus brings it back).</summary>
         static El FindMeetingWindow()
         {
+            var withToolbar = MeetingWindowsWithToolbar();
             foreach (var handle in MeetingWindowHandles())
             {
+                if (IsSecondWindow(handle, withToolbar)) continue;
                 try
                 {
                     var window = Uia.FromHandle(handle);
@@ -3669,7 +3673,9 @@ namespace M3.ZoomHelper
         /// (the one with the toolbar, not minimized, else the biggest), then,
         /// with Zoom's "Use dual monitors" on, its second window (the shared
         /// screen or the speaker). Win32 only, for the frequent layout checks;
-        /// actions go by FindMeetingWindow.</summary>
+        /// actions go by FindMeetingWindow. Which is which: see
+        /// VisibleMeetingWindows (while sharing, the first may be the second
+        /// window).</summary>
         static List<IntPtr> MeetingWindowHandles()
         {
             var handles = TopWindows(MeetingWindowClass, true);
@@ -3684,6 +3690,46 @@ namespace M3.ZoomHelper
             }
             handles.Sort((a, b) => scores[b].CompareTo(scores[a]));
             return handles;
+        }
+
+        /// <summary>The meeting-class windows, shown or hidden, that hold the
+        /// toolbar: the meeting window and Zoom's hidden spare. Zoom's second
+        /// window never does.</summary>
+        static List<IntPtr> MeetingWindowsWithToolbar()
+        {
+            return TopWindows(MeetingWindowClass, false).FindAll(handle => HasChildWindow(handle, ControlPanelClass));
+        }
+
+        /// <summary>Whether a meeting-class window is Zoom's second window
+        /// ("Dual window"): it has no toolbar, while another one does. Sharing
+        /// hides the meeting window but leaves the second one up (Zoom
+        /// 7.2.5), which then mustn't be taken for the meeting: its toolbar
+        /// isn't there (the share toolbar is the one to use), and the window
+        /// layout would move it to the meeting's spot. While no meeting-class
+        /// window has a toolbar at all, none is told apart: the first one goes
+        /// for the meeting, as before.</summary>
+        static bool IsSecondWindow(IntPtr handle, List<IntPtr> withToolbar)
+        {
+            return withToolbar.Count > 0 && !withToolbar.Contains(handle);
+        }
+
+        /// <summary>Zoom's visible meeting window and second window (see
+        /// IsSecondWindow); IntPtr.Zero for either one that isn't up, such as
+        /// the meeting window while sharing hides it.</summary>
+        static void VisibleMeetingWindows(out IntPtr meeting, out IntPtr second)
+        {
+            meeting = IntPtr.Zero;
+            second = IntPtr.Zero;
+            var withToolbar = MeetingWindowsWithToolbar();
+            foreach (var handle in MeetingWindowHandles())
+            {
+                if (!IsSecondWindow(handle, withToolbar))
+                {
+                    if (meeting == IntPtr.Zero) meeting = handle;
+                    else if (withToolbar.Count == 0 && second == IntPtr.Zero) second = handle;
+                }
+                else if (second == IntPtr.Zero) second = handle;
+            }
         }
 
         static bool HasChildWindow(IntPtr parent, string className)
@@ -3817,16 +3863,17 @@ namespace M3.ZoomHelper
         static Dictionary<string, object> WindowLayout()
         {
             MoveWatch.Start(MeetingWindowClass, PoppedOutPanelClass);
-            var handles = MeetingWindowHandles();
+            IntPtr meeting, second;
+            VisibleMeetingWindows(out meeting, out second);
             var lists = TopWindows(PoppedOutPanelClass, true);
             var layout = new Dictionary<string, object>
             {
-                { "meeting", handles.Count > 0 ? LayoutState(handles[0]) : null },
+                { "meeting", meeting != IntPtr.Zero ? LayoutState(meeting) : null },
                 { "miniView", InMiniView() },
                 // The participants list in a window of its own: while sharing
                 // (see ShareParticipants), or for good once popped out.
                 { "participants", lists.Count > 0 ? LayoutState(lists[0]) : null },
-                { "second", handles.Count > 1 ? LayoutState(handles[1]) : null },
+                { "second", second != IntPtr.Zero ? LayoutState(second) : null },
                 { "sharing", IsSharing() },
                 { "userMovedListMsAgo", MoveWatch.MillisecondsSinceMove(PoppedOutPanelClass) },
                 { "userMovedMsAgo", MoveWatch.MillisecondsSinceMove(MeetingWindowClass) },
@@ -3931,21 +3978,25 @@ namespace M3.ZoomHelper
             if (m3 != IntPtr.Zero && !Native.IsWindow(m3)) m3 = IntPtr.Zero;
             var snap = GetString(request, "snap");
 
-            var handles = MeetingWindowHandles();
+            IntPtr meeting, second;
+            VisibleMeetingWindows(out meeting, out second);
             var lists = TopWindows(PoppedOutPanelClass, true);
-            if (handles.Count == 0 && (zoomTarget.HasValue || lists.Count == 0)) throw new ZoomActionError("meeting-not-found");
+            // While sharing hides the meeting window, there's no meeting window
+            // to place (the second one isn't it).
+            if (zoomTarget.HasValue && meeting == IntPtr.Zero) throw new ZoomActionError("meeting-not-found");
+            if (meeting == IntPtr.Zero && second == IntPtr.Zero && lists.Count == 0) throw new ZoomActionError("meeting-not-found");
 
             var snapped = false;
             if ((snap == "zoom-left" || snap == "zoom-right") && zoomTarget.HasValue && m3 != IntPtr.Zero)
             {
                 var zoomLeft = snap == "zoom-left";
-                snapped = SnapWithWindows(handles[0], zoomTarget.Value, zoomLeft) &&
+                snapped = SnapWithWindows(meeting, zoomTarget.Value, zoomLeft) &&
                     SnapWithWindows(m3, m3Target.Value, !zoomLeft);
             }
             var placed = new Dictionary<string, object> { { "snapped", snapped } };
-            if (zoomTarget.HasValue) placed["zoom"] = RectReply(PlaceWindow(handles[0], zoomTarget.Value, true));
+            if (zoomTarget.HasValue) placed["zoom"] = RectReply(PlaceWindow(meeting, zoomTarget.Value, true));
             if (m3 != IntPtr.Zero) placed["m3"] = RectReply(PlaceWindow(m3, m3Target.Value, true));
-            if (secondTarget.HasValue && handles.Count > 1) placed["second"] = RectReply(PlaceWindow(handles[1], secondTarget.Value));
+            if (secondTarget.HasValue && second != IntPtr.Zero) placed["second"] = RectReply(PlaceWindow(second, secondTarget.Value));
             if (listTarget.HasValue && lists.Count > 0) placed["participants"] = RectReply(PlaceWindow(lists[0], listTarget.Value, true));
             return new Dictionary<string, object> { { "placed", placed } };
         }
@@ -4058,12 +4109,13 @@ namespace M3.ZoomHelper
             var requested = GetRect(request, "screen");
             if (!requested.HasValue) throw new ZoomActionError("invalid-request");
             var screen = ScreenAt(requested.Value);
-            // Sharing hides the meeting window, which then isn't told apart.
+            // While sharing, Zoom moves its second window around by itself
+            // (and puts it back once sharing stops: Zoom 7.2.5).
             if (IsSharing()) throw new ZoomActionError("sharing");
-            var handles = MeetingWindowHandles();
-            if (handles.Count == 0) throw new ZoomActionError(InMiniView() ? "mini-view" : "meeting-not-found");
-            if (handles.Count < 2) throw new ZoomActionError("second-window-not-found");
-            var second = handles[1];
+            IntPtr meeting, second;
+            VisibleMeetingWindows(out meeting, out second);
+            if (meeting == IntPtr.Zero && second == IntPtr.Zero) throw new ZoomActionError(InMiniView() ? "mini-view" : "meeting-not-found");
+            if (second == IntPtr.Zero) throw new ZoomActionError("second-window-not-found");
             if (IsFullScreenOn(second, screen)) return SecondWindowReply(second, screen, "full-screen", "already");
             var before = "windowed";
             var monitor = MonitorOf(second);

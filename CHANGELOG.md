@@ -4,6 +4,12 @@
 
 For translations of the most important changes, see the [`./release-notes/`](./release-notes/) directory.
 
+## UPCOMING VERSION
+
+### 🐞 Bug Fixes
+
+- 🐞 **Zoom Meeting Manager**: With Zoom's **Dual window** on, M³ now mutes the host microphone while it shares a video or an audio file, and unmutes it afterwards, instead of saying it couldn't. While sharing, M³ also no longer takes Zoom's second window for its meeting window, so its window layout no longer moves the second window to where the meeting window goes.
+
 ## v26.11.7
 
 ### 🐞 Bug Fixes

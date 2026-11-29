@@ -207,6 +207,33 @@ describe.skipIf(!canRunLive)('Zoom helper, live share', () => {
     },
   );
 
+  // With Zoom's "Dual window" on, sharing hides the meeting window but leaves
+  // the second one up (Zoom 7.2.5). It has no toolbar of its own, so it isn't
+  // taken for the meeting window: the microphone then goes through the share
+  // toolbar (the test above), and the window layout doesn't move the second
+  // window to the meeting window's spot.
+  it('never takes the second window for the meeting window while sharing', async (context) => {
+    const layout = async () =>
+      (await helper.request({ type: 'window-layout' })).layout;
+    const before = await layout();
+    if (!before?.second) {
+      print('    no second window: Zoom\'s "Dual window" is off');
+      context.skip();
+    }
+
+    expect(await startShare()).toMatchObject({ changed: true, ok: true });
+    const during = await layout();
+    print(`    while sharing: ${JSON.stringify(during)}`);
+    expect(during?.meeting).toBeNull();
+    expect(during?.second?.handle).toBe(before?.second?.handle);
+
+    expect(await stopShare()).toMatchObject({ changed: true, ok: true });
+    await sleep(1000);
+    const after = await layout();
+    expect(after?.meeting?.handle).toBe(before?.meeting?.handle);
+    expect(after?.second?.handle).toBe(before?.second?.handle);
+  });
+
   it("reads Zoom's audio menu from the share toolbar, without stopping the share or leaving the menu open", async () => {
     expect(await startShare()).toMatchObject({ changed: true, ok: true });
 

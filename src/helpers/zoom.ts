@@ -1250,11 +1250,49 @@ const setHostMicForMedia = async (on: boolean) => {
   return result;
 };
 
+// The failures to switch the host microphone for media that Sentry has been
+// told about this session, by which way and why: one of each is enough.
+const reportedHostMicFailures = new Set<string>();
+
+/**
+ * Tells Sentry when the host microphone couldn't be muted or unmuted for
+ * media: the user's notification goes nowhere else, and the failed action's
+ * breadcrumb only reaches Sentry with a later event, if any. With what Zoom
+ * showed then (the helper's snapshot: its version, windows and button
+ * names, nothing personal), once per way and error per session.
+ */
+const reportHostMicFailure = async (on: boolean, result: ZoomCommandResult) => {
+  const error = result.error ?? 'unknown';
+  const key = `${on}:${error}`;
+  if (reportedHostMicFailures.has(key)) return;
+  reportedHostMicFailures.add(key);
+  try {
+    const { captureMessage } = await import('@sentry/vue');
+    captureMessage('Zoom host microphone not switched for media', {
+      extra: {
+        // Spread out: Sentry flattens the snapshot's lists if nested deeper.
+        ...result.snapshot,
+        detail: result.detail ?? null,
+        error,
+        wanted: on ? 'unmute' : 'mute',
+      },
+      fingerprint: ['zoom-host-mic-for-media', error],
+      level: 'warning',
+      tags: {
+        feature: 'zoom-meeting-manager',
+        zoomVersion: result.snapshot?.zoomVersion ?? 'unknown',
+      },
+    });
+  } catch (error) {
+    errorCatcher(error, { contexts: { fn: { name: 'reportHostMicFailure' } } });
+  }
+};
+
 /**
  * Mutes the host microphone for media with sound (see above), unless the
  * Zoom automations are paused. Says so if that failed, unless the host isn't
  * joined to computer audio (the microphone then sends Zoom nothing) or the
- * user stopped it.
+ * user stopped it, and tells Sentry too.
  */
 const muteHostMicForMedia = async () => {
   if (
@@ -1272,6 +1310,7 @@ const muteHostMicForMedia = async () => {
     result.error !== CANCELLED.error
   ) {
     notifyWarning('zoom-host', 'zoom-host-mic-mute-failed');
+    void reportHostMicFailure(false, result);
   }
 };
 
@@ -1283,6 +1322,9 @@ const unmuteHostMicAfterMedia = async () => {
   // The hall can't be heard in Zoom until someone unmutes it.
   if (!result.ok) {
     notifyFailure('zoom-host', 'zoom-host-mic-unmute-failed');
+    if (result.error !== CANCELLED.error) {
+      void reportHostMicFailure(true, result);
+    }
   }
 };
 
