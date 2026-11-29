@@ -4,7 +4,7 @@
 
 Para obter a lista completa das mudanças entre versões, consulte nosso arquivo CHANGELOG.md no GitHub.
 
-## PRÓXIMA VERSÃO
+## v26.11.6
 
 ### ✨ Novos Recursos
 
@@ -189,7 +189,7 @@ Para obter a lista completa das mudanças entre versões, consulte nosso arquivo
 ### ✨ Novos Recursos
 
 - ✨ **Menu de contexto de seleção múltipla**: Adicionado suporte para ações do menu do botão direito quando vários itens de mídia são selecionados.
-- ✨ **Atalhos de teclado**: Adicionados `Ctrl/Cmd+A` para selecionar todas as mídias, `H` para ocultar mídias selecionadas e `Shift+Seta para cima/baixo` para navegação de seleção por teclado.
+- ✨ **Atalhos de teclado**: Adicionados `Ctrl/Cmd+A` para selecionar todas as mídias, `H` para ocultar mídias selecionadas e `Shift+Up/Down` para navegação de seleção por teclado.
 - ✨ **Configurações de vídeos do Estudo de A Sentinela**: Adicionada uma configuração para excluir vídeos extras do Estudo de A Sentinela.
 - ✨ **Seções recolhíveis**: Adicionada a capacidade de recolher seções em dias sem reunião para uma visualização mais limpa.
 - ✨ **Site de Eventos TJ**: Adicionada a capacidade de apresentar o site de Eventos TJ além do site oficial principal.
@@ -281,7 +281,7 @@ Para obter a lista completa das mudanças entre versões, consulte nosso arquivo
 ### ✨ Novos Recursos
 
 - **Opção de Atraso no OBS para Imagens**: Adiciona uma configuração no OBS Studio para atrasar a mudança de cena ao exibir imagens, melhorando as transições.
-- **Compatibilidade com Áudio .m4a**: Adiciona compatibilidade com arquivos .m4a, ampliando os tipos de mídia aceitos.
+- 🔊 **Compatibilidade com o formato de áudio `.m4a`**: Adiciona compatibilidade com arquivos de áudio `.m4a`, ampliando os tipos de mídia aceitos.
 
 ## 25.4.0
 
