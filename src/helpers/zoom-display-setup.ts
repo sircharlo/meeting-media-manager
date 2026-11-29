@@ -4,7 +4,10 @@ import { AUTO_START_WINDOW_HOURS } from 'src/constants/date';
 import { getMeetingStartToday, isMwMeetingDay } from 'src/helpers/date';
 import { getRendererPlatform } from 'src/helpers/fs';
 import { toggleMediaWindowVisibility } from 'src/helpers/mediaPlayback';
-import { putZoomSecondWindowFullScreen } from 'src/helpers/zoom';
+import {
+  getZoomWindowLayout,
+  putZoomSecondWindowFullScreen,
+} from 'src/helpers/zoom';
 import {
   getMediaScreenForZoom,
   isPresentationScreen,
@@ -129,6 +132,18 @@ export const isMediaOnItsOwnScreen = async () => {
 };
 
 /**
+ * Whether Zoom shows its meeting in two windows (its "Dual window" meeting
+ * view), for the participants to stay full screen on the TV on their own,
+ * Zoom's controls staying on the main screen. Null when that can't be told:
+ * no meeting open, a share hiding the meeting window, or no answer.
+ */
+export const hasZoomSecondWindow = async (): Promise<boolean | null> => {
+  const layout = await getZoomWindowLayout();
+  if (!layout || layout.sharing || !layout.meeting) return null;
+  return !!layout.second;
+};
+
+/**
  * Whether M³ puts Zoom's window on the TV itself: the Zoom Meeting Manager
  * is on (on Windows), and its automations aren't paused (by a failed check,
  * or the user chose not to have Zoom tested for this meeting).
@@ -190,22 +205,26 @@ const placeZoom = async (): Promise<ZoomDisplayPlacement> => {
  * window there, full screen, and resolves to what it did; null when that's
  * left to the user.
  */
-export const revealZoomForDisplaySetup =
-  async (): Promise<null | ZoomDisplayPlacement> => {
-    const placing = canPlaceZoomForDisplaySetup();
-    // Worked out while the media window still shows on it.
-    setupScreen = placing ? await getMediaScreenForZoom() : null;
-    if (useCurrentStateStore().mediaWindowVisible) {
-      hiddenBySetup = true;
-      toggleMediaWindowVisibility(false);
-    }
-    if (!placing) {
-      lastPlacement = null;
-      return null;
-    }
-    await sleep(MEDIA_HIDE_SETTLE_MS);
-    return placeZoom();
-  };
+export const revealZoomForDisplaySetup = async ({
+  place = true,
+}: {
+  /** False once the user chose to place Zoom themselves (no Dual window). */
+  place?: boolean;
+} = {}): Promise<null | ZoomDisplayPlacement> => {
+  const placing = place && canPlaceZoomForDisplaySetup();
+  // Worked out while the media window still shows on it.
+  setupScreen = placing ? await getMediaScreenForZoom() : null;
+  if (useCurrentStateStore().mediaWindowVisible) {
+    hiddenBySetup = true;
+    toggleMediaWindowVisibility(false);
+  }
+  if (!placing) {
+    lastPlacement = null;
+    return null;
+  }
+  await sleep(MEDIA_HIDE_SETTLE_MS);
+  return placeZoom();
+};
 
 /**
  * Tries again, once a meeting or a second window that was missing may be
