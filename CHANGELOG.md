@@ -9,6 +9,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 ### 🐞 Bug Fixes
 
 - 🐞 **Zoom Meeting Manager**: With Zoom's **Dual window** on, M³ now mutes the host microphone while it shares a video or an audio file, and unmutes it afterwards, instead of saying it couldn't. While sharing, M³ also no longer takes Zoom's second window for its meeting window, so its window layout no longer moves the second window to where the meeting window goes.
+- 🐞 **Zoom on the TV**: While M³ shares media in Zoom, Zoom moves its second window off the TV, onto the main screen (sometimes full screen there), and left it there once the share was over. When M³ put that window full screen on the TV before the meeting, after **Yes** to the question about Zoom on the TV, it now puts it back there as soon as its share is over, and again whenever you hide the media display, without moving the mouse.
 
 ## v26.11.7
 

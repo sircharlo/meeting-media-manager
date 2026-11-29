@@ -120,7 +120,9 @@ const SILENT_COMMANDS = new Set<ZoomCommandType>([
 const isSilentCommand = (command: ZoomCommand) =>
   SILENT_COMMANDS.has(command.type) ||
   (command.type === 'meeting' && !command.reveal) ||
-  (command.type === 'place-windows' && !command.snap);
+  (command.type === 'place-windows' && !command.snap) ||
+  // Only window messages: no mouse or focus to warn about.
+  (command.type === 'second-window-full-screen' && !!command.postedOnly);
 
 /** What the overlay says about a single Zoom action, by its type. */
 const COMMAND_STEP_KEYS: Partial<Record<ZoomCommandType, string>> = {
@@ -1598,20 +1600,32 @@ const startAutomatedMediaShare = async () => {
   return mediaShareStartedByM3;
 };
 
+/**
+ * The event dispatched once the share M³ started for media is over: Zoom
+ * moves its second window while sharing, which M³ may then put back (see
+ * DialogZoomDisplaySetup).
+ */
+export const ZOOM_MEDIA_SHARE_STOPPED_EVENT = 'zoomMediaShareStopped';
+
+const mediaShareOver = () => {
+  mediaShareStartedByM3 = false;
+  globalThis.dispatchEvent(new Event(ZOOM_MEDIA_SHARE_STOPPED_EVENT));
+};
+
 const stopAutomatedMediaShare = async () => {
   if (mediaShareStarting !== null) await mediaShareStarting;
   if (!mediaShareStartedByM3) return true;
   const meeting = await getZoomMeetingState();
   // Already stopped in Zoom, or the meeting was left.
   if (meeting && !meeting.sharing) {
-    mediaShareStartedByM3 = false;
+    mediaShareOver();
     await setHostMicMutedForMedia(false);
     return true;
   }
   const stopped = await withZoomRun('zoom-run-media-sharing-stop', () =>
     stopSharingMediaInZoom(),
   );
-  if (stopped) mediaShareStartedByM3 = false;
+  if (stopped) mediaShareOver();
   // The media is finished whether or not the share stopped. Most often, the
   // media stopping unmuted it already (see followZoomHostMicWithMedia).
   await setHostMicMutedForMedia(false);
@@ -1693,10 +1707,18 @@ export const openZoomParticipantsWhileSharing = async () =>
  * on a double-click in the window: the helper sends one, without the
  * mouse, which Zoom 7.2.1 takes even under the media window; only should
  * Zoom ignore it does it really double-click there, putting the mouse back
- * at once.
+ * at once. With `quiet` (M³ putting it back unasked), never with the mouse,
+ * and with no "M³ is operating Zoom" screen.
  */
-export const putZoomSecondWindowFullScreen = (screen: ZoomScreenRect) =>
-  runCommand({ screen, type: 'second-window-full-screen' });
+export const putZoomSecondWindowFullScreen = (
+  screen: ZoomScreenRect,
+  { quiet = false } = {},
+) =>
+  runCommand({
+    ...(quiet ? { postedOnly: true } : {}),
+    screen,
+    type: 'second-window-full-screen',
+  });
 
 // --- Setup assistant -------------------------------------------------------
 

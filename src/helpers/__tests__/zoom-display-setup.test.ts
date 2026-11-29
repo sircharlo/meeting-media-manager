@@ -8,10 +8,12 @@ import {
   __testables,
   askZoomDisplaySetup,
   canPlaceZoomForDisplaySetup,
+  confirmZoomOnTv,
   finishZoomDisplaySetup,
   getDueZoomDisplaySetup,
   hasMeetingStarted,
   isMediaOnItsOwnScreen,
+  keepZoomSecondWindowOnTv,
   restoreMediaAfterZoomDisplaySetup,
   retryZoomDisplayPlacement,
   revealZoomForDisplaySetup,
@@ -329,5 +331,121 @@ describe('finishing', () => {
     expect(settings().zoomDisplaySetupHelp).toBe(false);
     expect(store.meeting).toBeNull();
     expect(store.tourActive).toBe(false);
+  });
+});
+
+describe('keepZoomSecondWindowOnTv', () => {
+  /**
+   * Today's setup, half an hour before the meeting: "Yes", then the media
+   * display hidden and (with the Zoom Meeting Manager) Zoom put on the TV,
+   * which the user confirms there.
+   */
+  const goThroughSetup = async () => {
+    vi.setSystemTime(at(30));
+    const due = getDueZoomDisplaySetup(at(30));
+    if (!due) throw new Error('the setup is not due');
+    askZoomDisplaySetup(due);
+    await reveal();
+    confirmZoomOnTv();
+    finishZoomDisplaySetup({ tour: false });
+    mocks.putZoomSecondWindowFullScreen.mockClear();
+  };
+
+  beforeEach(() => {
+    settings().zoomMeetingManagerEnable = true;
+  });
+
+  it('puts it back on the TV, quietly, as the media display hides', async () => {
+    await goThroughSetup();
+
+    await keepZoomSecondWindowOnTv('media-hidden');
+
+    expect(mocks.putZoomSecondWindowFullScreen).toHaveBeenCalledWith(TV, {
+      quiet: true,
+    });
+  });
+
+  // Zoom shows its meeting window again as sharing stops.
+  it('lets Zoom settle once a share stops', async () => {
+    await goThroughSetup();
+
+    const keeping = keepZoomSecondWindowOnTv('share-stopped');
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(mocks.putZoomSecondWindowFullScreen).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(1000);
+    await keeping;
+
+    expect(mocks.putZoomSecondWindowFullScreen).toHaveBeenCalledTimes(1);
+  });
+
+  it('looks once at a time', async () => {
+    await goThroughSetup();
+
+    const first = keepZoomSecondWindowOnTv('share-stopped');
+    await keepZoomSecondWindowOnTv('media-hidden');
+    await vi.advanceTimersByTimeAsync(2000);
+    await first;
+
+    expect(mocks.putZoomSecondWindowFullScreen).toHaveBeenCalledTimes(1);
+  });
+
+  it.each<[string, () => void]>([
+    // The user put it there by hand: M³ doesn't take over.
+    [
+      'placed by the user',
+      () => {
+        settings().zoomMeetingManagerEnable = false;
+      },
+    ],
+    [
+      'M³ could not put it full screen',
+      () => {
+        mocks.putZoomSecondWindowFullScreen.mockResolvedValue({
+          error: 'second-window-not-found',
+          ok: false,
+        });
+      },
+    ],
+  ])('leaves it alone when %s in the setup', async (_, during) => {
+    during();
+    await goThroughSetup();
+    settings().zoomMeetingManagerEnable = true;
+
+    await keepZoomSecondWindowOnTv('media-hidden');
+
+    expect(mocks.putZoomSecondWindowFullScreen).not.toHaveBeenCalled();
+  });
+
+  it.each<[string, () => void]>([
+    ['without a setup today', () => __testables.reset()],
+    [
+      'for another meeting',
+      () => {
+        mocks.getMeetingStartToday.mockReturnValue(
+          new Date(MEETING_START.getTime() + 7 * 24 * 60 * MINUTE),
+        );
+      },
+    ],
+    [
+      'for another congregation',
+      () => {
+        state.currentState.currentCongregation = 'cong-2';
+      },
+    ],
+    [
+      'with the automations paused',
+      () => {
+        state.zoomState.automationsPaused = true;
+      },
+    ],
+    // The setup itself hides the media display, and places Zoom itself.
+    ['while the setup is open', () => useZoomDisplaySetupStore().open('mw')],
+  ])('leaves it alone %s', async (_, change) => {
+    await goThroughSetup();
+    change();
+
+    await keepZoomSecondWindowOnTv('media-hidden');
+
+    expect(mocks.putZoomSecondWindowFullScreen).not.toHaveBeenCalled();
   });
 });
