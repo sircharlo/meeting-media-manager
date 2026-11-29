@@ -128,14 +128,24 @@ export const FEATURE_NUDGES: FeatureNudge[] = [
     getBody: () => 'feature-nudge-remote-view-body',
     icon: 'mmm-lectern',
     id: 'remote-view',
-    // For congregations with something worth seeing at the lectern: the
-    // timer, or Zoom's raised hands.
-    isEligible: ({ settings }) =>
-      !settings.remoteViewEnable &&
-      (settings.enableTimerDisplay ||
-        (settings.zoomMeetingManagerEnable &&
-          settings.zoomMeetingManagerHandAlert)),
+    // For every congregation, Zoom or not: the countdown to the meeting and
+    // the media window need nothing else.
+    isEligible: ({ settings }) => !settings.remoteViewEnable,
     title: 'feature-nudge-remote-view-title',
+  },
+  {
+    acceptLabel: 'feature-nudge-show-me',
+    action: { setting: 'zoomMeetingManagerHandAlert', type: 'settings' },
+    getBody: () => 'feature-nudge-remote-view-hands-body',
+    icon: 'mmm-groups',
+    id: 'remote-view-hands',
+    // The Zoom Meeting Manager without its raised-hand alert: the hands it
+    // would list at the lectern, on the remote view.
+    isEligible: ({ platform, settings }) =>
+      platform === 'win32' &&
+      settings.zoomMeetingManagerEnable &&
+      !settings.zoomMeetingManagerHandAlert,
+    title: 'feature-nudge-remote-view-hands-title',
   },
   {
     acceptLabel: 'feature-nudge-show-me',

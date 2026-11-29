@@ -7,11 +7,10 @@ import { defaultSettings } from 'src/constants/settings';
 import { useAttentionStore } from 'stores/attention';
 import { useCongregationSettingsStore } from 'stores/congregation-settings';
 import { useCurrentStateStore } from 'stores/current-state';
-import { useDialogStateStore } from 'stores/dialog-state';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createMemoryHistory, createRouter } from 'vue-router';
 
-import DialogRemoteViewPairing from '../DialogRemoteViewPairing.vue';
+import DialogRemoteViewPopup from '../DialogRemoteViewPopup.vue';
 
 // Today's meeting, as the tests set it.
 const meeting = vi.hoisted(() => ({
@@ -76,16 +75,25 @@ const mountScreen = async () => {
     ],
   });
   await router.push('/');
-  wrapper = mount(DialogRemoteViewPairing, {
+  // The island holds the popup's open state (v-model), as ActionIsland does.
+  wrapper = mount(DialogRemoteViewPopup, {
     attachTo: document.body,
     global: { plugins: [router] },
+    props: {
+      modelValue: false,
+      'onUpdate:modelValue': (value: boolean) => {
+        void wrapper?.setProps({ modelValue: value });
+      },
+    },
   });
   await flushPromises();
   return router;
 };
 
+// The island's v-model, as the popup last set it.
 const isShowing = () =>
-  useDialogStateStore().isDialogOpen('remote-view-pairing');
+  (wrapper?.props() as undefined | { modelValue?: boolean })?.modelValue ===
+  true;
 
 const text = () => document.body.textContent ?? '';
 
@@ -96,7 +104,6 @@ beforeEach(() => {
   Object.values(api).forEach((fn) => fn.mockClear());
   api.getRemoteViewDevices.mockResolvedValue([]);
   vi.stubGlobal('electronApi', { ...originalApi, ...api });
-  useDialogStateStore().closeAllDialogs();
   useAttentionStore().claims.clear();
   useAttentionStore().keptPlaces.clear();
   useAttentionStore().waiting.clear();
@@ -118,7 +125,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('DialogRemoteViewPairing', () => {
+describe('DialogRemoteViewPopup', () => {
   it('shows the code and the QR code before the meeting, and stops pairing when closed', async () => {
     await mountScreen();
 
@@ -127,13 +134,14 @@ describe('DialogRemoteViewPairing', () => {
     expect(text()).toContain('482 913');
     expect(text()).toContain(URL);
     expect(
-      document.querySelector('.remote-view-pairing__qr path'),
+      document.querySelector('.remote-view-popup__qr path'),
     ).not.toBeNull();
+    // It holds the screen while it's open (it's not a dialog).
+    expect(useAttentionStore().isClaimed('remote-view-popup')).toBe(true);
 
-    Array.from(document.querySelectorAll('button'))
-      .find((button) => button.textContent?.trim() === 'Close')
-      ?.click();
+    await wrapper?.setProps({ modelValue: false });
     await flushPromises();
+    expect(useAttentionStore().isClaimed('remote-view-popup')).toBe(false);
     await vi.waitFor(() => {
       expect(api.closeRemoteViewPairing).toHaveBeenCalled();
     });

@@ -4,7 +4,7 @@ import { installPinia } from 'app/test/vitest/mocks/pinia';
 import { defaultSettings } from 'src/constants/settings';
 import { useCongregationSettingsStore } from 'stores/congregation-settings';
 import { useCurrentStateStore } from 'stores/current-state';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { nextTick } from 'vue';
 
 import RemoteViewButton from '../RemoteViewButton.vue';
@@ -37,11 +37,11 @@ afterEach(() => {
 describe('RemoteViewButton', () => {
   it('is only on the island while the remote view is on', () => {
     configure(false);
-    wrapper = mount(RemoteViewButton);
+    wrapper = mount(RemoteViewButton, { props: { modelValue: false } });
     expect(wrapper.find('button').exists()).toBe(false);
   });
 
-  it('names the connected devices, and opens the pairing screen', async () => {
+  it('names the connected devices, and opens its popup', async () => {
     useCurrentStateStore().remoteViewDevices = [
       {
         agent: '',
@@ -52,20 +52,18 @@ describe('RemoteViewButton', () => {
         pairedAt: Date.now(),
       },
     ];
-    const opened = vi.fn();
-    globalThis.addEventListener('openRemoteViewPairing', opened);
-    wrapper = mount(RemoteViewButton);
+    wrapper = mount(RemoteViewButton, { props: { modelValue: false } });
     await nextTick();
 
     const button = wrapper.find('button');
     expect(button.attributes('aria-label')).toBe('Remote view: Lectern iPad');
     await button.trigger('click');
-    expect(opened).toHaveBeenCalledTimes(1);
-    globalThis.removeEventListener('openRemoteViewPairing', opened);
+    // Its popup opens, as the island's other buttons' do.
+    expect(wrapper.emitted('update:modelValue')).toEqual([[true]]);
   });
 
   it('says when no device is connected, or the network is missing', async () => {
-    wrapper = mount(RemoteViewButton);
+    wrapper = mount(RemoteViewButton, { props: { modelValue: false } });
     expect(wrapper.find('button').attributes('aria-label')).toBe(
       'Remote view: no device connected',
     );

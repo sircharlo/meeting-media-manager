@@ -505,7 +505,7 @@ The counsel always takes one minute. The meeting's schedule, the planned start t
 
 ### Timer Remote {#timer-remote}
 
-The timer remote is now the [remote view](#remote-view), with a section of its own in Settings: it no longer needs the meeting timer, and it can also show the countdown to the meeting and Zoom's raised hands. Profiles that had the timer remote on have the remote view on, showing the timer, on the same port. The tablet pairs once with a code (see [Pairing Devices](#remote-view-pairing)).
+The timer remote is now the [remote view](#remote-view), with a section of its own in Settings: besides the timer, it can show the countdown to the meeting and Zoom's raised hands. Profiles that had the timer remote on have the remote view on, showing the timer, on the same port. The tablet pairs once with a code (see [Pairing Devices](#remote-view-pairing)).
 
 ### Timer Display Formats {#timer-display-formats}
 
@@ -538,7 +538,7 @@ When turned on, M³ serves a read-only screen on your local network for a tablet
 What it shows has a setting of its own for each part:
 
 - **Show the meeting timer**: the part being timed, the time left and the overtime, during the meeting. It's only offered when the meeting timer is on.
-- **Show the countdown to the meeting**: before the meeting, a countdown to its start time, from the meeting schedule. It doesn't need the meeting timer. **Start the countdown this many minutes before** sets when it appears.
+- **Show the countdown to the meeting**: before the meeting, a countdown to its start time, from the meeting schedule. **Start the countdown this many minutes before** sets when it appears.
 - **Show raised hands from Zoom**: the Zoom participants whose hand is raised, in the order they raised them. It's only offered when the Zoom Meeting Manager's raised-hand alert is on (Windows).
 
 When there's nothing else to show, the screen shows the time of day. While it's open, it keeps the device's screen awake, so a tablet at the lectern doesn't lock or dim mid-part. Where the browser doesn't allow that on the page's plain-HTTP address, it plays a silent video to hold the screen on instead.
@@ -557,14 +557,14 @@ Shows the time in a large progress ring instead of the plain time: teal while th
 
 <!-- **Settings**: `remoteViewPairBeforeMeeting`, `remoteViewPair` -->
 
-A tablet or phone has to be paired once before it can see the remote view; until then it only sees a screen asking for a code. **Pair a device** (also on the action island's remote view button) shows a QR code, the address to open, and a 6-digit code:
+A tablet or phone has to be paired once before it can see the remote view; until then it only sees a screen asking for a code. The remote view button on the action island (or **Pair a device** here) opens the remote view's popup, with a QR code, the address to open, and a 6-digit code:
 
 - Scan the QR code with the device's camera, and it's paired right away.
 - Or open the address in the device's browser and type the code. The code changes every minute, and the previous one keeps working for another minute.
 
-Codes only work while that window is open in M³. After 5 wrong codes in a minute, a device has to wait a minute, and M³ warns you if someone keeps trying. A paired device is remembered on this computer, and connects by itself next time. The same window lists the paired devices, which are connected now, and lets you rename them or forget one, which disconnects it at once. A device that hasn't connected for 90 days is forgotten.
+Codes only work while that popup is open in M³. After 5 wrong codes in a minute, a device has to wait a minute, and M³ warns you if someone keeps trying. A paired device is remembered on this computer, and connects by itself next time. The same popup lists the paired devices, which are connected now, and lets you rename them or forget one, which disconnects it at once. A device that hasn't connected for 90 days is forgotten.
 
-With **Show the pairing screen before each meeting** on, M³ shows this window by itself on meeting days, after the Zoom steps and the song check, unless a paired device has already connected that day.
+With **Show the pairing screen before each meeting** on, M³ opens this popup by itself on meeting days, after the Zoom steps and the song check, unless a paired device has already connected that day.
 
 On an iPad or iPhone, a remote view added to the Home Screen keeps its own data apart from Safari: pair it from there, by typing the code.
 

@@ -65,6 +65,9 @@ const mountNudge = async ({
     [CONGREGATION_ID]: {
       ...defaultSettings,
       congregationNameModified: false,
+      // On, so the remote view's suggestion (for every profile without it)
+      // leaves the OBS one to these tests.
+      remoteViewEnable: true,
       ...settings,
     },
   };

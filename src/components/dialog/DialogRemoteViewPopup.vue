@@ -1,84 +1,83 @@
 <template>
-  <!-- Connecting a tablet or phone to the remote view: the QR code, the
-       address and the code (see src-electron/main/remote-view-pairing.ts),
-       and the devices already paired. Opened from the action island, the
-       settings, and by itself before meetings (see wantsTurn). -->
-  <BaseDialog v-model="shown" dialog-id="remote-view-pairing" @hide="onHide">
-    <q-card class="round-card remote-view-pairing">
-      <q-card-section class="row items-start no-wrap q-pb-sm">
-        <div class="icon-chip text-primary q-mr-md">
-          <q-icon name="mmm-lectern" />
-        </div>
-        <div class="col">
-          <div class="text-h6">{{ t('remote-view-pair-title') }}</div>
-          <p class="text-dark-grey q-mb-none">
-            {{ t('remote-view-pair-intro') }}
-          </p>
-        </div>
-        <q-btn
-          :aria-label="t('close')"
-          dense
-          flat
-          icon="mmm-clear"
-          round
-          size="sm"
-          @click="shown = false"
-        />
-      </q-card-section>
-
-      <q-card-section v-if="guessing" class="q-pt-none">
-        <NoticeBanner dense icon="mmm-warning" type="warning">
-          <div class="text-caption">
-            {{
-              t('remote-view-pair-guessing', {
-                address: guessing.address,
-                count: guessing.failures,
-              })
-            }}
-          </div>
-          <template #action>
-            <q-btn
-              dense
-              flat
-              :label="t('remote-view-pair-stop')"
-              no-caps
-              @click="shown = false"
-            />
-          </template>
-        </NoticeBanner>
-      </q-card-section>
-
-      <q-card-section
-        v-if="qr && pairing.open"
-        class="row q-col-gutter-lg items-center"
+  <!-- The remote view's popup on the action island: connecting a tablet or
+       phone (the QR code, the address and the code, see
+       src-electron/main/remote-view-pairing.ts) and the devices already
+       paired. Opened from its island button, from Settings, and by itself
+       before meetings (see wantsTurn). -->
+  <ActionPopup
+    v-model="open"
+    :status-color="statusColor"
+    status-icon="mmm-lectern"
+    :status-text="statusText"
+    :title="t('remote-view-popup-title')"
+  >
+    <template #banners>
+      <NoticeBanner
+        v-if="guessing"
+        class="action-popup__banner"
+        dense
+        icon="mmm-warning"
+        type="warning"
       >
-        <div class="col-auto column items-center">
-          <div class="remote-view-pairing__qr">
-            <svg
-              aria-hidden="true"
-              shape-rendering="crispEdges"
-              :viewBox="`0 0 ${qr.size} ${qr.size}`"
-            >
-              <path :d="qr.path" />
-            </svg>
-          </div>
-          <div class="text-caption text-dark-grey q-mt-xs">
-            {{ t('remote-view-pair-scan') }}
-          </div>
+        <div class="text-caption">
+          {{
+            t('remote-view-pair-guessing', {
+              address: guessing.address,
+              count: guessing.failures,
+            })
+          }}
+        </div>
+        <template #action>
+          <q-btn
+            dense
+            flat
+            :label="t('remote-view-pair-stop')"
+            no-caps
+            @click="open = false"
+          />
+        </template>
+      </NoticeBanner>
+      <NoticeBanner
+        v-if="!qr"
+        class="action-popup__banner"
+        dense
+        icon="mmm-warning"
+        type="warning"
+      >
+        <div class="text-caption">{{ t('remote-view-pair-unavailable') }}</div>
+      </NoticeBanner>
+    </template>
+
+    <template v-if="qr && pairing.open">
+      <p class="card-section-title text-dark-grey q-px-md q-pt-sm q-mb-xs">
+        {{ t('remote-view-pair-title') }}
+      </p>
+      <div class="text-caption text-dark-grey q-px-md">
+        {{ t('remote-view-pair-intro') }}
+      </div>
+      <div class="row no-wrap items-center q-px-md q-py-sm">
+        <div class="remote-view-popup__qr q-mr-md">
+          <svg
+            aria-hidden="true"
+            shape-rendering="crispEdges"
+            :viewBox="`0 0 ${qr.size} ${qr.size}`"
+          >
+            <path :d="qr.path" />
+          </svg>
         </div>
         <div class="col">
-          <div class="text-overline text-dark-grey">
+          <div class="text-caption text-dark-grey">
             {{ t('remote-view-pair-address') }}
           </div>
-          <code class="remote-view-pairing__url">{{ primaryUrl }}</code>
-          <div class="text-overline text-dark-grey q-mt-md">
+          <code class="remote-view-popup__url">{{ primaryUrl }}</code>
+          <div class="text-caption text-dark-grey q-mt-sm">
             {{ t('remote-view-pair-code') }}
           </div>
-          <div class="remote-view-pairing__code" data-testid="pairing-code">
+          <div class="remote-view-popup__code" data-testid="pairing-code">
             {{ spacedCode }}
           </div>
           <q-linear-progress
-            class="q-mt-sm remote-view-pairing__progress"
+            class="q-mt-xs"
             color="primary"
             rounded
             size="4px"
@@ -88,144 +87,135 @@
             {{ t('remote-view-pair-code-hint', { seconds: secondsLeft }) }}
           </div>
         </div>
-      </q-card-section>
+      </div>
+      <q-separator class="bg-accent-200 q-my-sm" />
+    </template>
 
-      <q-card-section v-else class="q-pt-none">
-        <NoticeBanner dense icon="mmm-warning" type="warning">
-          <div class="text-caption">
-            {{ t('remote-view-pair-unavailable') }}
-          </div>
-        </NoticeBanner>
-      </q-card-section>
-
-      <q-expansion-item
-        dense
-        header-class="text-dark-grey"
-        :label="t('remote-view-pair-other-addresses')"
+    <p class="card-section-title text-dark-grey q-px-md q-pt-sm q-mb-xs">
+      {{ t('remote-view-devices') }}
+    </p>
+    <div v-if="!devices.length" class="text-dark-grey q-px-md q-pb-sm">
+      {{ t('remote-view-devices-none') }}
+    </div>
+    <q-list v-else class="q-px-sm" dense>
+      <q-item
+        v-for="device in devices"
+        :key="device.id"
+        class="remote-view-popup__device"
+        :class="{
+          'remote-view-popup__device--new': device.id === justPairedId,
+        }"
       >
-        <RemoteViewAddresses class="q-px-md q-pb-sm" />
-      </q-expansion-item>
-
-      <q-separator />
-
-      <q-card-section>
-        <div class="text-overline text-dark-grey">
-          {{ t('remote-view-devices') }}
-        </div>
-        <div v-if="!devices.length" class="text-dark-grey">
-          {{ t('remote-view-devices-none') }}
-        </div>
-        <q-list v-else dense>
-          <q-item
-            v-for="device in devices"
-            :key="device.id"
-            class="remote-view-pairing__device"
-            :class="{
-              'remote-view-pairing__device--new': device.id === justPairedId,
-            }"
-          >
-            <q-item-section avatar>
-              <q-icon
-                :color="device.connected ? 'positive' : undefined"
-                name="mmm-lectern"
-              />
-            </q-item-section>
-            <q-item-section>
-              <q-item-label v-if="device.id === renamingId">
-                <q-input
-                  v-model="renameValue"
-                  autofocus
-                  dense
-                  :maxlength="60"
-                  outlined
-                  @blur="saveRename(device)"
-                  @keyup.enter="saveRename(device)"
-                  @keyup.esc="renamingId = null"
-                />
-              </q-item-label>
-              <q-item-label v-else>{{ device.name }}</q-item-label>
-              <q-item-label caption>{{ describeStatus(device) }}</q-item-label>
-            </q-item-section>
-            <q-item-section side>
-              <div class="row no-wrap items-center">
-                <q-btn
-                  :aria-label="t('remote-view-device-rename')"
-                  dense
-                  flat
-                  icon="mmm-edit"
-                  round
-                  size="sm"
-                  @click="startRename(device)"
-                >
-                  <q-tooltip :delay="500">
-                    {{ t('remote-view-device-rename') }}
-                  </q-tooltip>
-                </q-btn>
-                <q-btn
-                  v-if="confirmingId === device.id"
-                  color="negative"
-                  dense
-                  flat
-                  :label="t('remote-view-device-forget-confirm')"
-                  no-caps
-                  size="sm"
-                  @click="forget(device)"
-                />
-                <q-btn
-                  v-else
-                  :aria-label="t('remote-view-device-forget')"
-                  dense
-                  flat
-                  icon="mmm-delete"
-                  round
-                  size="sm"
-                  @click="confirmingId = device.id"
-                >
-                  <q-tooltip :delay="500">
-                    {{ t('remote-view-device-forget') }}
-                  </q-tooltip>
-                </q-btn>
-              </div>
-            </q-item-section>
-          </q-item>
-        </q-list>
-        <div
-          v-if="pairing.open"
-          class="row items-center no-wrap q-gutter-x-sm text-dark-grey q-mt-sm"
-        >
-          <LiquidSpinner size="16px" />
-          <span>{{ t('remote-view-pair-waiting') }}</span>
-        </div>
-      </q-card-section>
-
-      <q-card-actions align="between" class="q-px-md q-pb-md">
-        <q-checkbox
-          v-if="currentSettings"
-          v-model="currentSettings.remoteViewPairBeforeMeeting"
-          dense
-          :label="t('remote-view-pair-before-meeting')"
-        />
-        <div class="row no-wrap q-gutter-x-sm">
-          <q-btn flat :label="t('settings')" no-caps @click="openSettings" />
-          <q-btn
-            color="primary"
-            :label="t('close')"
-            no-caps
-            unelevated
-            @click="shown = false"
+        <q-item-section avatar>
+          <q-icon
+            :color="device.connected ? 'positive' : undefined"
+            name="mmm-lectern"
           />
-        </div>
-      </q-card-actions>
-    </q-card>
-  </BaseDialog>
+        </q-item-section>
+        <q-item-section>
+          <q-item-label v-if="device.id === renamingId">
+            <q-input
+              v-model="renameValue"
+              autofocus
+              dense
+              :maxlength="60"
+              outlined
+              @blur="saveRename(device)"
+              @keyup.enter="saveRename(device)"
+              @keyup.esc="renamingId = null"
+            />
+          </q-item-label>
+          <q-item-label v-else>{{ device.name }}</q-item-label>
+          <q-item-label caption>{{ describeStatus(device) }}</q-item-label>
+        </q-item-section>
+        <q-item-section side>
+          <div class="row no-wrap items-center">
+            <q-btn
+              :aria-label="t('remote-view-device-rename')"
+              dense
+              flat
+              icon="mmm-edit"
+              round
+              size="sm"
+              @click="startRename(device)"
+            >
+              <q-tooltip :delay="500">
+                {{ t('remote-view-device-rename') }}
+              </q-tooltip>
+            </q-btn>
+            <q-btn
+              v-if="confirmingId === device.id"
+              color="negative"
+              dense
+              flat
+              :label="t('remote-view-device-forget-confirm')"
+              no-caps
+              size="sm"
+              @click="forget(device)"
+            />
+            <q-btn
+              v-else
+              :aria-label="t('remote-view-device-forget')"
+              dense
+              flat
+              icon="mmm-delete"
+              round
+              size="sm"
+              @click="confirmingId = device.id"
+            >
+              <q-tooltip :delay="500">
+                {{ t('remote-view-device-forget') }}
+              </q-tooltip>
+            </q-btn>
+          </div>
+        </q-item-section>
+      </q-item>
+    </q-list>
+    <div
+      v-if="pairing.open"
+      class="row items-center no-wrap q-gutter-x-sm text-dark-grey q-px-md q-pb-sm"
+    >
+      <LiquidSpinner size="16px" />
+      <span class="text-caption">{{ t('remote-view-pair-waiting') }}</span>
+    </div>
+
+    <q-expansion-item
+      dense
+      dense-toggle
+      header-class="text-dark-grey"
+      :label="t('remote-view-pair-other-addresses')"
+    >
+      <RemoteViewAddresses class="q-px-md q-pb-sm" />
+    </q-expansion-item>
+
+    <template #footer>
+      <q-checkbox
+        v-if="currentSettings"
+        v-model="currentSettings.remoteViewPairBeforeMeeting"
+        dense
+        :label="t('remote-view-pair-before-meeting')"
+      />
+      <div class="action-popup__footer-row">
+        <q-btn
+          class="col"
+          color="primary"
+          icon="mmm-settings"
+          :label="t('remote-view-popup-settings')"
+          no-caps
+          outline
+          @click="openSettings"
+        />
+      </div>
+    </template>
+  </ActionPopup>
 </template>
 
 <script setup lang="ts">
 import type { RemoteViewDevice, RemoteViewPairingState } from 'src/types';
 
 import { useEventListener, useIntervalFn, useNow } from '@vueuse/core';
-import BaseDialog from 'components/dialog/BaseDialog.vue';
 import RemoteViewAddresses from 'components/media/RemoteViewAddresses.vue';
+import ActionPopup from 'components/ui/ActionPopup.vue';
 import LiquidSpinner from 'components/ui/LiquidSpinner.vue';
 import NoticeBanner from 'components/ui/NoticeBanner.vue';
 import { storeToRefs } from 'pinia';
@@ -249,7 +239,11 @@ import { useRouter } from 'vue-router';
 // Its turn to show before meetings, in the attention store: after the Zoom
 // steps and the song check, as part of the same A/V setup.
 const SCREEN_REQUEST = 'remote-view-pairing';
+// While it's open, what opens on its own waits (it's not a dialog).
+const SCREEN_CLAIM = 'remote-view-popup';
 const CODE_PERIOD_S = 60;
+
+const open = defineModel<boolean>({ default: false });
 
 const { locale, t } = useI18n();
 const router = useRouter();
@@ -258,7 +252,6 @@ const currentState = useCurrentStateStore();
 const { currentCongregation, currentSettings, mediaPlaying, remoteViewUrls } =
   storeToRefs(currentState);
 
-const shown = ref(false);
 const pairing = ref<RemoteViewPairingState>({ open: false });
 const pairingUrls = ref<string[]>([]);
 const guessing = ref<null | { address: string; failures: number }>(null);
@@ -268,6 +261,9 @@ const renameValue = ref('');
 const confirmingId = ref<null | string>(null);
 
 const devices = computed(() => currentState.remoteViewDevices);
+const connectedNames = computed(() =>
+  devices.value.filter((d) => d.connected).map((d) => d.name),
+);
 // Whether the devices came in from the main process yet: until then, it
 // can't tell whether one already connected today.
 const devicesKnown = ref(false);
@@ -284,6 +280,19 @@ const { pause: pauseClock, resume: resumeClock } = useIntervalFn(
 const primaryUrl = computed(
   () => pairingUrls.value[0] ?? remoteViewUrls.value[0] ?? '',
 );
+
+const statusText = computed(() => {
+  if (!remoteViewUrls.value.length) return t('remote-view-status-unavailable');
+  if (!connectedNames.value.length) return t('remote-view-status-none');
+  return t('remote-view-status-connected', {
+    names: connectedNames.value.join(', '),
+  });
+});
+
+const statusColor = computed(() => {
+  if (!remoteViewUrls.value.length) return 'warning';
+  return connectedNames.value.length ? 'positive' : undefined;
+});
 
 const spacedCode = computed(() =>
   pairing.value.open
@@ -353,13 +362,16 @@ const startPairing = async () => {
   }
 };
 
-const show = () => {
-  if (shown.value) return;
+const onOpened = () => {
   attention.withdraw(SCREEN_REQUEST);
-  shown.value = true;
+  attention.claim(SCREEN_CLAIM);
+  resumeClock();
+  void startPairing();
+  void refreshDevices();
 };
 
-const onHide = () => {
+const onClosed = () => {
+  attention.release(SCREEN_CLAIM);
   pauseClock();
   globalThis.electronApi.closeRemoteViewPairing();
   pairing.value = { open: false };
@@ -397,7 +409,7 @@ const forget = async (device: RemoteViewDevice) => {
 };
 
 const openSettings = () => {
-  shown.value = false;
+  open.value = false;
   void router.push('/settings/remoteViewEnable');
 };
 
@@ -440,11 +452,9 @@ const wantsTurn = computed(
 
 let stopEvents: (() => void) | undefined;
 
-watch(shown, (isShown) => {
-  if (!isShown) return;
-  resumeClock();
-  void startPairing();
-  void refreshDevices();
+watch(open, (isOpen) => {
+  if (isOpen) onOpened();
+  else onClosed();
 });
 
 onMounted(() => {
@@ -464,6 +474,8 @@ onMounted(() => {
         message: t('remote-view-device-paired', { name: event.device.name }),
         type: 'positive',
       });
+    } else if (event.type === 'mirror') {
+      currentState.setRemoteViewMirrorViewers(event.viewers);
     }
   });
 });
@@ -486,7 +498,7 @@ watch(
 watch(
   wantsTurn,
   (wants) => {
-    if (shown.value) return;
+    if (open.value) return;
     if (!wants) {
       attention.withdraw(SCREEN_REQUEST);
       return;
@@ -495,7 +507,7 @@ watch(
       open: () => {
         if (!wantsTurn.value) return false;
         askedDays.value.add(dayKey.value);
-        show();
+        open.value = true;
       },
       priority: SCREEN_PRIORITY.remoteViewPairing,
     });
@@ -503,61 +515,53 @@ watch(
   { immediate: true },
 );
 
-// Opened from the action island and the settings.
+// Opened from Settings and the feature suggestion.
 useEventListener(globalThis, 'openRemoteViewPairing', () => {
-  show();
+  open.value = true;
 });
 
 onBeforeUnmount(() => {
   stopEvents?.();
   attention.withdraw(SCREEN_REQUEST);
-  if (shown.value) globalThis.electronApi.closeRemoteViewPairing();
+  if (open.value) onClosed();
 });
 </script>
 
 <style scoped>
-.remote-view-pairing {
-  max-width: 640px;
-  width: 100%;
-}
-
-.remote-view-pairing__qr {
+.remote-view-popup__qr {
   background: #fff;
-  border-radius: 12px;
-  padding: 8px;
-  width: 196px;
+  border-radius: 10px;
+  flex: none;
+  padding: 6px;
+  width: 148px;
 }
 
-.remote-view-pairing__qr svg {
+.remote-view-popup__qr svg {
   display: block;
   fill: #000;
   height: auto;
   width: 100%;
 }
 
-.remote-view-pairing__url {
-  font-size: 1.05rem;
+.remote-view-popup__url {
+  font-size: 0.95rem;
   word-break: break-all;
 }
 
-.remote-view-pairing__code {
+.remote-view-popup__code {
   font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: 2.6rem;
+  font-size: 2rem;
   font-variant-numeric: tabular-nums;
   font-weight: 800;
   letter-spacing: 0.06em;
   line-height: 1.1;
 }
 
-.remote-view-pairing__progress {
-  max-width: 280px;
-}
-
-.remote-view-pairing__device {
+.remote-view-popup__device {
   border-radius: 8px;
 }
 
-.remote-view-pairing__device--new {
+.remote-view-popup__device--new {
   background: rgba(48, 209, 88, 0.1);
 }
 </style>

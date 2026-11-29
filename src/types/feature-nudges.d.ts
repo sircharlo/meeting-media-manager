@@ -42,6 +42,7 @@ export type FeatureNudgeId =
   | 'meeting-timer'
   | 'obs'
   | 'remote-view'
+  | 'remote-view-hands'
   | 'schedule-sync'
   | 'settings-pin'
   | 'shared-folder'

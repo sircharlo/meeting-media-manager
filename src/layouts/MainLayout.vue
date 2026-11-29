@@ -26,7 +26,6 @@
     <DialogFeatureNudge />
     <DialogMissingDates />
     <DialogMeetingSongCheck />
-    <DialogRemoteViewPairing />
     <DialogMusicStartConfirm />
     <DialogTimerPartCounts v-if="currentSettings?.enableTimerDisplay" />
     <MediaConversionConfirm />
@@ -43,7 +42,8 @@
     <q-footer
       v-if="
         currentSettings?.enableMediaDisplayButton ||
-        currentSettings?.enableMusicButton
+        currentSettings?.enableMusicButton ||
+        isRemoteViewOn(currentSettings)
       "
       class="q-pb-sm action-island-container"
       :style="
@@ -118,7 +118,6 @@ import DialogFeatureNudge from 'components/dialog/DialogFeatureNudge.vue';
 import DialogMeetingSongCheck from 'components/dialog/DialogMeetingSongCheck.vue';
 import DialogMissingDates from 'components/dialog/DialogMissingDates.vue';
 import DialogMusicStartConfirm from 'components/dialog/DialogMusicStartConfirm.vue';
-import DialogRemoteViewPairing from 'components/dialog/DialogRemoteViewPairing.vue';
 import DialogTimerPartCounts from 'components/dialog/DialogTimerPartCounts.vue';
 import DialogZoomAutomationOverlay from 'components/dialog/DialogZoomAutomationOverlay.vue';
 import DialogZoomCheckPrompt from 'components/dialog/DialogZoomCheckPrompt.vue';
@@ -188,6 +187,7 @@ import {
   notifyYeartextPreviewFailed,
 } from 'src/helpers/notifications';
 import { syncRemoteView } from 'src/helpers/remote-view';
+import { isRemoteViewOn } from 'src/helpers/remote-view-data';
 import { remindToConnectSnapInterfaces } from 'src/helpers/snap-connections';
 import { createWatchFolderEventQueue } from 'src/helpers/watch-folder-event-queue';
 import { takeYeartextPreviewOffer } from 'src/helpers/yeartext-preview';

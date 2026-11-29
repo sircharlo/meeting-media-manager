@@ -189,6 +189,7 @@ describe('FEATURE_NUDGES', () => {
       'meeting-timer',
       'timer-counsel',
       'remote-view',
+      'remote-view-hands',
       'songbook-videos',
       'auto-start',
       'obs',
@@ -196,25 +197,30 @@ describe('FEATURE_NUDGES', () => {
     ]);
   });
 
-  it('suggests the remote view where the timer or Zoom hands are used', () => {
+  it('suggests the remote view to every profile without it, Zoom or not', () => {
+    expect(eligible('remote-view')).toBe(true);
     expect(eligible('remote-view', {}, { enableTimerDisplay: true })).toBe(
+      true,
+    );
+    expect(eligible('remote-view', {}, { remoteViewEnable: true })).toBe(false);
+  });
+
+  it("suggests Zoom's raised-hand alert, for the remote view, to Zoom Meeting Manager users", () => {
+    const zoom = { zoomMeetingManagerEnable: true };
+    expect(eligible('remote-view-hands', { platform: 'win32' }, zoom)).toBe(
       true,
     );
     expect(
       eligible(
-        'remote-view',
-        {},
-        { zoomMeetingManagerEnable: true, zoomMeetingManagerHandAlert: true },
-      ),
-    ).toBe(true);
-    expect(eligible('remote-view')).toBe(false);
-    expect(
-      eligible(
-        'remote-view',
-        {},
-        { enableTimerDisplay: true, remoteViewEnable: true },
+        'remote-view-hands',
+        { platform: 'win32' },
+        { ...zoom, zoomMeetingManagerHandAlert: true },
       ),
     ).toBe(false);
+    expect(eligible('remote-view-hands', { platform: 'darwin' }, zoom)).toBe(
+      false,
+    );
+    expect(eligible('remote-view-hands', { platform: 'win32' })).toBe(false);
   });
 
   it('has a title and a plain-language body for each suggestion', () => {

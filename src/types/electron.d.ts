@@ -857,7 +857,9 @@ export type RemoteViewEvent =
   | { address: string; failures: number; type: 'guessing' }
   | { device: RemoteViewDevice; type: 'paired' }
   | { devices: RemoteViewDevice[]; type: 'devices' }
-  | { state: RemoteViewPairingState; type: 'pairing' };
+  /** How many paired devices show the media window's copy (see remote-view-mirror). */
+  | { state: RemoteViewPairingState; type: 'pairing' }
+  | { type: 'mirror'; viewers: number };
 
 /** The pairing state when M3 opens its pairing screen, with the addresses. */
 export type RemoteViewPairingOpened = RemoteViewPairingState & {
