@@ -4,7 +4,7 @@
 
 Para a lista completa de alterações entre versões, consulte o ficheiro CHANGELOG.md no GitHub.
 
-## UPCOMING VERSION
+## v26.11.6
 
 ### ✨ Novas Funcionalidades
 
