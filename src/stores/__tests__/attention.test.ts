@@ -6,7 +6,7 @@ import { SCREEN_PRIORITY, useAttentionStore } from 'stores/attention';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useDialogStateStore } from 'stores/dialog-state';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { defineComponent, h, nextTick, ref } from 'vue';
+import { defineComponent, h, nextTick, ref, watch } from 'vue';
 
 let pinia: ReturnType<typeof createTestingPinia>;
 
@@ -49,21 +49,27 @@ describe('attention store', () => {
   });
 });
 
-describe('useScreenClaim', () => {
-  const mountClaimer = (
-    active: ReturnType<typeof ref<boolean>>,
-    options: { takeover?: boolean } = {},
-  ) =>
-    mount(
-      defineComponent({
-        setup() {
-          useScreenClaim('some-tour', () => !!active.value, options);
-          return () => h('div');
-        },
-      }),
-      { global: { plugins: [pinia] } },
-    );
+/** Mounts a component that runs `setup`. */
+const mountWith = (setup: () => void) =>
+  mount(
+    defineComponent({
+      setup() {
+        setup();
+        return () => h('div');
+      },
+    }),
+    { global: { plugins: [pinia] } },
+  );
 
+const mountClaimer = (
+  active: ReturnType<typeof ref<boolean>>,
+  options: { takeover?: boolean } = {},
+) =>
+  mountWith(() => {
+    useScreenClaim('some-tour', () => !!active.value, options);
+  });
+
+describe('useScreenClaim', () => {
   it('claims the screen while active, and releases it when not', async () => {
     const active = ref(false);
     const wrapper = mountClaimer(active);
@@ -175,6 +181,46 @@ describe('attention queue', () => {
     // By Vue's next update, what it opened shows or it never will.
     await flushPromises();
     expect(opened).toEqual(['feature-tip']);
+  });
+
+  // One screen hands over to the next in the same update (the Zoom display
+  // setup to its tour): the first closes as its component updates, and the
+  // next claims the screen as another component does, later in that update.
+  it('waits through a handover within one update', async () => {
+    const attention = useAttentionStore();
+    const opened: string[] = [];
+    const dialogOpen = ref(true);
+    // A dialog that registers as its component updates, like BaseDialog,
+    // and a tour whose component updates after it.
+    const dialog = mountWith(() => {
+      const dialogs = useDialogStateStore();
+      watch(
+        dialogOpen,
+        (open) => {
+          if (open) dialogs.openDialog('some-dialog', 'BaseDialog');
+          else dialogs.closeDialog('some-dialog');
+        },
+        { immediate: true },
+      );
+    });
+    const tourActive = ref(false);
+    const tour = mountClaimer(tourActive);
+    attention.request('feature-tip', {
+      open: opener('feature-tip', opened),
+      priority: SCREEN_PRIORITY.featureTip,
+    });
+
+    dialogOpen.value = false;
+    tourActive.value = true;
+    await flushPromises();
+    expect(opened).toEqual([]);
+    expect(attention.isClaimed('some-tour')).toBe(true);
+
+    tourActive.value = false;
+    await flushPromises();
+    expect(opened).toEqual(['feature-tip']);
+    dialog.unmount();
+    tour.unmount();
   });
 
   it('makes what comes after a kept place wait for it, and lets it go once released', async () => {

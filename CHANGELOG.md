@@ -4,6 +4,12 @@
 
 For translations of the most important changes, see the [`./release-notes/`](./release-notes/) directory.
 
+## UPCOMING VERSION
+
+### 🐞 Bug Fixes
+
+- 🐞 **One Thing at a Time**: After the question about Zoom on the TV, the song check, feature suggestions and the other screens M³ opens on its own no longer open under the tour of the buttons that show Zoom on the TV. They now wait until the tour, and the screen that says everything's ready, are over.
+
 ## v26.11.6
 
 ### ✨ New Features
