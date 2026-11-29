@@ -540,10 +540,21 @@ What it shows has a setting of its own for each part:
 - **Show the meeting timer**: the part being timed, the time left and the overtime, during the meeting. It's only offered when the meeting timer is on.
 - **Show the countdown to the meeting**: before the meeting, a countdown to its start time, from the meeting schedule. **Start the countdown this many minutes before** sets when it appears.
 - **Show raised hands from Zoom**: the Zoom participants whose hand is raised, in the order they raised them. It's only offered when the Zoom Meeting Manager's raised-hand alert is on (Windows).
+- **Show the media window** (beta): the pictures and videos the media window shows (see [Media Window](#remote-view-media)).
 
 When there's nothing else to show, the screen shows the time of day. While it's open, it keeps the device's screen awake, so a tablet at the lectern doesn't lock or dim mid-part. Where the browser doesn't allow that on the page's plain-HTTP address, it plays a silent video to hold the screen on instead.
 
 **Default**: `false`; when on, the timer, the countdown (from 10 minutes before) and the raised hands are shown.
+
+### Media Window (Beta) {#remote-view-media}
+
+<!-- **Settings**: `remoteViewShowMedia` -->
+
+Shows the picture or video the media window shows, so the speaker sees what the congregation sees, with the time left in a video. For a song, it shows its title and the time left. The timer moves to a card beside it, with the raised hands under it, and on a phone held upright, everything is stacked. When nothing else is shown, the media takes the whole screen.
+
+The device plays the file itself, muted, so this computer does no extra work: a picture follows M³ as it's zoomed and moved, and a video starts once it really plays in the media window, then follows M³'s position and speed, brought back in step whenever it's more than half a second off. M³ only tells the device when something changes (play, pause, stop, speed, a jump to another point) and checks the video's position every 5 seconds. A website being shown isn't. Each file is only reachable by paired devices, at an address made for it that stops working once it's no longer shown. A device that can't play a video's format shows its title and time left instead.
+
+**Default**: `false`.
 
 ### Focus Layout {#remote-view-focus-layout}
 

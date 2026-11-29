@@ -65,7 +65,7 @@ If you use them, M³ also works with these, on your computer or your local netwo
 
 - **Zoom:** M³ controls the Zoom app on your computer. It doesn't send anything to Zoom's servers itself.
 - **OBS Studio:** M³ connects to OBS Studio on your computer or local network.
-- **The remote view:** M³ runs a small web server on your local network, so a tablet or phone you paired with it can show the meeting timer, the countdown to the meeting and Zoom's raised hands. Paired devices are remembered on your computer only.
+- **The remote view:** M³ runs a small web server on your local network, so a tablet or phone you paired with it can show the meeting timer, the countdown to the meeting, Zoom's raised hands and, if you turn it on, the picture or video the media window shows (only that file, only to paired devices, while it's shown). Paired devices are remembered on your computer only.
 
 When you display the official website of Jehovah's Witnesses in M³'s website window, it works as it does in a web browser.
 

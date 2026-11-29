@@ -339,6 +339,8 @@ export interface SettingsValues {
   remoteViewPort: null | string;
   remoteViewShowCountdown: boolean;
   remoteViewShowHands: boolean;
+  /** The pictures and videos the media window shows, on the remote view (beta). */
+  remoteViewShowMedia: boolean;
   remoteViewShowTimer: boolean;
   resetFeatureSuggestions: null;
   reSyncMeetingScheduleButton: boolean;

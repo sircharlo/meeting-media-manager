@@ -137,8 +137,6 @@ interface Store {
   pinyinActive: boolean;
   /** The devices paired with the remote view, and which are connected. */
   remoteViewDevices: RemoteViewDevice[];
-  /** How many paired devices show the media window's copy right now. */
-  remoteViewMirrorViewers: number;
   /** Where the remote view can be opened, best first, while it's served. */
   remoteViewUrls: string[];
   selectedDate: string;
@@ -414,9 +412,6 @@ export const useCurrentStateStore = defineStore('current-state', {
     },
     setRemoteViewDevices(devices: RemoteViewDevice[]) {
       this.remoteViewDevices = devices;
-    },
-    setRemoteViewMirrorViewers(viewers: number) {
-      this.remoteViewMirrorViewers = viewers;
     },
     setRemoteViewUrls(urls: string[]) {
       this.remoteViewUrls = urls;
@@ -765,7 +760,6 @@ export const useCurrentStateStore = defineStore('current-state', {
       pendingSectionImports: [],
       pinyinActive: false,
       remoteViewDevices: [],
-      remoteViewMirrorViewers: 0,
       remoteViewUrls: [],
       selectedDate: formatDate(new Date(), 'YYYY/MM/DD'),
       settingsPinFailedAttempts: {},

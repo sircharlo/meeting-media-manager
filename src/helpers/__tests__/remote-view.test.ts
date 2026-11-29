@@ -10,7 +10,7 @@ import {
   syncRemoteView,
 } from '../remote-view';
 
-const { createTemporaryNotification, electronApi, updateTimerWindow } =
+const { createTemporaryNotification, electronApi, updateRemoteView } =
   vi.hoisted(() => ({
     createTemporaryNotification: vi.fn(),
     electronApi: {
@@ -18,7 +18,7 @@ const { createTemporaryNotification, electronApi, updateTimerWindow } =
       startRemoteView: vi.fn(),
       stopRemoteView: vi.fn(),
     },
-    updateTimerWindow: vi.fn(),
+    updateRemoteView: vi.fn(),
   }));
 
 vi.mock('boot/i18n', () => ({
@@ -34,7 +34,7 @@ vi.mock('boot/i18n', () => ({
 }));
 vi.mock('src/helpers/notifications', () => ({ createTemporaryNotification }));
 vi.mock('src/composables/useTimer', () => ({
-  default: () => ({ updateTimerWindow }),
+  default: () => ({ updateRemoteView }),
 }));
 
 const configure = (changes: Partial<typeof defaultSettings>) => {
@@ -56,7 +56,7 @@ beforeEach(() => {
   electronApi.stopRemoteView.mockReset();
   electronApi.remoteViewText.mockReset();
   createTemporaryNotification.mockReset();
-  updateTimerWindow.mockReset();
+  updateRemoteView.mockReset();
 });
 
 describe('parseRemoteViewPort', () => {
@@ -110,7 +110,7 @@ describe('syncRemoteView', () => {
     expect(useCurrentStateStore().remoteViewUrls).toEqual([
       'http://192.168.1.10:8787/',
     ]);
-    expect(updateTimerWindow).toHaveBeenCalled();
+    expect(updateRemoteView).toHaveBeenCalledWith(true);
 
     // Same settings again: nothing to restart.
     await syncRemoteView();

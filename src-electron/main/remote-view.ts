@@ -21,6 +21,11 @@ import {
   renameRemoteViewDevice,
 } from 'src-electron/main/remote-view-devices';
 import {
+  serveMediaFile,
+  shareMediaFile,
+  stopSharingMedia,
+} from 'src-electron/main/remote-view-media';
+import {
   AWAKE_VIDEO,
   PAGE_CSS,
   PAGE_HTML,
@@ -63,6 +68,23 @@ const DEVICES_NOTIFY_DELAY_MS = 300;
 let server: null | Server = null;
 let serverPort = 0;
 let latestData: null | RemoteViewData = null;
+let latestDataAt = 0;
+
+// The latest data for a page connecting now: a playing video's position is
+// only sent now and then (the page carries it on), so it's carried on to now.
+const carriedOn = (data: RemoteViewData): RemoteViewData => {
+  const media = data.media;
+  if (!media || media.paused || media.kind === 'image') return data;
+  const position =
+    media.position + ((Date.now() - latestDataAt) / 1000) * (media.rate || 1);
+  return {
+    ...data,
+    media: {
+      ...media,
+      position: media.duration ? Math.min(position, media.duration) : position,
+    },
+  };
+};
 /** The open event streams, by the device they belong to. */
 const clients = new Map<ServerResponse, string>();
 let keepaliveTimer: ReturnType<typeof setInterval> | undefined;
@@ -160,9 +182,23 @@ export const setRemoteViewText = (text: unknown) => {
   pageText = safe;
 };
 
+// The media's file URL, from the renderer, is swapped for the one-time
+// address the file is served at (or dropped, if it can't be): no path from
+// this computer reaches a device.
+const withServedMedia = (data: RemoteViewData): RemoteViewData => {
+  if (!data.media) {
+    stopSharingMedia();
+    return data;
+  }
+  const source = shareMediaFile(data.media.source) ?? undefined;
+  if (!source) stopSharingMedia();
+  return { ...data, media: { ...data.media, source } };
+};
+
 export const updateRemoteView = (data: unknown) => {
   if (!data || typeof data !== 'object') return;
-  latestData = data as RemoteViewData;
+  latestData = withServedMedia(data as RemoteViewData);
+  latestDataAt = Date.now();
   for (const client of clients.keys()) {
     try {
       sendJsonEvent(client, latestData);
@@ -359,6 +395,23 @@ const handlePair = async (req: IncomingMessage, res: ServerResponse) => {
   );
 };
 
+// The media a paired device plays itself, at the one-time address the
+// page got (see remote-view-media.ts).
+const handleMedia = async (
+  req: IncomingMessage,
+  res: ServerResponse,
+  token: string,
+) => {
+  if (!pairedDeviceOf(req)) {
+    sendJson(res, 401, { error: 'not-paired' });
+    return;
+  }
+  const served = await serveMediaFile(token, req.headers.range, res, {
+    ...BASE_HEADERS,
+  });
+  if (!served) res.writeHead(404, BASE_HEADERS).end();
+};
+
 const handleEvents = (req: IncomingMessage, res: ServerResponse) => {
   const deviceId = pairedDeviceOf(req);
   if (!deviceId) {
@@ -373,7 +426,7 @@ const handleEvents = (req: IncomingMessage, res: ServerResponse) => {
   res.write(': connected\n\n');
   clients.set(res, deviceId);
   notifyDevices();
-  if (latestData) sendJsonEvent(res, latestData);
+  if (latestData) sendJsonEvent(res, carriedOn(latestData));
   res.on('close', () => {
     clients.delete(res);
     notifyDevices();
@@ -442,6 +495,10 @@ const handleRequest = async (
     handleEvents(req, res);
     return;
   }
+  if (path.startsWith('/media/')) {
+    await handleMedia(req, res, path.slice('/media/'.length));
+    return;
+  }
   res.writeHead(404, BASE_HEADERS).end();
 };
 
@@ -507,6 +564,7 @@ export const stopRemoteView = () => {
   server = null;
   serverPort = 0;
   latestData = null;
+  stopSharingMedia();
 };
 
 export const __testables = {

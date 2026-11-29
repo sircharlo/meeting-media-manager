@@ -527,6 +527,13 @@ export const settingsDefinitions: SettingsItems = {
     subgroup: 'remoteViewDisplay',
     type: 'toggle',
   },
+  remoteViewShowMedia: {
+    beta: true,
+    depends: 'remoteViewEnable',
+    group: 'remoteView',
+    subgroup: 'remoteViewDisplay',
+    type: 'toggle',
+  },
   remoteViewFocusLayout: {
     depends: 'remoteViewEnable',
     group: 'remoteView',
@@ -1396,6 +1403,7 @@ export const defaultSettings: SettingsValues = {
   remoteViewPort: '8787',
   remoteViewShowCountdown: true,
   remoteViewShowHands: true,
+  remoteViewShowMedia: false,
   remoteViewShowTimer: true,
   resetFeatureSuggestions: null,
   reSyncMeetingScheduleButton: false,

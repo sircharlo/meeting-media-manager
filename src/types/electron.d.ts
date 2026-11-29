@@ -838,6 +838,8 @@ export interface RemoteViewData extends TimerData {
   countdownMinutes?: number;
   /** The focus layout: a progress ring, and the raised hands beside it. */
   focusLayout?: boolean;
+  /** What the media window shows, while the remote view shows media (beta). */
+  media?: null | RemoteViewMedia;
 }
 
 /** A device paired with the remote view (see remote-view-devices.ts). */
@@ -857,9 +859,32 @@ export type RemoteViewEvent =
   | { address: string; failures: number; type: 'guessing' }
   | { device: RemoteViewDevice; type: 'paired' }
   | { devices: RemoteViewDevice[]; type: 'devices' }
-  /** How many paired devices show the media window's copy (see remote-view-mirror). */
-  | { state: RemoteViewPairingState; type: 'pairing' }
-  | { type: 'mirror'; viewers: number };
+  | { state: RemoteViewPairingState; type: 'pairing' };
+
+/** What the media window shows, for the remote view's media mirror. */
+export interface RemoteViewMedia {
+  /** Seconds; 0 for a picture. */
+  duration: number;
+  /** A song or other audio file has no picture: its title and time left. */
+  kind: 'audio' | 'image' | 'video';
+  paused: boolean;
+  /**
+   * Seconds into it when this was sent: the page carries it on from when it
+   * got it, by its own clock (the tablet's clock may differ from M3's).
+   */
+  position: number;
+  /** Playback speed. */
+  rate: number;
+  /**
+   * The picture or video the device plays itself. From the renderer, the
+   * file's URL; the main process swaps it for the one-time address it serves
+   * that file at (see remote-view-media.ts), so no path reaches a device.
+   */
+  source?: string;
+  title?: string;
+  /** How the media window shows a picture: zoomed, and moved (in its widths). */
+  view?: { x: number; y: number; zoom: number };
+}
 
 /** The pairing state when M3 opens its pairing screen, with the addresses. */
 export type RemoteViewPairingOpened = RemoteViewPairingState & {

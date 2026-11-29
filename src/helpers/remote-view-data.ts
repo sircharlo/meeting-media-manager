@@ -1,4 +1,12 @@
-import type { RemoteViewData, SettingsValues, TimerData } from 'src/types';
+import type {
+  RemoteViewData,
+  RemoteViewMedia,
+  SettingsValues,
+  TimerData,
+} from 'src/types';
+import type { MediaPlayingState } from 'stores/current-state';
+
+import { isAudio, isImage, isVideo } from 'src/utils/media';
 
 // What the remote view's page gets (see src-electron/main/remote-view.ts),
 // built from the timer's broadcast and the remote view's settings. Kept apart
@@ -13,6 +21,7 @@ type RemoteViewSettings = Partial<
     | 'remoteViewFocusLayout'
     | 'remoteViewShowCountdown'
     | 'remoteViewShowHands'
+    | 'remoteViewShowMedia'
     | 'remoteViewShowTimer'
     | 'zoomMeetingManagerEnable'
     | 'zoomMeetingManagerHandAlert'
@@ -36,17 +45,140 @@ export const isRemoteViewOn = (settings?: null | RemoteViewSettings) =>
   !!settings?.remoteViewEnable &&
   (remoteViewShowsTimer(settings) ||
     remoteViewShowsZoomHands(settings) ||
-    !!settings.remoteViewShowCountdown);
+    !!settings.remoteViewShowCountdown ||
+    !!settings.remoteViewShowMedia);
+
+/** Whether the remote view shows the media window's pictures and videos. */
+export const remoteViewShowsMedia = (settings?: null | RemoteViewSettings) =>
+  isRemoteViewOn(settings) && !!settings?.remoteViewShowMedia;
+
+type PlayingMedia = Pick<
+  MediaPlayingState,
+  | 'action'
+  | 'currentPosition'
+  | 'currentPositionUpdatedAt'
+  | 'duration'
+  | 'pan'
+  | 'playbackConfirmedToken'
+  | 'playbackRate'
+  | 'playToken'
+  | 'url'
+  | 'zoom'
+>;
+
+const kindOf = (url: string): null | RemoteViewMedia['kind'] => {
+  if (isImage(url)) return 'image';
+  if (isVideo(url)) return 'video';
+  if (isAudio(url)) return 'audio';
+  return null;
+};
+
+/**
+ * What the media window shows, for the page: a picture or a video the device
+ * plays itself (from the file, see remote-view-media.ts), or a song's title
+ * and time left. Null for anything else (a website, a camera, nothing).
+ */
+export const toRemoteViewMedia = (
+  playing: PlayingMedia,
+  title?: string,
+): null | RemoteViewMedia => {
+  if (!playing.url) return null;
+  const kind = kindOf(playing.url);
+  if (!kind) return null;
+  const timed = kind !== 'image';
+  // A video plays on the device once it really plays in the media window
+  // (its position seen moving), not as soon as it's asked to.
+  const started =
+    !playing.playToken || playing.playbackConfirmedToken === playing.playToken;
+  const paused = playing.action !== 'play' || (timed && !started);
+  const rate = playing.playbackRate || 1;
+  // The position as of now: the media window reports it now and then.
+  const sinceReport =
+    timed && !paused && playing.currentPositionUpdatedAt
+      ? Math.max(0, (Date.now() - playing.currentPositionUpdatedAt) / 1000) *
+        rate
+      : 0;
+  const duration = timed ? playing.duration || 0 : 0;
+  const position = timed ? (playing.currentPosition || 0) + sinceReport : 0;
+  return {
+    duration,
+    kind,
+    paused,
+    position: duration ? Math.min(position, duration) : position,
+    rate,
+    source: kind === 'audio' ? undefined : playing.url,
+    title: title || undefined,
+    view:
+      kind === 'image'
+        ? {
+            x: playing.pan?.x ?? 0,
+            y: playing.pan?.y ?? 0,
+            zoom: playing.zoom || 1,
+          }
+        : undefined,
+  };
+};
+
+// A video's position counts as moved on M3 (a seek) this far off from where
+// it should be by now.
+const REMOTE_VIEW_JUMP_S = 1;
+// How often a playing video's position is sent anyway, for the device to
+// check it's still in step.
+const REMOTE_VIEW_SYNC_MS = 5000;
+
+// What the page draws, less a playing video's position: the page carries
+// that on by itself.
+const remoteViewKey = (data: RemoteViewData) =>
+  JSON.stringify({
+    ...data,
+    media: data.media && { ...data.media, position: undefined },
+  });
+
+const positionBy = (media: RemoteViewMedia, since: number, now: number) =>
+  media.paused
+    ? media.position
+    : media.position + (Math.max(0, now - since) / 1000) * (media.rate || 1);
+
+/**
+ * Whether the page needs this data, for a sender called whenever anything
+ * might have changed: when what it shows changes (the time the timer shows,
+ * at most once a second; the media played, paused, stopped, sped up, zoomed
+ * or moved; a hand), when a video's position jumps (a seek on M3), and every
+ * 5 seconds while a video plays. Otherwise the page carries on by itself.
+ */
+export const createRemoteViewGate = () => {
+  let lastKey: null | string = null;
+  let lastMedia: null | RemoteViewMedia = null;
+  let lastSentAt = 0;
+  return (data: RemoteViewData, now = Date.now(), force = false) => {
+    const key = remoteViewKey(data);
+    const media = data.media ?? null;
+    const timed = !!media && media.kind !== 'image';
+    const jumped =
+      timed &&
+      !!lastMedia &&
+      Math.abs(media.position - positionBy(lastMedia, lastSentAt, now)) >
+        REMOTE_VIEW_JUMP_S;
+    const due =
+      timed && !media.paused && now - lastSentAt >= REMOTE_VIEW_SYNC_MS;
+    if (!force && key === lastKey && !jumped && !due) return false;
+    lastKey = key;
+    lastMedia = media;
+    lastSentAt = now;
+    return true;
+  };
+};
 
 /**
  * The page's data: the timer's state only when the remote view shows the
  * timer, the raised hands when it shows Zoom's (or the timer's, whose hand
- * alert the operator can also switch on by hand), and the countdown to the
- * meeting whether or not the timer is on.
+ * alert the operator can also switch on by hand), the countdown to the
+ * meeting whether or not the timer is on, and the media when it shows it.
  */
 export const toRemoteViewData = (
   timerData: TimerData,
   settings?: null | RemoteViewSettings,
+  media: null | RemoteViewMedia = null,
 ): RemoteViewData => {
   const showTimer = remoteViewShowsTimer(settings);
   const showHands = showTimer || remoteViewShowsZoomHands(settings);
@@ -68,5 +200,6 @@ export const toRemoteViewData = (
     focusLayout: !!settings?.remoteViewFocusLayout,
     handAlertActive: showHands && !!timerData.handAlertActive,
     handAlertNames: showHands ? (timerData.handAlertNames ?? []) : [],
+    media: remoteViewShowsMedia(settings) ? media : null,
   };
 };

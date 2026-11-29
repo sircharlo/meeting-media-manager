@@ -2,7 +2,11 @@ import type { RemoteViewEvent } from 'src/types';
 
 import { getHttpServer } from 'app/test/vitest/mocks/http';
 import { http, passthrough } from 'msw';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { createServer, request as httpRequest } from 'node:http';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('src-electron/main/utils', () => ({ captureElectronError: vi.fn() }));
@@ -300,6 +304,193 @@ describe('remote view', () => {
         'POST',
       ),
     ).toBe(403);
+  });
+
+  it('serves the shown picture or video to paired devices only, at a one-time address', async () => {
+    const { port, remoteView, state } = await startPairing();
+    const { cookie } = await pair(port, { code: state.code });
+    const dir = await mkdtemp(join(tmpdir(), 'm3-remote-view-'));
+    const clip = join(dir, 'clip.mp4');
+    const picture = join(dir, 'picture.png');
+    const clipBytes = Uint8Array.from({ length: 100 }, (_, i) => i);
+    await writeFile(clip, clipBytes);
+    await writeFile(picture, new Uint8Array([0x89, 0x50, 0x4e, 0x47]));
+    const showing = (source: string, kind = 'video') =>
+      remoteView.updateRemoteView({
+        media: {
+          duration: 10,
+          kind,
+          paused: false,
+          position: 0,
+          rate: 1,
+          source,
+        },
+      });
+
+    try {
+      showing(pathToFileURL(clip).href);
+      const data = await readFirstEvent(port, cookie);
+      const source = (data?.media as Record<string, unknown>)?.source;
+      expect(source).toMatch(/^\/media\/[\w-]{32}$/);
+      // No path from this computer reaches a device.
+      expect(JSON.stringify(data)).not.toContain('file:');
+      expect(JSON.stringify(data)).not.toContain('m3-remote-view-');
+      const address = String(source);
+
+      // A device that isn't paired gets nothing.
+      expect((await get(port, address)).response.status).toBe(401);
+
+      const whole = await fetch(`http://127.0.0.1:${port}${address}`, {
+        headers: { Cookie: cookie },
+      });
+      expect(whole.status).toBe(200);
+      expect(whole.headers.get('content-type')).toBe('video/mp4');
+      expect(whole.headers.get('accept-ranges')).toBe('bytes');
+      expect(new Uint8Array(await whole.arrayBuffer())).toEqual(clipBytes);
+
+      // Byte ranges, for seeking (and Safari, which plays nothing without).
+      const part = await fetch(`http://127.0.0.1:${port}${address}`, {
+        headers: { Cookie: cookie, Range: 'bytes=10-19' },
+      });
+      expect(part.status).toBe(206);
+      expect(part.headers.get('content-range')).toBe('bytes 10-19/100');
+      expect(new Uint8Array(await part.arrayBuffer())).toEqual(
+        clipBytes.slice(10, 20),
+      );
+      const tail = await fetch(`http://127.0.0.1:${port}${address}`, {
+        headers: { Cookie: cookie, Range: 'bytes=-5' },
+      });
+      expect(tail.status).toBe(206);
+      expect(new Uint8Array(await tail.arrayBuffer())).toEqual(
+        clipBytes.slice(95),
+      );
+      for (const range of [
+        'bytes=200-',
+        'bytes=-0',
+        'bytes=5-1',
+        'lines=1-2',
+      ]) {
+        const refused = await fetch(`http://127.0.0.1:${port}${address}`, {
+          headers: { Cookie: cookie, Range: range },
+        });
+        expect(refused.status).toBe(416);
+        expect(refused.headers.get('content-range')).toBe('bytes */100');
+      }
+
+      // Nothing else is served: no other address, no path.
+      for (const path of [
+        `/media/${'a'.repeat(32)}`,
+        '/media/clip.mp4',
+        '/media/..%2Fclip.mp4',
+        '/media/',
+      ]) {
+        expect((await get(port, path, cookie)).response.status).toBe(404);
+      }
+
+      // Another file gets another address; the last one stops working.
+      showing(pathToFileURL(picture).href, 'image');
+      const next = await readFirstEvent(port, cookie);
+      const pictureAddress = String(
+        (next?.media as Record<string, unknown>)?.source,
+      );
+      expect(pictureAddress).not.toBe(address);
+      expect((await get(port, address, cookie)).response.status).toBe(404);
+      const shown = await fetch(`http://127.0.0.1:${port}${pictureAddress}`, {
+        headers: { Cookie: cookie },
+      });
+      expect(shown.headers.get('content-type')).toBe('image/png');
+
+      // Once nothing is shown, nothing is served.
+      remoteView.updateRemoteView({ media: null });
+      expect((await get(port, pictureAddress, cookie)).response.status).toBe(
+        404,
+      );
+    } finally {
+      await rm(dir, { force: true, recursive: true });
+    }
+  });
+
+  it("carries a playing video's position on for a page connecting later", async () => {
+    vi.useFakeTimers({ now: 1_000_000, toFake: ['Date'] });
+    try {
+      const { port, remoteView, state } = await startPairing();
+      const { cookie } = await pair(port, { code: state.code });
+      remoteView.updateRemoteView({
+        media: {
+          duration: 60,
+          kind: 'video',
+          paused: false,
+          position: 10,
+          rate: 2,
+        },
+      });
+      vi.setSystemTime(1_003_000);
+      const data = await readFirstEvent(port, cookie);
+      // 3 seconds later, at twice the speed.
+      expect(data?.media).toMatchObject({ position: 16 });
+
+      remoteView.updateRemoteView({
+        media: {
+          duration: 60,
+          kind: 'video',
+          paused: true,
+          position: 10,
+          rate: 1,
+        },
+      });
+      vi.setSystemTime(1_009_000);
+      expect((await readFirstEvent(port, cookie))?.media).toMatchObject({
+        position: 10,
+      });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("doesn't serve what isn't a picture or video file", async () => {
+    const { port, remoteView, state } = await startPairing();
+    const { cookie } = await pair(port, { code: state.code });
+    for (const source of [
+      // An SVG opened on its own could run script.
+      pathToFileURL(join(tmpdir(), 'drawing.svg')).href,
+      pathToFileURL(join(tmpdir(), 'notes.txt')).href,
+      'https://example.com/clip.mp4',
+      'data:image/png;base64,AAAA',
+      42,
+    ]) {
+      remoteView.updateRemoteView({
+        media: {
+          duration: 0,
+          kind: 'image',
+          paused: true,
+          position: 0,
+          rate: 1,
+          source,
+        },
+      });
+      const data = await readFirstEvent(port, cookie);
+      expect(data?.media).toMatchObject({ kind: 'image' });
+      expect((data?.media as Record<string, unknown>).source).toBeUndefined();
+    }
+  });
+
+  it("answers 404 for a shown file that's gone", async () => {
+    const { port, remoteView, state } = await startPairing();
+    const { cookie } = await pair(port, { code: state.code });
+    remoteView.updateRemoteView({
+      media: {
+        duration: 0,
+        kind: 'image',
+        paused: true,
+        position: 0,
+        rate: 1,
+        source: pathToFileURL(join(tmpdir(), 'm3-gone', 'picture.jpg')).href,
+      },
+    });
+    const data = await readFirstEvent(port, cookie);
+    const address = String((data?.media as Record<string, unknown>)?.source);
+    expect(address).toMatch(/^\/media\//);
+    expect((await get(port, address, cookie)).response.status).toBe(404);
   });
 
   it('names a new device from its browser', async () => {

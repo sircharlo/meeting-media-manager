@@ -39,7 +39,13 @@ import {
   MAX_AYFM_PARTS,
   MAX_LAC_PARTS,
 } from 'src/helpers/meeting-parts';
-import { isRemoteViewOn, toRemoteViewData } from 'src/helpers/remote-view-data';
+import {
+  createRemoteViewGate,
+  isRemoteViewOn,
+  remoteViewShowsMedia,
+  toRemoteViewData,
+  toRemoteViewMedia,
+} from 'src/helpers/remote-view-data';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useHandAlertStore } from 'stores/hand-alert';
 import { computed, effectScope, ref, watch } from 'vue';
@@ -895,10 +901,29 @@ const createTimer = () => {
     }
   };
 
-  const updateTimerWindow = () => {
-    // Send timer data to the timer window via broadcast channel
+  // The title of the media item playing, for the remote view's media mirror.
+  const playingMediaTitle = () => {
+    const uniqueId = currentState.mediaPlaying.uniqueId;
+    if (!uniqueId) return undefined;
+    for (const section of Object.values(
+      selectedDateObject.value?.mediaSections ?? {},
+    )) {
+      for (const item of section.items ?? []) {
+        const found = [item, ...(item.children ?? [])].find(
+          (candidate) => candidate.uniqueId === uniqueId,
+        );
+        if (found) return found.title;
+      }
+    }
+    return undefined;
+  };
+
+  // The remote view only gets what it needs (see createRemoteViewGate).
+  const remoteViewGate = createRemoteViewGate();
+
+  const getTimerData = (): TimerData => {
     const handAlert = useHandAlertStore();
-    const timerData: TimerData = {
+    return {
       aheadBehindMinutes: aheadBehindMinutes.value,
       handAlertActive: handAlert.active,
       handAlertNames: [...handAlert.raisedHands],
@@ -935,21 +960,41 @@ const createTimer = () => {
       weDay: currentSettings.value?.weDay,
       weStartTime: currentSettings.value?.weStartTime,
     };
+  };
 
-    safePostTimerData(timerData);
-    // The remote view gets what it shows (the timer only when it shows it,
-    // the countdown and Zoom's hands either way).
-    if (isRemoteViewOn(currentSettings.value)) {
-      try {
-        globalThis.electronApi.remoteViewUpdate(
-          toRemoteViewData(timerData, currentSettings.value),
-        );
-      } catch (error) {
-        errorCatcher(error, {
-          contexts: { fn: { name: 'remoteViewUpdate' } },
-        });
-      }
+  // The remote view gets what it shows (the timer only when it shows it,
+  // the countdown and Zoom's hands either way, the media when it shows it),
+  // and only when the page needs it. Forced, it's sent anyway, for a page
+  // that has nothing yet (the remote view just started).
+  const sendRemoteView = (timerData: TimerData, force = false) => {
+    if (!isRemoteViewOn(currentSettings.value)) return;
+    try {
+      const data = toRemoteViewData(
+        timerData,
+        currentSettings.value,
+        remoteViewShowsMedia(currentSettings.value)
+          ? toRemoteViewMedia(currentState.mediaPlaying, playingMediaTitle())
+          : null,
+      );
+      if (!remoteViewGate(data, Date.now(), force)) return;
+      globalThis.electronApi.remoteViewUpdate(data);
+    } catch (error) {
+      errorCatcher(error, {
+        contexts: { fn: { name: 'remoteViewUpdate' } },
+      });
     }
+  };
+
+  /** Brings the remote view up to date (when it needs it). */
+  const updateRemoteView = (force = false) => {
+    sendRemoteView(getTimerData(), force);
+  };
+
+  const updateTimerWindow = () => {
+    // Send timer data to the timer window via broadcast channel
+    const timerData = getTimerData();
+    safePostTimerData(timerData);
+    sendRemoteView(timerData);
   };
 
   const { toggleTimerWindow } = globalThis.electronApi;
@@ -1199,6 +1244,7 @@ const createTimer = () => {
     timerStartTime,
     togglePause,
     updateCustomTimerPart,
+    updateRemoteView,
     updateTimerWindow,
     wtCustomEndTime,
     wtEndTimeRules,

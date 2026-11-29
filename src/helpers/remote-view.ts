@@ -17,9 +17,14 @@ const t = (key: string, named?: Record<string, unknown>) =>
   );
 
 const getPageText = (): Record<string, string> => ({
+  beta: t('beta'),
   elapsed: t('elapsed'),
   handRaised: t('hand-raised'),
   lang: i18n.global.locale.value,
+  mediaAudio: t('remote-view-media-audio'),
+  mediaImage: t('remote-view-media-image'),
+  mediaLeft: t('remote-view-media-left'),
+  mediaVideo: t('video'),
   meetingStartsIn: t('meeting-starts-in'),
   overtime: t('overtime'),
   pairAsk: t('remote-view-device-ask'),
@@ -84,7 +89,7 @@ const applySettings = async () => {
   if (runningPort === wanted) {
     // A setting that only changes what the page draws needs no restart:
     // push the current state so an idle page picks it up too.
-    useTimer().updateTimerWindow();
+    useTimer().updateRemoteView(true);
     return;
   }
 
@@ -99,7 +104,7 @@ const applySettings = async () => {
   currentState.setRemoteViewUrls(status.urls);
   log('Remote view started', 'remoteView', 'info', status.urls.length);
   // Pages opened before the first part is timed need the current state.
-  useTimer().updateTimerWindow();
+  useTimer().updateRemoteView(true);
 };
 
 /** Starts, restarts (new port) or stops the remote view per the settings. */

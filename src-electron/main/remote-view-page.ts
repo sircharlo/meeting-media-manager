@@ -21,7 +21,7 @@ export const PAGE_HTML = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Remote view - M³</title>
@@ -40,18 +40,34 @@ export const PAGE_HTML = `<!doctype html>
 </section>
 <main id="display" class="display" hidden>
   <div id="clock" class="clock" hidden></div>
-  <div id="label" class="label"></div>
-  <div id="dial" class="dial">
-    <svg class="dial__ring" aria-hidden="true" focusable="false" viewBox="-10 -10 120 120">
-      <circle class="dial__track" cx="50" cy="50" fill="none" r="46"/>
-      <circle id="ringProgress" class="dial__progress" cx="50" cy="50" fill="none" pathLength="100" r="46"/>
-    </svg>
-    <div class="dial__inner">
-      <div id="eyebrow" class="eyebrow"></div>
-      <div id="time" class="time"><span id="timeSign" class="time__sign"></span><span id="timeValue">--:--</span></div>
+  <section id="media" class="media" hidden>
+    <div id="mediaTile" class="media__tile">
+      <img id="mediaImg" class="media__img" alt="" hidden>
+      <video id="mediaVideo" class="media__video" muted playsinline preload="auto" hidden></video>
+      <div class="media__chips"><span id="mediaLive" class="chip"></span><span id="mediaBeta" class="chip chip--beta"></span></div>
+      <div id="mediaPause" class="media__pause" hidden></div>
     </div>
+    <div class="media__info">
+      <span id="mediaKind" class="media__kind"></span>
+      <span id="mediaTitle" class="media__title"></span>
+      <span id="mediaLeftWrap" class="media__left"><span id="mediaLeft"></span><small id="mediaLeftLabel"></small></span>
+      <div id="mediaBar" class="media__bar"><span id="mediaPos"></span><div class="media__track"><i id="mediaFill"></i></div><span id="mediaDur"></span></div>
+    </div>
+  </section>
+  <div id="timer" class="timer">
+    <div id="label" class="label"></div>
+    <div id="dial" class="dial">
+      <svg class="dial__ring" aria-hidden="true" focusable="false" viewBox="-10 -10 120 120">
+        <circle class="dial__track" cx="50" cy="50" fill="none" r="46"/>
+        <circle id="ringProgress" class="dial__progress" cx="50" cy="50" fill="none" pathLength="100" r="46"/>
+      </svg>
+      <div class="dial__inner">
+        <div id="eyebrow" class="eyebrow"></div>
+        <div id="time" class="time"><span id="timeSign" class="time__sign"></span><span id="timeValue">--:--</span></div>
+      </div>
+    </div>
+    <div id="caption" class="caption"></div>
   </div>
-  <div id="caption" class="caption"></div>
   <aside id="hands" class="hands" hidden>
     <div id="handBanner" class="hand-banner" role="status" hidden>
       <svg class="hand-banner__icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><path d="${HAND_PATH}"/></svg>
@@ -80,11 +96,16 @@ html, body { height: 100%; margin: 0; }
 /* The classes below set display, which would otherwise beat the hidden attribute. */
 [hidden] { display: none !important; }
 body { background: #000; color: #fff; font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-user-select: none; user-select: none; overflow: hidden; }
+/* Added to the home screen, the page goes under the status bar (and a notch
+   or the home indicator): it keeps to the safe area. */
+body { box-sizing: border-box; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
 /* The silent clip that holds the screen awake where Wake Lock isn't available.
    Chromium only takes its video wake lock for muted videos that are in view,
    so it covers the page at 1% opacity, where it can't be seen. */
 .awake { height: 100%; inset: 0; object-fit: cover; opacity: .01; pointer-events: none; position: fixed; width: 100%; z-index: 1; }
 .display { align-items: center; box-sizing: border-box; display: flex; flex-direction: column; gap: 2vh; height: 100%; justify-content: center; position: relative; transition: background-color 700ms ease, color 700ms ease, padding 300ms ease; }
+/* As wide as the screen allows: the focus layout's ring is sized from it. */
+.timer { align-items: center; display: flex; flex-direction: column; gap: 2vh; max-width: 100%; width: 100%; }
 .label { font-size: clamp(1rem, 4vw, 3rem); font-weight: 600; letter-spacing: 0.04em; max-width: 94vw; opacity: 0.85; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
 .label:empty { display: none; }
 .time { font-size: max(1rem, min(26vw, 40vh, calc(94vw / (var(--chars, 5) * .62)))); font-variant-numeric: tabular-nums; font-weight: 700; line-height: 1; white-space: nowrap; }
@@ -109,7 +130,7 @@ body { background: #000; color: #fff; font-family: -apple-system, "Segoe UI", Ro
 .dial__inner { align-items: center; display: flex; flex-direction: column; gap: 1.2vh; }
 /* The ring fills 92 of the viewBox's 120 units, leaving the glow around it
    room to fade out instead of being cut off square at the SVG's edge. */
-.dial__ring { display: none; height: 120%; inset: -10%; position: absolute; transform: rotate(-90deg); width: 120%; }
+.dial__ring { display: none; height: 120%; inset: -10%; overflow: visible; position: absolute; transform: rotate(-90deg); width: 120%; }
 .dial__track { stroke: rgba(255,255,255,.10); stroke-width: 5; }
 .dial__progress { filter: drop-shadow(0 0 1.2vh var(--ring, #2ee6d6)); stroke: var(--ring, #2ee6d6); stroke-linecap: round; stroke-width: 5; transition: stroke 500ms ease, stroke-dasharray 200ms linear; }
 .eyebrow { color: var(--ring, #ff453a); display: none; font-size: clamp(0.75rem, 2vh, 1.3rem); font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
@@ -144,6 +165,80 @@ body { background: #000; color: #fff; font-family: -apple-system, "Segoe UI", Ro
   .hand-banner__icon { height: 3.6vh; width: 3.6vh; }
   .hands__row { min-height: 5.2vh; }
   .hands__name { font-size: clamp(.9rem, 2.2vh, 1.6rem); }
+}
+
+/* ---- Media (beta): the media window's picture or video takes the main
+   area; the timer becomes a card beside it (one line when hands are up too)
+   and the hands go under it. Media alone takes the whole screen. ---- */
+.display.focus.has-media { display: block; padding: 0; }
+.display.has-media .clock { display: block; }
+.display.has-media .caption { display: none; }
+.media { box-sizing: border-box; display: flex; flex-direction: column; gap: 1.6vh; left: 3vw; position: absolute; top: 8vh; width: 62vw; }
+.display.media-only .media { left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94vw, calc((100vh - 24vh) * 16 / 9)); }
+.media__tile { aspect-ratio: 16 / 9; background: #0a0a0a; border-radius: 1.4vmin; box-shadow: 0 0 0 1px rgba(255,255,255,.1); overflow: hidden; position: relative; width: 100%; }
+.media__img, .media__video { display: block; height: 100%; object-fit: contain; width: 100%; }
+/* Pan and zoom come twice a second at most: eased in between. */
+.media__img { transition: transform .5s ease-out; }
+.media__tile.is-paused .media__video { filter: brightness(.6); }
+.media__chips { display: flex; flex-wrap: wrap; gap: .7vmin; left: 1.2vmin; position: absolute; top: 1.2vmin; }
+.chip { align-items: center; background: rgba(0,0,0,.62); border-radius: 999px; color: #fff; display: inline-flex; font-size: clamp(.6rem, 1.6vmin, .95rem); font-weight: 800; gap: .45em; letter-spacing: .1em; line-height: 1; padding: .45em .8em; text-transform: uppercase; }
+.chip--live::before { animation: livedot 1.6s ease-in-out infinite; background: #ff453a; border-radius: 50%; box-shadow: 0 0 .6em #ff453a; content: ''; height: .7em; width: .7em; }
+@keyframes livedot { 50% { opacity: .35; } }
+.chip--beta { background: rgba(18,14,38,.75); box-shadow: inset 0 0 0 1px currentColor; color: #b3a6ff; }
+.media__pause { background: rgba(0,0,0,.5); border-radius: 50%; box-shadow: inset 0 0 0 .3vmin rgba(255,255,255,.85); height: 10vmin; left: 50%; position: absolute; top: 50%; transform: translate(-50%, -50%); width: 10vmin; }
+.media__pause::before { background: linear-gradient(90deg, #fff 0 34%, transparent 34% 66%, #fff 66%); content: ''; height: 3.8vmin; left: 50%; position: absolute; top: 50%; transform: translate(-50%, -50%); width: 3.4vmin; }
+.media__info { align-items: baseline; column-gap: 1.4vmin; display: grid; grid-template-areas: "kind title left" "bar bar bar"; grid-template-columns: auto minmax(0, 1fr) auto; row-gap: 1vmin; }
+.media__kind { color: rgba(255,255,255,.55); font-size: clamp(.6rem, 1.8vmin, 1rem); font-weight: 800; grid-area: kind; letter-spacing: .14em; text-transform: uppercase; }
+.media__title { font-size: clamp(.8rem, 2.7vmin, 1.5rem); font-weight: 700; grid-area: title; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.media__left { font-size: clamp(.9rem, 3.3vmin, 1.8rem); font-variant-numeric: tabular-nums; font-weight: 800; grid-area: left; white-space: nowrap; }
+.media__left small { color: rgba(255,255,255,.55); font-size: .55em; font-weight: 700; letter-spacing: .1em; margin-left: .4em; text-transform: uppercase; }
+.media__bar { align-items: center; color: rgba(255,255,255,.6); display: flex; font-size: clamp(.6rem, 1.9vmin, 1rem); font-variant-numeric: tabular-nums; gap: 1.2vmin; grid-area: bar; }
+.media__track { background: rgba(255,255,255,.14); border-radius: 999px; flex: 1; height: .7vmin; overflow: hidden; }
+.media__track i { background: #fff; display: block; height: 100%; width: 0; }
+.display.has-media .timer { background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.09); border-radius: 1.8vmin; bottom: 3vh; box-sizing: border-box; justify-content: center; padding: 2vmin; position: absolute; right: 2.4vw; top: 8vh; transition: background-color .4s, border-color .4s; width: 31vw; }
+.display.has-media:not(.is-active) .timer { display: none; }
+.display.has-media.over .timer { background: rgba(255,69,58,.16); border-color: rgba(255,69,58,.9); }
+.display.has-media .label { font-size: clamp(.9rem, 3vh, 1.8rem); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.display.has-media.focus.is-active .dial { width: min(24vw, 52vh); }
+.display.has-media.focus.is-active .time { font-size: min(9vh, 5.4vw, calc(min(24vw, 52vh) * .8 / (var(--chars, 5) * .62))); }
+.display.has-media.compact .timer { bottom: auto; gap: .8vh; height: 20vh; }
+.display.has-media.compact .dial__ring { display: none; }
+.display.has-media.focus.is-active.compact .dial { aspect-ratio: auto; display: block; width: auto; }
+.display.has-media.focus.is-active.compact .time { font-size: min(8vh, 5vw); }
+.display.has-media .hands { top: 8vh; }
+.display.has-media.is-active.has-hands .hands { top: 30vh; }
+.display.glow::after { animation: glow 1s ease-in-out infinite; box-shadow: inset 0 0 0 .7vmin #ffd60a, inset 0 0 8vmin rgba(255,214,10,.45); content: ''; inset: 0; pointer-events: none; position: absolute; }
+@keyframes glow { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+/* A song, or what the device can't play: one line at the top, over the
+   usual layout. */
+.media.media--strip { left: 3vw; right: 16vw; top: 2vh; width: auto; }
+.media--strip .media__bar { display: none; }
+@media (orientation: portrait) {
+  .media { left: 3vw; top: 6vh; width: 94vw; }
+  .media.media--strip { right: 3vw; top: 6vh; width: auto; }
+  .display.media-only .media { left: 3vw; top: 50%; transform: translateY(-50%); width: 94vw; }
+  .display.has-media .timer { bottom: 2vh; left: 3vw; right: 3vw; top: calc(6vh + 52.9vw + 11vh); width: auto; }
+  .display.has-media.compact .timer { bottom: auto; height: 15vh; }
+  .display.has-media.focus.is-active.compact .time { font-size: min(7vh, 12vw); }
+  .display.has-media.focus.is-active .dial { width: min(56vw, 28vh); }
+  .display.has-media.focus.is-active .time { font-size: min(7vh, 11vw, calc(min(56vw, 28vh) * .8 / (var(--chars, 5) * .62))); }
+  .display.has-media .hands { bottom: 2vh; height: auto; left: 3vw; right: 3vw; top: calc(6vh + 52.9vw + 11vh); width: auto; }
+  .display.has-media.is-active.has-hands .hands { top: calc(6vh + 52.9vw + 28vh); }
+}
+/* A tablet held upright has room under the media: a bigger ring, and with
+   hands up, the timer's card and the hands side by side rather than a
+   one-line timer above them. */
+@media (orientation: portrait) and (min-aspect-ratio: 3/5) {
+  /* The card's height (what the media leaves), less its padding and the
+     part's name above the ring. */
+  .display.has-media { --dial-room: calc(72vh - 52.9vw - 4vmin); }
+  .display.has-media.focus.is-active .dial { width: min(56vw, var(--dial-room)); }
+  .display.has-media.focus.is-active .time { font-size: min(8vh, 11vw, calc(min(56vw, var(--dial-room)) * .8 / (var(--chars, 5) * .62))); }
+  .display.has-media.compact .timer { bottom: 2vh; height: auto; right: 51.5vw; }
+  .display.has-media.compact .dial__ring { display: block; }
+  .display.has-media.focus.is-active.compact .dial { aspect-ratio: 1; display: grid; width: min(38vw, var(--dial-room)); }
+  .display.has-media.focus.is-active.compact .time { font-size: min(7vh, calc(min(38vw, var(--dial-room)) * .8 / (var(--chars, 5) * .62))); }
+  .display.has-media.is-active.has-hands .hands { left: 51.5vw; top: calc(6vh + 52.9vw + 11vh); }
 }
 
 /* ---- Pairing: what a device sees until it's paired ---- */
@@ -202,6 +297,39 @@ export const PAGE_JS = String.raw`(function () {
     time: document.getElementById('time'),
     value: document.getElementById('timeValue')
   };
+  var media = {
+    bar: document.getElementById('mediaBar'),
+    beta: document.getElementById('mediaBeta'),
+    dur: document.getElementById('mediaDur'),
+    fill: document.getElementById('mediaFill'),
+    img: document.getElementById('mediaImg'),
+    video: document.getElementById('mediaVideo'),
+    kind: document.getElementById('mediaKind'),
+    left: document.getElementById('mediaLeft'),
+    leftLabel: document.getElementById('mediaLeftLabel'),
+    leftWrap: document.getElementById('mediaLeftWrap'),
+    live: document.getElementById('mediaLive'),
+    pause: document.getElementById('mediaPause'),
+    pos: document.getElementById('mediaPos'),
+    root: document.getElementById('media'),
+    tile: document.getElementById('mediaTile'),
+    title: document.getElementById('mediaTitle')
+  };
+  // When the latest data came in, by this device's clock: a video's position
+  // is carried on from then (the clocks of M3's computer and this device may
+  // differ).
+  var dataAt = 0;
+  // The media shown now (its one-time address), one this device couldn't
+  // play, and the video's state when it was last brought in step.
+  var shownSource = '';
+  var failedSource = '';
+  var syncedKey = '';
+  var syncedAt = 0;
+  var SYNC_TOLERANCE_S = 0.5;
+  var SYNC_EVERY_MS = 5000;
+  // Further off than this, M3's video was moved to another point.
+  var SYNC_JUMP_S = 2;
+  media.video.muted = true;
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function formatCountdown(total) {
@@ -294,10 +422,147 @@ export const PAGE_JS = String.raw`(function () {
     el.handMore.hidden = names.length <= MAX_HANDS;
     el.handMore.textContent = names.length > MAX_HANDS ? '+' + (names.length - MAX_HANDS) : '';
   }
+  // ---- Media (beta) ----
+  // The device plays the media window's picture or video itself, from the
+  // one-time address M3 gives it, in step with M3: a picture as it's zoomed
+  // and moved, a video (muted) at M3's position and speed, brought back in
+  // step when it's more than half a second off: when it starts, is paused,
+  // played, sped up or moved on M3, and every five seconds. A song only shows
+  // its title and time left.
+  function expectedPosition(item) {
+    var elapsed = item.paused ? 0 : Math.max(0, (Date.now() - dataAt) / 1000) * (item.rate || 1);
+    var position = item.position + elapsed;
+    return item.duration ? Math.min(position, item.duration) : position;
+  }
+  function stopVideo() {
+    media.video.pause();
+    media.video.removeAttribute('src');
+    media.video.load();
+    media.video.hidden = true;
+  }
+  function clearMedia() {
+    if (!shownSource) return;
+    shownSource = '';
+    media.img.removeAttribute('src');
+    media.img.hidden = true;
+    stopVideo();
+  }
+  function showSource(item) {
+    if (!item.source) {
+      clearMedia();
+      return;
+    }
+    if (item.source === shownSource) return;
+    shownSource = item.source;
+    syncedKey = '';
+    if (item.kind === 'image') {
+      stopVideo();
+      // A new picture starts where M3 has it, not zooming out of the last.
+      media.img.style.transition = 'none';
+      showView(item);
+      media.img.src = item.source;
+      media.img.hidden = false;
+      void media.img.offsetWidth;
+      media.img.style.transition = '';
+      return;
+    }
+    media.img.removeAttribute('src');
+    media.img.hidden = true;
+    media.video.src = item.source;
+    media.video.hidden = false;
+  }
+  function showView(item) {
+    var view = item.view || { x: 0, y: 0, zoom: 1 };
+    media.img.style.transform = 'scale(' + view.zoom + ') translate(' + (view.x * 100) + '%, ' + (view.y * 100) + '%)';
+  }
+  function syncVideo(item) {
+    var video = media.video;
+    if (video.readyState < 1) return;
+    var rate = item.rate || 1;
+    if (video.playbackRate !== rate) video.playbackRate = rate;
+    var drift = Math.abs(video.currentTime - expectedPosition(item));
+    var key = item.source + '|' + item.paused + '|' + rate;
+    var now = Date.now();
+    if (key !== syncedKey || now - syncedAt >= SYNC_EVERY_MS || drift > SYNC_JUMP_S) {
+      if (drift > SYNC_TOLERANCE_S) {
+        try { video.currentTime = expectedPosition(item); } catch (e) { /* not seekable yet */ }
+      }
+      syncedKey = key;
+      syncedAt = now;
+    }
+    if (item.paused) {
+      if (!video.paused) video.pause();
+    } else if (video.paused) {
+      var playing = video.play();
+      if (playing && playing.catch) playing.catch(function () {});
+    }
+  }
+  // Its length known, a new video catches up at once.
+  media.video.addEventListener('loadedmetadata', function () {
+    syncedKey = '';
+    render();
+  });
+  // What this device can't play (a format it doesn't know): its title and
+  // time left only.
+  function onMediaError() {
+    if (!shownSource) return;
+    failedSource = shownSource;
+    render();
+  }
+  media.img.addEventListener('error', onMediaError);
+  media.video.addEventListener('error', onMediaError);
+
+  function mediaKindText(item) {
+    if (item.kind === 'image') return text.mediaImage || 'Image';
+    if (item.kind === 'audio') return text.mediaAudio || 'Song';
+    return text.mediaVideo || 'Video';
+  }
+  // What the device can show of the media: a song, or what can't be served
+  // or played, only has its title and time left.
+  function isPlayable(item) {
+    return !!(item && item.source && item.source !== failedSource);
+  }
+  function renderMedia(item) {
+    media.root.hidden = !item;
+    if (!item) {
+      clearMedia();
+      return;
+    }
+    showSource(item);
+    var pausedVideo = item.kind === 'video' && item.paused;
+    var playable = isPlayable(item);
+    media.tile.hidden = !playable;
+    setClass(media.root, 'media' + (playable ? '' : ' media--strip'));
+    media.kind.textContent = mediaKindText(item);
+    media.title.textContent = item.title || '';
+    media.live.hidden = !pausedVideo;
+    media.live.textContent = text.paused || 'Paused';
+    media.beta.textContent = text.beta || 'Beta';
+    setClass(media.tile, 'media__tile' + (pausedVideo ? ' is-paused' : ''));
+    media.pause.hidden = !pausedVideo;
+    if (item.kind === 'image') showView(item);
+    if (item.kind === 'video' && playable) syncVideo(item);
+    var timed = item.kind !== 'image' && item.duration > 0;
+    media.bar.hidden = !timed;
+    media.leftWrap.hidden = !timed;
+    if (!timed) return;
+    var position = expectedPosition(item);
+    media.pos.textContent = formatCountdown(position);
+    media.dur.textContent = formatCountdown(item.duration);
+    media.left.textContent = '-' + formatCountdown(item.duration - position);
+    media.leftLabel.textContent = text.mediaLeft || 'left';
+    media.fill.style.width = (position / item.duration * 100) + '%';
+  }
+
   function render() {
     if (el.display.hidden) return;
     var now = new Date();
-    var focus = !!(data && data.focusLayout);
+    var mediaItem = (data && data.media) || null;
+    // The media layout is for a picture or video; a song's line goes over
+    // the usual one.
+    var hasMedia = isPlayable(mediaItem);
+    // Media is always shown the focus layout's way.
+    var focus = !!(data && data.focusLayout) || hasMedia;
     var running = !!(data && data.running);
     var countdown = running ? null : meetingCountdown(now);
     var active = running || countdown !== null;
@@ -309,14 +574,24 @@ export const PAGE_JS = String.raw`(function () {
     var remaining = target - ((data && data.timerElapsedSeconds) || 0);
     var ringTotal = running ? target : (data && data.countdownMinutes ? data.countdownMinutes * 60 : 0);
     var ringRemaining = running ? remaining : (countdown || 0);
-    var useOvertime = overtime && data.timerOvertimeIndicator;
+    // Beside media, overtime turns the timer's card red, not the whole screen.
+    var useOvertime = overtime && data.timerOvertimeIndicator && !hasMedia;
+    var classes = 'display' + (focus ? ' focus' : '') + (active ? ' is-active' : '') + (showHands ? ' has-hands' : '');
+    if (hasMedia) {
+      classes += ' has-media';
+      if (active && showHands) classes += ' compact';
+      if (!active && !showHands) classes += ' media-only';
+      if (overtime) classes += ' over';
+      // A new hand: the whole frame glows, for someone watching the media.
+      if (showHands && now.getTime() < flashUntil) classes += ' glow';
+    }
 
-    setClass(el.display, 'display' + (focus ? ' focus' : '') + (active ? ' is-active' : '') + (showHands ? ' has-hands' : ''));
+    setClass(el.display, classes);
     el.display.style.backgroundColor = (useOvertime ? data.timerOvertimeBackgroundColor : data && data.timerBackgroundColor) || '#000';
     el.display.style.color = (useOvertime ? data.timerOvertimeTextColor : data && data.timerTextColor) || '#fff';
     el.display.style.setProperty('--ring', ringColor(overtime, ringRemaining, ringTotal));
 
-    el.clock.hidden = !(focus && active);
+    el.clock.hidden = !(focus && (active || hasMedia));
     el.clock.textContent = formatTime(now);
 
     if (running) {
@@ -360,6 +635,7 @@ export const PAGE_JS = String.raw`(function () {
     el.ring.style.strokeDasharray = (progress * 100) + ' 100';
 
     renderHands(now, names, handsOn);
+    renderMedia(mediaItem);
 
     el.status.hidden = connected;
     el.status.textContent = connected ? '' : (text.reconnecting || 'Reconnecting...');
@@ -457,6 +733,7 @@ export const PAGE_JS = String.raw`(function () {
   }
 
   function showPairing() {
+    clearMedia();
     el.display.hidden = true;
     pairEl.root.hidden = false;
     renderPair();
@@ -582,10 +859,12 @@ export const PAGE_JS = String.raw`(function () {
     source.onopen = function () { connected = true; render(); };
     source.onmessage = function (event) {
       try { data = JSON.parse(event.data); } catch (e) { return; }
+      dataAt = Date.now();
       render();
     };
     source.onerror = function () {
       connected = false;
+      clearMedia();
       render();
       if (source) source.close();
       source = null;

@@ -474,8 +474,6 @@ onMounted(() => {
         message: t('remote-view-device-paired', { name: event.device.name }),
         type: 'positive',
       });
-    } else if (event.type === 'mirror') {
-      currentState.setRemoteViewMirrorViewers(event.viewers);
     }
   });
 });

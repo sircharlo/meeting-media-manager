@@ -107,6 +107,7 @@ import {
   useBroadcastChannel,
   useEventListener,
   useIntervalFn,
+  useThrottleFn,
   watchDebounced,
   watchImmediate,
   whenever,
@@ -134,6 +135,7 @@ import NavDrawer from 'components/ui/NavDrawer.vue';
 import ZoomDisplaySetupTour from 'components/ui/ZoomDisplaySetupTour.vue';
 import { storeToRefs } from 'pinia';
 import { useMeta, useQuasar } from 'quasar';
+import useTimer from 'src/composables/useTimer';
 import { SORTER } from 'src/constants/general';
 import {
   cleanCache,
@@ -187,7 +189,10 @@ import {
   notifyYeartextPreviewFailed,
 } from 'src/helpers/notifications';
 import { syncRemoteView } from 'src/helpers/remote-view';
-import { isRemoteViewOn } from 'src/helpers/remote-view-data';
+import {
+  isRemoteViewOn,
+  remoteViewShowsMedia,
+} from 'src/helpers/remote-view-data';
 import { remindToConnectSnapInterfaces } from 'src/helpers/snap-connections';
 import { createWatchFolderEventQueue } from 'src/helpers/watch-folder-event-queue';
 import { takeYeartextPreviewOffer } from 'src/helpers/yeartext-preview';
@@ -1354,6 +1359,19 @@ const handleAutoUpdatesToggled = (event: Event) => {
   dismissUpdatesDisabledNotification = undefined;
 };
 
+// The remote view plays the media window's pictures and videos itself, in
+// step with it: checked on each change to what plays and each position the
+// media window reports, it's told at once when the media starts (really
+// plays), is paused, stopped, sped up or moved to another point, and every
+// 5 seconds while a video plays (see createRemoteViewGate); twice a second
+// at most while a picture is zoomed or moved (see the watchers further down).
+const pushRemoteViewMedia = () => {
+  if (remoteViewShowsMedia(currentSettings.value)) {
+    useTimer().updateRemoteView();
+  }
+};
+const pushRemoteViewMediaView = useThrottleFn(pushRemoteViewMedia, 500, true);
+
 onMounted(() => {
   void cleanTempPathOnStartup();
   congregationSettings.updateCongregationsWithMissingSettings();
@@ -2024,6 +2042,7 @@ watchImmediate(
     currentSettings.value?.remoteViewShowCountdown,
     currentSettings.value?.remoteViewCountdownMinutes,
     currentSettings.value?.remoteViewShowHands,
+    currentSettings.value?.remoteViewShowMedia,
     currentSettings.value?.remoteViewFocusLayout,
     currentSettings.value?.remoteViewPort,
     currentSettings.value?.zoomMeetingManagerEnable,
@@ -2032,6 +2051,32 @@ watchImmediate(
   ],
   () => {
     void syncRemoteView();
+  },
+);
+
+// The remote view plays the media window's pictures and videos itself, in
+// step with it (see pushRemoteViewMedia).
+watch(
+  () => [
+    mediaPlaying.value.url,
+    mediaPlaying.value.action,
+    mediaPlaying.value.duration,
+    mediaPlaying.value.playbackRate,
+    mediaPlaying.value.uniqueId,
+    mediaPlaying.value.playToken,
+    mediaPlaying.value.playbackConfirmedToken,
+    mediaPlaying.value.currentPosition,
+  ],
+  pushRemoteViewMedia,
+);
+watch(
+  () => [
+    mediaPlaying.value.zoom,
+    mediaPlaying.value.pan?.x,
+    mediaPlaying.value.pan?.y,
+  ],
+  () => {
+    void pushRemoteViewMediaView();
   },
 );
 
