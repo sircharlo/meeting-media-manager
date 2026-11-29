@@ -4052,9 +4052,10 @@ namespace M3.ZoomHelper
         /// if Zoom ignores that (`done` still false a moment later) is it
         /// really double-clicked there, lifted above M3's media window, the
         /// mouse put back afterwards (see RunRestoringInput), and not while
-        /// a modifier key is held (which would change what the click does).
-        /// Returns how it worked ("posted" or "click"), or null.</summary>
-        static string DoubleClickMiddle(IntPtr handle, Func<bool> done)
+        /// a modifier key is held (which would change what the click does),
+        /// nor with `postedOnly`. Returns how it worked ("posted" or "click"),
+        /// or null.</summary>
+        static string DoubleClickMiddle(IntPtr handle, Func<bool> done, bool postedOnly = false)
         {
             var frame = VisibleFrame(handle);
             int x = (frame.Left + frame.Right) / 2, y = (frame.Top + frame.Bottom) / 2;
@@ -4066,7 +4067,7 @@ namespace M3.ZoomHelper
             Native.PostMessage(target, Native.WmLButtonDblClk, new IntPtr(Native.MkLButton), point);
             Native.PostMessage(target, Native.WmLButtonUp, IntPtr.Zero, point);
             if (WaitUntil(done, 2000)) return "posted";
-            if (ModifierHeld()) return null;
+            if (postedOnly || ModifierHeld()) return null;
             Lifted(handle, () =>
             {
                 MoveCursor(x, y);
@@ -4102,12 +4103,15 @@ namespace M3.ZoomHelper
         /// to its second window, even under M3's media window): a window full
         /// screen on another screen is first double-clicked back there, then
         /// moved to the TV and double-clicked full screen. One full screen on
-        /// the TV already is left as it is. Replies where it was, and whether
-        /// it now is full screen on the TV.</summary>
+        /// the TV already is left as it is. With `postedOnly`, the mouse is
+        /// never used, should Zoom ignore the double-clicks sent to it (M3
+        /// putting the window back during the meeting, unasked). Replies where
+        /// it was, and whether it now is full screen on the TV.</summary>
         public static Dictionary<string, object> SecondWindowFullScreen(Dictionary<string, object> request)
         {
             var requested = GetRect(request, "screen");
             if (!requested.HasValue) throw new ZoomActionError("invalid-request");
+            var postedOnly = GetBool(request, "postedOnly");
             var screen = ScreenAt(requested.Value);
             // While sharing, Zoom moves its second window around by itself
             // (and puts it back once sharing stops: Zoom 7.2.5).
@@ -4122,11 +4126,11 @@ namespace M3.ZoomHelper
             if (monitor.HasValue && IsFullScreenOn(second, monitor.Value.Monitor))
             {
                 before = "elsewhere";
-                if (DoubleClickMiddle(second, () => HasTitleBar(second)) == null)
+                if (DoubleClickMiddle(second, () => HasTitleBar(second), postedOnly) == null)
                     return SecondWindowReply(second, screen, before, null);
             }
             if (Native.IsIconic(second) || !IsOnScreen(second, screen)) PlaceWindow(second, MiddleOf(screen, 0.8));
-            var via = DoubleClickMiddle(second, () => IsFullScreenOn(second, screen));
+            var via = DoubleClickMiddle(second, () => IsFullScreenOn(second, screen), postedOnly);
             return SecondWindowReply(second, screen, before, via);
         }
 

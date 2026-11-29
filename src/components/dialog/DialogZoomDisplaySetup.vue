@@ -221,6 +221,7 @@
 </template>
 
 <script setup lang="ts">
+import { useEventListener } from '@vueuse/core';
 import BaseDialog from 'components/dialog/BaseDialog.vue';
 import ConfirmDialog from 'components/dialog/ConfirmDialog.vue';
 import DoneCheck from 'components/ui/DoneCheck.vue';
@@ -228,13 +229,16 @@ import LiquidSpinner from 'components/ui/LiquidSpinner.vue';
 import { storeToRefs } from 'pinia';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { wasSetUpThisSession } from 'src/helpers/feature-nudges';
+import { ZOOM_MEDIA_SHARE_STOPPED_EVENT } from 'src/helpers/zoom';
 import {
   askZoomDisplaySetup,
   canPlaceZoomForDisplaySetup,
+  confirmZoomOnTv,
   finishZoomDisplaySetup,
   getDueZoomDisplaySetup,
   hasMeetingStarted,
   isMediaOnItsOwnScreen,
+  keepZoomSecondWindowOnTv,
   restoreMediaAfterZoomDisplaySetup,
   retryZoomDisplayPlacement,
   revealZoomForDisplaySetup,
@@ -413,7 +417,9 @@ const reveal = () => place(revealZoomForDisplaySetup);
 const retry = () => place(retryZoomDisplayPlacement);
 
 // The media display shows again, over Zoom's window, while the user reads.
+// Zoom's window there, M³ keeps it there for the meeting, if M³ put it there.
 const allSet = () => {
+  confirmZoomOnTv();
   restoreMediaAfterZoomDisplaySetup();
   step.value = 'done';
 };
@@ -535,8 +541,22 @@ onBeforeUnmount(() => {
   attention.releasePlace(SCREEN_REQUEST);
 });
 
+// Zoom moves its second window while sharing: once M³'s own media share is
+// over, M³ puts it back on the TV, if this meeting's setup put it there.
+useEventListener(globalThis, ZOOM_MEDIA_SHARE_STOPPED_EVENT, () => {
+  void keepZoomSecondWindowOnTv('share-stopped');
+});
+
 // A profile opened: its question keeps its place at once.
 watch(currentCongregation, updatePlace);
+
+// The media display hidden, the TV shows Zoom's window: still there?
+watch(
+  () => currentState.mediaWindowVisible,
+  (visible) => {
+    if (!visible) void keepZoomSecondWindowOnTv('media-hidden');
+  },
+);
 
 // Zoom's done for now (the check, an automation): the question is asked
 // right away, rather than at the next try. It still waits for its turn

@@ -1,4 +1,5 @@
 import type { ChildProcess } from 'node:child_process';
+import type { ZoomScreenRect } from 'src/types';
 
 import { MEDIA_WINDOW_TITLE } from 'src/constants/zoom';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -14,8 +15,11 @@ import {
 } from './support';
 import {
   findWindowByTitle,
+  getScreens,
   getVisibleWindowRects,
   getWindowRect,
+  type ScreenBounds,
+  watchCursor,
 } from './windows';
 
 // Only the share part of the Zoom helper, live: what happens between
@@ -36,6 +40,18 @@ const TIMING_LINE =
 const MAX_AFTER_CLICK_MS = 2500;
 
 type Rect = ReturnType<typeof getWindowRect>;
+
+/** Whether the middle of a window is on a screen. */
+const holdsMiddleOf = (screen: ScreenBounds, window: ZoomScreenRect) => {
+  const x = window.x + window.width / 2;
+  const y = window.y + window.height / 2;
+  return (
+    x >= screen.x &&
+    x < screen.x + screen.width &&
+    y >= screen.y &&
+    y < screen.y + screen.height
+  );
+};
 
 /** Whether a window sits over another one, within a few pixels. */
 const covers = (window: Rect, other: Rect) =>
@@ -232,6 +248,42 @@ describe.skipIf(!canRunLive)('Zoom helper, live share', () => {
     const after = await layout();
     expect(after?.meeting?.handle).toBe(before?.meeting?.handle);
     expect(after?.second?.handle).toBe(before?.second?.handle);
+  });
+
+  // With the second window full screen on another screen (the TV, behind
+  // M³'s media window), sharing moves it off the TV (to the meeting window's
+  // place, or full screen on the main screen), where Zoom leaves it once
+  // sharing stops (Zoom 7.2.5): M³ then puts it back (see
+  // keepZoomSecondWindowOnTv), through window messages only.
+  it('puts the second window back full screen on the TV after a share, without the mouse', async (context) => {
+    const before = (await helper.request({ type: 'window-layout' })).layout;
+    const meeting = before?.meeting?.frame;
+    const tv =
+      meeting && getScreens().find((screen) => !holdsMiddleOf(screen, meeting));
+    if (!before?.second || !tv) {
+      print('    needs Zoom\'s "Dual window" on and a second screen');
+      context.skip();
+    }
+    const fullScreenOnTv = (postedOnly: boolean) =>
+      helper.request({
+        postedOnly,
+        screen: tv as ScreenBounds,
+        type: 'second-window-full-screen',
+      });
+    expect((await fullScreenOnTv(false)).secondWindow?.fullScreen).toBe(true);
+
+    expect(await startShare()).toMatchObject({ changed: true, ok: true });
+    expect(await stopShare()).toMatchObject({ changed: true, ok: true });
+    await sleep(1500);
+    const moved = (await helper.request({ type: 'window-layout' })).layout;
+    print(`    after the share: ${JSON.stringify(moved?.second?.frame)}`);
+
+    const watch = await watchCursor();
+    const putBack = await fullScreenOnTv(true);
+    const positions = watch.stop();
+    print(`    put back: ${JSON.stringify(putBack.secondWindow)}`);
+    expect(putBack.secondWindow?.fullScreen).toBe(true);
+    expect(positions, 'the mouse never moved').toHaveLength(1);
   });
 
   it("reads Zoom's audio menu from the share toolbar, without stopping the share or leaving the menu open", async () => {

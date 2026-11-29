@@ -5,6 +5,7 @@ import { flushPromises, mount, type VueWrapper } from '@vue/test-utils';
 import { installQuasarPlugin } from 'app/test/vitest/helpers/install-quasar-plugin';
 import { installPinia } from 'app/test/vitest/mocks/pinia';
 import { defaultSettings } from 'src/constants/settings';
+import { ZOOM_MEDIA_SHARE_STOPPED_EVENT } from 'src/helpers/zoom';
 import { __testables } from 'src/helpers/zoom-display-setup';
 import { SCREEN_PRIORITY, useAttentionStore } from 'stores/attention';
 import { useCongregationSettingsStore } from 'stores/congregation-settings';
@@ -26,8 +27,12 @@ const meeting = vi.hoisted(() => ({
 
 const zoom = vi.hoisted(() => ({
   canPlace: false,
+  // When the user confirmed Zoom on the TV.
+  confirmOnTv: vi.fn(),
   // What the setup did to the media window and to Zoom, in order.
   events: [] as string[],
+  // When M³ looked again at whether Zoom is still on the TV.
+  keepOnTv: vi.fn(),
   mediaOnItsOwnScreen: true,
   placements: [] as string[],
 }));
@@ -59,7 +64,9 @@ vi.mock('src/helpers/zoom-display-setup', async (importOriginal) => {
   return {
     ...original,
     canPlaceZoomForDisplaySetup: () => zoom.canPlace,
+    confirmZoomOnTv: zoom.confirmOnTv,
     isMediaOnItsOwnScreen: async () => zoom.mediaOnItsOwnScreen,
+    keepZoomSecondWindowOnTv: zoom.keepOnTv,
     retryZoomDisplayPlacement: async () => nextPlacement(),
     revealZoomForDisplaySetup: async () => {
       // Hides the media display (the Zoom Meeting Manager is off here).
@@ -475,6 +482,56 @@ describe('DialogZoomDisplaySetup: the answers', () => {
 
     expect(text()).toContain('Will the speaker be on Zoom today?');
     expect(text()).not.toContain("Great, you're all set!");
+  });
+});
+
+describe('DialogZoomDisplaySetup: Zoom kept on the TV', () => {
+  it.each([
+    ['"Yes" (Zoom full screen on the TV)', [], 'Yes'],
+    ['"Done" after fixing it', ['No'], 'Done'],
+  ])(
+    'counts Zoom as on the TV after %s',
+    async (_, before: string[], answer) => {
+      zoom.canPlace = true;
+      await askQuestion();
+      await click('Yes');
+      await click('Hide the media display');
+      for (const label of before) await click(label);
+      expect(zoom.confirmOnTv).not.toHaveBeenCalled();
+
+      await click(answer);
+
+      expect(zoom.confirmOnTv).toHaveBeenCalledTimes(1);
+    },
+  );
+
+  it('never counts it as on the TV after "Skip for now"', async () => {
+    zoom.canPlace = true;
+    await askQuestion();
+    await click('Yes');
+    await click('Hide the media display');
+    await click('No');
+
+    await click('Skip for now');
+
+    expect(zoom.confirmOnTv).not.toHaveBeenCalled();
+  });
+
+  // Zoom moves its second window while sharing: whether it's still on the
+  // TV is up to keepZoomSecondWindowOnTv.
+  it('looks again as the media display hides, and once M³ stops sharing', async () => {
+    await mountSetup();
+
+    useCurrentStateStore().mediaWindowVisible = false;
+    await flushPromises();
+    expect(zoom.keepOnTv).toHaveBeenCalledExactlyOnceWith('media-hidden');
+
+    useCurrentStateStore().mediaWindowVisible = true;
+    await flushPromises();
+    expect(zoom.keepOnTv).toHaveBeenCalledTimes(1);
+
+    globalThis.dispatchEvent(new Event(ZOOM_MEDIA_SHARE_STOPPED_EVENT));
+    expect(zoom.keepOnTv).toHaveBeenLastCalledWith('share-stopped');
   });
 });
 
