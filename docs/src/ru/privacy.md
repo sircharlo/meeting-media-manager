@@ -65,7 +65,7 @@ M³ отправляет диагностические данные в [Sentry]
 
 - **Zoom:** M³ управляет приложением Zoom на вашем компьютере. Сам он ничего не отправляет на серверы Zoom.
 - **OBS Studio:** M³ подключается к OBS Studio на вашем компьютере или в локальной сети.
-- **Удаленный таймер:** M³ запускает в вашей локальной сети небольшой веб-сервер, чтобы на другом устройстве можно было показывать таймер встречи.
+- **The remote view:** M³ runs a small web server on your local network, so a tablet or phone you paired with it can show the meeting timer, the countdown to the meeting, Zoom's raised hands and, if you turn it on, the picture or video the media window shows (only that file, only to paired devices, while it's shown). Paired devices are remembered on your computer only.
 
 Когда вы показываете официальный сайт Свидетелей Иеговы в окне сайта M³, сайт работает так же, как в веб-браузере.
 

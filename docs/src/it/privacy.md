@@ -65,7 +65,7 @@ Se li usi, M³ funziona anche con i seguenti, sul tuo computer o sulla tua rete 
 
 - **Zoom:** M³ controlla l'app Zoom sul tuo computer. M³ stesso non invia nulla ai server di Zoom.
 - **OBS Studio:** M³ si connette a OBS Studio sul tuo computer o sulla tua rete locale.
-- **Il timer remoto:** M³ esegue un piccolo server web sulla tua rete locale, così un altro dispositivo può mostrare il timer dell'adunanza.
+- **The remote view:** M³ runs a small web server on your local network, so a tablet or phone you paired with it can show the meeting timer, the countdown to the meeting, Zoom's raised hands and, if you turn it on, the picture or video the media window shows (only that file, only to paired devices, while it's shown). Paired devices are remembered on your computer only.
 
 Quando visualizzi il sito ufficiale dei Testimoni di Geova nella finestra del sito di M³, funziona come in un browser web.
 

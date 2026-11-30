@@ -168,7 +168,7 @@ Un pulsante **Avviso mano** nel popup del timer mostra una grande mano sulla vis
 
 #### Timer su tablet {#user-guide-timer-remote}
 
-Il [timer remoto](/settings-guide#timer-remote) opzionale rende disponibile una copia di sola lettura della visualizzazione del timer come pagina web sulla rete locale. Apri l'indirizzo mostrato nel popup del timer nel browser di un tablet o di un telefono posto sul leggio: l'oratore vedrà il tempo rimanente in modo riservato, mentre tutti i controlli restano in M³. Il suo layout mirato opzionale mostra il tempo in un anello di avanzamento, con i nomi dei partecipanti Zoom che hanno alzato la mano elencati accanto. La pagina inoltre mantiene acceso lo schermo del tablet finché è aperta, così non si blocca a metà parte.
+The optional [remote view](/settings-guide#remote-view) shows the timer, the countdown to the meeting, Zoom's raised hands and, in beta, the pictures and videos the media window shows on a tablet or phone at the lectern, so the speaker sees the remaining time privately, while all the controls stay in M³. Pair the device once by scanning the QR code M³ shows, or by typing its code: the remote view button on the action island opens its popup, and M³ opens it by itself before meetings until a paired device connects. Its focus layout shows the time in a progress ring, with the names of Zoom participants who raised their hand listed beside it. La pagina inoltre mantiene acceso lo schermo del tablet finché è aperta, così non si blocca a metà parte.
 
 #### Accesso rapido {#user-guide-timer-quick-access}
 

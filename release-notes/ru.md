@@ -4,6 +4,12 @@
 
 Полный список изменений между версиями смотрите файл CHANGELOG.md на GitHub.
 
+## СЛЕДУЮЩАЯ ВЕРСИЯ
+
+### ✨ Новые возможности
+
+- ✨ **Remote View**: The timer remote is now the remote view, with a section of its own in Settings. Besides the timer, it can show the countdown to the meeting (from the meeting schedule), the names of Zoom participants who raised their hand, and, in beta, the pictures and videos the media window shows (the device plays them itself, muted and in step with M³, with the time left in videos), each with its own switch. It keeps the device's screen on, unless **Keep the screen on** is turned off in M³. A tablet or phone now has to be paired before it can see anything: scan the QR code M³ shows, or open the address and type the 6-digit code, which changes every minute and only works while M³ shows it. Paired devices are remembered, can be renamed or forgotten, and a new remote view button on the action island shows whether one is connected and opens its popup, with the QR code, the code and the paired devices. On meeting days, M³ opens that popup by itself after the Zoom steps and the song check, until a paired device connects. Profiles that used the timer remote keep it on, on the same port; their tablet pairs once.
+
 ## v26.11.6
 
 ### ✨ Новые возможности

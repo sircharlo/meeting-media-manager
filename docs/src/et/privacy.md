@@ -65,7 +65,7 @@ M³ töötab ka järgmiste programmide ja funktsioonidega sinu arvutis või koha
 
 - **Zoom:** M³ juhib sinu arvutis olevat Zoomi rakendust. M³ ise ei saada Zoomi serveritesse midagi.
 - **OBS Studio:** M³ ühendub OBS Studioga sinu arvutis või kohalikus võrgus.
-- **Taimeri kaugkuva:** M³ käitab sinu kohalikus võrgus väikest veebiserverit, et mõni teine seade saaks näidata koosoleku taimerit.
+- **The remote view:** M³ runs a small web server on your local network, so a tablet or phone you paired with it can show the meeting timer, the countdown to the meeting, Zoom's raised hands and, if you turn it on, the picture or video the media window shows (only that file, only to paired devices, while it's shown). Paired devices are remembered on your computer only.
 
 Kui kuvad Jehoova tunnistajate ametlikku veebisaiti M³ veebisaidi aknas, töötab see samamoodi nagu veebibrauseris.
 

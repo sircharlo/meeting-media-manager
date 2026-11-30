@@ -168,7 +168,7 @@ Ti button a **Pakaammo babaen ti ima** iti popup ti timer ket mangipakita iti da
 
 #### Timer iti Tablet {#user-guide-timer-remote}
 
-Ti opsional a [remote ti timer](/settings-guide#timer-remote) ket mangipaay iti kopia ti iskrin ti timer a para laeng iti panangkita, kas web page iti lokal a network-mo. Luktam ti address a makita iti popup ti timer iti browser ti tablet wenno telepono nga adda iti pulpito, ket ti ispiker laeng ti makakita iti nabati nga oras, bayat nga agtalinaed iti M³ amin a kontrol. Ti opsional a focus layout-na ket mangipakita iti oras iti progress ring, a nakalista iti abayna dagiti nagan dagiti participant iti Zoom a nangingato iti imada. Pagtalinaeden met ti panid a naka-on ti iskrin ti tablet bayat a nakalukat dayta, tapno saan nga ag-lock iti tengnga ti paset.
+The optional [remote view](/settings-guide#remote-view) shows the timer, the countdown to the meeting, Zoom's raised hands and, in beta, the pictures and videos the media window shows on a tablet or phone at the lectern, so the speaker sees the remaining time privately, while all the controls stay in M³. Pair the device once by scanning the QR code M³ shows, or by typing its code: the remote view button on the action island opens its popup, and M³ opens it by itself before meetings until a paired device connects. Its focus layout shows the time in a progress ring, with the names of Zoom participants who raised their hand listed beside it. Pagtalinaeden met ti panid a naka-on ti iskrin ti tablet bayat a nakalukat dayta, tapno saan nga ag-lock iti tengnga ti paset.
 
 #### Napartak nga Access {#user-guide-timer-quick-access}
 

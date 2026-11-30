@@ -168,7 +168,7 @@ Gumb **Opozorilo glede dvignjene roke** v pojavnem oknu časovnika prikaže veli
 
 #### Časovnik na tablici {#user-guide-timer-remote}
 
-Neobvezni [oddaljeni časovnik](/settings-guide#timer-remote) streže kopijo prikaza časovnika kot spletno stran v vašem lokalnem omrežju. Odpri naslov, prikazan v pojavnem oknu časovnika, v brskalniku tablice ali telefona na govorniškem pultu, in govornik bo preostali čas videl zasebno, medtem ko vse kontrole ostanejo v M³. Njegov izbirni osrednji prikaz prikazuje čas v krogu napredka, ob njem pa so našteta imena udeležencev Zooma, ki so dvignili roko. Stran tudi ohranja zaslon tablice buden, dokler je odprta, da se med delom ne zaklene.
+The optional [remote view](/settings-guide#remote-view) shows the timer, the countdown to the meeting, Zoom's raised hands and, in beta, the pictures and videos the media window shows on a tablet or phone at the lectern, so the speaker sees the remaining time privately, while all the controls stay in M³. Pair the device once by scanning the QR code M³ shows, or by typing its code: the remote view button on the action island opens its popup, and M³ opens it by itself before meetings until a paired device connects. Its focus layout shows the time in a progress ring, with the names of Zoom participants who raised their hand listed beside it. Stran tudi ohranja zaslon tablice buden, dokler je odprta, da se med delom ne zaklene.
 
 #### Hiter dostop {#user-guide-timer-quick-access}
 

@@ -505,19 +505,7 @@ M³ 会在共享文件夹中为每个即将举行的聚会创建一个文件夹�
 
 ### 远程计时器 {#timer-remote}
 
-<!-- **Settings**: `timerRemoteEnable`, `timerRemoteFocusLayout`, `timerRemotePort` -->
-
-开启后，M³ 会在本地网络上以网页形式提供计时器显示的只读副本，供讲台上的平板电脑或手机使用：讲者可以看到剩余时间，而这些时间不会显示在会众的屏幕上或 Zoom 共享画面中。该网页会实时跟随计时器，包括聚会开始前的倒计时、时钟、超时颜色和举手提示，所有控制仍保留在 M³ 中。
-
-开启**远程计时器聚焦布局**后，页面会用大号进度环显示时间：时间充裕时呈青绿色，最后一分钟变为黄色，超时后变为红色并显示超时时间（`+02:18`）。已举手的 Zoom 参与者会按举手顺序列在旁边，前四位显示姓名，其余显示人数；每有一只手举起，都会闪现几秒钟的“有人举手”横幅，同时名单继续显示。默认显示仍为普通的大号时间。
-
-页面打开期间会保持设备屏幕常亮，因此讲台上的平板电脑不会在节目进行中锁定或变暗。如果浏览器不允许在该页面的普通 HTTP 地址上这样做，页面会播放无声视频来保持屏幕常亮。
-
-要在设备上打开的地址会列在计时器弹出窗口中，并附有复制按钮。只有在其他程序已占用该端口时才需要更改端口。请注意，开启此功能时，同一网络上的任何人都可以打开该网页；网页上只显示计时器。
-
-这些地址也会列在“设置”中远程计时器端口的下方。如果网页能在这台计算机上打开，但在平板电脑上打不开，很可能是 Windows 防火墙在阻止它。 Windows 只会询问一次是否允许 M³ 接受连接；如果这个问题被关闭了，或者 M³ 只被允许在专用网络上运行，而计算机所在的网络是公用网络，Windows 就会继续阻止，不再询问。在 Windows 上，M³ 会在地址下方提示这一点，点击 **在 Windows 防火墙中允许**，Windows 请求管理员许可后，就会放行该网页。 Microsoft Store 版本在安装时就会允许。
-
-**默认**：`false`，端口 `8787`
+The timer remote is now the [remote view](#remote-view), with a section of its own in Settings: besides the timer, it can show the countdown to the meeting and Zoom's raised hands. Profiles that had the timer remote on have the remote view on, showing the timer, on the same port. The tablet pairs once with a code (see [Pairing Devices](#remote-view-pairing)).
 
 ### 计时器显示格式 {#timer-display-formats}
 
@@ -538,6 +526,70 @@ M³ 会在共享文件夹中为每个即将举行的聚会创建一个文件夹�
 <!-- **Settings**: `timerBackgroundColor`, `timerTextColor`, `timerTextSize`, `timerOvertimeIndicator`, `timerOvertimeBackgroundColor`, `timerOvertimeTextColor`, `timerOvertimeAnimation`, `timerOvertimeShowAmountOnly` -->
 
 可以自定义计时器的文字大小和颜色，并设置超时提示，例如不同的背景和文字颜色、闪烁效果，以及在正计时模式下只显示超出的时间。
+
+## Remote View {#remote-view}
+
+### Remote View {#remote-view-enable}
+
+<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
+
+When turned on, M³ serves a read-only screen on your local network for a tablet or phone at the lectern, so the speaker sees the time without it being on the congregation's screen or in a Zoom share. All the controls stay in M³, and only [paired devices](#remote-view-pairing) can see it.
+
+What it shows has a setting of its own for each part:
+
+- **Show the meeting timer**: the part being timed, the time left and the overtime, during the meeting. It's only offered when the meeting timer is on.
+- **Show the countdown to the meeting**: before the meeting, a countdown to its start time, from the meeting schedule. **Start the countdown this many minutes before** sets when it appears.
+- **Show raised hands from Zoom**: the Zoom participants whose hand is raised, in the order they raised them. It's only offered when the Zoom Meeting Manager's raised-hand alert is on (Windows).
+- **Show the media window** (beta): the pictures and videos the media window shows (see [Media Window](#remote-view-media)).
+
+When there's nothing else to show, the screen shows the time of day. With **Keep the screen on** (on by default), the page keeps the device's screen awake while it's open, so a tablet at the lectern doesn't lock or dim mid-part. It's set here, in M³, not on the device. 如果浏览器不允许在该页面的普通 HTTP 地址上这样做，页面会播放无声视频来保持屏幕常亮。
+
+**Default**: `false`; when on, the timer, the countdown (from 10 minutes before) and the raised hands are shown.
+
+### Media Window (Beta) {#remote-view-media}
+
+<!-- **Settings**: `remoteViewShowMedia` -->
+
+Shows the picture or video the media window shows, so the speaker sees what the congregation sees, with the time left in a video. For a song, it shows its title and the time left. The timer moves to a card beside it, with the raised hands under it, and on a phone held upright, everything is stacked. When nothing else is shown, the media takes the whole screen.
+
+The device plays the file itself, muted, so this computer does no extra work: a picture follows M³ as it's zoomed and moved, and a video starts once it really plays in the media window, then follows M³'s position and speed. The device keeps to M³'s clock, measuring the network's delay, so a video isn't behind by the time it takes to get there; a small difference is made up by playing a little faster or slower, and one of more than half a second by a jump. M³ only tells the device when something changes (play, pause, stop, speed, a jump to another point) and checks the video's position every 5 seconds. A website being shown isn't. Each file is only reachable by paired devices, at an address made for it that stops working once it's no longer shown. A device that can't play a video's format shows its title and time left instead.
+
+**Default**: `false`.
+
+### Focus Layout {#remote-view-focus-layout}
+
+<!-- **Settings**: `remoteViewFocusLayout` -->
+
+Shows the time in a large progress ring instead of the plain time: teal while there's time to spare, yellow in the last minute, then red with the amount of overtime (`+02:18`). The raised hands are listed beside it, in the order they were raised, with the first four by name and a count of the rest, and each new hand flashes a "Hand raised" banner for a few seconds.
+
+**默认**：`true`
+
+### Pairing Devices {#remote-view-pairing}
+
+<!-- **Settings**: `remoteViewPairBeforeMeeting`, `remoteViewPair` -->
+
+A tablet or phone has to be paired once before it can see the remote view; until then it only sees a screen asking for a code. The remote view button on the action island (or **Pair a device** here) opens the remote view's popup, with a QR code, the address to open, and a 6-digit code:
+
+- Scan the QR code with the device's camera, and it's paired right away.
+- Or open the address in the device's browser and type the code. The code changes every minute, and the previous one keeps working for another minute.
+
+Codes only work while that popup is open in M³. After 5 wrong codes in a minute, a device has to wait a minute, and M³ warns you if someone keeps trying. A paired device is remembered on this computer, and connects by itself next time. The same popup lists the paired devices, which are connected now, and lets you rename them or forget one, which disconnects it at once. A device that hasn't connected for 90 days is forgotten.
+
+With **Show the pairing screen before each meeting** on, M³ opens this popup by itself on meeting days, after the Zoom steps and the song check, unless a paired device has already connected that day.
+
+On an iPad or iPhone, a remote view added to the Home Screen keeps its own data apart from Safari: pair it from there, by typing the code.
+
+**Default**: `true` (show before each meeting)
+
+### Port and Network {#remote-view-port}
+
+<!-- **Settings**: `remoteViewPort` -->
+
+The network port the remote view is served on. Change it only if another program already uses it. The addresses to open on the device are listed under this setting, with a copy button, the one this computer is on the network with first (not that of a virtual adapter, such as WSL's, a virtual machine's or a VPN's).
+
+如果网页能在这台计算机上打开，但在平板电脑上打不开，很可能是 Windows 防火墙在阻止它。 Windows 只会询问一次是否允许 M³ 接受连接；如果这个问题被关闭了，或者 M³ 只被允许在专用网络上运行，而计算机所在的网络是公用网络，Windows 就会继续阻止，不再询问。在 Windows 上，M³ 会在地址下方提示这一点，点击 **在 Windows 防火墙中允许**，Windows 请求管理员许可后，就会放行该网页。 Microsoft Store 版本在安装时就会允许。
+
+**Default**: `8787`
 
 ## 集成 {#integrations}
 
@@ -585,7 +637,7 @@ Zoom 没有提供合适的自动化接口，因此 M³ 通过 Zoom 应用的辅�
 
 <!-- **Settings**: `zoomMeetingManagerHandAlert` -->
 
-聚会期间，M³ 会留意 Zoom 参与者列表中的举手情况。有人举手时，M³ 中的通知可以让您一键为该参与者 **取消静音**，在对方讲完后再一键 **将其静音并放下举手**。操作图标上的 Zoom 按钮也会列出举手的人，并提供相同的按钮。每项操作都会根据确切的名字，作用于该参与者在 Zoom 中自己的那一行；如果两位参与者同名，M³ 不会对其中任何一位进行操作。
+During a meeting, M³ watches Zoom's participants list for raised hands, every second. While you share in Zoom, Zoom hides its meeting window and the list with it: M³ then opens the list in a window of its own from Zoom's share toolbar, to keep reading it. 有人举手时，M³ 中的通知可以让您一键为该参与者 **取消静音**，在对方讲完后再一键 **将其静音并放下举手**。操作图标上的 Zoom 按钮也会列出举手的人，并提供相同的按钮。每项操作都会根据确切的名字，作用于该参与者在 Zoom 中自己的那一行；如果两位参与者同名，M³ 不会对其中任何一位进行操作。
 
 如果启用了[聚会计时器](#meeting-timer)，计时器显示上还会为主席显示一只带有参与者名字的大手，计时器和 Zoom 弹出窗口中的 **举手提示** 按钮也可以手动显示它。这部分需要计时器显示；通知和按钮在没有计时器显示时也能使用。
 

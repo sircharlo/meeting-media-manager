@@ -65,7 +65,7 @@ Mai te peu e fa’a’ohipa ’oe ia rātou, e ’ohipa ato’a M³ e teie mau m
 
 - **Zoom:** E fa’atere M³ i te porotarama Zoom i ni’a i tō ’oe roro uira. ’Aita ’oia iho e hāpono i te hō’ē a’e mea i te mau roro uira tāvini a Zoom.
 - **OBS Studio:** E tū’ati M³ iā OBS Studio i ni’a i tō ’oe roro uira ’aore rā i ni’a i tō ’oe reni itenati nō te fare.
-- **Haapa'oraa taime mai te ātea:** E fa’a’ohipa M³ i te hō’ē porotarama tāvini itenati iti i ni’a i tō ’oe reni itenati nō te fare, ’ia nehenehe te tahi atu mātini e fa’a’ite i te fa’atere-hora nō te putuputura’a.
+- **The remote view:** M³ runs a small web server on your local network, so a tablet or phone you paired with it can show the meeting timer, the countdown to the meeting, Zoom's raised hands and, if you turn it on, the picture or video the media window shows (only that file, only to paired devices, while it's shown). Paired devices are remembered on your computer only.
 
 ’Ia fa’a’ite ’oe i te tahua natirara mana a te mau Ite nō Iehova i roto i te ha’amāramarama o te tahua natirara o M³, e ’ohipa te reira mai i roto i te hō’ē porotarama itenati.
 
