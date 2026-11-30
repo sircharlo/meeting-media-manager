@@ -179,7 +179,16 @@ describe('remote view', () => {
     expect(page.body).toMatch(/<main id="display" class="display" hidden>/);
 
     expect((await get(port, '/app.js')).response.status).toBe(200);
-    expect((await get(port, '/app.css')).response.status).toBe(200);
+    const css = await get(port, '/app.css');
+    expect(css.response.status).toBe(200);
+    // Heights in what's shown (dvh), where the browser has it.
+    const [units, ...rules] = css.body.split('\n');
+    expect(units).toBe(
+      ':root { --vw: 1vw; --vh: 1vh; --vmin: 1vmin; } @supports (height: 1dvh) { :root { --vh: 1dvh; --vmin: 1dvmin; } }',
+    );
+    const measured = rules.join('\n');
+    expect(measured).toContain('calc(var(--vh) * ');
+    expect(measured).not.toMatch(/\d(?:vh|vw|vmin)\b/);
     expect((await get(port, '/nope')).response.status).toBe(404);
     // Only the page's own files: no built-in object member answers (CodeQL
     // js/unvalidated-dynamic-method-call).
@@ -196,6 +205,28 @@ describe('remote view', () => {
     expect(new TextDecoder().decode(clipBytes.slice(4, 8))).toBe('ftyp');
   });
 
+  it('tells a page kept open when M3 serves another', async () => {
+    const { setRemoteViewText, startRemoteView } =
+      await import('../remote-view');
+    const port = await freePort();
+    await startRemoteView(port);
+    setRemoteViewText({ lang: 'en' });
+    const buildOf = async () => {
+      const page = (await get(port, '/')).body;
+      const session = JSON.parse((await get(port, '/api/session')).body) as {
+        build: string;
+      };
+      expect(page).toContain(`data-build="${session.build}"`);
+      return session.build;
+    };
+    const english = await buildOf();
+    // Another language: another page, which a page left open reloads to.
+    setRemoteViewText({ lang: 'fr' });
+    expect(await buildOf()).not.toBe(english);
+    setRemoteViewText({ lang: 'en' });
+    expect(await buildOf()).toBe(english);
+  });
+
   it("gives a device that isn't paired nothing of the meeting", async () => {
     const { startRemoteView, updateRemoteView } =
       await import('../remote-view');
@@ -209,6 +240,7 @@ describe('remote view', () => {
 
     const session = await get(port, '/api/session');
     expect(JSON.parse(session.body)).toEqual({
+      build: expect.stringMatching(/^[\da-f]{16}$/),
       paired: false,
       pairing: false,
     });
@@ -229,7 +261,7 @@ describe('remote view', () => {
     });
 
     const session = JSON.parse((await get(port, '/api/session')).body);
-    expect(session).toEqual({ paired: false, pairing: true });
+    expect(session).toMatchObject({ paired: false, pairing: true });
 
     const paired = await pair(port, { code: state.code, device: 'iPad' });
     expect(paired.status).toBe(200);
@@ -543,7 +575,7 @@ describe('remote view', () => {
 
     const css = (await get(port, '/app.css')).body;
     expect(css).toContain(
-      '.time { font-size: max(1rem, min(26vw, 40vh, calc(94vw / (var(--chars, 5) * .62))));',
+      '.time { font-size: max(1rem, min(calc(var(--vw) * 26), calc(var(--vh) * 40), calc(calc(var(--vw) * 94) / (var(--chars, 5) * .62))));',
     );
     const js = (await get(port, '/app.js')).body;
     expect(js).toContain("el.time.style.setProperty('--chars'");

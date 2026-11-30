@@ -45,6 +45,18 @@ describe('isRemoteViewOn', () => {
 });
 
 describe('toRemoteViewData', () => {
+  it("keeps the device's screen on unless M3's setting says not to", () => {
+    expect(
+      toRemoteViewData(running, { remoteViewEnable: true }).keepAwake,
+    ).toBe(true);
+    expect(
+      toRemoteViewData(running, {
+        remoteViewEnable: true,
+        remoteViewKeepAwake: false,
+      }).keepAwake,
+    ).toBe(false);
+  });
+
   it('passes the part being timed when the remote view shows the timer', () => {
     const data = toRemoteViewData(running, {
       enableTimerDisplay: true,
@@ -143,6 +155,15 @@ describe('toRemoteViewMedia', () => {
   });
 
   it('waits for the media window to really play a video', () => {
+    // Just asked to play: no token yet, until the media page issues one.
+    expect(
+      toRemoteViewMedia({
+        ...playing,
+        currentPosition: 0,
+        playbackConfirmedToken: 0,
+        playToken: 0,
+      }),
+    ).toMatchObject({ paused: true, position: 0 });
     // Asked to play, not playing yet: the device waits at the start.
     expect(
       toRemoteViewMedia({

@@ -1723,6 +1723,26 @@ namespace M3.ZoomHelper
             return RequireMeetingWindow();
         }
 
+        /// <summary>Where the raised hands are read: as for the other
+        /// participants actions (see RequireParticipantsWindow), except while
+        /// sharing hides the meeting window, list included. The list is read
+        /// in its own window then, opened from the share toolbar when it isn't
+        /// (Zoom closes it when a share starts or stops), never by bringing
+        /// the meeting window back over what's shared.</summary>
+        static El HandsWindow()
+        {
+            if (FindMeetingWindow() != null || !IsSharing()) return RequireParticipantsWindow();
+            ShareParticipants();
+            El list = null;
+            WaitUntil(() =>
+            {
+                list = PoppedOutPanel();
+                return list != null;
+            }, 2000);
+            if (list == null) throw new ZoomActionError("participants-panel-not-opened");
+            return list;
+        }
+
         /// <summary>The participants panel's heading ("Participants (3)"): the
         /// text with a count in brackets that isn't part of a list (waiting
         /// room section headers are), or the title of the panel's own window
@@ -2041,16 +2061,24 @@ namespace M3.ZoomHelper
         /// someone is waiting; the waiting room is then the first section.</summary>
         static List<Row> ParticipantRows(El window)
         {
-            var result = new List<Row>();
             var list = ParticipantsList(window);
-            if (list == null) return result;
-            var rows = Uia.Descendants(list, Uia.ListItemType);
+            if (list == null) return new List<Row>();
+            return RowsOf(Uia.Descendants(list, Uia.ListItemType), null);
+        }
+
+        /// <summary>The rows of the list's items (see ParticipantRows). With
+        /// `withWord`, only those whose details have that word, the others
+        /// left out before their name is read (one look into the row each).</summary>
+        static List<Row> RowsOf(List<El> rows, string withWord)
+        {
+            var result = new List<Row>();
             var headers = new List<int>();
             for (int i = 0; i < rows.Count; i++)
                 if (SectionHeader.IsMatch(SplitSegments(rows[i].Name)[0])) headers.Add(i);
             for (int i = 0; i < rows.Count; i++)
             {
                 if (headers.Contains(i)) continue;
+                if (withWord != null && !HasWord(rows[i].Name, withWord)) continue;
                 var section = headers.Count >= 2 && headers[0] < i && i < headers[1] ? "waiting" : "meeting";
                 var texts = Named(Uia.Descendants(rows[i], Uia.TextType));
                 result.Add(new Row
@@ -2842,12 +2870,72 @@ namespace M3.ZoomHelper
         public static Dictionary<string, object> RaisedHands(string phrase)
         {
             if (string.IsNullOrEmpty(phrase)) throw new ZoomActionError("hand-phrase-not-learned");
-            var window = RequireParticipantsWindow();
-            OpenParticipantsPanel(window);
             var names = new List<object>();
-            foreach (var row in ParticipantRows(window))
-                if (row.Section == "meeting" && HasWord(row.Details, phrase) && !names.Contains(row.Name)) names.Add(row.Name);
+            foreach (var row in RowsOf(HandsListRows(), phrase))
+                if (row.Section == "meeting" && !names.Contains(row.Name)) names.Add(row.Name);
             return new Dictionary<string, object> { { "raisedHands", names } };
+        }
+
+        // The participants list read last time, and the window it's in (the
+        // meeting window, or the list's own): M3 reads raised hands every
+        // second, and finding the list takes several looks through Zoom's
+        // whole window (about 0.1 s each, Zoom busy answering meanwhile),
+        // while reading a list already found takes about 0.01 s.
+        static El handsList;
+        static IntPtr handsListHost = IntPtr.Zero;
+
+        /// <summary>The window the participants list is read in now, by
+        /// window handles alone: the list's own window when there is one
+        /// (popped out, or opened while sharing), else the meeting window
+        /// (the one with Zoom's toolbar, see MeetingWindowHandles) when it
+        /// shows. Zero when neither does (a share starting, say).</summary>
+        static IntPtr HandsHost()
+        {
+            var popped = TopWindows(PoppedOutPanelClass, true);
+            if (popped.Count > 0) return popped[0];
+            foreach (var handle in MeetingWindowHandles())
+                if (HasChildWindow(handle, ControlPanelClass)) return handle;
+            return IntPtr.Zero;
+        }
+
+        /// <summary>Whether the element still shows (a list Zoom hid with its
+        /// panel can still answer): its size as of now, not as found.</summary>
+        static bool OnScreen(El element)
+        {
+            try
+            {
+                var rect = element.Raw.CurrentBoundingRectangle;
+                return rect.right > rect.left && rect.bottom > rect.top && element.Raw.CurrentIsOffscreen == 0;
+            }
+            catch (Exception)
+            {
+                return false; // gone
+            }
+        }
+
+        /// <summary>The participants list's rows: from the list read last
+        /// time while it's still in the same window and still there (you're
+        /// in the meeting yourself, so it's never empty), else found again,
+        /// opening the panel, or the list's own window while sharing, as
+        /// needed (see HandsWindow).</summary>
+        static List<El> HandsListRows()
+        {
+            var host = HandsHost();
+            if (handsList != null && host != IntPtr.Zero && host == handsListHost && OnScreen(handsList))
+            {
+                var rows = Uia.Descendants(handsList, Uia.ListItemType);
+                if (rows.Count > 0) return rows;
+            }
+            handsList = null;
+            var window = HandsWindow();
+            // An open panel is read as it is: its buttons' names were learned
+            // when it was opened.
+            if (!ParticipantsPanelOpen(window)) OpenParticipantsPanel(window);
+            var list = ParticipantsList(window);
+            if (list == null) return new List<El>();
+            handsList = list;
+            handsListHost = HandsHost();
+            return Uia.Descendants(list, Uia.ListItemType);
         }
 
         /// <summary>Mutes (on = false) or unmutes (on = true) one participant

@@ -898,6 +898,8 @@
   "remoteViewEnable-explain": "Show the timer, the countdown to the meeting, Zoom's raised hands and the media window on a tablet or phone on your local network, for example at the lectern, so the speaker sees them without having to look at the congregation's screen. All the controls stay in M³. Only devices paired with a code shown in M³ can see it.",
   "remoteViewFocusLayout": "Focus layout",
   "remoteViewFocusLayout-explain": "Use a large progress ring instead of the plain time, and list the raised hands beside it. The ring turns yellow in the last minute, then red with the overtime amount. Off keeps the plain display.",
+  "remoteViewKeepAwake": "Keep the screen on",
+  "remoteViewKeepAwake-explain": "Keep the tablet or phone's screen on while it shows the remote view, so it doesn't dim or lock during a part.",
   "remoteViewNetwork": "Network",
   "remoteViewPair": "Paired devices",
   "remoteViewPair-explain": "Pair a tablet or phone by scanning the QR code or typing the code shown in M³, and see, rename or forget the devices already paired. Paired devices are kept on this computer.",

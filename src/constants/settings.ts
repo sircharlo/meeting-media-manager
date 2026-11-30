@@ -540,6 +540,12 @@ export const settingsDefinitions: SettingsItems = {
     subgroup: 'remoteViewDisplay',
     type: 'toggle',
   },
+  remoteViewKeepAwake: {
+    depends: 'remoteViewEnable',
+    group: 'remoteView',
+    subgroup: 'remoteViewDisplay',
+    type: 'toggle',
+  },
   // Remote view: who may see it. Devices pair with a code M³ shows; they're
   // kept per computer, so the button has no value of its own here.
   remoteViewPairBeforeMeeting: {
@@ -1398,6 +1404,7 @@ export const defaultSettings: SettingsValues = {
   remoteViewCountdownMinutes: 10,
   remoteViewEnable: false,
   remoteViewFocusLayout: true,
+  remoteViewKeepAwake: true,
   remoteViewPair: null,
   remoteViewPairBeforeMeeting: true,
   remoteViewPort: '8787',

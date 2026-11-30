@@ -19,6 +19,7 @@ type RemoteViewSettings = Partial<
     | 'remoteViewCountdownMinutes'
     | 'remoteViewEnable'
     | 'remoteViewFocusLayout'
+    | 'remoteViewKeepAwake'
     | 'remoteViewShowCountdown'
     | 'remoteViewShowHands'
     | 'remoteViewShowMedia'
@@ -87,9 +88,12 @@ export const toRemoteViewMedia = (
   if (!kind) return null;
   const timed = kind !== 'image';
   // A video plays on the device once it really plays in the media window
-  // (its position seen moving), not as soon as it's asked to.
+  // (its position seen moving), not as soon as it's asked to. A new play
+  // request starts with no token (0) until the media page issues one, so
+  // that's not playing yet either (as for the media preview).
   const started =
-    !playing.playToken || playing.playbackConfirmedToken === playing.playToken;
+    playing.playToken > 0 &&
+    playing.playbackConfirmedToken === playing.playToken;
   const paused = playing.action !== 'play' || (timed && !started);
   const rate = playing.playbackRate || 1;
   const duration = timed ? playing.duration || 0 : 0;
@@ -205,6 +209,7 @@ export const toRemoteViewData = (
     focusLayout: !!settings?.remoteViewFocusLayout,
     handAlertActive: showHands && !!timerData.handAlertActive,
     handAlertNames: showHands ? (timerData.handAlertNames ?? []) : [],
+    keepAwake: settings?.remoteViewKeepAwake !== false,
     media: remoteViewShowsMedia(settings) ? media : null,
   };
 };

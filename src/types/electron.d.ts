@@ -838,6 +838,8 @@ export interface RemoteViewData extends TimerData {
   countdownMinutes?: number;
   /** The focus layout: a progress ring, and the raised hands beside it. */
   focusLayout?: boolean;
+  /** Whether the page keeps the device's screen on (an M3 setting). */
+  keepAwake?: boolean;
   /** What the media window shows, while the remote view shows media (beta). */
   media?: null | RemoteViewMedia;
 }

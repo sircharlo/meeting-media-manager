@@ -91,7 +91,18 @@ export const PAGE_HTML = `<!doctype html>
 </body>
 </html>`;
 
-export const PAGE_CSS = `
+// The CSS is written in viewport units, served with heights in dynamic ones
+// (dvh, dvmin) where the browser has them: in a browser on an iPad, 100vh is
+// the screen without the browser's toolbars, taller than what's shown, while
+// 100dvh is what's shown. Older browsers keep vh.
+const withShownViewport = (css: string) =>
+  ':root { --vw: 1vw; --vh: 1vh; --vmin: 1vmin; } @supports (height: 1dvh) { :root { --vh: 1dvh; --vmin: 1dvmin; } }\n' +
+  css.replaceAll(
+    /(?<![\w.-])(\d+(?:\.\d+)?|\.\d+)(vh|vw|vmin)\b/g,
+    (_, value: string, unit: string) => `calc(var(--${unit}) * ${value})`,
+  );
+
+export const PAGE_CSS = withShownViewport(`
 html, body { height: 100%; margin: 0; overflow: hidden; }
 /* Safari on iPad lays a page out wider than the screen (and scaled, or
    scrolling) when it thinks it overflows, and enlarges text it thinks is
@@ -146,6 +157,8 @@ body { box-sizing: border-box; padding: env(safe-area-inset-top, 0px) env(safe-a
 .display.focus.is-active .caption { display: none; }
 .display.focus .label { font-size: clamp(1.1rem, 4.6vh, 2.6rem); font-weight: 800; letter-spacing: 0; opacity: 1; text-transform: none; }
 .display.focus.has-hands { padding-right: calc(30vw + 6vw); }
+/* The time of day beside the raised hands fits the room left of them. */
+.display.focus.has-hands:not(.is-active) .time { font-size: max(1rem, min(16vw, 40vh, calc(56vw / (var(--chars, 5) * .62)))); }
 .hands { bottom: 3vh; display: flex; flex-direction: column; gap: 1.6vh; overflow: hidden; position: absolute; right: 2.4vw; top: 7vh; width: 30vw; }
 .hand-banner { align-items: center; background: rgba(255,214,10,.08); border: 2px solid #ffd60a; border-radius: 14px; box-shadow: 0 0 3vh rgba(255,214,10,.35), inset 0 0 3vh rgba(255,214,10,.12); color: #ffd60a; display: flex; gap: 1.2vw; justify-content: center; padding: 1.6vh 1vw; }
 .hand-banner__icon { fill: currentColor; flex: none; height: 4.4vh; width: 4.4vh; }
@@ -165,6 +178,7 @@ body { box-sizing: border-box; padding: env(safe-area-inset-top, 0px) env(safe-a
 @media (orientation: portrait) {
   .display.focus.is-active .dial { width: min(44vh, 100%); }
   .display.focus.has-hands { padding: 4vh 4vw 48vh; }
+  .display.focus.has-hands:not(.is-active) .time { font-size: max(1rem, min(26vw, 30vh, calc(88vw / (var(--chars, 5) * .62)))); }
   .hands { gap: 1.2vh; bottom: 2vh; height: 44vh; left: 2.4vw; right: 2.4vw; top: auto; width: auto; }
   .hand-banner { padding: 1vh 1vw; }
   .hand-banner__icon { height: 3.6vh; width: 3.6vh; }
@@ -179,7 +193,7 @@ body { box-sizing: border-box; padding: env(safe-area-inset-top, 0px) env(safe-a
 .display.has-media .clock { display: block; }
 .display.has-media .caption { display: none; }
 .media { box-sizing: border-box; display: flex; flex-direction: column; gap: 1.6vh; left: 3vw; position: absolute; top: 8vh; width: 62vw; }
-.display.media-only .media { left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94vw, calc((100vh - 24vh) * 16 / 9)); }
+.display.media-only .media { left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94vw, calc((100vh - 28vh) * 16 / 9)); }
 .media__tile { aspect-ratio: 16 / 9; background: #0a0a0a; border-radius: 1.4vmin; box-shadow: 0 0 0 1px rgba(255,255,255,.1); overflow: hidden; position: relative; width: 100%; }
 .media__img, .media__video { display: block; height: 100%; object-fit: contain; width: 100%; }
 /* Pan and zoom come twice a second at most: eased in between. */
@@ -264,7 +278,7 @@ body { box-sizing: border-box; padding: env(safe-area-inset-top, 0px) env(safe-a
 .pair__alt { align-items: center; color: rgba(255,255,255,.5); display: flex; font-size: clamp(.85rem, 2.4vmin, 1.3rem); gap: .6em; margin: 0; }
 .spin { animation: spin 1s linear infinite; border: .18em solid rgba(255,255,255,.2); border-radius: 50%; border-top-color: #2ee6d6; flex: none; height: 1em; width: 1em; }
 @keyframes spin { to { transform: rotate(360deg); } }
-`;
+`);
 
 export const PAGE_JS = String.raw`(function () {
   'use strict';
@@ -825,9 +839,34 @@ export const PAGE_JS = String.raw`(function () {
     render();
   }
 
+  // Which page this is (see pageBuildOf in remote-view.ts): once M3 serves
+  // another (it was updated, or its language changed), this one reloads,
+  // once per new page, so it can never loop.
+  var BUILD = document.documentElement.getAttribute('data-build') || '';
+  function isOutdated(session) {
+    if (!BUILD || !session || !session.build || session.build === BUILD) return false;
+    try {
+      if (sessionStorage.getItem('m3-remote-view-build') === session.build) return false;
+      sessionStorage.setItem('m3-remote-view-build', session.build);
+    } catch (e) {
+      return false;
+    }
+    location.reload();
+    return true;
+  }
+  function checkBuild() {
+    api('GET', '/api/session').then(isOutdated).catch(function () {});
+  }
+  // Back on screen (a home-screen app resumed, a tab shown again), or
+  // brought back from the browser's page cache: perhaps another page now.
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted) location.reload();
+  });
+
   function checkSession() {
     if (pair.success) return Promise.resolve();
     return api('GET', '/api/session').then(function (session) {
+      if (isOutdated(session)) return;
       if (session.paired) {
         pair.paired = true;
         pair.revoked = false;
@@ -941,6 +980,7 @@ export const PAGE_JS = String.raw`(function () {
     source.onmessage = function (event) {
       try { data = JSON.parse(event.data); } catch (e) { return; }
       dataAt = Date.now();
+      keepAwake();
       render();
     };
     source.onerror = function () {
@@ -961,28 +1001,47 @@ export const PAGE_JS = String.raw`(function () {
     if (!paired) checkSession();
   });
 
-  // Keep the lectern's screen awake while the page is open. Browsers only
-  // expose the Wake Lock API to secure pages, and the tablet opens this page
-  // over plain HTTP on the LAN; there, a silent looping video holds the screen
-  // on, the technique browsers have long used for exactly this.
+  // Keep the lectern's screen awake while the page is open, unless M3 says
+  // not to (its Keep the screen on setting; the pairing screen, which has no
+  // data yet, stays on). Browsers only expose the Wake Lock API to secure
+  // pages, and the tablet opens this page over plain HTTP on the LAN; there,
+  // a silent looping video holds the screen on, the technique browsers have
+  // long used for exactly this.
   var awakeLock = null;
   var awakeVideo = document.getElementById('awake');
   var awakeVideoStarted = false;
 
+  function awakeWanted() { return !data || data.keepAwake !== false; }
+
   function playAwakeVideo() {
-    if (!awakeVideo || !awakeVideoStarted || !awakeVideo.paused) return;
+    if (!awakeWanted() || !awakeVideo || !awakeVideoStarted || !awakeVideo.paused) return;
     var playing = awakeVideo.play();
     if (playing && playing.catch) playing.catch(function () {});
   }
 
   function startAwakeVideo() {
-    if (!awakeVideo || awakeVideoStarted) return;
-    awakeVideoStarted = true;
-    awakeVideo.src = '/awake.mp4';
+    if (!awakeVideo) return;
+    if (!awakeVideoStarted) {
+      awakeVideoStarted = true;
+      awakeVideo.src = '/awake.mp4';
+    }
     playAwakeVideo();
   }
 
+  function letSleep() {
+    if (awakeLock) {
+      var lock = awakeLock;
+      awakeLock = null;
+      lock.release().catch(function () {});
+    }
+    if (awakeVideo && !awakeVideo.paused) awakeVideo.pause();
+  }
+
   function keepAwake() {
+    if (!awakeWanted()) {
+      letSleep();
+      return;
+    }
     if (document.visibilityState !== 'visible') return;
     if (!navigator.wakeLock) {
       startAwakeVideo();
@@ -1001,6 +1060,7 @@ export const PAGE_JS = String.raw`(function () {
 
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState !== 'visible') return;
+    checkBuild();
     keepAwake();
     playAwakeVideo();
   });

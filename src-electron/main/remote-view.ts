@@ -5,6 +5,7 @@ import type {
   RemoteViewStatus,
 } from 'src/types';
 
+import { createHash } from 'node:crypto';
 import {
   createServer,
   type IncomingMessage,
@@ -126,10 +127,25 @@ const escapeAttribute = (value: string) =>
 
 let pageText: Record<string, string> = {};
 
+// Which page this is: its code and its words. A page kept open (a tablet's
+// home-screen app, resumed rather than reloaded) asks for it now and then
+// (/api/session) and reloads itself once it's another, after an update of
+// M3 or a change of language.
+const pageBuildOf = (text: Record<string, string>) =>
+  createHash('sha256')
+    .update(PAGE_HTML)
+    .update(PAGE_CSS)
+    .update(PAGE_JS)
+    .update(JSON.stringify(text))
+    .digest('hex')
+    .slice(0, 16);
+
+let pageBuild = pageBuildOf(pageText);
+
 const htmlWithText = (text: Record<string, string>) =>
   PAGE_HTML.replace(
     '<html lang="en">',
-    `<html lang="${escapeAttribute(text.lang ?? 'en')}" data-text="${escapeAttribute(JSON.stringify(text))}">`,
+    `<html lang="${escapeAttribute(text.lang ?? 'en')}" data-build="${pageBuild}" data-text="${escapeAttribute(JSON.stringify(text))}">`,
   );
 
 /** The page's few words, in M3's language (sent by the renderer). */
@@ -140,6 +156,7 @@ export const setRemoteViewText = (text: unknown) => {
     if (typeof value === 'string' && value.length <= 300) safe[key] = value;
   }
   pageText = safe;
+  pageBuild = pageBuildOf(safe);
 };
 
 // The media's file URL, from the renderer, is swapped for the one-time
@@ -448,6 +465,7 @@ const handleRequest = async (
   }
   if (path === '/api/session') {
     sendJson(res, 200, {
+      build: pageBuild,
       paired: !!pairedDeviceOf(req),
       pairing: isPairingOpen(),
     });

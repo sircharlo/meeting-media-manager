@@ -2044,6 +2044,7 @@ watchImmediate(
     currentSettings.value?.remoteViewShowHands,
     currentSettings.value?.remoteViewShowMedia,
     currentSettings.value?.remoteViewFocusLayout,
+    currentSettings.value?.remoteViewKeepAwake,
     currentSettings.value?.remoteViewPort,
     currentSettings.value?.zoomMeetingManagerEnable,
     currentSettings.value?.zoomMeetingManagerHandAlert,
