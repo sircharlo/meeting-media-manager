@@ -3,51 +3,51 @@
 layout: home
 
 hero:
-  name: 'M³ Documentation'
-  text: 'Complete guide to setting up and using Meeting Media Manager'
+  name: 'Dokumentasyon ng M³'
+  text: 'Kumpletong gabay sa pag-set up at paggamit ng Meeting Media Manager'
   image: /logo.svg
   actions:
     - theme: brand
-      text: Download
-      link: /download
+      text: I-download
+      link: /tl/download
     - theme: brand
-      text: About
-      link: /about
+      text: Tungkol Dito
+      link: /tl/about
     - theme: brand
-      text: User Guide
-      link: /user-guide
+      text: Gabay sa Paggamit
+      link: /tl/user-guide
     - theme: brand
-      text: Settings Guide
-      link: /settings-guide
+      text: Gabay sa mga Setting
+      link: /tl/settings-guide
     - theme: brand
       text: FAQ
-      link: /faq
+      link: /tl/faq
 features:
   - icon: 🚀
-    title: Automatic Media Management
-    details: Automatically downloads and organizes pictures and videos for congregation meetings in any language available on the official website of Jehovah's Witnesses.
+    title: Awtomatikong Pag-manage ng Media
+    details: Awtomatiko nitong dina-download at inaayos ang mga larawan at video para sa mga pulong ng kongregasyon, sa alinmang wikang available sa opisyal na website ng mga Saksi ni Jehova.
   - icon: 🎦
-    title: Media Presentation
-    details: Present media with ease during hybrid or in-person meetings with advanced controls, zoom/pan capabilities, and custom timing options.
+    title: Pagpapakita ng Media
+    details: Madaling ipakita ang media sa mga hybrid o in-person na pulong, gamit ang mga advanced na kontrol, zoom at pan, at mga opsiyon para sa custom na timing.
   - icon: 🎵
-    title: Background Music System
-    details: Intelligent background music that automatically stops before meetings start and can be restarted with one click after meetings.
+    title: Sistema ng Background Music
+    details: Matalinong background music na awtomatikong humihinto bago magsimula ang mga pulong at puwedeng i-play uli sa isang click pagkatapos ng mga pulong.
   - icon: 🖥️
-    title: Multi-Monitor Support
-    details: Automatically detects and manages external monitors for seamless media presentations and website sharing.
+    title: Suporta sa Maraming Monitor
+    details: Awtomatiko nitong nade-detect at nama-manage ang mga external monitor, para tuloy-tuloy ang pagpapakita ng media at pag-share ng website.
   - icon: 🌐
-    title: Multi-Language Support
-    details: I-download ang meeting media sa daan-daang mga wika at gamitin ang mga available na wika sa interface ng M³.
+    title: Suporta sa Maraming Wika
+    details: I-download ang meeting media sa daan-daang wika, at gamitin ang interface ng M³ sa alinman sa maraming available na wika.
   - icon: 🧩
-    title: Integrations
-    details: Seamlessly integrates with Zoom or OBS Studio for enhanced media management and playback during meetings.
+    title: Mga Integration
+    details: Maayos itong nakakakonekta sa Zoom o OBS Studio, para mas mahusay ang pag-manage at pagpe-play ng media habang may pulong.
   - icon: 📁
-    title: Folder Monitoring
-    details: Automatically sync media from watched folders (like Dropbox or OneDrive) and export media to folders.
+    title: Pag-monitor ng Folder
+    details: Awtomatikong i-sync ang media mula sa mga binabantayang folder (gaya ng Dropbox o OneDrive), at i-export ang media sa mga folder.
   - icon: 🎯
-    title: Advanced Features
-    details: Import custom media, JWPUB files, playlists, audio Bible recordings, Study Bible media, public talk media, and manage multiple congregations.
+    title: Mga Advanced na Feature
+    details: Mag-import ng custom na media, mga JWPUB file, mga playlist, mga audio recording ng Bibliya, media ng Bibliya Para sa Pag-aaral at ng mga pahayag pangmadla, at mag-manage ng maraming kongregasyon.
   - icon: ⏱️
-    title: Meeting Timer and Recording Controls
-    details: Use an optional timer display for participant timing and control OBS or external recording apps from M³.
+    title: Timer ng Pulong at mga Kontrol sa Pagre-record
+    details: Gumamit ng optional na timer display para sa oras ng mga kalahok, at kontrolin ang OBS o ang ibang recording app mula sa M³.
 ---
