@@ -3042,17 +3042,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tokenizer/inflate@npm:^0.6.0":
-  version: 0.6.0
-  resolution: "@tokenizer/inflate@npm:0.6.0"
-  dependencies:
-    debug: "npm:^4.4.3"
-    strtok3: "npm:^10.6.2"
-    token-types: "npm:^6.1.2"
-  checksum: 10c0/f663f4e3fd7d024a8ec036c4f5d43695ce940373c8f888b233a9d99a626bc9b5fe54edd2a2c67116bcc555184c895b338d043c67f03eb286442b4ceac340bab4
-  languageName: node
-  linkType: hard
-
 "@tokenizer/token@npm:^0.3.0":
   version: 0.3.0
   resolution: "@tokenizer/token@npm:0.3.0"
@@ -6603,18 +6592,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"file-type@npm:^22.3.0":
-  version: 22.3.0
-  resolution: "file-type@npm:22.3.0"
-  dependencies:
-    "@tokenizer/inflate": "npm:^0.6.0"
-    strtok3: "npm:^10.6.3"
-    token-types: "npm:^6.1.2"
-    uint8array-extras: "npm:^1.6.0"
-  checksum: 10c0/0b592d008da7acb89a79d91d90c9b07a367f3246da323c156180378a933f97045c27428047b167a8913d65818686181b7ca10781d5d9ef8d39c8f62dd765d484
-  languageName: node
-  linkType: hard
-
 "file-uri-to-path@npm:1.0.0":
   version: 1.0.0
   resolution: "file-uri-to-path@npm:1.0.0"
@@ -8419,7 +8396,7 @@ __metadata:
     mime: "npm:^4.1.2"
     mousetrap: "npm:^1.6.5"
     msw: "npm:^3.0.7"
-    music-metadata: "npm:^12.8.1"
+    music-metadata: "npm:^13.0.1"
     obs-websocket-js: "npm:^5.0.8"
     p-queue: "npm:^10.0.0"
     pdf-parse: "npm:^2.4.5"
@@ -8827,21 +8804,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"music-metadata@npm:^12.8.1":
-  version: 12.8.1
-  resolution: "music-metadata@npm:12.8.1"
+"music-metadata@npm:^13.0.1":
+  version: 13.0.1
+  resolution: "music-metadata@npm:13.0.1"
   dependencies:
     "@borewit/text-codec": "npm:^0.2.3"
     "@tokenizer/token": "npm:^0.3.0"
     content-type: "npm:^3.1.1"
     debug: "npm:^4.4.3"
-    file-type: "npm:^22.3.0"
     media-typer: "npm:^2.0.0"
     strtok3: "npm:^10.8.0"
     token-types: "npm:^6.1.2"
-    uint8array-extras: "npm:^1.6.0"
     win-guid: "npm:^0.2.1"
-  checksum: 10c0/d2f07a8e920e6f2e1a6f3f5da941cd120d6fe1ae6dfac29f7f0dadd5866556fa6e7755e3d5112a4f32490e4821aa290e5f1dc32c33f2827d76ae9728e13d662a
+  checksum: 10c0/3713b88e9a6e121d4f9a2b58d8376843d3e2da473dc50065f08fd9d8ce0c0479eacbf1fe9a447f9aacf00efdb0e32324b6a94c27799bc7a1c1134dc323586d4d
   languageName: node
   linkType: hard
 
@@ -11739,13 +11714,6 @@ __metadata:
   bin:
     uglifyjs: bin/uglifyjs
   checksum: 10c0/83b0a90eca35f778e07cad9622b80c448b6aad457c9ff8e568afed978212b42930a95f9e1be943a1ffa4258a3340fbb899f41461131c05bb1d0a9c303aed8479
-  languageName: node
-  linkType: hard
-
-"uint8array-extras@npm:^1.6.0":
-  version: 1.6.0
-  resolution: "uint8array-extras@npm:1.6.0"
-  checksum: 10c0/d53177c025ebea31af1e445abd474027b66341a56f207f352a5a486aa1d492e228bbc883dc4a51ea8358bb88d60a019351e20a92dd17c2ef8326e29fbad57127
   languageName: node
   linkType: hard
 
