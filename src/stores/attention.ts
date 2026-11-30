@@ -8,8 +8,9 @@ import { computed, nextTick, ref, watch } from 'vue';
  * screen at the same time: the highest. Before a meeting, Zoom comes first:
  * its check's result, then its question, then the Zoom display question
  * (which also waits for today's check, see DialogZoomDisplaySetup); then
- * today's song check, the missing special dates, the quick-start tour, and
- * feature tips last. What's still on its way keeps its place meanwhile (see
+ * today's song check, connecting the remote view (part of the same A/V
+ * setup before the meeting), the missing special dates, the quick-start
+ * tour, and feature tips last. What's still on its way keeps its place meanwhile (see
  * keepPlace): the Zoom steps while they run, the Zoom display question until
  * it's asked.
  */
@@ -18,6 +19,7 @@ export const SCREEN_PRIORITY = {
   meetingSongCheck: 40,
   missingDates: 30,
   quickStartTour: 20,
+  remoteViewPairing: 35,
   zoomCheckPrompt: 50,
   zoomCheckResult: 60,
   zoomDisplayQuestion: 45,

@@ -204,6 +204,7 @@ const logPrefixes = {
   obs: '📡 OBS',
   publicationMedia: '📰 Publication Media',
   recording: '🔴 Recording',
+  remoteView: '📱 Remote View',
   sentry: '🐛 Sentry',
   shortcutInput: '🎹 Shortcut Input',
   sqlite: '🗄️ SQLite',

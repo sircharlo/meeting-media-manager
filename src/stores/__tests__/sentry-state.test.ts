@@ -39,8 +39,8 @@ const makeState = () => ({
       url: 'file:///C:/Users/<user>/Documents/M3/Additional%20Media/01%20-%20A%20talk.mp4',
     },
     mediaWindowCustomBackground: String.raw`C:\Pictures\Hall.jpg`,
+    remoteViewUrls: ['http://192.168.1.20:8787'],
     selectedDate: '2026/11/21',
-    timerRemoteUrls: ['http://192.168.1.20:8787'],
     zoomHelperLogs: ['18:38:01 [Zoom Helper] Process started'],
   },
   'hand-alert': { manual: false, raisedHands: ['Jane Doe', 'John Smith'] },
@@ -140,8 +140,8 @@ describe('redactStateForSentry', () => {
     expect(redacted['current-state']).toMatchObject({
       mediaPlaying: { subtitlesUrl: '', url: '[local file].mp4' },
       mediaWindowCustomBackground: '[local file].jpg',
+      remoteViewUrls: 'FILTERED (length: 1)',
       selectedDate: '2026/11/21',
-      timerRemoteUrls: 'FILTERED (length: 1)',
       zoomHelperLogs: 'FILTERED (length: 1)',
     });
     expect(redacted['hand-alert']).toEqual({

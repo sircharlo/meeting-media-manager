@@ -2,6 +2,7 @@ import type { SettingsValues } from 'src/types';
 
 import { defaultSettings } from 'src/constants/settings';
 import { cloneMeetingQuickActionSettings } from 'src/utils/clone-settings';
+import { moveTimerRemoteSettings } from 'src/utils/remote-view-settings';
 
 const PROFILE_SETTINGS_EXPORT_VERSION = 1;
 
@@ -63,11 +64,15 @@ export const normalizeProfileSettings = (value: unknown): SettingsValues => {
     throw new Error('Selected file does not contain profile settings.');
   }
 
+  // A file exported before the timer remote became the remote view.
+  const source = { ...candidate };
+  moveTimerRemoteSettings(source);
+
   const importedSettings: Partial<SettingsValues> = {};
 
   for (const key of settingsKeys) {
-    if (key in candidate) {
-      importedSettings[key] = candidate[key] as never;
+    if (key in source) {
+      importedSettings[key] = source[key] as never;
     }
   }
 

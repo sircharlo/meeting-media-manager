@@ -9,6 +9,7 @@ import {
   __testables,
   HAND_NO_MEETING_INTERVAL_MS,
   HAND_POLL_INTERVAL_MS,
+  HAND_UNREADABLE_GRACE_MS,
   handleRaisedHands,
   isZoomHandAlertEnabled,
   startZoomHandAlertWatcher,
@@ -23,7 +24,8 @@ const {
   updateTimerWindow,
 } = vi.hoisted(() => ({
   createTemporaryNotification: vi.fn(),
-  getZoomRaisedHands: vi.fn<() => Promise<null | string[]>>(),
+  getZoomRaisedHands:
+    vi.fn<() => Promise<'no-meeting' | 'unreadable' | string[]>>(),
   muteZoomParticipantAndLowerHand: vi.fn(async () => ({ ok: false })),
   unmuteZoomParticipant: vi.fn(async () => ({ ok: false })),
   updateTimerWindow: vi.fn(),
@@ -177,7 +179,7 @@ describe('the watcher', () => {
     expect(getZoomRaisedHands).toHaveBeenCalledTimes(1);
     expect(useHandAlertStore().raisedHands).toEqual(['Ann']);
 
-    getZoomRaisedHands.mockResolvedValueOnce(null);
+    getZoomRaisedHands.mockResolvedValueOnce('no-meeting');
     await vi.advanceTimersByTimeAsync(HAND_POLL_INTERVAL_MS);
     expect(getZoomRaisedHands).toHaveBeenCalledTimes(2);
     expect(useHandAlertStore().raisedHands).toEqual([]);
@@ -190,6 +192,45 @@ describe('the watcher', () => {
       HAND_NO_MEETING_INTERVAL_MS - HAND_POLL_INTERVAL_MS,
     );
     expect(getZoomRaisedHands).toHaveBeenCalledTimes(3);
+  });
+
+  it("keeps the hands while Zoom's list is out of reach for a moment", async () => {
+    enableHandAlert();
+    getZoomRaisedHands.mockResolvedValueOnce(['Ann']);
+    startZoomHandAlertWatcher();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(useHandAlertStore().raisedHands).toEqual(['Ann']);
+
+    // A share hides the list until it's open in its own window: Ann's hand
+    // is still up, and the list is read again at the usual pace.
+    getZoomRaisedHands.mockResolvedValue('unreadable');
+    const polls = HAND_UNREADABLE_GRACE_MS / HAND_POLL_INTERVAL_MS;
+    for (let poll = 1; poll < polls; poll++) {
+      await vi.advanceTimersByTimeAsync(HAND_POLL_INTERVAL_MS);
+      expect(useHandAlertStore().raisedHands).toEqual(['Ann']);
+    }
+    expect(getZoomRaisedHands).toHaveBeenCalledTimes(polls);
+
+    getZoomRaisedHands.mockResolvedValueOnce(['Ann', 'Ben']);
+    await vi.advanceTimersByTimeAsync(HAND_POLL_INTERVAL_MS);
+    expect(useHandAlertStore().raisedHands).toEqual(['Ann', 'Ben']);
+  });
+
+  it('takes the hands as down once the list stays out of reach', async () => {
+    enableHandAlert();
+    getZoomRaisedHands.mockResolvedValueOnce(['Ann']);
+    startZoomHandAlertWatcher();
+    await vi.advanceTimersByTimeAsync(0);
+
+    getZoomRaisedHands.mockResolvedValue('unreadable');
+    await vi.advanceTimersByTimeAsync(
+      HAND_UNREADABLE_GRACE_MS + HAND_POLL_INTERVAL_MS,
+    );
+    expect(useHandAlertStore().raisedHands).toEqual([]);
+    // Then it backs off, as with no meeting.
+    const calls = getZoomRaisedHands.mock.calls.length;
+    await vi.advanceTimersByTimeAsync(HAND_POLL_INTERVAL_MS);
+    expect(getZoomRaisedHands).toHaveBeenCalledTimes(calls);
   });
 
   it('stops, clearing the hands, when the alert is turned off', async () => {

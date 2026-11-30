@@ -43,9 +43,10 @@ export const electronApi: ElectronApi = {
   cancelPlaybackConversion: async () => false,
   changeExt,
   checkForUpdates: () => void 0,
+  closeRemoteViewPairing: () => void 0,
   closeSqliteConnection: async () => undefined,
-  closeSqliteConnections: async () => undefined,
 
+  closeSqliteConnections: async () => undefined,
   closeWebsiteWindow: function () {
     throw new Error('Function not implemented.');
   },
@@ -82,6 +83,7 @@ export const electronApi: ElectronApi = {
   focusMediaWindow: function () {
     throw new Error('Function not implemented.');
   },
+  forgetRemoteViewDevice: async () => true,
   fs: fs as unknown as ElectronFsApi,
   getAllScreens: function () {
     throw new Error('Function not implemented.');
@@ -101,6 +103,7 @@ export const electronApi: ElectronApi = {
   getMediaWindowCaptureSourceId: function () {
     throw new Error('Function not implemented.');
   },
+  getRemoteViewDevices: async () => [],
   getScreenAccessStatus: function () {
     throw new Error('Function not implemented.');
   },
@@ -187,6 +190,9 @@ export const electronApi: ElectronApi = {
   onPathProbeNetworkWarning: function (callback) {
     throw new Error('Function not implemented.');
   },
+  onRemoteViewEvent: function () {
+    return () => void 0;
+  },
   onShortcut: function (callback) {
     throw new Error('Function not implemented.');
   },
@@ -237,6 +243,7 @@ export const electronApi: ElectronApi = {
   openFolderDialog: function () {
     throw new Error('Function not implemented.');
   },
+  openRemoteViewPairing: async () => ({ open: false, urls: [] }),
   openWebsiteWindow: function (lang) {
     throw new Error('Function not implemented.');
   },
@@ -260,9 +267,12 @@ export const electronApi: ElectronApi = {
   relaunchApp: function () {
     throw new Error('Function not implemented.');
   },
+  remoteViewText: () => void 0,
+  remoteViewUpdate: () => void 0,
   removeListeners: function (channel) {
     throw new Error('Function not implemented.');
   },
+  renameRemoteViewDevice: async () => true,
   resolve,
   restartZoomHelper: async () => ({ ok: true }),
   resumeAllDownloads: function () {
@@ -296,12 +306,10 @@ export const electronApi: ElectronApi = {
     throw new Error('Function not implemented.');
   },
   showFileOnWindows: async () => undefined,
-  startTimerRemote: async () => ({ running: true, urls: [] }),
+  startRemoteView: async () => ({ running: true, urls: [] }),
   startZoomHelper: async () => ({ ok: true }),
-  stopTimerRemote: () => void 0,
+  stopRemoteView: () => void 0,
   stopZoomHelper: () => void 0,
-  timerRemoteText: () => void 0,
-  timerRemoteUpdate: () => void 0,
   toggleAuthorizedClose: function () {
     throw new Error('Function not implemented.');
   },

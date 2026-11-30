@@ -6,15 +6,22 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 
 ## UPCOMING VERSION
 
+### ✨ New Features
+
+- ✨ **Remote View**: The timer remote is now the remote view, with a section of its own in Settings. Besides the timer, it can show the countdown to the meeting (from the meeting schedule), the names of Zoom participants who raised their hand, and, in beta, the pictures and videos the media window shows (the device plays them itself, muted and in step with M³, with the time left in videos), each with its own switch. It keeps the device's screen on, unless **Keep the screen on** is turned off in M³. A tablet or phone now has to be paired before it can see anything: scan the QR code M³ shows, or open the address and type the 6-digit code, which changes every minute and only works while M³ shows it. Paired devices are remembered, can be renamed or forgotten, and a new remote view button on the action island shows whether one is connected and opens its popup, with the QR code, the code and the paired devices. On meeting days, M³ opens that popup by itself after the Zoom steps and the song check, until a paired device connects. Profiles that used the timer remote keep it on, on the same port; their tablet pairs once.
+
 ### 🛠️ Improvements and Tweaks
 
 - 🛠️ **Zoom on the TV**: With the Zoom Meeting Manager on, when you answer **Yes** to the question about Zoom on the TV while Zoom shows the meeting in a single window, M³ now says so first, and how to turn on Zoom's **Dual window**, which shows the participants in a window of their own that M³ puts full screen on the TV. Once it's on, **Check again** goes on with the setup. **We won't use Dual window for now** goes on with you putting Zoom's meeting window on the TV yourself, which isn't the recommended setup: it's more for the operator to handle, and more distracting for the audience.
+- 🛠️ **Zoom Meeting Manager**: M³ now notices a raised hand within a second, instead of up to 4 seconds later. Once it has found Zoom's participants list, it reads it in about a hundredth of a second, instead of looking through all of Zoom's meeting window each time, so reading it every second doesn't slow Zoom down.
 
 ### 🐞 Bug Fixes
 
 - 🐞 **Zoom Meeting Manager**: With Zoom's **Dual window** on, M³ now mutes the host microphone while it shares a video or an audio file, and unmutes it afterwards, instead of saying it couldn't. While sharing, M³ also no longer takes Zoom's second window for its meeting window, so its window layout no longer moves the second window to where the meeting window goes.
 - 🐞 **Zoom on the TV**: While M³ shares media in Zoom, Zoom moves its second window off the TV, onto the main screen (sometimes full screen there), and left it there once the share was over. When M³ put that window full screen on the TV before the meeting, after **Yes** to the question about Zoom on the TV, it now puts it back there as soon as its share is over, and again whenever you hide the media display, without moving the mouse.
 - 🐞 **Meeting Media**: When some of a publication's images went missing from M³'s cache folder, those images couldn't be shown in the meetings that use them, and M³ never got them back, even after a restart. M³ now notices that files are missing from a publication it already has and extracts them again.
+- 🐞 **Zoom Meeting Manager**: Raised hands are now read during a share whenever the raised-hand helper is on. Zoom hides its meeting window while you share, participants list included, and M³ only read the list there if the window layout had opened it beside the share: it now opens it from Zoom's share toolbar itself when it isn't open. While Zoom switches windows, as a share starts or stops, the hands already raised now stay shown instead of disappearing until the list could be read again.
+- 🐞 **Remote View**: Of the addresses listed in Settings to open the remote view on a tablet or phone, the first is now always the one this computer is on the network with, instead of sometimes a virtual adapter's (WSL, a virtual machine, a VPN), such as one simply named "Ethernet".
 
 ## v26.11.7
 

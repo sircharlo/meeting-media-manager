@@ -8534,6 +8534,7 @@ __metadata:
     type-fest: "npm:^6.0.3"
     typescript: "npm:6.0.3"
     upath: "npm:^3.0.8"
+    uqr: "npm:0.1.3"
     vite: "npm:^8.4.0"
     vitepress: "npm:^2.0.0-alpha.21"
     vitest: "npm:^5.1.2"
@@ -12158,6 +12159,13 @@ __metadata:
   bin:
     update-browserslist-db: cli.js
   checksum: 10c0/9ae7bb9d6c830e338e9a5b8e7d197e909467b8906df0cfcfe573da10fc96e4d5756260c3597efb00f7b5f515de5a613051b77b0dc8688d80e4c1b5c6b7ad4595
+  languageName: node
+  linkType: hard
+
+"uqr@npm:0.1.3":
+  version: 0.1.3
+  resolution: "uqr@npm:0.1.3"
+  checksum: 10c0/7e0ef173b736fb5c93179659b4fe0720c803d45fa8628aaf2715a399b33a15a3d26d9001e05e026421d544a814e971cf0fa66b481edb649d256e7a17d79777c0
   languageName: node
   linkType: hard
 

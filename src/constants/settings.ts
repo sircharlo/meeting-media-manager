@@ -27,6 +27,11 @@ export const settingsGroups: SettingsGroups = {
     icon: 'mmm-time',
     name: 'meetingTimer',
   },
+  remoteView: {
+    description: 'remoteViewDescription',
+    icon: 'mmm-lectern',
+    name: 'remoteView',
+  },
   integrations: {
     description: 'integrationsDescription',
     icon: 'mmm-integrations',
@@ -482,23 +487,86 @@ export const settingsDefinitions: SettingsItems = {
     subgroup: 'timerDisplay',
     type: 'toggle',
   },
-  timerRemoteEnable: {
-    depends: 'enableTimerDisplay',
-    group: 'meetingTimer',
-    subgroup: 'timerDisplay',
+  // Remote view: what it shows. Each source has its own switch, so it works
+  // with the timer, Zoom's raised hands, or neither (the countdown only
+  // needs the meeting schedule).
+  remoteViewEnable: {
+    group: 'remoteView',
+    subgroup: 'remoteViewDisplay',
     type: 'toggle',
   },
-  timerRemoteFocusLayout: {
-    depends: ['enableTimerDisplay', 'timerRemoteEnable'],
-    group: 'meetingTimer',
-    subgroup: 'timerDisplay',
+  remoteViewShowTimer: {
+    depends: ['remoteViewEnable', 'enableTimerDisplay'],
+    group: 'remoteView',
+    subgroup: 'remoteViewDisplay',
     type: 'toggle',
   },
-  timerRemotePort: {
-    depends: ['enableTimerDisplay', 'timerRemoteEnable'],
-    group: 'meetingTimer',
+  remoteViewShowCountdown: {
+    depends: 'remoteViewEnable',
+    group: 'remoteView',
+    subgroup: 'remoteViewDisplay',
+    type: 'toggle',
+  },
+  remoteViewCountdownMinutes: {
+    depends: ['remoteViewEnable', 'remoteViewShowCountdown'],
+    group: 'remoteView',
+    max: 30,
+    min: 1,
+    step: 1,
+    subgroup: 'remoteViewDisplay',
+    type: 'slider',
+  },
+  remoteViewShowHands: {
+    depends: [
+      'remoteViewEnable',
+      'zoomMeetingManagerEnable',
+      'zoomMeetingManagerHandAlert',
+    ],
+    group: 'remoteView',
+    platforms: ['win32'],
+    subgroup: 'remoteViewDisplay',
+    type: 'toggle',
+  },
+  remoteViewShowMedia: {
+    beta: true,
+    depends: 'remoteViewEnable',
+    group: 'remoteView',
+    subgroup: 'remoteViewDisplay',
+    type: 'toggle',
+  },
+  remoteViewFocusLayout: {
+    depends: 'remoteViewEnable',
+    group: 'remoteView',
+    subgroup: 'remoteViewDisplay',
+    type: 'toggle',
+  },
+  remoteViewKeepAwake: {
+    depends: 'remoteViewEnable',
+    group: 'remoteView',
+    subgroup: 'remoteViewDisplay',
+    type: 'toggle',
+  },
+  // Remote view: who may see it. Devices pair with a code M³ shows; they're
+  // kept per computer, so the button has no value of its own here.
+  remoteViewPairBeforeMeeting: {
+    depends: 'remoteViewEnable',
+    group: 'remoteView',
+    subgroup: 'remoteViewAccess',
+    type: 'toggle',
+  },
+  remoteViewPair: {
+    actions: ['openRemoteViewPairing'],
+    buttonLabel: 'remote-view-pair-open',
+    depends: 'remoteViewEnable',
+    group: 'remoteView',
+    subgroup: 'remoteViewAccess',
+    type: 'button',
+  },
+  remoteViewPort: {
+    depends: 'remoteViewEnable',
+    group: 'remoteView',
     rules: ['notEmpty', 'portNumber'],
-    subgroup: 'timerDisplay',
+    subgroup: 'remoteViewNetwork',
     type: 'text',
   },
   timerEnableMeetingCountdown: {
@@ -1333,6 +1401,17 @@ export const defaultSettings: SettingsValues = {
   recordingStartShortcut: null,
   recordingStopShortcut: null,
   relinkCongregationButton: false,
+  remoteViewCountdownMinutes: 10,
+  remoteViewEnable: false,
+  remoteViewFocusLayout: true,
+  remoteViewKeepAwake: true,
+  remoteViewPair: null,
+  remoteViewPairBeforeMeeting: true,
+  remoteViewPort: '8787',
+  remoteViewShowCountdown: true,
+  remoteViewShowHands: true,
+  remoteViewShowMedia: false,
+  remoteViewShowTimer: true,
   resetFeatureSuggestions: null,
   reSyncMeetingScheduleButton: false,
   settingsPin: null,
@@ -1360,9 +1439,6 @@ export const defaultSettings: SettingsValues = {
   timerOvertimeIndicator: false,
   timerOvertimeShowAmountOnly: true,
   timerOvertimeTextColor: '#ff0000',
-  timerRemoteEnable: false,
-  timerRemoteFocusLayout: false,
-  timerRemotePort: '8787',
   timerSeparateCounsel: false,
   timerShowOnActionIsland: false,
   timerShowPlannedStartTimes: true,

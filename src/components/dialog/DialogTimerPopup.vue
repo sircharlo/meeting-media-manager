@@ -69,15 +69,6 @@
       />
     </div>
 
-    <!-- Timer remote: where to open the read-only page -->
-    <template v-if="currentSettings?.timerRemoteEnable">
-      <q-separator class="bg-accent-200 q-my-sm" />
-      <p class="card-section-title text-dark-grey q-px-md q-pt-sm">
-        {{ t('timer-remote') }}
-      </p>
-      <TimerRemoteAddresses class="q-px-md q-pb-sm" />
-    </template>
-
     <q-separator class="bg-accent-200 q-my-sm" />
     <!-- What's set up once, out of the way of running the meeting. -->
     <q-expansion-item
@@ -456,7 +447,6 @@ import ConfirmDialog from 'components/dialog/ConfirmDialog.vue';
 import TimeInput from 'components/form-inputs/TimeInput.vue';
 import TimerPartsList from 'components/media/TimerPartsList.vue';
 import TimerQuickControls from 'components/media/TimerQuickControls.vue';
-import TimerRemoteAddresses from 'components/media/TimerRemoteAddresses.vue';
 import ActionPopup from 'components/ui/ActionPopup.vue';
 import LiquidSpinner from 'components/ui/LiquidSpinner.vue';
 import { storeToRefs } from 'pinia';

@@ -72,6 +72,19 @@ import {
   cancelPlaybackConversion,
   convertForPlayback,
 } from 'src-electron/main/playback-conversion';
+import {
+  closeRemoteViewPairing,
+  forgetRemoteViewDeviceById,
+  getRemoteViewDevices,
+  openRemoteViewPairing,
+  renameRemoteViewDeviceById,
+  setRemoteViewEvents,
+  setRemoteViewText,
+  startRemoteView,
+  stopRemoteView,
+  updateRemoteView,
+} from 'src-electron/main/remote-view';
+import { loadRemoteViewDevices } from 'src-electron/main/remote-view-devices';
 import { getAllScreens } from 'src-electron/main/screen';
 import {
   decryptSecret,
@@ -97,12 +110,6 @@ import {
   isDbCorrupt,
 } from 'src-electron/main/sqlite';
 import {
-  setTimerRemoteText,
-  startTimerRemote,
-  stopTimerRemote,
-  updateTimerRemote,
-} from 'src-electron/main/timer-remote';
-import {
   allowTimerRemoteThroughFirewall,
   getTimerRemoteFirewallStatus,
 } from 'src-electron/main/timer-remote-firewall';
@@ -123,7 +130,10 @@ import {
   getChallengeHost,
   passWafChallenge,
 } from 'src-electron/main/waf-challenge';
-import { logToWindow } from 'src-electron/main/window/window-base';
+import {
+  logToWindow,
+  sendToWindow,
+} from 'src-electron/main/window/window-base';
 import {
   focusMainWindow,
   mainWindowInfo,
@@ -437,13 +447,40 @@ handleIpcSend('moveTimerWindow', async (_e, displayNr, fullscreen) => {
   await moveTimerWindow(displayNr, fullscreen);
 });
 
-handleIpcInvoke('startTimerRemote', async (_e, port: unknown) =>
-  startTimerRemote(port),
+handleIpcInvoke('startRemoteView', async (_e, port: unknown) =>
+  startRemoteView(port),
 );
 
-handleIpcSend('stopTimerRemote', () => {
-  stopTimerRemote();
+handleIpcSend('stopRemoteView', () => {
+  stopRemoteView();
 });
+
+// What the remote view does (devices pairing and connecting, the code
+// changing, someone guessing codes) goes to the main window.
+setRemoteViewEvents((event) => {
+  sendToWindow(mainWindowInfo.mainWindow, 'remoteViewEvent', event);
+});
+
+handleIpcInvoke('openRemoteViewPairing', () => openRemoteViewPairing());
+
+handleIpcSend('closeRemoteViewPairing', () => {
+  closeRemoteViewPairing();
+});
+
+handleIpcInvoke('getRemoteViewDevices', async () => {
+  await loadRemoteViewDevices();
+  return getRemoteViewDevices();
+});
+
+handleIpcInvoke(
+  'renameRemoteViewDevice',
+  async (_e, id: unknown, name: unknown) =>
+    renameRemoteViewDeviceById(id, name),
+);
+
+handleIpcInvoke('forgetRemoteViewDevice', async (_e, id: unknown) =>
+  forgetRemoteViewDeviceById(id),
+);
 
 handleIpcInvoke('getTimerRemoteFirewallStatus', async (_e, port: unknown) =>
   getTimerRemoteFirewallStatus(port),
@@ -453,12 +490,12 @@ handleIpcInvoke('allowTimerRemoteThroughFirewall', async (_e, port: unknown) =>
   allowTimerRemoteThroughFirewall(port),
 );
 
-handleIpcSend('timerRemoteText', (_e, text: unknown) => {
-  setTimerRemoteText(text);
+handleIpcSend('remoteViewText', (_e, text: unknown) => {
+  setRemoteViewText(text);
 });
 
-handleIpcSend('timerRemoteUpdate', (_e, data: unknown) => {
-  updateTimerRemote(data);
+handleIpcSend('remoteViewUpdate', (_e, data: unknown) => {
+  updateRemoteView(data);
 });
 
 handleIpcSend('openExternal', (_e, website: ExternalWebsite) => {

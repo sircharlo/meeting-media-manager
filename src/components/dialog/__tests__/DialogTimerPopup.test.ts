@@ -140,7 +140,6 @@ beforeEach(() => {
   globalThis.electronApi.getAllScreens = getAllScreensMock;
   globalThis.electronApi.moveTimerWindow = moveTimerWindowMock;
   useCurrentStateStore().timerWindowVisible = false;
-  useCurrentStateStore().timerRemoteUrls = [];
   useAppSettingsStore().timerPreferences = {
     preferredScreenNumber: 0,
     preferWindowed: true,
@@ -184,22 +183,6 @@ describe('DialogTimerPopup', () => {
     expect(moveTimerWindowMock).toHaveBeenLastCalledWith(1, true);
     expect(document.body.textContent).toContain('Window type');
     expect(findButton('Display 2')).toBeDefined();
-    expectSeparatorsBetweenSectionsOnly();
-  });
-
-  it('shows the timer remote addresses in the scrolling body, before the advanced options', async () => {
-    useCurrentStateStore().timerRemoteUrls = ['http://192.168.1.2:8080/'];
-    await mountPopup({ settings: { timerRemoteEnable: true } });
-
-    const body = scrollBody();
-    const text = body.textContent ?? '';
-    expect(text.indexOf('http://192.168.1.2:8080/')).toBeGreaterThan(-1);
-    expect(text.indexOf('http://192.168.1.2:8080/')).toBeLessThan(
-      text.indexOf('Advanced'),
-    );
-    expect(
-      body.querySelector('button[aria-label="Copy address"]'),
-    ).not.toBeNull();
     expectSeparatorsBetweenSectionsOnly();
   });
 

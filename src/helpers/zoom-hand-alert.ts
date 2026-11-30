@@ -24,13 +24,23 @@ const t = (key: string, named?: Record<string, unknown>) =>
     named ?? {},
   );
 
-/** How often the list is read during a meeting. */
-export const HAND_POLL_INTERVAL_MS = 4000;
+/**
+ * How often the list is read during a meeting. Once found, Zoom's list is
+ * read in about 0.01 s (see RaisedHands in ZoomHelper.cs).
+ */
+export const HAND_POLL_INTERVAL_MS = 1000;
 /** How often to look again while no Zoom meeting is open. */
 export const HAND_NO_MEETING_INTERVAL_MS = 30_000;
+/**
+ * How long reads may keep failing before the hands are taken as down: a
+ * share hides Zoom's list until it's open again in a window of its own, and
+ * the hands raised meanwhile are still up.
+ */
+export const HAND_UNREADABLE_GRACE_MS = 20_000;
 
 let pollTimer: ReturnType<typeof setTimeout> | undefined;
 let pollInProgress = false;
+let unreadableSince: null | number = null;
 let stopDisplaySync: (() => void) | undefined;
 
 export const isZoomHandAlertEnabled = () => {
@@ -200,12 +210,21 @@ const pollRaisedHands = async () => {
   pollInProgress = true;
   try {
     const hands = await getZoomRaisedHands();
-    if (hands === null) {
-      // No meeting (or the list couldn't be read): nothing is raised.
+    if (hands === 'unreadable') {
+      unreadableSince ??= Date.now();
+      if (Date.now() - unreadableSince < HAND_UNREADABLE_GRACE_MS) {
+        // In between (a share hiding the list, say): what was known stands.
+        schedulePoll(HAND_POLL_INTERVAL_MS);
+        return;
+      }
+    }
+    if (typeof hands === 'string') {
+      // No meeting, or the list stayed unreadable: nothing is raised.
       handleRaisedHands([]);
       schedulePoll(HAND_NO_MEETING_INTERVAL_MS);
       return;
     }
+    unreadableSince = null;
     handleRaisedHands(hands);
     schedulePoll(HAND_POLL_INTERVAL_MS);
   } catch (error) {
@@ -265,6 +284,7 @@ export const __testables = {
     clearTimeout(pollTimer);
     pollTimer = undefined;
     pollInProgress = false;
+    unreadableSince = null;
     pendingHandNotifications.clear();
     stopDisplaySync?.();
     stopDisplaySync = undefined;
