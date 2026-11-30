@@ -211,5 +211,12 @@ export const toRemoteViewData = (
     handAlertNames: showHands ? (timerData.handAlertNames ?? []) : [],
     keepAwake: settings?.remoteViewKeepAwake !== false,
     media: remoteViewShowsMedia(settings) ? media : null,
+    // The remote view has a look of its own (a black screen, for now): the
+    // timer window's colors don't apply to it, so they aren't sent.
+    timerBackgroundColor: undefined,
+    timerOvertimeBackgroundColor: undefined,
+    timerOvertimeIndicator: undefined,
+    timerOvertimeTextColor: undefined,
+    timerTextColor: undefined,
   };
 };

@@ -57,6 +57,28 @@ describe('toRemoteViewData', () => {
     ).toBe(false);
   });
 
+  it("doesn't send the timer window's colors", () => {
+    const sent = JSON.parse(
+      JSON.stringify(
+        toRemoteViewData(
+          {
+            ...running,
+            timerBackgroundColor: '#123456',
+            timerOvertimeBackgroundColor: '#ff0000',
+            timerOvertimeIndicator: true,
+            timerOvertimeTextColor: '#00ff00',
+            timerTextColor: '#abcdef',
+          },
+          { enableTimerDisplay: true, remoteViewShowTimer: true },
+        ),
+      ),
+    ) as Record<string, unknown>;
+    expect(
+      Object.keys(sent).filter((key) => /Color|Indicator/.test(key)),
+    ).toEqual([]);
+    expect(sent).toMatchObject({ running: true, time: '04:12' });
+  });
+
   it('passes the part being timed when the remote view shows the timer', () => {
     const data = toRemoteViewData(running, {
       enableTimerDisplay: true,
