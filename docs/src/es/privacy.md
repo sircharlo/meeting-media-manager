@@ -65,7 +65,7 @@ Si los usas, M³ también funciona con los siguientes, en tu computadora o en tu
 
 - **Zoom:** M³ controla la aplicación de Zoom en tu computadora. M³ no envía nada por sí mismo a los servidores de Zoom.
 - **OBS Studio:** M³ se conecta a OBS Studio en tu computadora o en tu red local.
-- **El control remoto del cronómetro:** M³ ejecuta un pequeño servidor web en tu red local para que otro dispositivo pueda mostrar el cronómetro de la reunión.
+- **The remote view:** M³ runs a small web server on your local network, so a tablet or phone you paired with it can show the meeting timer, the countdown to the meeting, Zoom's raised hands and, if you turn it on, the picture or video the media window shows (only that file, only to paired devices, while it's shown). Paired devices are remembered on your computer only.
 
 Cuando muestras el sitio web oficial de los testigos de Jehová en la ventana del sitio web de M³, funciona igual que en un navegador web.
 
