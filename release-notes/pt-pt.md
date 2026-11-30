@@ -4,6 +4,12 @@
 
 Para a lista completa de alterações entre versões, consulte o ficheiro CHANGELOG.md no GitHub.
 
+## UPCOMING VERSION
+
+### ✨ Novas Funcionalidades
+
+- ✨ **Remote View**: The timer remote is now the remote view, with a section of its own in Settings. Besides the timer, it can show the countdown to the meeting (from the meeting schedule), the names of Zoom participants who raised their hand, and, in beta, the pictures and videos the media window shows (the device plays them itself, muted and in step with M³, with the time left in videos), each with its own switch. It keeps the device's screen on, unless **Keep the screen on** is turned off in M³. A tablet or phone now has to be paired before it can see anything: scan the QR code M³ shows, or open the address and type the 6-digit code, which changes every minute and only works while M³ shows it. Paired devices are remembered, can be renamed or forgotten, and a new remote view button on the action island shows whether one is connected and opens its popup, with the QR code, the code and the paired devices. On meeting days, M³ opens that popup by itself after the Zoom steps and the song check, until a paired device connects. Profiles that used the timer remote keep it on, on the same port; their tablet pairs once.
+
 ## v26.11.6
 
 ### ✨ Novas Funcionalidades
@@ -67,7 +73,7 @@ Para a lista completa de alterações entre versões, consulte o ficheiro CHANGE
 
 - ✨ **Temporizador da Reunião**: Os tempos registados de cada dia podem ser apagados de uma só vez, após uma confirmação, na janela pop-up do temporizador ou no painel fixo.
 
-- ✨ **Gestor de Reuniões do Zoom (beta, Windows)**: Um novo auxiliar de mãos levantadas. During a meeting, M³ watches Zoom's participants list for raised hands. Quando alguém levanta a mão, uma notificação no M³ permite ao operador ligar o som desse participante com um clique e, quando ele terminar de falar, voltar a silenciá-lo e baixar-lhe a mão com outro; o botão do Zoom na ilha de ações mostra as mãos levantadas com os mesmos botões. Cada ação é feita na própria linha desse participante no Zoom, pelo seu nome exato, e o M³ não mexe em ninguém quando dois participantes têm o mesmo nome. Se o temporizador da reunião estiver ativado, aparece também uma mão grande com o nome do participante na janela do temporizador, para o presidente, e esta pode ser mostrada manualmente a partir das janelas pop-up do temporizador ou do Zoom. O M³ identifica como o Zoom assinala as mãos levantadas na sua língua com um único botão (que levanta e baixa a sua própria mão), também proposto no assistente de configuração.
+- ✨ **Gestor de Reuniões do Zoom (beta, Windows)**: Um novo auxiliar de mãos levantadas. Durante uma reunião, o M³ vigia a lista de participantes do Zoom para detetar mãos levantadas. Quando alguém levanta a mão, uma notificação no M³ permite ao operador ligar o som desse participante com um clique e, quando ele terminar de falar, voltar a silenciá-lo e baixar-lhe a mão com outro; o botão do Zoom na ilha de ações mostra as mãos levantadas com os mesmos botões. Cada ação é feita na própria linha desse participante no Zoom, pelo seu nome exato, e o M³ não mexe em ninguém quando dois participantes têm o mesmo nome. Se o temporizador da reunião estiver ativado, aparece também uma mão grande com o nome do participante na janela do temporizador, para o presidente, e esta pode ser mostrada manualmente a partir das janelas pop-up do temporizador ou do Zoom. O M³ identifica como o Zoom assinala as mãos levantadas na sua língua com um único botão (que levanta e baixa a sua própria mão), também proposto no assistente de configuração.
 
 - ✨ **Temporizador da Reunião**: Um novo temporizador remoto opcional. Quando ativado, o M³ disponibiliza uma cópia só de leitura da janela do temporizador como página web na rede local, para que um tablet ou telemóvel na tribuna mostre ao orador o tempo restante sem que este apareça no ecrã da congregação nem numa partilha do Zoom. A página acompanha o temporizador em tempo real (partes, contagem decrescente antes da reunião, relógio, cores de tempo excedido, alerta de mão levantada) e todos os controlos continuam no M³. Os endereços a abrir são mostrados na janela pop-up do temporizador, com um botão para copiar.
 
