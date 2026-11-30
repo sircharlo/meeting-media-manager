@@ -65,7 +65,7 @@ M³는 작업을 수행하기 위해 아래 서버에 연결합니다. 사용자
 
 - **Zoom:** M³가 사용자의 컴퓨터에 있는 Zoom 앱을 제어합니다. M³ 자체는 Zoom 서버로 아무것도 보내지 않습니다.
 - **OBS Studio:** M³가 사용자의 컴퓨터나 로컬 네트워크에 있는 OBS Studio에 연결합니다.
-- **The remote view:** M³ runs a small web server on your local network, so a tablet or phone you paired with it can show the meeting timer, the countdown to the meeting, Zoom's raised hands and, if you turn it on, the picture or video the media window shows (only that file, only to paired devices, while it's shown). Paired devices are remembered on your computer only.
+- **원격 화면:** M³와 페어링한 태블릿이나 휴대폰에서 집회 타이머, 집회 시작 카운트다운, Zoom에서 손을 든 참여자, 그리고 이 기능을 켠 경우 미디어 창에 표시되는 사진이나 동영상을 볼 수 있도록 M³가 로컬 네트워크에서 작은 웹 서버를 실행합니다(해당 파일만, 페어링된 기기에만, 표시되는 동안에만 제공합니다). 페어링된 기기 정보는 사용자의 컴퓨터에만 저장됩니다.
 
 M³의 웹사이트 창에 여호와의 증인 공식 웹사이트를 표시하면, 이 웹사이트는 웹 브라우저에서와 같은 방식으로 작동합니다.
 
