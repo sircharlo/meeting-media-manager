@@ -9,19 +9,19 @@ hero:
   actions:
     - theme: brand
       text: Descarregar
-      link: /download
+      link: /pt-pt/download
     - theme: brand
       text: Sobre
-      link: /about
+      link: /pt-pt/about
     - theme: brand
       text: Guia do Utilizador
-      link: /user-guide
+      link: /pt-pt/user-guide
     - theme: brand
       text: Guia de Definições
-      link: /settings-guide
+      link: /pt-pt/settings-guide
     - theme: brand
       text: Perguntas Frequentes
-      link: /faq
+      link: /pt-pt/faq
 features:
   - icon: 🚀
     title: Gestão Automática de Multimédia
