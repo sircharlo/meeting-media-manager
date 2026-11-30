@@ -505,19 +505,7 @@ Laging isang minuto ang payo. Hindi nagbabago ang iskedyul ng pulong, ang mga na
 
 ### Timer Remote {#timer-remote}
 
-<!-- **Settings**: `timerRemoteEnable`, `timerRemoteFocusLayout`, `timerRemotePort` -->
-
-Kapag naka-on, magpapakita ang M³ ng read-only na kopya ng timer display bilang web page sa local network mo, para sa tablet o phone sa lectern: makikita ng tagapagsalita ang natitirang oras nang hindi ito lumalabas sa screen para sa kongregasyon o sa pagse-share sa Zoom. Sumusunod ang page sa timer nang real time, kasama ang countdown bago ang pulong, ang orasan, ang mga kulay kapag lumampas sa oras, at ang alerto ng nakataas na kamay, at nasa M³ pa rin ang lahat ng kontrol.
-
-Kapag naka-on ang **Focus layout para sa timer remote**, ipinapakita naman ng page ang oras sa isang malaking progress ring: teal habang may sobra pang oras, dilaw sa huling minuto, at pagkatapos ay pula, kasama kung gaano na katagal ang lampas (`+02:18`). Nakalista sa tabi nito ang mga participant sa Zoom na nakataas ang kamay, ayon sa pagkakasunod-sunod ng pagtataas nila; nakapangalan ang unang apat at bilang na lang ang iba, at bawat bagong nagtaas ng kamay ay nagpapakislap ng banner na "Nakataas ang kamay" nang ilang segundo habang nananatiling nakalista ang mga kamay. Ang malaking oras lang pa rin ang default na display.
-
-Habang nakabukas ang page, pinananatili nitong gising ang screen ng device, para hindi mag-lock o dumilim ang tablet sa lectern sa gitna ng isang bahagi. Kung hindi iyon pinapayagan ng browser sa plain-HTTP na address ng page, magpe-play na lang ito ng video na walang tunog para manatiling naka-on ang screen.
-
-Nakalista sa popup ng timer ang mga address na bubuksan sa device, na may button para kopyahin ang mga ito. Palitan lang ang port kung may ibang program na gumagamit na nito. Tandaan na puwedeng buksan ng sinumang nasa parehong network ang page habang naka-on ito; timer lang ang ipinapakita nito.
-
-Nakalista rin ang mga address sa Mga Setting, sa ilalim ng port ng timer remote. Kung nagbubukas ang page sa computer na ito pero hindi sa tablet, malamang na hinaharangan ito ng Windows Firewall. Minsan lang nagtatanong ang Windows kung puwedeng tumanggap ng mga koneksiyon ang M³, at kung isinara ang tanong na iyon, o kung pinayagan lang ang M³ sa mga private network habang public ang network ng computer, patuloy nitong haharangan ang page nang hindi na nagtatanong uli. Sa Windows, nagbababala ang M³ tungkol dito sa ilalim ng mga address, at pinapadaan ng **Payagan sa Windows Firewall** ang page pagkatapos humingi ng Windows ng pahintulot ng administrator. Pinapayagan ito ng bersiyon sa Microsoft Store kapag na-install ito.
-
-**Default**: `false`, port `8787`
+The timer remote is now the [remote view](#remote-view), with a section of its own in Settings: besides the timer, it can show the countdown to the meeting and Zoom's raised hands. Profiles that had the timer remote on have the remote view on, showing the timer, on the same port. The tablet pairs once with a code (see [Pairing Devices](#remote-view-pairing)).
 
 ### Mga Format ng Display ng Timer {#timer-display-formats}
 
@@ -539,80 +527,144 @@ Magpakita ng countdown bago ang mga nakaiskedyul na pulong, at kung gusto mo, ip
 
 I-customize ang laki at mga kulay ng text ng timer, at itakda ang mga indicator ng paglampas sa oras, gaya ng ibang mga kulay, pagkislap, at pagpapakita lang kung gaano katagal na lumampas sa oras kapag pataas ang bilang.
 
-## Integrations {#integrations}
+## Remote View {#remote-view}
 
-This category also holds the [shared folder](#settings-guide-folder-monitoring) settings, for adding media from Dropbox, OneDrive, iCloud Drive or Google Drive.
+### Remote View {#remote-view-enable}
 
-### Zoom Integration {#settings-guide-zoom-integration}
+<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
 
-#### Enable Zoom {#enable-zoom}
+When turned on, M³ serves a read-only screen on your local network for a tablet or phone at the lectern, so the speaker sees the time without it being on the congregation's screen or in a Zoom share. All the controls stay in M³, and only [paired devices](#remote-view-pairing) can see it.
+
+What it shows has a setting of its own for each part:
+
+- **Show the meeting timer**: the part being timed, the time left and the overtime, during the meeting. It's only offered when the meeting timer is on.
+- **Show the countdown to the meeting**: before the meeting, a countdown to its start time, from the meeting schedule. **Start the countdown this many minutes before** sets when it appears.
+- **Show raised hands from Zoom**: the Zoom participants whose hand is raised, in the order they raised them. It's only offered when the Zoom Meeting Manager's raised-hand alert is on (Windows).
+- **Show the media window** (beta): the pictures and videos the media window shows (see [Media Window](#remote-view-media)).
+
+When there's nothing else to show, the screen shows the time of day. With **Keep the screen on** (on by default), the page keeps the device's screen awake while it's open, so a tablet at the lectern doesn't lock or dim mid-part. It's set here, in M³, not on the device. Kung hindi iyon pinapayagan ng browser sa plain-HTTP na address ng page, magpe-play na lang ito ng video na walang tunog para manatiling naka-on ang screen.
+
+**Default**: `false`; when on, the timer, the countdown (from 10 minutes before) and the raised hands are shown.
+
+### Media Window (Beta) {#remote-view-media}
+
+<!-- **Settings**: `remoteViewShowMedia` -->
+
+Shows the picture or video the media window shows, so the speaker sees what the congregation sees, with the time left in a video. For a song, it shows its title and the time left. The timer moves to a card beside it, with the raised hands under it, and on a phone held upright, everything is stacked. When nothing else is shown, the media takes the whole screen.
+
+The device plays the file itself, muted, so this computer does no extra work: a picture follows M³ as it's zoomed and moved, and a video starts once it really plays in the media window, then follows M³'s position and speed. The device keeps to M³'s clock, measuring the network's delay, so a video isn't behind by the time it takes to get there; a small difference is made up by playing a little faster or slower, and one of more than half a second by a jump. M³ only tells the device when something changes (play, pause, stop, speed, a jump to another point) and checks the video's position every 5 seconds. A website being shown isn't. Each file is only reachable by paired devices, at an address made for it that stops working once it's no longer shown. A device that can't play a video's format shows its title and time left instead.
+
+**Default**: `false`.
+
+### Focus Layout {#remote-view-focus-layout}
+
+<!-- **Settings**: `remoteViewFocusLayout` -->
+
+Shows the time in a large progress ring instead of the plain time: teal while there's time to spare, yellow in the last minute, then red with the amount of overtime (`+02:18`). The raised hands are listed beside it, in the order they were raised, with the first four by name and a count of the rest, and each new hand flashes a "Hand raised" banner for a few seconds.
+
+**Default**: `true`
+
+### Pairing Devices {#remote-view-pairing}
+
+<!-- **Settings**: `remoteViewPairBeforeMeeting`, `remoteViewPair` -->
+
+A tablet or phone has to be paired once before it can see the remote view; until then it only sees a screen asking for a code. The remote view button on the action island (or **Pair a device** here) opens the remote view's popup, with a QR code, the address to open, and a 6-digit code:
+
+- Scan the QR code with the device's camera, and it's paired right away.
+- Or open the address in the device's browser and type the code. The code changes every minute, and the previous one keeps working for another minute.
+
+Codes only work while that popup is open in M³. After 5 wrong codes in a minute, a device has to wait a minute, and M³ warns you if someone keeps trying. A paired device is remembered on this computer, and connects by itself next time. The same popup lists the paired devices, which are connected now, and lets you rename them or forget one, which disconnects it at once. A device that hasn't connected for 90 days is forgotten.
+
+With **Show the pairing screen before each meeting** on, M³ opens this popup by itself on meeting days, after the Zoom steps and the song check, unless a paired device has already connected that day.
+
+On an iPad or iPhone, a remote view added to the Home Screen keeps its own data apart from Safari: pair it from there, by typing the code.
+
+**Default**: `true` (show before each meeting)
+
+### Port and Network {#remote-view-port}
+
+<!-- **Settings**: `remoteViewPort` -->
+
+The network port the remote view is served on. Change it only if another program already uses it. The addresses to open on the device are listed under this setting, with a copy button, the one this computer is on the network with first (not that of a virtual adapter, such as WSL's, a virtual machine's or a VPN's).
+
+Kung nagbubukas ang page sa computer na ito pero hindi sa tablet, malamang na hinaharangan ito ng Windows Firewall. Minsan lang nagtatanong ang Windows kung puwedeng tumanggap ng mga koneksiyon ang M³, at kung isinara ang tanong na iyon, o kung pinayagan lang ang M³ sa mga private network habang public ang network ng computer, patuloy nitong haharangan ang page nang hindi na nagtatanong uli. Sa Windows, nagbababala ang M³ tungkol dito sa ilalim ng mga address, at pinapadaan ng **Payagan sa Windows Firewall** ang page pagkatapos humingi ng Windows ng pahintulot ng administrator. Pinapayagan ito ng bersiyon sa Microsoft Store kapag na-install ito.
+
+**Default**: `8787`
+
+## Mga Integration {#integrations}
+
+Nasa kategoryang ito rin ang mga setting ng [naka-share na folder](#settings-guide-folder-monitoring), para sa pagdaragdag ng media mula sa Dropbox, OneDrive, iCloud Drive o Google Drive.
+
+### Integration sa Zoom {#settings-guide-zoom-integration}
+
+#### I-enable ang Zoom {#enable-zoom}
 
 <!-- **Setting**: `zoomEnable` -->
 
-Enable Zoom meeting integration features.
+I-enable ang mga feature ng integration sa mga meeting sa Zoom.
 
 **Default**: `false`
 
-#### Screen Share Shortcut {#screen-share-shortcut}
+#### Shortcut sa Pagse-share ng Screen {#screen-share-shortcut}
 
 <!-- **Setting**: `zoomScreenShareShortcut` -->
 
-Keyboard shortcut to trigger Zoom screen sharing.
+Keyboard shortcut para simulan ang pagse-share ng screen sa Zoom.
 
 **Default**: Wala
 
-#### Auto-Focus Media Window {#zoom-auto-focus-media-window}
+#### Awtomatikong I-focus ang Media Window {#zoom-auto-focus-media-window}
 
 <!-- **Setting**: `zoomAutoFocusMediaWindow` -->
 
-Automatically focus the media window after Zoom screen sharing starts. This is usually not required, but can help on some systems if the media window regularly loses focus after screen sharing starts.
+Awtomatikong i-focus ang media window pagkasimula ng pagse-share ng screen sa Zoom. Karaniwan nang hindi ito kailangan, pero puwede itong makatulong sa ilang system kung madalas mawalan ng focus ang media window pagkasimula ng pagse-share ng screen.
 
 **Default**: `false`
 
 ### Zoom Meeting Manager {#zoom-meeting-manager}
 
-The Zoom Meeting Manager (beta, Windows only) operates the Zoom desktop app for you around each meeting. Its setup assistant, offered when you turn it on, walks you through each automation.
+Kinokontrol ng Zoom Meeting Manager (beta, sa Windows lang) ang Zoom desktop app para sa iyo sa bawat pulong. Gagabayan ka sa bawat automation ng setup assistant nito, na iniaalok kapag in-on mo ito.
 
-#### While M³ Operates Zoom {#zoom-meeting-manager-overlay}
+#### Habang Kinokontrol ng M³ ang Zoom {#zoom-meeting-manager-overlay}
 
 <!-- **Setting**: `zoomCancelAutomationShortcut` -->
 
-Zoom offers no proper automation interface, so M³ drives the Zoom app through its accessibility interface, which works without moving the mouse, even while Zoom hides its toolbar. Zoom still brings its window forward for a moment when M³ presses its buttons, and the mouse only moves as a last resort, should Zoom ignore every other way. Whenever M³ operates Zoom, it covers its own window with a "M³ is operating Zoom" notice naming what is going on, with a **Cancel this automation** button. The same notice shows during the setup assistant's checks and the self-test. A global keyboard shortcut (default `Ctrl+Alt+Escape`), active only while an automation runs, cancels it from anywhere, even while Zoom has the focus. Cancelling stops M³ at once; Zoom may then be left part-way, so check it.
+Walang maayos na automation interface ang Zoom, kaya kinokontrol ng M³ ang Zoom app sa pamamagitan ng accessibility interface nito, na gumagana nang hindi ginagalaw ang mouse, kahit nakatago ang toolbar ng Zoom. Sandali pa ring inilalabas ng Zoom ang window nito sa harap kapag pinipindot ng M³ ang mga button nito, at gagalaw lang ang mouse bilang huling paraan, kung hindi papansinin ng Zoom ang lahat ng iba pang paraan. Tuwing kinokontrol ng M³ ang Zoom, tinatakpan nito ang sarili nitong window ng notice na "Kinokontrol ng M³ ang Zoom" na nagsasabi kung ano ang nangyayari, na may button na **Kanselahin ang automation na ito**. Lumalabas din ang notice na ito habang nagche-check ang setup assistant at habang tumatakbo ang self-test. Kinakansela ito mula saanman ng isang global keyboard shortcut (default na `Ctrl+Alt+Escape`), na gumagana lang habang may tumatakbong automation, kahit nasa Zoom ang focus. Agad na humihinto ang M³ kapag kinansela; puwedeng hindi pa tapos ang ginagawa sa Zoom, kaya i-check ito.
 
 **Default**: `Ctrl+Alt+Escape`
 
-#### Raised-Hand Helper {#zoom-meeting-manager-hand-alert}
+#### Pagbabantay sa Nakataas na Kamay {#zoom-meeting-manager-hand-alert}
 
 <!-- **Settings**: `zoomMeetingManagerHandAlert` -->
 
-During a meeting, M³ watches Zoom's participants list for raised hands. When someone raises their hand, a notification in M³ lets you **unmute** that participant with one click, and, once they are done speaking, **mute them again and lower their hand** with another. The Zoom button on the action island lists the raised hands with the same buttons. Every action goes to that participant's own row in Zoom, by their exact name; if two participants share a name, M³ touches neither.
+During a meeting, M³ watches Zoom's participants list for raised hands, every second. While you share in Zoom, Zoom hides its meeting window and the list with it: M³ then opens the list in a window of its own from Zoom's share toolbar, to keep reading it. Kapag may nagtaas ng kamay, may lalabas na notification sa M³ para ma-**unmute** mo ang participant na iyon sa isang click, at kapag tapos na siyang magsalita, para **ma-mute uli siya at maibaba ang kamay niya** sa isa pang click. Nakalista sa button ng Zoom sa action island ang mga nakataas na kamay, kasama ang parehong mga button. Bawat aksiyon ay ginagawa sa sariling row ng participant na iyon sa Zoom, ayon sa eksaktong pangalan niya; kung dalawang participant ang may parehong pangalan, walang gagalawin ang M³ sa kanila.
 
-If the [meeting timer](#meeting-timer) is enabled, a large hand with the participant's name also appears on the timer display for the chairman, and a **Hand alert** button in the timer and Zoom popups shows it by hand. This part needs the timer display; the notifications and buttons work without it.
+Kung naka-enable ang [timer ng pulong](#meeting-timer), may lalabas ding malaking kamay at pangalan ng participant sa timer display para sa chairman, at ipinapakita ito nang mano-mano ng button na **Alerto ng nakataas na kamay** sa popup ng timer at ng Zoom. Kailangan ng bahaging ito ang timer display; gumagana ang mga notification at button kahit wala ito.
 
-Zoom marks raised hands in its own language, so M³ first needs to learn how: with your meeting open in Zoom, click **Learn how Zoom marks raised hands**. M³ raises your own hand, reads how Zoom marks it in the participants list and which menu entry lowers it, then lowers it again. The setup assistant offers this step too.
+Minamarkahan ng Zoom ang nakataas na kamay sa sarili nitong wika, kaya kailangan munang alamin ng M³ kung paano: habang nakabukas ang meeting mo sa Zoom, i-click ang **Alamin kung paano minamarkahan ng Zoom ang nakataas na kamay**. Itataas ng M³ ang sarili mong kamay, babasahin kung paano ito minamarkahan ng Zoom sa listahan ng mga participant at kung aling item sa menu ang nagbababa nito, at saka ito ibababa uli. Iniaalok din ng setup assistant ang hakbang na ito.
 
 **Default**: `false`
 
-#### Window Layout {#zoom-meeting-manager-window-layout}
+#### Layout ng Window {#zoom-meeting-manager-window-layout}
 
 <!-- **Setting**: `zoomMeetingManagerWindowLayout` -->
 
-M³ can put Zoom's meeting window, and its own main window, where you want them on your screens. The setup assistant asks where in two steps, which the **Choose the layout** button here opens again at any time:
+Kayang ilagay ng M³ ang meeting window ng Zoom, at ang sarili nitong pangunahing window, kung saan mo gusto sa mga screen mo. Tinatanong ng setup assistant kung saan, sa dalawang hakbang, na mabubuksan uli anumang oras ng button na **Piliin ang layout** dito:
 
-1. On a map of your screens as they are arranged, pick the screen for Zoom's meeting. The screen the media window fills is never offered. If Zoom's screen isn't the one M³ is on, choose whether Zoom has it to itself or shares it with M³ (M³ then moves there too).
-2. On a drawing of that screen at its real shape, drag the divider to share it between M³ and Zoom. It clicks onto the usual proportions (a half, a third, a quarter and so on); hold `Alt` to drag it freely. The divider never leaves a window smaller than it can be: Zoom needs more room while its participants list is open. On a portrait screen, the two windows go one above the other.
+1. Sa mapa ng mga screen mo ayon sa pagkakaayos ng mga ito, piliin ang screen para sa meeting ng Zoom. Hindi kailanman iniaalok ang screen na sakop ng media window. Kung hindi ang screen ng Zoom ang screen na kinaroroonan ng M³, piliin kung solo ng Zoom ang screen o kahati nito ang M³ (lilipat din doon ang M³).
+2. Sa drawing ng screen na iyon ayon sa tunay na hugis nito, i-drag ang divider para hatiin ito sa M³ at sa Zoom. Kusa itong kumakapit sa karaniwang mga proporsiyon (kalahati, sangkatlo, sangkapat, at iba pa); pindutin nang matagal ang `Alt` para malaya itong ma-drag. Hindi kailanman pinaliliit ng divider ang isang window nang higit sa kaya nito: kailangan ng Zoom ng mas malaking espasyo habang nakabukas ang listahan ng mga participant nito. Sa screen na naka-portrait, magkasunod nang patayo ang dalawang window: isa sa itaas, isa sa ibaba.
 
-As soon as the meeting opens, M³ opens Zoom's participants list if you asked it to, then puts both windows in place. From then on, it keeps Zoom where it belongs: when Zoom moves or resizes its window by itself, after screen sharing or as its participants list opens or closes, M³ puts it back. If you move or resize Zoom yourself, M³ leaves it where you put it until the next meeting. Each time M³ moves Zoom by itself, a notification says so, with two buttons should that get in the way: **Leave Zoom alone** stops it until M³ restarts, and **Turn off** turns the window layout off until you turn it back on here. When screens are connected or removed, M³ arranges the windows again; if Zoom's screen is no longer there, Zoom shares M³'s screen and M³ tells you so.
+Pagkabukas ng meeting, bubuksan ng M³ ang listahan ng mga participant sa Zoom kung hiniling mo ito, at saka ilalagay sa puwesto ang dalawang window. Mula noon, pinananatili nito ang Zoom sa tamang puwesto: kapag kusang inilipat o binago ng Zoom ang laki ng window nito, pagkatapos mag-share ng screen o habang nagbubukas o nagsasara ang listahan ng mga participant nito, ibinabalik ito ng M³. Kung ikaw mismo ang naglipat o nagbago ng laki ng Zoom, hahayaan ito ng M³ kung saan mo ito inilagay hanggang sa susunod na pulong. Tuwing kusang inililipat ng M³ ang Zoom, may notification na nagsasabi nito, na may dalawang button kung makakaabala iyon: pinahihinto ito ng **Huwag galawin ang Zoom** hanggang mag-restart ang M³, at ino-off ng **I-off** ang layout ng window hanggang i-on mo ito uli dito. Kapag may ikinabit o inalis na screen, aayusin uli ng M³ ang mga window; kung wala na ang screen ng Zoom, makikihati ang Zoom sa screen ng M³ at sasabihin ito sa iyo ng M³.
 
-While Zoom shares the media window, it hides its own meeting window, participants list included. With **Show the participants list while sharing** on, M³ then opens Zoom's participants list in a window of its own, in Zoom's place, so you still see who raises a hand to comment. If you close it, it stays closed until the next share; Zoom closes it by itself when sharing stops, and its meeting window comes back in place.
+Habang sine-share ng Zoom ang media window, itinatago nito ang sarili nitong meeting window, kasama ang listahan ng mga participant. Kapag naka-on ang **Ipakita ang listahan ng mga participant habang nagse-share**, bubuksan naman ng M³ ang listahan ng mga participant sa Zoom sa sarili nitong window, sa puwesto ng Zoom, para makita mo pa rin kung sino ang nagtataas ng kamay para magkomento. Kung isasara mo ito, mananatili itong sarado hanggang sa susunod na pag-share; kusa itong isinasara ng Zoom kapag huminto ang pag-share, at babalik sa puwesto ang meeting window nito.
 
-With Zoom's **Meeting window view** set to **Dual window** (**Use dual monitors** in older versions of Zoom), Zoom opens a second window (showing the shared screen or the speaker). M³ puts it full screen on the media window's screen, behind the media window: hide the media window to show it, for example to see the participants.
+Kapag naka-set sa **Dual window** ang **Meeting window view** ng Zoom (**Use dual monitors** sa mas lumang bersiyon ng Zoom), nagbubukas ang Zoom ng ikalawang window (na nagpapakita ng naka-share na screen o ng nagsasalita). Inilalagay ito ng M³ nang full screen sa screen ng media window, sa likod ng media window: itago ang media window para ipakita ito, halimbawa para makita ang mga participant.
 
-When **Snap them with Windows** is on, M³ snaps the two windows side by side with Windows' own snapping, as if you had dragged them to the edges of the screen, so dragging the border between them resizes both. To do so, M³ brings each window forward for a moment.
+Kapag naka-on ang **I-snap ang mga ito gamit ang Windows**, ini-snap ng M³ ang dalawang window nang magkatabi gamit ang sariling snapping ng Windows, na para bang hinila mo ang mga ito sa mga gilid ng screen, kaya kapag hinila mo ang hangganan sa pagitan nila, sabay na magbabago ang laki ng dalawa. Para magawa ito, sandaling inilalabas ng M³ sa harap ang bawat window.
 
-The **Arrange windows** button in the Zoom popup puts everything back in place at any time. The window layout is kept per computer, since it depends on its screens.
+Ibinabalik ng button na **Ayusin ang mga window** sa popup ng Zoom ang lahat sa puwesto anumang oras. Naka-save ang layout ng window para sa bawat computer, dahil nakadepende ito sa mga screen nito.
 
-**Default**: off
+**Default**: naka-off
 
 ### OBS Studio Integration {#settings-guide-obs-integration}
 
