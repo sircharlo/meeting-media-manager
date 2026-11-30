@@ -168,7 +168,7 @@ Taimeri hüpikakna nupp **Käetõstmise märguanne** näitab taimeri ekraanil su
 
 #### Taimer tahvelarvutis {#user-guide-timer-remote}
 
-Valikuline [taimeri kaugkuva](/settings-guide#timer-remote) pakub kohalikus võrgus veebilehena taimeri kuva koopiat, mida saab ainult vaadata. Ava taimeri hüpikaknas näidatud aadress kõnepuldi juures oleva tahvelarvuti või telefoni brauseris – nii näeb kõneleja järelejäänud aega privaatselt, kuid kõik juhtnupud jäävad M³-sse. Selle valikuline fookusvaade kuvab aega edenemisrõngana ja loetleb selle kõrval Zoomi osalejate nimed, kes on käe tõstnud. Leht hoiab avatud olles ka tahvelarvuti ekraani ärkvel, et see programmi keskel lukku ei läheks.
+The optional [remote view](/settings-guide#remote-view) shows the timer, the countdown to the meeting, Zoom's raised hands and, in beta, the pictures and videos the media window shows on a tablet or phone at the lectern, so the speaker sees the remaining time privately, while all the controls stay in M³. Pair the device once by scanning the QR code M³ shows, or by typing its code: the remote view button on the action island opens its popup, and M³ opens it by itself before meetings until a paired device connects. Its focus layout shows the time in a progress ring, with the names of Zoom participants who raised their hand listed beside it. Leht hoiab avatud olles ka tahvelarvuti ekraani ärkvel, et see programmi keskel lukku ei läheks.
 
 #### Kiirjuurdepääs {#user-guide-timer-quick-access}
 
