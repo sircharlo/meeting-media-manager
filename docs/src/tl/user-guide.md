@@ -168,7 +168,7 @@ Ang button na **Alerto ng nakataas na kamay** sa popup ng timer ay nagpapakita n
 
 #### Timer sa Tablet {#user-guide-timer-remote}
 
-Ipinapakita ng opsiyonal na [timer remote](/settings-guide#timer-remote) ang isang kopya ng timer display na pantingin lang, bilang web page sa local network mo. Buksan ang address na nakikita sa popup ng timer sa browser ng isang tablet o phone na nasa harap ng tagapagsalita, at siya lang ang makakakita ng natitirang oras, habang nasa M³ pa rin ang lahat ng kontrol. Ipinapakita ng opsiyonal na focus layout nito ang oras sa isang progress ring, at nakalista sa tabi nito ang pangalan ng mga participant sa Zoom na nagtaas ng kamay. Pinapanatili ring gising ng page ang screen ng tablet habang nakabukas ito, para hindi ito mag-lock sa gitna ng isang bahagi.
+The optional [remote view](/settings-guide#remote-view) shows the timer, the countdown to the meeting, Zoom's raised hands and, in beta, the pictures and videos the media window shows on a tablet or phone at the lectern, so the speaker sees the remaining time privately, while all the controls stay in M³. Pair the device once by scanning the QR code M³ shows, or by typing its code: the remote view button on the action island opens its popup, and M³ opens it by itself before meetings until a paired device connects. Its focus layout shows the time in a progress ring, with the names of Zoom participants who raised their hand listed beside it. Pinapanatili ring gising ng page ang screen ng tablet habang nakabukas ito, para hindi ito mag-lock sa gitna ng isang bahagi.
 
 #### Mabilis na Access {#user-guide-timer-quick-access}
 
