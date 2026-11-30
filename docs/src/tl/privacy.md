@@ -1,82 +1,82 @@
-# Privacy policy {#privacy-policy}
+# Patakaran sa privacy {#privacy-policy}
 
-Effective date: November 24, 2026
+Epektibo simula: Nobyembre 24, 2026
 
-Meeting Media Manager (M³) is a free, open-source app made by volunteers. This policy explains what data M³ handles and where it goes. It applies to every version of M³: the installers and portable version from this website, and the versions in the Microsoft Store and the Snap Store.
+Ang Meeting Media Manager (M³) ay isang libre at open-source na app na ginawa ng mga boluntaryo. Ipinapaliwanag ng patakarang ito kung anong data ang hinahawakan ng M³ at kung saan ito napupunta. Saklaw nito ang bawat bersiyon ng M³: ang mga installer at portable na bersiyon mula sa website na ito, at ang mga bersiyon sa Microsoft Store at Snap Store.
 
-**In short:** M³ has no accounts, no ads, and no advertising or marketing trackers. Your settings and media stay on your computer. To find and fix problems, M³ sends its developers diagnostic data: error reports, and information about each session and about how fast M³ runs. M³ leaves out of it what could identify you or your congregation, and your IP address isn't stored.
+**Sa madaling sabi:** Walang account, walang ad, at walang tracker para sa advertising o marketing ang M³. Nananatili sa computer mo ang mga setting at media mo. Para mahanap at maayos ang mga problema, nagpapadala ang M³ ng diagnostic data sa mga developer nito: mga error report, at impormasyon tungkol sa bawat session at kung gaano kabilis tumatakbo ang M³. Hindi isinasama ng M³ ang anumang puwedeng magpakilala sa iyo o sa kongregasyon mo, at hindi ini-store ang IP address mo.
 
-## What stays on your computer {#on-your-computer}
+## Ano ang nananatili sa computer mo {#on-your-computer}
 
-M³ keeps the following in its data folder on your computer:
+Ini-store ng M³ ang sumusunod sa data folder nito sa computer mo:
 
-- the settings of each congregation or group, such as its name, meeting schedule, language and integrations;
-- the media and publications it downloads, and the media you add;
-- the password for OBS Studio, if you use it. M³ encrypts it with your operating system's password storage when it's available; when it isn't, M³ stores it as plain text and tells you so;
-- your Zoom integration settings, if you use it.
+- ang mga setting ng bawat kongregasyon o grupo, gaya ng pangalan nito, iskedyul ng pulong, wika, at mga integration;
+- ang media at mga publikasyon na dina-download nito, at ang media na idinadagdag mo;
+- ang password para sa OBS Studio, kung ginagamit mo ito. Ine-encrypt ito ng M³ gamit ang password storage ng operating system mo kapag available ito; kapag hindi, ini-store ito ng M³ bilang plain text at sinasabi ito sa iyo;
+- ang mga setting ng integration sa Zoom, kung ginagamit mo ito.
 
-Error reports include some of these settings (see below), but never the ones that could identify you or your congregation.
+Kasama sa mga error report ang ilan sa mga setting na ito (tingnan sa ibaba), pero hindi kailanman ang mga puwedeng magpakilala sa iyo o sa kongregasyon mo.
 
-If you show a camera's feed on the media window (an option for sign-language congregations), it's only displayed: M³ doesn't record, save or send it. The preview of the media window that M³ shows you is captured on your computer and isn't saved or sent either.
+Kung ipapakita mo ang feed ng isang camera sa media window (isang opsiyon para sa mga kongregasyon sa sign language), ipinapakita lang ito: hindi ito nire-record, sine-save, o ipinapadala ng M³. Ang preview ng media window na ipinapakita sa iyo ng M³ ay kinukuha sa computer mo, at hindi rin ito sine-save o ipinapadala.
 
-You can delete all of this at any time by deleting M³'s data folder. On Windows, uninstalling M³ deletes it too. The Snap Store version keeps it when you uninstall it, unless you ask it not to (`snap remove --purge`).
+Puwede mong i-delete ang lahat ng ito anumang oras, sa pamamagitan ng pag-delete sa data folder ng M³. Sa Windows, nade-delete din ito kapag in-uninstall mo ang M³. Sa bersiyon ng Snap Store, hindi ito nabubura kapag in-uninstall mo ito, maliban kung hilingin mong burahin ito (`snap remove --purge`).
 
 ## Diagnostic data {#error-reports}
 
-M³ sends diagnostic data to [Sentry](https://sentry.io), the service its developers use to find and fix bugs.
+Nagpapadala ang M³ ng diagnostic data sa [Sentry](https://sentry.io), ang serbisyong ginagamit ng mga developer nito para mahanap at maayos ang mga bug.
 
-**Error reports**, when something goes wrong in M³. A report can contain:
+**Mga error report**, kapag may nangyaring mali sa M³. Puwedeng maglaman ang isang report ng:
 
-- the error, and where in M³'s code it happened;
-- M³'s version and how you installed it, your operating system and its version, your language and time zone, and basic information about your hardware, such as your graphics card;
-- the steps that led up to the error, such as the pages opened in M³ and the files it was downloading;
-- M³'s state at the time: its settings, and what it was doing, such as the media playing or the meeting it was preparing;
-- when part of M³ crashes, a crash report of that part, which can include some of its memory at the moment of the crash.
+- ang error, at kung saan sa code ng M³ ito nangyari;
+- ang bersiyon ng M³ at kung paano mo ito in-install, ang operating system mo at ang bersiyon nito, ang wika at time zone mo, at basic na impormasyon tungkol sa hardware mo, gaya ng graphics card mo;
+- ang mga hakbang na humantong sa error, gaya ng mga page na binuksan sa M³ at ng mga file na dina-download nito;
+- ang kalagayan ng M³ nang panahong iyon: ang mga setting nito, at kung ano ang ginagawa nito, gaya ng media na nagpe-play o ng pulong na inihahanda nito;
+- kapag nag-crash ang isang bahagi ng M³, isang crash report ng bahaging iyon, na puwedeng magsama ng ilang bahagi ng memory nito nang mag-crash ito.
 
-**Session information**, each time M³ runs: when it started and whether it ended normally or crashed, with M³'s version and your operating system.
+**Impormasyon tungkol sa session**, tuwing tumatakbo ang M³: kung kailan ito nagsimula at kung normal itong natapos o nag-crash, kasama ang bersiyon ng M³ at ang operating system mo.
 
-**Performance information**, in every session: how long M³'s pages take to open, and how long its requests to the servers below take, with their addresses.
+**Impormasyon tungkol sa performance**, sa bawat session: kung gaano katagal bago magbukas ang mga page ng M³, at kung gaano katagal ang mga request nito sa mga server sa ibaba, kasama ang mga address nila.
 
-### What M³ leaves out {#left-out}
+### Ano ang hindi isinasama ng M³ {#left-out}
 
-Before sending its diagnostic data, M³ removes what could identify you or your congregation:
+Bago ipadala ang diagnostic data nito, inaalis ng M³ ang anumang puwedeng magpakilala sa iyo o sa kongregasyon mo:
 
-- the congregation's name, its Zoom meeting ID, and the names of Zoom participants;
-- the settings PIN and the OBS Studio password;
-- the names of the folders and files on your computer: only a folder's drive or top folder, and a file's type, remain;
-- the address in the Website setting, when it isn't the default one;
-- your user name, in the folder paths of its reports.
+- ang pangalan ng kongregasyon, ang Zoom meeting ID nito, at ang mga pangalan ng mga participant sa Zoom;
+- ang PIN ng mga setting at ang password ng OBS Studio;
+- ang mga pangalan ng mga folder at file sa computer mo: ang drive o pinakamataas na folder lang ng isang folder, at ang uri ng isang file, ang natitira;
+- ang address sa setting na "Address ng website", kapag hindi ito ang default;
+- ang user name mo, sa mga folder path ng mga report nito.
 
-The data contains no name, email address or account, since M³ has none of these. M³ asks Sentry not to record your IP address, and Sentry is set not to store it.
+Walang pangalan, email address, o account sa data, dahil wala namang ganito ang M³. Hinihiling ng M³ sa Sentry na huwag i-record ang IP address mo, at naka-set ang Sentry na huwag itong i-store.
 
-M³'s maintainers use this data only to find and fix problems. Sentry stores it in the United States and deletes it after a limited time. [Sentry's privacy policy](https://sentry.io/privacy/) explains how it handles it.
+Ginagamit lang ng mga maintainer ng M³ ang data na ito para mahanap at maayos ang mga problema. Ini-store ito ng Sentry sa United States at binubura ito pagkalipas ng limitadong panahon. Ipinapaliwanag ng [patakaran sa privacy ng Sentry](https://sentry.io/privacy/) kung paano nito hinahawakan ang data.
 
-## Servers M³ connects to {#connections}
+## Mga server na kinokonektahan ng M³ {#connections}
 
-To do its job, M³ connects to the servers below. As with any website you visit, these servers can see your computer's IP address.
+Para magawa ang trabaho nito, kumokonekta ang M³ sa mga server sa ibaba. Gaya ng anumang website na binibisita mo, nakikita ng mga server na ito ang IP address ng computer mo.
 
-- **The official website of Jehovah's Witnesses** and its download servers, to download meeting media and publications, and their information. That website's own privacy policy applies to what it receives.
-- **GitHub**, where M³ is published, to check for and download updates of M³ and to show what's new in it. The Microsoft Store and Snap Store versions get their updates from their store instead.
-- **jsDelivr**, to download the fonts some languages need, and the component M³ uses to read PDF files.
-- **Apple, Cloudflare, icanhazip.com and ipify.org**, to check whether your computer is connected to the internet.
-- **Sentry**, to send the diagnostic data above.
+- **Ang opisyal na website ng mga Saksi ni Jehova** at ang mga download server nito, para i-download ang media at mga publikasyon para sa pulong, at ang impormasyon tungkol sa mga ito. Ang sariling patakaran sa privacy ng website na iyon ang sumasaklaw sa natatanggap nito.
+- **GitHub**, kung saan inilalabas ang M³, para tingnan kung may update ang M³, i-download ang mga ito, at ipakita kung ano ang bago rito. Ang mga bersiyon sa Microsoft Store at Snap Store naman ay kumukuha ng mga update mula sa store nila.
+- **jsDelivr**, para i-download ang mga font na kailangan ng ilang wika, at ang component na ginagamit ng M³ para magbasa ng mga PDF file.
+- **Apple, Cloudflare, icanhazip.com, at ipify.org**, para tingnan kung nakakonekta sa internet ang computer mo.
+- **Sentry**, para ipadala ang diagnostic data na nabanggit sa itaas.
 
-If you use them, M³ also works with these, on your computer or your local network:
+Kung ginagamit mo ang mga ito, gumagana rin ang M³ kasama ng mga sumusunod, sa computer mo o sa local network mo:
 
-- **Zoom:** M³ controls the Zoom app on your computer. It doesn't send anything to Zoom's servers itself.
-- **OBS Studio:** M³ connects to OBS Studio on your computer or local network.
-- **The timer remote:** M³ runs a small web server on your local network, so another device can show the meeting timer.
+- **Zoom:** Kinokontrol ng M³ ang Zoom app sa computer mo. Wala itong ipinapadala mismo sa mga server ng Zoom.
+- **OBS Studio:** Kumokonekta ang M³ sa OBS Studio sa computer mo o sa local network mo.
+- **Ang timer remote:** Nagpapatakbo ang M³ ng isang maliit na web server sa local network mo, para maipakita ng ibang device ang timer ng pulong.
 
-When you display the official website of Jehovah's Witnesses in M³'s website window, it works as it does in a web browser.
+Kapag ipinakita mo ang opisyal na website ng mga Saksi ni Jehova sa website window ng M³, gumagana ito gaya sa isang web browser.
 
-## Stores {#stores}
+## Mga store {#stores}
 
-If you install M³ from the Microsoft Store or the Snap Store, that store handles its installation and updates, under its own privacy policy. M³ itself works the same way in every version.
+Kung i-install mo ang M³ mula sa Microsoft Store o sa Snap Store, ang store na iyon ang bahala sa pag-install at mga update nito, ayon sa sarili nitong patakaran sa privacy. Pareho ang paggana ng M³ mismo sa bawat bersiyon.
 
-## Changes to this policy {#changes}
+## Mga pagbabago sa patakarang ito {#changes}
 
-If M³ starts handling data differently, this page will be updated, with a new date at the top. Its history is on [GitHub](https://github.com/sircharlo/meeting-media-manager/commits/master/docs/src/en/privacy.md).
+Kung magbabago ang paraan ng paghawak ng M³ sa data, ia-update ang page na ito, at may bagong petsa sa itaas. Nasa [GitHub](https://github.com/sircharlo/meeting-media-manager/commits/master/docs/src/en/privacy.md) ang history nito.
 
-## Questions {#questions}
+## Mga tanong {#questions}
 
-If you have a question about this policy or about your data, [open an issue on GitHub](https://github.com/sircharlo/meeting-media-manager/issues).
+Kung may tanong ka tungkol sa patakarang ito o sa data mo, [mag-open ng issue sa GitHub](https://github.com/sircharlo/meeting-media-manager/issues).
