@@ -505,19 +505,7 @@ M³는 공유 폴더 안에 예정된 집회마다 폴더를 만들고, 집회 �
 
 ### 원격 타이머 {#timer-remote}
 
-<!-- **Settings**: `timerRemoteEnable`, `timerRemoteFocusLayout`, `timerRemotePort` -->
-
-이 기능을 켜면 M³가 연단에 있는 태블릿이나 휴대폰에서 볼 수 있도록 타이머 화면을 읽기 전용 웹 페이지로 로컬 네트워크에 제공합니다. 연사는 남은 시간을 볼 수 있지만, 이 시간은 회중이 보는 화면이나 Zoom 공유 화면에는 표시되지 않습니다. 이 페이지는 집회 시작 전 카운트다운, 시계, 시간 초과 색상, 손 들기 알림을 포함하여 타이머를 실시간으로 따라가며, 모든 제어는 그대로 M³에서 합니다.
-
-**원격 타이머 집중 레이아웃**을 켜면 페이지가 시간을 큰 진행 링으로 표시합니다. 시간이 남아 있을 때는 청록색, 마지막 1분에는 노란색, 시간을 초과하면 초과 시간(`+02:18`)과 함께 빨간색이 됩니다. 손을 든 Zoom 참여자는 든 순서대로 옆에 나열되며, 처음 네 명은 이름으로, 나머지는 인원수로 표시됩니다. 새로 손을 들 때마다 몇 초 동안 '손을 들었습니다' 배너가 깜박이고, 손 목록은 계속 표시됩니다. 기본 표시는 그대로 큰 시간입니다.
-
-페이지가 열려 있는 동안 기기의 화면을 켜 둡니다. 따라서 연단의 태블릿이 프로그램 중에 잠기거나 어두워지지 않습니다. 브라우저가 페이지의 일반 HTTP 주소에서 이를 허용하지 않으면 대신 무음 동영상을 재생해 화면을 켜 둡니다.
-
-기기에서 열 주소는 복사 버튼과 함께 타이머 팝업에 표시됩니다. 다른 프로그램이 이미 포트를 사용하고 있는 경우에만 포트를 변경하십시오. 이 기능이 켜져 있는 동안에는 같은 네트워크에 있는 누구나 이 페이지를 열 수 있지만, 페이지에는 타이머만 표시됩니다.
-
-주소는 설정의 원격 타이머 포트 아래에도 표시됩니다. 이 컴퓨터에서는 페이지가 열리지만 태블릿에서는 열리지 않는다면 Windows 방화벽이 차단하고 있을 가능성이 높습니다. Windows는 M³가 연결을 받아도 되는지 한 번만 묻습니다. 그 질문을 닫았거나, 컴퓨터의 네트워크가 공용인데 M³를 개인 네트워크에서만 허용한 경우에는 다시 묻지 않고 계속 차단합니다. Windows에서는 M³가 주소 아래에 이를 알려 주며, **Windows 방화벽에서 허용**을 누르면 Windows가 관리자의 권한을 요청한 뒤 페이지를 허용합니다. Microsoft Store 버전은 설치할 때 허용됩니다.
-
-**기본값**: `false`, 포트 `8787`
+The timer remote is now the [remote view](#remote-view), with a section of its own in Settings: besides the timer, it can show the countdown to the meeting and Zoom's raised hands. Profiles that had the timer remote on have the remote view on, showing the timer, on the same port. The tablet pairs once with a code (see [Pairing Devices](#remote-view-pairing)).
 
 ### 타이머 표시 형식 {#timer-display-formats}
 
@@ -538,6 +526,70 @@ M³는 공유 폴더 안에 예정된 집회마다 폴더를 만들고, 집회 �
 <!-- **Settings**: `timerBackgroundColor`, `timerTextColor`, `timerTextSize`, `timerOvertimeIndicator`, `timerOvertimeBackgroundColor`, `timerOvertimeTextColor`, `timerOvertimeAnimation`, `timerOvertimeShowAmountOnly` -->
 
 타이머의 글자 크기와 색상을 사용자 지정하고, 다른 색상, 깜박임, 카운트업 모드에서 초과 시간만 표시하기 등 시간 초과 표시 방식을 설정합니다.
+
+## Remote View {#remote-view}
+
+### Remote View {#remote-view-enable}
+
+<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
+
+When turned on, M³ serves a read-only screen on your local network for a tablet or phone at the lectern, so the speaker sees the time without it being on the congregation's screen or in a Zoom share. All the controls stay in M³, and only [paired devices](#remote-view-pairing) can see it.
+
+What it shows has a setting of its own for each part:
+
+- **Show the meeting timer**: the part being timed, the time left and the overtime, during the meeting. It's only offered when the meeting timer is on.
+- **Show the countdown to the meeting**: before the meeting, a countdown to its start time, from the meeting schedule. **Start the countdown this many minutes before** sets when it appears.
+- **Show raised hands from Zoom**: the Zoom participants whose hand is raised, in the order they raised them. It's only offered when the Zoom Meeting Manager's raised-hand alert is on (Windows).
+- **Show the media window** (beta): the pictures and videos the media window shows (see [Media Window](#remote-view-media)).
+
+When there's nothing else to show, the screen shows the time of day. With **Keep the screen on** (on by default), the page keeps the device's screen awake while it's open, so a tablet at the lectern doesn't lock or dim mid-part. It's set here, in M³, not on the device. 브라우저가 페이지의 일반 HTTP 주소에서 이를 허용하지 않으면 대신 무음 동영상을 재생해 화면을 켜 둡니다.
+
+**Default**: `false`; when on, the timer, the countdown (from 10 minutes before) and the raised hands are shown.
+
+### Media Window (Beta) {#remote-view-media}
+
+<!-- **Settings**: `remoteViewShowMedia` -->
+
+Shows the picture or video the media window shows, so the speaker sees what the congregation sees, with the time left in a video. For a song, it shows its title and the time left. The timer moves to a card beside it, with the raised hands under it, and on a phone held upright, everything is stacked. When nothing else is shown, the media takes the whole screen.
+
+The device plays the file itself, muted, so this computer does no extra work: a picture follows M³ as it's zoomed and moved, and a video starts once it really plays in the media window, then follows M³'s position and speed. The device keeps to M³'s clock, measuring the network's delay, so a video isn't behind by the time it takes to get there; a small difference is made up by playing a little faster or slower, and one of more than half a second by a jump. M³ only tells the device when something changes (play, pause, stop, speed, a jump to another point) and checks the video's position every 5 seconds. A website being shown isn't. Each file is only reachable by paired devices, at an address made for it that stops working once it's no longer shown. A device that can't play a video's format shows its title and time left instead.
+
+**Default**: `false`.
+
+### Focus Layout {#remote-view-focus-layout}
+
+<!-- **Settings**: `remoteViewFocusLayout` -->
+
+Shows the time in a large progress ring instead of the plain time: teal while there's time to spare, yellow in the last minute, then red with the amount of overtime (`+02:18`). The raised hands are listed beside it, in the order they were raised, with the first four by name and a count of the rest, and each new hand flashes a "Hand raised" banner for a few seconds.
+
+**기본값**: `true`
+
+### Pairing Devices {#remote-view-pairing}
+
+<!-- **Settings**: `remoteViewPairBeforeMeeting`, `remoteViewPair` -->
+
+A tablet or phone has to be paired once before it can see the remote view; until then it only sees a screen asking for a code. The remote view button on the action island (or **Pair a device** here) opens the remote view's popup, with a QR code, the address to open, and a 6-digit code:
+
+- Scan the QR code with the device's camera, and it's paired right away.
+- Or open the address in the device's browser and type the code. The code changes every minute, and the previous one keeps working for another minute.
+
+Codes only work while that popup is open in M³. After 5 wrong codes in a minute, a device has to wait a minute, and M³ warns you if someone keeps trying. A paired device is remembered on this computer, and connects by itself next time. The same popup lists the paired devices, which are connected now, and lets you rename them or forget one, which disconnects it at once. A device that hasn't connected for 90 days is forgotten.
+
+With **Show the pairing screen before each meeting** on, M³ opens this popup by itself on meeting days, after the Zoom steps and the song check, unless a paired device has already connected that day.
+
+On an iPad or iPhone, a remote view added to the Home Screen keeps its own data apart from Safari: pair it from there, by typing the code.
+
+**Default**: `true` (show before each meeting)
+
+### Port and Network {#remote-view-port}
+
+<!-- **Settings**: `remoteViewPort` -->
+
+The network port the remote view is served on. Change it only if another program already uses it. The addresses to open on the device are listed under this setting, with a copy button, the one this computer is on the network with first (not that of a virtual adapter, such as WSL's, a virtual machine's or a VPN's).
+
+이 컴퓨터에서는 페이지가 열리지만 태블릿에서는 열리지 않는다면 Windows 방화벽이 차단하고 있을 가능성이 높습니다. Windows는 M³가 연결을 받아도 되는지 한 번만 묻습니다. 그 질문을 닫았거나, 컴퓨터의 네트워크가 공용인데 M³를 개인 네트워크에서만 허용한 경우에는 다시 묻지 않고 계속 차단합니다. Windows에서는 M³가 주소 아래에 이를 알려 주며, **Windows 방화벽에서 허용**을 누르면 Windows가 관리자의 권한을 요청한 뒤 페이지를 허용합니다. Microsoft Store 버전은 설치할 때 허용됩니다.
+
+**Default**: `8787`
 
 ## 연동 기능 {#integrations}
 
@@ -585,7 +637,7 @@ Zoom에는 제대로 된 자동화 인터페이스가 없으므로 M³는 Zoom�
 
 <!-- **Settings**: `zoomMeetingManagerHandAlert` -->
 
-집회 중에 M³가 Zoom의 참여자 목록에서 손을 든 참여자가 있는지 확인합니다. 누군가 손을 들면 M³에 알림이 표시되어 클릭 한 번으로 해당 참여자의 **음소거를 해제**할 수 있고, 말을 마치면 다시 클릭 한 번으로 **다시 음소거하고 손을 내릴** 수 있습니다. 작업 아일랜드의 Zoom 버튼에도 손을 든 참여자가 같은 버튼과 함께 표시됩니다. 모든 작업은 정확한 이름을 기준으로 Zoom에서 해당 참여자의 행에만 적용되며, 같은 이름을 가진 참여자가 두 명이면 M³는 두 사람 모두 건드리지 않습니다.
+During a meeting, M³ watches Zoom's participants list for raised hands, every second. While you share in Zoom, Zoom hides its meeting window and the list with it: M³ then opens the list in a window of its own from Zoom's share toolbar, to keep reading it. 누군가 손을 들면 M³에 알림이 표시되어 클릭 한 번으로 해당 참여자의 **음소거를 해제**할 수 있고, 말을 마치면 다시 클릭 한 번으로 **다시 음소거하고 손을 내릴** 수 있습니다. 작업 아일랜드의 Zoom 버튼에도 손을 든 참여자가 같은 버튼과 함께 표시됩니다. 모든 작업은 정확한 이름을 기준으로 Zoom에서 해당 참여자의 행에만 적용되며, 같은 이름을 가진 참여자가 두 명이면 M³는 두 사람 모두 건드리지 않습니다.
 
 [집회 타이머](#meeting-timer)가 활성화되어 있으면 사회자를 위해 타이머 화면에도 참여자의 이름과 함께 큰 손 모양이 표시되며, 타이머 팝업과 Zoom 팝업의 **손 들기 알림** 버튼으로 직접 표시할 수도 있습니다. 이 기능에는 타이머 화면이 필요하지만, 알림과 버튼은 타이머 화면 없이도 작동합니다.
 
