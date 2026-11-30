@@ -65,7 +65,7 @@ No us-usarem dagitoy, agtrabaho met ti M³ a kadua dagitoy, iti kompiutermo wenn
 
 - **Zoom:** Kontrolen ti M³ ti Zoom app iti kompiutermo. Ti M³ a mismo ket saan nga agitulod iti aniaman kadagiti server ti Zoom.
 - **OBS Studio:** Kumonektar ti M³ iti OBS Studio iti kompiutermo wenno iti lokal a network.
-- **Ti remote ti timer:** Agpaandar ti M³ iti bassit a web server iti lokal a network-mo, tapno mabalin nga ipakita ti sabali a device ti timer ti gimong.
+- **The remote view:** M³ runs a small web server on your local network, so a tablet or phone you paired with it can show the meeting timer, the countdown to the meeting, Zoom's raised hands and, if you turn it on, the picture or video the media window shows (only that file, only to paired devices, while it's shown). Paired devices are remembered on your computer only.
 
 No ipakitam ti opisial a website dagiti Saksi ni Jehova iti window ti website ti M³, agandar dayta a kas iti panagandarna iti web browser.
 
