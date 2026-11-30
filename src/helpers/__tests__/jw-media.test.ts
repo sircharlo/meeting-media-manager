@@ -353,15 +353,39 @@ describe('jw-media helpers', () => {
     const cloudError = () =>
       Object.assign(new Error('connection timed out'), { code: 'ETIMEDOUT' });
 
-    // A jwpub whose contents entry is 100 bytes and holds a 50-byte pub.db.
+    // What the extracted folder holds besides contents: its files with their
+    // sizes, and its subfolders.
+    const mockFolder = (
+      files: Record<string, number>,
+      subfolders: string[] = [],
+    ) => {
+      const item = (name: string, isFile: boolean, size?: number) => ({
+        isDirectory: !isFile,
+        isFile,
+        name,
+        parentPath: '/tmp/out',
+        ...(size !== undefined && { size }),
+      });
+      readdirMock.mockResolvedValue([
+        item('contents', true, 100),
+        ...Object.entries(files).map(([name, size]) => item(name, true, size)),
+        ...subfolders.map((name) => item(name, false)),
+      ]);
+    };
+
+    // A jwpub whose contents entry is 100 bytes and holds a 50-byte pub.db,
+    // extracted into a folder that has every file of its contents (unless
+    // `folder` says what it has instead).
     const mockJwpub = ({
       contentsSize,
       dbEntries = { 'pub.db': 50 },
       dbSize,
+      folder = dbEntries,
     }: {
       contentsSize?: number;
       dbEntries?: Record<string, number>;
       dbSize?: number;
+      folder?: Record<string, number>;
     } = {}) => {
       getZipEntriesMock.mockImplementation(async (path: string) =>
         path === jwpubPath ? { contents: 100 } : dbEntries,
@@ -373,6 +397,7 @@ describe('jw-media helpers', () => {
         if (path === dbPath && dbSize !== undefined) return { size: dbSize };
         throw Object.assign(new Error('missing'), { code: 'ENOENT' });
       });
+      mockFolder(folder);
     };
 
     const mockDbFound = async (...results: (string | undefined)[]) => {
@@ -459,6 +484,7 @@ describe('jw-media helpers', () => {
           if (path === dbPath) return { size: 50 };
           throw Object.assign(new Error('missing'), { code: 'ENOENT' });
         });
+        mockFolder({ 'pub.db': 50 });
       };
 
       it('re-extracts a contents file that is not a readable zip', async () => {
@@ -633,6 +659,98 @@ describe('jw-media helpers', () => {
         );
         expect(closeSqliteConnectionsMock).toHaveBeenCalled();
         expect(unzipMock).toHaveBeenCalledWith(contentsPath, '/tmp/out');
+      });
+
+      // MMM-V2-3KY: only the database's size decided whether to unzip, so a
+      // folder that kept its database but lost its images never got them
+      // back.
+      describe('when the folder lost files but kept its database', () => {
+        const dbEntries = {
+          'a_seg_01.svg': 300,
+          'a_seg_02.svg': 400,
+          'b.jpg': 20,
+          'pub.db': 50,
+        };
+
+        it('extracts only the missing files again', async () => {
+          mockJwpub({
+            contentsSize: 100,
+            dbEntries,
+            dbSize: 50,
+            folder: { 'b.jpg': 20, 'pub.db': 50 },
+          });
+          await mockDbFound(dbPath);
+
+          await expect(unzipJwpub()).resolves.toBe('/tmp/out');
+
+          expect(unzipMock).toHaveBeenCalledTimes(1);
+          expect(unzipMock).toHaveBeenCalledWith(contentsPath, '/tmp/out', {
+            includes: ['a_seg_01.svg', 'a_seg_02.svg'],
+          });
+          expect(logMock).toHaveBeenCalledWith(
+            `[jwpubExtractor] 2 of the 4 files in ${contentsPath} are missing or incomplete in /tmp/out (a_seg_01.svg, a_seg_02.svg). Extracting them again.`,
+            'mediaPlayback',
+            'warn',
+          );
+          expect(closeSqliteConnectionsMock).not.toHaveBeenCalled();
+        });
+
+        it('extracts a file cut short again, and leaves a subfolder that is there alone', async () => {
+          mockJwpub({
+            contentsSize: 100,
+            dbEntries: { ...dbEntries, 'img/': 0, 'img/c.jpg': 5 },
+            dbSize: 50,
+          });
+          mockFolder({ ...dbEntries, 'a_seg_02.svg': 10 }, ['img']);
+          await mockDbFound(dbPath);
+
+          await expect(unzipJwpub()).resolves.toBe('/tmp/out');
+
+          expect(unzipMock).toHaveBeenCalledWith(contentsPath, '/tmp/out', {
+            includes: ['a_seg_02.svg'],
+          });
+        });
+
+        it('names only the first five missing files', async () => {
+          const manyEntries = Object.fromEntries(
+            Array.from({ length: 7 }, (_, i) => [`${i + 1}.jpg`, 10]),
+          );
+          mockJwpub({
+            contentsSize: 100,
+            dbEntries: { ...manyEntries, 'pub.db': 50 },
+            dbSize: 50,
+            folder: { 'pub.db': 50 },
+          });
+          await mockDbFound(dbPath);
+
+          await expect(unzipJwpub()).resolves.toBe('/tmp/out');
+
+          expect(logMock).toHaveBeenCalledWith(
+            expect.stringContaining(
+              '7 of the 8 files in /tmp/out/contents are missing or incomplete in /tmp/out (1.jpg, 2.jpg, 3.jpg, 4.jpg, 5.jpg, ...).',
+            ),
+            'mediaPlayback',
+            'warn',
+          );
+        });
+
+        it('removes the folder when the missing files cannot be extracted', async () => {
+          mockJwpub({
+            contentsSize: 100,
+            dbEntries,
+            dbSize: 50,
+            folder: { 'pub.db': 50 },
+          });
+          await mockDbFound(dbPath);
+          const error = new Error('bad contents');
+          unzipMock.mockRejectedValueOnce(error);
+
+          await expect(unzipJwpub()).rejects.toBe(error);
+
+          // So the next lookup extracts the whole publication again.
+          expect(removeMock).toHaveBeenCalledWith('/tmp/out');
+          expect(errorCatcherNames()).toContain('jwpubExtractor');
+        });
       });
 
       it('extracts a missing database, even from contents without one', async () => {
