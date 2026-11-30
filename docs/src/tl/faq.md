@@ -1,371 +1,371 @@
-# Karaniwang Mga Tanong {#frequently-asked-questions}
+# Mga Karaniwang Tanong {#frequently-asked-questions}
 
-## General Questions {#general-questions}
+## Mga Pangkalahatang Tanong {#general-questions}
 
-### :earth_americas: Does this app depend on external sites, sources or "curators" to download publications, meeting media or other content? {#external-dependencies}
+### :earth_americas: Umaasa ba ang app na ito sa ibang site, source, o "curator" para mag-download ng mga publikasyon, media para sa pulong, o iba pang content? {#external-dependencies}
 
-**No.** The app behaves similarly to JW Library. It downloads publications, media and other content directly from the official website of Jehovah's Witnesses and its content delivery network. The app automatically determines what needs to be downloaded and when previously-downloaded content is no longer up-to-date and should be re-downloaded.
+**Hindi.** Katulad ng JW Library ang paraan ng paggana ng app na ito. Direkta nitong dina-download ang mga publikasyon, media, at iba pang content mula sa opisyal na website ng mga Saksi ni Jehova at sa content delivery network nito. Awtomatikong inaalam ng app kung ano ang kailangang i-download, at kung kailan hindi na updated ang dating na-download na content at kailangan na itong i-download uli.
 
 :::info Paalala
 
-Available sa lahat ang source code ng app upang masuri kung ano ang nasa likod nito.
+Available sa lahat ang source code ng app para masuri at ma-verify kung ano ang nasa likod nito.
 
 :::
 
-### :thinking: Does this app infringe the Terms of Use of the official website of Jehovah's Witnesses? {#terms-of-use}
+### :thinking: Lumalabag ba ang app na ito sa Kasunduan sa Paggamit ng opisyal na website ng mga Saksi ni Jehova? {#terms-of-use}
 
-**No.** The [Terms of Use](https://www.jw.org/finder?docid=1011511&prefer=content) of the official website of Jehovah's Witnesses explicitly allow the kind of usage that we are making. Here is the relevant excerpt from those terms (emphasis added):
+**Hindi.** Malinaw na pinapayagan ng [Kasunduan sa Paggamit](https://www.jw.org/finder?docid=1011511&prefer=content) ng opisyal na website ng mga Saksi ni Jehova ang uri ng paggamit na ginagawa namin. Narito ang kaugnay na bahagi ng kasunduang iyon (amin ang pagdiriin):
 
-> Hindi ka pinapayagang:
+> Hindi ka puwedeng:
 >
-> Create for distribution purposes, any software applications, tools, or techniques that are specifically made to collect, copy, download, extract, harvest, or scrape data, HTML, images, or text from this site. (This does **not** prohibit the distribution of free, non-commercial applications designed to download electronic files such as EPUB, PDF, MP3, and MP4 files from public areas of this site.)
+> Gumawa at mamahagi ng anumang software application, tool, o technique na dinisenyo para mangolekta, mangopya, mag-download, mag-extract, mag-harvest, o mag-scrape ng data, HTML, mga larawan, o text mula sa site na ito. (**Hindi** nito ipinagbabawal ang pamamahagi ng libreng mga application na dinisenyo para mag-download ng elektronikong mga file tulad ng EPUB, PDF, MP3, at MP4 file mula sa public area ng site na ito.)
 
-### :question: What operating systems does M³ support? {#operating-systems}
+### :question: Anong mga operating system ang sinusuportahan ng M³? {#operating-systems}
 
-M³ supports Windows, macOS, and Linux:
+Sinusuportahan ng M³ ang Windows, macOS, at Linux:
 
-- **Windows**: Windows 10 and later (64-bit). The last version for 32-bit Windows is v26.10.1, on the [downloads page](download).
-- **macOS**: macOS 13 (Ventura) and later (Universal build). The last version for macOS 12 (Monterey) is v26.10.1, on the [downloads page](download).
-- **Linux**: Most modern Linux distributions (AppImage format)
+- **Windows**: Windows 10 at mas bago (64-bit). Ang huling bersiyon para sa 32-bit na Windows ay v26.10.1, na nasa [page ng mga download](download).
+- **macOS**: macOS 13 (Ventura) at mas bago (Universal build). Ang huling bersiyon para sa macOS 12 (Monterey) ay v26.10.1, na nasa [page ng mga download](download).
+- **Linux**: Karamihan sa mga modernong Linux distribution (AppImage format)
 
-### :globe_with_meridians: Does M³ work in my language? {#language-support}
+### :globe_with_meridians: Gumagana ba ang M³ sa wika ko? {#language-support}
 
 **Oo!** Kumpleto ang suporta ng M³ sa maraming wika:
 
-- **Media**: Download media in any of hundreds of languages available on the official website of Jehovah's Witnesses
-- **App Interface**: Use M³'s interface in many different languages
-- **Independent Settings**: You can use the interface in one language while downloading media in another
-- **Fallback languages**: Configure fallback languages for when media isn't available in the primary language
-- **Subtitle support**: Download and display subtitles in various languages
+- **Media**: Mag-download ng media sa alinman sa daan-daang wikang available sa opisyal na website ng mga Saksi ni Jehova
+- **Interface ng app**: Gamitin ang interface ng M³ sa maraming iba’t ibang wika
+- **Hiwalay na mga setting**: Puwede mong gamitin ang interface sa isang wika habang nagda-download ng media sa ibang wika
+- **Mga fallback na wika**: Mag-set ng mga fallback na wika para kapag walang available na media sa pangunahing wika
+- **Suporta sa subtitle**: Mag-download at magpakita ng mga subtitle sa iba’t ibang wika
 
-## Installation and Setup {#installation-setup}
+## Pag-install at Pag-set Up {#installation-setup}
 
-### :computer: How do I download and install M³? {#installation}
+### :computer: Paano ko ida-download at ii-install ang M³? {#installation}
 
-Download the appropriate version from the [Download page](download) and follow the steps in the [User Guide](user-guide).
+I-download ang tamang bersiyon mula sa [page ng mga download](download), at sundin ang mga hakbang sa [Gabay sa Paggamit](user-guide).
 
-### :gear: How do I set up M³ for the first time? {#first-time-setup}
+### :gear: Paano ko ise-set up ang M³ sa unang pagkakataon? {#first-time-setup}
 
-M³ includes a setup wizard that guides you through the essential configuration:
+May setup wizard ang M³ na gagabay sa iyo sa mahahalagang setting:
 
-1. Choose your interface language
-2. Select profile type (Regular or Other)
-3. Configure congregation information
-4. Set up meeting schedule
-5. Configure optional features like OBS integration
+1. Piliin ang wika ng interface
+2. Piliin ang klase ng profile (Regular o Iba pa)
+3. I-configure ang impormasyon ng kongregasyon
+4. I-set up ang iskedyul ng pulong
+5. I-configure ang mga opsiyonal na feature gaya ng integration sa OBS
 
-## Media Management {#faq-media-management}
+## Pag-manage ng Media {#faq-media-management}
 
-### :desktop_computer: How does M³ download media? {#media-download}
+### :desktop_computer: Paano nagda-download ng media ang M³? {#media-download}
 
-M³ automatically downloads media for upcoming meetings by:
+Awtomatikong nagda-download ang M³ ng media para sa mga susunod na pulong sa pamamagitan ng:
 
-1. Checking your meeting schedule
-2. Determining what media is needed
-3. Downloading from the official website of Jehovah's Witnesses in your selected language
-4. Organizing media by date and meeting type
-5. Caching files for offline use
+1. Pagsusuri sa iskedyul ng pulong mo
+2. Pag-alam kung anong media ang kailangan
+3. Pagda-download mula sa opisyal na website ng mga Saksi ni Jehova sa wikang pinili mo
+4. Pag-aayos ng media ayon sa petsa at klase ng pulong
+5. Pag-cache ng mga file para magamit offline
 
-### :calendar: Can I download media for specific dates? {#specific-dates}
+### :calendar: Puwede ba akong mag-download ng media para sa mga espesipikong petsa? {#specific-dates}
 
-Yes! M³ allows you to:
+Oo! Sa M³, magagawa mong:
 
-- Download media for upcoming meetings automatically
-- Import custom media for any date
+- Awtomatikong i-download ang media para sa mga susunod na pulong
+- Mag-import ng custom na media para sa anumang petsa
 
-### :open_file_folder: How do I import my own media files? {#import-media}
+### :open_file_folder: Paano ako mag-i-import ng sarili kong mga media file? {#import-media}
 
-You can import custom media in several ways:
+Puwede kang mag-import ng custom na media sa iba’t ibang paraan:
 
-- **File Import**: Use the import button to add videos, images, or audio files
-- **Drag and Drop**: Drag files directly into M³
-- **Folder Monitoring**: Set up a watched folder for automatic imports
-- **JWPUB Files and Playlists**: Import publications and playlists
-- **Public Talk Media**: Import S-34 or S-34mp JWPUB files for public talk media
-- **Bible and Study Bible Tools**: Add audio Bible recordings, Study Bible media, or sign-language Bible media
+- **Pag-import ng file**: Gamitin ang import button para magdagdag ng mga video, larawan, o audio file
+- **I-drag at i-drop**: I-drag ang mga file nang direkta sa M³
+- **Pag-monitor ng folder**: Mag-set up ng binabantayang folder para sa awtomatikong pag-import
+- **Mga JWPUB file at playlist**: Mag-import ng mga publikasyon at playlist
+- **Media para sa pahayag pangmadla**: Mag-import ng S-34 o S-34mp JWPUB file para sa media ng pahayag pangmadla
+- **Mga tool para sa Bibliya at Bibliya Para sa Pag-aaral**: Magdagdag ng mga audio rekording ng Bibliya, media ng Bibliya Para sa Pag-aaral, o media ng Bibliya sa sign language
 
-### :speaker: Can I import audio Bible recordings? {#audio-bible}
+### :speaker: Puwede ba akong mag-import ng mga audio rekording ng Bibliya? {#audio-bible}
 
-Yes! M³ includes an Audio Bible feature that allows you to:
+Oo! May feature ang M³ para sa mga audio rekording ng Bibliya, kung saan magagawa mong:
 
-1. Select Bible books and chapters
-2. Choose specific verses or verse ranges
-3. Download audio recordings
-4. Use them at the meetings
+1. Pumili ng mga aklat at kabanata sa Bibliya
+2. Pumili ng espesipikong mga talata o hanay ng mga talata
+3. Mag-download ng mga audio rekording
+4. Gamitin ang mga ito sa mga pulong
 
-## Presentation Features {#faq-presentation-features}
+## Mga Feature sa Pagpapakita {#faq-presentation-features}
 
-### :tv: How do I present media during meetings? {#present-media}
+### :tv: Paano ko ipapakita ang media habang may pulong? {#present-media}
 
-To present media:
+Para ipakita ang media:
 
-1. Select the date
-2. Click the play button on the media item you want to present or use keyboard shortcuts
-3. Use the media player controls to pause, navigate, or stop playback
-4. Use zoom/pan features for images
-5. Set custom timing if needed
+1. Piliin ang petsa
+2. I-click ang play button sa media item na gusto mong ipakita, o gumamit ng mga keyboard shortcut
+3. Gamitin ang mga kontrol ng media player para i-pause, mag-navigate, o ihinto ang playback
+4. Gamitin ang zoom at pan sa mga larawan
+5. Mag-set ng custom na timing kung kailangan
 
-### :keyboard: What keyboard shortcuts are available? {#faq-keyboard-shortcuts}
+### :keyboard: Anong mga keyboard shortcut ang puwedeng gamitin? {#faq-keyboard-shortcuts}
 
-M³ supports customizable keyboard shortcuts for:
+May mga keyboard shortcut ang M³ na puwedeng i-customize para sa:
 
-- Opening/closing media window
-- Previous/next media navigation
-- Play/pause/stop controls
-- Background music toggle
+- Pagbubukas/pagsasara ng media window
+- Paglipat sa nauna/susunod na media
+- Mga kontrol para sa play/pause/stop
+- Pagsisimula/paghinto ng background music
 
 <!-- - Fullscreen mode -->
 
-### :notes: How does background music work? {#faq-background-music}
+### :notes: Paano gumagana ang background music? {#faq-background-music}
 
-Background music features include:
+Kasama sa mga feature ng background music ang:
 
-- Automatic playback when M³ starts, before the meeting begins
-- Automatic stop before meetings begin
-- One-click restart after meetings
-- Independent volume control
-- Configurable stop buffer time
+- Awtomatikong pagpe-play pagkabukas ng M³, bago magsimula ang pulong
+- Awtomatikong paghinto bago magsimula ang mga pulong
+- Pagpe-play uli sa isang click pagkatapos ng mga pulong
+- Hiwalay na kontrol sa volume
+- Oras ng paghinto bago ang pulong, na puwedeng i-adjust
 
-### :stopwatch: Does M³ include a meeting timer? {#faq-meeting-timer}
+### :stopwatch: May timer ba ng pulong ang M³? {#faq-meeting-timer}
 
-Yes. When enabled, M³ can show a separate timer window for participant timing. It can count up or down, show the current time, show a pre-meeting countdown, and optionally indicate overtime or whether the meeting is ahead of or behind schedule. Part durations can be adjusted freely, custom parts can be added for special programs, and the timer can be driven from the action island (including on hover) or from a panel docked in the main window.
+Oo. Kapag naka-enable, puwedeng magpakita ang M³ ng hiwalay na timer window para maorasan ang mga may bahagi. Puwede itong magbilang pataas o pababa, magpakita ng kasalukuyang oras, magpakita ng countdown bago ang pulong, at kung gusto mo, ipakita kung lumampas sa oras o kung maaga o atrasado ang pulong sa iskedyul. Puwedeng malayang baguhin ang haba ng mga bahagi, puwedeng magdagdag ng custom na bahagi para sa mga espesyal na programa, at puwedeng kontrolin ang timer mula sa action island (pati kapag itinapat ang mouse) o mula sa isang panel sa pangunahing window.
 
-The timer is a beta feature and should only be enabled if approved locally.
+Beta feature pa ang timer, at dapat lang itong i-enable kung aprobado ito sa kongregasyon mo.
 
-### :video_camera: How do I set up the Zoom integration? {#zoom-setup}
+### :video_camera: Paano ko ise-set up ang integration sa Zoom? {#zoom-setup}
 
-To integrate with Zoom:
+Para ikonekta ang M³ sa Zoom:
 
-1. Enable Zoom integration in M³ settings
-2. Configure the screen sharing shortcut that is set up in Zoom. Ensure that shortcut is "global" in Zoom's settings.
-3. M³ will automatically start and stop Zoom screen sharing during media presentations
+1. I-enable ang integration sa Zoom sa mga setting ng M³
+2. I-configure ang shortcut para sa pagse-share ng screen na naka-set up sa Zoom. Tiyaking "global" ang shortcut na iyon sa mga setting ng Zoom.
+3. Awtomatikong sisimulan at ihihinto ng M³ ang pagse-share ng screen sa Zoom habang ipinapakita ang media
 
-## OBS Studio Integration {#faq-obs-integration}
+## Integration sa OBS Studio {#faq-obs-integration}
 
-### :video_camera: How do I set up the OBS Studio integration? {#faq-obs-setup}
+### :video_camera: Paano ko ise-set up ang integration sa OBS Studio? {#faq-obs-setup}
 
-To integrate with OBS Studio:
+Para ikonekta ang M³ sa OBS Studio:
 
-1. Install OBS Studio and the WebSocket plugin
-2. Enable OBS integration in M³ settings
-3. Enter the OBS port and password
-4. Configure scenes for camera, media, and images
-5. Test playback
+1. I-install ang OBS Studio at ang WebSocket plugin
+2. I-enable ang integration sa OBS sa mga setting ng M³
+3. Ilagay ang port at password ng OBS
+4. I-configure ang mga scene para sa camera, media, at mga larawan
+5. I-test ang playback
 
-### :arrows_counterclockwise: How does automatic scene switching work? {#faq-scene-switching}
+### :arrows_counterclockwise: Paano gumagana ang awtomatikong pagpapalit ng scene? {#faq-scene-switching}
 
-M³ automatically switches OBS scenes based on:
+Awtomatikong nagpapalit ang M³ ng mga scene sa OBS batay sa:
 
-- Media type (video, image, etc.)
-- Your scene configuration
-- Settings like "Do not automatically share images"
-- Whether to return to previous scene after media
+- Klase ng media (video, larawan, atbp.)
+- Ang pagkaka-configure mo sa mga scene
+- Mga setting gaya ng "Huwag awtomatikong i-share ang mga larawan"
+- Kung babalik sa naunang scene pagkatapos ng media
 
-### :pause_button: What does the "Do not automatically share images" setting do? {#faq-postpone-images}
+### :pause_button: Ano ang ginagawa ng setting na "Huwag awtomatikong i-share ang mga larawan"? {#faq-postpone-images}
 
-This setting delays sharing images to OBS until you manually trigger them. This is useful for:
+Ipinagpapaliban ng setting na ito ang pagse-share ng mga larawan sa OBS hanggang sa manu-mano mong i-share ang mga ito. Makakatulong ito para:
 
-- Showing images to in-person audience first
-- Having more control over timing
-- Avoiding premature scene changes
+- Maipakita muna ang mga larawan sa mga tagapakinig na personal na dumalo
+- Mas makontrol ang timing
+- Maiwasan ang masyadong maagang pagpapalit ng scene
 
-### :record_button: Can M³ record meetings? {#faq-recordings}
+### :record_button: Puwede bang mag-record ng mga pulong ang M³? {#faq-recordings}
 
-M³ does not include a built-in recorder, but it can help control recording in two ways:
+Walang built-in na recorder ang M³, pero matutulungan ka nitong kontrolin ang pagre-record sa dalawang paraan:
 
-- If you use OBS Studio, enable OBS recording controls and start or stop OBS recording from the OBS popup
-- If you use another recording app, configure keyboard shortcuts so M³ can send the start and stop commands from the meeting recordings popup
+- Kung gumagamit ka ng OBS Studio, i-enable ang mga kontrol sa pagre-record ng OBS, at simulan o ihinto ang pagre-record sa OBS mula sa OBS popup
+- Kung ibang app sa pagre-record ang gamit mo, mag-configure ng mga keyboard shortcut para maipadala ng M³ ang mga command na simulan at ihinto mula sa popup na "Mga rekording ng pulong"
 
-## Advanced Features {#faq-advanced-features}
+## Mga Advanced na Feature {#faq-advanced-features}
 
-### :cloud: How does the shared folder work? {#faq-folder-monitoring}
+### :cloud: Paano gumagana ang naka-share na folder? {#faq-folder-monitoring}
 
-If you keep files for meetings in a cloud storage app like Dropbox, OneDrive, iCloud Drive or Google Drive, M³ can add them to the right meeting automatically:
+Kung nagtatabi ka ng mga file para sa mga pulong sa isang cloud storage app gaya ng Dropbox, OneDrive, iCloud Drive o Google Drive, puwedeng awtomatikong idagdag ng M³ ang mga ito sa tamang pulong:
 
-1. Choose a folder in your cloud storage app, in the setup wizard or in **Settings** > **Integrations** > **Shared folder**. A new folder used only for this is best.
-2. M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day (for example, `2026-03-25`).
-3. Put photos, videos, audio files or JW Library playlists in a meeting's folder whenever you need to. They're added to that meeting's media list, on every computer that uses the same folder.
-4. To add files for another day, create a folder for it, named the same way.
+1. Pumili ng folder sa cloud storage app mo, sa setup wizard o sa **Mga Setting** > **Mga Integration** > **Naka-share na folder**. Pinakamabuti kung bagong folder na para lang dito.
+2. Gumagawa ang M³ ng folder sa loob nito para sa bawat darating na pulong, na ang pangalan ay ang petsa ng pulong sa ayos na taon-buwan-araw (halimbawa, `2026-03-25`).
+3. Kapag kailangan, maglagay ng mga larawan, video, audio file, o JW Library playlist sa folder ng isang pulong. Idinadagdag ang mga ito sa listahan ng media ng pulong na iyon, sa bawat computer na gumagamit ng parehong folder.
+4. Para magdagdag ng mga file para sa ibang araw, gumawa ng folder para dito, na pinangalanan sa ganoon ding paraan.
 
-When a week is over, M³ deletes that week's dated folders and the files in them, for everyone who uses the shared folder. To keep them, turn off **Delete past meeting folders**.
+Kapag tapos na ang isang linggo, dine-delete ng M³ ang mga folder na may petsa ng linggong iyon at ang mga file sa loob nito, para sa lahat ng gumagamit ng naka-share na folder. Para maitabi ang mga ito, i-off ang **I-delete ang mga folder ng nakaraang mga pulong**.
 
-### :file_folder: What is media auto-export? {#faq-media-export}
+### :file_folder: Ano ang auto-export ng media? {#faq-media-export}
 
-Media auto-export automatically:
+Ang auto-export ng media ay awtomatikong:
 
-1. Exports media files to a specified folder
-2. Organizes files by date and section
-3. Converts files to MP4 format (optional)
-4. Maintains an organized backup of meeting media files
+1. Nag-e-export ng mga media file sa isang napiling folder
+2. Nag-aayos ng mga file ayon sa petsa at seksiyon
+3. Nagko-convert ng mga file sa MP4 format (opsiyonal)
+4. Nagpapanatili ng organisadong backup ng mga media file para sa pulong
 
-### :family: Can I manage multiple congregations? {#faq-multiple-congregations}
+### :family: Puwede ba akong mag-manage ng maraming kongregasyon? {#faq-multiple-congregations}
 
-Yes! M³ supports multiple profiles for:
+Oo! Puwedeng gumamit ng maraming profile sa M³ para sa:
 
-- Different congregations
-- Special events
-- Different groups
-- Separate settings and media for each
+- Iba’t ibang kongregasyon
+- Mga espesyal na event
+- Iba’t ibang grupo
+- Hiwalay na mga setting at media para sa bawat isa
 
-Profiles can also be exported to a JSON file and imported on another computer or into another profile. Importing replaces the current profile's settings.
+Puwede ring i-export ang mga profile sa isang JSON file, at i-import sa ibang computer o sa ibang profile. Kapag nag-import ka, mapapalitan ang mga setting ng kasalukuyang profile.
 
-## Troubleshooting {#faq-troubleshooting}
+## Pag-aayos ng Problema {#faq-troubleshooting}
 
-### :warning: Media isn't downloading. What should I check? {#faq-media-not-downloading}
+### :warning: Hindi nada-download ang media. Ano ang dapat kong suriin? {#faq-media-not-downloading}
 
-Check these common issues:
+Suriin ang mga karaniwang problemang ito:
 
-1. **Meeting Schedule**: Verify your meeting days and times are correct
-2. **Language Settings**: Ensure your media language is set correctly
-3. **Internet Connection**: Check your internet connection
-4. **Language Availability**: Verify media is available in your selected language
+1. **Iskedyul ng pulong**: Tiyaking tama ang mga araw at oras ng pulong mo
+2. **Mga setting ng wika**: Tiyaking tama ang naka-set na wika ng media mo
+3. **Internet connection**: Suriin ang Internet connection mo
+4. **Availability sa wika**: Tiyaking may available na media sa napili mong wika
 
 <!-- 5. **Manual Refresh**: Try manually refreshing to check for new media -->
 
-### :video_camera: The OBS integration isn't working. What should I verify? {#faq-obs-not-working}
+### :video_camera: Hindi gumagana ang integration sa OBS. Ano ang dapat kong tiyakin? {#faq-obs-not-working}
 
-Check these OBS-related issues:
+Suriin ang mga problemang ito na may kinalaman sa OBS:
 
-1. **OBS Installation**: Ensure OBS Studio is installed and running
-2. **WebSocket Plugin**: Verify the WebSocket plugin is installed
-3. **Port and Password**: Check your OBS port and password settings
-4. **Firewall**: Ensure the firewall isn't blocking the connection
+1. **Pag-install ng OBS**: Tiyaking naka-install at bukas ang OBS Studio
+2. **WebSocket plugin**: Tiyaking naka-install ang WebSocket plugin
+3. **Port at password**: Suriin ang mga setting mo para sa port at password ng OBS
+4. **Firewall**: Tiyaking hindi bina-block ng firewall ang koneksiyon
 
-### :speaker: Does Meeting Media Manager automatically send the media audio to Zoom when using OBS Studio? {#audio-to-zoom}
+### :speaker: Awtomatiko bang ipinapadala ng Meeting Media Manager sa Zoom ang audio ng media kapag gumagamit ng OBS Studio? {#audio-to-zoom}
 
-**No.** M³ does not automatically send media audio to Zoom or OBS Studio. The video stream works like a virtual camera with no sound, just like a webcam. To have the music/video sound available in Zoom automatically, you need to ensure that Zoom 'hears' the audio feed coming from the computer, and then you should enable the **Original Audio** setting in Zoom.
+**Hindi.** Hindi awtomatikong ipinapadala ng M³ ang audio ng media sa Zoom o sa OBS Studio. Gumagana ang video stream na gaya ng isang virtual camera na walang tunog, katulad lang ng webcam. Para awtomatikong marinig sa Zoom ang tunog ng musika/video, kailangan mong tiyakin na 'naririnig' ng Zoom ang audio feed na galing sa computer, at pagkatapos ay i-enable mo ang setting na **Original Audio** sa Zoom.
 
-**Important Notes:**
+**Mahahalagang paalala:**
 
-- You must enable Original Audio **every time** before starting a Zoom meeting
-- This setting is not related to M³ - you would face the same audio issue when using any other media player and not using Zoom's screen and audio sharing features
-- The Original Audio setting has three sub-options - typically the first two should be enabled and the third disabled for optimal audio quality
-- If you're still experiencing audio issues, you may need to use Zoom's "Share Computer Sound" option instead
-- Alternatively, look into using the Zoom integration instead, as it uses Zoom's native screen sharing.
+- Kailangan mong i-enable ang Original Audio **sa bawat pagkakataon** bago magsimula ang isang Zoom meeting
+- Walang kaugnayan sa M³ ang setting na ito - ganito rin ang magiging problema sa audio kung gagamit ka ng ibang media player at hindi mo gagamitin ang mga feature ng Zoom sa pagse-share ng screen at audio
+- May tatlong sub-option ang setting na Original Audio - kadalasan, dapat naka-enable ang unang dalawa at naka-disable ang ikatlo para sa pinakamagandang kalidad ng audio
+- Kung may problema ka pa rin sa audio, baka kailangan mong gamitin na lang ang opsiyong "Share Computer Sound" ng Zoom
+- Puwede mo ring pag-isipang gamitin na lang ang integration sa Zoom, dahil ginagamit nito ang mismong pagse-share ng screen ng Zoom.
 
-**Why is this necessary?**
-M³ plays media with sound on your computer, but this audio is not automatically transmitted through the video stream to Zoom when using OBS Studio. The Original Audio setting allows Zoom to capture the audio playing on your computer during screen sharing, if your computer is configured properly (for example: the computer has a second sound card that is used for media playback which Zoom listens to as a microphone.)
+**Bakit ito kailangan?**
+Nagpe-play ang M³ ng media na may tunog sa computer mo, pero hindi awtomatikong naipapadala ang audio na ito sa Zoom sa pamamagitan ng video stream kapag gumagamit ng OBS Studio. Sa setting na Original Audio, nakukuha ng Zoom ang audio na nagpe-play sa computer mo habang nagse-share ng screen, kung tama ang pagkaka-configure ng computer mo (halimbawa: may ikalawang sound card ang computer na ginagamit sa pagpe-play ng media, at pinakikinggan ito ng Zoom bilang mikropono.)
 
-### :snail: M³ is running slowly. How can I improve performance? {#performance-issues}
+### :snail: Mabagal ang takbo ng M³. Paano ko mapapahusay ang performance nito? {#performance-issues}
 
-Try these performance optimizations:
+Subukan ang mga ito para mapahusay ang performance:
 
-1. **Cache Songbook Video Files**: Cache all songbook videos ahead of time in settings
-2. **Close Other Apps**: Close unnecessary applications
-3. **Check Disk Space**: Ensure you have sufficient free disk space
-4. **Reduce Resolution**: Lower the maximum resolution setting
+1. **I-cache ang mga video file ng songbook**: Sa mga setting, i-cache nang maaga ang lahat ng video ng songbook
+2. **Isara ang ibang app**: Isara ang mga application na hindi kailangan
+3. **Suriin ang disk space**: Tiyaking may sapat kang bakanteng disk space
+4. **Babaan ang resolution**: Babaan ang setting na maximum resolution ng mga video
 
-### :speech_balloon: I'm having language issues. What should I check? {#faq-language-issues}
+### :speech_balloon: May problema ako sa wika. Ano ang dapat kong suriin? {#faq-language-issues}
 
-Verify these language settings:
+Suriin ang mga setting na ito para sa wika:
 
-1. **Interface Language**: Check your display language setting
-2. **Media Language**: Verify your media download language
-3. **Language Availability**: Ensure the media language is available on the official website of Jehovah's Witnesses
-4. **Fallback Language**: Try setting a fallback language
+1. **Wika ng interface**: Suriin ang setting mo para sa wika ng app
+2. **Wika ng media**: Suriin ang wikang ginagamit mo sa pagda-download ng media
+3. **Availability sa wika**: Tiyaking available ang wika ng media sa opisyal na website ng mga Saksi ni Jehova
+4. **Fallback na wika**: Subukang mag-set ng fallback na wika
 
-### :wrench: M³ won't open after an update. What should I do? {#faq-update-interrupted}
+### :wrench: Hindi na nagbubukas ang M³ pagkatapos ng update. Ano ang dapat kong gawin? {#faq-update-interrupted}
 
-If the computer was turned off or restarted while M³ was installing an update, the installation may have stopped halfway, and M³ won't open anymore. Your settings and media are still there. To repair M³:
+Kung na-off o na-restart ang computer habang nag-i-install ang M³ ng update, posibleng natigil sa kalagitnaan ang pag-install, at hindi na magbubukas ang M³. Nandiyan pa rin ang mga setting at media mo. Para maayos ang M³:
 
-1. Download the latest version from the [Download page](download).
-2. Run the installer. It puts M³ back in place and keeps your settings.
+1. I-download ang pinakabagong bersiyon mula sa [page ng mga download](download).
+2. Patakbuhin ang installer. Ibinabalik nito sa ayos ang M³, at mananatili ang mga setting mo.
 
-**Don't uninstall M³ first**: uninstalling it also deletes its settings.
+**Huwag munang i-uninstall ang M³**: kapag in-uninstall mo ito, made-delete rin ang mga setting nito.
 
-If the computer can't go online, the installer that M³ had downloaded is usually still there: press `Win+R`, enter `%LOCALAPPDATA%\meeting-media-manager-updater\pending`, then run the installer in the folder that opens.
+Kung hindi maka-online ang computer, kadalasan ay nandoon pa rin ang installer na na-download ng M³: pindutin ang `Win+R`, ilagay ang `%LOCALAPPDATA%\meeting-media-manager-updater\pending`, at patakbuhin ang installer sa folder na bubukas.
 
-To prevent this, M³ on Windows installs a downloaded update the next time it's opened, rather than when it's closed. When M³ is installed for all users of the computer, Windows asks for permission first, so M³ waits until you choose to install the update.
+Para maiwasan ito, sa Windows, ini-install ng M³ ang na-download na update sa susunod na pagbubukas nito, sa halip na kapag isinara ito. Kapag naka-install ang M³ para sa lahat ng user ng computer, hihingi muna ng permiso ang Windows, kaya maghihintay ang M³ hanggang sa piliin mong i-install ang update.
 
-## Support and Community {#support-community}
+## Suporta at Komunidad {#support-community}
 
-### :radioactive: How do I report an issue? {#how-do-i-report-an-issue}
+### :radioactive: Paano ako mag-uulat ng isyu? {#how-do-i-report-an-issue}
 
-Please [file an issue](https://github.com/sircharlo/meeting-media-manager/issues) on the official GitHub repository. Include:
+Pakisuyong [mag-ulat ng isyu](https://github.com/sircharlo/meeting-media-manager/issues) sa opisyal na GitHub repository. Isama ang:
 
-- Detailed description of the problem
-- Steps to reproduce the issue
-- Your operating system and M³ version
-- Any error messages, logs and screenshots
+- Detalyadong paglalarawan ng problema
+- Mga hakbang para maulit ang problema
+- Ang operating system mo at ang bersiyon ng M³
+- Anumang error message, log, at screenshot
 
-### :new: How can I request a new feature or enhancement? {#how-can-i-request-a-new-feature-or-enhancement}
+### :new: Paano ako makakahiling ng bagong feature o pagpapahusay? {#how-can-i-request-a-new-feature-or-enhancement}
 
-Please [open a discussion](https://github.com/sircharlo/meeting-media-manager/discussions) on the official GitHub repository. Describe:
+Pakisuyong [magsimula ng discussion](https://github.com/sircharlo/meeting-media-manager/discussions) sa opisyal na GitHub repository. Ilarawan ang:
 
-- The feature you'd like to see
-- How it would benefit users
-- Any specific requirements or preferences
+- Ang feature na gusto mong makita
+- Kung paano ito makakatulong sa mga user
+- Anumang espesipikong kailangan o kagustuhan
 
-### :handshake: How can I contribute some code? {#how-can-i-contribute-some-code}
+### :handshake: Paano ako makakapag-ambag ng code? {#how-can-i-contribute-some-code}
 
-Please [see the contributing guide](https://github.com/sircharlo/meeting-media-manager/blob/master/CONTRIBUTING.md) on the official GitHub repository. We welcome code contributions and Pull Requests!
+Pakisuyong [tingnan ang contributing guide](https://github.com/sircharlo/meeting-media-manager/blob/master/CONTRIBUTING.md) sa opisyal na GitHub repository. Malugod naming tinatanggap ang mga code contribution at Pull Request!
 
-### :globe_with_meridians: How can I help with translations? {#translations}
+### :globe_with_meridians: Paano ako makakatulong sa pagsasalin? {#translations}
 
-M³ uses Crowdin for translation management. You can contribute translations by:
+Ginagamit ng M³ ang Crowdin sa pag-manage ng mga salin. Puwede kang tumulong sa pagsasalin sa pamamagitan ng:
 
-1. Visiting the [Crowdin project](https://crowdin.com/project/meeting-media-manager)
-2. Selecting your language
-3. Translating strings that need work
-4. Reviewing existing translations
+1. Pagpunta sa [project sa Crowdin](https://crowdin.com/project/meeting-media-manager)
+2. Pagpili ng wika mo
+3. Pagsasalin ng mga string na kailangan pang isalin o ayusin
+4. Pagsusuri sa mga dati nang salin
 
-### :x: Can I make a donation to the project? {#can-i-make-a-donation-to-the-project}
+### :x: Puwede ba akong magbigay ng donasyon sa proyekto? {#can-i-make-a-donation-to-the-project}
 
-Thank you for your interest in supporting the project! However, in the spirit of Matthew 10:8, donations are **not** accepted and never will be. This app was made with love and a little spare time. Please enjoy! :tada:
+Salamat sa interes mong suportahan ang proyekto! Pero kaayon ng diwa ng Mateo 10:8, **hindi** kami tumatanggap ng donasyon, at hindi kami kailanman tatanggap. Ginawa ang app na ito nang may pagmamahal at sa kaunting bakanteng oras. Sana ay magustuhan mo ito! :tada:
 
-:::tip :book: Matthew 10:8
+:::tip :book: Mateo 10:8
 
-"You received free, give free."
+"Tinanggap ninyo nang walang bayad, ibigay ninyo nang walang bayad."
 
 :::
 
-## Technical Questions {#technical-questions}
+## Mga Teknikal na Tanong {#technical-questions}
 
-### :computer: What hardware and software requirements does M³ have? {#hardware-and-software-requirements}
+### :computer: Anong hardware at software ang kailangan ng M³? {#hardware-and-software-requirements}
 
-M³ is designed to work on a wide range of operating systems:
+Ginawa ang M³ para gumana sa iba’t ibang operating system:
 
-- **Windows**: Windows 10 and later (64-bit). The last version for 32-bit Windows is v26.10.1, on the [downloads page](download).
-- **macOS**: macOS 13 (Ventura) and later (Universal build). The last version for macOS 12 (Monterey) is v26.10.1, on the [downloads page](download).
-- **Linux**: Most modern Linux distributions (AppImage format)
+- **Windows**: Windows 10 at mas bago (64-bit). Ang huling bersiyon para sa 32-bit na Windows ay v26.10.1, na nasa [page ng mga download](download).
+- **macOS**: macOS 13 (Ventura) at mas bago (Universal build). Ang huling bersiyon para sa macOS 12 (Monterey) ay v26.10.1, na nasa [page ng mga download](download).
+- **Linux**: Karamihan sa mga modernong Linux distribution (AppImage format)
 
-M³ has the following hardware requirements:
+Ito ang mga kailangang hardware ng M³:
 
-- **Minimum**: 4GB RAM, 6GB free disk space
-- **Recommended**: 8GB RAM, 15GB free disk space for media caching
-- **Network**: Internet connection for media downloads
+- **Minimum**: 4GB RAM, 6GB bakanteng disk space
+- **Inirerekomenda**: 8GB RAM, 15GB bakanteng disk space para sa pag-cache ng media
+- **Network**: Internet connection para sa pagda-download ng media
 
-Depending on the features you use, M³ also requires the following additional software:
+Depende sa mga feature na ginagamit mo, kailangan din ng M³ ang mga sumusunod na software:
 
-- **Zoom**: Required only if using Zoom integration features
-- **OBS Studio**: Required only if using OBS integration features
+- **Zoom**: Kailangan lang kung gagamitin ang mga feature ng integration sa Zoom
+- **OBS Studio**: Kailangan lang kung gagamitin ang mga feature ng integration sa OBS
 
-### :floppy_disk: How much disk space does M³ use? {#disk-space}
+### :floppy_disk: Gaano kalaking disk space ang ginagamit ng M³? {#disk-space}
 
-Disk space usage depends on:
+Ang laki ng disk space na nagagamit ay depende sa:
 
-- **Media Resolution**: Higher resolutions use more space
-- **Cached Content**: Media files are cached locally
-- **Extra Cache**: Additional caching can increase usage
-- **Exported Media**: Auto-export features use additional space
+- **Resolution ng media**: Mas malaking space ang nagagamit ng mas matataas na resolution
+- **Naka-cache na content**: Naka-cache sa computer mo ang mga media file
+- **Dagdag na cache**: Puwedeng lumaki ang nagagamit na space kapag may dagdag na pag-cache
+- **Na-export na media**: Gumagamit ng dagdag na space ang mga feature ng auto-export
 
-Typical usage ranges from 2-10GB depending on settings and usage.
+Karaniwang 2-10GB ang nagagamit, depende sa mga setting at sa paggamit.
 
-### :shield: Is M³ secure and private? {#security-privacy}
+### :shield: Ligtas at pribado ba ang M³? {#security-privacy}
 
-Yes! M³ is designed with security and privacy in mind:
+Oo! Ginawa ang M³ nang isinasaalang-alang ang seguridad at privacy:
 
-- **Local Storage**: All meeting data is stored locally on your computer
-- **Direct Downloads**: Media is downloaded directly from the official website of Jehovah's Witnesses
-- **Open Source**: The code is open for review and verification
-- **Bug Reports**: Limited data may be collected for bug reporting purposes
+- **Lokal na storage**: Naka-store sa computer mo mismo ang lahat ng data ng pulong
+- **Direktang pagda-download**: Direktang dina-download ang media mula sa opisyal na website ng mga Saksi ni Jehova
+- **Open source**: Puwedeng suriin at i-verify ng sinuman ang code
+- **Mga bug report**: Puwedeng mangolekta ng limitadong data para sa pag-uulat ng mga bug
 
-For the details, read M³'s [privacy policy](privacy).
+Para sa mga detalye, basahin ang [privacy policy](privacy) ng M³.
 
-### :arrows_clockwise: How often does M³ check for updates? {#update-frequency}
+### :arrows_clockwise: Gaano kadalas naghahanap ng mga update ang M³? {#update-frequency}
 
-M³ checks for updates:
+Ganito naghahanap ang M³ ng mga update:
 
-- **Application Updates**: Automatically checks for new versions every time the app is opened
-- **Media Updates**: Automatically checks for new meeting media every time the app is opened
-- **Language Updates**: Dynamic detection of new languages as needed
+- **Mga update ng app**: Awtomatikong naghahanap ng bagong bersiyon tuwing binubuksan ang app
+- **Mga update ng media**: Awtomatikong naghahanap ng bagong media para sa pulong tuwing binubuksan ang app
+- **Mga update ng wika**: Nade-detect ang mga bagong wika kapag kailangan
