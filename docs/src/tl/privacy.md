@@ -65,7 +65,7 @@ Kung ginagamit mo ang mga ito, gumagana rin ang M³ kasama ng mga sumusunod, sa 
 
 - **Zoom:** Kinokontrol ng M³ ang Zoom app sa computer mo. Wala itong ipinapadala mismo sa mga server ng Zoom.
 - **OBS Studio:** Kumokonekta ang M³ sa OBS Studio sa computer mo o sa local network mo.
-- **Ang timer remote:** Nagpapatakbo ang M³ ng isang maliit na web server sa local network mo, para maipakita ng ibang device ang timer ng pulong.
+- **The remote view:** M³ runs a small web server on your local network, so a tablet or phone you paired with it can show the meeting timer, the countdown to the meeting, Zoom's raised hands and, if you turn it on, the picture or video the media window shows (only that file, only to paired devices, while it's shown). Paired devices are remembered on your computer only.
 
 Kapag ipinakita mo ang opisyal na website ng mga Saksi ni Jehova sa website window ng M³, gumagana ito gaya sa isang web browser.
 
