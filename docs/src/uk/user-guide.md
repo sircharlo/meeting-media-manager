@@ -168,7 +168,7 @@ M³ автоматично впорядковує медіа за типом з�
 
 #### Таймер на планшеті {#user-guide-timer-remote}
 
-The optional [remote view](/settings-guide#remote-view) shows the timer, the countdown to the meeting, Zoom's raised hands and, in beta, the pictures and videos the media window shows on a tablet or phone at the lectern, so the speaker sees the remaining time privately, while all the controls stay in M³. Pair the device once by scanning the QR code M³ shows, or by typing its code: the remote view button on the action island opens its popup, and M³ opens it by itself before meetings until a paired device connects. Its focus layout shows the time in a progress ring, with the names of Zoom participants who raised their hand listed beside it. Сторінка також не дає екрану планшета згаснути, поки відкрита, щоб він не блокувався посеред частини.
+Необов’язковий [віддалений перегляд](/settings-guide#remote-view) показує на планшеті чи телефоні на кафедрі таймер, зворотний відлік до зібрання, підняті руки в Zoom і (у бета-версії) зображення та відео з вікна медіа, щоб лише промовець бачив, скільки часу залишилося, а всі елементи керування залишалися в M³. Прив’яжіть пристрій один раз: відскануйте QR-код, який показує M³, або введіть показаний код. Кнопка віддаленого перегляду на панелі дій відкриває його спливне вікно, а перед зібраннями M³ сам відкриває його, доки не під’єднається прив’язаний пристрій. Його режим фокусування показує час у кільці прогресу та перелічує поруч імена учасників Zoom, які підняли руку. Сторінка також не дає екрану планшета згаснути, поки відкрита, щоб він не блокувався посеред частини.
 
 #### Швидкий доступ {#user-guide-timer-quick-access}
 
