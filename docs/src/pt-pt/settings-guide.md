@@ -505,7 +505,7 @@ O conselho dura sempre um minuto. O programa da reunião, as horas de início pr
 
 ### Temporizador Remoto {#timer-remote}
 
-The timer remote is now the [remote view](#remote-view), with a section of its own in Settings: besides the timer, it can show the countdown to the meeting and Zoom's raised hands. Profiles that had the timer remote on have the remote view on, showing the timer, on the same port. The tablet pairs once with a code (see [Pairing Devices](#remote-view-pairing)).
+O temporizador remoto passou a ser a [vista remota](#remote-view), com uma secção própria nas Definições: além do temporizador, pode mostrar a contagem decrescente para a reunião e as mãos levantadas no Zoom. Os perfis que tinham o temporizador remoto ativado têm a vista remota ativada, a mostrar o temporizador, na mesma porta. O tablet é emparelhado uma única vez com um código (consulte [Emparelhar Dispositivos](#remote-view-pairing)).
 
 ### Formatos de Apresentação do Temporizador {#timer-display-formats}
 
@@ -527,69 +527,69 @@ Mostrar uma contagem decrescente antes das reuniões programadas e, opcionalment
 
 Personalize o tamanho e as cores do texto do temporizador, e configure indicadores de tempo excedido, como cores alternativas, piscar e mostrar apenas o tempo excedido decorrido no modo de contagem crescente.
 
-## Remote View {#remote-view}
+## Vista Remota {#remote-view}
 
-### Remote View {#remote-view-enable}
+### Vista Remota {#remote-view-enable}
 
 <!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
 
-When turned on, M³ serves a read-only screen on your local network for a tablet or phone at the lectern, so the speaker sees the time without it being on the congregation's screen or in a Zoom share. All the controls stay in M³, and only [paired devices](#remote-view-pairing) can see it.
+Quando esta opção está ativada, o M³ disponibiliza um ecrã só de leitura na sua rede local para um tablet ou telemóvel na tribuna, para que o orador veja o tempo sem que este apareça no ecrã da congregação nem na partilha do Zoom. Todos os controlos continuam no M³, e só os [dispositivos emparelhados](#remote-view-pairing) o podem ver.
 
-What it shows has a setting of its own for each part:
+O que mostra tem uma definição própria para cada parte:
 
-- **Show the meeting timer**: the part being timed, the time left and the overtime, during the meeting. It's only offered when the meeting timer is on.
-- **Show the countdown to the meeting**: before the meeting, a countdown to its start time, from the meeting schedule. **Start the countdown this many minutes before** sets when it appears.
-- **Show raised hands from Zoom**: the Zoom participants whose hand is raised, in the order they raised them. It's only offered when the Zoom Meeting Manager's raised-hand alert is on (Windows).
-- **Show the media window** (beta): the pictures and videos the media window shows (see [Media Window](#remote-view-media)).
+- **Mostrar o temporizador da reunião**: a parte que está a ser cronometrada, o tempo restante e o tempo excedido, durante a reunião. Só é proposto quando o temporizador da reunião está ativado.
+- **Mostrar a contagem decrescente para a reunião**: antes da reunião, uma contagem decrescente até à hora de início, de acordo com o programa da reunião. **Iniciar a contagem decrescente estes minutos antes** define quando aparece.
+- **Mostrar as mãos levantadas no Zoom**: os participantes do Zoom com a mão levantada, pela ordem em que a levantaram. Só é proposto quando o auxiliar de mãos levantadas do Gestor de Reuniões do Zoom está ativado (Windows).
+- **Mostrar a janela de multimédia** (beta): as imagens e os vídeos que a janela de multimédia mostra (consulte [Janela de Multimédia](#remote-view-media)).
 
-When there's nothing else to show, the screen shows the time of day. With **Keep the screen on** (on by default), the page keeps the device's screen awake while it's open, so a tablet at the lectern doesn't lock or dim mid-part. It's set here, in M³, not on the device. Quando o navegador não o permite no endereço HTTP simples da página, a página reproduz um vídeo sem som para manter o ecrã ligado.
+Quando não há mais nada para mostrar, o ecrã mostra a hora atual. Com a opção **Manter o ecrã ligado** (ativada por predefinição), a página mantém o ecrã do dispositivo ligado enquanto está aberta, para que um tablet na tribuna não bloqueie nem escureça a meio de uma parte. Esta opção define-se aqui, no M³, e não no dispositivo. Quando o navegador não o permite no endereço HTTP simples da página, a página reproduz um vídeo sem som para manter o ecrã ligado.
 
-**Default**: `false`; when on, the timer, the countdown (from 10 minutes before) and the raised hands are shown.
+**Predefinição**: `false`; quando ativada, são mostrados o temporizador, a contagem decrescente (a partir de 10 minutos antes) e as mãos levantadas.
 
-### Media Window (Beta) {#remote-view-media}
+### Janela de Multimédia (Beta) {#remote-view-media}
 
 <!-- **Settings**: `remoteViewShowMedia` -->
 
-Shows the picture or video the media window shows, so the speaker sees what the congregation sees, with the time left in a video. For a song, it shows its title and the time left. The timer moves to a card beside it, with the raised hands under it, and on a phone held upright, everything is stacked. When nothing else is shown, the media takes the whole screen.
+Mostra a imagem ou o vídeo que a janela de multimédia mostra, para que o orador veja o que a congregação vê, com o tempo restante de um vídeo. No caso de um cântico, mostra o título e o tempo restante. O temporizador passa para um cartão ao lado, com as mãos levantadas por baixo, e num telemóvel na vertical fica tudo empilhado. Quando não é mostrado mais nada, a multimédia ocupa o ecrã inteiro.
 
-The device plays the file itself, muted, so this computer does no extra work: a picture follows M³ as it's zoomed and moved, and a video starts once it really plays in the media window, then follows M³'s position and speed. The device keeps to M³'s clock, measuring the network's delay, so a video isn't behind by the time it takes to get there; a small difference is made up by playing a little faster or slower, and one of more than half a second by a jump. M³ only tells the device when something changes (play, pause, stop, speed, a jump to another point) and checks the video's position every 5 seconds. A website being shown isn't. Each file is only reachable by paired devices, at an address made for it that stops working once it's no longer shown. A device that can't play a video's format shows its title and time left instead.
+O próprio dispositivo reproduz o ficheiro, sem som, por isso este computador não tem trabalho extra: uma imagem acompanha o M³ quando é ampliada e movida, e um vídeo começa quando é realmente reproduzido na janela de multimédia e depois acompanha a posição e a velocidade do M³. O dispositivo acerta-se pelo relógio do M³ e mede o atraso da rede, para que um vídeo não fique atrasado o tempo que demora a lá chegar; uma pequena diferença é compensada com uma reprodução um pouco mais rápida ou mais lenta, e uma diferença de mais de meio segundo, com um salto. O M³ só avisa o dispositivo quando algo muda (reproduzir, pausar, parar, velocidade, salto para outro ponto) e verifica a posição do vídeo a cada 5 segundos. Um site em apresentação não é mostrado. Cada ficheiro só está acessível aos dispositivos emparelhados, num endereço criado para ele que deixa de funcionar quando o ficheiro deixa de ser mostrado. Um dispositivo que não consiga reproduzir o formato de um vídeo mostra, em vez dele, o título e o tempo restante.
 
-**Default**: `false`.
+**Predefinição**: `false`.
 
-### Focus Layout {#remote-view-focus-layout}
+### Disposição de Foco {#remote-view-focus-layout}
 
 <!-- **Settings**: `remoteViewFocusLayout` -->
 
-Shows the time in a large progress ring instead of the plain time: teal while there's time to spare, yellow in the last minute, then red with the amount of overtime (`+02:18`). The raised hands are listed beside it, in the order they were raised, with the first four by name and a count of the rest, and each new hand flashes a "Hand raised" banner for a few seconds.
+Mostra o tempo num grande anel de progresso em vez do tempo simples: verde-azulado enquanto houver tempo de sobra, amarelo no último minuto e depois vermelho, com o tempo excedido (`+02:18`). As mãos levantadas aparecem ao lado, pela ordem em que foram levantadas, as quatro primeiras com o nome e as restantes num número, e cada nova mão faz piscar um aviso "Mão levantada" durante alguns segundos.
 
 **Predefinição**: `true`
 
-### Pairing Devices {#remote-view-pairing}
+### Emparelhar Dispositivos {#remote-view-pairing}
 
 <!-- **Settings**: `remoteViewPairBeforeMeeting`, `remoteViewPair` -->
 
-A tablet or phone has to be paired once before it can see the remote view; until then it only sees a screen asking for a code. The remote view button on the action island (or **Pair a device** here) opens the remote view's popup, with a QR code, the address to open, and a 6-digit code:
+Um tablet ou telemóvel tem de ser emparelhado uma vez antes de poder ver a vista remota; até lá, só vê um ecrã que pede um código. O botão da vista remota na ilha de ações (ou **Emparelhar um dispositivo**, aqui) abre a janela pop-up da vista remota, com um código QR, o endereço a abrir e um código de 6 dígitos:
 
-- Scan the QR code with the device's camera, and it's paired right away.
-- Or open the address in the device's browser and type the code. The code changes every minute, and the previous one keeps working for another minute.
+- Leia o código QR com a câmara do dispositivo, e este fica emparelhado de imediato.
+- Ou abra o endereço no navegador do dispositivo e escreva o código. O código muda a cada minuto, e o anterior continua a funcionar durante mais um minuto.
 
-Codes only work while that popup is open in M³. After 5 wrong codes in a minute, a device has to wait a minute, and M³ warns you if someone keeps trying. A paired device is remembered on this computer, and connects by itself next time. The same popup lists the paired devices, which are connected now, and lets you rename them or forget one, which disconnects it at once. A device that hasn't connected for 90 days is forgotten.
+Os códigos só funcionam enquanto essa janela pop-up estiver aberta no M³. Depois de 5 códigos errados num minuto, um dispositivo tem de esperar um minuto, e o M³ avisa-o se alguém continuar a tentar. Um dispositivo emparelhado fica memorizado neste computador e liga-se sozinho da próxima vez. A mesma janela pop-up mostra a lista dos dispositivos emparelhados e dos que estão ligados neste momento, e permite mudar-lhes o nome ou esquecer um deles, o que o desliga de imediato. Um dispositivo que não se ligue há 90 dias é esquecido.
 
-With **Show the pairing screen before each meeting** on, M³ opens this popup by itself on meeting days, after the Zoom steps and the song check, unless a paired device has already connected that day.
+Com a opção **Mostrar o ecrã de emparelhamento antes de cada reunião** ativada, o M³ abre esta janela pop-up por si próprio nos dias de reunião, depois dos passos do Zoom e da verificação dos cânticos, exceto se um dispositivo emparelhado já se tiver ligado nesse dia.
 
-On an iPad or iPhone, a remote view added to the Home Screen keeps its own data apart from Safari: pair it from there, by typing the code.
+Num iPad ou iPhone, uma vista remota adicionada ao ecrã principal guarda os seus próprios dados, separados do Safari: emparelhe-a a partir daí e escreva o código.
 
-**Default**: `true` (show before each meeting)
+**Predefinição**: `true` (mostrar antes de cada reunião)
 
-### Port and Network {#remote-view-port}
+### Porta e Rede {#remote-view-port}
 
 <!-- **Settings**: `remoteViewPort` -->
 
-The network port the remote view is served on. Change it only if another program already uses it. The addresses to open on the device are listed under this setting, with a copy button, the one this computer is on the network with first (not that of a virtual adapter, such as WSL's, a virtual machine's or a VPN's).
+A porta de rede em que a vista remota é disponibilizada. Altere-a apenas se outro programa já a estiver a utilizar. Os endereços a abrir no dispositivo aparecem por baixo desta definição, com um botão para os copiar, e o primeiro é aquele com que este computador está ligado à rede (e não o de um adaptador virtual, como o do WSL, de uma máquina virtual ou de uma VPN).
 
 Se a página abrir neste computador mas não no tablet, é provável que a Firewall do Windows a esteja a bloquear. O Windows pergunta uma vez se o M³ pode aceitar ligações e, se essa pergunta foi fechada sem resposta, ou se o M³ só foi autorizado em redes privadas enquanto a rede do computador é pública, continua a bloquear a página sem voltar a perguntar. No Windows, o M³ avisa disso por baixo dos endereços, e **Permitir na Firewall do Windows** deixa passar a página depois de o Windows pedir a autorização de um administrador. A versão da Microsoft Store permite-o quando é instalada.
 
-**Default**: `8787`
+**Predefinição**: `8787`
 
 ## Integrações {#integrations}
 
@@ -637,7 +637,7 @@ O Zoom não oferece uma interface de automatização adequada, por isso o M³ co
 
 <!-- **Settings**: `zoomMeetingManagerHandAlert` -->
 
-During a meeting, M³ watches Zoom's participants list for raised hands, every second. While you share in Zoom, Zoom hides its meeting window and the list with it: M³ then opens the list in a window of its own from Zoom's share toolbar, to keep reading it. Quando alguém levanta a mão, uma notificação no M³ permite-lhe **ligar o som** desse participante com um clique e, quando terminar de falar, **voltar a silenciá-lo e baixar-lhe a mão** com outro. O botão do Zoom na ilha de ações mostra a lista das mãos levantadas, com os mesmos botões. Cada ação vai para a linha desse participante no Zoom, pelo seu nome exato; se dois participantes tiverem o mesmo nome, o M³ não mexe em nenhum deles.
+Durante uma reunião, o M³ vigia a lista de participantes do Zoom a cada segundo, para detetar mãos levantadas. Enquanto partilha no Zoom, o Zoom oculta a janela da reunião e, com ela, a lista: o M³ abre então a lista numa janela própria, a partir da barra de ferramentas de partilha do Zoom, para continuar a lê-la. Quando alguém levanta a mão, uma notificação no M³ permite-lhe **ligar o som** desse participante com um clique e, quando terminar de falar, **voltar a silenciá-lo e baixar-lhe a mão** com outro. O botão do Zoom na ilha de ações mostra a lista das mãos levantadas, com os mesmos botões. Cada ação vai para a linha desse participante no Zoom, pelo seu nome exato; se dois participantes tiverem o mesmo nome, o M³ não mexe em nenhum deles.
 
 Se o [temporizador da reunião](#meeting-timer) estiver ativado, aparece também uma mão grande com o nome do participante na janela do temporizador, para o presidente, e um botão **Alerta de mão levantada** nas janelas pop-up do temporizador e do Zoom mostra-a manualmente. Esta parte precisa da janela do temporizador; as notificações e os botões funcionam sem ela.
 
@@ -666,264 +666,264 @@ O botão **Organizar janelas** na janela pop-up do Zoom volta a colocar tudo no 
 
 **Predefinição**: desativada
 
-### OBS Studio Integration {#settings-guide-obs-integration}
+### Integração com o OBS Studio {#settings-guide-obs-integration}
 
-#### Enable OBS {#enable-obs}
+#### Ativar o OBS {#enable-obs}
 
 <!-- **Setting**: `obsEnable` -->
 
-Enable OBS Studio integration for automatic scene switching.
+Ativar a integração com o OBS Studio para a troca automática de cenas.
 
 **Predefinição**: `false`
 
-:::warning Important Note
+:::warning Nota Importante
 
-**Audio Configuration Required**: The OBS Studio integration only handles screen sharing. Audio from M³ media is **not automatically transmitted** to Zoom participants when using OBS Studio. You must configure Zoom's Original Audio settings or use "Share Computer Sound" to ensure meeting participants can hear the media. See the [User Guide](/user-guide#audio-configuration) for detailed audio setup instructions.
+**Configuração de Áudio Necessária**: A integração com o OBS Studio trata apenas da partilha de ecrã. O áudio da multimédia do M³ **não é transmitido automaticamente** aos participantes do Zoom quando se utiliza o OBS Studio. Tem de configurar as definições Original Audio do Zoom ou usar "Share Computer Sound" para garantir que os participantes da reunião ouvem a multimédia. Consulte o [Guia do Utilizador](/user-guide#audio-configuration) para ver instruções detalhadas de configuração do áudio.
 
-**Note**: The Zoom integration uses Zoom's native screen sharing which handles audio more seamlessly than OBS Studio integration.
+**Nota**: A integração com o Zoom utiliza a partilha de ecrã nativa do Zoom, que lida com o áudio de forma mais fluida do que a integração com o OBS Studio.
 
 :::
 
-#### OBS Port {#obs-port}
+#### Porta do OBS {#obs-port}
 
 <!-- **Setting**: `obsPort` -->
 
-The port number for connecting to OBS Studio WebSocket.
+O número da porta para a ligação ao WebSocket do OBS Studio.
 
 **Predefinição**: Nenhuma
 
-#### OBS Password {#obs-password}
+#### Palavra-passe do OBS {#obs-password}
 
 <!-- **Setting**: `obsPassword` -->
 
-The password for OBS Studio WebSocket connection.
+A palavra-passe da ligação ao WebSocket do OBS Studio.
 
 **Predefinição**: Nenhuma
 
-#### OBS Scenes {#obs-scenes}
+#### Cenas do OBS {#obs-scenes}
 
-Configure which OBS scenes to use for different purposes:
+Configure as cenas do OBS a utilizar para cada finalidade:
 
-- **Camera Scene**: Scene showing the camera/lectern
-- **Media Scene**: Scene for displaying media
-- **Image Scene**: Scene for displaying images (for example, a PIP scene showing both media and the speaker)
+- **Cena da Câmara**: Cena que mostra a câmara/tribuna
+- **Cena de Multimédia**: Cena para mostrar a multimédia
+- **Cena de Imagens**: Cena para mostrar imagens (por exemplo, uma cena PIP que mostra a multimédia e o orador em simultâneo)
 
-#### OBS Advanced Options {#obs-advanced-options}
+#### Opções Avançadas do OBS {#obs-advanced-options}
 
-- **Do Not Automatically Share Images**: Delay sharing images to OBS until manually triggered
-- **Quick Toggle**: Enable quick on/off toggle for OBS integration
-- **Switch Scene After Media**: Automatically return to previous scene after media
-- **Remember Previous Scene**: Remember and restore the previous scene
-- **Hide Icons**: Hide OBS-related icons in the interface
-- **Recording Controls**: Show controls that start and stop OBS recording from M³
+- **Não Partilhar Imagens Automaticamente**: Adiar a partilha de imagens no OBS até ser acionada manualmente
+- **Alternância Rápida**: Ativar a alternância rápida para ligar/desligar a integração com o OBS
+- **Mudar de Cena Após a Multimédia**: Voltar automaticamente à cena anterior depois da multimédia
+- **Lembrar a Cena Anterior**: Lembrar e repor a cena anterior
+- **Ocultar Ícones**: Ocultar os ícones relacionados com o OBS na interface
+- **Controlos de Gravação**: Mostrar controlos para iniciar e parar a gravação do OBS a partir do M³
 
-:::warning Important Note
+:::warning Nota Importante
 
-**Audio Configuration Required**: OBS Studio integration only handles video/scene switching. Audio from M³ media is **not automatically transmitted** to Zoom or OBS. The video stream works like a virtual camera without sound, just like a webcam. You must configure Zoom's Original Audio settings or use "Share Computer Sound" to ensure meeting participants can hear the media. See the [User Guide](/user-guide#audio-configuration) for detailed audio setup instructions.
+**Configuração de Áudio Necessária**: A integração com o OBS Studio trata apenas da troca de vídeo/cenas. O áudio da multimédia do M³ **não é transmitido automaticamente** para o Zoom nem para o OBS. A transmissão de vídeo funciona como uma câmara virtual sem som, tal como uma webcam. Tem de configurar as definições Original Audio do Zoom ou usar "Share Computer Sound" para garantir que os participantes da reunião ouvem a multimédia. Consulte o [Guia do Utilizador](/user-guide#audio-configuration) para ver instruções detalhadas de configuração do áudio.
 
-**Alternative**: Consider using the Zoom integration instead, as it uses Zoom's native screen sharing which handles audio more seamlessly.
+**Alternativa**: Pondere usar antes a integração com o Zoom, uma vez que esta utiliza a partilha de ecrã nativa do Zoom, que lida com o áudio de forma mais fluida.
 
 :::
 
-### Custom Events {#custom-events}
+### Eventos Personalizados {#custom-events}
 
-#### Enable Custom Events {#enable-custom-events}
+#### Ativar os Eventos Personalizados {#enable-custom-events}
 
 <!-- **Setting**: `enableCustomEvents` -->
 
-Enable custom shortcuts that will be triggered when a specific event is detected (e.g., media is played, paused, or stopped).
+Ativar atalhos personalizados que são acionados quando é detetado um evento específico (por exemplo, quando a multimédia é reproduzida, posta em pausa ou parada).
 
 **Predefinição**: `false`
 
-#### Custom Event Shortcuts {#custom-event-shortcuts}
+#### Atalhos dos Eventos Personalizados {#custom-event-shortcuts}
 
-##### Play Media Shortcut {#custom-event-media-play-shortcut}
+##### Atalho de Reprodução da Multimédia {#custom-event-media-play-shortcut}
 
 <!-- **Setting**: `customEventMediaPlayShortcut` -->
 
-Shortcut that is triggered when media is played.
+Atalho acionado quando a multimédia é reproduzida.
 
 **Predefinição**: Nenhuma
 
-##### Pause Media Shortcut {#custom-event-media-pause-shortcut}
+##### Atalho de Pausa da Multimédia {#custom-event-media-pause-shortcut}
 
 <!-- **Setting**: `customEventMediaPauseShortcut` -->
 
-Shortcut that is triggered when media is paused.
+Atalho acionado quando a multimédia é posta em pausa.
 
 **Predefinição**: Nenhuma
 
-##### Stop Media Shortcut {#custom-event-media-stop-shortcut}
+##### Atalho de Paragem da Multimédia {#custom-event-media-stop-shortcut}
 
 <!-- **Setting**: `customEventMediaStopShortcut` -->
 
-Shortcut that is triggered when media is stopped.
+Atalho acionado quando a multimédia é parada.
 
 **Predefinição**: Nenhuma
 
-##### Last Song Shortcut {#custom-event-last-song-shortcut}
+##### Atalho do Último Cântico {#custom-event-last-song-shortcut}
 
 <!-- **Setting**: `customEventLastSongShortcut` -->
 
-Shortcut that is triggered when the last song is played during a meeting.
+Atalho acionado quando o último cântico é reproduzido durante uma reunião.
 
 **Predefinição**: Nenhuma
 
-### Meeting Recordings {#meeting-recordings}
+### Gravações da Reunião {#meeting-recordings}
 
-#### Enable External Recording App Integration {#enable-external-recording-app-integration}
+#### Ativar a Integração com uma Aplicação de Gravação Externa {#enable-external-recording-app-integration}
 
 <!-- **Setting**: `recordingEnable` -->
 
-Let M³ control a separate recording application with keyboard shortcuts. This does not record inside M³; it sends the configured shortcuts when you press **Start Recording** or **Stop Recording** in the meeting recordings popup.
+Permitir que o M³ controle uma aplicação de gravação à parte através de atalhos de teclado. Isto não grava dentro do M³; envia os atalhos configurados quando carrega em **Iniciar Gravação** ou **Parar Gravação** na janela pop-up Gravações da reunião.
 
-This option is hidden when OBS recording controls are enabled. If you use OBS Studio, use the OBS recording controls in the OBS integration instead.
+Esta opção fica oculta quando os controlos de gravação do OBS estão ativados. Se utiliza o OBS Studio, use antes os controlos de gravação do OBS na integração com o OBS.
 
 **Predefinição**: `false`
 
-#### Recording Shortcuts and Folder {#recording-shortcuts-and-folder}
+#### Atalhos e Pasta de Gravação {#recording-shortcuts-and-folder}
 
 <!-- **Settings**: `recordingStartShortcut`, `recordingStopShortcut`, `recordingFolder` -->
 
-Configure the keyboard shortcut that starts recording, the optional shortcut that stops recording, and the folder where the external app saves recordings. If no stop shortcut is provided, M³ reuses the start shortcut. When a folder is configured, M³ shows a button to open it.
+Configure o atalho de teclado que inicia a gravação, o atalho opcional que a para e a pasta onde a aplicação externa guarda as gravações. Se não for indicado um atalho para parar, o M³ volta a usar o atalho de início. Quando é configurada uma pasta, o M³ mostra um botão para a abrir.
 
-## Interface & Shortcuts {#interface-shortcuts}
+## Interface e Atalhos {#interface-shortcuts}
 
-### Keyboard Shortcuts {#settings-guide-keyboard-shortcuts}
+### Atalhos de Teclado {#settings-guide-keyboard-shortcuts}
 
-#### Enable Keyboard Shortcuts {#enable-keyboard-shortcuts}
+#### Ativar os Atalhos de Teclado {#enable-keyboard-shortcuts}
 
 <!-- **Setting**: `enableKeyboardShortcuts` -->
 
-Enable customizable keyboard shortcuts for media control.
+Ativar atalhos de teclado personalizáveis para controlar a multimédia.
 
 **Predefinição**: `false`
 
-#### Media Control Shortcuts {#media-control-shortcuts}
+#### Atalhos de Controlo da Multimédia {#media-control-shortcuts}
 
-Configure shortcuts for media playback:
+Configure atalhos para a reprodução de multimédia:
 
-- **Media Window**: Open/close media window
-- **Previous Media**: Go to previous media item
-- **Next Media**: Go to next media item
-- **Pause/Resume**: Pause or resume media playback
-- **Stop Media**: Stop media playback
-- **Music Toggle**: Toggle background music
+- **Janela de Multimédia**: Abrir/fechar a janela de multimédia
+- **Multimédia Anterior**: Ir para o item multimédia anterior
+- **Multimédia Seguinte**: Ir para o item multimédia seguinte
+- **Pausar/Retomar**: Pausar ou retomar a reprodução da multimédia
+- **Parar Multimédia**: Parar a reprodução da multimédia
+- **Alternar Música**: Ligar/desligar a música de fundo
 
-### Add More Media Button {#add-more-media-button}
+### Botão Adicionar Mais Multimédia {#add-more-media-button}
 
-#### Sections with an Add Media Button {#add-media-button-sections}
+#### Secções com um Botão Adicionar Multimédia {#add-media-button-sections}
 
 <!-- **Setting**: `addMediaButtonSections` -->
 
-Choose which meeting sections show their own button for adding your own media, in addition to the "Add media" button in the top toolbar, which always works for every section.
+Escolha as secções da reunião que mostram um botão próprio para adicionar a sua própria multimédia, além do botão "Adicionar multimédia" da barra de ferramentas superior, que funciona sempre para todas as secções.
 
-**Default**: Public Talk, Living as Christians, Circuit Overseer's Visit, and Custom sections
+**Predefinição**: Discurso público, Viver como Cristãos, Visita do superintendente de circuito e secções personalizadas
 
-#### Compact Add Media Button {#compact-add-media-button}
+#### Botão Adicionar Multimédia Compacto {#compact-add-media-button}
 
 <!-- **Setting**: `compactAddMediaButton` -->
 
-Only show an icon for the "Add more media"/"Add a song" button in section headers. When disabled, the button also shows text alongside the icon when there's enough room.
+Mostrar apenas um ícone no botão "Adicionar mais multimédia"/"Adicionar um cântico" nos cabeçalhos das secções. Quando esta opção está desativada, o botão também mostra texto ao lado do ícone se houver espaço suficiente.
 
 **Predefinição**: `true`
 
-### Media Drag Handle {#media-drag-handle}
+### Alça de Arrastar da Multimédia {#media-drag-handle}
 
-#### Show Drag Handle {#show-media-drag-handle}
+#### Mostrar a Alça de Arrastar {#show-media-drag-handle}
 
 <!-- **Setting**: `showMediaDragHandle` -->
 
-Show a small handle on each media item for dragging it to reorder. Media items can always be reordered by dragging anywhere on them; this only affects whether the handle icon itself is shown.
+Mostrar uma pequena alça em cada item multimédia para o arrastar e mudar a ordem. Os itens multimédia podem sempre ser reordenados ao arrastá-los a partir de qualquer ponto; isto só determina se o ícone da alça é mostrado.
 
 **Predefinição**: `true`
 
-### Before/After Meeting Quick Actions {#before-after-meeting-quick-actions}
+### Ações Rápidas Antes/Depois da Reunião {#before-after-meeting-quick-actions}
 
-#### Show Meeting Quick Actions {#enable-meeting-quick-actions}
+#### Mostrar as Ações Rápidas da Reunião {#enable-meeting-quick-actions}
 
 <!-- **Setting**: `enableMeetingQuickActions` -->
 
-Show a before-meeting panel and an after-meeting panel with useful controls (background music, recording) and a customizable checklist for each.
+Mostrar um painel antes da reunião e um painel depois da reunião, com controlos úteis (música de fundo, gravação) e uma lista de verificação personalizável para cada um.
 
 **Predefinição**: `true`
 
-The checklist categories and tasks for both the before-meeting and after-meeting panels are managed from this same settings section: add, rename, reorder, or delete categories and tasks as needed for your congregation.
+As categorias e as tarefas da lista de verificação dos painéis de antes e de depois da reunião são geridas nesta mesma secção das definições: adicione, mude o nome, reordene ou elimine categorias e tarefas, conforme as necessidades da sua congregação.
 
-## Advanced {#advanced-settings}
+## Avançado {#advanced-settings}
 
-### Profile Settings Transfer {#profile-settings-transfer}
+### Transferência das Definições do Perfil {#profile-settings-transfer}
 
-Export the current profile's settings to a JSON file or import a previously exported profile settings file. A importação substitui as definições do perfil atual.
+Exportar as definições do perfil atual para um ficheiro JSON ou importar um ficheiro de definições de perfil exportado anteriormente. A importação substitui as definições do perfil atual.
 
-### Danger Zone {#danger-zone}
+### Zona de Perigo {#danger-zone}
 
 :::warning Aviso
 
-These settings should only be changed if you understand their implications.
+Estas definições só devem ser alteradas se compreender as suas consequências.
 
 :::
 
-#### Base URL {#base-url}
+#### Endereço do Site {#base-url}
 
 <!-- **Setting**: `baseUrl` -->
 
-Base domain used to download publications and media.
+Domínio base utilizado para descarregar as publicações e a multimédia.
 
-**Default**: `jw.org`
+**Predefinição**: `jw.org`
 
-#### Disable Hardware Acceleration {#disable-hardware-acceleration}
+#### Desativar a Aceleração de Hardware {#disable-hardware-acceleration}
 
 <!-- **Setting**: `disableHardwareAcceleration` -->
 
-Disable hardware acceleration after restarting M³. This may help with graphical glitches or crashes on some systems, but is not otherwise recommended.
+Desativar a aceleração de hardware depois de reiniciar o M³. Pode ajudar com falhas gráficas ou bloqueios em alguns sistemas, mas, de resto, não é recomendado.
 
 **Predefinição**: `false`
 
-#### Suppress Hardware Acceleration Reminder {#suppress-hardware-acceleration-reminder}
+#### Ocultar o Lembrete de Aceleração de Hardware {#suppress-hardware-acceleration-reminder}
 
 <!-- **Setting**: `suppressHardwareAccelerationReminder` -->
 
-Hide the reminder to re-enable hardware acceleration after it has been manually disabled.
+Ocultar o lembrete para voltar a ativar a aceleração de hardware depois de esta ter sido desativada manualmente.
 
 **Predefinição**: `false`
 
-#### Disable Media Fetching {#disable-media-fetching}
+#### Desativar o Download de Multimédia {#disable-media-fetching}
 
 <!-- **Setting**: `disableMediaFetching` -->
 
-Completely disable automatic media downloads. Use this only for profiles that will be used for special events or other custom setups.
+Desativar completamente os downloads automáticos de multimédia. Utilize esta opção apenas em perfis que vão ser usados para eventos especiais ou outras configurações personalizadas.
 
 **Predefinição**: `false`
 
-## Tips for Optimal Configuration {#configuration-tips}
+## Sugestões para uma Configuração Ideal {#configuration-tips}
 
-### For New Users {#new-users}
+### Para Novos Utilizadores {#new-users}
 
-1. Start with the setup wizard to configure basic settings
-2. Turn on "Enable media playback" to access presentation features
-3. Configure your meeting schedule accurately
-4. Set up OBS integration if you use hybrid meetings
+1. Comece pelo assistente de configuração para configurar as definições básicas
+2. Ative "Ativar reprodução de multimédia" para aceder às funcionalidades de apresentação
+3. Configure corretamente o programa das reuniões
+4. Configure a integração com o OBS se tiver reuniões híbridas
 
-### For Advanced Users {#advanced-users}
+### Para Utilizadores Avançados {#advanced-users}
 
-1. Use a shared folder to add media from cloud storage, such as Dropbox or OneDrive
-2. Enable media auto-export for backup purposes
-3. Configure keyboard shortcuts for efficient operation
-4. Configure Zoom integration for automatic screen sharing
+1. Use uma pasta partilhada para adicionar multimédia do armazenamento na nuvem, como o Dropbox ou o OneDrive
+2. Ative a exportação automática de multimédia para ter uma cópia de segurança
+3. Configure atalhos de teclado para trabalhar de forma eficiente
+4. Configure a integração com o Zoom para a partilha de ecrã automática
 
-### Performance Optimization {#performance-optimization}
+### Otimização do Desempenho {#performance-optimization}
 
-1. Cache songbook video files for better performance
-2. Use appropriate maximum resolution for your needs
-3. Configure cache auto-clear to manage disk space
-4. Consider metered connection setting if on limited bandwidth
+1. Armazene em cache os ficheiros de vídeo dos cânticos para um melhor desempenho
+2. Use a resolução máxima adequada às suas necessidades
+3. Configure a limpeza automática da cache para gerir o espaço no disco
+4. Pondere usar a definição de ligação de dados limitada se tiver pouca largura de banda
 
-### Troubleshooting {#settings-guide-troubleshooting}
+### Resolução de Problemas {#settings-guide-troubleshooting}
 
-- If media isn't downloading, check your meeting schedule settings
-- If OBS integration isn't working, verify port and password settings
-- If performance is slow, try enabling extra cache or reducing resolution
-- If you're having language issues, check both interface and media language settings
-- If Zoom participants can't hear media audio, configure Zoom's Original Audio settings or use "Share Computer Sound"
-- **Tip**: Consider using Zoom integration instead of OBS Studio for simpler audio handling
+- Se a multimédia não estiver a ser descarregada, verifique as definições do programa das reuniões
+- Se a integração com o OBS não estiver a funcionar, verifique as definições da porta e da palavra-passe
+- Se o desempenho estiver lento, experimente ativar a cache extra ou reduzir a resolução
+- Se tiver problemas com as línguas, verifique as definições da língua da interface e da língua da multimédia
+- Se os participantes do Zoom não ouvirem o áudio da multimédia, configure as definições Original Audio do Zoom ou use "Share Computer Sound"
+- **Dica**: Pondere usar a integração com o Zoom em vez do OBS Studio, para um tratamento do áudio mais simples
