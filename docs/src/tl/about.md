@@ -2,108 +2,108 @@
 
 ![M³ banner](./../assets/m3-banner.png)
 
-## What is this app? {#what-is-this-app}
+## Ano ang app na ito? {#what-is-this-app}
 
-**Meeting Media Manager**, or **M³** for short, is a comprehensive cross-platform application for Windows, macOS and Linux that automatically downloads, organizes, and presents pictures and videos for congregation meetings of Jehovah's Witnesses. It supports any language available on the official website of Jehovah's Witnesses and provides powerful tools for managing media during both hybrid and in-person meetings.
+Ang **Meeting Media Manager**, o **M³** sa madaling sabi, ay isang kumpletong cross-platform na application para sa Windows, macOS, at Linux na awtomatikong nagda-download, nag-oorganisa, at nagpapakita ng mga larawan at video para sa mga pulong ng kongregasyon ng mga Saksi ni Jehova. Sinusuportahan nito ang anumang wikang available sa opisyal na website ng mga Saksi ni Jehova, at may mahuhusay itong tool para sa pag-manage ng media sa mga hybrid at in-person na pulong.
 
-M³ features support for managing regular and custom meeting media, multiple congregations and/or groups using the same computer account, and advanced presentation capabilities that make media sharing effortless.
+Kaya ng M³ na i-manage ang regular at custom na media para sa pulong, ang maraming kongregasyon at/o grupo na gumagamit ng iisang computer account, at may mga advanced na feature ito sa pagpapakita na nagpapadali sa pag-share ng media.
 
-:::info Note
+:::info Paalala
 
-This app used to be known as JWMMF (JW Meeting Media Fetcher), but was renamed to Meeting Media Manager in May 2022.
+Dating kilala ang app na ito bilang JWMMF (JW Meeting Media Fetcher), pero pinalitan ang pangalan nito ng Meeting Media Manager noong Mayo 2022.
 
 :::
 
-## Why choose M³? {#why-choose-m3}
+## Bakit M³ ang pipiliin mo? {#why-choose-m3}
 
-M³ is the ultimate tool for managing meeting media, offering a seamless, reliable, and feature-rich experience across platforms. It's designed specifically for the needs of congregation meetings and provides everything needed for effective media presentation.
+Ang M³ ang pinakamahusay na tool para sa pag-manage ng media sa pulong, at maayos, maaasahan, at puno ng feature ang paggamit nito sa iba’t ibang platform. Ginawa ito para mismo sa mga pangangailangan ng mga pulong ng kongregasyon, at nandito na ang lahat ng kailangan mo para maging epektibo ang pagpapakita ng media.
 
-### Mga susing pakinabang {#key-benefits}
+### Mga pangunahing pakinabang {#key-benefits}
 
-- **Effortless media presentation**: Presenting media at its finest — just open M³ and everything works. No complex setup or extra steps required.
+- **Napakadaling pagpapakita ng media**: Pagpapakita ng media sa pinakamahusay na paraan — buksan lang ang M³ at gagana na ang lahat. Walang komplikadong setup o dagdag na hakbang.
 
-- **Tulong sa maraming kongregasyon**: Madaling i-manage ang settings para sa maraming kongregasyon o grupo sa iisang application.
+- **Suporta sa maraming kongregasyon**: Madaling i-manage ang mga setting ng maraming kongregasyon o grupo sa iisang application.
 
-- **Advanced features**: Easily add extra media, import custom content, and automatically share what goes on at the Kingdom Hall with participants on Zoom.
+- **Mga advanced na feature**: Madaling magdagdag ng iba pang media, mag-import ng custom na content, at awtomatikong i-share sa mga nasa Zoom ang nangyayari sa Kingdom Hall.
 
-- **Pinahusay na performance sa iba’t ibang platform**: Masiyahan sa maayos at maaasahang paggamit sa Windows, macOS, at Linux — kahit sa mas lumang system o mga computer na may limitadong resources.
+- **Pinahusay na performance sa iba’t ibang platform**: Masiyahan sa maayos at mabilis na paggamit sa Windows, macOS, at Linux — kahit sa mas lumang system o mga computer na may limitadong resources.
 
-- **Reliable and stable**: Built to perform when you need it most. Encounter a bug? Report it, and it will be addressed promptly.
+- **Maaasahan at matatag**: Ginawa para gumana kapag pinakakailangan mo ito. May nakitang bug? I-report ito, at aasikasuhin ito agad.
 
-- **Advanced presentation tools**: Advanced media controls, zoom/pan capabilities, custom timing, and seamless Zoom and OBS Studio integration.
+- **Mga advanced na tool sa pagpapakita**: Mga advanced na kontrol sa media, zoom at pan, custom na timing, at maayos na integration sa Zoom at OBS Studio.
 
-## What can M³ do? {#what-can-m3-do}
+## Ano ang kayang gawin ng M³? {#what-can-m3-do}
 
-M³ is a comprehensive media management solution that allows you to easily and automatically download, synchronize, share, and present all meeting media. Here's what makes M³ powerful:
+Ang M³ ay isang kumpletong solusyon sa pag-manage ng media kung saan madali at awtomatiko mong mada-download, masi-sync, maise-share, at maipapakita ang lahat ng media para sa pulong. Ito ang mga dahilan kung bakit mahusay ang M³:
 
-### Core Media Management {#core-media-management}
+### Pangunahing Pag-manage ng Media {#core-media-management}
 
-- **Automatic media downloads**: Automatically fetches and downloads all media needed for upcoming meetings
-- **Multi-language support**: Download media in any of hundreds of available languages
-- **Smart caching**: Intelligent caching system that keeps media organized and up-to-date
-- **Media organization**: Automatically organizes media by date and meeting section
+- **Awtomatikong pag-download ng media**: Awtomatikong hinahanap at dina-download ang lahat ng media na kailangan sa mga susunod na pulong
+- **Suporta sa maraming wika**: Mag-download ng media sa alinman sa daan-daang available na wika
+- **Matalinong pag-cache**: Matalinong cache system na nagpapanatiling organisado at updated ng media
+- **Pag-organisa ng media**: Awtomatikong inaayos ang media ayon sa petsa at seksiyon ng pulong
 
-### Media Presentation Features {#about-presentation-features}
+### Mga Feature sa Pagpapakita ng Media {#about-presentation-features}
 
-For **hybrid** or **in-person** congregation meetings, the integrated media presentation mode includes:
+Para sa mga **hybrid** o **in-person** na pulong ng kongregasyon, kasama sa built-in na mode para sa pagpapakita ng media ang:
 
-- **Advanced media controls**: Media thumbnails with zoom and pan capabilities
-- **Custom timing**: Set custom start and end times for media playback
-- **Playback controls**: Easy-to-use pause/play/stop buttons with keyboard shortcuts
-- **Live preview and speed control**: Preview the audience display and optionally adjust audio or video playback speed
-- **Multi-monitor support**: Automatic external monitor detection and management
-- **Clean presentation**: Distraction-free media presentation interface
+- **Mga advanced na kontrol sa media**: Mga thumbnail ng media na puwedeng i-zoom at i-pan
+- **Custom na timing**: Itakda ang custom na oras ng simula at katapusan ng pag-play ng media
+- **Mga kontrol sa playback**: Madaling gamiting mga button para sa pause/play/stop, na may mga keyboard shortcut
+- **Live preview at kontrol sa bilis**: I-preview ang nakikita ng mga tagapakinig, at kung gusto mo, i-adjust ang bilis ng playback ng audio o video
+- **Suporta sa maraming monitor**: Awtomatikong pag-detect at pag-manage ng mga external monitor
+- **Malinis na pagpapakita**: Interface sa pagpapakita ng media na walang nakakagambala
 
 ### Background Music {#about-background-music}
 
-- **Intelligent playback**: Background music that automatically stops before meetings start
-- **One-click restart**: Resume background music with a single click after meetings
-- **Volume control**: Adjustable background music volume with fade-out capabilities
+- **Matalinong pag-play**: Background music na awtomatikong humihinto bago magsimula ang mga pulong
+- **I-restart sa isang click**: Ituloy ang background music sa isang click lang pagkatapos ng mga pulong
+- **Kontrol sa volume**: Puwedeng i-adjust ang volume ng background music, at puwede itong i-fade out
 
-### Zoom Integration {#about-zoom-integration}
+### Integration sa Zoom {#about-zoom-integration}
 
-- **Automatic screen sharing**: Start and stop Zoom screen sharing automatically when you play or stop media
+- **Awtomatikong pag-share ng screen**: Awtomatikong simulan at ihinto ang screen sharing sa Zoom kapag nag-play o nag-stop ka ng media
 
-### OBS Studio Integration {#about-obs-integration}
+### Integration sa OBS Studio {#about-obs-integration}
 
-- **Automatic scene switching**: Seamless integration with OBS Studio for hybrid meetings
-- **Scene management**: Automatic switching between camera, media, and other scenes
-- **Recording controls**: Start and stop OBS recordings from M³ when enabled
+- **Awtomatikong pagpapalit ng scene**: Maayos na integration sa OBS Studio para sa mga hybrid na pulong
+- **Pag-manage ng mga scene**: Awtomatikong paglipat sa camera, media, at iba pang scene
+- **Mga kontrol sa pagre-record**: Simulan at ihinto ang mga recording ng OBS mula sa M³ kapag naka-enable
 
-### Media Import and Management {#about-media-import}
+### Pag-import at Pag-manage ng Media {#about-media-import}
 
-- **JWPUB files**: Import and manage JWPUB files with ease
-- **JWLPLAYLIST files**: Support for JW Library playlist files
-- **Custom media**: Import custom videos, pictures, audio files, and PDF files
-- **Bible media**: Import Study Bible media, sign-language Bible media, and audio recordings of the New World Translation
-- **Public talks**: Always have public talk media overview ready to use with the S-34 importer
+- **Mga JWPUB file**: Madaling mag-import at mag-manage ng mga JWPUB file
+- **Mga JWLPLAYLIST file**: Suporta sa mga playlist file ng JW Library
+- **Custom na media**: Mag-import ng sarili mong mga video, larawan, audio file, at PDF file
+- **Media ng Bibliya**: Mag-import ng media ng Bibliya Para sa Pag-aaral, media ng Bibliya sa sign language, at mga audio rekording ng Bagong Sanlibutang Salin
+- **Mga pahayag pangmadla**: Laging handa ang overview ng media para sa pahayag pangmadla gamit ang S-34 importer
 
-### Advanced Features {#about-advanced-features}
+### Mga Advanced na Feature {#about-advanced-features}
 
-- **Shared folder**: Automatically add media to meetings from a folder kept in sync by Dropbox, OneDrive, iCloud Drive or Google Drive
-- **Media export**: Automatically export media to folders, organized by date
-- **Website presentation**: Present the official website on external monitors
-- **Meeting timer**: Optional timer window for timing meeting parts
-- **Meeting recording helpers**: Control OBS recording or an external recording application
-- **Keyboard shortcuts**: Customizable keyboard shortcuts for many functions
-- **Multiple profiles**: Manage different congregations or groups with separate profiles, including profile settings import and export
+- **Naka-share na folder**: Awtomatikong magdagdag ng media sa mga pulong mula sa isang folder na naka-sync sa Dropbox, OneDrive, iCloud Drive, o Google Drive
+- **Pag-export ng media**: Awtomatikong i-export ang media sa mga folder, na nakaayos ayon sa petsa
+- **Pagpapakita ng website**: Ipakita ang opisyal na website sa mga external monitor
+- **Timer ng pulong**: Optional na timer window para orasan ang mga bahagi ng pulong
+- **Mga tulong sa pagre-record ng pulong**: Kontrolin ang pagre-record sa OBS o ang ibang recording application
+- **Mga keyboard shortcut**: Mga keyboard shortcut na puwedeng i-customize para sa maraming function
+- **Maraming profile**: I-manage ang iba’t ibang kongregasyon o grupo gamit ang magkakahiwalay na profile, kasama ang pag-import at pag-export ng mga setting ng profile
 
-## Does M³ work in my language? {#does-m3-work-in-my-language}
+## Gumagana ba ang M³ sa wika ko? {#does-m3-work-in-my-language}
 
-**Yes!** M³ provides comprehensive multi-language support:
+**Oo!** Kumpleto ang suporta ng M³ sa maraming wika:
 
-Media for meetings of Jehovah's Witnesses can be automatically downloaded in any of the hundreds of languages available on the official website of Jehovah's Witnesses. The list of available languages is dynamically updated; all you need to do is select which one you need during setup.
+Puwedeng awtomatikong i-download ang media para sa mga pulong ng mga Saksi ni Jehova sa alinman sa daan-daang wikang available sa opisyal na website ng mga Saksi ni Jehova. Awtomatikong ina-update ang listahan ng mga available na wika; piliin mo lang ang wikang kailangan mo habang nagse-set up.
 
-### Interface Languages {#interface-languages}
+### Mga Wika ng Interface {#interface-languages}
 
-M³ itself has been translated into many languages by volunteers. You can configure the language you would like to be displayed in M³'s interface, independent of the language used for media downloads. This means you can use M³ in your preferred language while downloading media in any other supported language.
+Isinalin ng mga boluntaryo ang M³ mismo sa maraming wika. Puwede mong piliin ang wikang gusto mong makita sa interface ng M³, hiwalay sa wikang ginagamit sa pag-download ng media. Ibig sabihin, puwede mong gamitin ang M³ sa wikang gusto mo habang nagda-download ng media sa ibang sinusuportahang wika.
 
-For details about fallback languages and subtitles, see the [FAQ](faq#language-support).
+Para sa detalye tungkol sa mga fallback na wika at subtitle, tingnan ang [FAQ](faq#language-support).
 
-## System Requirements {#system-requirements}
+## Mga Kailangan ng System {#system-requirements}
 
-For supported operating systems and requirements, see the answers in the [FAQ](faq#technical-questions).
+Para sa mga sinusuportahang operating system at mga kailangan ng system, tingnan ang mga sagot sa [FAQ](faq#technical-questions).
 
-**Give M³ a try today and see for yourself what it can do! Presenting media at congregation meetings has never been easier.**
+**Subukan na ang M³ ngayon at tingnan mo mismo ang kaya nitong gawin! Hindi pa naging ganito kadali ang pagpapakita ng media sa mga pulong ng kongregasyon.**
 
 ![M³ preview](./../assets/m3-preview.png)

@@ -6,7 +6,7 @@
 
 **No.** The app behaves similarly to JW Library. It downloads publications, media and other content directly from the official website of Jehovah's Witnesses and its content delivery network. The app automatically determines what needs to be downloaded and when previously-downloaded content is no longer up-to-date and should be re-downloaded.
 
-:::info Note
+:::info Paalala
 
 Available sa lahat ang source code ng app upang masuri kung ano ang nasa likod nito.
 
@@ -30,7 +30,7 @@ M³ supports Windows, macOS, and Linux:
 
 ### :globe_with_meridians: Does M³ work in my language? {#language-support}
 
-**Yes!** M³ provides comprehensive multi-language support:
+**Oo!** Kumpleto ang suporta ng M³ sa maraming wika:
 
 - **Media**: Download media in any of hundreds of languages available on the official website of Jehovah's Witnesses
 - **App Interface**: Use M³'s interface in many different languages
