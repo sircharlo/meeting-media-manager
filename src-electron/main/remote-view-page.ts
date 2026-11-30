@@ -432,7 +432,7 @@ export const PAGE_JS = String.raw`(function () {
     return (data && (data.timerCountdownTargetSeconds || data.timerPartTargetSeconds)) || 0;
   }
   function ringColor(overtime, remaining, total) {
-    if (overtime) return (data && data.timerOvertimeTextColor) || '#ff453a';
+    if (overtime) return '#ff453a';
     if (total > 0 && remaining > 0 && remaining <= 60) return '#ffd60a';
     return '#2ee6d6';
   }
@@ -665,8 +665,7 @@ export const PAGE_JS = String.raw`(function () {
     var remaining = target - ((data && data.timerElapsedSeconds) || 0);
     var ringTotal = running ? target : (data && data.countdownMinutes ? data.countdownMinutes * 60 : 0);
     var ringRemaining = running ? remaining : (countdown || 0);
-    // Beside media, overtime turns the timer's card red, not the whole screen.
-    var useOvertime = overtime && data.timerOvertimeIndicator && !hasMedia;
+    // The screen stays black (see body), whatever the timer window's colors.
     var classes = 'display' + (focus ? ' focus' : '') + (active ? ' is-active' : '') + (showHands ? ' has-hands' : '');
     if (hasMedia) {
       classes += ' has-media';
@@ -678,8 +677,6 @@ export const PAGE_JS = String.raw`(function () {
     }
 
     setClass(el.display, classes);
-    el.display.style.backgroundColor = (useOvertime ? data.timerOvertimeBackgroundColor : data && data.timerBackgroundColor) || '#000';
-    el.display.style.color = (useOvertime ? data.timerOvertimeTextColor : data && data.timerTextColor) || '#fff';
     el.display.style.setProperty('--ring', ringColor(overtime, ringRemaining, ringTotal));
 
     el.clock.hidden = !(focus && (active || hasMedia));

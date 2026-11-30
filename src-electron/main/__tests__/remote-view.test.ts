@@ -581,6 +581,20 @@ describe('remote view', () => {
     expect(js).toContain("el.time.style.setProperty('--chars'");
   });
 
+  it("stays black whatever the timer window's colors", async () => {
+    const { startRemoteView } = await import('../remote-view');
+    const port = await freePort();
+    await startRemoteView(port);
+
+    const css = (await get(port, '/app.css')).body;
+    expect(css).toMatch(/body \{ background: #000; color: #fff;/);
+    const js = (await get(port, '/app.js')).body;
+    expect(js).not.toMatch(
+      /timer(Overtime)?(Background|Text)Color|timerOvertimeIndicator/,
+    );
+    expect(js).not.toContain('style.backgroundColor');
+  });
+
   it('reports a port already in use', async () => {
     const { startRemoteView } = await import('../remote-view');
     const port = await freePort();
