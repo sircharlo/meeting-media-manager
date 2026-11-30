@@ -8,273 +8,273 @@ Para a lista completa de alterações entre versões, consulte o ficheiro CHANGE
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **Zoom on the TV**: Before each meeting, M³ now asks whether any of the day's parts will be presented by someone on Zoom (at the weekend meeting, whether the speaker will be on Zoom). If so, it helps you get the Zoom window ready on the TV, so everyone in the hall can see them when it's time for their part: it hides the media display for a moment so you can check that the Zoom window is on the TV and fills the whole screen, says how to make it full screen if it doesn't, shows the media display again on top of the Zoom window, points out the buttons that hide and show it when it's time to show the Zoom window, then tells you when everything's ready. With the Zoom Meeting Manager turned on, M³ also moves Zoom's second window to the TV and makes it full screen itself. To stop the question, choose **Don't ask me again**, or turn off **Help set up Zoom for remote participants** in Settings, under Congregation Meetings.
-- ✨ **Song Check Before the Meeting**: On a meeting day, M³ now checks the day's songs once its media are in, and again whenever they change, until the meeting starts. If a song is in the meeting more than once, if the weekend meeting has no song for the public talk yet, or if, during the circuit overseer's visit, the song after his talk hasn't been added yet, it says so on a screen over the whole window. From there, **Show me** goes to the song, **It's on purpose** and **There's no public talk this week** stop it from asking about that for the day, and **Add the song** opens the song picker for that part of the meeting. The screen stays until you answer it, even if the meeting starts. After **Later**, it asks once more 5 minutes before the meeting if something still isn't fixed. Adding a song that's already in the meeting now asks first, and the warning about songs that appear more than once now also shows for the midweek meeting.
-- ✨ **Counsel Timer**: A new setting, **Time counsel separately**, times the minute of counsel after the Bible reading and each Apply Yourself to the Field Ministry part as a part of its own, listed under the part it follows. **Next part** goes from the student's part to the counsel, then on to the next part, so the chairman can see how much of the minute is left, while the student's own time is still recorded for the timing report, where the counsel gets a line of its own. The meeting's schedule, planned start times and ahead/behind indicator stay the same. It's off by default, under Meeting Timer in Settings.
+- ✨ **Zoom na Televisão**: Antes de cada reunião, o M³ passa a perguntar se alguma das partes do dia vai ser apresentada por alguém no Zoom (na reunião de fim de semana, se o orador vai estar no Zoom). Se for o caso, ajuda-o a preparar a janela do Zoom na televisão, para que todos no salão possam ver quem estiver no Zoom quando chegar a altura da sua parte: oculta a janela de multimédia por um momento para que possa verificar se a janela do Zoom está na televisão e ocupa o ecrã todo, explica como a colocar em ecrã inteiro se não ocupar, volta a mostrar a janela de multimédia por cima da janela do Zoom, indica os botões que ocultam e mostram a janela de multimédia quando chegar a altura de mostrar a janela do Zoom e, por fim, avisa-o quando estiver tudo pronto. Com o Gestor de Reuniões do Zoom ativado, o M³ também move a segunda janela do Zoom para a televisão e coloca-a ele próprio em ecrã inteiro. Para deixar de ver a pergunta, escolha **Não voltar a perguntar** ou desative **Ajudar a configurar o Zoom para os participantes remotos** nas Definições, em Reuniões da Congregação.
+- ✨ **Verificação dos Cânticos Antes da Reunião**: Num dia de reunião, o M³ passa a verificar os cânticos do dia assim que a multimédia estiver carregada, e de novo sempre que mudarem, até a reunião começar. Se um cântico aparecer mais do que uma vez na reunião, se a reunião de fim de semana ainda não tiver um cântico para o discurso público ou se, durante a visita do superintendente de circuito, o cântico depois do discurso dele ainda não tiver sido adicionado, avisa-o num ecrã que cobre a janela inteira. A partir daí, **Mostrar** leva ao cântico, **É propositado** e **Não há discurso público esta semana** fazem com que deixe de perguntar sobre isso nesse dia, e **Adicionar o cântico** abre o seletor de cânticos para essa parte da reunião. O ecrã mantém-se até responder, mesmo que a reunião comece. Depois de **Mais tarde**, volta a perguntar uma vez 5 minutos antes da reunião, se ainda houver algo por corrigir. Ao adicionar um cântico que já está na reunião, passa a ser pedida confirmação primeiro, e o aviso sobre cânticos que aparecem mais do que uma vez passa também a ser mostrado na reunião de semana.
+- ✨ **Temporizador do Conselho**: Uma nova definição, **Cronometrar o conselho separadamente**, cronometra como uma parte separada o minuto de conselho depois da Leitura da Bíblia e de cada parte da secção Empenhe-se no Ministério, e mostra-o por baixo da parte que o antecede. **Parte seguinte** passa da parte do estudante para o conselho e depois para a parte seguinte, para que o presidente veja quanto resta do minuto, enquanto o tempo do próprio estudante continua a ser registado para o relatório de tempos, onde o conselho tem uma linha própria. O programa da reunião, as horas de início previstas e o indicador de reunião adiantada/atrasada mantêm-se iguais. Está desativada por defeito, em Temporizador da Reunião, nas Definições.
 
 ## v26.11.5
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **Circuit Overseer's Visit and Memorial Week**: During the circuit overseer's visit and the week of the Memorial, a label next to the date at the top of the window says so. Point at it to see what's different on the selected day, such as the midweek meeting moving to Tuesday, the media M³ hides then, or the meeting the Memorial replaces. On the usual midweek day of the visit, or the meeting day the Memorial replaces, the empty page now explains why there's no meeting, with a button that goes to Tuesday or to the Memorial. In the calendar, that week's meeting days take the week's color, and the week is named under its dates.
-- ✨ **Linux on ARM**: M³ now also comes for Linux computers with a 64-bit ARM processor (arm64), such as a Raspberry Pi 4 or 5 with its 64-bit system, or a laptop with a Snapdragon processor running Linux: as an AppImage, which updates itself like the x86_64 one, and in the Snap Store. It's new, so please report anything that doesn't work on yours.
+- ✨ **Visita do Superintendente de Circuito e Semana do Memorial**: Durante a visita do superintendente de circuito e a semana do Memorial, uma etiqueta ao lado da data, no topo da janela, indica-o. Passe o rato sobre ela para ver o que muda no dia selecionado, como a passagem da reunião de semana para terça-feira, a multimédia que o M³ oculta nessa altura ou a reunião que o Memorial substitui. No dia habitual da reunião de semana durante a visita, ou no dia de reunião que o Memorial substitui, a página vazia passa a explicar por que razão não há reunião, com um botão que leva à terça-feira ou ao Memorial. No calendário, os dias de reunião dessa semana ficam com a cor da semana, e o nome da semana aparece por baixo das datas.
+- ✨ **Linux em ARM**: O M³ passa também a estar disponível para computadores Linux com processador ARM de 64 bits (arm64), como um Raspberry Pi 4 ou 5 com o respetivo sistema de 64 bits, ou um portátil com processador Snapdragon a executar Linux: como AppImage, que se atualiza sozinho tal como o de x86_64, e na Snap Store. É uma novidade, por isso, por favor, comunique tudo o que não funcionar no seu computador.
 
 ## v26.11.4
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **Move to Another Section**: A media item's menu now has a **Move** submenu with Move up, Move down and the day's other sections, to send the item to another section in one click instead of dragging it there. With several items selected, **Move to section** gathers them all at the end of the section you pick; a section they're all already in isn't offered.
+- ✨ **Mover para Outra Secção**: O menu de um item multimédia passa a ter um submenu **Mover** com Mover para cima, Mover para baixo e as outras secções do dia, para enviar o item para outra secção com um clique, em vez de o arrastar até lá. Com vários itens selecionados, **Mover para a secção** junta-os todos no fim da secção que escolher; uma secção onde todos já estejam não é proposta.
 
 ## v26.11.3
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **Media Your Computer Can't Play**: Some videos play without a picture, or without sound, on some computers: an HEVC video on a graphics card that can't decode it, an old AVI or MPEG-4 video, or a movie with AC-3 or DTS sound. M³ now tells you as soon as it finds one, on the media item and in a notice, and the before-meeting panel reminds you, so you can fix it well before you need it. It also no longer suggests turning off hardware acceleration for such a video, which would only make it worse. Convert makes a copy that plays on any computer, using your graphics card when it can so M³ and your meeting stay smooth. Its progress shows on the media item and in the media sync popup, where you can also cancel it. A file you imported is replaced by its converted copy; a file from your shared folder is left as it is, and M³ plays a converted copy kept on this computer.
+- ✨ **Multimédia que o Seu Computador Não Consegue Reproduzir**: Em alguns computadores, certos vídeos são reproduzidos sem imagem ou sem som: um vídeo HEVC numa placa gráfica que não o consegue descodificar, um vídeo AVI ou MPEG-4 antigo, ou um filme com som AC-3 ou DTS. O M³ passa a avisá-lo assim que encontra um, no item multimédia e num aviso, e o painel antes da reunião lembra-o disso, para que possa resolver o problema bem antes de precisar dele. Também deixa de sugerir que desative a aceleração de hardware para esse tipo de vídeo, o que só pioraria as coisas. A opção Converter cria uma cópia que pode ser reproduzida em qualquer computador e, sempre que possível, usa a sua placa gráfica, para que o M³ e a reunião continuem a decorrer sem problemas. O progresso aparece no item multimédia e na janela pop-up Sincronização de multimédia, onde também pode cancelar a conversão. Um ficheiro que importou é substituído pela cópia convertida; um ficheiro da sua pasta partilhada fica como está, e o M³ reproduz uma cópia convertida guardada neste computador.
 
 ## v26.11.2
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **Settings PIN**: A profile's settings can now be protected with a PIN, so nothing gets changed by accident. Set one under Settings > Advanced. It's also needed to delete the profile. If it's forgotten, someone authorized to change the settings can remove it by following the steps in the user guide.
+- ✨ **PIN das Definições**: As definições de um perfil já podem ser protegidas com um PIN, para que nada seja alterado por engano. Defina um em Definições > Avançado. Também é necessário para eliminar o perfil. Se for esquecido, alguém autorizado a alterar as definições pode removê-lo através dos passos indicados no Guia do utilizador.
 
 ## v26.11.0
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **Timer Remote**: The timer page for the tablet at the lectern has an optional focus layout, turned on in Settings. It shows the time in a large progress ring that turns yellow in the last minute, then red with the amount of overtime (+02:18), and lists the Zoom participants whose hand is raised beside it, in the order they raised them: the first four by name, with a count of the rest. Each new hand flashes "Hand raised" for three seconds, and the list updates as hands go up and down. The current display stays the default.
-- ✨ **Zoom Meeting Manager (beta, Windows)**: Raised hands can now be reported without any control over the participants. With "Only tell me about raised hands" turned on (under the raised-hand helper in Settings), M³ still notices who raises their hand, in its notification and on the timer display for the chairman, but shows no buttons that unmute a participant or lower their hand: those are left to the A/V operator in Zoom itself. Useful where Zoom doesn't show the participant controls M³ needs, or where the operator would rather keep control.
+- ✨ **Temporizador Remoto**: A página do temporizador para o tablet na tribuna tem uma disposição de foco opcional, que se ativa nas Definições. Mostra o tempo num grande anel de progresso que fica amarelo no último minuto e depois vermelho, com o tempo excedido (+02:18), e mostra ao lado os participantes do Zoom com a mão levantada, pela ordem em que a levantaram: os quatro primeiros pelo nome, com uma contagem dos restantes. Cada nova mão faz piscar "Mão levantada" durante três segundos, e a lista é atualizada à medida que as mãos são levantadas e baixadas. A apresentação atual continua a ser a predefinida.
+- ✨ **Gestor de Reuniões do Zoom (beta, Windows)**: As mãos levantadas já podem ser comunicadas sem qualquer controlo sobre os participantes. Com "Só me avisar das mãos levantadas" ativado (no auxiliar de mãos levantadas, nas Definições), o M³ continua a detetar quem levanta a mão, na sua notificação e na janela do temporizador para o presidente, mas não mostra botões para ligar o som de um participante ou baixar-lhe a mão: isso fica a cargo do operador de áudio e vídeo, no próprio Zoom. Útil quando o Zoom não mostra os controlos dos participantes de que o M³ precisa, ou quando o operador prefere manter o controlo.
 
 ## v26.10.2
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **Feature Suggestions**: Now and then, M³ suggests a feature a profile isn't using yet, in a short "Did you know?" window that explains what it does. It shows at most one suggestion each time a profile is opened, never from 15 minutes before a meeting until it ends, and remembers each answer: "Remind me later" moves a suggestion to the back of the line, "No thanks" hides it for good, and "Stop suggesting features" turns them all off for the profile. A "No" in the setup wizard counts too, and the answers can be reset in Settings, under Advanced.
-- ✨ **Zoom Meeting Manager (beta, Windows)**: M³ can now arrange its own window and Zoom's meeting window on your screens. Two new steps in the Zoom setup assistant ask where Zoom's meeting should go. On a map of your screens, you pick Zoom's screen (never the one the media window fills) and whether Zoom has it to itself or shares it with M³. Then, on a drawing of that screen at its real shape, you drag a divider to share it between the two windows; it clicks onto the usual proportions. As soon as the meeting opens, M³ opens Zoom's participants list if you asked it to, then puts both windows in place, and from then on it keeps Zoom there: when Zoom moves or resizes its window by itself (after screen sharing, or as its participants list opens or closes), M³ puts it back, while a window you move yourself stays where you put it until the next meeting. Each time M³ moves Zoom by itself, a notification says so and lets you stop it at once, until M³ restarts or for good. While Zoom shares the media window, which hides Zoom's meeting window, M³ opens Zoom's participants list in its place, so you still see who raises a hand to comment. With Zoom's "Meeting window view" set to "Dual window" ("Use dual monitors" in older versions of Zoom), Zoom's second window goes full screen behind the media window, so hiding the media window shows it. M³ can also snap the two windows side by side with Windows' own snapping, so that dragging the border between them resizes both. An "Arrange windows" button in the Zoom popup puts everything back in place at any time, and the layout can be changed later from Settings, under Zoom Meeting Manager. It is kept per computer, since it depends on its screens.
+- ✨ **Sugestões de Funcionalidades**: De vez em quando, o M³ sugere uma funcionalidade que um perfil ainda não utiliza, numa pequena janela "Sabia que…?" que explica o que essa funcionalidade faz. Mostra no máximo uma sugestão de cada vez que um perfil é aberto, nunca desde 15 minutos antes de uma reunião até ao fim dela, e memoriza cada resposta: "Lembrar-me mais tarde" envia a sugestão para o fim da fila, "Não, obrigado" oculta-a de vez e "Deixar de sugerir funcionalidades" desativa todas as sugestões para o perfil. Um "Não" no assistente de configuração inicial também conta, e as respostas podem ser repostas nas Definições, em Avançado.
+- ✨ **Gestor de Reuniões do Zoom (beta, Windows)**: O M³ já pode organizar a própria janela e a janela da reunião do Zoom nos seus ecrãs. Dois novos passos no assistente de configuração do Zoom perguntam onde deve ficar a reunião do Zoom. Num mapa dos seus ecrãs, escolhe o ecrã do Zoom (nunca aquele que a janela de multimédia ocupa) e se o Zoom o ocupa sozinho ou o partilha com o M³. Depois, num desenho desse ecrã com a sua forma real, arrasta um divisor para o dividir entre as duas janelas; o divisor encaixa nas proporções habituais. Assim que a reunião abre, o M³ abre a lista de participantes do Zoom, se o tiver pedido, coloca depois as duas janelas no lugar e, a partir daí, mantém o Zoom nessa posição: quando o Zoom move ou redimensiona a janela sozinho (depois de uma partilha de ecrã ou quando a lista de participantes abre ou fecha), o M³ volta a pô-lo no lugar, enquanto uma janela que mova manualmente fica onde a colocou até à próxima reunião. Sempre que o M³ move o Zoom por iniciativa própria, uma notificação avisa-o e permite-lhe parar isso de imediato, até o M³ ser reiniciado ou de vez. Enquanto o Zoom partilha a janela de multimédia, o que oculta a janela da reunião do Zoom, o M³ abre a lista de participantes do Zoom no lugar dela, para que continue a ver quem levanta a mão para comentar. Com a opção "Meeting window view" do Zoom definida como "Dual window" ("Use dual monitors" nas versões mais antigas do Zoom), a segunda janela do Zoom fica em ecrã inteiro atrás da janela de multimédia, por isso basta ocultar a janela de multimédia para a ver. O M³ também pode ajustar as duas janelas lado a lado com a função Ajustar do próprio Windows, para que, ao arrastar o limite entre elas, ambas sejam redimensionadas. Um botão "Organizar janelas" na janela pop-up do Zoom volta a pôr tudo no lugar a qualquer momento, e a disposição pode ser alterada mais tarde nas Definições, em Gestor de Reuniões do Zoom. A disposição é guardada para cada computador, pois depende dos respetivos ecrãs.
 
 ## v26.10.1
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **Zoom Meeting Manager (beta, Windows)**: A new integration that operates Zoom for you around each meeting. It can launch your congregation's Zoom meeting when background music starts before the meeting. When the music stops just before the meeting starts, it joins computer audio, unmutes the microphone, turns on the host video, and mutes everyone without letting them unmute. When music plays before or after a meeting, it does the reverse: it leaves computer audio, turns off the host video, and lets everyone unmute again (asking them to do so). It can also share the media window in Zoom automatically while media is being shown, making sure the media window is what gets shared and never anything else on your screen. A new Zoom button in the action island shows whether a Zoom meeting window was found and lets you run these steps manually. A setup assistant, offered when you turn the option on (the initial setup wizard now offers it on Windows instead of the keyboard-shortcut screen sharing) and available anytime from the Zoom button or Settings, checks your Zoom, learns the names of its microphone and camera buttons in your language, and tries every step with you. When M³ starts, it also checks that everything it automates in Zoom works, opening the meeting if needed on meeting days in the hour and a quarter before it starts (only looking, without pressing anything, if others are already in the meeting); if something doesn't, it tells you and pauses its Zoom automations until it's restarted or a new check passes, so nothing goes wrong during the meeting. This check is on by default and can be turned off in Settings. As each of these steps succeeds, the matching reminders in the before- and after-meeting checklists of the meeting quick actions are ticked off for you, marked as done automatically in Zoom. Since it can't be used together with the keyboard-shortcut screen sharing, Settings says so under whichever of the two is unavailable, naming the one to turn off. It works whatever language Zoom is in, and needs nothing installed beyond Zoom itself.
+- ✨ **Gestor de Reuniões do Zoom (beta, Windows)**: Uma nova integração que controla o Zoom por si em cada reunião. Pode abrir a reunião do Zoom da sua congregação quando a música de fundo começa antes da reunião. Quando a música para, pouco antes do início da reunião, liga o áudio do computador, liga o microfone, liga o vídeo do anfitrião e silencia todos, sem lhes permitir ligar o som. Quando há música antes ou depois de uma reunião, faz o contrário: desliga o áudio do computador, desliga o vídeo do anfitrião e volta a permitir que todos liguem o som (e pede-lhes que o façam). Também pode partilhar automaticamente a janela de multimédia no Zoom enquanto é mostrada multimédia, e garante que o que é partilhado é a janela de multimédia e nunca outra coisa do seu ecrã. Um novo botão do Zoom na ilha de ações mostra se foi encontrada uma janela de reunião do Zoom e permite-lhe executar estes passos manualmente. Um assistente de configuração, proposto quando ativa a opção (no Windows, o assistente de configuração inicial passa a propô-lo em vez da partilha de ecrã por atalho de teclado) e disponível a qualquer momento através do botão do Zoom ou das Definições, verifica o seu Zoom, identifica os nomes dos botões do microfone e da câmara na sua língua e testa cada passo consigo. Quando o M³ é iniciado, também verifica se tudo o que automatiza no Zoom funciona e, se necessário, abre a reunião nos dias de reunião, na hora e quinze minutos que antecedem o início (se já houver outras pessoas na reunião, limita-se a observar, sem premir nada); se algo não funcionar, avisa-o e põe em pausa as automatizações do Zoom até ser reiniciado ou até uma nova verificação ser bem-sucedida, para que nada corra mal durante a reunião. Esta verificação está ativada por defeito e pode ser desativada nas Definições. À medida que cada um destes passos é bem-sucedido, os lembretes correspondentes nas listas de verificação antes e depois da reunião das ações rápidas da reunião são marcados sem que tenha de o fazer, com a indicação de que foram feitos automaticamente no Zoom. Como não pode ser usado em conjunto com a partilha de ecrã por atalho de teclado, as Definições indicam-no na opção que estiver indisponível, com o nome da que deve ser desativada. Funciona seja qual for a língua do Zoom e não precisa de nada instalado além do próprio Zoom.
 
-- ✨ **Meeting Timer**: Custom parts can now be added on meeting days too, for Governing Body updates, special programs and anything else that isn't on the regular schedule. Each is timed like any other part, and its name and length can be changed from the timer popup or from the parts list.
+- ✨ **Temporizador da Reunião**: Agora também é possível adicionar partes personalizadas nos dias de reunião, para atualizações do Corpo Governante, programas especiais e tudo o que não faça parte do programa habitual. Cada uma é cronometrada como qualquer outra parte, e o nome e a duração podem ser alterados na janela pop-up do temporizador ou na lista de partes.
 
-- ✨ **Meeting Timer**: Quicker access to the timer. Hovering the timer button on the action island now shows the part being timed with Start, Pause, Stop and Next part buttons, without opening the popup (a setting, on by default). A new setting also keeps the whole parts list and the timer controls in a panel docked on the right side of the main window, always in view.
+- ✨ **Temporizador da Reunião**: Acesso mais rápido ao temporizador. Ao passar o rato sobre o botão do temporizador na ilha de ações, passa a ser mostrada a parte que está a ser cronometrada, com os botões Iniciar, Pausar, Parar e Parte seguinte, sem abrir a janela pop-up (uma definição, ativada por defeito). Uma nova definição também mantém a lista completa de partes e os controlos do temporizador num painel fixo do lado direito da janela principal, sempre à vista.
 
-- ✨ **Meeting Timer**: A new "Analog clock with time arc" countdown display shows the time left for a part as a wedge on an analog clock face, from the minute hand to the planned end, so one glance shows both the time of day and what's left. Overtime shows as a red wedge. It also works for the pre-meeting countdown and in count-up mode.
+- ✨ **Temporizador da Reunião**: Uma nova apresentação da contagem decrescente, "Relógio analógico com arco de tempo", mostra o tempo restante de uma parte como um setor no mostrador de um relógio analógico, do ponteiro dos minutos até ao fim previsto, para que, com um só olhar, veja a hora atual e o tempo que falta. O tempo excedido aparece como um setor vermelho. Também funciona na contagem decrescente antes da reunião e no modo de contagem crescente.
 
-- ✨ **Meeting Timer**: The pre-meeting countdown is now labelled "Meeting starts in", and the timer display shows the name of the part being timed, so "4:59" can no longer be mistaken for the time of day.
+- ✨ **Temporizador da Reunião**: A contagem decrescente antes da reunião passa a ter o rótulo "A reunião começa daqui a", e a janela do temporizador mostra o nome da parte que está a ser cronometrada, para que "4:59" já não possa ser confundido com a hora atual.
 
-- ✨ **Meeting Timer**: Each day's recorded timings can be cleared in one go, after a confirmation, from the timer popup or the docked panel.
+- ✨ **Temporizador da Reunião**: Os tempos registados de cada dia podem ser apagados de uma só vez, após uma confirmação, na janela pop-up do temporizador ou no painel fixo.
 
-- ✨ **Zoom Meeting Manager (beta, Windows)**: A new raised-hand helper. During a meeting, M³ watches Zoom's participants list for raised hands. When someone raises their hand, a notification in M³ lets the operator unmute that participant with one click, and, once they're done speaking, mute them again and lower their hand with another; the Zoom button on the action island lists the raised hands with the same buttons. Every action goes to that participant's own row in Zoom, by their exact name, and M³ touches no one when two participants share a name. If the meeting timer is enabled, a large hand with the participant's name also appears on the timer display for the chairman, and can be switched on by hand from the timer or Zoom popups. M³ learns how Zoom marks raised hands in your language with a single button (it raises and lowers your own hand), offered in the setup assistant as well.
+- ✨ **Gestor de Reuniões do Zoom (beta, Windows)**: Um novo auxiliar de mãos levantadas. During a meeting, M³ watches Zoom's participants list for raised hands. Quando alguém levanta a mão, uma notificação no M³ permite ao operador ligar o som desse participante com um clique e, quando ele terminar de falar, voltar a silenciá-lo e baixar-lhe a mão com outro; o botão do Zoom na ilha de ações mostra as mãos levantadas com os mesmos botões. Cada ação é feita na própria linha desse participante no Zoom, pelo seu nome exato, e o M³ não mexe em ninguém quando dois participantes têm o mesmo nome. Se o temporizador da reunião estiver ativado, aparece também uma mão grande com o nome do participante na janela do temporizador, para o presidente, e esta pode ser mostrada manualmente a partir das janelas pop-up do temporizador ou do Zoom. O M³ identifica como o Zoom assinala as mãos levantadas na sua língua com um único botão (que levanta e baixa a sua própria mão), também proposto no assistente de configuração.
 
-- ✨ **Meeting Timer**: A new, optional timer remote. When turned on, M³ serves a read-only copy of the timer display as a web page on the local network, so a tablet or phone at the lectern can show the speaker the remaining time without it being on the congregation's screen or in a Zoom share. The page follows the timer in real time (parts, pre-meeting countdown, clock, overtime colors, hand alert) and all the controls stay in M³. The addresses to open are shown in the timer popup, with a copy button.
+- ✨ **Temporizador da Reunião**: Um novo temporizador remoto opcional. Quando ativado, o M³ disponibiliza uma cópia só de leitura da janela do temporizador como página web na rede local, para que um tablet ou telemóvel na tribuna mostre ao orador o tempo restante sem que este apareça no ecrã da congregação nem numa partilha do Zoom. A página acompanha o temporizador em tempo real (partes, contagem decrescente antes da reunião, relógio, cores de tempo excedido, alerta de mão levantada) e todos os controlos continuam no M³. Os endereços a abrir são mostrados na janela pop-up do temporizador, com um botão para copiar.
 
-- ✨ **Setup Wizard**: The setup wizard now asks whether you keep files for meetings in a cloud storage app like Dropbox, OneDrive, iCloud Drive or Google Drive. If you do, it helps you choose a shared folder there and shows how it works: M³ creates a folder for each upcoming meeting, named with the meeting's date, and the files put in it are added to that meeting automatically, on every computer that uses the folder.
+- ✨ **Assistente de Configuração Inicial**: O assistente de configuração inicial passa a perguntar se guarda os ficheiros das reuniões numa aplicação de armazenamento na nuvem, como Dropbox, OneDrive, iCloud Drive ou Google Drive. Se for o caso, ajuda-o a escolher aí uma pasta partilhada e mostra como funciona: o M³ cria uma pasta para cada uma das próximas reuniões, com a data da reunião no nome, e os ficheiros colocados nela são adicionados automaticamente a essa reunião, em todos os computadores que usam a pasta.
 
 ## v26.9.0
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **Before/After Meeting Quick Actions**: A new big-button panel assists with the run-up to and immediately after each meeting — a live countdown, one-tap background music start/stop, start/stop recording, and a per-congregation checklist grouped into categories and editable from Settings. The before-meeting panel auto-dismisses once the meeting starts and the checklist is complete (or after a short grace period), and can always be dismissed manually.
+- ✨ **Ações Rápidas Antes/Depois da Reunião**: Um novo painel com botões grandes ajuda nos momentos que antecedem cada reunião e logo a seguir a ela — uma contagem decrescente em tempo real, iniciar/parar a música de fundo com um toque, iniciar/parar a gravação e uma lista de verificação por congregação, agrupada em categorias e editável nas Definições. O painel antes da reunião fecha-se automaticamente quando a reunião começa e a lista de verificação está concluída (ou após um curto período de tolerância), e pode sempre ser fechado manualmente.
 
 ## v26.8.0
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **App-Wide Redesign**: A broad visual and interaction refresh across dialogs, the media list/header, Settings, and the Setup Wizard. The Setup Wizard is now a one-question-per-screen flow with a progress bar. All prompts were replaced with a consistent branded dialog, and PDF page-range selection (for publication and drag-and-drop imports) now uses a thumbnail-grid picker instead of a free-text prompt. Added a new Quick Start Guide tour after the Setup Wizard completes. Also includes refreshed card/header styling with dark-mode-aware shadows and several dark-mode contrast fixes (focused field labels, download-progress percentages).
-- ✨ **Settings Page**: Reworked into a two-pane layout, with a new global Preferences section for auto-update/beta-update toggles moved out of the About dialog (which is now purely informational).
-- ✨ **Add More Media Button**: Added a setting to choose exactly which meeting sections show the "add more media" shortcut button, along with a setting for a compact (icon-only) mode.
-- ✨ **Media List**: Items now show loading skeletons while being added instead of appearing empty, media groups show a hidden-item count in their badge (e.g. "9 items (2 hidden)"), children within a group can be reordered via drag-and-drop, and at very narrow window widths items collapse into compact, tooltip-carrying chips instead of crowding the row.
+- ✨ **Redesenho de Toda a Aplicação**: Uma ampla renovação visual e de interação nas caixas de diálogo, na lista de multimédia e no cabeçalho, nas Definições e no assistente de configuração inicial. O assistente de configuração inicial passa a mostrar uma pergunta por ecrã, com uma barra de progresso. Todos os pedidos ao utilizador foram substituídos por uma caixa de diálogo uniforme, com a identidade visual da aplicação, e a seleção de intervalos de páginas de PDF (nas importações de publicações e por arrastar e largar) passa a usar uma grelha de miniaturas em vez de um campo de texto livre. Adicionada uma nova visita guiada de início rápido depois de concluído o assistente de configuração inicial. Inclui também um novo estilo para cartões e cabeçalhos, com sombras adaptadas ao modo escuro, e várias correções de contraste no modo escuro (rótulos de campos em foco, percentagens do progresso de download).
+- ✨ **Página de Definições**: Reorganizada numa disposição de dois painéis, com uma nova secção Preferências globais para as opções de atualização automática e de atualizações beta, que saíram da caixa de diálogo Sobre esta aplicação (agora apenas informativa).
+- ✨ **Botão Adicionar Mais Multimédia**: Adicionada uma definição para escolher exatamente que secções da reunião mostram o botão de atalho "Adicionar mais multimédia", bem como uma definição para um modo compacto (só com o ícone).
+- ✨ **Lista de Multimédia**: Os itens passam a mostrar marcadores de carregamento enquanto são adicionados, em vez de aparecerem vazios; os grupos de multimédia mostram no seu indicador o número de itens ocultos (por exemplo, "9 itens (ocultos: 2)"); os itens dentro de um grupo podem ser reordenados com arrastar e largar; e, em janelas muito estreitas, os itens recolhem-se em etiquetas compactas com dica, em vez de sobrecarregarem a linha.
 
 ## v26.7.7
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **Media Preview Quality**: Media preview now renders video frames via canvas with high-quality downscaling, fixing jagged/blurry previews (especially on text-heavy content like songs). The preview also auto-disables itself if it has to repeatedly correct playback drift on a single video, with a one-click way to turn it back on.
+- ✨ **Qualidade da Pré-visualização da Multimédia**: A pré-visualização da multimédia passa a renderizar os fotogramas de vídeo através de canvas, com redução de escala de alta qualidade, o que corrige as pré-visualizações serrilhadas ou desfocadas (sobretudo em conteúdos com muito texto, como os cânticos). A pré-visualização também se desativa automaticamente se tiver de corrigir repetidamente o desfasamento da reprodução num mesmo vídeo, com uma forma de a voltar a ativar com um clique.
 
 ## v26.7.6
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **CBS Video Exclusion**: Added a setting to exclude Congregation Bible Study videos from specific publications (defaults to the **Walk Courageously With God** book), with a searchable publication picker.
-- ✨ **Document Page Numbers**: Publication Media and JWPUB import listings now show each document's page number (or numbers when there are multiple pages) after its title. This can help you to quickly find specific media when you know the page number on which it is found.
+- ✨ **Exclusão de Vídeos do Estudo bíblico de congregação**: Adicionada uma definição para excluir os vídeos de determinadas publicações no Estudo bíblico de congregação (por defeito, o livro **Seja Corajoso e Ande com Deus**), com um seletor de publicações que permite pesquisar.
+- ✨ **Números de Página dos Documentos**: As listas de Multimédia de publicações e de importação de JWPUB passam a mostrar o número de página de cada documento (ou os números, quando tem várias páginas) a seguir ao título. Isto pode ajudá-lo a encontrar rapidamente determinada multimédia quando sabe o número da página onde se encontra.
 
 ## v26.7.4
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **Missing Media Recovery**: Media items whose local file went missing (e.g. deleted by the cache auto-clear, or removed manually) now show a disabled play button, a "missing" caption naming the file to look for, and a new "Locate file" action to relink the item to a file on disk.
-- ✨ **Compatibility Warning**: Added a dismissible banner warning users on soon-to-be-unsupported OS/architecture combos (macOS 12 Monterey and Windows 32-bit) to upgrade before future app updates require newer system support.
+- ✨ **Recuperação de Multimédia em Falta**: Os itens multimédia cujo ficheiro local desapareceu (por exemplo, apagado pela limpeza automática da cache ou removido manualmente) passam a mostrar um botão de reprodução desativado, uma legenda "em falta" com o nome do ficheiro a procurar e uma nova ação "Localizar ficheiro" para voltar a associar o item a um ficheiro no disco.
+- ✨ **Aviso de Compatibilidade**: Adicionado um banner, que pode ser fechado, a avisar os utilizadores de combinações de sistema operativo/arquitetura que em breve deixarão de ser suportadas (macOS 12 Monterey e Windows de 32 bits) para que atualizem o sistema antes de as futuras atualizações da aplicação exigirem um sistema mais recente.
 
 ## v26.7.0
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **Linked Audio Playback**: Added support for playing audio from one file together with video from another file. This can be useful for playing video slideshows with accompanying music.
-- ✨ **Watched Media Layouts**: Added persistence for watched media items and section order across watched folders. This ensures that the media list is displayed the same way even when the watched folder is synced across devices.
+- ✨ **Reprodução de Áudio Associado**: Adicionado suporte para reproduzir o áudio de um ficheiro juntamente com o vídeo de outro ficheiro. Isto pode ser útil para reproduzir apresentações de diapositivos em vídeo com música de acompanhamento.
+- ✨ **Disposição da Multimédia da Pasta Partilhada**: Adicionada a memorização da ordem dos itens multimédia e das secções nas pastas partilhadas. Isto garante que a lista de multimédia é apresentada da mesma forma, mesmo quando a pasta partilhada é sincronizada entre dispositivos.
 
 ## v26.6.1
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **Media Preview**: Added a live media preview overlay that can be toggled on or off from the settings or from the display popup.
-- ✨ **Search media**: Added a quick search box in the media list that allows you to quickly find media by title. To use it, simply use the standard keyboard shortcut for search (Ctrl+F or Cmd+F).
-- ✨ **Filter settings**: Added a filter box to the settings page that allows you to find settings by keyword or category. To use it, simply click on the Search button in the top right corner of the settings page, or use the standard keyboard shortcut for search (Ctrl+F or Cmd+F).
-- ✨ **Background Music Overlap Warning**: Added a warning notification when media is started while background music is playing. Users can choose to stop the background music from the notification.
+- ✨ **Pré-visualização da Multimédia**: Adicionada uma sobreposição com a pré-visualização da multimédia em tempo real, que pode ser ativada ou desativada nas definições ou no menu da janela de multimédia.
+- ✨ **Pesquisar multimédia**: Adicionada uma caixa de pesquisa rápida na lista de multimédia, que permite encontrar rapidamente a multimédia pelo título. Para a usar, basta premir o atalho de teclado habitual de pesquisa (Ctrl+F ou Cmd+F).
+- ✨ **Filtrar definições**: Adicionada uma caixa de filtro na página de definições, que permite encontrar definições por palavra-chave ou categoria. Para a usar, basta clicar no botão Pesquisar no canto superior direito da página de definições ou premir o atalho de teclado habitual de pesquisa (Ctrl+F ou Cmd+F).
+- ✨ **Aviso de Sobreposição da Música de Fundo**: Adicionada uma notificação de aviso quando é iniciada multimédia enquanto a música de fundo está a tocar. Os utilizadores podem optar por parar a música de fundo a partir da notificação.
 
 ## v26.6.0
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **Timer**: Added analog display modes and timing report status.
-- ✨ **Profiles**: Added profile settings import and export in Advanced settings and the Setup Wizard.
-- ✨ **Media Window**: Added support for automatically hiding the media window after playback when it was initially hidden. This is practical when a remote speaker wants to display images, for example.
+- ✨ **Temporizador**: Adicionados modos de apresentação analógicos e o estado no relatório de tempos.
+- ✨ **Perfis**: Adicionadas a importação e a exportação das definições do perfil nas definições avançadas e no assistente de configuração inicial.
+- ✨ **Janela de Multimédia**: Adicionado suporte para ocultar automaticamente a janela de multimédia após a reprodução, quando esta estava inicialmente oculta. Isto é prático, por exemplo, quando um orador remoto pretende mostrar imagens.
 
 ## v26.5.0
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **PDF Import**: Added a new PDF import flow to the Publication Media dialog, allowing the PDF version of a publication to be automatically imported as individual images when desired.
+- ✨ **Importação de PDF**: Adicionado um novo processo de importação de PDF à caixa de diálogo Multimédia de publicações, que permite importar automaticamente a versão em PDF de uma publicação como imagens individuais, quando pretendido.
 
 ## v26.4.8
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **JW Stream**: Added JW Stream to the list of websites that can be mirrored.
+- ✨ **JW Stream**: Adicionado o JW Stream à lista de sites que podem ser espelhados.
 
 ## v26.4.0
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **Meeting Timer**: A new meeting timer feature has been added. It is optional and can be enabled in the advanced settings, if desired. The timer can be used to allow the media operator to keep track of the time spent on meeting parts, or to display the time spent on the current meeting part on a dedicated screen visible only to the speaker.
+- ✨ **Temporizador da Reunião**: Foi adicionada uma nova funcionalidade de temporizador da reunião. É opcional e pode ser ativada nas definições avançadas, se pretender. O temporizador pode ser usado para permitir que o operador de multimédia acompanhe o tempo gasto nas partes da reunião, ou para mostrar o tempo gasto na parte atual da reunião num ecrã dedicado, visível apenas para o orador.
 
 ## v26.3.0
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **Memorial Media**: Automatic Memorial media retrieval is now out of beta! The app will automatically download the Memorial Welcome Video and image to display during the Memorial, when available in the configured language.
-- ✨ **Playback Speed**: Added playback speed control with visual indicator, and manual reset. This feature is only visible if enabled in the advanced settings.
-- ✨ **Pinyin Songs**: Added a toggle for pinyin song substitution for meetings held in Chinese.
+- ✨ **Multimédia do Memorial**: A obtenção automática da multimédia do Memorial já não está em beta! A aplicação vai descarregar automaticamente o vídeo de boas-vindas do Memorial e a imagem a mostrar durante o Memorial, quando estiverem disponíveis na língua configurada.
+- ✨ **Velocidade de Reprodução**: Adicionado o controlo da velocidade de reprodução, com indicador visual e reposição manual. Esta funcionalidade só está visível se for ativada nas definições avançadas.
+- ✨ **Cânticos em Pinyin**: Adicionada uma opção para substituir os cânticos pelas versões em pinyin nas reuniões realizadas em chinês.
 
 ## v26.2.0
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **Disk Space Check**: Added functionality to monitor and notify when disk space is low.
+- ✨ **Verificação do Espaço em Disco**: Adicionada uma funcionalidade para monitorizar o espaço em disco e avisar quando há pouco espaço.
 
 ## v26.1.5
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **Memorial Media**: Automatically fetch Memorial banner and intro video in supported languages when the Memorial date is selected.
+- ✨ **Multimédia do Memorial**: Obtém automaticamente o banner e o vídeo de introdução do Memorial nas línguas suportadas quando a data do Memorial é selecionada.
 
 ## v26.1.0
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **Automatic Meeting Schedule Sync**: Added the ability to automatically synchronize meeting dates and times with the official website. This feature is enabled by default and can be manually triggered or disabled in advanced settings.
-- ✨ **Future Schedule Changes**: The app now includes future schedule changes when creating a congregation using the website lookup, if available.
-- ✨ **Shared Cache for Machine-Wide Installations**: Machine-wide installations now share a common data folder by default, optimizing storage and bandwidth usage across multiple users on the same computer.
+- ✨ **Sincronização Automática do Horário das Reuniões**: Adicionada a possibilidade de sincronizar automaticamente as datas e horas das reuniões com o site oficial. Esta funcionalidade está ativada por defeito e pode ser acionada manualmente ou desativada nas definições avançadas.
+- ✨ **Alterações Futuras do Horário**: Ao criar uma congregação através da pesquisa no site, a aplicação passa a incluir as alterações futuras do horário, se estiverem disponíveis.
+- ✨ **Cache Partilhada nas Instalações para Todo o Computador**: As instalações para todo o computador passam a partilhar, por defeito, uma pasta de dados comum, o que otimiza a utilização do armazenamento e da largura de banda entre vários utilizadores do mesmo computador.
 
 ## v25.12.2
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **Zoom/Pan buttons**: Added the ability to press and hold zoom and pan buttons for continuous adjustment.
+- ✨ **Botões de zoom/deslocamento**: Adicionada a possibilidade de manter premidos os botões de zoom e de deslocamento para um ajuste contínuo.
 
 ## v25.12.0
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **Multi-Select Context Menu**: Added support for right-click menu actions when multiple media items are selected.
-- ✨ **Keyboard Shortcuts**: Added `Ctrl/Cmd+A` to select all media, `H` to hide selected media, and `Shift+Up/Down` for keyboard selection navigation.
-- ✨ **Watchtower Study Video Settings**: Added a setting to exclude extra Watchtower study videos.
-- ✨ **Collapsible Sections**: Added ability to collapse sections on non-meeting days for a cleaner view.
-- ✨ **JW Events Website**: Added the ability to present the JW Events website in addition to the main official website.
-- ✨ **Playlist Import Customization**: Allowed ability to customize the prefix that is added to media items when importing JW playlists.
-- ✨ **Website Mirroring Navigation**: Added a toggle to automatically navigate to the media list after website mirroring is stopped.
-- ✨ **OBS Recording Controls**: Added the ability to control OBS recordings.
-- ✨ **Yeartext Preview**: Added the ability to preview next year's yeartext as of December of every year.
-- ✨ **Update Notifications**: Added warning notifications if running a beta version or if updates are disabled, and improved update download progress display.
-- ✨ **Hardware Acceleration Settings**: Added an option to permanently disable hardware acceleration if needed.
+- ✨ **Menu de Contexto com Seleção Múltipla**: Adicionado suporte para as ações do menu do botão do lado direito do rato quando há vários itens multimédia selecionados.
+- ✨ **Atalhos de Teclado**: Adicionados `Ctrl/Cmd+A` para selecionar toda a multimédia, `H` para ocultar a multimédia selecionada e `Shift+Up/Down` para navegar na seleção com o teclado.
+- ✨ **Definições de Vídeos do Estudo de A Sentinela**: Adicionada uma definição para excluir os vídeos adicionais do Estudo de A Sentinela.
+- ✨ **Secções Recolhíveis**: Adicionada a possibilidade de recolher as secções nos dias sem reunião, para uma vista mais limpa.
+- ✨ **Site JW Events**: Adicionada a possibilidade de apresentar o site JW Events, além do site oficial principal.
+- ✨ **Personalização da Importação de Listas de Reprodução**: Adicionada a possibilidade de personalizar o prefixo que é acrescentado aos itens multimédia ao importar listas de reprodução JW.
+- ✨ **Navegação após o Espelhamento do Site**: Adicionada uma opção para ir automaticamente para a lista de multimédia depois de parar o espelhamento do site.
+- ✨ **Controlos de Gravação do OBS**: Adicionada a possibilidade de controlar as gravações do OBS.
+- ✨ **Pré-visualização do Texto do Ano**: Adicionada a possibilidade de pré-visualizar o texto do ano seguinte a partir de dezembro de cada ano.
+- ✨ **Notificações de Atualização**: Adicionadas notificações de aviso quando é executada uma versão beta ou quando as atualizações estão desativadas, e melhorada a apresentação do progresso do download das atualizações.
+- ✨ **Definições de Aceleração de Hardware**: Adicionada uma opção para desativar permanentemente a aceleração de hardware, se necessário.
 
 ## v25.11.0
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **JWPUB Media Selection**: Added a way to select individual media from JWPUB files.
-- ✨ **Auto-Focus Media Window**: Added an optional setting to automatically focus the media window after Zoom screen sharing.
-- ✨ **Cursor Overlay for TV Display**: Enhanced website window cursor overlay for better visibility of the mouse cursor on TV displays.
-- ✨ **Meeting Recording**: Added a new meeting recording feature, to control an external recording app.
-- ✨ **Site Search**: Added ability to search for media or publications on the site using smart search.
-- ✨ **Easy Manual Publication Import**: Added functionality to easily import publications from the official website, such as magazine, books, programs and invitations.
-- ✨ **Sign Language Improvements**: Added confirmation before playing entire files for sign languages and support for selecting multiple clips, such as for when multiple paragraphs are to be read consecutively.
-- ✨ **Clip Navigation**: Added duration display to clip list items and improved clip navigation.
-- 🛠️ **Media Display**: Ensured media display becomes visible when playback starts, even if it was hidden before.
+- ✨ **Seleção de Multimédia de JWPUB**: Adicionada uma forma de selecionar itens multimédia individuais de ficheiros JWPUB.
+- ✨ **Foco Automático da Janela de Multimédia**: Adicionada uma definição opcional para focar automaticamente a janela de multimédia após a partilha de ecrã do Zoom.
+- ✨ **Sobreposição do Cursor na Televisão**: Melhorada a sobreposição do cursor na janela do site, para que o cursor do rato fique mais visível nas televisões.
+- ✨ **Gravação da Reunião**: Adicionada uma nova funcionalidade de gravação da reunião, para controlar uma aplicação de gravação externa.
+- ✨ **Pesquisa no Site**: Adicionada a possibilidade de pesquisar multimédia ou publicações no site com a pesquisa inteligente.
+- ✨ **Importação Manual Fácil de Publicações**: Adicionada a possibilidade de importar facilmente publicações do site oficial, como revistas, livros, programas e convites.
+- ✨ **Melhorias para Línguas Gestuais**: Adicionada uma confirmação antes de reproduzir ficheiros inteiros nas línguas gestuais e o suporte para selecionar vários clipes, por exemplo, quando vários parágrafos devem ser lidos seguidos.
+- ✨ **Navegação nos Clipes**: Adicionada a duração aos itens da lista de clipes e melhorada a navegação nos clipes.
+- 🛠️ **Janela de Multimédia**: Garantido que a janela de multimédia fica visível quando a reprodução começa, mesmo que antes estivesse oculta.
 
 ## v25.10.1
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **Setup Wizard – Zoom Step**: Added a Zoom integration step to the setup wizard for easier initial configuration.
-- ✨ **Screen Picker Enhancements**: Show an accurate visual representation of all screens, as well as the main window’s current size and location, in the display popup. This makes it easier to choose the correct screen on which the media window should be displayed.
-- ✨ **Media Window Preference**: The app will now remember the preferred screen on which the media window should be displayed, if specified by the user.
+- ✨ **Assistente de Configuração Inicial – Passo do Zoom**: Adicionado um passo de integração com o Zoom ao assistente de configuração inicial, para facilitar a primeira configuração.
+- ✨ **Melhorias no Seletor de Ecrã**: Mostra uma representação visual exata de todos os ecrãs, bem como o tamanho e a posição atuais da janela principal, no menu da janela de multimédia. Assim, é mais fácil escolher o ecrã correto onde a janela de multimédia deve ser mostrada.
+- ✨ **Preferência da Janela de Multimédia**: A aplicação passa a memorizar o ecrã preferido para mostrar a janela de multimédia, se o utilizador o tiver indicado.
 
 ## v25.10.0
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **Begin Playback Paused**: Added a new setting to allow playback to begin paused, which can be useful for AV operators to prepare their setup (such as starting Zoom sharing) before the media starts playing in the media window.
-- ✨ **Update Notifications**: Users will now be notified of updates through an in-app banner, which will also allow the user to install updates immediately, instead of waiting for the next app restart.
-- ✨ **Custom Events**: Added optional events hooks that can trigger keyboard shortcuts when certain events are detected. This can be useful for AV operators to execute actions automatically outside of the app. For example, smart lights could be turned on and off before and after media plays in auditoriums where projectors are used; or a script can be called after a meeting's last song has been played to automate various actions in a Zoom meeting.
+- ✨ **Iniciar Reprodução em Pausa**: Adicionada uma nova definição que permite iniciar a reprodução em pausa, o que pode ser útil para os operadores de áudio e vídeo prepararem tudo (por exemplo, iniciar a partilha no Zoom) antes de a multimédia começar a ser reproduzida na janela de multimédia.
+- ✨ **Notificações de Atualização**: Os utilizadores passam a ser avisados das atualizações através de um banner na aplicação, que também permite instalar as atualizações de imediato, em vez de esperar pelo próximo reinício da aplicação.
+- ✨ **Eventos Personalizados**: Adicionados hooks de eventos opcionais, que podem acionar atalhos de teclado quando são detetados determinados eventos. Isto pode ser útil para os operadores de áudio e vídeo executarem ações automaticamente fora da aplicação. Por exemplo, as luzes inteligentes poderiam ser ligadas e desligadas antes e depois da reprodução de multimédia em auditórios onde são usados projetores; ou pode ser executado um script depois de ser reproduzido o último cântico de uma reunião, para automatizar várias ações numa reunião do Zoom.
 
 ## v25.9.1
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **Media Window Always on Top & Fullscreen Behavior**: Fixed and improved always-on-top behavior for the media window, adjusting dynamically based on fullscreen state.
-- ✨ **Date Display Format Setting**: Added a user setting to configure a date display format.
-- ✨ **Media Crossfade**: Implemented crossfade transitions for media display, instead of the more abrupt fade-to-black transition that was present before.
-- ✨ **Music Auto-Stop**: Optimized the behavior of the background music auto-stop to behave the same whether music was auto-started or not
-- ✨ **macOS Click-Through on Inactive Windows**: Enabled mouse click passthrough on the main window for macOS, which should make it easier to control the app even when it's not focused.
+- ✨ **Janela de Multimédia Sempre em Primeiro Plano e Comportamento em Ecrã Inteiro**: Corrigido e melhorado o comportamento de manter a janela de multimédia sempre em primeiro plano, que agora se ajusta dinamicamente consoante o estado de ecrã inteiro.
+- ✨ **Definição do Formato da Data**: Adicionada uma definição de utilizador para configurar o formato de apresentação das datas.
+- ✨ **Transição Cruzada da Multimédia**: Implementadas transições cruzadas (crossfade) na janela de multimédia, em vez da transição mais brusca com desvanecimento para preto que existia antes.
+- ✨ **Paragem Automática da Música**: Otimizado o comportamento da paragem automática da música de fundo, para funcionar da mesma forma quer a música tenha sido iniciada automaticamente ou não
+- ✨ **Clique em Janelas Inativas no macOS**: Ativada a passagem dos cliques do rato na janela principal no macOS, o que deverá facilitar o controlo da aplicação mesmo quando esta não está em foco.
 
 ## v25.9.0
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **Download Popup Enhancements**: Added refresh button and download grouping by date in the download popup.
-- ✨ **Watched Media Order Memory**: Added section order memory for watched media items.
+- ✨ **Melhorias na Janela Pop-up de Downloads**: Adicionados um botão para atualizar e o agrupamento dos downloads por data na janela pop-up de downloads.
+- ✨ **Memória da Ordem da Multimédia da Pasta Partilhada**: Adicionada a memorização da ordem das secções para os itens multimédia da pasta partilhada.
 
 ## v25.8.3
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **Media Window Fade Transitions**: Added a new advanced setting to make the media window fade in and out, providing smoother visual transitions.
-- ✨ **Image Duration Control and Progress Tracking**: Added image duration control and progress tracking capabilities for repeated sections.
+- ✨ **Transições de Desvanecimento da Janela de Multimédia**: Adicionada uma nova definição avançada para fazer a janela de multimédia aparecer e desaparecer gradualmente, com transições visuais mais suaves.
+- ✨ **Controlo da Duração das Imagens e Acompanhamento do Progresso**: Adicionados o controlo da duração das imagens e o acompanhamento do progresso nas secções repetidas.
 
 ## v25.8.1
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **Custom Media Sections**: Complete system for creating, editing, and managing custom media sections with color customization and drag-and-drop reordering.
-- ✨ **Media Dividers**: Add titled dividers within media lists for better organization with top/bottom positioning options.
-- ✨ **Section Repeat Mode**: Enable continuous playback within specific sections for seamless media loops.
-- ✨ **Zoom Integration**: Automatic screen sharing start/stop coordination with media playback.
+- ✨ **Secções de Multimédia Personalizadas**: Sistema completo para criar, editar e gerir secções de multimédia personalizadas, com personalização de cores e reordenação por arrastar e largar.
+- ✨ **Divisores de Multimédia**: Adicione divisores com título nas listas de multimédia para uma melhor organização, com opções para os posicionar no topo ou no fundo.
+- ✨ **Modo de Repetição de Secção**: Ative a reprodução contínua em secções específicas para repetir a multimédia sem interrupções.
+- ✨ **Integração com o Zoom**: Início e paragem automáticos da partilha de ecrã, coordenados com a reprodução de multimédia.
 
 ## v25.7.0
 
 ### ✨ Novas Funcionalidades
 
-- No new features for this release!
+- Não há novas funcionalidades nesta versão!
 
 ## 25.6.0
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **Definição de conexão limitada**: Adicionada uma nova configuração para reduzir o uso da largura de banda de download em conexões com medidor.
-- **Melhoria do tratamento de multimédia em fluxo contínuo**: Melhor suporte para multimédia em fluxo contínuo, reduzindo os problemas relacionados com a latência.
+- ✨ **Definição de ligação limitada**: Adicionada uma nova definição para reduzir a utilização da largura de banda de download em ligações limitadas.
+- ✨ **Melhoria do tratamento de multimédia em fluxo contínuo**: Melhor suporte para multimédia em fluxo contínuo, reduzindo os problemas relacionados com a latência.
 
 ## 25.5.0
 
@@ -287,70 +287,70 @@ Para a lista completa de alterações entre versões, consulte o ficheiro CHANGE
 
 ### ✨ Novas Funcionalidades
 
-- 🇵🇭 **Novo Idioma: Tagalog**: Adicionado suporte para Tagalog, expandindo as capacidades multilingues da aplicação.
+- 🇵🇭 **Nova Língua: Tagalo**: Adicionado suporte para tagalo, o que alarga as capacidades multilingues da aplicação.
 - 🎞 **Suporte para o formato de vídeo `.m4v`**: Agora é possível reproduzir ficheiros `.m4v`, melhorando a compatibilidade com diferentes tipos de multimédia.
 
 ## 25.3.1
 
 ### ✨ Novas Funcionalidades
 
-- : globe_showing_Asia-Austrália: **Novo Idioma: Coreano**: Adicionado suporte para o idioma coreano, expandindo a acessibilidade para mais utilizadores.
+- 🌏 **Nova Língua: Coreano**: Adicionado suporte para a língua coreana, o que torna a aplicação acessível a mais utilizadores.
 
 ## 25.3.0
 
 ### ✨ Novas Funcionalidades
 
-- 🎵 Reproduzir Música de Fundo com Vídeos: Permite que a música de fundo continue a tocar enquanto os vídeos são reproduzidos.
-- 🎥 Transmissão de Câmara para Multimédia em Língua Gestual: Permite exibir a transmissão da câmara na janela de multimédia, especificamente para utilizadores de língua gestual.
-- 📅 Data e Plano de Fundo do Memorial Automáticos: Deteta e define automaticamente a data do Memorial e prepara a imagem de fundo correspondente.
-- 📜 Notas de Lançamento na Aplicação: Mostra as notas de lançamento diretamente na aplicação, permitindo aos utilizadores rever facilmente as alterações após uma atualização.
+- 🎵 **Reproduzir Música de Fundo com Vídeos**: Permite que a música de fundo continue a tocar enquanto os vídeos são reproduzidos.
+- 🎥 **Transmissão de Câmara para Multimédia em Língua Gestual**: Permite exibir a transmissão da câmara na janela de multimédia, especificamente para utilizadores de língua gestual.
+- 📅 **Data e Imagem de Fundo do Memorial Automáticas**: Deteta e define automaticamente a data do Memorial e prepara a imagem de fundo correspondente.
+- 📜 **Notas de Lançamento na Aplicação**: Mostra as notas de lançamento diretamente na aplicação, permitindo aos utilizadores rever facilmente as alterações após uma atualização.
 
 ## 25.2.1
 
 ### ✨ Novas Funcionalidades
 
-- 🔄 **Allow OBS Reconnection Attempts**: Introduce the possibility to manually force OBS to reconnect when needed.
-- 🗑 **Auto Cleanup Old Export Date Folders**: Automatically remove outdated export date folders to keep storage organized.
+- 🔄 **Permitir Tentativas de Restabelecer a Ligação ao OBS**: Introduzida a possibilidade de forçar manualmente o OBS a restabelecer a ligação quando necessário.
+- 🗑 **Limpeza Automática das Pastas Antigas de Datas de Exportação**: Remove automaticamente as pastas de datas de exportação desatualizadas, para manter o armazenamento organizado.
 
 ## 25.2.0
 
 ### ✨ Novas Funcionalidades
 
-- 🌍 **Use System Locale by Default**: Automatically detect and use the system's locale for a more personalized experience.
-- 🏷 **Tag Support for Exported Media**: Add metadata tags to exported media files for better organization.
-- 🔄 **Automatic Beta to Stable Downgrade**: Allow automatic downgrades from beta versions to stable releases when necessary.
-- 🌐 **Extract Latest MEPS Language Indexes**: Fetch the most recent MEPS language indexes directly from the official website, ensuring up-to-date language support.
+- 🌍 **Usar as Definições Regionais do Sistema por Defeito**: Deteta e usa automaticamente as definições regionais do sistema, para uma experiência mais personalizada.
+- 🏷 **Suporte para Etiquetas na Multimédia Exportada**: Adiciona etiquetas de metadados aos ficheiros de multimédia exportados, para uma melhor organização.
+- 🔄 **Regresso Automático da Versão Beta à Estável**: Permite regressar automaticamente das versões beta às versões estáveis quando necessário.
+- 🌐 **Extrair os Índices de Línguas MEPS Mais Recentes**: Obtém os índices de línguas MEPS mais recentes diretamente do site oficial, para garantir um suporte atualizado das línguas.
 
 ## 25.1.0
 
 ### ✨ Novas Funcionalidades
 
-- 📅 **Open Previous Dates**: Allow opening previous dates of the current week, which is useful when the meeting day is moved later in the week.
-- 🛑 **Error Banner for OBS Studio**: Add an error banner when OBS Studio is not connected on a meeting day, ensuring users are alerted.
-- 📚 **Group Media by Publication**: Group media from the same referred publication for a cleaner and more organized media overview.
-- 🎵 **Duplicate Song Warning**: Show a warning if songs are listed more than once in the media list for weekend meetings.
-- 🔄 **Future Schedule Planning**: Enable the planning of future meeting schedule changes, which is useful for yearly schedule changes or for the circuit overseer's visit to a neighboring congregation.
+- 📅 **Abrir Datas Anteriores**: Permite abrir datas anteriores da semana atual, o que é útil quando o dia da reunião passa para mais tarde na semana.
+- 🛑 **Banner de Erro para o OBS Studio**: Adiciona um banner de erro quando o OBS Studio não está ligado num dia de reunião, para garantir que os utilizadores são alertados.
+- 📚 **Agrupar Multimédia por Publicação**: Agrupa a multimédia da mesma publicação referida, para uma vista geral da multimédia mais limpa e organizada.
+- 🎵 **Aviso de Cântico Duplicado**: Mostra um aviso se algum cântico aparecer mais do que uma vez na lista de multimédia das reuniões de fim de semana.
+- 🔄 **Planeamento de Horários Futuros**: Permite planear alterações futuras do horário das reuniões, o que é útil para as alterações anuais de horário ou para a visita do superintendente de circuito a uma congregação vizinha.
 
 ## 24.11.0
 
 ### ✨ Novas Funcionalidades
 
-- 🖥️ **Website Presentation on macOS**: Presenting the website is now supported on macOS 🚀
-- ⌨️ **Playback Keyboard Shortcuts**: Introduced keyboard shortcuts for stopping, pausing, and resuming media playback 🚀
-- 🌐 **Custom Media Download Address**: Added support for setting the web address from which media should be downloaded 🚀
-- 🎬 **OBS Instant Scene Picker**: Added OBS Studio instant scene picker and overhauled scene picker functionality in settings
-- 📖 **More Documentation Languages**: Expanded documentation website to support more languages
+- 🖥️ **Apresentação de Sites no macOS**: Já é possível apresentar o site no macOS 🚀
+- ⌨️ **Atalhos de Teclado para a Reprodução**: Introduzidos atalhos de teclado para parar, pausar e retomar a reprodução de multimédia 🚀
+- 🌐 **Endereço Personalizado para Descarregar Multimédia**: Adicionado suporte para definir o endereço web a partir do qual a multimédia deve ser descarregada 🚀
+- 🎬 **Seletor Instantâneo de Cenas do OBS**: Adicionado o seletor instantâneo de cenas do OBS Studio e reformulado o funcionamento do seletor de cenas nas definições
+- 📖 **Documentação em Mais Línguas**: O site da documentação foi alargado para suportar mais línguas
 
 ## 24.10.10
 
 ### ✨ Novas Funcionalidades
 
-- ⌨️ **Media Navigation Shortcuts**: Added keyboard shortcuts to navigate to the next/previous media item
-- 🖱️ **Media Item Right-Click Menu**: Added a right-click menu to media items to hide media items and rename them
-- ✂️ **Trimmed JWL Playlist Import**: Trimmed video times are now respected in imported JWL playlists
+- ⌨️ **Atalhos de Navegação na Multimédia**: Adicionados atalhos de teclado para passar para o item multimédia seguinte/anterior
+- 🖱️ **Menu do Botão Direito nos Itens Multimédia**: Adicionado um menu do botão do lado direito do rato aos itens multimédia, para os ocultar e lhes mudar o nome
+- ✂️ **Importação de Listas de Reprodução da JW Library com Cortes**: Os tempos de corte dos vídeos passam a ser respeitados nas listas de reprodução da JW Library importadas
 
 ## 24.10.9
 
 ### ✨ Novas Funcionalidades
 
-- 🗑️ **Delete Extra Media for a Day**: Added an option to delete all extra media files for the currently selected day
+- 🗑️ **Eliminar a Multimédia Adicional de um Dia**: Adicionada uma opção para eliminar todos os ficheiros de multimédia adicionais do dia atualmente selecionado

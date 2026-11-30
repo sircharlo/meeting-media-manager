@@ -3,51 +3,51 @@
 layout: home
 
 hero:
-  name: 'M³ Documentation'
-  text: 'Complete guide to setting up and using Meeting Media Manager'
+  name: 'Documentação do M³'
+  text: 'Guia completo para configurar e utilizar o Meeting Media Manager'
   image: /logo.svg
   actions:
     - theme: brand
-      text: Download
+      text: Descarregar
       link: /download
     - theme: brand
       text: Sobre
       link: /about
     - theme: brand
-      text: User Guide
+      text: Guia do Utilizador
       link: /user-guide
     - theme: brand
-      text: Settings Guide
+      text: Guia de Definições
       link: /settings-guide
     - theme: brand
       text: Perguntas Frequentes
       link: /faq
 features:
   - icon: 🚀
-    title: Automatic Media Management
-    details: Automatically downloads and organizes pictures and videos for congregation meetings in any language available on the official website of Jehovah's Witnesses.
+    title: Gestão Automática de Multimédia
+    details: Descarrega e organiza automaticamente imagens e vídeos para as reuniões da congregação, em qualquer língua disponível no site oficial das Testemunhas de Jeová.
   - icon: 🎦
-    title: Media Presentation
-    details: Present media with ease during hybrid or in-person meetings with advanced controls, zoom/pan capabilities, and custom timing options.
+    title: Apresentação de Multimédia
+    details: Apresente multimédia com facilidade em reuniões híbridas ou presenciais, com controlos avançados, zoom e deslocamento da imagem, e opções de temporização personalizadas.
   - icon: 🎵
-    title: Background Music System
-    details: Intelligent background music that automatically stops before meetings start and can be restarted with one click after meetings.
+    title: Sistema de Música de Fundo
+    details: Música de fundo inteligente, que para automaticamente antes de as reuniões começarem e pode voltar a tocar com um clique depois das reuniões.
   - icon: 🖥️
-    title: Multi-Monitor Support
-    details: Automatically detects and manages external monitors for seamless media presentations and website sharing.
+    title: Suporte para Vários Monitores
+    details: Deteta e gere automaticamente os monitores externos, para apresentações de multimédia e partilha de sites sem interrupções.
   - icon: 🌐
-    title: Multi-Language Support
-    details: Descarregue multimédia para reuniões em centenas de idiomas e utilize a interface do M³ em qualquer uma das várias línguas disponíveis.
+    title: Suporte para Várias Línguas
+    details: Descarregue multimédia para as reuniões em centenas de línguas e utilize a interface do M³ em qualquer uma das muitas línguas disponíveis.
   - icon: 🧩
     title: Integrações
-    details: Seamlessly integrates with Zoom or OBS Studio for enhanced media management and playback during meetings.
+    details: Integra-se na perfeição com o Zoom ou o OBS Studio, para uma melhor gestão e reprodução de multimédia durante as reuniões.
   - icon: 📁
-    title: Folder Monitoring
-    details: Automatically sync media from watched folders (like Dropbox or OneDrive) and export media to folders.
+    title: Monitorização de Pastas
+    details: Sincroniza automaticamente a multimédia de pastas monitorizadas (como o Dropbox ou o OneDrive) e exporta multimédia para pastas.
   - icon: 🎯
-    title: Advanced Features
-    details: Import custom media, JWPUB files, playlists, audio Bible recordings, Study Bible media, public talk media, and manage multiple congregations.
+    title: Funcionalidades Avançadas
+    details: Importe multimédia personalizada, ficheiros JWPUB, listas de reprodução, gravações áudio da Bíblia, multimédia da Bíblia de Estudo e dos discursos públicos, e faça a gestão de várias congregações.
   - icon: ⏱️
-    title: Meeting Timer and Recording Controls
-    details: Use an optional timer display for participant timing and control OBS or external recording apps from M³.
+    title: Temporizador da Reunião e Controlos de Gravação
+    details: Utilize uma janela de temporizador opcional para controlar o tempo dos participantes e controle o OBS ou aplicações de gravação externas a partir do M³.
 ---
