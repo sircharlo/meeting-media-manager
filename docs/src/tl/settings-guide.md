@@ -189,13 +189,13 @@ Isang beses itong itinatanong ng M³ sa bawat pulong, mula mahigit isang oras ba
 
 **Default**: `true`
 
-## Media & Playback {#media-retrieval-and-playback}
+## Media at Playback {#media-retrieval-and-playback}
 
-### Metered Connection {#metered-connection}
+### Limitadong Data Connection {#metered-connection}
 
 <!-- **Setting**: `meteredConnection` -->
 
-Enable this if you're on a limited data connection to reduce bandwidth usage.
+I-enable ito kung limitado ang data connection mo, para mabawasan ang paggamit ng bandwidth.
 
 **Default**: `false`
 
@@ -203,90 +203,90 @@ Enable this if you're on a limited data connection to reduce bandwidth usage.
 
 <!-- **Setting**: `enableMediaDisplayButton` -->
 
-Enable the media display functionality. This is required to present media on a second monitor.
+I-enable ang feature na media display. Kailangan ito para makapagpakita ng media sa ikalawang monitor.
 
 **Default**: `false`
 
-#### Enable Media Preview {#enable-media-preview}
+#### I-enable ang Preview ng Media {#enable-media-preview}
 
 <!-- **Setting**: `enableMediaPreview` -->
 
-Show a live preview of the media window while an image or video is being displayed.
+Magpakita ng live na preview ng media window habang may ipinapakitang larawan o video.
 
 **Default**: `true`
 
-#### Begin Playback Paused {#begin-playback-paused}
+#### Simulan ang Playback nang Naka-pause {#begin-playback-paused}
 
 <!-- **Setting**: `beginPlaybackPaused` -->
 
-Start videos in a paused state when playback begins.
+Simulan nang naka-pause ang mga video kapag nagsimula ang playback.
 
 **Default**: `false`
 
 ### Background Music {#settings-guide-background-music}
 
-#### Enable Music {#enable-music-button}
+#### I-enable ang Background Music {#enable-music-button}
 
 <!-- **Setting**: `enableMusicButton` -->
 
-Enable background music functionality.
+I-enable ang feature na background music.
 
 **Default**: `true`
 
-#### Auto-Start Music {#auto-start-music}
+#### Awtomatikong Pag-play ng Background Music {#auto-start-music}
 
 <!-- **Setting**: `autoStartMusic` -->
 
-Automatically start background music when M³ launches if appropriate.
+Awtomatikong i-play ang background music pagkabukas ng M³, kung angkop.
 
 **Default**: `true`
 
-#### Meeting Stop Buffer {#meeting-stop-buffer}
+#### Paghinto ng Music Bago ang Pulong {#meeting-stop-buffer}
 
 <!-- **Setting**: `meetingStopBufferSeconds` -->
 
-How many seconds before meeting start time to stop background music.
+Ilang segundo bago ang oras ng pagsisimula ng pulong dapat huminto ang background music.
 
-**Range**: 0-300 seconds
+**Saklaw**: 0-300 segundo
 
-**Default**: 60 seconds
+**Default**: 60 segundo
 
-#### Music Volume {#music-volume}
+#### Volume ng Music {#music-volume}
 
 <!-- **Setting**: `musicVolume` -->
 
-Volume level for background music (1-100%).
+Lakas ng tunog ng background music (1-100%).
 
 **Default**: 100%
 
-### Playback and Download Options {#media-display}
+### Mga Opsiyon sa Playback at Pag-download {#media-display}
 
 <!-- This section covers mediaRetrievalPlayback's `media-display` settings subgroup -
 these control the media window's playback behavior and which downloaded media is
 filtered out, as distinct from the "Media Display" section above (which is about
 whether the media window feature is enabled at all). -->
 
-#### Enable Media Window Fade Transitions {#enable-media-window-fade-transitions}
+#### I-enable ang mga Fade Transition ng Media Window {#enable-media-window-fade-transitions}
 
 <!-- **Setting**: `enableMediaWindowFadeTransitions` -->
 
-Enable fade-in/out transitions when showing or hiding the media window.
+I-enable ang mga fade-in/out transition kapag ipinapakita o itinatago ang media window.
 
 **Default**: `true`
 
-#### Enable Playback Speed Control {#enable-playback-speed-control}
+#### I-enable ang Kontrol sa Bilis ng Playback {#enable-playback-speed-control}
 
 <!-- **Setting**: `enablePlaybackSpeedControl` -->
 
-Allow audio and video playback speed to be adjusted from the media item's context menu.
+Payagang i-adjust ang bilis ng playback ng audio at video mula sa context menu ng media item.
 
 **Default**: `false`
 
-#### Hide Media Logo {#hide-media-logo}
+#### Itago ang Logo sa Media Window {#hide-media-logo}
 
 <!-- **Setting**: `hideMediaLogo` -->
 
-Hide the logo in the media window.
+Itago ang logo sa media window.
 
 **Default**: `false`
 
@@ -294,212 +294,212 @@ Hide the logo in the media window.
 
 <!-- **Setting**: `maxRes` -->
 
-Maximum resolution for downloaded media files.
+Maximum resolution ng mga dina-download na media file.
 
-**Options**: 240p, 360p, 480p, 720p, 1080p
+**Mga opsiyon**: 240p, 360p, 480p, 720p, 1080p
 
 **Default**: 720p
 
-#### Include Printed Media {#include-printed-media}
+#### Isama ang Inimprentang Media {#include-printed-media}
 
 <!-- **Setting**: `includePrinted` -->
 
-Include media from the printed publications in media downloads.
+Isama sa mga dina-download na media ang media mula sa mga inimprentang publikasyon.
 
 **Default**: `true`
 
-#### Exclude Footnotes {#exclude-footnotes}
+#### Huwag Isama ang mga Talababa {#exclude-footnotes}
 
 <!-- **Setting**: `excludeFootnotes` -->
 
-Exclude footnote images from media downloads when possible.
+Huwag isama sa mga dina-download na media ang mga larawan sa talababa, kung posible.
 
 **Default**: `false`
 
-#### Exclude Additional Watchtower Study Videos {#exclude-additional-watchtower-study-videos}
+#### Huwag Isama ang mga Karagdagang Video sa Pag-aaral sa Bantayan {#exclude-additional-watchtower-study-videos}
 
 <!-- **Setting**: `excludeWtParagraphVideos` -->
 
-Exclude additional videos that are referenced in Watchtower Study paragraphs.
+Huwag isama ang mga karagdagang video na binanggit sa mga parapo ng Pag-aaral sa Bantayan.
 
 **Default**: `false`
 
-#### Exclude Congregation Bible Study Videos {#exclude-cbs-pubs}
+#### Huwag Isama ang mga Video sa Pag-aaral ng Kongregasyon sa Bibliya {#exclude-cbs-pubs}
 
 <!-- **Setting**: `excludeCbsPubs` -->
 
-Choose publications whose referenced videos should not be shown during the Congregation Bible Study. Search by publication title or symbol.
+Piliin ang mga publikasyon kung saan hindi dapat ipakita sa Pag-aaral ng Kongregasyon sa Bibliya ang mga video na binanggit dito. Hanapin ayon sa pamagat o simbolo ng publikasyon.
 
-**Default**: Walk Courageously With God (`wcg`)
+**Default**: Lakas-Loob na Lumakad Kasama ng Diyos (`wcg`)
 
-#### Exclude media from the Teaching brochure {#exclude-theocratic-ministry-school}
+#### Huwag isama ang media mula sa brosyur na Maging Mahusay sa Pagbabasa at Pagtuturo {#exclude-theocratic-ministry-school}
 
 <!-- **Setting**: `excludeTh` -->
 
-Exclude media from the Teaching (th) brochure from media downloads.
+Huwag isama sa mga dina-download na media ang media mula sa brosyur na Maging Mahusay sa Pagbabasa at Pagtuturo (th).
 
 **Default**: `true`
 
-### Subtitles {#subtitles}
+### Mga Subtitle {#subtitles}
 
-#### Enable Subtitles {#enable-subtitles}
+#### I-enable ang mga Subtitle {#enable-subtitles}
 
 <!-- **Setting**: `enableSubtitles` -->
 
-Enable subtitle support for media playback.
+I-enable ang suporta sa subtitle sa playback ng media.
 
 **Default**: `false`
 
-#### Subtitle Language {#subtitle-language}
+#### Wika ng mga Subtitle {#subtitle-language}
 
 <!-- **Setting**: `langSubtitles` -->
 
-Language for subtitles (can be different from media language).
+Wika ng mga subtitle (puwedeng iba sa wika ng media).
 
 **Mga opsiyon**: Lahat ng available na wika sa opisyal na website ng mga Saksi ni Jehova
 
 **Default**: Wala
 
-### Cache Management {#cache-management}
+### Pamamahala ng Cache {#cache-management}
 
-#### Cache Songbook Video Files {#enable-extra-cache}
+#### I-cache ang mga Video File ng Songbook {#enable-extra-cache}
 
 <!-- **Setting**: `enableExtraCache` -->
 
-Cache all songbook videos ahead of time for better performance. Note that this increases the size of the media cache.
+I-cache nang maaga ang lahat ng video ng songbook para sa mas mahusay na performance. Tandaan na pinalalaki nito ang cache ng media.
 
 **Default**: `false`
 
-#### Cache Folder {#cache-folder}
+#### Lokasyon ng Cache {#cache-folder}
 
 <!-- **Setting**: `cacheFolder` -->
 
-Custom location for storing cached media files.
+Custom na lokasyon kung saan itatabi ang mga naka-cache na media file.
 
-**Default**: System default location
+**Default**: Default na lokasyon ng system
 
-#### Enable Cache Auto-Clear {#enable-cache-auto-clear}
+#### Awtomatikong I-clear ang Cache {#enable-cache-auto-clear}
 
 <!-- **Setting**: `enableCacheAutoClear` -->
 
-Automatically clear old cached files to save disk space.
+Awtomatikong i-clear ang mga lumang naka-cache na file para makatipid ng disk space.
 
 **Default**: `true`
 
-### Pinyin Song Titles {#pinyin-song-titles}
+### Mga Pamagat ng Awit sa Pinyin {#pinyin-song-titles}
 
-#### Prefer Pinyin Songs {#enable-pinyin-songs}
+#### Unahin ang mga Awit sa Pinyin {#enable-pinyin-songs}
 
 <!-- **Setting**: `enablePinyinSongs` -->
 
-When a pinyin version of a meeting song is found in the pinyin song folder, use it instead of the standard song.
+Kapag may nakitang pinyin na bersiyon ng isang awit sa pulong sa folder ng mga awit sa pinyin, iyon ang gagamitin sa halip na ang karaniwang awit.
 
 **Default**: `false`
 
-#### Pinyin Song Folder {#pinyin-song-folder}
+#### Folder ng mga Awit sa Pinyin {#pinyin-song-folder}
 
 <!-- **Setting**: `pinyinSongFolder` -->
 
-Folder containing pinyin video songs (e.g. `sjjm_s-Pi_CHS_066_r720P.mp4`). When a pinyin file matching the meeting song number is found, it will be played instead of the standard song.
+Folder na naglalaman ng mga video ng awit sa pinyin (halimbawa, `sjjm_s-Pi_CHS_066_r720P.mp4`). Kapag may nakitang pinyin na file na tugma sa numero ng awit sa pulong, iyon ang ipe-play sa halip na ang karaniwang awit.
 
-**Default**: Empty
+**Default**: Walang laman
 
-### Media Export {#settings-guide-media-export}
+### Mag-export ng Media {#settings-guide-media-export}
 
-#### Enable Media Auto-Export {#enable-media-auto-export}
+#### I-enable ang Auto-Export ng Media {#enable-media-auto-export}
 
 <!-- **Setting**: `enableMediaAutoExport` -->
 
-Automatically export media files to a specified folder.
+Awtomatikong i-export ang mga media file sa isang itinakdang folder.
 
 **Default**: `false`
 
-#### Media Export Folder {#media-export-folder}
+#### Folder ng Auto-Export {#media-export-folder}
 
 <!-- **Setting**: `mediaAutoExportFolder` -->
 
-Folder path where media files will be automatically exported.
+Path ng folder kung saan awtomatikong ie-export ang mga media file.
 
-**Default**: Empty
+**Default**: Walang laman
 
-#### Convert Files to MP4 {#convert-files-to-mp4}
+#### I-convert sa MP4 ang mga File {#convert-files-to-mp4}
 
 **Setting**: `convertFilesToMp4`
 
-Convert exported media files to MP4 format for better compatibility.
+I-convert sa MP4 format ang mga na-export na media file para mas maging compatible.
 
 **Default**: `false`
 
-### Shared Folder (Dropbox, OneDrive, iCloud Drive, Google Drive) {#settings-guide-folder-monitoring}
+### Naka-share na Folder (Dropbox, OneDrive, iCloud Drive, Google Drive) {#settings-guide-folder-monitoring}
 
-These settings are in the **Integrations** category.
+Nasa kategoryang **Mga Integration** ang mga setting na ito.
 
-M³ can add media to your meetings from a folder kept in sync by a cloud storage app, such as Dropbox, OneDrive, iCloud Drive or Google Drive. This is useful when others prepare media for their parts and share it with you, or when M³ is used on more than one computer. A folder on this computer or on your network works too.
+Puwedeng magdagdag ang M³ ng media sa mga pulong mo mula sa isang folder na naka-sync gamit ang isang cloud storage app, gaya ng Dropbox, OneDrive, iCloud Drive o Google Drive. Nakakatulong ito kapag may ibang naghahanda ng media para sa kanilang bahagi at sine-share ito sa iyo, o kapag ginagamit ang M³ sa mahigit sa isang computer. Puwede ring gumamit ng folder sa computer na ito o sa network mo.
 
-M³ creates a folder inside the shared folder for each upcoming meeting, named with the meeting's date written as year-month-day (for example, `2026-03-25`). Put photos, videos, audio files or JW Library playlists in a meeting's folder, and they're added to that meeting's media list automatically. Para magdagdag ng mga file para sa ibang araw, gumawa ng folder para dito, na pinangalanan sa ganoon ding paraan. Anything else in the shared folder is ignored.
+Gumagawa ang M³ ng folder sa loob ng naka-share na folder para sa bawat darating na pulong, na ang pangalan ay ang petsa ng pulong sa ayos na taon-buwan-araw (halimbawa, `2026-03-25`). Maglagay ng mga larawan, video, audio file, o JW Library playlist sa folder ng isang pulong, at awtomatikong idaragdag ang mga ito sa listahan ng media ng pulong na iyon. Para magdagdag ng mga file para sa ibang araw, gumawa ng folder para dito, na pinangalanan sa ganoon ding paraan. Hindi papansinin ang iba pang laman ng naka-share na folder.
 
 :::tip Tip
 
-Create a new folder used only for this, such as "Meeting media", and set it to always stay on this computer in your cloud storage app (often called "available offline"), so the files are ready before the meeting starts.
+Gumawa ng bagong folder na para lang dito, gaya ng "Media ng pulong", at sa cloud storage app mo, i-set ito na laging manatili sa computer na ito (madalas tawaging "available offline"), para handa na ang mga file bago magsimula ang pulong.
 
 :::
 
-#### Add Media From a Shared Folder {#enable-folder-watcher}
+#### Magdagdag ng Media Mula sa Naka-share na Folder {#enable-folder-watcher}
 
 <!-- **Setting**: `enableFolderWatcher` -->
 
-Add the files put in the shared folder to the right meeting automatically.
+Awtomatikong idagdag sa tamang pulong ang mga file na inilagay sa naka-share na folder.
 
 **Default**: `false`
 
-#### Shared Folder {#folder-to-watch}
+#### Naka-share na Folder {#folder-to-watch}
 
 <!-- **Setting**: `folderToWatch` -->
 
-The folder to add media from. The setup wizard offers to set it up for you.
+Ang folder kung saan kukunin ang media na idaragdag. Iniaalok ng setup wizard na i-set up ito para sa iyo.
 
-**Default**: Empty
+**Default**: Walang laman
 
-#### Delete Past Meeting Folders {#delete-past-watched-folders}
+#### I-delete ang mga Folder ng Nakaraang mga Pulong {#delete-past-watched-folders}
 
 <!-- **Setting**: `deletePastWatchedFolders` -->
 
-When a week is over, delete that week's dated folders, along with the files in them, to keep the shared folder tidy. Since the folder is shared, they're also deleted for everyone else who uses it. Turn this off to keep them.
+Kapag tapos na ang isang linggo, i-delete ang mga folder na may petsa ng linggong iyon, pati ang mga file sa loob nito, para manatiling maayos ang naka-share na folder. Dahil naka-share ang folder, made-delete din ang mga ito para sa lahat ng iba pang gumagamit nito. I-off ito kung gusto mong itabi ang mga ito.
 
 **Default**: `true`
 
-## Meeting Timer {#meeting-timer}
+## Timer ng Pulong {#meeting-timer}
 
-### Enable Meeting Timer {#enable-meeting-timer}
+### I-enable ang Timer ng Pulong {#enable-meeting-timer}
 
 <!-- **Setting**: `enableTimerDisplay` -->
 
-Enable a separate timer window for timing meeting parts. This is a beta feature and should only be enabled if approved locally.
+I-enable ang hiwalay na window ng timer para maorasan ang mga bahagi ng pulong. Beta feature pa ito, at dapat lang itong i-enable kung aprobado ito sa kongregasyon mo.
 
 **Default**: `false`
 
-### Timer Window Behavior {#timer-window-behavior}
+### Paggana ng Timer Window {#timer-window-behavior}
 
 <!-- **Settings**: `timerAutoOpen`, `timerMode`, `timerHourFormat`, `timerShowOnActionIsland` -->
 
-Configure whether the timer window opens automatically, whether participant timers count up or down by default, whether the clock uses 12-hour or 24-hour time, and whether the current timer value is shown on the action island timer button.
+Itakda kung awtomatikong magbubukas ang timer window, kung pataas o pababa ang default na bilang ng mga timer ng mga may bahagi, kung 12-oras o 24-oras ang orasan, at kung ipapakita ang kasalukuyang oras ng timer sa button ng timer sa action island.
 
-### Quick Access to the Timer {#timer-quick-access}
+### Mabilisang Access sa Timer {#timer-quick-access}
 
 <!-- **Settings**: `timerIslandHoverControls`, `timerDockedPanel` -->
 
-Choose how the timer is reached from the main window:
+Piliin kung paano maaabot ang timer mula sa pangunahing window:
 
-- **Quick controls when hovering the timer button**: hovering the timer button on the action island shows the part being timed, with Start, Pause, Stop and Next part buttons, without opening the full timer popup. On by default.
-- **Show a timer panel in the main window**: keeps the whole list of meeting parts and the timer controls in a panel docked on the right side of the main window, always in view. The full popup remains available from the action island for the window and display settings.
+- **Mabilisang kontrol kapag itinapat ang mouse sa button ng timer**: kapag itinapat ang mouse sa button ng timer sa action island, makikita ang bahaging inoorasan, kasama ang mga button na Simulan, I-pause, Ihinto, at Susunod na bahagi, nang hindi binubuksan ang buong popup ng timer. Naka-on bilang default.
+- **Magpakita ng panel ng timer sa pangunahing window**: nananatili ang buong listahan ng mga bahagi ng pulong at ang mga kontrol ng timer sa isang panel na nakakabit sa kanang bahagi ng pangunahing window, na laging nakikita. Available pa rin sa action island ang buong popup para sa mga setting ng window at display.
 
-### Time Counsel Separately {#timer-separate-counsel}
+### Orasan nang Hiwalay ang Payo {#timer-separate-counsel}
 
 <!-- **Setting**: `timerSeparateCounsel` -->
 
-Time the minute of counsel after the Bible reading and each Apply Yourself to the Field Ministry part as a part of its own. It's listed under the part it follows, and **Next part** goes from the student's part to the counsel, then on to the next part. This way, the chairman can see how much of the minute is left, while the student's own time is still recorded for the timing report, where the counsel gets a line of its own.
+Orasan bilang hiwalay na bahagi ang isang minutong payo pagkatapos ng Pagbabasa ng Bibliya at ng bawat bahagi sa Maging Mahusay sa Ministeryo. Nakalista ito sa ilalim ng bahaging sinusundan nito, at mula sa bahagi ng estudyante, lilipat ang **Susunod na bahagi** sa payo, at saka sa susunod na bahagi. Sa ganitong paraan, makikita ng chairman kung gaano pa katagal ang natitira sa isang minuto, habang naitatala pa rin ang sariling oras ng estudyante para sa ulat sa oras ng pulong, kung saan may sariling linya ang payo.
 
-The counsel always takes one minute. The meeting's schedule, the planned start times and the ahead/behind indicator stay the same as with this setting off.
+Laging isang minuto ang payo. Hindi nagbabago ang iskedyul ng pulong, ang mga nakaplanong oras ng pagsisimula, at ang indicator kung maaga o atrasado ang pulong; pareho lang ang mga ito gaya ng kapag naka-off ang setting na ito.
 
 **Default**: `false`
 
@@ -507,37 +507,37 @@ The counsel always takes one minute. The meeting's schedule, the planned start t
 
 <!-- **Settings**: `timerRemoteEnable`, `timerRemoteFocusLayout`, `timerRemotePort` -->
 
-When turned on, M³ serves a read-only copy of the timer display as a web page on your local network, for a tablet or phone at the lectern: the speaker sees the remaining time without it being on the congregation's screen or in a Zoom share. The page follows the timer in real time, including the pre-meeting countdown, the clock, overtime colors and the hand alert, and all the controls stay in M³.
+Kapag naka-on, magpapakita ang M³ ng read-only na kopya ng timer display bilang web page sa local network mo, para sa tablet o phone sa lectern: makikita ng tagapagsalita ang natitirang oras nang hindi ito lumalabas sa screen para sa kongregasyon o sa pagse-share sa Zoom. Sumusunod ang page sa timer nang real time, kasama ang countdown bago ang pulong, ang orasan, ang mga kulay kapag lumampas sa oras, at ang alerto ng nakataas na kamay, at nasa M³ pa rin ang lahat ng kontrol.
 
-With **Focus layout for the timer remote** on, the page shows the time in a large progress ring instead: teal while there's time to spare, yellow in the last minute, then red with the amount of overtime (`+02:18`). The Zoom participants whose hand is raised are listed beside it, in the order they raised them, with the first four by name and a count of the rest, and each new hand flashes a "Hand raised" banner for a few seconds while the hands stay listed. The default display remains the plain large time.
+Kapag naka-on ang **Focus layout para sa timer remote**, ipinapakita naman ng page ang oras sa isang malaking progress ring: teal habang may sobra pang oras, dilaw sa huling minuto, at pagkatapos ay pula, kasama kung gaano na katagal ang lampas (`+02:18`). Nakalista sa tabi nito ang mga participant sa Zoom na nakataas ang kamay, ayon sa pagkakasunod-sunod ng pagtataas nila; nakapangalan ang unang apat at bilang na lang ang iba, at bawat bagong nagtaas ng kamay ay nagpapakislap ng banner na "Nakataas ang kamay" nang ilang segundo habang nananatiling nakalista ang mga kamay. Ang malaking oras lang pa rin ang default na display.
 
-While the page is open, it keeps the device's screen awake, so a tablet at the lectern doesn't lock or dim mid-part. Where the browser doesn't allow that on the page's plain-HTTP address, it plays a silent video to hold the screen on instead.
+Habang nakabukas ang page, pinananatili nitong gising ang screen ng device, para hindi mag-lock o dumilim ang tablet sa lectern sa gitna ng isang bahagi. Kung hindi iyon pinapayagan ng browser sa plain-HTTP na address ng page, magpe-play na lang ito ng video na walang tunog para manatiling naka-on ang screen.
 
-The addresses to open on the device are listed in the timer popup, with a copy button. Change the port only if another program already uses it. Note that anyone on the same network can open the page while this is on; it shows nothing but the timer.
+Nakalista sa popup ng timer ang mga address na bubuksan sa device, na may button para kopyahin ang mga ito. Palitan lang ang port kung may ibang program na gumagamit na nito. Tandaan na puwedeng buksan ng sinumang nasa parehong network ang page habang naka-on ito; timer lang ang ipinapakita nito.
 
-The addresses are also listed in Settings, under the timer remote's port. If the page opens on this computer but not on the tablet, Windows Firewall is probably blocking it. Windows asks once whether M³ may accept connections, and if that question was dismissed, or M³ was only allowed on private networks while the computer's network is public, it keeps blocking without asking again. On Windows, M³ warns about it under the addresses, and **Allow in Windows Firewall** lets the page through after Windows asks for an administrator's permission. The Microsoft Store version allows it when it's installed.
+Nakalista rin ang mga address sa Mga Setting, sa ilalim ng port ng timer remote. Kung nagbubukas ang page sa computer na ito pero hindi sa tablet, malamang na hinaharangan ito ng Windows Firewall. Minsan lang nagtatanong ang Windows kung puwedeng tumanggap ng mga koneksiyon ang M³, at kung isinara ang tanong na iyon, o kung pinayagan lang ang M³ sa mga private network habang public ang network ng computer, patuloy nitong haharangan ang page nang hindi na nagtatanong uli. Sa Windows, nagbababala ang M³ tungkol dito sa ilalim ng mga address, at pinapadaan ng **Payagan sa Windows Firewall** ang page pagkatapos humingi ng Windows ng pahintulot ng administrator. Pinapayagan ito ng bersiyon sa Microsoft Store kapag na-install ito.
 
 **Default**: `false`, port `8787`
 
-### Timer Display Formats {#timer-display-formats}
+### Mga Format ng Display ng Timer {#timer-display-formats}
 
 <!-- **Settings**: `timerTimeOfDayDisplay`, `timerCountdownDisplay`, `timerCountdownWarningIndicator` -->
 
-Choose analog or digital display formats for the time of day and countdown timers. The countdown warning indicator can shift the analog countdown ring toward a warning color during the final minute.
+Pumili ng analog o digital na format ng pagpapakita para sa kasalukuyang oras at sa mga countdown timer. Puwedeng unti-unting ilipat ng indicator ng babala sa countdown ang analog na bilog ng countdown sa kulay ng babala sa huling minuto.
 
-The **Analog clock with time arc** countdown format shows the time left for a part as a wedge on an analog clock face, from the minute hand to the planned end, so one glance shows both the time of day and what's left. Overtime shows as a second wedge in the overtime color. It also applies to the pre-meeting countdown and works in count-up mode.
+Ipinapakita ng countdown format na **Analog na orasan na may arc ng oras** ang natitirang oras ng isang bahagi bilang hiwa sa mukha ng analog na orasan, mula sa minute hand hanggang sa nakaplanong pagtatapos, kaya sa isang tingin lang, makikita na ang kasalukuyang oras at ang natitira. Ipinapakita ang paglampas sa oras bilang ikalawang hiwa na nasa kulay ng paglampas sa oras. Ginagamit din ito sa countdown bago ang pulong, at gumagana ito kapag pataas ang bilang.
 
-### Meeting Countdown and Schedule Status {#meeting-countdown-and-schedule-status}
+### Countdown Bago ang Pulong at Status ng Iskedyul {#meeting-countdown-and-schedule-status}
 
 <!-- **Settings**: `timerEnableMeetingCountdown`, `timerMeetingCountdownMinutes`, `timerEnableMeetingAheadBehind` -->
 
-Show a countdown before scheduled meetings and optionally display whether the meeting is ahead of or behind schedule. The meeting countdown appears only on the timer display, not on the main media display.
+Magpakita ng countdown bago ang mga nakaiskedyul na pulong, at kung gusto mo, ipakita kung maaga o atrasado ang pulong sa iskedyul. Sa timer display lang lumalabas ang countdown bago ang pulong, hindi sa pangunahing media display.
 
-### Timer Appearance and Overtime {#timer-appearance-and-overtime}
+### Hitsura ng Timer at Paglampas sa Oras {#timer-appearance-and-overtime}
 
 <!-- **Settings**: `timerBackgroundColor`, `timerTextColor`, `timerTextSize`, `timerOvertimeIndicator`, `timerOvertimeBackgroundColor`, `timerOvertimeTextColor`, `timerOvertimeAnimation`, `timerOvertimeShowAmountOnly` -->
 
-Customize the timer text size and colors, and configure overtime indicators such as alternate colors, blinking, and showing only the elapsed overtime amount in count-up mode.
+I-customize ang laki at mga kulay ng text ng timer, at itakda ang mga indicator ng paglampas sa oras, gaya ng ibang mga kulay, pagkislap, at pagpapakita lang kung gaano katagal na lumampas sa oras kapag pataas ang bilang.
 
 ## Integrations {#integrations}
 
