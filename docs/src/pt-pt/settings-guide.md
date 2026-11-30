@@ -505,19 +505,7 @@ O conselho dura sempre um minuto. O programa da reunião, as horas de início pr
 
 ### Temporizador Remoto {#timer-remote}
 
-<!-- **Settings**: `timerRemoteEnable`, `timerRemoteFocusLayout`, `timerRemotePort` -->
-
-Quando esta opção está ativada, o M³ disponibiliza uma cópia só de leitura da janela do temporizador como página web na sua rede local, para um tablet ou telemóvel na tribuna: o orador vê o tempo restante sem que este apareça no ecrã da congregação nem na partilha do Zoom. A página acompanha o temporizador em tempo real, incluindo a contagem decrescente antes da reunião, o relógio, as cores de tempo excedido e o alerta de mão levantada, e todos os controlos continuam no M³.
-
-Com a opção **Disposição de foco no temporizador remoto** ativada, a página mostra antes o tempo num grande anel de progresso: verde-azulado enquanto houver tempo de sobra, amarelo no último minuto e depois vermelho, com o tempo excedido (`+02:18`). Os participantes do Zoom com a mão levantada aparecem ao lado, pela ordem em que a levantaram, os quatro primeiros pelo nome e os restantes num número, e cada nova mão faz piscar um aviso "Mão levantada" durante alguns segundos, enquanto as mãos continuam na lista. A apresentação predefinida continua a ser o tempo simples em tamanho grande.
-
-Enquanto a página estiver aberta, mantém o ecrã do dispositivo ligado, para que um tablet na tribuna não bloqueie nem escureça a meio de uma parte. Quando o navegador não o permite no endereço HTTP simples da página, a página reproduz um vídeo sem som para manter o ecrã ligado.
-
-Os endereços a abrir no dispositivo aparecem na janela pop-up do temporizador, com um botão para os copiar. Altere a porta apenas se outro programa já a estiver a utilizar. Tenha em conta que, enquanto esta opção estiver ativada, qualquer pessoa na mesma rede pode abrir a página; esta mostra apenas o temporizador.
-
-Os endereços também aparecem nas Definições, por baixo da porta do temporizador remoto. Se a página abrir neste computador mas não no tablet, é provável que a Firewall do Windows a esteja a bloquear. O Windows pergunta uma vez se o M³ pode aceitar ligações e, se essa pergunta foi fechada sem resposta, ou se o M³ só foi autorizado em redes privadas enquanto a rede do computador é pública, continua a bloquear a página sem voltar a perguntar. No Windows, o M³ avisa disso por baixo dos endereços, e **Permitir na Firewall do Windows** deixa passar a página depois de o Windows pedir a autorização de um administrador. A versão da Microsoft Store permite-o quando é instalada.
-
-**Predefinição**: `false`, porta `8787`
+The timer remote is now the [remote view](#remote-view), with a section of its own in Settings: besides the timer, it can show the countdown to the meeting and Zoom's raised hands. Profiles that had the timer remote on have the remote view on, showing the timer, on the same port. The tablet pairs once with a code (see [Pairing Devices](#remote-view-pairing)).
 
 ### Formatos de Apresentação do Temporizador {#timer-display-formats}
 
@@ -539,80 +527,144 @@ Mostrar uma contagem decrescente antes das reuniões programadas e, opcionalment
 
 Personalize o tamanho e as cores do texto do temporizador, e configure indicadores de tempo excedido, como cores alternativas, piscar e mostrar apenas o tempo excedido decorrido no modo de contagem crescente.
 
-## Integrations {#integrations}
+## Remote View {#remote-view}
 
-This category also holds the [shared folder](#settings-guide-folder-monitoring) settings, for adding media from Dropbox, OneDrive, iCloud Drive or Google Drive.
+### Remote View {#remote-view-enable}
 
-### Zoom Integration {#settings-guide-zoom-integration}
+<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
 
-#### Enable Zoom {#enable-zoom}
+When turned on, M³ serves a read-only screen on your local network for a tablet or phone at the lectern, so the speaker sees the time without it being on the congregation's screen or in a Zoom share. All the controls stay in M³, and only [paired devices](#remote-view-pairing) can see it.
+
+What it shows has a setting of its own for each part:
+
+- **Show the meeting timer**: the part being timed, the time left and the overtime, during the meeting. It's only offered when the meeting timer is on.
+- **Show the countdown to the meeting**: before the meeting, a countdown to its start time, from the meeting schedule. **Start the countdown this many minutes before** sets when it appears.
+- **Show raised hands from Zoom**: the Zoom participants whose hand is raised, in the order they raised them. It's only offered when the Zoom Meeting Manager's raised-hand alert is on (Windows).
+- **Show the media window** (beta): the pictures and videos the media window shows (see [Media Window](#remote-view-media)).
+
+When there's nothing else to show, the screen shows the time of day. With **Keep the screen on** (on by default), the page keeps the device's screen awake while it's open, so a tablet at the lectern doesn't lock or dim mid-part. It's set here, in M³, not on the device. Quando o navegador não o permite no endereço HTTP simples da página, a página reproduz um vídeo sem som para manter o ecrã ligado.
+
+**Default**: `false`; when on, the timer, the countdown (from 10 minutes before) and the raised hands are shown.
+
+### Media Window (Beta) {#remote-view-media}
+
+<!-- **Settings**: `remoteViewShowMedia` -->
+
+Shows the picture or video the media window shows, so the speaker sees what the congregation sees, with the time left in a video. For a song, it shows its title and the time left. The timer moves to a card beside it, with the raised hands under it, and on a phone held upright, everything is stacked. When nothing else is shown, the media takes the whole screen.
+
+The device plays the file itself, muted, so this computer does no extra work: a picture follows M³ as it's zoomed and moved, and a video starts once it really plays in the media window, then follows M³'s position and speed. The device keeps to M³'s clock, measuring the network's delay, so a video isn't behind by the time it takes to get there; a small difference is made up by playing a little faster or slower, and one of more than half a second by a jump. M³ only tells the device when something changes (play, pause, stop, speed, a jump to another point) and checks the video's position every 5 seconds. A website being shown isn't. Each file is only reachable by paired devices, at an address made for it that stops working once it's no longer shown. A device that can't play a video's format shows its title and time left instead.
+
+**Default**: `false`.
+
+### Focus Layout {#remote-view-focus-layout}
+
+<!-- **Settings**: `remoteViewFocusLayout` -->
+
+Shows the time in a large progress ring instead of the plain time: teal while there's time to spare, yellow in the last minute, then red with the amount of overtime (`+02:18`). The raised hands are listed beside it, in the order they were raised, with the first four by name and a count of the rest, and each new hand flashes a "Hand raised" banner for a few seconds.
+
+**Predefinição**: `true`
+
+### Pairing Devices {#remote-view-pairing}
+
+<!-- **Settings**: `remoteViewPairBeforeMeeting`, `remoteViewPair` -->
+
+A tablet or phone has to be paired once before it can see the remote view; until then it only sees a screen asking for a code. The remote view button on the action island (or **Pair a device** here) opens the remote view's popup, with a QR code, the address to open, and a 6-digit code:
+
+- Scan the QR code with the device's camera, and it's paired right away.
+- Or open the address in the device's browser and type the code. The code changes every minute, and the previous one keeps working for another minute.
+
+Codes only work while that popup is open in M³. After 5 wrong codes in a minute, a device has to wait a minute, and M³ warns you if someone keeps trying. A paired device is remembered on this computer, and connects by itself next time. The same popup lists the paired devices, which are connected now, and lets you rename them or forget one, which disconnects it at once. A device that hasn't connected for 90 days is forgotten.
+
+With **Show the pairing screen before each meeting** on, M³ opens this popup by itself on meeting days, after the Zoom steps and the song check, unless a paired device has already connected that day.
+
+On an iPad or iPhone, a remote view added to the Home Screen keeps its own data apart from Safari: pair it from there, by typing the code.
+
+**Default**: `true` (show before each meeting)
+
+### Port and Network {#remote-view-port}
+
+<!-- **Settings**: `remoteViewPort` -->
+
+The network port the remote view is served on. Change it only if another program already uses it. The addresses to open on the device are listed under this setting, with a copy button, the one this computer is on the network with first (not that of a virtual adapter, such as WSL's, a virtual machine's or a VPN's).
+
+Se a página abrir neste computador mas não no tablet, é provável que a Firewall do Windows a esteja a bloquear. O Windows pergunta uma vez se o M³ pode aceitar ligações e, se essa pergunta foi fechada sem resposta, ou se o M³ só foi autorizado em redes privadas enquanto a rede do computador é pública, continua a bloquear a página sem voltar a perguntar. No Windows, o M³ avisa disso por baixo dos endereços, e **Permitir na Firewall do Windows** deixa passar a página depois de o Windows pedir a autorização de um administrador. A versão da Microsoft Store permite-o quando é instalada.
+
+**Default**: `8787`
+
+## Integrações {#integrations}
+
+Esta categoria também contém as definições da [pasta partilhada](#settings-guide-folder-monitoring), para adicionar multimédia do Dropbox, OneDrive, iCloud Drive ou Google Drive.
+
+### Integração com o Zoom {#settings-guide-zoom-integration}
+
+#### Ativar o Zoom {#enable-zoom}
 
 <!-- **Setting**: `zoomEnable` -->
 
-Enable Zoom meeting integration features.
+Ativar as funcionalidades de integração com as reuniões do Zoom.
 
 **Predefinição**: `false`
 
-#### Screen Share Shortcut {#screen-share-shortcut}
+#### Atalho para Partilha de Ecrã {#screen-share-shortcut}
 
 <!-- **Setting**: `zoomScreenShareShortcut` -->
 
-Keyboard shortcut to trigger Zoom screen sharing.
+Atalho de teclado para iniciar a partilha de ecrã do Zoom.
 
 **Predefinição**: Nenhuma
 
-#### Auto-Focus Media Window {#zoom-auto-focus-media-window}
+#### Focar Automaticamente a Janela de Multimédia {#zoom-auto-focus-media-window}
 
 <!-- **Setting**: `zoomAutoFocusMediaWindow` -->
 
-Automatically focus the media window after Zoom screen sharing starts. This is usually not required, but can help on some systems if the media window regularly loses focus after screen sharing starts.
+Focar automaticamente a janela de multimédia após o início da partilha de ecrã no Zoom. Normalmente, isto não é necessário, mas pode ajudar em alguns sistemas se a janela de multimédia perder frequentemente o foco depois de a partilha de ecrã começar.
 
 **Predefinição**: `false`
 
-### Zoom Meeting Manager {#zoom-meeting-manager}
+### Gestor de Reuniões do Zoom {#zoom-meeting-manager}
 
-The Zoom Meeting Manager (beta, Windows only) operates the Zoom desktop app for you around each meeting. Its setup assistant, offered when you turn it on, walks you through each automation.
+O Gestor de Reuniões do Zoom (beta, só no Windows) controla por si a aplicação de computador do Zoom em cada reunião. O seu assistente de configuração, proposto quando o ativa, acompanha-o em cada automatização.
 
-#### While M³ Operates Zoom {#zoom-meeting-manager-overlay}
+#### Enquanto o M³ Controla o Zoom {#zoom-meeting-manager-overlay}
 
 <!-- **Setting**: `zoomCancelAutomationShortcut` -->
 
-Zoom offers no proper automation interface, so M³ drives the Zoom app through its accessibility interface, which works without moving the mouse, even while Zoom hides its toolbar. Zoom still brings its window forward for a moment when M³ presses its buttons, and the mouse only moves as a last resort, should Zoom ignore every other way. Whenever M³ operates Zoom, it covers its own window with a "M³ is operating Zoom" notice naming what is going on, with a **Cancel this automation** button. The same notice shows during the setup assistant's checks and the self-test. A global keyboard shortcut (default `Ctrl+Alt+Escape`), active only while an automation runs, cancels it from anywhere, even while Zoom has the focus. Cancelling stops M³ at once; Zoom may then be left part-way, so check it.
+O Zoom não oferece uma interface de automatização adequada, por isso o M³ controla a aplicação do Zoom através da sua interface de acessibilidade, que funciona sem mexer o rato, mesmo quando o Zoom oculta a barra de ferramentas. Mesmo assim, o Zoom traz a sua janela para a frente por um momento quando o M³ carrega nos botões, e o rato só se mexe como último recurso, se o Zoom ignorar todas as outras formas. Sempre que o M³ controla o Zoom, cobre a sua própria janela com um aviso "O M³ está a controlar o Zoom", que indica o que está a acontecer, com um botão **Cancelar esta automatização**. O mesmo aviso aparece durante as verificações do assistente de configuração e o autoteste. Um atalho de teclado global (por predefinição, `Ctrl+Alt+Escape`), ativo apenas enquanto uma automatização está em curso, cancela-a a partir de qualquer lado, mesmo quando o Zoom tem o foco. O cancelamento para o M³ de imediato; o Zoom pode então ficar a meio do processo, por isso verifique-o.
 
-**Default**: `Ctrl+Alt+Escape`
+**Predefinição**: `Ctrl+Alt+Escape`
 
-#### Raised-Hand Helper {#zoom-meeting-manager-hand-alert}
+#### Auxiliar de Mãos Levantadas {#zoom-meeting-manager-hand-alert}
 
 <!-- **Settings**: `zoomMeetingManagerHandAlert` -->
 
-During a meeting, M³ watches Zoom's participants list for raised hands. When someone raises their hand, a notification in M³ lets you **unmute** that participant with one click, and, once they are done speaking, **mute them again and lower their hand** with another. The Zoom button on the action island lists the raised hands with the same buttons. Every action goes to that participant's own row in Zoom, by their exact name; if two participants share a name, M³ touches neither.
+During a meeting, M³ watches Zoom's participants list for raised hands, every second. While you share in Zoom, Zoom hides its meeting window and the list with it: M³ then opens the list in a window of its own from Zoom's share toolbar, to keep reading it. Quando alguém levanta a mão, uma notificação no M³ permite-lhe **ligar o som** desse participante com um clique e, quando terminar de falar, **voltar a silenciá-lo e baixar-lhe a mão** com outro. O botão do Zoom na ilha de ações mostra a lista das mãos levantadas, com os mesmos botões. Cada ação vai para a linha desse participante no Zoom, pelo seu nome exato; se dois participantes tiverem o mesmo nome, o M³ não mexe em nenhum deles.
 
-If the [meeting timer](#meeting-timer) is enabled, a large hand with the participant's name also appears on the timer display for the chairman, and a **Hand alert** button in the timer and Zoom popups shows it by hand. This part needs the timer display; the notifications and buttons work without it.
+Se o [temporizador da reunião](#meeting-timer) estiver ativado, aparece também uma mão grande com o nome do participante na janela do temporizador, para o presidente, e um botão **Alerta de mão levantada** nas janelas pop-up do temporizador e do Zoom mostra-a manualmente. Esta parte precisa da janela do temporizador; as notificações e os botões funcionam sem ela.
 
-Zoom marks raised hands in its own language, so M³ first needs to learn how: with your meeting open in Zoom, click **Learn how Zoom marks raised hands**. M³ raises your own hand, reads how Zoom marks it in the participants list and which menu entry lowers it, then lowers it again. The setup assistant offers this step too.
+O Zoom assinala as mãos levantadas na sua própria língua, por isso o M³ tem primeiro de aprender como: com a reunião aberta no Zoom, clique em **Identificar como o Zoom assinala as mãos levantadas**. O M³ levanta a sua própria mão, lê como o Zoom a assinala na lista de participantes e qual a opção do menu que a baixa, e depois baixa-a novamente. O assistente de configuração também propõe este passo.
 
 **Predefinição**: `false`
 
-#### Window Layout {#zoom-meeting-manager-window-layout}
+#### Disposição das Janelas {#zoom-meeting-manager-window-layout}
 
 <!-- **Setting**: `zoomMeetingManagerWindowLayout` -->
 
-M³ can put Zoom's meeting window, and its own main window, where you want them on your screens. The setup assistant asks where in two steps, which the **Choose the layout** button here opens again at any time:
+O M³ pode colocar a janela da reunião do Zoom, e a sua própria janela principal, onde quiser nos seus ecrãs. O assistente de configuração pergunta onde em dois passos, que o botão **Escolher a disposição** aqui volta a abrir a qualquer momento:
 
-1. On a map of your screens as they are arranged, pick the screen for Zoom's meeting. The screen the media window fills is never offered. If Zoom's screen isn't the one M³ is on, choose whether Zoom has it to itself or shares it with M³ (M³ then moves there too).
-2. On a drawing of that screen at its real shape, drag the divider to share it between M³ and Zoom. It clicks onto the usual proportions (a half, a third, a quarter and so on); hold `Alt` to drag it freely. The divider never leaves a window smaller than it can be: Zoom needs more room while its participants list is open. On a portrait screen, the two windows go one above the other.
+1. Num mapa dos seus ecrãs, tal como estão dispostos, escolha o ecrã para a reunião do Zoom. O ecrã ocupado pela janela de multimédia nunca é proposto. Se o ecrã do Zoom não for aquele em que está o M³, escolha se o Zoom fica com o ecrã só para si ou se o partilha com o M³ (nesse caso, o M³ também passa para lá).
+2. Num desenho desse ecrã com a sua forma real, arraste o divisor para o repartir entre o M³ e o Zoom. O divisor encaixa nas proporções habituais (metade, um terço, um quarto, etc.); mantenha `Alt` premida para o arrastar livremente. O divisor nunca deixa uma janela mais pequena do que ela pode ficar: o Zoom precisa de mais espaço enquanto a lista de participantes está aberta. Num ecrã na vertical, as duas janelas ficam uma por cima da outra.
 
-As soon as the meeting opens, M³ opens Zoom's participants list if you asked it to, then puts both windows in place. From then on, it keeps Zoom where it belongs: when Zoom moves or resizes its window by itself, after screen sharing or as its participants list opens or closes, M³ puts it back. If you move or resize Zoom yourself, M³ leaves it where you put it until the next meeting. Each time M³ moves Zoom by itself, a notification says so, with two buttons should that get in the way: **Leave Zoom alone** stops it until M³ restarts, and **Turn off** turns the window layout off until you turn it back on here. When screens are connected or removed, M³ arranges the windows again; if Zoom's screen is no longer there, Zoom shares M³'s screen and M³ tells you so.
+Assim que a reunião abre, o M³ abre a lista de participantes do Zoom, se o tiver pedido, e depois coloca as duas janelas no lugar. A partir daí, mantém o Zoom no seu lugar: quando o Zoom move ou redimensiona a sua janela por si próprio, depois de uma partilha de ecrã ou quando a lista de participantes abre ou fecha, o M³ volta a colocá-lo no lugar. Se mover ou redimensionar o Zoom manualmente, o M³ deixa-o onde o colocou até à reunião seguinte. Sempre que o M³ move o Zoom por si próprio, uma notificação indica-o, com dois botões caso isso atrapalhe: **Não mexer no Zoom** para-o até o M³ ser reiniciado, e **Desativar** desativa a disposição das janelas até a voltar a ativar aqui. Quando são ligados ou desligados ecrãs, o M³ volta a organizar as janelas; se o ecrã do Zoom já não estiver disponível, o Zoom partilha o ecrã do M³ e o M³ informa-o disso.
 
-While Zoom shares the media window, it hides its own meeting window, participants list included. With **Show the participants list while sharing** on, M³ then opens Zoom's participants list in a window of its own, in Zoom's place, so you still see who raises a hand to comment. If you close it, it stays closed until the next share; Zoom closes it by itself when sharing stops, and its meeting window comes back in place.
+Enquanto o Zoom partilha a janela de multimédia, oculta a sua própria janela da reunião, incluindo a lista de participantes. Com a opção **Mostrar a lista de participantes durante a partilha** ativada, o M³ abre então a lista de participantes do Zoom numa janela própria, no lugar do Zoom, para que continue a ver quem levanta a mão para comentar. Se a fechar, fica fechada até à partilha seguinte; o Zoom fecha-a por si próprio quando a partilha termina, e a janela da reunião volta ao seu lugar.
 
-With Zoom's **Meeting window view** set to **Dual window** (**Use dual monitors** in older versions of Zoom), Zoom opens a second window (showing the shared screen or the speaker). M³ puts it full screen on the media window's screen, behind the media window: hide the media window to show it, for example to see the participants.
+Com a opção **Meeting window view** do Zoom definida como **Dual window** (**Use dual monitors** nas versões mais antigas do Zoom), o Zoom abre uma segunda janela (que mostra o ecrã partilhado ou o orador). O M³ coloca-a em ecrã inteiro no ecrã da janela de multimédia, por trás da janela de multimédia: oculte a janela de multimédia para a mostrar, por exemplo para ver os participantes.
 
-When **Snap them with Windows** is on, M³ snaps the two windows side by side with Windows' own snapping, as if you had dragged them to the edges of the screen, so dragging the border between them resizes both. To do so, M³ brings each window forward for a moment.
+Quando a opção **Ajustá-las com o Windows** está ativada, o M³ ajusta as duas janelas lado a lado com o próprio ajuste do Windows, como se as tivesse arrastado para as extremidades do ecrã, para que, ao arrastar a margem entre elas, ambas sejam redimensionadas. Para isso, o M³ traz cada janela para a frente por um momento.
 
-The **Arrange windows** button in the Zoom popup puts everything back in place at any time. The window layout is kept per computer, since it depends on its screens.
+O botão **Organizar janelas** na janela pop-up do Zoom volta a colocar tudo no lugar a qualquer momento. A disposição das janelas é guardada por computador, uma vez que depende dos seus ecrãs.
 
-**Default**: off
+**Predefinição**: desativada
 
 ### OBS Studio Integration {#settings-guide-obs-integration}
 

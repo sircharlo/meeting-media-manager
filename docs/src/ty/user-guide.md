@@ -168,7 +168,7 @@ E fa’aite te pitopito **Tapao rima** i roto i te ha’amāramarama iti o te fa
 
 #### Te fa’atere-hora i ni’a i te hō’ē tablet {#user-guide-timer-remote}
 
-Tē hōro’a te [Haapa'oraa taime mai te ātea](/settings-guide#timer-remote), ’ia hina’arohia, i te hō’ē hōho’a ta’io-noa o te tapura hora mai te hō’ē ’api itenati i ni’a i tō ’oe reni itenati nō te fare. ’A ’iriti i te vāhi e fa’aitehia i roto i te ha’amāramarama iti o te fa’atere-hora i roto i te porotarama itenati o te hō’ē tablet ’aore rā te hō’ē niuniu i te ’amura’i ’ōrero, ’e e ’ite te ’ōrero ana’e i te taime e toe ra, ’area te mau fa’aterera’a ato’a e vai noa i roto ia M³. E fa’aite tōna fa’anahora’a fa’atāpū i te taime i roto i te hō’ē tāpura o te haere mua, ’e e fa’aite i te mau i’oa o te mau ta’ata o Zoom i fa’ateitei i tō rātou rima i te taha. E fa’aara ato’a te ’api i te paruai o te tablet ’ia matara ana, ’ia ’ore ai e tāpū i roto i te hō’ē tuha’a.
+The optional [remote view](/settings-guide#remote-view) shows the timer, the countdown to the meeting, Zoom's raised hands and, in beta, the pictures and videos the media window shows on a tablet or phone at the lectern, so the speaker sees the remaining time privately, while all the controls stay in M³. Pair the device once by scanning the QR code M³ shows, or by typing its code: the remote view button on the action island opens its popup, and M³ opens it by itself before meetings until a paired device connects. Its focus layout shows the time in a progress ring, with the names of Zoom participants who raised their hand listed beside it. E fa’aara ato’a te ’api i te paruai o te tablet ’ia matara ana, ’ia ’ore ai e tāpū i roto i te hō’ē tuha’a.
 
 #### Fa’a’ohipara’a vitiviti {#user-guide-timer-quick-access}
 

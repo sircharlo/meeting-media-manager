@@ -65,7 +65,7 @@ Ha használja őket, az M³ ezekkel is együttműködik a számítógépén vagy
 
 - **Zoom:** Az M³ vezérli a számítógépén lévő Zoom-alkalmazást. Saját maga semmit sem küld a Zoom szervereire.
 - **OBS Studio:** Az M³ a számítógépén vagy a helyi hálózaton futó OBS Studio alkalmazáshoz csatlakozik.
-- **A távoli időzítő:** Az M³ egy kis webszervert futtat a helyi hálózatán, hogy egy másik eszköz megjeleníthesse az összejöveteli időzítőt.
+- **The remote view:** M³ runs a small web server on your local network, so a tablet or phone you paired with it can show the meeting timer, the countdown to the meeting, Zoom's raised hands and, if you turn it on, the picture or video the media window shows (only that file, only to paired devices, while it's shown). Paired devices are remembered on your computer only.
 
 Ha Jehova Tanúi hivatalos weboldalát az M³ weboldal-ablakában jeleníti meg, az ugyanúgy működik, mint egy webböngészőben.
 

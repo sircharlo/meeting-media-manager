@@ -505,19 +505,7 @@ O conselho sempre dura um minuto. A programação da reunião, os horários de i
 
 ### Temporizador remoto {#timer-remote}
 
-<!-- **Settings**: `timerRemoteEnable`, `timerRemoteFocusLayout`, `timerRemotePort` -->
-
-Quando esta opção está ativada, o M³ disponibiliza uma cópia somente leitura da tela do temporizador como uma página web na sua rede local, para um tablet ou celular na tribuna: o orador vê o tempo restante sem que ele apareça na tela da congregação ou em um compartilhamento do Zoom. A página acompanha o temporizador em tempo real, incluindo a contagem regressiva antes da reunião, o relógio, as cores de tempo excedido e o alerta de mão levantada, e todos os controles continuam no M³.
-
-Com o **layout de foco do temporizador remoto** ativado, a página mostra o tempo em um grande anel de progresso: verde-azulado enquanto há tempo, amarelo no último minuto e depois vermelho com o tempo excedido (`+02:18`). Os participantes do Zoom que levantaram a mão são listados ao lado, na ordem em que fizeram isso, os quatro primeiros pelo nome e o restante por uma contagem, e cada nova mão faz piscar um aviso «Mão levantada» por alguns segundos enquanto as mãos continuam listadas. A exibição padrão continua sendo o tempo grande simples.
-
-Enquanto a página estiver aberta, ela mantém a tela do dispositivo ligada, para que um tablet na tribuna não bloqueie nem escureça no meio de uma parte. Onde o navegador não permite isso no endereço HTTP simples da página, ela reproduz um vídeo silencioso para manter a tela ligada.
-
-Os endereços para abrir no dispositivo aparecem no pop-up do temporizador, com um botão para copiar. Só altere a porta se outro programa já a estiver usando. Observe que qualquer pessoa na mesma rede pode abrir a página enquanto esta opção estiver ativada; ela não mostra nada além do temporizador.
-
-Os endereços também aparecem em Configurações, abaixo da porta do temporizador remoto. Se a página abre neste computador, mas não no tablet, provavelmente o Firewall do Windows está bloqueando. O Windows pergunta apenas uma vez se o M³ pode aceitar conexões, e se essa pergunta foi fechada, ou se o M³ só foi permitido em redes privadas enquanto a rede do computador é pública, ele continua bloqueando sem perguntar de novo. No Windows, o M³ avisa sobre isso abaixo dos endereços, e **Permitir no Firewall do Windows** libera a página depois que o Windows pede a permissão de um administrador. A versão da Microsoft Store já permite isso na instalação.
-
-**Padrão**: `false`, porta `8787`
+The timer remote is now the [remote view](#remote-view), with a section of its own in Settings: besides the timer, it can show the countdown to the meeting and Zoom's raised hands. Profiles that had the timer remote on have the remote view on, showing the timer, on the same port. The tablet pairs once with a code (see [Pairing Devices](#remote-view-pairing)).
 
 ### Formatos de exibição do temporizador {#timer-display-formats}
 
@@ -538,6 +526,70 @@ Mostra uma contagem regressiva antes das reuniões programadas e, opcionalmente,
 <!-- **Settings**: `timerBackgroundColor`, `timerTextColor`, `timerTextSize`, `timerOvertimeIndicator`, `timerOvertimeBackgroundColor`, `timerOvertimeTextColor`, `timerOvertimeAnimation`, `timerOvertimeShowAmountOnly` -->
 
 Personalize o tamanho e as cores do texto do temporizador e configure os indicadores de tempo excedido, como cores alternativas, texto piscando e a exibição apenas do tempo excedido decorrido no modo progressivo.
+
+## Remote View {#remote-view}
+
+### Remote View {#remote-view-enable}
+
+<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
+
+When turned on, M³ serves a read-only screen on your local network for a tablet or phone at the lectern, so the speaker sees the time without it being on the congregation's screen or in a Zoom share. All the controls stay in M³, and only [paired devices](#remote-view-pairing) can see it.
+
+What it shows has a setting of its own for each part:
+
+- **Show the meeting timer**: the part being timed, the time left and the overtime, during the meeting. It's only offered when the meeting timer is on.
+- **Show the countdown to the meeting**: before the meeting, a countdown to its start time, from the meeting schedule. **Start the countdown this many minutes before** sets when it appears.
+- **Show raised hands from Zoom**: the Zoom participants whose hand is raised, in the order they raised them. It's only offered when the Zoom Meeting Manager's raised-hand alert is on (Windows).
+- **Show the media window** (beta): the pictures and videos the media window shows (see [Media Window](#remote-view-media)).
+
+When there's nothing else to show, the screen shows the time of day. With **Keep the screen on** (on by default), the page keeps the device's screen awake while it's open, so a tablet at the lectern doesn't lock or dim mid-part. It's set here, in M³, not on the device. Onde o navegador não permite isso no endereço HTTP simples da página, ela reproduz um vídeo silencioso para manter a tela ligada.
+
+**Default**: `false`; when on, the timer, the countdown (from 10 minutes before) and the raised hands are shown.
+
+### Media Window (Beta) {#remote-view-media}
+
+<!-- **Settings**: `remoteViewShowMedia` -->
+
+Shows the picture or video the media window shows, so the speaker sees what the congregation sees, with the time left in a video. For a song, it shows its title and the time left. The timer moves to a card beside it, with the raised hands under it, and on a phone held upright, everything is stacked. When nothing else is shown, the media takes the whole screen.
+
+The device plays the file itself, muted, so this computer does no extra work: a picture follows M³ as it's zoomed and moved, and a video starts once it really plays in the media window, then follows M³'s position and speed. The device keeps to M³'s clock, measuring the network's delay, so a video isn't behind by the time it takes to get there; a small difference is made up by playing a little faster or slower, and one of more than half a second by a jump. M³ only tells the device when something changes (play, pause, stop, speed, a jump to another point) and checks the video's position every 5 seconds. A website being shown isn't. Each file is only reachable by paired devices, at an address made for it that stops working once it's no longer shown. A device that can't play a video's format shows its title and time left instead.
+
+**Default**: `false`.
+
+### Focus Layout {#remote-view-focus-layout}
+
+<!-- **Settings**: `remoteViewFocusLayout` -->
+
+Shows the time in a large progress ring instead of the plain time: teal while there's time to spare, yellow in the last minute, then red with the amount of overtime (`+02:18`). The raised hands are listed beside it, in the order they were raised, with the first four by name and a count of the rest, and each new hand flashes a "Hand raised" banner for a few seconds.
+
+**Padrão**: `true`
+
+### Pairing Devices {#remote-view-pairing}
+
+<!-- **Settings**: `remoteViewPairBeforeMeeting`, `remoteViewPair` -->
+
+A tablet or phone has to be paired once before it can see the remote view; until then it only sees a screen asking for a code. The remote view button on the action island (or **Pair a device** here) opens the remote view's popup, with a QR code, the address to open, and a 6-digit code:
+
+- Scan the QR code with the device's camera, and it's paired right away.
+- Or open the address in the device's browser and type the code. The code changes every minute, and the previous one keeps working for another minute.
+
+Codes only work while that popup is open in M³. After 5 wrong codes in a minute, a device has to wait a minute, and M³ warns you if someone keeps trying. A paired device is remembered on this computer, and connects by itself next time. The same popup lists the paired devices, which are connected now, and lets you rename them or forget one, which disconnects it at once. A device that hasn't connected for 90 days is forgotten.
+
+With **Show the pairing screen before each meeting** on, M³ opens this popup by itself on meeting days, after the Zoom steps and the song check, unless a paired device has already connected that day.
+
+On an iPad or iPhone, a remote view added to the Home Screen keeps its own data apart from Safari: pair it from there, by typing the code.
+
+**Default**: `true` (show before each meeting)
+
+### Port and Network {#remote-view-port}
+
+<!-- **Settings**: `remoteViewPort` -->
+
+The network port the remote view is served on. Change it only if another program already uses it. The addresses to open on the device are listed under this setting, with a copy button, the one this computer is on the network with first (not that of a virtual adapter, such as WSL's, a virtual machine's or a VPN's).
+
+Se a página abre neste computador, mas não no tablet, provavelmente o Firewall do Windows está bloqueando. O Windows pergunta apenas uma vez se o M³ pode aceitar conexões, e se essa pergunta foi fechada, ou se o M³ só foi permitido em redes privadas enquanto a rede do computador é pública, ele continua bloqueando sem perguntar de novo. No Windows, o M³ avisa sobre isso abaixo dos endereços, e **Permitir no Firewall do Windows** libera a página depois que o Windows pede a permissão de um administrador. A versão da Microsoft Store já permite isso na instalação.
+
+**Default**: `8787`
 
 ## Integrações {#integrations}
 
@@ -585,7 +637,7 @@ O Zoom não oferece uma interface de automação adequada, por isso o M³ contro
 
 <!-- **Settings**: `zoomMeetingManagerHandAlert` -->
 
-Durante uma reunião, o M³ observa a lista de participantes do Zoom em busca de mãos levantadas. Quando alguém levanta a mão, uma notificação no M³ permite **ativar o áudio** desse participante com um clique e, quando ele terminar de falar, **desativar o áudio de novo e abaixar a mão** com outro clique. O botão do Zoom na barra de ações lista as mãos levantadas com os mesmos botões. Cada ação é feita na linha desse participante no Zoom, pelo nome exato; se dois participantes tiverem o mesmo nome, o M³ não mexe em nenhum dos dois.
+During a meeting, M³ watches Zoom's participants list for raised hands, every second. While you share in Zoom, Zoom hides its meeting window and the list with it: M³ then opens the list in a window of its own from Zoom's share toolbar, to keep reading it. Quando alguém levanta a mão, uma notificação no M³ permite **ativar o áudio** desse participante com um clique e, quando ele terminar de falar, **desativar o áudio de novo e abaixar a mão** com outro clique. O botão do Zoom na barra de ações lista as mãos levantadas com os mesmos botões. Cada ação é feita na linha desse participante no Zoom, pelo nome exato; se dois participantes tiverem o mesmo nome, o M³ não mexe em nenhum dos dois.
 
 Se o [temporizador da reunião](#meeting-timer) estiver ativado, uma mão grande com o nome do participante também aparece na tela do temporizador para o presidente, e um botão **Alerta de mão levantada** nos pop-ups do temporizador e do Zoom mostra o alerta manualmente. Essa parte precisa da tela do temporizador; as notificações e os botões funcionam sem ela.
 

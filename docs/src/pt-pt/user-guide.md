@@ -168,7 +168,7 @@ Um botão **Alerta de mão levantada** na janela pop-up do temporizador mostra u
 
 #### Temporizador num Tablet {#user-guide-timer-remote}
 
-O [temporizador remoto](/settings-guide#timer-remote) opcional disponibiliza uma cópia só de leitura da janela do temporizador como página web na sua rede local. Abra o endereço mostrado na janela pop-up do temporizador no navegador de um tablet ou telemóvel na tribuna, e o orador vê o tempo restante de forma discreta, enquanto todos os controlos continuam no M³. A sua disposição de foco opcional mostra o tempo num anel de progresso, com os nomes dos participantes do Zoom que levantaram a mão listados ao lado. A página também mantém o ecrã do tablet ligado enquanto está aberta, para que não bloqueie a meio de uma parte.
+The optional [remote view](/settings-guide#remote-view) shows the timer, the countdown to the meeting, Zoom's raised hands and, in beta, the pictures and videos the media window shows on a tablet or phone at the lectern, so the speaker sees the remaining time privately, while all the controls stay in M³. Pair the device once by scanning the QR code M³ shows, or by typing its code: the remote view button on the action island opens its popup, and M³ opens it by itself before meetings until a paired device connects. Its focus layout shows the time in a progress ring, with the names of Zoom participants who raised their hand listed beside it. A página também mantém o ecrã do tablet ligado enquanto está aberta, para que não bloqueie a meio de uma parte.
 
 #### Acesso Rápido {#user-guide-timer-quick-access}
 

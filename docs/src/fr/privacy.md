@@ -65,7 +65,7 @@ Si vous les utilisez, M³ fonctionne aussi avec les éléments suivants, sur vot
 
 - **Zoom :** M³ contrôle l'application Zoom sur votre ordinateur. M³ lui-même n'envoie rien aux serveurs de Zoom.
 - **OBS Studio :** M³ se connecte à OBS Studio sur votre ordinateur ou votre réseau local.
-- **Le minuteur à distance :** M³ fait fonctionner un petit serveur web sur votre réseau local, pour qu'un autre appareil puisse afficher le minuteur de réunion.
+- **The remote view:** M³ runs a small web server on your local network, so a tablet or phone you paired with it can show the meeting timer, the countdown to the meeting, Zoom's raised hands and, if you turn it on, the picture or video the media window shows (only that file, only to paired devices, while it's shown). Paired devices are remembered on your computer only.
 
 Lorsque vous affichez le site web officiel des Témoins de Jéhovah dans la fenêtre du site web de M³, il fonctionne comme dans un navigateur web.
 

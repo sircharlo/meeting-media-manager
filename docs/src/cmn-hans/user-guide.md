@@ -168,7 +168,7 @@ M³ 会按聚会类型和节目部分自动整理媒体：
 
 #### 在平板电脑上显示计时器 {#user-guide-timer-remote}
 
-可选的[远程计时器](/settings-guide#timer-remote)会在本地网络上以网页形式提供计时器显示的只读副本。在讲台上的平板电脑或手机浏览器中打开计时器弹出窗口中显示的地址，讲者就能私下看到剩余时间，而所有控制仍保留在 M³ 中。它的可选聚焦布局会用进度环显示时间，并在旁边列出已举手的 Zoom 参与者姓名。页面打开期间还会保持平板电脑屏幕常亮，以免在节目进行中锁定。
+The optional [remote view](/settings-guide#remote-view) shows the timer, the countdown to the meeting, Zoom's raised hands and, in beta, the pictures and videos the media window shows on a tablet or phone at the lectern, so the speaker sees the remaining time privately, while all the controls stay in M³. Pair the device once by scanning the QR code M³ shows, or by typing its code: the remote view button on the action island opens its popup, and M³ opens it by itself before meetings until a paired device connects. Its focus layout shows the time in a progress ring, with the names of Zoom participants who raised their hand listed beside it. 页面打开期间还会保持平板电脑屏幕常亮，以免在节目进行中锁定。
 
 #### 快速访问 {#user-guide-timer-quick-access}
 
