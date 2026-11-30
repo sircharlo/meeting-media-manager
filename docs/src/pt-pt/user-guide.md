@@ -1,473 +1,473 @@
-# User Guide {#user-guide}
+# Guia do Utilizador {#user-guide}
 
-This comprehensive user guide will help you master all the features of M³, from basic setup to advanced media presentation techniques.
+Este guia do utilizador completo vai ajudá-lo a dominar todas as funcionalidades do M³, desde a configuração básica até às técnicas avançadas de apresentação de multimédia.
 
-## Getting Started {#getting-started}
+## Primeiros Passos {#getting-started}
 
-### Download and Install {#download-and-install}
+### Descarregar e Instalar {#download-and-install}
 
-Get the latest version from the [Download page](download). It recommends the best build for your device and shows the latest version.
+Obtenha a versão mais recente na [página de downloads](download). Esta página recomenda a versão mais adequada para o seu dispositivo e mostra a versão mais recente.
 
-### First Launch {#first-launch}
+### Primeiro Arranque {#first-launch}
 
-When you first launch M³, you'll be guided through a setup wizard that will configure the essential settings for your congregation:
+Quando abrir o M³ pela primeira vez, um assistente de configuração vai acompanhá-lo na configuração das definições essenciais para a sua congregação:
 
-1. **Choose your interface language** - This determines what language M³'s menus and buttons will be displayed in
-2. **Select profile type** - Choose "Regular" for normal congregation use or "Other" for special events
-3. **Configure congregation information** - Enter your congregation details or use the automatic lookup feature
-4. **Set up meeting schedule** - Configure your midweek and weekend meeting times
-5. **Optional features** - Configure OBS integration, background music, and other advanced features
+1. **Escolha a língua da interface** - Determina a língua em que os menus e os botões do M³ vão ser apresentados
+2. **Selecione o tipo de perfil** - Escolha "Regular" para a utilização normal da congregação ou "Outro" para eventos especiais
+3. **Configure as informações da congregação** - Introduza os dados da sua congregação ou use a funcionalidade de pesquisa automática
+4. **Defina o horário das reuniões** - Configure as horas das reuniões de semana e de fim de semana
+5. **Funcionalidades opcionais** - Configure a integração com o OBS, a música de fundo e outras funcionalidades avançadas
 
 :::tip Dica
 
-Take your time during setup - but you can always change these settings later in the Settings menu.
+Não tenha pressa durante a configuração - mas pode sempre alterar estas definições mais tarde, no menu Definições.
 
 :::
 
-### Main Interface Overview {#main-interface}
+### Visão Geral da Interface Principal {#main-interface}
 
-The main M³ interface consists of several key areas:
+A interface principal do M³ é composta por várias áreas importantes:
 
-- **Navigation Drawer** - Access different sections and settings
-- **Calendar View** - Browse media by date
-- **Media List** - View and manage media for selected dates
-- **Toolbar** - Quick access to common functions
-- **Status Bar** - Shows download progress, and background music and OBS Studio connection status
+- **Painel de Navegação** - Aceda às diferentes secções e às definições
+- **Vista de Calendário** - Navegue pela multimédia por data
+- **Lista de Multimédia** - Veja e faça a gestão da multimédia das datas selecionadas
+- **Barra de Ferramentas** - Acesso rápido às funções mais usadas
+- **Barra de Estado** - Mostra o progresso dos downloads e o estado da música de fundo e da ligação ao OBS Studio
 
-## Media Management {#user-guide-media-management}
+## Gestão de Multimédia {#user-guide-media-management}
 
-### Understanding the Calendar View {#calendar-view}
+### Compreender a Vista de Calendário {#calendar-view}
 
-Click the date at the top of the window to open the calendar. It shows every week M³ prepares media for, starting with the current one:
+Clique na data, na parte superior da janela, para abrir o calendário. O calendário mostra todas as semanas para as quais o M³ prepara multimédia, a começar pela semana atual:
 
-- **Weeks** - Each row is a week from Monday to Sunday, named "This week", "Next week", "In 2 weeks" and so on, with its dates
-- **Meeting Days** - Meeting days are tinted by their status: green when their media is ready, orange when it isn't ready yet, and red if it couldn't be fetched. Days with media you added yourself are purple. A legend under the calendar explains the colors
-- **Special Weeks** - During the circuit overseer's visit and the week of the Memorial, that week's meeting days take the week's color and the week is named under its dates. A label next to the date at the top of the window says what's different on the selected day
-- **Keyboard** - Use the arrow keys to move between days, and Enter to select one
+- **Semanas** - Cada linha é uma semana, de segunda-feira a domingo, com o nome "Esta semana", "Próxima semana", "Daqui a 2 semanas" e assim por diante, e as respetivas datas
+- **Dias de Reunião** - Os dias de reunião aparecem coloridos de acordo com o seu estado: verde quando a multimédia está pronta, laranja quando ainda não está pronta e vermelho se não foi possível obtê-la. Os dias com multimédia adicionada por si ficam roxos. Uma legenda por baixo do calendário explica as cores
+- **Semanas Especiais** - Durante a visita do superintendente de circuito e na semana do Memorial, os dias de reunião dessa semana ficam com a cor da semana e o nome da semana aparece por baixo das respetivas datas. Uma etiqueta ao lado da data, na parte superior da janela, indica o que muda no dia selecionado
+- **Teclado** - Use as teclas de seta para passar de um dia para outro e Enter para selecionar um dia
 
-### Organizing Media {#organizing-media}
+### Organizar a Multimédia {#organizing-media}
 
-M³ automatically organizes media by meeting type and section:
+O M³ organiza automaticamente a multimédia por tipo de reunião e por secção:
 
-- **Meeting Sections** - Media is grouped by meeting parts (Public Talk, Treasures from God's Word, etc.)
-- **Custom Sections** - You can create custom sections for additional media if no meeting is scheduled on that particular day
-- **Manual Sorting** - Drag media items into the order you need, or reset the order when needed
-- **Repeated Playback** - Loop a single media item or repeat every item in a section until playback is stopped manually
+- **Secções da Reunião** - A multimédia é agrupada pelas partes da reunião (Discurso público, Tesouros da Palavra de Deus, etc.)
+- **Secções Personalizadas** - Pode criar secções personalizadas para multimédia adicional se não houver nenhuma reunião agendada nesse dia
+- **Ordenação Manual** - Arraste os itens multimédia para a ordem de que precisa ou reponha a ordem quando for necessário
+- **Reprodução Repetida** - Repita continuamente um único item multimédia ou repita todos os itens de uma secção até a reprodução ser parada manualmente
 
-### Hidden and Missing Media {#hidden-and-missing-media}
+### Multimédia Oculta e em Falta {#hidden-and-missing-media}
 
-Media can be hidden from the meeting list without deleting the automatically downloaded files. If media is hidden by mistake, use **Show hidden media** for the selected day.
+A multimédia pode ser ocultada da lista da reunião sem apagar os ficheiros descarregados automaticamente. Se alguma multimédia for ocultada por engano, use **Mostrar multimédia oculta** no dia selecionado.
 
-If M³ reports missing media, first check whether the item is expected to become available closer to the meeting date. You can also add the missing item manually with the **Add media** menu or by dragging it into the media list.
+Se o M³ indicar que há multimédia em falta, verifique primeiro se é provável que o item fique disponível mais perto da data da reunião. Também pode adicionar manualmente o item em falta com o menu **Adicionar multimédia** ou arrastá-lo para a lista de multimédia.
 
-## Media Presentation {#media-presentation}
+## Apresentação de Multimédia {#media-presentation}
 
-### Opening the Media Player {#opening-media-player}
+### Abrir o Leitor Multimédia {#opening-media-player}
 
-To present media during a meeting:
+Para apresentar multimédia durante uma reunião:
 
-1. Select the date and media item you want to present
-2. Click the play button or use the keyboard shortcut
-3. The media will start playing on the media display
-4. Use the controls to play, pause, or navigate through media
+1. Selecione a data e o item multimédia que pretende apresentar
+2. Clique no botão de reprodução ou use o atalho de teclado
+3. A multimédia começa a ser reproduzida na janela de multimédia
+4. Use os controlos para reproduzir, pausar ou navegar pela multimédia
 
-### Media Player Controls {#media-player-controls}
+### Controlos do Leitor Multimédia {#media-player-controls}
 
-The media player provides comprehensive controls:
+O leitor multimédia oferece controlos completos:
 
-- **Play/Pause** - Start or pause media playback
-- **Stop** - Stop playback
+- **Reproduzir/Pausar** - Inicia ou pausa a reprodução da multimédia
+- **Parar** - Para a reprodução
 
 <!-- - **Previous/Next** - Navigate between media items
 - **Volume** - Adjust playback volume -->
 
 <!-- - **Fullscreen** - Toggle fullscreen mode -->
 
-- **Zoom/Pan** - Hold Ctrl or Shift and use the mouse wheel, or pinch on a touchpad, to zoom, then drag to pan (for images)
-- **Live Preview** - When enabled, show a preview of the audience media window in the main app
-- **Playback Speed** - When enabled in settings, adjust audio and video speed from the media item context menu
+- **Zoom/Deslocamento** - Mantenha premida a tecla Ctrl ou Shift e use a roda do rato, ou faça o gesto de pinça no painel tátil, para fazer zoom e, depois, arraste para deslocar a imagem (nas imagens)
+- **Pré-visualização em Direto** - Quando esta opção está ativada, mostra na aplicação principal uma pré-visualização da janela de multimédia que a assistência vê
+- **Velocidade de Reprodução** - Quando esta opção está ativada nas definições, ajuste a velocidade do áudio e do vídeo a partir do menu de contexto do item multimédia
 
-### Advanced Presentation Features {#advanced-presentation}
+### Funcionalidades de Apresentação Avançadas {#advanced-presentation}
 
-#### Custom Timing {#custom-timing}
+#### Temporização Personalizada {#custom-timing}
 
-Set custom start and end times for media:
+Defina tempos de início e de fim personalizados para a multimédia:
 
 <!-- 1. Right-click on a media item
 2. Select "Edit Timing" -->
 
-1. Click on the duration of a video on the top left of its thumbnail
-2. Set start and end times
-3. Save your changes
+1. Clique na duração de um vídeo, no canto superior esquerdo da respetiva miniatura
+2. Defina os tempos de início e de fim
+3. Guarde as alterações
 
-#### Zoom and Pan {#zoom-pan}
+#### Zoom e Deslocamento {#zoom-pan}
 
-For images and videos:
+Para imagens e vídeos:
 
-- **Zoom In/Out** - Hold Ctrl or Shift and use the mouse wheel, pinch on a touchpad, or use the zoom controls on the thumbnail
-- **Pan** - Once zoomed in, click and drag the thumbnail to move the image around (drag the rest of the row to reorder the item)
-- **Reset Zoom** - Click to return to original zoom
+- **Aproximar/Afastar** - Mantenha premida a tecla Ctrl ou Shift e use a roda do rato, faça o gesto de pinça no painel tátil ou use os controlos de zoom na miniatura
+- **Deslocar** - Depois de aproximar, clique na miniatura e arraste-a para mover a imagem (arraste o resto da linha para reordenar o item)
+- **Repor o Zoom** - Clique para voltar ao zoom original
 
-#### Keyboard Shortcuts {#user-guide-keyboard-shortcuts}
+#### Atalhos de Teclado {#user-guide-keyboard-shortcuts}
 
-Configure custom keyboard shortcuts for quick access. Note that no keyboard shortcuts are set by default.
+Configure atalhos de teclado personalizados para ter um acesso rápido. Note que, por defeito, não está definido nenhum atalho de teclado.
 
-**Built-in Media Controls** (when main window is focused and showing the media list):
+**Controlos de Multimédia Integrados** (quando a janela principal está em foco e a mostrar a lista de multimédia):
 
-- **Tab/Shift+Tab** - Navigate between media items
-- **Up/Down Arrow** - Navigate between media items
-- **Space** - Play/Pause media
-- **Escape** - Stop media
+- **Tab/Shift+Tab** - Navega entre os itens multimédia
+- **Seta para cima/baixo** - Navega entre os itens multimédia
+- **Barra de espaço** - Reproduz/pausa a multimédia
+- **Esc** - Para a multimédia
 
-**Customizable Shortcuts** (when enabled in settings):
+**Atalhos Personalizáveis** (quando ativados nas definições):
 
-- **Media Window** - Open/close media window
-- **Previous/Next Media** - Navigate between media items
-- **Pause/Resume** - Control media playback
-- **Stop Media** - Stop media playback
-- **Music Toggle** - Control background music
+- **Janela de Multimédia** - Abre/fecha a janela de multimédia
+- **Multimédia Anterior/Seguinte** - Navega entre os itens multimédia
+- **Pausar/Retomar** - Controla a reprodução da multimédia
+- **Parar Multimédia** - Para a reprodução da multimédia
+- **Iniciar/Parar a Música** - Controla a música de fundo
 
-**Note (\*):** Global shortcut - available even when the app is not focused
+**Nota (\*):** Atalho global - disponível mesmo quando a aplicação não está em foco
 
-## Display Tools {#display-tools}
+## Ferramentas de Apresentação {#display-tools}
 
-### Media Display Window {#media-display-window}
+### Janela de Multimédia {#media-display-window}
 
-The media display window is the audience-facing window. It can be placed on an external screen or used in a windowed setup depending on your equipment.
+A janela de multimédia é a janela que a assistência vê. Pode ser colocada num ecrã externo ou usada em janela, consoante o seu equipamento.
 
-Use the display popup to:
+Utilize o menu Ecrã para:
 
-- Show or hide the media display
-- Choose the display or window type
-- Select a temporary custom background instead of the yeartext
-- Use an available camera as the background. This is mostly used in sign-language congregations.
+- Mostrar ou ocultar a janela de multimédia
+- Escolher o ecrã ou o tipo de janela
+- Selecionar um plano de fundo personalizado temporário em vez do texto do ano
+- Usar uma câmara disponível como plano de fundo. Isto é usado sobretudo em congregações de língua gestual.
 
-Please note that custom backgrounds are temporary and are not saved after M³ quits.
+Por favor, note que os planos de fundo personalizados são temporários e não são guardados depois de o M³ ser fechado.
 
-### Meeting Timer {#user-guide-meeting-timer}
+### Temporizador da Reunião {#user-guide-meeting-timer}
 
-When the meeting timer is enabled, M³ can show a separate timer window for timing participant parts. The timer can count up or down, show the current time, show a meeting countdown before scheduled meetings, and optionally indicate overtime or whether the meeting is ahead of or behind schedule.
+Quando o temporizador da reunião está ativado, o M³ pode mostrar uma janela de temporizador à parte para cronometrar as partes dos participantes. O temporizador pode fazer contagem crescente ou decrescente, mostrar a hora atual e uma contagem decrescente antes das reuniões agendadas e, opcionalmente, indicar o tempo excedido ou se a reunião está adiantada ou atrasada em relação ao horário.
 
-The timer is a beta feature and should only be used when approved locally.
+O temporizador é uma funcionalidade beta e só deve ser usado se for aprovado localmente.
 
-#### Meeting Parts {#user-guide-timer-parts}
+#### Partes da Reunião {#user-guide-timer-parts}
 
-The timer popup on the action island lists the parts of the selected day's meeting. For midweek meetings, choose how many Apply Yourself to the Field Ministry and Living as Christians parts there are; the section's minutes are shared out evenly, and each part can then be adjusted freely with the **+** and **−** buttons or by clicking the part. Any part can be set to any number of minutes, including 0 to skip it. A warning icon points out sections whose parts don't add up to the time allotted to them, but never changes anything on its own.
+A janela pop-up do temporizador, na ilha de ações, mostra a lista das partes da reunião do dia selecionado. Nas reuniões de semana, escolha quantas partes têm as secções Empenhe-se no Ministério e Viver como Cristãos; os minutos de cada secção são distribuídos por igual e, depois, cada parte pode ser ajustada livremente com os botões **+** e **−** ou com um clique na parte. Qualquer parte pode ter qualquer número de minutos, incluindo 0 para a saltar. Um ícone de aviso assinala as secções cujas partes não somam o tempo que lhes foi atribuído, mas nunca altera nada por si só.
 
-If the number of parts hasn't been chosen yet when a part of a midweek meeting is started, M³ asks for it first, once for each meeting. The part is timed from the moment it was started, even while M³ asks.
+Se o número de partes ainda não tiver sido escolhido quando se inicia uma parte de uma reunião de semana, o M³ pergunta-o primeiro, uma vez por reunião. A parte é cronometrada a partir do momento em que foi iniciada, mesmo enquanto o M³ pergunta.
 
-With [**Time counsel separately**](/settings-guide#timer-separate-counsel) turned on, the minute of counsel after the Bible reading and each Apply Yourself to the Field Ministry part is listed under that part and timed on its own, so the chairman can see how much of it is left.
+Com a opção [**Cronometrar o conselho separadamente**](/settings-guide#timer-separate-counsel) ativada, o minuto de conselho depois da Leitura da Bíblia e de cada parte da secção Empenhe-se no Ministério aparece por baixo dessa parte e é cronometrado à parte, para que o presidente veja quanto tempo ainda resta.
 
-**Custom parts** can be added on any day, for Governing Body updates, special programs or anything else that isn't on the regular schedule. On days without a meeting, the timer starts with one custom part per custom media section.
+Podem ser adicionadas **partes personalizadas** em qualquer dia, para as atualizações do Corpo Governante, programas especiais ou qualquer outra coisa que não faça parte do programa habitual. Nos dias sem reunião, o temporizador começa com uma parte personalizada por cada secção de multimédia personalizada.
 
-Part counts, changed durations, custom parts and recorded timings are kept with each day, so they survive restarting M³ and never mix one meeting's timings into another's. A day's recorded timings can be cleared in one go with **Reset all timings for this day**, and a PDF timing report can be exported at any time.
+O número de partes, as durações alteradas, as partes personalizadas e os tempos registados ficam guardados com cada dia, por isso mantêm-se quando o M³ é reiniciado e os tempos de uma reunião nunca se misturam com os de outra. Os tempos registados de um dia podem ser apagados de uma só vez com **Repor todos os tempos deste dia**, e é possível exportar a qualquer momento um relatório de tempos da reunião em PDF.
 
-#### Hand Alert {#user-guide-timer-hand-alert}
+#### Alerta de Mão Levantada {#user-guide-timer-hand-alert}
 
-A **Hand alert** button in the timer popup shows a large hand on the timer display, to get the chairman's attention, for example when someone on Zoom has raised their hand. With the [Zoom Meeting Manager's raised-hand helper](/settings-guide#zoom-meeting-manager-hand-alert), M³ shows it automatically whenever someone raises their hand in Zoom, with their name, and lets you unmute them, then mute them and lower their hand, with one click each.
+Um botão **Alerta de mão levantada** na janela pop-up do temporizador mostra uma mão grande na janela do temporizador, para chamar a atenção do presidente, por exemplo quando alguém no Zoom levantou a mão. Com o [auxiliar de mãos levantadas do Gestor de Reuniões do Zoom](/settings-guide#zoom-meeting-manager-hand-alert), o M³ mostra o alerta automaticamente sempre que alguém levanta a mão no Zoom, com o nome da pessoa, e permite-lhe ligar o som dessa pessoa e, depois, silenciá-la e baixar-lhe a mão, com um clique para cada ação.
 
-#### Timer on a Tablet {#user-guide-timer-remote}
+#### Temporizador num Tablet {#user-guide-timer-remote}
 
-The optional [timer remote](/settings-guide#timer-remote) serves a read-only copy of the timer display as a web page on your local network. Open the address shown in the timer popup in the browser of a tablet or phone at the lectern, and the speaker sees the remaining time privately, while all the controls stay in M³. Its optional focus layout shows the time in a progress ring, with the names of Zoom participants who raised their hand listed beside it. The page also keeps the tablet's screen awake while it's open, so it doesn't lock mid-part.
+O [temporizador remoto](/settings-guide#timer-remote) opcional disponibiliza uma cópia só de leitura da janela do temporizador como página web na sua rede local. Abra o endereço mostrado na janela pop-up do temporizador no navegador de um tablet ou telemóvel na tribuna, e o orador vê o tempo restante de forma discreta, enquanto todos os controlos continuam no M³. A sua disposição de foco opcional mostra o tempo num anel de progresso, com os nomes dos participantes do Zoom que levantaram a mão listados ao lado. A página também mantém o ecrã do tablet ligado enquanto está aberta, para que não bloqueie a meio de uma parte.
 
-#### Quick Access {#user-guide-timer-quick-access}
+#### Acesso Rápido {#user-guide-timer-quick-access}
 
-Hovering the timer button on the action island shows the part being timed, with Start, Pause, Stop and Next part buttons. A setting can also dock a timer panel on the right side of the main window with the whole list of parts and the timer controls, always in view. See the [Settings Guide](/settings-guide#timer-quick-access).
+Ao passar o rato sobre o botão do temporizador na ilha de ações, aparece a parte que está a ser cronometrada, com os botões Iniciar, Pausar, Parar e Parte seguinte. Uma definição também permite fixar um painel do temporizador do lado direito da janela principal, com a lista completa das partes e os controlos do temporizador, sempre à vista. Consulte o [Guia de Definições](/settings-guide#timer-quick-access).
 
-## Background Music {#user-guide-background-music}
+## Música de Fundo {#user-guide-background-music}
 
-### Setting Up Background Music {#background-music-setup}
+### Configurar a Música de Fundo {#background-music-setup}
 
-Background music automatically plays before meetings and stops at the appropriate time:
+A música de fundo é reproduzida automaticamente antes das reuniões e para no momento certo:
 
-1. **Enable Music** - Turn on background music in settings
-2. **Auto-Start** - Music will start automatically when M³ launches, if appropriate
-3. **Meeting Stop** - Music stops automatically before meeting start time
-4. **Manual Control** - Use the music button in the status bar to start/stop manually
-5. **Restart** - Resume music after meetings with one click
+1. **Ativar a Música** - Ative a música de fundo nas definições
+2. **Início Automático** - A música começa automaticamente quando o M³ é iniciado, se for o momento adequado
+3. **Paragem antes da Reunião** - A música para automaticamente antes da hora de início da reunião
+4. **Controlo Manual** - Use o botão da música na barra de estado para iniciar/parar manualmente
+5. **Reiniciar** - Retome a música depois das reuniões com um clique
 
-## Zoom Integration {#user-guide-zoom-integration}
+## Integração com o Zoom {#user-guide-zoom-integration}
 
-M³ can integrate with Zoom for automatic screen sharing:
+O M³ pode integrar-se com o Zoom para fazer a partilha de ecrã automaticamente:
 
-1. **Enable Integration** - Turn on Zoom integration in settings
-2. **Configure Shortcut** - Set up the screen sharing keyboard shortcut that is configured in Zoom. Make sure that the "global" checkbox is checked in Zoom.
-3. **Automatic Control** - M³ will automatically toggle screen sharing in Zoom as needed
-4. **Manual Override** - You can still manually control screen sharing using Zoom if needed
+1. **Ativar a Integração** - Ative a integração com o Zoom nas definições
+2. **Configurar o Atalho** - Configure o atalho de teclado de partilha de ecrã que está definido no Zoom. Certifique-se de que a caixa de verificação "global" está marcada no Zoom.
+3. **Controlo Automático** - O M³ ativa e desativa automaticamente a partilha de ecrã no Zoom, conforme necessário
+4. **Intervenção Manual** - Continua a poder controlar manualmente a partilha de ecrã no Zoom, se necessário
 
-## OBS Studio Integration {#user-guide-obs-integration}
+## Integração com o OBS Studio {#user-guide-obs-integration}
 
-### Setting Up OBS Integration {#user-guide-obs-setup}
+### Configurar a Integração com o OBS {#user-guide-obs-setup}
 
-To use M³ with OBS Studio for hybrid meetings:
+Para usar o M³ com o OBS Studio em reuniões híbridas:
 
-1. **Install OBS Studio** - Download and install OBS Studio
-2. **Enable WebSocket** - Install the WebSocket plugin in OBS
-3. **Configure M³** - Enter OBS port and password in M³ settings
-4. **Set Up Scenes** - Create scenes for camera, media, and other content
-5. **Test** - Verify playback works properly
+1. **Instalar o OBS Studio** - Descarregue e instale o OBS Studio
+2. **Ativar o WebSocket** - Instale o plugin WebSocket no OBS
+3. **Configurar o M³** - Introduza a porta e a palavra-passe do OBS nas definições do M³
+4. **Configurar as Cenas** - Crie cenas para a câmara, a multimédia e outros conteúdos
+5. **Testar** - Verifique se a reprodução funciona corretamente
 
-### OBS Scene Management {#obs-scene-management}
+### Gestão de Cenas do OBS {#obs-scene-management}
 
-M³ automatically switches OBS scenes during presentations:
+O M³ muda automaticamente as cenas do OBS durante as apresentações:
 
-- **Camera Scene** - Shows the lectern/camera view
-- **Media Scene** - Displays media content
-- **Image Scene** - Shows images (can be postponed if enabled)
-- **Automatic Switching** - Scenes change based on media type and settings
-- **Recording Controls** - If enabled, M³ can start and stop OBS recording from the OBS popup
+- **Cena da Câmara** - Mostra a imagem da tribuna/câmara
+- **Cena de Multimédia** - Mostra o conteúdo multimédia
+- **Cena de Imagens** - Mostra imagens (a partilha pode ser adiada, se esta opção estiver ativada)
+- **Troca Automática** - As cenas mudam consoante o tipo de multimédia e as definições
+- **Controlos de Gravação** - Se esta opção estiver ativada, o M³ pode iniciar e parar a gravação do OBS a partir da janela pop-up do OBS
 
-### Advanced OBS Features {#advanced-obs}
+### Funcionalidades Avançadas do OBS {#advanced-obs}
 
-#### Do Not Automatically Share Images {#user-guide-postpone-images}
+#### Não Partilhar Imagens Automaticamente {#user-guide-postpone-images}
 
-Enable this option to delay sharing images to OBS until manually triggered:
+Ative esta opção para adiar a partilha de imagens no OBS até que as mostre manualmente:
 
-1. Enable "Do not automatically share images" in OBS settings
-2. Images will only be shared when you click the **Show image for Zoom participants** button on the image being displayed. This is useful for showing images to in-person audience first.
+1. Ative "Não partilhar imagens automaticamente" nas definições do OBS
+2. As imagens só são partilhadas quando clicar no botão **Mostrar imagem para os participantes do Zoom** na imagem que está a ser mostrada. Isto é útil para mostrar primeiro as imagens à assistência presencial.
 
-#### Scene Switching Behavior {#user-guide-scene-switching}
+#### Comportamento da Troca de Cenas {#user-guide-scene-switching}
 
-Configure how M³ handles scene changes:
+Configure a forma como o M³ lida com as mudanças de cena:
 
-- **Switch After Media** - Automatically return to previous scene
-- **Remember Previous Scene** - Restore the scene that was active before media
+- **Trocar Após a Multimédia** - Volta automaticamente à cena anterior
+- **Lembrar a Cena Anterior** - Repõe a cena que estava ativa antes da multimédia
 
-### Audio Configuration for Hybrid Meetings {#audio-configuration}
+### Configuração de Áudio para Reuniões Híbridas {#audio-configuration}
 
-When using M³ with OBS Studio for hybrid meetings (in-person + Zoom), you need to configure audio settings to ensure meeting participants can hear the media:
+Quando utilizar o M³ com o OBS Studio em reuniões híbridas (presencial + Zoom), tem de configurar as definições de áudio para garantir que os participantes da reunião conseguem ouvir a multimédia:
 
-#### Zoom Audio Settings {#zoom-audio-settings}
+#### Definições de Áudio do Zoom {#zoom-audio-settings}
 
-**Before every meeting, you must enable Original Audio in Zoom:**
+**Antes de cada reunião, tem de ativar a opção Original Audio no Zoom:**
 
-1. **Open Zoom** and go to Settings
-2. **Navigate to Audio** → **Advanced**
-3. **Enable "Show in-meeting option to 'Enable Original Sound'"**
-4. **Check "Disable echo cancellation"** (first checkbox)
-5. **Check "Disable noise suppression"** (second checkbox)
-6. **Uncheck "Disable high-fidelity music mode"** (third checkbox)
-7. **Before starting each meeting**, click the "Original Audio" button in the meeting controls
+1. **Abra o Zoom** e aceda a Settings
+2. **Aceda a Audio** → **Advanced**
+3. **Ative "Show in-meeting option to 'Enable Original Sound'"**
+4. **Marque "Disable echo cancellation"** (primeira caixa de verificação)
+5. **Marque "Disable noise suppression"** (segunda caixa de verificação)
+6. **Desmarque "Disable high-fidelity music mode"** (terceira caixa de verificação)
+7. **Antes de iniciar cada reunião**, clique no botão "Original Audio" nos controlos da reunião
 
-**Alternative: Share Computer Sound**
-If Original Audio doesn't work well in your setup:
+**Alternativa: Share Computer Sound**
+Se a opção Original Audio não funcionar bem na sua configuração:
 
-1. **Before playing media**, go to **Advanced** tab in Zoom screen sharing options
-2. **Check "Share computer sound"**
-3. **Note**: This option must be enabled every time you start a new Zoom session
+1. **Antes de reproduzir multimédia**, aceda ao separador **Advanced** nas opções de partilha de ecrã do Zoom
+2. **Marque "Share computer sound"**
+3. **Nota**: Esta opção tem de ser ativada sempre que iniciar uma nova sessão do Zoom
 
-**Best Alternative**: Consider using M³'s Zoom integration instead of OBS Studio, as it uses Zoom's native screen sharing which handles audio more seamlessly and doesn't require complex audio configuration.
+**Melhor Alternativa**: Pondere usar a integração do M³ com o Zoom em vez do OBS Studio, uma vez que esta utiliza a partilha de ecrã nativa do Zoom, que lida com o áudio de forma mais fluida e não exige uma configuração de áudio complexa.
 
-#### Why Audio Configuration is Necessary {#why-audio-config}
+#### Porque É Necessário Configurar o Áudio {#why-audio-config}
 
-M³ plays media with sound on your computer, but this audio is **not automatically transmitted** through the video stream to OBS Studio. This is the same behavior you would experience with any other media player.
+O M³ reproduz a multimédia com som no seu computador, mas este áudio **não é transmitido automaticamente** para o OBS Studio através da transmissão de vídeo. É o mesmo comportamento que teria com qualquer outro leitor multimédia.
 
-**The audio issue is not related to M³** - it's a limitation of how OBS Studio video streaming works with Zoom. The video stream acts like a virtual camera without sound, just like a webcam, so you must explicitly configure Zoom to capture the computer's audio. This implies that your computer has two sound cards, and if this isn't the case, you probably won't be able to use the OBS Studio integration successfully.
+**O problema de áudio não está relacionado com o M³** - é uma limitação da forma como a transmissão de vídeo do OBS Studio funciona com o Zoom. A transmissão de vídeo funciona como uma câmara virtual sem som, tal como uma webcam, por isso tem de configurar explicitamente o Zoom para captar o áudio do computador. Isto implica que o seu computador tenha duas placas de som; se não for o caso, provavelmente não vai conseguir usar a integração com o OBS Studio com êxito.
 
-**Alternative Solution**: Consider using the Zoom integration instead, as it uses Zoom's native screen and audio sharing, which handles audio more seamlessly.
+**Solução Alternativa**: Pondere usar antes a integração com o Zoom, uma vez que esta utiliza a partilha de ecrã e de áudio nativa do Zoom, que lida com o áudio de forma mais fluida.
 
-#### Troubleshooting Audio Issues {#audio-troubleshooting}
+#### Resolução de Problemas de Áudio {#audio-troubleshooting}
 
-**Common Problems:**
+**Problemas Comuns:**
 
-- **No audio in Zoom**: Check if Original Audio is enabled and properly configured
-- **Poor audio quality**: Verify the three Original Audio checkboxes are set correctly
-- **Audio not working after Zoom restart**: Original Audio settings must be re-enabled for each new Zoom session
+- **Sem áudio no Zoom**: Verifique se a opção Original Audio está ativada e corretamente configurada
+- **Má qualidade de áudio**: Verifique se as três caixas de verificação do Original Audio estão definidas corretamente
+- **O áudio não funciona depois de reiniciar o Zoom**: As definições do Original Audio têm de ser reativadas em cada nova sessão do Zoom
 
-**Best Practices:**
+**Boas Práticas:**
 
-- Test audio configuration and sharing before meetings
-- Create a checklist for audio setup
-- Consider using "Share Computer Sound" as a backup option
-- **Consider using Zoom integration instead of OBS Studio** for simpler audio handling
-- Ensure all AV operators are familiar with these settings
+- Teste a configuração de áudio e a partilha antes das reuniões
+- Crie uma lista de verificação para a configuração do áudio
+- Pondere usar "Share Computer Sound" como opção de reserva
+- **Pondere usar a integração com o Zoom em vez do OBS Studio**, para lidar com o áudio de forma mais simples
+- Certifique-se de que todos os operadores de áudio e vídeo conhecem estas definições
 
-## Media Import and Management {#media-import}
+## Importação e Gestão de Multimédia {#media-import}
 
-### Importing Custom Media {#importing-custom-media}
+### Importar Multimédia Personalizada {#importing-custom-media}
 
-Add your own media files to M³:
+Adicione os seus próprios ficheiros de multimédia ao M³:
 
-1. **File Import** - Use the import button to add videos, images, or audio files
-2. **Drag and Drop** - Drag files directly into M³
-3. **Shared Folder** - Add media automatically from a folder kept in sync by Dropbox, OneDrive, iCloud Drive or Google Drive
-4. **JWPUB Files and Playlists** - Import publications and playlists
-5. **Public Talk Media (S-34 / S-34mp)** - Import public talk media using S‑34 or S‑34mp JWPUB files
-6. **Videos from the official website** - Search for videos and add them to the selected date
-7. **Study Bible and sign-language Bible media** - Add images, videos, maps, historical references, or sign-language Bible videos for selected passages
+1. **Importação de Ficheiros** - Use o botão de importação para adicionar vídeos, imagens ou ficheiros de áudio
+2. **Arrastar e Largar** - Arraste os ficheiros diretamente para o M³
+3. **Pasta Partilhada** - Adicione multimédia automaticamente a partir de uma pasta mantida sincronizada pelo Dropbox, OneDrive, iCloud Drive ou Google Drive
+4. **Ficheiros JWPUB e Listas de Reprodução** - Importe publicações e listas de reprodução
+5. **Multimédia dos Discursos Públicos (S-34 / S-34mp)** - Importe a multimédia dos discursos públicos com os ficheiros JWPUB S‑34 ou S‑34mp
+6. **Vídeos do site oficial** - Pesquise vídeos e adicione-os à data selecionada
+7. **Multimédia da Bíblia de Estudo e da Bíblia em língua gestual** - Adicione imagens, vídeos, mapas, referências históricas ou vídeos da Bíblia em língua gestual para as passagens selecionadas
 
-### Managing Imported Media {#managing-imported-media}
+### Gerir a Multimédia Importada {#managing-imported-media}
 
-- **Organize by Date** - Assign imported media to specific dates
-- **Custom Sections** - Create custom sections for organization
-- **Edit Properties** - Modify titles, descriptions, and timing
-- **Remove Media** - Delete unwanted media items
+- **Organizar por Data** - Atribua a multimédia importada a datas específicas
+- **Secções Personalizadas** - Crie secções personalizadas para organizar a multimédia
+- **Editar Propriedades** - Altere títulos, descrições e tempos
+- **Remover Multimédia** - Apague os itens multimédia indesejados
 
-### Audio Bible Import {#audio-bible-import}
+### Importação da Bíblia em Áudio {#audio-bible-import}
 
-Import audio recordings of Bible verses:
+Importe gravações de áudio de versículos da Bíblia:
 
-1. Click the "Audio Bible" button
-2. Select the Bible book and chapter
-3. Choose specific verses or verse ranges
-4. Download the audio files
-5. Use them
+1. Clique no botão "Gravação de áudio da Bíblia"
+2. Selecione o livro e o capítulo da Bíblia
+3. Escolher versículos específicos ou intervalos de versículos
+4. Descarregue os ficheiros de áudio
+5. Use-os
 
-### Profile Settings Import and Export {#profile-settings-import-export}
+### Importação e Exportação das Definições do Perfil {#profile-settings-import-export}
 
-Each profile's settings can be exported to a JSON file from Settings. Importing a profile settings file replaces the current profile's settings, which is useful when moving a setup to another computer or restoring a known configuration.
+As definições de cada perfil podem ser exportadas para um ficheiro JSON a partir das Definições. A importação de um ficheiro de definições do perfil substitui as definições do perfil atual, o que é útil para passar uma configuração para outro computador ou para repor uma configuração conhecida.
 
-## Shared Folder and Export {#user-guide-folder-monitoring}
+## Pasta Partilhada e Exportação {#user-guide-folder-monitoring}
 
-### Setting Up a Shared Folder {#folder-monitoring-setup}
+### Configurar uma Pasta Partilhada {#folder-monitoring-setup}
 
-Add media from a folder kept in sync by a cloud storage app, such as Dropbox, OneDrive, iCloud Drive or Google Drive:
+Adicione multimédia a partir de uma pasta mantida sincronizada por uma aplicação de armazenamento na nuvem, como o Dropbox, OneDrive, iCloud Drive ou Google Drive:
 
-1. **Turn It On** - Answer "Yes" when the setup wizard asks about cloud storage apps, or go to **Settings** > **Integrations** > **Shared folder** and turn on **Add media from a shared folder**
-2. **Choose the Folder** - Pick a folder inside your cloud storage app, ideally a new one used only for this
-3. **Dated Folders** - M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day (for example, `2026-03-25`)
-4. **Add Files** - Put photos, videos, audio files or JW Library playlists in a meeting's folder, and they're added to that meeting's media list automatically. For another day, create a folder named the same way
-5. **Past Folders** - When a week is over, M³ deletes that week's folders and their files, for everyone who uses the shared folder. Turn off **Delete past meeting folders** to keep them
+1. **Ativar a Funcionalidade** - Responda "Sim" quando o assistente de configuração perguntar sobre aplicações de armazenamento na nuvem, ou aceda a **Definições** > **Integrações** > **Pasta partilhada** e ative **Adicionar multimédia de uma pasta partilhada**
+2. **Escolher a Pasta** - Escolha uma pasta dentro da sua aplicação de armazenamento na nuvem, de preferência uma pasta nova, usada só para isto
+3. **Pastas com Data** - O M³ cria dentro dela uma pasta para cada reunião futura, com a data da reunião como nome, no formato ano-mês-dia (por exemplo, `2026-03-25`)
+4. **Adicionar Ficheiros** - Coloque fotografias, vídeos, ficheiros de áudio ou listas de reprodução da JW Library na pasta de uma reunião e estes são adicionados automaticamente à lista de multimédia dessa reunião. Para outro dia, crie uma pasta com o nome no mesmo formato
+5. **Pastas Antigas** - Quando uma semana termina, o M³ apaga as pastas dessa semana e os respetivos ficheiros, para todos os que usam a pasta partilhada. Desative **Eliminar as pastas de reuniões passadas** para as manter
 
-### Media Export {#user-guide-media-export}
+### Exportação de Multimédia {#user-guide-media-export}
 
-Automatically export media to organized folders:
+Exporte automaticamente a multimédia para pastas organizadas:
 
-1. **Enable Auto-Export** - Turn on media export in settings
-2. **Select Export Folder** - Choose where to save exported files
-3. **Automatic Organization** - Files are organized by date and section
-4. **Format Options** - Convert files to MP4 for better compatibility
+1. **Ativar a Exportação Automática** - Ative a exportação de multimédia nas definições
+2. **Selecionar a Pasta de Exportação** - Escolha onde guardar os ficheiros exportados
+3. **Organização Automática** - Os ficheiros são organizados por data e por secção
+4. **Opções de Formato** - Converta os ficheiros para MP4, para uma melhor compatibilidade
 
-## Website Presentation {#website-presentation}
+## Apresentação do Site {#website-presentation}
 
-### Presenting the Official Website {#presenting-the-website}
+### Apresentar o Site Oficial {#presenting-the-website}
 
-Share the official website on external displays:
+Partilhe o site oficial em ecrãs externos:
 
-1. **Open Website Mode** - Click the website presentation button
-2. **External Display** - The website opens in a new window
-3. **Navigation** - Use the browser controls to navigate
+1. **Abrir o Modo de Site** - Clique no botão de apresentação do site
+2. **Ecrã Externo** - O site abre-se numa nova janela
+3. **Navegação** - Use os controlos do navegador para navegar
 
-### Website Controls {#website-controls}
+### Controlos do Site {#website-controls}
 
-- **Open Website** - Open a separate website window
-- **Start Mirroring** - Show the website window in the media display for the audience
-- **Stop Mirroring** - Stop showing the website and return to the yeartext or media display background
-- **Navigation** - Standard browser navigation controls
-- **Refresh** - Reload the current page
-- **Close** - Exit website presentation mode
-- **Auto Return** - Optionally return to the media list automatically after stopping website mirroring
+- **Abrir Site** - Abre uma janela à parte com o site
+- **Iniciar Espelhamento** - Mostra a janela do site na janela de multimédia, para a assistência
+- **Parar Espelhamento** - Deixa de mostrar o site e volta ao texto do ano ou ao plano de fundo da janela de multimédia
+- **Navegação** - Controlos de navegação habituais do navegador
+- **Atualizar** - Recarrega a página atual
+- **Fechar** - Sai do modo de apresentação do site
+- **Regresso Automático** - Opcionalmente, volta automaticamente à lista de multimédia depois de parar o espelhamento do site
 
 ## Meeting Recordings {#meeting-recordings}
 
-M³ can help control meeting recording, but it does not include a built-in recorder.
+O M³ pode ajudar a controlar a gravação das reuniões, mas não inclui um gravador próprio.
 
-- **OBS Recording** - If OBS recording controls are enabled, use the OBS popup to start and stop OBS recording
-- **External Recording App** - Configure keyboard shortcuts for a separate recording app, then use the meeting recordings popup to send those shortcuts
-- **Recording Folder** - Configure a recording folder to show a quick button that opens the folder where recordings are saved
+- **Gravação do OBS** - Se os controlos de gravação do OBS estiverem ativados, use a janela pop-up do OBS para iniciar e parar a gravação do OBS
+- **Aplicação de Gravação Externa** - Configure atalhos de teclado para uma aplicação de gravação à parte e, depois, use a janela pop-up Gravações da reunião para enviar esses atalhos
+- **Pasta de Gravação** - Configure uma pasta de gravação para mostrar um botão de acesso rápido que abre a pasta onde as gravações são guardadas
 
-## Advanced Features {#user-guide-advanced-features}
+## Funcionalidades Avançadas {#user-guide-advanced-features}
 
-### Multiple Congregations {#user-guide-multiple-congregations}
+### Várias Congregações {#user-guide-multiple-congregations}
 
-Manage multiple congregations or groups:
+Faça a gestão de várias congregações ou grupos:
 
-1. **Create Profiles** - Set up separate profiles for different congregations
-2. **Switch Profiles** - Use the congregation selector to switch between profiles
-3. **Separate Settings** - Each profile has its own settings and media
-4. **Shared Resources** - Media files are shared between profiles whenever possible
+1. **Criar Perfis** - Configure perfis separados para congregações diferentes
+2. **Mudar de Perfil** - Use o seletor de congregação para mudar de um perfil para outro
+3. **Definições Separadas** - Cada perfil tem as suas próprias definições e a sua própria multimédia
+4. **Recursos Partilhados** - Os ficheiros de multimédia são partilhados entre os perfis sempre que possível
 
-### Keyboard Shortcuts {#keyboard-shortcuts-guide}
+### Atalhos de Teclado {#keyboard-shortcuts-guide}
 
-Configure custom keyboard shortcuts for efficient operation:
+Configure atalhos de teclado personalizados para trabalhar de forma mais eficiente:
 
-1. **Enable Shortcuts** - Turn on keyboard shortcuts in settings
-2. **Configure Shortcuts** - Set up shortcuts for common actions
-3. **Practice** - Learn your shortcuts for faster operation
-4. **Customize** - Adjust shortcuts to match your preferences
+1. **Ativar os Atalhos** - Ative os atalhos de teclado nas definições
+2. **Configurar os Atalhos** - Defina atalhos para as ações mais comuns
+3. **Praticar** - Aprenda os seus atalhos para trabalhar mais depressa
+4. **Personalizar** - Ajuste os atalhos de acordo com as suas preferências
 
-## Troubleshooting {#troubleshooting-guide}
+## Resolução de Problemas {#troubleshooting-guide}
 
-### Common Issues {#common-issues}
+### Problemas Comuns {#common-issues}
 
-#### Media Not Downloading {#user-guide-media-not-downloading}
+#### A Multimédia Não É Descarregada {#user-guide-media-not-downloading}
 
-- Check your meeting schedule settings
-- Verify internet connection
-- Check if media is available in your selected language
+- Verifique as definições do horário das reuniões
+- Verifique a ligação à Internet
+- Verifique se a multimédia está disponível na língua selecionada
 
-#### OBS Integration Not Working {#user-guide-obs-not-working}
+#### A Integração com o OBS Não Funciona {#user-guide-obs-not-working}
 
-- Verify OBS WebSocket plugin is installed
-- Check port and password settings
-- Ensure OBS is running
+- Verifique se o plugin WebSocket do OBS está instalado
+- Verifique as definições de porta e palavra-passe
+- Certifique-se de que o OBS está em execução
 
-#### Audio Issues in Zoom/OBS {#audio-issues}
+#### Problemas de Áudio no Zoom/OBS {#audio-issues}
 
-- **No audio in Zoom**: Enable Original Audio in Zoom settings and before each meeting
-- **Poor audio quality**: Check the three Original Audio checkboxes (first two enabled, third disabled)
-- **Audio not working after restart**: Original Audio must be re-enabled for each new Zoom session
-- **Alternative solution**: Use "Share Computer Sound" option in Zoom screen sharing
+- **Sem áudio no Zoom**: Ative a opção Original Audio nas definições do Zoom e antes de cada reunião
+- **Má qualidade de áudio**: Verifique as três caixas de verificação do Original Audio (as duas primeiras ativadas, a terceira desativada)
+- **O áudio não funciona depois de reiniciar**: A opção Original Audio tem de ser reativada em cada nova sessão do Zoom
+- **Solução alternativa**: Use a opção "Share Computer Sound" na partilha de ecrã do Zoom
 
-#### Performance Issues {#user-guide-performance-issues}
+#### Problemas de Desempenho {#user-guide-performance-issues}
 
-- Cache songbook video files
-- Reduce maximum resolution
-- Clear old cached files
-- Check available disk space
-- If the app shows graphical glitches or crashes, try disabling hardware acceleration and restart M³
+- Armazene em cache os ficheiros de vídeo do cancioneiro
+- Reduza a resolução máxima
+- Limpe os ficheiros antigos da cache
+- Verifique o espaço disponível em disco
+- Se a aplicação apresentar falhas gráficas ou fechar inesperadamente, experimente desativar a aceleração de hardware e reiniciar o M³
 
-#### Language Issues {#user-guide-language-issues}
+#### Problemas com a Língua {#user-guide-language-issues}
 
-- Check media language setting
-- Ensure language is available on JW.org
-- Try a fallback language
-- Verify interface language setting
+- Verifique a definição da língua da multimédia
+- Certifique-se de que a língua está disponível no JW.org
+- Experimente uma língua alternativa
+- Verifique a definição da língua da interface
 
-#### Forgotten Settings PIN {#user-guide-forgotten-settings-pin}
+#### Esqueceu-se do PIN das Definições {#user-guide-forgotten-settings-pin}
 
-Only someone authorized to change M³'s settings should do this. After three wrong tries, M³ offers **Forgot the PIN?** wherever it asks for the PIN. To remove the PIN:
+Isto só deve ser feito por alguém autorizado a alterar as definições do M³. Depois de três tentativas erradas, o M³ mostra a opção **Esqueceu-se do PIN?** onde quer que peça o PIN. Para remover o PIN:
 
-1. Select **Forgot the PIN?** and leave the window that opens in M³. It shows a folder on this computer.
-2. In your computer's file manager, go to that folder.
-3. Open the text file named `M3 settings PIN reset code.txt`, which M³ has just created there.
-4. Type the six-digit code from that file into M³, then confirm.
+1. Selecione **Esqueceu-se do PIN?** e deixe aberta a janela que aparece no M³. A janela mostra uma pasta neste computador.
+2. No gestor de ficheiros do computador, aceda a essa pasta.
+3. Abra o ficheiro de texto chamado `M3 settings PIN reset code.txt`, que o M³ acabou de criar nessa pasta.
+4. Introduza no M³ o código de seis dígitos desse ficheiro e, depois, confirme.
 
-M³ then removes the PIN and deletes the file. To protect the settings again, set a new PIN under **Settings** > **Advanced**.
+Em seguida, o M³ remove o PIN e apaga o ficheiro. Para voltar a proteger as definições, defina um novo PIN em **Definições** > **Avançado**.
 
-### Getting Help {#getting-help}
+### Obter Ajuda {#getting-help}
 
-If you encounter issues:
+Se tiver problemas:
 
-1. **Check Documentation** - Review this guide and other available documentation
-2. **Search Issues** - Look for similar issues on GitHub
-3. **Report Problems** - Create a new issue with detailed information
+1. **Consultar a Documentação** - Leia este guia e o resto da documentação disponível
+2. **Pesquisar Problemas** - Procure problemas semelhantes no GitHub
+3. **Comunicar Problemas** - Comunique um novo problema com informações detalhadas
 
-## Best Practices {#best-practices}
+## Boas Práticas {#best-practices}
 
-### Before Meetings {#before-meetings}
+### Antes das Reuniões {#before-meetings}
 
-1. **Check Downloads** - Ensure all media is downloaded
-2. **Test Equipment** - Verify displays and audio work
-3. **Prepare Media** - Review and organize media for the meeting; make sure no media files are missing
-4. **Configure Audio** - For hybrid meetings, enable Original Audio in Zoom or set up "Share Computer Sound"
+1. **Verificar os Downloads** - Certifique-se de que toda a multimédia foi descarregada
+2. **Testar o Equipamento** - Verifique se os ecrãs e o áudio funcionam
+3. **Preparar a Multimédia** - Reveja e organize a multimédia da reunião; certifique-se de que não falta nenhum ficheiro de multimédia
+4. **Configurar o Áudio** - Nas reuniões híbridas, ative a opção Original Audio no Zoom ou configure "Share Computer Sound"
 
-### During Meetings {#during-meetings}
+### Durante as Reuniões {#during-meetings}
 
-1. **Stay Focused** - Use the clean and distraction-free interface
-2. **Use Shortcuts** - Master keyboard shortcuts for smooth operation
-3. **Monitor Audio** - Keep an eye on volume levels, if that's part of your responsibilities
-4. **Be Prepared** - Have the next media item ready
-5. **Verify Audio** - For hybrid meetings, ensure Zoom participants can hear the media
+1. **Manter a Concentração** - Use a interface limpa e livre de distrações
+2. **Usar Atalhos** - Domine os atalhos de teclado para trabalhar de forma fluida
+3. **Vigiar o Áudio** - Esteja atento aos níveis de volume, se isso fizer parte das suas responsabilidades
+4. **Estar Preparado** - Tenha o item multimédia seguinte pronto
+5. **Verificar o Áudio** - Nas reuniões híbridas, certifique-se de que os participantes do Zoom conseguem ouvir a multimédia
 
-### After Meetings {#after-meetings}
+### Depois das Reuniões {#after-meetings}
 
-1. **Start Background Music** - Start the playback of background music
-2. **Plan Ahead** - Prepare for the next meeting by making sure everything is in place
-3. **Clean Up** - Close media player when you're ready to leave
+1. **Iniciar a Música de Fundo** - Inicie a reprodução da música de fundo
+2. **Planear com Antecedência** - Prepare a próxima reunião e certifique-se de que está tudo pronto
+3. **Arrumar** - Feche o leitor multimédia quando estiver pronto para sair
 
-### Regular Maintenance {#regular-maintenance}
+### Manutenção Regular {#regular-maintenance}
 
-1. **Update M³** - Keep the application updated
-2. **Clear Cache** - Periodically clear old cached files
-3. **Check Settings** - Review and update settings as needed
+1. **Atualizar o M³** - Mantenha a aplicação atualizada
+2. **Limpar a Cache** - Limpe periodicamente os ficheiros antigos da cache
+3. **Verificar as Definições** - Reveja e atualize as definições conforme necessário
