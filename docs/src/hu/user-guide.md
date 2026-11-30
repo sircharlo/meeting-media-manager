@@ -168,7 +168,7 @@ Az időzítő felugró ablakában található **Kézfelemelés-jelzés** gomb eg
 
 #### Időzítő táblagépen {#user-guide-timer-remote}
 
-A választható [távoli időzítő](/settings-guide#timer-remote) a helyi hálózaton weboldalként teszi elérhetővé az időzítő kijelzőjének csak olvasható másolatát. Nyissa meg az időzítő felugró ablakában látható címet a pulpitusnál lévő táblagép vagy telefon böngészőjében, így az előadó csak saját maga látja a hátralévő időt, a vezérlők pedig mind az M³-ban maradnak. Választható fókuszált elrendezése folyamatjelző gyűrűben mutatja az időt, mellette pedig a kezüket felemelő Zoom-résztvevők nevével. Az oldal nyitva léte alatt ébren is tartja a táblagép képernyőjét, hogy az ne záródjon le egy programpont közben.
+The optional [remote view](/settings-guide#remote-view) shows the timer, the countdown to the meeting, Zoom's raised hands and, in beta, the pictures and videos the media window shows on a tablet or phone at the lectern, so the speaker sees the remaining time privately, while all the controls stay in M³. Pair the device once by scanning the QR code M³ shows, or by typing its code: the remote view button on the action island opens its popup, and M³ opens it by itself before meetings until a paired device connects. Its focus layout shows the time in a progress ring, with the names of Zoom participants who raised their hand listed beside it. Az oldal nyitva léte alatt ébren is tartja a táblagép képernyőjét, hogy az ne záródjon le egy programpont közben.
 
 #### Gyors hozzáférés {#user-guide-timer-quick-access}
 
