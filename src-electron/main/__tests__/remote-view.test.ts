@@ -410,41 +410,35 @@ describe('remote view', () => {
     }
   });
 
-  it("carries a playing video's position on for a page connecting later", async () => {
-    vi.useFakeTimers({ now: 1_000_000, toFake: ['Date'] });
-    try {
-      const { port, remoteView, state } = await startPairing();
-      const { cookie } = await pair(port, { code: state.code });
-      remoteView.updateRemoteView({
-        media: {
-          duration: 60,
-          kind: 'video',
-          paused: false,
-          position: 10,
-          rate: 2,
-        },
-      });
-      vi.setSystemTime(1_003_000);
-      const data = await readFirstEvent(port, cookie);
-      // 3 seconds later, at twice the speed.
-      expect(data?.media).toMatchObject({ position: 16 });
+  it("gives a paired page this computer's clock, to follow M3's time", async () => {
+    const { port, remoteView, state } = await startPairing();
+    expect((await get(port, '/api/clock')).response.status).toBe(401);
 
-      remoteView.updateRemoteView({
-        media: {
-          duration: 60,
-          kind: 'video',
-          paused: true,
-          position: 10,
-          rate: 1,
-        },
-      });
-      vi.setSystemTime(1_009_000);
-      expect((await readFirstEvent(port, cookie))?.media).toMatchObject({
+    const { cookie } = await pair(port, { code: state.code });
+    const before = Date.now();
+    const clock = await get(port, '/api/clock', cookie);
+    expect(clock.response.status).toBe(200);
+    expect(clock.response.headers.get('cache-control')).toBe('no-store');
+    const { now } = JSON.parse(clock.body) as { now: number };
+    expect(now).toBeGreaterThanOrEqual(before);
+    expect(now).toBeLessThanOrEqual(Date.now());
+
+    // A video's position goes out with when it was the media window's,
+    // which the page carries it on from.
+    remoteView.updateRemoteView({
+      media: {
+        duration: 60,
+        kind: 'video',
+        paused: false,
         position: 10,
-      });
-    } finally {
-      vi.useRealTimers();
-    }
+        positionAt: before - 3000,
+        rate: 2,
+      },
+    });
+    expect((await readFirstEvent(port, cookie))?.media).toMatchObject({
+      position: 10,
+      positionAt: before - 3000,
+    });
   });
 
   it("doesn't serve what isn't a picture or video file", async () => {

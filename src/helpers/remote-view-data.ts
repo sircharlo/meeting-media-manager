@@ -92,19 +92,19 @@ export const toRemoteViewMedia = (
     !playing.playToken || playing.playbackConfirmedToken === playing.playToken;
   const paused = playing.action !== 'play' || (timed && !started);
   const rate = playing.playbackRate || 1;
-  // The position as of now: the media window reports it now and then.
-  const sinceReport =
-    timed && !paused && playing.currentPositionUpdatedAt
-      ? Math.max(0, (Date.now() - playing.currentPositionUpdatedAt) / 1000) *
-        rate
-      : 0;
   const duration = timed ? playing.duration || 0 : 0;
-  const position = timed ? (playing.currentPosition || 0) + sinceReport : 0;
+  const position = timed ? playing.currentPosition || 0 : 0;
   return {
     duration,
     kind,
     paused,
     position: duration ? Math.min(position, duration) : position,
+    // The position is the media window's last report: the page carries it
+    // on from when it came, by M3's clock, whatever the delay since.
+    positionAt:
+      timed && !paused && playing.currentPositionUpdatedAt
+        ? playing.currentPositionUpdatedAt
+        : Date.now(),
     rate,
     source: kind === 'audio' ? undefined : playing.url,
     title: title || undefined,
@@ -131,13 +131,18 @@ const REMOTE_VIEW_SYNC_MS = 5000;
 const remoteViewKey = (data: RemoteViewData) =>
   JSON.stringify({
     ...data,
-    media: data.media && { ...data.media, position: undefined },
+    media: data.media && {
+      ...data.media,
+      position: undefined,
+      positionAt: undefined,
+    },
   });
 
-const positionBy = (media: RemoteViewMedia, since: number, now: number) =>
+const positionBy = (media: RemoteViewMedia, now: number) =>
   media.paused
     ? media.position
-    : media.position + (Math.max(0, now - since) / 1000) * (media.rate || 1);
+    : media.position +
+      (Math.max(0, now - media.positionAt) / 1000) * (media.rate || 1);
 
 /**
  * Whether the page needs this data, for a sender called whenever anything
@@ -157,7 +162,7 @@ export const createRemoteViewGate = () => {
     const jumped =
       timed &&
       !!lastMedia &&
-      Math.abs(media.position - positionBy(lastMedia, lastSentAt, now)) >
+      Math.abs(positionBy(media, now) - positionBy(lastMedia, now)) >
         REMOTE_VIEW_JUMP_S;
     const due =
       timed && !media.paused && now - lastSentAt >= REMOTE_VIEW_SYNC_MS;

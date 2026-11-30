@@ -102,10 +102,11 @@ describe('toRemoteViewData', () => {
 });
 
 describe('toRemoteViewMedia', () => {
+  const reportedAt = Date.now() - 2000;
   const playing = {
     action: 'play' as const,
     currentPosition: 70,
-    currentPositionUpdatedAt: Date.now() - 2000,
+    currentPositionUpdatedAt: reportedAt,
     duration: 222,
     pan: { x: 0, y: 0 },
     playbackConfirmedToken: 3,
@@ -115,29 +116,26 @@ describe('toRemoteViewMedia', () => {
     zoom: 1,
   };
 
-  it('carries a playing video on to now, with its file and speed', () => {
+  it("gives a playing video's last report and when it came, its file and speed", () => {
     const media = toRemoteViewMedia(playing, 'Sample clip');
     expect(media).toMatchObject({
       duration: 222,
       kind: 'video',
       paused: false,
+      // The page carries it on from then, by M3's clock.
+      position: 70,
+      positionAt: reportedAt,
       rate: 1,
       source: 'file:///media/clip.mp4',
       title: 'Sample clip',
       view: undefined,
     });
-    expect(media?.position).toBeGreaterThanOrEqual(71.9);
-    expect(media?.position).toBeLessThan(73);
+    expect(toRemoteViewMedia({ ...playing, playbackRate: 2 })?.rate).toBe(2);
 
-    // Twice as fast: twice as far since the media window's last report.
-    const fast = toRemoteViewMedia({ ...playing, playbackRate: 2 });
-    expect(fast?.rate).toBe(2);
-    expect(fast?.position).toBeGreaterThanOrEqual(73.9);
-
-    expect(toRemoteViewMedia({ ...playing, action: 'pause' })).toMatchObject({
-      paused: true,
-      position: 70,
-    });
+    const before = Date.now();
+    const paused = toRemoteViewMedia({ ...playing, action: 'pause' });
+    expect(paused).toMatchObject({ paused: true, position: 70 });
+    expect(paused?.positionAt).toBeGreaterThanOrEqual(before);
     // Never past its end.
     expect(
       toRemoteViewMedia({ ...playing, currentPosition: 230 })?.position,
@@ -218,9 +216,17 @@ describe('createRemoteViewGate', () => {
     kind: 'video' as const,
     paused: false,
     position: 10,
+    positionAt: 0,
     rate: 1,
     source: 'file:///media/clip.mp4',
   };
+  // The media window's report at a time (this computer's clock).
+  const at = (position: number, positionAt: number, more = {}) => ({
+    ...video,
+    position,
+    positionAt,
+    ...more,
+  });
   const data = (media: unknown = video, time = '04:12') =>
     toRemoteViewData(
       { ...running, time },
@@ -236,26 +242,28 @@ describe('createRemoteViewGate', () => {
   it("sends what changes, a video's jumps, and its position every 5 seconds", () => {
     const gate = createRemoteViewGate();
     expect(gate(data(), 0)).toBe(true);
-    // The same, the video carried on as expected: nothing to send.
-    expect(gate(data({ ...video, position: 10.5 }), 500)).toBe(false);
-    expect(gate(data({ ...video, position: 13 }), 3000)).toBe(false);
+    // New reports, the video carried on as expected: nothing to send.
+    expect(gate(data(at(10.5, 500)), 520)).toBe(false);
+    expect(gate(data(at(13, 3000)), 3010)).toBe(false);
     // The timer's time changes: sent.
-    expect(gate(data({ ...video, position: 13.2 }, '04:11'), 3200)).toBe(true);
-    expect(gate(data({ ...video, position: 13.7 }, '04:11'), 3700)).toBe(false);
+    expect(gate(data(at(13.2, 3200), '04:11'), 3210)).toBe(true);
+    expect(gate(data(at(13.7, 3700), '04:11'), 3710)).toBe(false);
     // Five seconds on: the position, for the device to check it's in step.
-    expect(gate(data({ ...video, position: 18.2 }, '04:11'), 8200)).toBe(true);
+    expect(gate(data(at(18.2, 8200), '04:11'), 8210)).toBe(true);
     // A seek on M3.
-    expect(gate(data({ ...video, position: 60 }, '04:11'), 8400)).toBe(true);
+    expect(gate(data(at(60, 8400), '04:11'), 8410)).toBe(true);
     // Paused, sped up, stopped: each sent at once.
-    const paused = { ...video, paused: true, position: 60.3 };
-    expect(gate(data(paused, '04:11'), 8700)).toBe(true);
+    const paused = at(60.3, 8700, { paused: true });
+    expect(gate(data(paused, '04:11'), 8710)).toBe(true);
     // Paused, nothing moves: no periodic sends.
-    expect(gate(data(paused, '04:11'), 20_000)).toBe(false);
+    expect(gate(data({ ...paused, positionAt: 20_000 }, '04:11'), 20_000)).toBe(
+      false,
+    );
     // Moved while paused.
-    expect(gate(data({ ...paused, position: 30 }, '04:11'), 20_100)).toBe(true);
-    expect(
-      gate(data({ ...video, position: 30, rate: 2 }, '04:11'), 20_200),
-    ).toBe(true);
+    expect(gate(data(at(30, 20_100, { paused: true }), '04:11'), 20_100)).toBe(
+      true,
+    );
+    expect(gate(data(at(30, 20_200, { rate: 2 }), '04:11'), 20_200)).toBe(true);
     expect(gate(data(null, '04:11'), 20_300)).toBe(true);
   });
 

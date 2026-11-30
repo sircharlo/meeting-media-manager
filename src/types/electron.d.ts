@@ -868,11 +868,14 @@ export interface RemoteViewMedia {
   /** A song or other audio file has no picture: its title and time left. */
   kind: 'audio' | 'image' | 'video';
   paused: boolean;
-  /**
-   * Seconds into it when this was sent: the page carries it on from when it
-   * got it, by its own clock (the tablet's clock may differ from M3's).
-   */
+  /** Seconds into it, as the media window last reported (see positionAt). */
   position: number;
+  /**
+   * When `position` was the media window's, by this computer's clock (ms):
+   * the page carries it on from then by M3's clock (see /api/clock), so the
+   * network's delay doesn't put a video behind.
+   */
+  positionAt: number;
   /** Playback speed. */
   rate: number;
   /**

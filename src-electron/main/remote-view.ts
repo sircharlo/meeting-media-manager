@@ -11,7 +11,10 @@ import {
   type Server,
   type ServerResponse,
 } from 'node:http';
-import { networkInterfaces } from 'node:os';
+import {
+  getRemoteViewUrls,
+  refreshRouteAddress,
+} from 'src-electron/main/remote-view-addresses';
 import {
   addRemoteViewDevice,
   findRemoteViewDevice,
@@ -68,23 +71,6 @@ const DEVICES_NOTIFY_DELAY_MS = 300;
 let server: null | Server = null;
 let serverPort = 0;
 let latestData: null | RemoteViewData = null;
-let latestDataAt = 0;
-
-// The latest data for a page connecting now: a playing video's position is
-// only sent now and then (the page carries it on), so it's carried on to now.
-const carriedOn = (data: RemoteViewData): RemoteViewData => {
-  const media = data.media;
-  if (!media || media.paused || media.kind === 'image') return data;
-  const position =
-    media.position + ((Date.now() - latestDataAt) / 1000) * (media.rate || 1);
-  return {
-    ...data,
-    media: {
-      ...media,
-      position: media.duration ? Math.min(position, media.duration) : position,
-    },
-  };
-};
 /** The open event streams, by the device they belong to. */
 const clients = new Map<ServerResponse, string>();
 let keepaliveTimer: ReturnType<typeof setInterval> | undefined;
@@ -97,33 +83,7 @@ export const isValidRemoteViewPort = (port: unknown): port is number =>
   port >= MIN_PORT &&
   port <= MAX_PORT;
 
-// Adapters other devices can't reach the page through: WSL, Hyper-V, virtual
-// machines, VPNs, Docker. Their addresses go last.
-const VIRTUAL_ADAPTER =
-  /vethernet|wsl|hyper-v|virtualbox|vmware|vmnet|docker|tailscale|zerotier|wireguard|vpn|tap-|tun|utun|bridge|loopback/i;
-
-const addressRank = (name: string, address: string) => {
-  let rank = 0;
-  if (VIRTUAL_ADAPTER.test(name)) rank += 10;
-  // Link-local: the adapter got no address from the network.
-  if (address.startsWith('169.254.')) rank += 20;
-  return rank;
-};
-
-/** The addresses the page can be opened at from other devices, best first. */
-export const getRemoteViewUrls = (port: number): string[] => {
-  const found: { rank: number; url: string }[] = [];
-  for (const [name, addresses] of Object.entries(networkInterfaces())) {
-    for (const address of addresses ?? []) {
-      if (address.internal || address.family !== 'IPv4') continue;
-      found.push({
-        rank: addressRank(name, address.address),
-        url: `http://${address.address}:${port}/`,
-      });
-    }
-  }
-  return found.toSorted((a, b) => a.rank - b.rank).map((entry) => entry.url);
-};
+export { getRemoteViewUrls } from 'src-electron/main/remote-view-addresses';
 
 const connectedDeviceIds = () => new Set(clients.values());
 
@@ -198,7 +158,6 @@ const withServedMedia = (data: RemoteViewData): RemoteViewData => {
 export const updateRemoteView = (data: unknown) => {
   if (!data || typeof data !== 'object') return;
   latestData = withServedMedia(data as RemoteViewData);
-  latestDataAt = Date.now();
   for (const client of clients.keys()) {
     try {
       sendJsonEvent(client, latestData);
@@ -221,6 +180,9 @@ const closeClients = (deviceId?: string) => {
 };
 
 export const openRemoteViewPairing = () => {
+  // The network may have changed since the server started: the next
+  // addresses shown put the right one first.
+  void refreshRouteAddress();
   const state = openPairing();
   return {
     ...state,
@@ -426,7 +388,7 @@ const handleEvents = (req: IncomingMessage, res: ServerResponse) => {
   res.write(': connected\n\n');
   clients.set(res, deviceId);
   notifyDevices();
-  if (latestData) sendJsonEvent(res, carriedOn(latestData));
+  if (latestData) sendJsonEvent(res, latestData);
   res.on('close', () => {
     clients.delete(res);
     notifyDevices();
@@ -495,6 +457,13 @@ const handleRequest = async (
     handleEvents(req, res);
     return;
   }
+  if (path === '/api/clock') {
+    // This computer's clock, for a paired page to follow M3's time and keep
+    // a video in step (it takes the network's delay into account).
+    if (pairedDeviceOf(req)) sendJson(res, 200, { now: Date.now() });
+    else sendJson(res, 401, { error: 'not-paired' });
+    return;
+  }
   if (path.startsWith('/media/')) {
     await handleMedia(req, res, path.slice('/media/'.length));
     return;
@@ -508,6 +477,7 @@ export const startRemoteView = async (
   if (!isValidRemoteViewPort(port)) {
     return { error: 'invalid-port', running: false, urls: [] };
   }
+  await refreshRouteAddress();
   if (server && serverPort === port) {
     return { running: true, urls: getRemoteViewUrls(port) };
   }

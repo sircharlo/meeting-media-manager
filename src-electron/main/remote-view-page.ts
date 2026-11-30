@@ -21,7 +21,7 @@ export const PAGE_HTML = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, shrink-to-fit=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Remote view - M³</title>
@@ -92,7 +92,12 @@ export const PAGE_HTML = `<!doctype html>
 </html>`;
 
 export const PAGE_CSS = `
-html, body { height: 100%; margin: 0; }
+html, body { height: 100%; margin: 0; overflow: hidden; }
+/* Safari on iPad lays a page out wider than the screen (and scaled, or
+   scrolling) when it thinks it overflows, and enlarges text it thinks is
+   small: the page is made to fit the screen as it is (shrink-to-fit=no
+   above), and nothing in it can stick out. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 /* The classes below set display, which would otherwise beat the hidden attribute. */
 [hidden] { display: none !important; }
 body { background: #000; color: #fff; font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-user-select: none; user-select: none; overflow: hidden; }
@@ -103,7 +108,7 @@ body { box-sizing: border-box; padding: env(safe-area-inset-top, 0px) env(safe-a
    Chromium only takes its video wake lock for muted videos that are in view,
    so it covers the page at 1% opacity, where it can't be seen. */
 .awake { height: 100%; inset: 0; object-fit: cover; opacity: .01; pointer-events: none; position: fixed; width: 100%; z-index: 1; }
-.display { align-items: center; box-sizing: border-box; display: flex; flex-direction: column; gap: 2vh; height: 100%; justify-content: center; position: relative; transition: background-color 700ms ease, color 700ms ease, padding 300ms ease; }
+.display { align-items: center; box-sizing: border-box; display: flex; flex-direction: column; gap: 2vh; height: 100%; justify-content: center; overflow: hidden; position: relative; transition: background-color 700ms ease, color 700ms ease, padding 300ms ease; }
 /* As wide as the screen allows: the focus layout's ring is sized from it. */
 .timer { align-items: center; display: flex; flex-direction: column; gap: 2vh; max-width: 100%; width: 100%; }
 .label { font-size: clamp(1rem, 4vw, 3rem); font-weight: 600; letter-spacing: 0.04em; max-width: 94vw; opacity: 0.85; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
@@ -242,7 +247,7 @@ body { box-sizing: border-box; padding: env(safe-area-inset-top, 0px) env(safe-a
 }
 
 /* ---- Pairing: what a device sees until it's paired ---- */
-.pair { align-items: center; box-sizing: border-box; display: flex; flex-direction: column; gap: 2.6vmin; height: 100%; justify-content: center; padding: 4vmin; position: relative; text-align: center; z-index: 2; }
+.pair { align-items: center; box-sizing: border-box; display: flex; flex-direction: column; gap: 2.6vmin; height: 100%; justify-content: center; overflow-x: hidden; padding: 4vmin; position: relative; text-align: center; z-index: 2; }
 .pair__icon { align-items: center; background: rgba(255,255,255,.06); border-radius: 50%; box-shadow: inset 0 0 0 .25vmin rgba(255,255,255,.18); display: flex; height: max(3rem, 11vmin); justify-content: center; width: max(3rem, 11vmin); }
 .pair__icon svg { fill: none; height: 52%; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; width: 52%; }
 .pair__icon.ok { background: rgba(48,209,88,.14); box-shadow: inset 0 0 0 .3vmin #30d158; color: #30d158; }
@@ -315,10 +320,17 @@ export const PAGE_JS = String.raw`(function () {
     tile: document.getElementById('mediaTile'),
     title: document.getElementById('mediaTitle')
   };
-  // When the latest data came in, by this device's clock: a video's position
-  // is carried on from then (the clocks of M3's computer and this device may
-  // differ).
+  // When the latest data came in, by this device's clock.
   var dataAt = 0;
+  // M3's clock as this device sees it (the two may differ): the offset from
+  // the quickest of a few round trips to /api/clock, half of which is taken
+  // as the way back. A video's position comes with when it was M3's (by
+  // M3's clock), so whatever the network's delay, the device knows where M3
+  // is now.
+  var clockOffset = 0;
+  var clockRtt = Infinity;
+  var CLOCK_SAMPLES = 5;
+  var CLOCK_EVERY_MS = 300000;
   // The media shown now (its one-time address), one this device couldn't
   // play, and the video's state when it was last brought in step.
   var shownSource = '';
@@ -329,7 +341,46 @@ export const PAGE_JS = String.raw`(function () {
   var SYNC_EVERY_MS = 5000;
   // Further off than this, M3's video was moved to another point.
   var SYNC_JUMP_S = 2;
+  // Closer than this, a playing video is brought into step by playing it a
+  // little faster or slower (up to 10%) rather than by a jump.
+  var NUDGE_FROM_S = 0.04;
+  var NUDGE_MAX = 0.1;
+  // How long a seek takes this device, for a playing video to land where M3
+  // is once it's done (measured as it seeks).
+  var seekLead = 0.15;
+  var seekStartedAt = 0;
   media.video.muted = true;
+
+  function m3Now() { return Date.now() + clockOffset; }
+  function syncClock() {
+    var left = CLOCK_SAMPLES;
+    var best = Infinity;
+    var bestOffset = 0;
+    function sample() {
+      var sentAt = Date.now();
+      fetch('/api/clock', { cache: 'no-store', credentials: 'same-origin' }).then(function (response) {
+        return response.ok ? response.json() : null;
+      }).then(function (answer) {
+        var receivedAt = Date.now();
+        var rtt = receivedAt - sentAt;
+        if (answer && typeof answer.now === 'number' && rtt < best) {
+          best = rtt;
+          bestOffset = answer.now + rtt / 2 - receivedAt;
+        }
+      }).catch(function () { /* the next round */ }).then(function () {
+        left -= 1;
+        if (left > 0) {
+          setTimeout(sample, 100);
+          return;
+        }
+        if (best === Infinity) return;
+        clockOffset = bestOffset;
+        clockRtt = best;
+        render();
+      });
+    }
+    sample();
+  }
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function formatCountdown(total) {
@@ -430,7 +481,8 @@ export const PAGE_JS = String.raw`(function () {
   // played, sped up or moved on M3, and every five seconds. A song only shows
   // its title and time left.
   function expectedPosition(item) {
-    var elapsed = item.paused ? 0 : Math.max(0, (Date.now() - dataAt) / 1000) * (item.rate || 1);
+    var at = typeof item.positionAt === 'number' ? item.positionAt : dataAt + clockOffset;
+    var elapsed = item.paused ? 0 : Math.max(0, (m3Now() - at) / 1000) * (item.rate || 1);
     var position = item.position + elapsed;
     return item.duration ? Math.min(position, item.duration) : position;
   }
@@ -475,28 +527,52 @@ export const PAGE_JS = String.raw`(function () {
     var view = item.view || { x: 0, y: 0, zoom: 1 };
     media.img.style.transform = 'scale(' + view.zoom + ') translate(' + (view.x * 100) + '%, ' + (view.y * 100) + '%)';
   }
+  function seekVideo(position, playing) {
+    seekStartedAt = playing ? Date.now() : 0;
+    try { media.video.currentTime = Math.max(0, position); } catch (e) { /* not seekable yet */ }
+  }
   function syncVideo(item) {
     var video = media.video;
-    if (video.readyState < 1) return;
+    if (video.readyState < 1 || video.seeking) return;
     var rate = item.rate || 1;
-    if (video.playbackRate !== rate) video.playbackRate = rate;
-    var drift = Math.abs(video.currentTime - expectedPosition(item));
+    var expected = expectedPosition(item);
+    // Ahead of M3 when positive.
+    var drift = video.currentTime - expected;
+    var off = Math.abs(drift);
     var key = item.source + '|' + item.paused + '|' + rate;
     var now = Date.now();
-    if (key !== syncedKey || now - syncedAt >= SYNC_EVERY_MS || drift > SYNC_JUMP_S) {
-      if (drift > SYNC_TOLERANCE_S) {
-        try { video.currentTime = expectedPosition(item); } catch (e) { /* not seekable yet */ }
-      }
+    var due = key !== syncedKey || now - syncedAt >= SYNC_EVERY_MS || off > SYNC_JUMP_S;
+    if (due) {
       syncedKey = key;
       syncedAt = now;
     }
     if (item.paused) {
       if (!video.paused) video.pause();
-    } else if (video.paused) {
+      if (video.playbackRate !== rate) video.playbackRate = rate;
+      // Paused, it shows M3's very frame.
+      if (off > NUDGE_FROM_S) seekVideo(expected, false);
+      return;
+    }
+    if (due && off > SYNC_TOLERANCE_S) {
+      // A jump, aimed where M3 will be once the seek is done.
+      if (video.playbackRate !== rate) video.playbackRate = rate;
+      seekVideo(expected + seekLead * rate, true);
+    } else {
+      var nudge = off > NUDGE_FROM_S && off <= SYNC_TOLERANCE_S ? Math.max(-NUDGE_MAX, Math.min(NUDGE_MAX, -drift / 2)) : 0;
+      var target = rate * (1 + nudge);
+      if (Math.abs(video.playbackRate - target) > 0.001) video.playbackRate = target;
+    }
+    if (video.paused) {
       var playing = video.play();
       if (playing && playing.catch) playing.catch(function () {});
     }
   }
+  media.video.addEventListener('seeked', function () {
+    if (!seekStartedAt) return;
+    var took = (Date.now() - seekStartedAt) / 1000;
+    seekStartedAt = 0;
+    seekLead = Math.min(1, seekLead / 2 + took / 2);
+  });
   // Its length known, a new video catches up at once.
   media.video.addEventListener('loadedmetadata', function () {
     syncedKey = '';
@@ -556,7 +632,8 @@ export const PAGE_JS = String.raw`(function () {
 
   function render() {
     if (el.display.hidden) return;
-    var now = new Date();
+    // M3's time: the clock and the countdown match the computer's.
+    var now = new Date(m3Now());
     var mediaItem = (data && data.media) || null;
     // The media layout is for a picture or video; a song's line goes over
     // the usual one.
@@ -856,7 +933,11 @@ export const PAGE_JS = String.raw`(function () {
 
   function connect() {
     source = new EventSource('/events');
-    source.onopen = function () { connected = true; render(); };
+    source.onopen = function () {
+      connected = true;
+      syncClock();
+      render();
+    };
     source.onmessage = function (event) {
       try { data = JSON.parse(event.data); } catch (e) { return; }
       dataAt = Date.now();
@@ -875,6 +956,7 @@ export const PAGE_JS = String.raw`(function () {
   }
 
   setInterval(render, 500);
+  setInterval(function () { if (connected) syncClock(); }, CLOCK_EVERY_MS);
   pairFromLink().then(function (paired) {
     if (!paired) checkSession();
   });
