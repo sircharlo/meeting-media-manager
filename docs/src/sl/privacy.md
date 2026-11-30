@@ -65,7 +65,7 @@ Za svoje delovanje se M³ povezuje s spodaj navedenimi strežniki. Kot pri vsake
 
 - **Zoom:** M³ upravlja aplikacijo Zoom na tvojem računalniku. Sam ne pošilja ničesar na Zoomove strežnike.
 - **OBS Studio:** M³ se poveže s programom OBS Studio na tvojem računalniku ali v lokalnem omrežju.
-- **The remote view:** M³ runs a small web server on your local network, so a tablet or phone you paired with it can show the meeting timer, the countdown to the meeting, Zoom's raised hands and, if you turn it on, the picture or video the media window shows (only that file, only to paired devices, while it's shown). Paired devices are remembered on your computer only.
+- **Oddaljeni prikaz:** M³ v tvojem lokalnem omrežju poganja majhen spletni strežnik, da lahko naprava, ki si jo seznanil z njim (tablica ali telefon), prikazuje časovnik shoda, odštevanje do začetka shoda, dvignjene roke v Zoomu in, če to vklopiš, sliko ali videoposnetek, ki ga prikazuje multimedijsko okno (samo to datoteko, samo seznanjenim napravam in samo, dokler je prikazana). Seznanjene naprave si zapomni samo tvoj računalnik.
 
 Ko uradno spletno mesto Jehovovih prič prikažeš v oknu spletnega mesta v M³, deluje enako kot v spletnem brskalniku.
 

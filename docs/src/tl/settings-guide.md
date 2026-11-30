@@ -505,7 +505,7 @@ Laging isang minuto ang payo. Hindi nagbabago ang iskedyul ng pulong, ang mga na
 
 ### Timer Remote {#timer-remote}
 
-The timer remote is now the [remote view](#remote-view), with a section of its own in Settings: besides the timer, it can show the countdown to the meeting and Zoom's raised hands. Profiles that had the timer remote on have the remote view on, showing the timer, on the same port. The tablet pairs once with a code (see [Pairing Devices](#remote-view-pairing)).
+Ang timer remote ay [remote view](#remote-view) na ngayon, na may sariling seksiyon sa Mga Setting: bukod sa timer, puwede rin itong magpakita ng countdown bago ang pulong at ng mga nakataas na kamay sa Zoom. Ang mga profile na naka-on ang timer remote ay naka-on na ngayon ang remote view, na nagpapakita ng timer, sa parehong port. Minsan lang ipe-pair ang tablet gamit ang isang code (tingnan ang [Pag-pair ng mga Device](#remote-view-pairing)).
 
 ### Mga Format ng Display ng Timer {#timer-display-formats}
 
@@ -533,26 +533,26 @@ I-customize ang laki at mga kulay ng text ng timer, at itakda ang mga indicator 
 
 <!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
 
-When turned on, M³ serves a read-only screen on your local network for a tablet or phone at the lectern, so the speaker sees the time without it being on the congregation's screen or in a Zoom share. All the controls stay in M³, and only [paired devices](#remote-view-pairing) can see it.
+Kapag naka-on, magpapakita ang M³ ng read-only na screen sa local network mo para sa tablet o phone sa lectern, para makita ng tagapagsalita ang oras nang hindi ito lumalabas sa screen para sa kongregasyon o sa pagse-share sa Zoom. Nasa M³ pa rin ang lahat ng kontrol, at ang mga [naka-pair na device](#remote-view-pairing) lang ang makakakita nito.
 
-What it shows has a setting of its own for each part:
+May sariling setting ang bawat bahagi ng ipinapakita nito:
 
-- **Show the meeting timer**: the part being timed, the time left and the overtime, during the meeting. It's only offered when the meeting timer is on.
-- **Show the countdown to the meeting**: before the meeting, a countdown to its start time, from the meeting schedule. **Start the countdown this many minutes before** sets when it appears.
-- **Show raised hands from Zoom**: the Zoom participants whose hand is raised, in the order they raised them. It's only offered when the Zoom Meeting Manager's raised-hand alert is on (Windows).
-- **Show the media window** (beta): the pictures and videos the media window shows (see [Media Window](#remote-view-media)).
+- **Ipakita ang timer ng pulong**: ang bahaging inoorasan, ang natitirang oras, at ang paglampas sa oras, habang may pulong. Iniaalok lang ito kapag naka-on ang timer ng pulong.
+- **Ipakita ang countdown bago ang pulong**: bago ang pulong, isang countdown hanggang sa oras ng pagsisimula nito, ayon sa iskedyul ng pulong. Itinatakda ng **Simulan ang countdown ilang minuto bago ang pulong** kung kailan ito lalabas.
+- **Ipakita ang mga nakataas na kamay mula sa Zoom**: ang mga participant sa Zoom na nakataas ang kamay, ayon sa pagkakasunod-sunod ng pagtataas nila. Iniaalok lang ito kapag naka-on ang Pagbabantay sa nakataas na kamay ng Zoom Meeting Manager (Windows).
+- **Ipakita ang media window** (beta): ang mga larawan at video na ipinapakita ng media window (tingnan ang [Media Window](#remote-view-media)).
 
-When there's nothing else to show, the screen shows the time of day. With **Keep the screen on** (on by default), the page keeps the device's screen awake while it's open, so a tablet at the lectern doesn't lock or dim mid-part. It's set here, in M³, not on the device. Kung hindi iyon pinapayagan ng browser sa plain-HTTP na address ng page, magpe-play na lang ito ng video na walang tunog para manatiling naka-on ang screen.
+Kapag wala nang ibang maipapakita, ipinapakita ng screen ang kasalukuyang oras. Kapag naka-on ang **Panatilihing naka-on ang screen** (naka-on bilang default), pinananatiling gising ng page ang screen ng device habang nakabukas ito, para hindi mag-lock o dumilim ang tablet sa lectern sa gitna ng isang bahagi. Dito ito itinatakda, sa M³, hindi sa device. Kung hindi iyon pinapayagan ng browser sa plain-HTTP na address ng page, magpe-play na lang ito ng video na walang tunog para manatiling naka-on ang screen.
 
-**Default**: `false`; when on, the timer, the countdown (from 10 minutes before) and the raised hands are shown.
+**Default**: `false`; kapag naka-on, ipinapakita ang timer, ang countdown (mula 10 minuto bago ang pulong), at ang mga nakataas na kamay.
 
 ### Media Window (Beta) {#remote-view-media}
 
 <!-- **Settings**: `remoteViewShowMedia` -->
 
-Shows the picture or video the media window shows, so the speaker sees what the congregation sees, with the time left in a video. For a song, it shows its title and the time left. The timer moves to a card beside it, with the raised hands under it, and on a phone held upright, everything is stacked. When nothing else is shown, the media takes the whole screen.
+Ipinapakita nito ang larawan o video na ipinapakita ng media window, para makita ng tagapagsalita ang nakikita ng kongregasyon, kasama ang natitirang oras ng video. Para sa isang awit, ipinapakita nito ang pamagat at ang natitirang oras. Lilipat ang timer sa isang card sa tabi nito, na nasa ilalim ang mga nakataas na kamay, at sa phone na hawak nang patayo, nakasalansan ang lahat mula itaas pababa. Kapag wala nang ibang ipinapakita, sakop ng media ang buong screen.
 
-The device plays the file itself, muted, so this computer does no extra work: a picture follows M³ as it's zoomed and moved, and a video starts once it really plays in the media window, then follows M³'s position and speed. The device keeps to M³'s clock, measuring the network's delay, so a video isn't behind by the time it takes to get there; a small difference is made up by playing a little faster or slower, and one of more than half a second by a jump. M³ only tells the device when something changes (play, pause, stop, speed, a jump to another point) and checks the video's position every 5 seconds. A website being shown isn't. Each file is only reachable by paired devices, at an address made for it that stops working once it's no longer shown. A device that can't play a video's format shows its title and time left instead.
+Ang device mismo ang nagpe-play ng file, nang naka-mute, kaya walang dagdag na trabaho ang computer na ito: sumusunod ang larawan sa M³ habang ini-zoom at inililipat ito, at nagsisimula ang video kapag talagang nagpe-play na ito sa media window, at saka sumusunod sa posisyon at bilis sa M³. Sumusunod ang device sa orasan ng M³ at sinusukat nito ang delay ng network, para hindi mahuli ang video nang kasintagal ng pagdating nito roon; ang maliit na pagkakaiba ay hinahabol sa pag-play nang medyo mas mabilis o mas mabagal, at ang pagkakaibang lampas sa kalahating segundo ay sa pamamagitan ng pag-jump. Sinasabihan lang ng M³ ang device kapag may nagbago (play, pause, stop, bilis, pag-jump sa ibang bahagi) at sine-check nito ang posisyon ng video tuwing 5 segundo. Hindi kasama rito ang website na ipinapakita. Ang bawat file ay maaabot lang ng mga naka-pair na device, sa isang address na ginawa para rito na hindi na gagana kapag hindi na ito ipinapakita. Kapag hindi kayang i-play ng device ang format ng isang video, ipinapakita na lang nito ang pamagat at ang natitirang oras.
 
 **Default**: `false`.
 
@@ -560,32 +560,32 @@ The device plays the file itself, muted, so this computer does no extra work: a 
 
 <!-- **Settings**: `remoteViewFocusLayout` -->
 
-Shows the time in a large progress ring instead of the plain time: teal while there's time to spare, yellow in the last minute, then red with the amount of overtime (`+02:18`). The raised hands are listed beside it, in the order they were raised, with the first four by name and a count of the rest, and each new hand flashes a "Hand raised" banner for a few seconds.
+Ipinapakita nito ang oras sa isang malaking progress ring sa halip na oras lang: teal habang may sobra pang oras, dilaw sa huling minuto, at pagkatapos ay pula, kasama kung gaano na katagal ang lampas (`+02:18`). Nakalista sa tabi nito ang mga nakataas na kamay, ayon sa pagkakasunod-sunod ng pagtataas; nakapangalan ang unang apat at bilang na lang ang iba, at bawat bagong nagtaas ng kamay ay nagpapakislap ng banner na "Nakataas ang kamay" nang ilang segundo.
 
 **Default**: `true`
 
-### Pairing Devices {#remote-view-pairing}
+### Pag-pair ng mga Device {#remote-view-pairing}
 
 <!-- **Settings**: `remoteViewPairBeforeMeeting`, `remoteViewPair` -->
 
-A tablet or phone has to be paired once before it can see the remote view; until then it only sees a screen asking for a code. The remote view button on the action island (or **Pair a device** here) opens the remote view's popup, with a QR code, the address to open, and a 6-digit code:
+Kailangang i-pair nang minsan ang tablet o phone bago nito makita ang remote view; hanggang doon, screen lang na humihingi ng code ang makikita nito. Binubuksan ng button ng remote view sa action island (o ng **Mag-pair ng device** dito) ang popup ng remote view, na may QR code, ang address na bubuksan, at isang 6-digit na code:
 
-- Scan the QR code with the device's camera, and it's paired right away.
-- Or open the address in the device's browser and type the code. The code changes every minute, and the previous one keeps working for another minute.
+- I-scan ang QR code gamit ang camera ng device, at agad itong mape-pair.
+- O buksan ang address sa browser ng device at i-type ang code. Nagbabago ang code bawat minuto, at gumagana pa ang nauna nang isa pang minuto.
 
-Codes only work while that popup is open in M³. After 5 wrong codes in a minute, a device has to wait a minute, and M³ warns you if someone keeps trying. A paired device is remembered on this computer, and connects by itself next time. The same popup lists the paired devices, which are connected now, and lets you rename them or forget one, which disconnects it at once. A device that hasn't connected for 90 days is forgotten.
+Gumagana lang ang mga code habang nakabukas ang popup na iyon sa M³. Pagkatapos ng 5 maling code sa loob ng isang minuto, kailangang maghintay ng isang minuto ang device, at babalaan ka ng M³ kung may patuloy na sumusubok. Tinatandaan sa computer na ito ang device na naka-pair na, at kusa itong kokonekta sa susunod. Nakalista sa parehong popup ang mga naka-pair na device at kung alin ang nakakonekta ngayon, at puwede mong palitan ang pangalan ng mga ito o kalimutan ang isa, na agad na magdidiskonekta rito. Kinakalimutan ang device na hindi nakakonekta nang 90 araw.
 
-With **Show the pairing screen before each meeting** on, M³ opens this popup by itself on meeting days, after the Zoom steps and the song check, unless a paired device has already connected that day.
+Kapag naka-on ang **Ipakita ang screen ng pag-pair bago ang bawat pulong**, kusang bubuksan ng M³ ang popup na ito sa mga araw ng pulong, pagkatapos ng mga hakbang sa Zoom at ng pag-check sa mga awit, maliban kung may naka-pair na device na nakakonekta na sa araw na iyon.
 
-On an iPad or iPhone, a remote view added to the Home Screen keeps its own data apart from Safari: pair it from there, by typing the code.
+Sa iPad o iPhone, may sariling data na hiwalay sa Safari ang remote view na idinagdag sa Home Screen: doon ito i-pair, sa pag-type ng code.
 
-**Default**: `true` (show before each meeting)
+**Default**: `true` (ipakita bago ang bawat pulong)
 
-### Port and Network {#remote-view-port}
+### Port at Network {#remote-view-port}
 
 <!-- **Settings**: `remoteViewPort` -->
 
-The network port the remote view is served on. Change it only if another program already uses it. The addresses to open on the device are listed under this setting, with a copy button, the one this computer is on the network with first (not that of a virtual adapter, such as WSL's, a virtual machine's or a VPN's).
+Ang network port kung saan pinapatakbo ang remote view. Palitan lang ito kung may ibang program na gumagamit na nito. Nakalista sa ilalim ng setting na ito ang mga address na bubuksan sa device, na may button para kopyahin ang mga ito, at nauuna ang address na ginagamit ng computer na ito sa network (hindi ang sa isang virtual adapter, gaya ng sa WSL, ng virtual machine, o ng VPN).
 
 Kung nagbubukas ang page sa computer na ito pero hindi sa tablet, malamang na hinaharangan ito ng Windows Firewall. Minsan lang nagtatanong ang Windows kung puwedeng tumanggap ng mga koneksiyon ang M³, at kung isinara ang tanong na iyon, o kung pinayagan lang ang M³ sa mga private network habang public ang network ng computer, patuloy nitong haharangan ang page nang hindi na nagtatanong uli. Sa Windows, nagbababala ang M³ tungkol dito sa ilalim ng mga address, at pinapadaan ng **Payagan sa Windows Firewall** ang page pagkatapos humingi ng Windows ng pahintulot ng administrator. Pinapayagan ito ng bersiyon sa Microsoft Store kapag na-install ito.
 
@@ -637,7 +637,7 @@ Walang maayos na automation interface ang Zoom, kaya kinokontrol ng M³ ang Zoom
 
 <!-- **Settings**: `zoomMeetingManagerHandAlert` -->
 
-During a meeting, M³ watches Zoom's participants list for raised hands, every second. While you share in Zoom, Zoom hides its meeting window and the list with it: M³ then opens the list in a window of its own from Zoom's share toolbar, to keep reading it. Kapag may nagtaas ng kamay, may lalabas na notification sa M³ para ma-**unmute** mo ang participant na iyon sa isang click, at kapag tapos na siyang magsalita, para **ma-mute uli siya at maibaba ang kamay niya** sa isa pang click. Nakalista sa button ng Zoom sa action island ang mga nakataas na kamay, kasama ang parehong mga button. Bawat aksiyon ay ginagawa sa sariling row ng participant na iyon sa Zoom, ayon sa eksaktong pangalan niya; kung dalawang participant ang may parehong pangalan, walang gagalawin ang M³ sa kanila.
+Habang may pulong, binabantayan ng M³ bawat segundo ang listahan ng mga participant sa Zoom para makita ang mga nakataas na kamay. Habang nagse-share ka sa Zoom, itinatago ng Zoom ang meeting window nito pati ang listahan: kaya bubuksan ng M³ ang listahan sa sarili nitong window mula sa share toolbar ng Zoom, para patuloy itong mabasa. Kapag may nagtaas ng kamay, may lalabas na notification sa M³ para ma-**unmute** mo ang participant na iyon sa isang click, at kapag tapos na siyang magsalita, para **ma-mute uli siya at maibaba ang kamay niya** sa isa pang click. Nakalista sa button ng Zoom sa action island ang mga nakataas na kamay, kasama ang parehong mga button. Bawat aksiyon ay ginagawa sa sariling row ng participant na iyon sa Zoom, ayon sa eksaktong pangalan niya; kung dalawang participant ang may parehong pangalan, walang gagalawin ang M³ sa kanila.
 
 Kung naka-enable ang [timer ng pulong](#meeting-timer), may lalabas ding malaking kamay at pangalan ng participant sa timer display para sa chairman, at ipinapakita ito nang mano-mano ng button na **Alerto ng nakataas na kamay** sa popup ng timer at ng Zoom. Kailangan ng bahaging ito ang timer display; gumagana ang mga notification at button kahit wala ito.
 
@@ -666,264 +666,264 @@ Ibinabalik ng button na **Ayusin ang mga window** sa popup ng Zoom ang lahat sa 
 
 **Default**: naka-off
 
-### OBS Studio Integration {#settings-guide-obs-integration}
+### Integration sa OBS Studio {#settings-guide-obs-integration}
 
-#### Enable OBS {#enable-obs}
+#### I-enable ang OBS {#enable-obs}
 
 <!-- **Setting**: `obsEnable` -->
 
-Enable OBS Studio integration for automatic scene switching.
+I-enable ang integration sa OBS Studio para sa awtomatikong pagpapalit ng scene.
 
 **Default**: `false`
 
-:::warning Important Note
+:::warning Mahalagang Paalala
 
-**Audio Configuration Required**: The OBS Studio integration only handles screen sharing. Audio from M³ media is **not automatically transmitted** to Zoom participants when using OBS Studio. You must configure Zoom's Original Audio settings or use "Share Computer Sound" to ensure meeting participants can hear the media. See the [User Guide](/user-guide#audio-configuration) for detailed audio setup instructions.
+**Kailangang I-configure ang Audio**: Pagse-share ng screen lang ang ginagawa ng integration sa OBS Studio. Ang audio ng media sa M³ ay **hindi awtomatikong naipapadala** sa mga participant sa Zoom kapag OBS Studio ang gamit. Kailangan mong i-configure ang mga setting ng Original Audio sa Zoom o gamitin ang "Share Computer Sound" para matiyak na naririnig ng mga participant sa meeting ang media. Tingnan ang [Gabay sa Paggamit](/user-guide#audio-configuration) para sa detalyadong instruksiyon sa pag-set up ng audio.
 
-**Note**: The Zoom integration uses Zoom's native screen sharing which handles audio more seamlessly than OBS Studio integration.
+**Paalala**: Ginagamit ng integration sa Zoom ang mismong pagse-share ng screen ng Zoom, na mas maayos humawak ng audio kaysa sa integration sa OBS Studio.
 
 :::
 
-#### OBS Port {#obs-port}
+#### Port ng OBS {#obs-port}
 
 <!-- **Setting**: `obsPort` -->
 
-The port number for connecting to OBS Studio WebSocket.
+Ang numero ng port para kumonekta sa WebSocket ng OBS Studio.
 
 **Default**: Wala
 
-#### OBS Password {#obs-password}
+#### Password ng OBS {#obs-password}
 
 <!-- **Setting**: `obsPassword` -->
 
-The password for OBS Studio WebSocket connection.
+Ang password para sa koneksiyon sa WebSocket ng OBS Studio.
 
 **Default**: Wala
 
-#### OBS Scenes {#obs-scenes}
+#### Mga Scene sa OBS {#obs-scenes}
 
-Configure which OBS scenes to use for different purposes:
+Itakda kung aling mga scene sa OBS ang gagamitin para sa iba't ibang layunin:
 
-- **Camera Scene**: Scene showing the camera/lectern
-- **Media Scene**: Scene for displaying media
-- **Image Scene**: Scene for displaying images (for example, a PIP scene showing both media and the speaker)
+- **Camera scene**: Scene na nagpapakita ng camera/stage
+- **Media scene**: Scene para sa pagpapakita ng media
+- **Scene para sa mga larawan**: Scene para sa pagpapakita ng mga larawan (halimbawa, isang PIP scene na nagpapakita ng media at ng tagapagsalita nang sabay)
 
-#### OBS Advanced Options {#obs-advanced-options}
+#### Mga Advanced na Opsiyon sa OBS {#obs-advanced-options}
 
-- **Do Not Automatically Share Images**: Delay sharing images to OBS until manually triggered
-- **Quick Toggle**: Enable quick on/off toggle for OBS integration
-- **Switch Scene After Media**: Automatically return to previous scene after media
-- **Remember Previous Scene**: Remember and restore the previous scene
-- **Hide Icons**: Hide OBS-related icons in the interface
-- **Recording Controls**: Show controls that start and stop OBS recording from M³
+- **Huwag awtomatikong i-share ang mga larawan**: Ipagpaliban ang pagse-share ng mga larawan sa OBS hanggang sa manu-manong i-share ang mga ito
+- **Mabilisang toggle**: I-enable ang mabilisang pag-on/off ng integration sa OBS
+- **Magpalit ng scene pagkatapos ng media**: Awtomatikong bumalik sa naunang scene pagkatapos ng media
+- **Tandaan ang naunang scene**: Tandaan at ibalik ang naunang scene
+- **Itago ang mga icon**: Itago ang mga icon na may kinalaman sa OBS sa interface
+- **Mga kontrol sa pagre-record**: Ipakita ang mga kontrol para simulan at ihinto ang pagre-record sa OBS mula sa M³
 
-:::warning Important Note
+:::warning Mahalagang Paalala
 
-**Audio Configuration Required**: OBS Studio integration only handles video/scene switching. Audio from M³ media is **not automatically transmitted** to Zoom or OBS. The video stream works like a virtual camera without sound, just like a webcam. You must configure Zoom's Original Audio settings or use "Share Computer Sound" to ensure meeting participants can hear the media. See the [User Guide](/user-guide#audio-configuration) for detailed audio setup instructions.
+**Kailangang I-configure ang Audio**: Pagpapalit ng video/scene lang ang ginagawa ng integration sa OBS Studio. Ang audio ng media sa M³ ay **hindi awtomatikong naipapadala** sa Zoom o sa OBS. Gumagana ang video stream na gaya ng isang virtual camera na walang tunog, katulad lang ng webcam. Kailangan mong i-configure ang mga setting ng Original Audio sa Zoom o gamitin ang "Share Computer Sound" para matiyak na naririnig ng mga participant sa meeting ang media. Tingnan ang [Gabay sa Paggamit](/user-guide#audio-configuration) para sa detalyadong instruksiyon sa pag-set up ng audio.
 
-**Alternative**: Consider using the Zoom integration instead, as it uses Zoom's native screen sharing which handles audio more seamlessly.
+**Alternatibo**: Pag-isipang gamitin na lang ang integration sa Zoom, dahil ginagamit nito ang mismong pagse-share ng screen ng Zoom, na mas maayos humawak ng audio.
 
 :::
 
-### Custom Events {#custom-events}
+### Mga Custom Event {#custom-events}
 
-#### Enable Custom Events {#enable-custom-events}
+#### I-enable ang mga Custom Event {#enable-custom-events}
 
 <!-- **Setting**: `enableCustomEvents` -->
 
-Enable custom shortcuts that will be triggered when a specific event is detected (e.g., media is played, paused, or stopped).
+I-enable ang mga custom shortcut na mati-trigger kapag may natukoy na partikular na event (halimbawa, kapag nag-play, nag-pause, o huminto ang media).
 
 **Default**: `false`
 
-#### Custom Event Shortcuts {#custom-event-shortcuts}
+#### Mga Shortcut ng Custom Event {#custom-event-shortcuts}
 
-##### Play Media Shortcut {#custom-event-media-play-shortcut}
+##### Shortcut sa Pag-play ng Media {#custom-event-media-play-shortcut}
 
 <!-- **Setting**: `customEventMediaPlayShortcut` -->
 
-Shortcut that is triggered when media is played.
+Shortcut na mati-trigger kapag nag-play ang media.
 
 **Default**: Wala
 
-##### Pause Media Shortcut {#custom-event-media-pause-shortcut}
+##### Shortcut sa Pag-pause ng Media {#custom-event-media-pause-shortcut}
 
 <!-- **Setting**: `customEventMediaPauseShortcut` -->
 
-Shortcut that is triggered when media is paused.
+Shortcut na mati-trigger kapag na-pause ang media.
 
 **Default**: Wala
 
-##### Stop Media Shortcut {#custom-event-media-stop-shortcut}
+##### Shortcut sa Paghinto ng Media {#custom-event-media-stop-shortcut}
 
 <!-- **Setting**: `customEventMediaStopShortcut` -->
 
-Shortcut that is triggered when media is stopped.
+Shortcut na mati-trigger kapag huminto ang media.
 
 **Default**: Wala
 
-##### Last Song Shortcut {#custom-event-last-song-shortcut}
+##### Shortcut sa Huling Awit {#custom-event-last-song-shortcut}
 
 <!-- **Setting**: `customEventLastSongShortcut` -->
 
-Shortcut that is triggered when the last song is played during a meeting.
+Shortcut na mati-trigger kapag nag-play ang huling awit sa isang pulong.
 
 **Default**: Wala
 
-### Meeting Recordings {#meeting-recordings}
+### Mga Rekording ng Pulong {#meeting-recordings}
 
-#### Enable External Recording App Integration {#enable-external-recording-app-integration}
+#### I-enable ang Integration sa Isang External na Recording App {#enable-external-recording-app-integration}
 
 <!-- **Setting**: `recordingEnable` -->
 
-Let M³ control a separate recording application with keyboard shortcuts. This does not record inside M³; it sends the configured shortcuts when you press **Start Recording** or **Stop Recording** in the meeting recordings popup.
+Hayaang kontrolin ng M³ ang isang hiwalay na app para sa pagre-record gamit ang mga keyboard shortcut. Hindi ito nagre-record sa loob ng M³; ipinapadala nito ang mga naka-configure na shortcut kapag pinindot mo ang **Simulan ang Pagre-record** o **Ihinto ang Pagre-record** sa popup na "Mga rekording ng pulong".
 
-This option is hidden when OBS recording controls are enabled. If you use OBS Studio, use the OBS recording controls in the OBS integration instead.
+Nakatago ang opsiyong ito kapag naka-enable ang mga kontrol sa pagre-record ng OBS. Kung OBS Studio ang gamit mo, gamitin na lang ang mga kontrol sa pagre-record ng OBS sa integration sa OBS.
 
 **Default**: `false`
 
-#### Recording Shortcuts and Folder {#recording-shortcuts-and-folder}
+#### Mga Shortcut at Folder ng Rekording {#recording-shortcuts-and-folder}
 
 <!-- **Settings**: `recordingStartShortcut`, `recordingStopShortcut`, `recordingFolder` -->
 
-Configure the keyboard shortcut that starts recording, the optional shortcut that stops recording, and the folder where the external app saves recordings. If no stop shortcut is provided, M³ reuses the start shortcut. When a folder is configured, M³ shows a button to open it.
+Itakda ang keyboard shortcut na nagsisimula ng pagre-record, ang opsiyonal na shortcut na naghihinto nito, at ang folder kung saan sine-save ng external na app ang mga rekording. Kung walang shortcut para sa paghinto, gagamitin uli ng M³ ang shortcut sa pagsisimula. Kapag may naka-configure na folder, magpapakita ang M³ ng button para buksan ito.
 
-## Interface & Shortcuts {#interface-shortcuts}
+## Interface at mga Shortcut {#interface-shortcuts}
 
-### Keyboard Shortcuts {#settings-guide-keyboard-shortcuts}
+### Mga Keyboard Shortcut {#settings-guide-keyboard-shortcuts}
 
-#### Enable Keyboard Shortcuts {#enable-keyboard-shortcuts}
+#### I-enable ang mga Keyboard Shortcut {#enable-keyboard-shortcuts}
 
 <!-- **Setting**: `enableKeyboardShortcuts` -->
 
-Enable customizable keyboard shortcuts for media control.
+I-enable ang mga nako-customize na keyboard shortcut para sa pagkontrol ng media.
 
 **Default**: `false`
 
-#### Media Control Shortcuts {#media-control-shortcuts}
+#### Mga Shortcut sa Pagkontrol ng Media {#media-control-shortcuts}
 
-Configure shortcuts for media playback:
+Itakda ang mga shortcut para sa playback ng media:
 
-- **Media Window**: Open/close media window
-- **Previous Media**: Go to previous media item
-- **Next Media**: Go to next media item
-- **Pause/Resume**: Pause or resume media playback
-- **Stop Media**: Stop media playback
-- **Music Toggle**: Toggle background music
+- **Media window**: Buksan/isara ang media window
+- **Naunang media**: Pumunta sa naunang media item
+- **Susunod na media**: Pumunta sa susunod na media item
+- **I-pause/ituloy**: I-pause o ituloy ang playback ng media
+- **Ihinto ang media**: Ihinto ang playback ng media
+- **Toggle ng music**: I-on/i-off ang background music
 
-### Add More Media Button {#add-more-media-button}
+### Button na Magdagdag Pa ng Media {#add-more-media-button}
 
-#### Sections with an Add Media Button {#add-media-button-sections}
+#### Mga Seksiyong May Button na Magdagdag ng Media {#add-media-button-sections}
 
 <!-- **Setting**: `addMediaButtonSections` -->
 
-Choose which meeting sections show their own button for adding your own media, in addition to the "Add media" button in the top toolbar, which always works for every section.
+Piliin kung aling mga seksiyon ng pulong ang may sariling button para magdagdag ng sarili mong media, bukod pa sa button na "Magdagdag ng media" sa toolbar sa itaas, na laging gumagana para sa bawat seksiyon.
 
-**Default**: Public Talk, Living as Christians, Circuit Overseer's Visit, and Custom sections
+**Default**: Pahayag Pangmadla, Pamumuhay Bilang Kristiyano, Dalaw ng tagapangasiwa ng sirkito, at mga custom na seksiyon
 
-#### Compact Add Media Button {#compact-add-media-button}
+#### Compact na Button na Magdagdag ng Media {#compact-add-media-button}
 
 <!-- **Setting**: `compactAddMediaButton` -->
 
-Only show an icon for the "Add more media"/"Add a song" button in section headers. When disabled, the button also shows text alongside the icon when there's enough room.
+Icon lang ang ipakita sa button na "Magdagdag pa ng media"/"Magdagdag ng awit" sa mga header ng seksiyon. Kapag naka-disable, may text din ang button sa tabi ng icon kapag may sapat na espasyo.
 
 **Default**: `true`
 
-### Media Drag Handle {#media-drag-handle}
+### Drag Handle ng Media {#media-drag-handle}
 
-#### Show Drag Handle {#show-media-drag-handle}
+#### Ipakita ang Drag Handle {#show-media-drag-handle}
 
 <!-- **Setting**: `showMediaDragHandle` -->
 
-Show a small handle on each media item for dragging it to reorder. Media items can always be reordered by dragging anywhere on them; this only affects whether the handle icon itself is shown.
+Magpakita ng maliit na handle sa bawat media item para ma-drag ito at maiba ang pagkakasunod-sunod. Laging puwedeng baguhin ang pagkakasunod-sunod ng mga media item sa pag-drag mula saanman sa mga ito; ang binabago lang nito ay kung ipapakita ang icon ng handle.
 
 **Default**: `true`
 
-### Before/After Meeting Quick Actions {#before-after-meeting-quick-actions}
+### Mga Quick Action Bago/Pagkatapos ng Pulong {#before-after-meeting-quick-actions}
 
-#### Show Meeting Quick Actions {#enable-meeting-quick-actions}
+#### Ipakita ang mga Quick Action sa Pulong {#enable-meeting-quick-actions}
 
 <!-- **Setting**: `enableMeetingQuickActions` -->
 
-Show a before-meeting panel and an after-meeting panel with useful controls (background music, recording) and a customizable checklist for each.
+Magpakita ng panel bago ang pulong at panel pagkatapos ng pulong na may kapaki-pakinabang na mga kontrol (background music, pagre-record) at may checklist na nako-customize para sa bawat isa.
 
 **Default**: `true`
 
-The checklist categories and tasks for both the before-meeting and after-meeting panels are managed from this same settings section: add, rename, reorder, or delete categories and tasks as needed for your congregation.
+Sa seksiyon ding ito ng mga setting pinamamahalaan ang mga kategorya at gawain sa checklist para sa mga panel bago at pagkatapos ng pulong: magdagdag, magpalit ng pangalan, mag-ayos ng pagkakasunod-sunod, o mag-delete ng mga kategorya at gawain ayon sa kailangan ng kongregasyon mo.
 
 ## Advanced {#advanced-settings}
 
-### Profile Settings Transfer {#profile-settings-transfer}
+### Paglilipat ng mga Setting ng Profile {#profile-settings-transfer}
 
-Export the current profile's settings to a JSON file or import a previously exported profile settings file. Kapag nag-import ka, mapapalitan ang mga setting ng kasalukuyang profile.
+I-export sa isang JSON file ang mga setting ng kasalukuyang profile o mag-import ng file ng mga setting ng profile na na-export dati. Kapag nag-import ka, mapapalitan ang mga setting ng kasalukuyang profile.
 
-### Danger Zone {#danger-zone}
+### Mag-ingat {#danger-zone}
 
-:::warning Warning
+:::warning Babala
 
-These settings should only be changed if you understand their implications.
+Baguhin lang ang mga setting na ito kung nauunawaan mo ang magiging epekto nito.
 
 :::
 
-#### Base URL {#base-url}
+#### Address ng Website {#base-url}
 
 <!-- **Setting**: `baseUrl` -->
 
-Base domain used to download publications and media.
+Ang base domain na ginagamit sa pag-download ng mga publikasyon at media.
 
 **Default**: `jw.org`
 
-#### Disable Hardware Acceleration {#disable-hardware-acceleration}
+#### I-disable ang Hardware Acceleration {#disable-hardware-acceleration}
 
 <!-- **Setting**: `disableHardwareAcceleration` -->
 
-Disable hardware acceleration after restarting M³. This may help with graphical glitches or crashes on some systems, but is not otherwise recommended.
+I-disable ang hardware acceleration pagka-restart ng M³. Puwede itong makatulong kapag may mga glitch sa graphics o nagka-crash sa ilang system, pero bukod diyan, hindi ito inirerekomenda.
 
 **Default**: `false`
 
-#### Suppress Hardware Acceleration Reminder {#suppress-hardware-acceleration-reminder}
+#### Huwag Nang Ipaalala ang Hardware Acceleration {#suppress-hardware-acceleration-reminder}
 
 <!-- **Setting**: `suppressHardwareAccelerationReminder` -->
 
-Hide the reminder to re-enable hardware acceleration after it has been manually disabled.
+Itago ang paalala na i-enable uli ang hardware acceleration matapos itong manu-manong i-disable.
 
 **Default**: `false`
 
-#### Disable Media Fetching {#disable-media-fetching}
+#### I-disable ang Pagkuha ng Media {#disable-media-fetching}
 
 <!-- **Setting**: `disableMediaFetching` -->
 
-Completely disable automatic media downloads. Use this only for profiles that will be used for special events or other custom setups.
+Lubusang i-disable ang awtomatikong pag-download ng media. Gamitin lang ito sa mga profile na gagamitin para sa mga espesyal na event o iba pang custom na setup.
 
 **Default**: `false`
 
-## Tips for Optimal Configuration {#configuration-tips}
+## Mga Tip Para sa Pinakamahusay na Configuration {#configuration-tips}
 
-### For New Users {#new-users}
+### Para sa mga Bagong User {#new-users}
 
-1. Start with the setup wizard to configure basic settings
-2. Turn on "Enable media playback" to access presentation features
-3. Configure your meeting schedule accurately
-4. Set up OBS integration if you use hybrid meetings
+1. Magsimula sa setup wizard para i-configure ang mga pangunahing setting
+2. I-on ang "I-enable ang playback ng media" para magamit ang mga feature sa pagpapakita
+3. I-configure nang tama ang iskedyul ng pulong mo
+4. I-set up ang integration sa OBS kung may hybrid na mga pulong kayo
 
-### For Advanced Users {#advanced-users}
+### Para sa mga Advanced na User {#advanced-users}
 
-1. Use a shared folder to add media from cloud storage, such as Dropbox or OneDrive
-2. Enable media auto-export for backup purposes
-3. Configure keyboard shortcuts for efficient operation
-4. Configure Zoom integration for automatic screen sharing
+1. Gumamit ng naka-share na folder para magdagdag ng media mula sa cloud storage, gaya ng Dropbox o OneDrive
+2. I-enable ang auto-export ng media para may backup
+3. I-configure ang mga keyboard shortcut para mas mahusay na makapagtrabaho
+4. I-configure ang integration sa Zoom para sa awtomatikong pagse-share ng screen
 
-### Performance Optimization {#performance-optimization}
+### Pagpapahusay ng Performance {#performance-optimization}
 
-1. Cache songbook video files for better performance
-2. Use appropriate maximum resolution for your needs
-3. Configure cache auto-clear to manage disk space
-4. Consider metered connection setting if on limited bandwidth
+1. I-cache ang mga video file ng songbook para sa mas mahusay na performance
+2. Gumamit ng maximum resolution na angkop sa pangangailangan mo
+3. I-configure ang awtomatikong pag-clear ng cache para mapamahalaan ang disk space
+4. Pag-isipang gamitin ang setting na limitadong data connection kung limitado ang bandwidth mo
 
-### Troubleshooting {#settings-guide-troubleshooting}
+### Pag-aayos ng Problema {#settings-guide-troubleshooting}
 
-- If media isn't downloading, check your meeting schedule settings
-- If OBS integration isn't working, verify port and password settings
-- If performance is slow, try enabling extra cache or reducing resolution
-- If you're having language issues, check both interface and media language settings
-- If Zoom participants can't hear media audio, configure Zoom's Original Audio settings or use "Share Computer Sound"
-- **Tip**: Consider using Zoom integration instead of OBS Studio for simpler audio handling
+- Kung hindi nagda-download ang media, i-check ang mga setting ng iskedyul ng pulong mo
+- Kung hindi gumagana ang integration sa OBS, tiyaking tama ang mga setting ng port at password
+- Kung mabagal ang performance, subukang i-enable ang extra cache o babaan ang resolution
+- Kung may problema sa wika, i-check ang mga setting ng wika ng interface at ng wika ng media
+- Kung hindi naririnig ng mga participant sa Zoom ang audio ng media, i-configure ang mga setting ng Original Audio sa Zoom o gamitin ang "Share Computer Sound"
+- **Tip**: Pag-isipang gamitin ang integration sa Zoom sa halip na ang OBS Studio para mas simple ang paghawak ng audio

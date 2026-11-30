@@ -168,7 +168,7 @@ M³에 누락된 미디어가 있다고 표시되면 먼저 해당 항목이 집
 
 #### 태블릿에서 타이머 보기 {#user-guide-timer-remote}
 
-The optional [remote view](/settings-guide#remote-view) shows the timer, the countdown to the meeting, Zoom's raised hands and, in beta, the pictures and videos the media window shows on a tablet or phone at the lectern, so the speaker sees the remaining time privately, while all the controls stay in M³. Pair the device once by scanning the QR code M³ shows, or by typing its code: the remote view button on the action island opens its popup, and M³ opens it by itself before meetings until a paired device connects. Its focus layout shows the time in a progress ring, with the names of Zoom participants who raised their hand listed beside it. 또한 페이지가 열려 있는 동안 태블릿 화면을 켜 두어 프로그램 중에 잠기지 않습니다.
+선택 기능인 [원격 화면](/settings-guide#remote-view)은 연단에 있는 태블릿이나 휴대폰에 타이머, 집회 시작 카운트다운, Zoom에서 손을 든 참여자, 그리고 베타 기능으로 미디어 창에 표시되는 사진과 동영상을 보여 줍니다. 따라서 연사만 남은 시간을 볼 수 있으며, 모든 제어는 그대로 M³에서 합니다. M³에 표시되는 QR 코드를 스캔하거나 표시된 코드를 입력하여 기기를 한 번만 페어링하면 됩니다. 작업 아일랜드의 원격 화면 버튼을 누르면 팝업이 열리며, 페어링된 기기가 연결될 때까지 M³가 집회 전에 이 팝업을 자동으로 엽니다. 집중 레이아웃은 시간을 진행 링으로 표시하고, 손을 든 Zoom 참여자의 이름을 옆에 나열합니다. 또한 페이지가 열려 있는 동안 태블릿 화면을 켜 두어 프로그램 중에 잠기지 않습니다.
 
 #### 빠른 접근 {#user-guide-timer-quick-access}
 

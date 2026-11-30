@@ -65,7 +65,7 @@ M³ werkt ook samen met de volgende programma's en functies op je computer of in
 
 - **Zoom:** M³ bestuurt de Zoom-app op je computer. Het stuurt zelf niets naar de servers van Zoom.
 - **OBS Studio:** M³ maakt verbinding met OBS Studio op je computer of in je lokale netwerk.
-- **The remote view:** M³ runs a small web server on your local network, so a tablet or phone you paired with it can show the meeting timer, the countdown to the meeting, Zoom's raised hands and, if you turn it on, the picture or video the media window shows (only that file, only to paired devices, while it's shown). Paired devices are remembered on your computer only.
+- **De weergave op afstand:** M³ draait een kleine webserver in je lokale netwerk, zodat een tablet of telefoon die je eraan hebt gekoppeld de vergadertimer, het aftellen tot de vergadering, de opgestoken handen in Zoom en, als je dat inschakelt, de foto of video in het mediavenster kan tonen (alleen dat bestand, alleen aan gekoppelde apparaten en alleen zolang het wordt getoond). Gekoppelde apparaten worden alleen op je computer onthouden.
 
 Als je de officiële website van Jehovah's Getuigen in het websitevenster van M³ weergeeft, werkt die zoals in een webbrowser.
 

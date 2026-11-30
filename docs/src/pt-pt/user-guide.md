@@ -168,7 +168,7 @@ Um botão **Alerta de mão levantada** na janela pop-up do temporizador mostra u
 
 #### Temporizador num Tablet {#user-guide-timer-remote}
 
-The optional [remote view](/settings-guide#remote-view) shows the timer, the countdown to the meeting, Zoom's raised hands and, in beta, the pictures and videos the media window shows on a tablet or phone at the lectern, so the speaker sees the remaining time privately, while all the controls stay in M³. Pair the device once by scanning the QR code M³ shows, or by typing its code: the remote view button on the action island opens its popup, and M³ opens it by itself before meetings until a paired device connects. Its focus layout shows the time in a progress ring, with the names of Zoom participants who raised their hand listed beside it. A página também mantém o ecrã do tablet ligado enquanto está aberta, para que não bloqueie a meio de uma parte.
+A [visualização remota](/settings-guide#remote-view) opcional mostra num tablet ou telemóvel na tribuna o temporizador, a contagem decrescente para a reunião, as mãos levantadas no Zoom e, em versão beta, as imagens e os vídeos que a janela de multimédia mostra, para que o orador veja o tempo restante de forma discreta, enquanto todos os controlos continuam no M³. Emparelhe o dispositivo uma única vez: leia o código QR que o M³ mostra ou introduza o código apresentado. O botão da visualização remota na ilha de ações abre a respetiva janela pop-up, e o M³ abre-a sozinho antes das reuniões até que se ligue um dispositivo emparelhado. A sua disposição de foco mostra o tempo num anel de progresso, com os nomes dos participantes do Zoom que levantaram a mão listados ao lado. A página também mantém o ecrã do tablet ligado enquanto está aberta, para que não bloqueie a meio de uma parte.
 
 #### Acesso Rápido {#user-guide-timer-quick-access}
 
@@ -358,7 +358,7 @@ Partilhe o site oficial em ecrãs externos:
 - **Fechar** - Sai do modo de apresentação do site
 - **Regresso Automático** - Opcionalmente, volta automaticamente à lista de multimédia depois de parar o espelhamento do site
 
-## Meeting Recordings {#meeting-recordings}
+## Gravações da Reunião {#meeting-recordings}
 
 O M³ pode ajudar a controlar a gravação das reuniões, mas não inclui um gravador próprio.
 

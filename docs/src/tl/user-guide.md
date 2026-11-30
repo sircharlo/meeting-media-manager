@@ -168,7 +168,7 @@ Ang button na **Alerto ng nakataas na kamay** sa popup ng timer ay nagpapakita n
 
 #### Timer sa Tablet {#user-guide-timer-remote}
 
-The optional [remote view](/settings-guide#remote-view) shows the timer, the countdown to the meeting, Zoom's raised hands and, in beta, the pictures and videos the media window shows on a tablet or phone at the lectern, so the speaker sees the remaining time privately, while all the controls stay in M³. Pair the device once by scanning the QR code M³ shows, or by typing its code: the remote view button on the action island opens its popup, and M³ opens it by itself before meetings until a paired device connects. Its focus layout shows the time in a progress ring, with the names of Zoom participants who raised their hand listed beside it. Pinapanatili ring gising ng page ang screen ng tablet habang nakabukas ito, para hindi ito mag-lock sa gitna ng isang bahagi.
+Ipinapakita ng opsiyonal na [remote view](/settings-guide#remote-view) ang timer, ang countdown bago ang pulong, ang mga nakataas na kamay sa Zoom, at, bilang beta, ang mga larawan at video na ipinapakita ng media window, sa isang tablet o phone na nasa harap ng tagapagsalita, para siya lang ang makakita ng natitirang oras, habang nasa M³ pa rin ang lahat ng kontrol. Minsan lang i-pair ang device: i-scan ang QR code na ipinapakita ng M³, o i-type ang code na nakikita mo. Binubuksan ng button ng remote view sa action island ang popup nito, at kusa itong binubuksan ng M³ bago ang mga pulong hanggang may kumonektang naka-pair na device. Ipinapakita ng focus layout nito ang oras sa isang progress ring, at nakalista sa tabi nito ang pangalan ng mga participant sa Zoom na nagtaas ng kamay. Pinapanatili ring gising ng page ang screen ng tablet habang nakabukas ito, para hindi ito mag-lock sa gitna ng isang bahagi.
 
 #### Mabilis na Access {#user-guide-timer-quick-access}
 
@@ -358,7 +358,7 @@ Ipakita ang opisyal na website sa mga external na screen:
 - **Isara** - Lumabas sa mode ng pagpapakita ng website
 - **Awtomatikong pagbalik** - Kung gusto mo, awtomatikong bumalik sa listahan ng media pagkatapos ihinto ang pagmi-mirror ng website
 
-## Meeting Recordings {#meeting-recordings}
+## Mga Rekording ng Pulong {#meeting-recordings}
 
 Matutulungan ka ng M³ na kontrolin ang pagre-record ng pulong, pero wala itong built-in na recorder.
 

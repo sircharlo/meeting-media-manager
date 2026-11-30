@@ -65,7 +65,7 @@ M³ 的维护者只会将这些数据用于发现和修复问题。 Sentry 将�
 
 - \*\*Zoom：\*\*M³ 会控制你计算机上的 Zoom 应用程序。 M³ 本身不会向 Zoom 的服务器发送任何内容。
 - \*\*OBS Studio：\*\*M³ 会连接到你计算机或本地网络上的 OBS Studio。
-- **The remote view:** M³ runs a small web server on your local network, so a tablet or phone you paired with it can show the meeting timer, the countdown to the meeting, Zoom's raised hands and, if you turn it on, the picture or video the media window shows (only that file, only to paired devices, while it's shown). Paired devices are remembered on your computer only.
+- **远程显示**：M³ 会在你的本地网络上运行一个小型网页服务器，让与它配对的平板电脑或手机可以显示聚会计时器、聚会倒计时、Zoom 中举手的参与者；如果你开启相应选项，还可以显示媒体窗口正在显示的图片或视频（只提供该文件，只提供给已配对的设备，且只在显示期间提供）。已配对的设备只会记录在你的计算机上。
 
 当你在 M³ 的网站窗口中显示耶和华见证人官方网站时，它的运作方式与在网页浏览器中相同。
 
