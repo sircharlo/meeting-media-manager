@@ -189,355 +189,355 @@ O M³ pergunta uma vez por reunião, desde pouco mais de uma hora antes do iníc
 
 **Predefinição**: `true`
 
-## Media & Playback {#media-retrieval-and-playback}
+## Multimédia e Reprodução {#media-retrieval-and-playback}
 
-### Metered Connection {#metered-connection}
+### Ligação de Dados Limitada {#metered-connection}
 
 <!-- **Setting**: `meteredConnection` -->
 
-Enable this if you're on a limited data connection to reduce bandwidth usage.
+Ative esta opção se utilizar uma ligação de dados limitada, para reduzir o consumo de largura de banda.
 
 **Predefinição**: `false`
 
-### Media Display {#media-display-button}
+### Janela de Multimédia {#media-display-button}
 
 <!-- **Setting**: `enableMediaDisplayButton` -->
 
-Enable the media display functionality. This is required to present media on a second monitor.
+Ativar a funcionalidade da janela de multimédia. É necessária para apresentar multimédia num segundo monitor.
 
 **Predefinição**: `false`
 
-#### Enable Media Preview {#enable-media-preview}
+#### Ativar a Pré-visualização da Multimédia {#enable-media-preview}
 
 <!-- **Setting**: `enableMediaPreview` -->
 
-Show a live preview of the media window while an image or video is being displayed.
+Mostrar uma pré-visualização em direto da janela de multimédia enquanto é apresentada uma imagem ou um vídeo.
 
 **Predefinição**: `true`
 
-#### Begin Playback Paused {#begin-playback-paused}
+#### Iniciar Reprodução em Pausa {#begin-playback-paused}
 
 <!-- **Setting**: `beginPlaybackPaused` -->
 
-Start videos in a paused state when playback begins.
+Iniciar os vídeos em pausa quando a reprodução começa.
 
 **Predefinição**: `false`
 
-### Background Music {#settings-guide-background-music}
+### Música de Fundo {#settings-guide-background-music}
 
-#### Enable Music {#enable-music-button}
+#### Ativar a Música {#enable-music-button}
 
 <!-- **Setting**: `enableMusicButton` -->
 
-Enable background music functionality.
+Ativar a funcionalidade de música de fundo.
 
 **Predefinição**: `true`
 
-#### Auto-Start Music {#auto-start-music}
+#### Início Automático da Música {#auto-start-music}
 
 <!-- **Setting**: `autoStartMusic` -->
 
-Automatically start background music when M³ launches if appropriate.
+Iniciar automaticamente a música de fundo quando o M³ é aberto, se for adequado.
 
 **Predefinição**: `true`
 
-#### Meeting Stop Buffer {#meeting-stop-buffer}
+#### Paragem da Música antes da Reunião {#meeting-stop-buffer}
 
 <!-- **Setting**: `meetingStopBufferSeconds` -->
 
-How many seconds before meeting start time to stop background music.
+Quantos segundos antes da hora de início da reunião a música de fundo deve parar.
 
-**Range**: 0-300 seconds
+**Intervalo**: 0-300 segundos
 
-**Default**: 60 seconds
+**Predefinição**: 60 segundos
 
-#### Music Volume {#music-volume}
+#### Volume da Música {#music-volume}
 
 <!-- **Setting**: `musicVolume` -->
 
-Volume level for background music (1-100%).
+Nível de volume da música de fundo (1-100%).
 
-**Default**: 100%
+**Predefinição**: 100%
 
-### Playback and Download Options {#media-display}
+### Opções de Reprodução e Download {#media-display}
 
 <!-- This section covers mediaRetrievalPlayback's `media-display` settings subgroup -
 these control the media window's playback behavior and which downloaded media is
 filtered out, as distinct from the "Media Display" section above (which is about
 whether the media window feature is enabled at all). -->
 
-#### Enable Media Window Fade Transitions {#enable-media-window-fade-transitions}
+#### Ativar as Transições de Desvanecimento da Janela de Multimédia {#enable-media-window-fade-transitions}
 
 <!-- **Setting**: `enableMediaWindowFadeTransitions` -->
 
-Enable fade-in/out transitions when showing or hiding the media window.
+Ativar transições de aparecimento e desaparecimento gradual ao mostrar ou ocultar a janela de multimédia.
 
 **Predefinição**: `true`
 
-#### Enable Playback Speed Control {#enable-playback-speed-control}
+#### Ativar o Controlo da Velocidade de Reprodução {#enable-playback-speed-control}
 
 <!-- **Setting**: `enablePlaybackSpeedControl` -->
 
-Allow audio and video playback speed to be adjusted from the media item's context menu.
+Permitir ajustar a velocidade de reprodução de áudio e vídeo a partir do menu de contexto do item de multimédia.
 
 **Predefinição**: `false`
 
-#### Hide Media Logo {#hide-media-logo}
+#### Ocultar o Logótipo da Janela de Multimédia {#hide-media-logo}
 
 <!-- **Setting**: `hideMediaLogo` -->
 
-Hide the logo in the media window.
+Ocultar o logótipo na janela de multimédia.
 
 **Predefinição**: `false`
 
-#### Maximum Resolution {#maximum-resolution}
+#### Resolução Máxima {#maximum-resolution}
 
 <!-- **Setting**: `maxRes` -->
 
-Maximum resolution for downloaded media files.
+Resolução máxima dos ficheiros de multimédia descarregados.
 
-**Options**: 240p, 360p, 480p, 720p, 1080p
+**Opções**: 240p, 360p, 480p, 720p, 1080p
 
-**Default**: 720p
+**Predefinição**: 720p
 
-#### Include Printed Media {#include-printed-media}
+#### Incluir Multimédia Impressa {#include-printed-media}
 
 <!-- **Setting**: `includePrinted` -->
 
-Include media from the printed publications in media downloads.
+Incluir a multimédia das publicações impressas ao descarregar a multimédia.
 
 **Predefinição**: `true`
 
-#### Exclude Footnotes {#exclude-footnotes}
+#### Excluir Notas de Rodapé {#exclude-footnotes}
 
 <!-- **Setting**: `excludeFootnotes` -->
 
-Exclude footnote images from media downloads when possible.
+Excluir as imagens das notas de rodapé da multimédia descarregada, quando possível.
 
 **Predefinição**: `false`
 
-#### Exclude Additional Watchtower Study Videos {#exclude-additional-watchtower-study-videos}
+#### Excluir Vídeos Adicionais do Estudo de A Sentinela {#exclude-additional-watchtower-study-videos}
 
 <!-- **Setting**: `excludeWtParagraphVideos` -->
 
-Exclude additional videos that are referenced in Watchtower Study paragraphs.
+Excluir os vídeos adicionais referidos nos parágrafos do Estudo de A Sentinela.
 
 **Predefinição**: `false`
 
-#### Exclude Congregation Bible Study Videos {#exclude-cbs-pubs}
+#### Excluir Vídeos do Estudo bíblico de congregação {#exclude-cbs-pubs}
 
 <!-- **Setting**: `excludeCbsPubs` -->
 
-Choose publications whose referenced videos should not be shown during the Congregation Bible Study. Search by publication title or symbol.
+Escolha as publicações cujos vídeos referidos não devem ser mostrados durante o Estudo bíblico de congregação. Pesquise pelo título ou pelo símbolo da publicação.
 
-**Default**: Walk Courageously With God (`wcg`)
+**Predefinição**: Seja Corajoso e Ande com Deus (`wcg`)
 
-#### Exclude media from the Teaching brochure {#exclude-theocratic-ministry-school}
+#### Excluir a multimédia da brochura Melhore a Sua Leitura e o Seu Ensino {#exclude-theocratic-ministry-school}
 
 <!-- **Setting**: `excludeTh` -->
 
-Exclude media from the Teaching (th) brochure from media downloads.
+Excluir dos downloads de multimédia a multimédia da brochura Melhore a Sua Leitura e o Seu Ensino (th).
 
 **Predefinição**: `true`
 
-### Subtitles {#subtitles}
+### Legendas {#subtitles}
 
-#### Enable Subtitles {#enable-subtitles}
+#### Ativar Legendas {#enable-subtitles}
 
 <!-- **Setting**: `enableSubtitles` -->
 
-Enable subtitle support for media playback.
+Ativar o suporte de legendas na reprodução de multimédia.
 
 **Predefinição**: `false`
 
-#### Subtitle Language {#subtitle-language}
+#### Língua das Legendas {#subtitle-language}
 
 <!-- **Setting**: `langSubtitles` -->
 
-Language for subtitles (can be different from media language).
+Língua das legendas (pode ser diferente da língua da multimédia).
 
 **Opções**: Todas as línguas disponíveis no site oficial das Testemunhas de Jeová
 
 **Predefinição**: Nenhuma
 
-### Cache Management {#cache-management}
+### Gestão da Cache {#cache-management}
 
-#### Cache Songbook Video Files {#enable-extra-cache}
+#### Cache de Ficheiros de Vídeo dos Cânticos {#enable-extra-cache}
 
 <!-- **Setting**: `enableExtraCache` -->
 
-Cache all songbook videos ahead of time for better performance. Note that this increases the size of the media cache.
+Armazenar antecipadamente em cache todos os vídeos do cancioneiro, para um melhor desempenho. Tenha em conta que isto aumenta o tamanho da cache de multimédia.
 
 **Predefinição**: `false`
 
-#### Cache Folder {#cache-folder}
+#### Localização da Cache {#cache-folder}
 
 <!-- **Setting**: `cacheFolder` -->
 
-Custom location for storing cached media files.
+Localização personalizada para guardar os ficheiros de multimédia em cache.
 
-**Default**: System default location
+**Predefinição**: Localização predefinida do sistema
 
-#### Enable Cache Auto-Clear {#enable-cache-auto-clear}
+#### Ativar a Limpeza Automática da Cache {#enable-cache-auto-clear}
 
 <!-- **Setting**: `enableCacheAutoClear` -->
 
-Automatically clear old cached files to save disk space.
+Limpar automaticamente os ficheiros antigos da cache para poupar espaço no disco.
 
 **Predefinição**: `true`
 
-### Pinyin Song Titles {#pinyin-song-titles}
+### Títulos dos Cânticos em Pinyin {#pinyin-song-titles}
 
-#### Prefer Pinyin Songs {#enable-pinyin-songs}
+#### Preferir Cânticos em Pinyin {#enable-pinyin-songs}
 
 <!-- **Setting**: `enablePinyinSongs` -->
 
-When a pinyin version of a meeting song is found in the pinyin song folder, use it instead of the standard song.
+Quando for encontrada uma versão em pinyin de um cântico da reunião na pasta de cânticos em pinyin, essa versão será usada em vez do cântico normal.
 
 **Predefinição**: `false`
 
-#### Pinyin Song Folder {#pinyin-song-folder}
+#### Pasta de Cânticos em Pinyin {#pinyin-song-folder}
 
 <!-- **Setting**: `pinyinSongFolder` -->
 
-Folder containing pinyin video songs (e.g. `sjjm_s-Pi_CHS_066_r720P.mp4`). When a pinyin file matching the meeting song number is found, it will be played instead of the standard song.
+Pasta com os vídeos dos cânticos em pinyin (por exemplo, `sjjm_s-Pi_CHS_066_r720P.mp4`). Quando for encontrado um ficheiro em pinyin correspondente ao número do cântico da reunião, será esse o ficheiro reproduzido em vez do cântico normal.
 
-**Default**: Empty
+**Predefinição**: Vazio
 
-### Media Export {#settings-guide-media-export}
+### Exportar Multimédia {#settings-guide-media-export}
 
-#### Enable Media Auto-Export {#enable-media-auto-export}
+#### Ativar a Exportação Automática de Multimédia {#enable-media-auto-export}
 
 <!-- **Setting**: `enableMediaAutoExport` -->
 
-Automatically export media files to a specified folder.
+Exportar automaticamente os ficheiros de multimédia para uma pasta especificada.
 
 **Predefinição**: `false`
 
-#### Media Export Folder {#media-export-folder}
+#### Pasta de Exportação Automática {#media-export-folder}
 
 <!-- **Setting**: `mediaAutoExportFolder` -->
 
-Folder path where media files will be automatically exported.
+Caminho da pasta para onde os ficheiros de multimédia serão exportados automaticamente.
 
-**Default**: Empty
+**Predefinição**: Vazio
 
-#### Convert Files to MP4 {#convert-files-to-mp4}
+#### Converter os Ficheiros para MP4 {#convert-files-to-mp4}
 
-**Setting**: `convertFilesToMp4`
+**Definição**: `convertFilesToMp4`
 
-Convert exported media files to MP4 format for better compatibility.
+Converter os ficheiros de multimédia exportados para o formato MP4, para uma melhor compatibilidade.
 
 **Predefinição**: `false`
 
-### Shared Folder (Dropbox, OneDrive, iCloud Drive, Google Drive) {#settings-guide-folder-monitoring}
+### Pasta Partilhada (Dropbox, OneDrive, iCloud Drive, Google Drive) {#settings-guide-folder-monitoring}
 
-These settings are in the **Integrations** category.
+Estas definições estão na categoria **Integrações**.
 
-M³ can add media to your meetings from a folder kept in sync by a cloud storage app, such as Dropbox, OneDrive, iCloud Drive or Google Drive. This is useful when others prepare media for their parts and share it with you, or when M³ is used on more than one computer. A folder on this computer or on your network works too.
+O M³ pode adicionar multimédia às suas reuniões a partir de uma pasta mantida sincronizada por uma aplicação de armazenamento na nuvem, como o Dropbox, OneDrive, iCloud Drive ou Google Drive. Isto é útil quando outras pessoas preparam a multimédia para as suas partes e a partilham consigo, ou quando o M³ é utilizado em mais do que um computador. Também funciona com uma pasta neste computador ou na sua rede.
 
-M³ creates a folder inside the shared folder for each upcoming meeting, named with the meeting's date written as year-month-day (for example, `2026-03-25`). Put photos, videos, audio files or JW Library playlists in a meeting's folder, and they're added to that meeting's media list automatically. Para adicionar ficheiros para outro dia, crie uma pasta para esse dia, com o nome no mesmo formato. Anything else in the shared folder is ignored.
+O M³ cria dentro da pasta partilhada uma pasta para cada reunião futura, com a data da reunião como nome, no formato ano-mês-dia (por exemplo, `2026-03-25`). Coloque fotografias, vídeos, ficheiros de áudio ou listas de reprodução da JW Library na pasta de uma reunião, e serão adicionados automaticamente à lista de multimédia dessa reunião. Para adicionar ficheiros para outro dia, crie uma pasta para esse dia, com o nome no mesmo formato. Tudo o resto que estiver na pasta partilhada é ignorado.
 
 :::tip Dica
 
-Create a new folder used only for this, such as "Meeting media", and set it to always stay on this computer in your cloud storage app (often called "available offline"), so the files are ready before the meeting starts.
+Crie uma pasta nova reservada só para isto, como "Multimédia das reuniões", e, na sua aplicação de armazenamento na nuvem, defina-a para ficar sempre neste computador (opção muitas vezes chamada "disponível offline"), para que os ficheiros estejam prontos antes de a reunião começar.
 
 :::
 
-#### Add Media From a Shared Folder {#enable-folder-watcher}
+#### Adicionar Multimédia de uma Pasta Partilhada {#enable-folder-watcher}
 
 <!-- **Setting**: `enableFolderWatcher` -->
 
-Add the files put in the shared folder to the right meeting automatically.
+Adicionar automaticamente à reunião certa os ficheiros colocados na pasta partilhada.
 
 **Predefinição**: `false`
 
-#### Shared Folder {#folder-to-watch}
+#### Pasta Partilhada {#folder-to-watch}
 
 <!-- **Setting**: `folderToWatch` -->
 
-The folder to add media from. The setup wizard offers to set it up for you.
+A pasta de onde a multimédia é adicionada. O assistente de configuração oferece-se para a configurar por si.
 
-**Default**: Empty
+**Predefinição**: Vazio
 
-#### Delete Past Meeting Folders {#delete-past-watched-folders}
+#### Eliminar as Pastas de Reuniões Passadas {#delete-past-watched-folders}
 
 <!-- **Setting**: `deletePastWatchedFolders` -->
 
-When a week is over, delete that week's dated folders, along with the files in them, to keep the shared folder tidy. Since the folder is shared, they're also deleted for everyone else who uses it. Turn this off to keep them.
+Quando uma semana termina, apagar as pastas com data dessa semana, juntamente com os ficheiros que contêm, para manter a pasta partilhada organizada. Como a pasta é partilhada, também são apagadas para todas as outras pessoas que a usam. Desative esta opção para as manter.
 
 **Predefinição**: `true`
 
-## Meeting Timer {#meeting-timer}
+## Temporizador da Reunião {#meeting-timer}
 
-### Enable Meeting Timer {#enable-meeting-timer}
+### Ativar o Temporizador da Reunião {#enable-meeting-timer}
 
 <!-- **Setting**: `enableTimerDisplay` -->
 
-Enable a separate timer window for timing meeting parts. This is a beta feature and should only be enabled if approved locally.
+Ativar uma janela separada de temporizador para cronometrar as partes da reunião. É uma funcionalidade beta e só deve ser ativada se for aprovada localmente.
 
 **Predefinição**: `false`
 
-### Timer Window Behavior {#timer-window-behavior}
+### Comportamento da Janela do Temporizador {#timer-window-behavior}
 
 <!-- **Settings**: `timerAutoOpen`, `timerMode`, `timerHourFormat`, `timerShowOnActionIsland` -->
 
-Configure whether the timer window opens automatically, whether participant timers count up or down by default, whether the clock uses 12-hour or 24-hour time, and whether the current timer value is shown on the action island timer button.
+Configure se a janela do temporizador abre automaticamente, se os temporizadores dos participantes fazem, por predefinição, contagem crescente ou decrescente, se o relógio usa o formato de 12 ou de 24 horas e se o valor atual do temporizador é mostrado no botão do temporizador da ilha de ações.
 
-### Quick Access to the Timer {#timer-quick-access}
+### Acesso Rápido ao Temporizador {#timer-quick-access}
 
 <!-- **Settings**: `timerIslandHoverControls`, `timerDockedPanel` -->
 
-Choose how the timer is reached from the main window:
+Escolha como aceder ao temporizador a partir da janela principal:
 
-- **Quick controls when hovering the timer button**: hovering the timer button on the action island shows the part being timed, with Start, Pause, Stop and Next part buttons, without opening the full timer popup. On by default.
-- **Show a timer panel in the main window**: keeps the whole list of meeting parts and the timer controls in a panel docked on the right side of the main window, always in view. The full popup remains available from the action island for the window and display settings.
+- **Controlos rápidos ao passar o rato sobre o botão do temporizador**: ao passar o rato sobre o botão do temporizador na ilha de ações, aparece a parte que está a ser cronometrada, com os botões Iniciar, Pausar, Parar e Parte seguinte, sem abrir a janela pop-up completa do temporizador. Ativado por predefinição.
+- **Mostrar um painel do temporizador na janela principal**: mantém a lista completa das partes da reunião e os controlos do temporizador num painel fixo do lado direito da janela principal, sempre à vista. A janela pop-up completa continua disponível na ilha de ações para as definições da janela e da apresentação.
 
-### Time Counsel Separately {#timer-separate-counsel}
+### Cronometrar o Conselho Separadamente {#timer-separate-counsel}
 
 <!-- **Setting**: `timerSeparateCounsel` -->
 
-Time the minute of counsel after the Bible reading and each Apply Yourself to the Field Ministry part as a part of its own. It's listed under the part it follows, and **Next part** goes from the student's part to the counsel, then on to the next part. This way, the chairman can see how much of the minute is left, while the student's own time is still recorded for the timing report, where the counsel gets a line of its own.
+Cronometrar o minuto de conselho depois da Leitura da Bíblia e de cada parte da secção Empenhe-se no Ministério como uma parte separada. Aparece por baixo da parte a que se segue, e **Parte seguinte** passa da parte do estudante para o conselho e, depois, para a parte seguinte. Assim, o presidente vê quanto tempo do minuto ainda resta, enquanto o tempo do próprio estudante continua a ser registado para o relatório de tempos, onde o conselho tem uma linha própria.
 
-The counsel always takes one minute. The meeting's schedule, the planned start times and the ahead/behind indicator stay the same as with this setting off.
+O conselho dura sempre um minuto. O programa da reunião, as horas de início previstas e o indicador de reunião adiantada/atrasada mantêm-se iguais aos que existem com esta definição desativada.
 
 **Predefinição**: `false`
 
-### Timer Remote {#timer-remote}
+### Temporizador Remoto {#timer-remote}
 
 <!-- **Settings**: `timerRemoteEnable`, `timerRemoteFocusLayout`, `timerRemotePort` -->
 
-When turned on, M³ serves a read-only copy of the timer display as a web page on your local network, for a tablet or phone at the lectern: the speaker sees the remaining time without it being on the congregation's screen or in a Zoom share. The page follows the timer in real time, including the pre-meeting countdown, the clock, overtime colors and the hand alert, and all the controls stay in M³.
+Quando esta opção está ativada, o M³ disponibiliza uma cópia só de leitura da janela do temporizador como página web na sua rede local, para um tablet ou telemóvel na tribuna: o orador vê o tempo restante sem que este apareça no ecrã da congregação nem na partilha do Zoom. A página acompanha o temporizador em tempo real, incluindo a contagem decrescente antes da reunião, o relógio, as cores de tempo excedido e o alerta de mão levantada, e todos os controlos continuam no M³.
 
-With **Focus layout for the timer remote** on, the page shows the time in a large progress ring instead: teal while there's time to spare, yellow in the last minute, then red with the amount of overtime (`+02:18`). The Zoom participants whose hand is raised are listed beside it, in the order they raised them, with the first four by name and a count of the rest, and each new hand flashes a "Hand raised" banner for a few seconds while the hands stay listed. The default display remains the plain large time.
+Com a opção **Disposição de foco no temporizador remoto** ativada, a página mostra antes o tempo num grande anel de progresso: verde-azulado enquanto houver tempo de sobra, amarelo no último minuto e depois vermelho, com o tempo excedido (`+02:18`). Os participantes do Zoom com a mão levantada aparecem ao lado, pela ordem em que a levantaram, os quatro primeiros pelo nome e os restantes num número, e cada nova mão faz piscar um aviso "Mão levantada" durante alguns segundos, enquanto as mãos continuam na lista. A apresentação predefinida continua a ser o tempo simples em tamanho grande.
 
-While the page is open, it keeps the device's screen awake, so a tablet at the lectern doesn't lock or dim mid-part. Where the browser doesn't allow that on the page's plain-HTTP address, it plays a silent video to hold the screen on instead.
+Enquanto a página estiver aberta, mantém o ecrã do dispositivo ligado, para que um tablet na tribuna não bloqueie nem escureça a meio de uma parte. Quando o navegador não o permite no endereço HTTP simples da página, a página reproduz um vídeo sem som para manter o ecrã ligado.
 
-The addresses to open on the device are listed in the timer popup, with a copy button. Change the port only if another program already uses it. Note that anyone on the same network can open the page while this is on; it shows nothing but the timer.
+Os endereços a abrir no dispositivo aparecem na janela pop-up do temporizador, com um botão para os copiar. Altere a porta apenas se outro programa já a estiver a utilizar. Tenha em conta que, enquanto esta opção estiver ativada, qualquer pessoa na mesma rede pode abrir a página; esta mostra apenas o temporizador.
 
-The addresses are also listed in Settings, under the timer remote's port. If the page opens on this computer but not on the tablet, Windows Firewall is probably blocking it. Windows asks once whether M³ may accept connections, and if that question was dismissed, or M³ was only allowed on private networks while the computer's network is public, it keeps blocking without asking again. On Windows, M³ warns about it under the addresses, and **Allow in Windows Firewall** lets the page through after Windows asks for an administrator's permission. The Microsoft Store version allows it when it's installed.
+Os endereços também aparecem nas Definições, por baixo da porta do temporizador remoto. Se a página abrir neste computador mas não no tablet, é provável que a Firewall do Windows a esteja a bloquear. O Windows pergunta uma vez se o M³ pode aceitar ligações e, se essa pergunta foi fechada sem resposta, ou se o M³ só foi autorizado em redes privadas enquanto a rede do computador é pública, continua a bloquear a página sem voltar a perguntar. No Windows, o M³ avisa disso por baixo dos endereços, e **Permitir na Firewall do Windows** deixa passar a página depois de o Windows pedir a autorização de um administrador. A versão da Microsoft Store permite-o quando é instalada.
 
-**Default**: `false`, port `8787`
+**Predefinição**: `false`, porta `8787`
 
-### Timer Display Formats {#timer-display-formats}
+### Formatos de Apresentação do Temporizador {#timer-display-formats}
 
 <!-- **Settings**: `timerTimeOfDayDisplay`, `timerCountdownDisplay`, `timerCountdownWarningIndicator` -->
 
-Choose analog or digital display formats for the time of day and countdown timers. The countdown warning indicator can shift the analog countdown ring toward a warning color during the final minute.
+Escolha formatos de apresentação analógicos ou digitais para a hora atual e para os temporizadores de contagem decrescente. O indicador de aviso da contagem decrescente pode fazer o anel analógico da contagem decrescente mudar para uma cor de aviso durante o último minuto.
 
-The **Analog clock with time arc** countdown format shows the time left for a part as a wedge on an analog clock face, from the minute hand to the planned end, so one glance shows both the time of day and what's left. Overtime shows as a second wedge in the overtime color. It also applies to the pre-meeting countdown and works in count-up mode.
+O formato de contagem decrescente **Relógio analógico com arco de tempo** mostra o tempo restante de uma parte como um setor num mostrador de relógio analógico, do ponteiro dos minutos até ao fim previsto, para que, num relance, se veja tanto a hora atual como o tempo que falta. O tempo excedido aparece como um segundo setor, na cor de tempo excedido. Também se aplica à contagem decrescente antes da reunião e funciona no modo de contagem crescente.
 
-### Meeting Countdown and Schedule Status {#meeting-countdown-and-schedule-status}
+### Contagem Decrescente para a Reunião e Estado do Programa {#meeting-countdown-and-schedule-status}
 
 <!-- **Settings**: `timerEnableMeetingCountdown`, `timerMeetingCountdownMinutes`, `timerEnableMeetingAheadBehind` -->
 
-Show a countdown before scheduled meetings and optionally display whether the meeting is ahead of or behind schedule. The meeting countdown appears only on the timer display, not on the main media display.
+Mostrar uma contagem decrescente antes das reuniões programadas e, opcionalmente, indicar se a reunião está adiantada ou atrasada em relação ao programa. A contagem decrescente para a reunião aparece apenas na janela do temporizador, não na janela de multimédia principal.
 
-### Timer Appearance and Overtime {#timer-appearance-and-overtime}
+### Aspeto do Temporizador e Tempo Excedido {#timer-appearance-and-overtime}
 
 <!-- **Settings**: `timerBackgroundColor`, `timerTextColor`, `timerTextSize`, `timerOvertimeIndicator`, `timerOvertimeBackgroundColor`, `timerOvertimeTextColor`, `timerOvertimeAnimation`, `timerOvertimeShowAmountOnly` -->
 
-Customize the timer text size and colors, and configure overtime indicators such as alternate colors, blinking, and showing only the elapsed overtime amount in count-up mode.
+Personalize o tamanho e as cores do texto do temporizador, e configure indicadores de tempo excedido, como cores alternativas, piscar e mostrar apenas o tempo excedido decorrido no modo de contagem crescente.
 
 ## Integrations {#integrations}
 
