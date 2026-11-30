@@ -1,191 +1,191 @@
-# Settings Guide {#settings-guide}
+# Gabay sa mga Setting {#settings-guide}
 
-This comprehensive guide explains all the settings available in M³, organized by category. Understanding these settings will help you configure M³ to work perfectly for your congregation's needs.
+Ipinapaliwanag ng kumpletong gabay na ito ang lahat ng setting sa M³, na nakaayos ayon sa kategorya. Kapag naunawaan mo ang mga setting na ito, maise-set up mo ang M³ para gumana nang mahusay ayon sa pangangailangan ng kongregasyon mo.
 
-## General {#application-configuration}
+## Pangkalahatan {#application-configuration}
 
-### Display Language {#display-language}
+### Wika ng App {#display-language}
 
 <!-- **Setting**: `localAppLang` -->
 
-Choose the language for M³'s interface. This is independent of the language used for media downloads.
+Piliin ang wika ng interface ng M³. Hiwalay ito sa wikang ginagamit sa pag-download ng media.
 
-**Options**: All available interface languages (English, Spanish, French, etc.)
+**Mga opsiyon**: Lahat ng available na wika ng interface (Ingles, Espanyol, Pranses, at iba pa)
 
-**Default**: English
+**Default**: Ingles
 
-### Dark Mode {#dark-mode}
+### Tema {#dark-mode}
 
 <!-- **Setting**: `darkMode` -->
 
-Control the appearance theme of M³.
+Piliin ang tema ng hitsura ng M³.
 
-**Options**:
+**Mga opsiyon**:
 
-- Automatically switch based on system preference
-- Always use dark mode
-- Always use light mode
+- Awtomatikong magpalit ayon sa setting ng system
+- Laging gamitin ang madilim na tema
+- Laging gamitin ang maliwanag na tema
 
-**Default**: Auto
+**Default**: Awtomatiko
 
-### First Day of Week {#first-day-of-week}
+### Unang Araw ng Linggo {#first-day-of-week}
 
 <!-- **Setting**: `firstDayOfWeek` -->
 
-Set which day should be considered the first day of the week in the date fields in Settings, such as the date of the circuit overseer's visit. The calendar at the top of the window always shows weeks from Monday to Sunday, like meeting weeks.
+Itakda kung anong araw ang ituturing na unang araw ng linggo sa mga field ng petsa sa Mga Setting, gaya ng petsa ng dalaw ng tagapangasiwa ng sirkito. Laging Lunes hanggang Linggo ang mga linggong ipinapakita ng calendar sa itaas ng window, gaya ng mga linggo ng pulong.
 
-**Options**: Sunday through Saturday
+**Mga opsiyon**: Linggo hanggang Sabado
 
-**Default**: Monday
+**Default**: Lunes
 
-### Date Format {#date-format}
+### Format ng Petsa {#date-format}
 
 <!-- **Setting**: `localDateFormat` -->
 
-Format used to display dates in the app.
+Ang format na ginagamit sa pagpapakita ng mga petsa sa app.
 
-**Example**: D MMMM YYYY
+**Halimbawa**: D MMMM YYYY
 
 **Default**: D MMMM YYYY
 
-### Auto-Start at Login {#auto-start-at-login}
+### Awtomatikong Pagbukas sa Pag-login {#auto-start-at-login}
 
 <!-- **Setting**: `autoStartAtLogin` -->
 
-Automatically start M³ when the computer boots up.
+Awtomatikong buksan ang M³ pagkabukas ng computer.
 
 **Default**: `false`
 
-## Congregation Meetings {#congregation-meetings}
+## Mga Pulong ng Kongregasyon {#congregation-meetings}
 
-### Congregation Name {#congregation-name}
+### Pangalan ng Kongregasyon {#congregation-name}
 
 <!-- **Setting**: `congregationName` -->
 
-The name of your congregation. This is used for organization and display purposes.
+Ang pangalan ng kongregasyon mo. Ginagamit ito para sa pag-oorganisa at pagpapakita.
 
-**Default**: Empty (must be set during setup)
+**Default**: Walang laman (kailangang itakda habang nagse-set up)
 
-### Meeting Language {#meeting-language}
+### Wika ng Media {#meeting-language}
 
 <!-- **Setting**: `lang` -->
 
-The primary language for media downloads. This should match the language used in your congregation's meetings.
+Ang pangunahing wika para sa pag-download ng media. Dapat itong tugma sa wikang ginagamit sa mga pulong ng kongregasyon mo.
 
-**Options**: All available languages from the official website of Jehovah's Witnesses
+**Mga opsiyon**: Lahat ng available na wika sa opisyal na website ng mga Saksi ni Jehova
 
-**Default**: English (E)
+**Default**: Ingles (E)
 
-### Fallback Language {#fallback-language}
+### Ikalawang Wika ng Media {#fallback-language}
 
 <!-- **Setting**: `langFallback` -->
 
-A secondary language to use when media isn't available in the primary language.
+Isa pang wika na gagamitin kapag hindi available ang media sa pangunahing wika.
 
-**Options**: All available languages from the official website of Jehovah's Witnesses
+**Mga opsiyon**: Lahat ng available na wika sa opisyal na website ng mga Saksi ni Jehova
 
-**Default**: None
+**Default**: Wala
 
-### Midweek Meeting Day {#midweek-meeting-day}
+### Araw ng Pulong sa Gitnang Sanlinggo {#midweek-meeting-day}
 
 <!-- **Setting**: `mwDay` -->
 
-The day of the week when your midweek meeting is held.
+Ang araw kung kailan ginaganap ang pulong sa gitnang sanlinggo ng kongregasyon mo.
 
-**Options**: Sunday through Saturday
+**Mga opsiyon**: Linggo hanggang Sabado
 
-**Default**: None (must be set during setup)
+**Default**: Wala (kailangang itakda habang nagse-set up)
 
-### Midweek Meeting Time {#midweek-meeting-time}
+### Oras ng Pulong sa Gitnang Sanlinggo {#midweek-meeting-time}
 
 <!-- **Setting**: `mwStartTime` -->
 
-The start time of your midweek meeting.
+Ang oras ng pagsisimula ng pulong sa gitnang sanlinggo ng kongregasyon mo.
 
-**Format**: HH:MM (24-hour format)
+**Format**: HH:MM (24-hour na format)
 
-**Default**: None (must be set during setup)
+**Default**: Wala (kailangang itakda habang nagse-set up)
 
-### Weekend Meeting Day {#weekend-meeting-day}
+### Araw ng Pulong sa Dulong Sanlinggo {#weekend-meeting-day}
 
 <!-- **Setting**: `weDay` -->
 
-The day of the week when your weekend meeting is held.
+Ang araw kung kailan ginaganap ang pulong sa dulong sanlinggo ng kongregasyon mo.
 
-**Options**: Sunday through Saturday
+**Mga opsiyon**: Linggo hanggang Sabado
 
-**Default**: None (must be set during setup)
+**Default**: Wala (kailangang itakda habang nagse-set up)
 
-### Weekend Meeting Time {#weekend-meeting-time}
+### Oras ng Pulong sa Dulong Sanlinggo {#weekend-meeting-time}
 
 <!-- **Setting**: `weStartTime` -->
 
-The start time of your weekend meeting.
+Ang oras ng pagsisimula ng pulong sa dulong sanlinggo ng kongregasyon mo.
 
-**Format**: HH:MM (24-hour format)
+**Format**: HH:MM (24-hour na format)
 
-**Default**: None (must be set during setup)
+**Default**: Wala (kailangang itakda habang nagse-set up)
 
-### Circuit Overseer Week {#circuit-overseer-week}
+### Linggo ng Dalaw ng Tagapangasiwa ng Sirkito {#circuit-overseer-week}
 
 <!-- **Setting**: `coWeek` -->
 
-The week of the next circuit overseer's visit.
+Ang linggo ng susunod na dalaw ng tagapangasiwa ng sirkito.
 
 **Format**: MM/DD/YYYY
 
-**Default**: None
+**Default**: Wala
 
-### Memorial Date {#memorial-date}
+### Petsa ng Memoryal {#memorial-date}
 
 <!-- **Setting**: `memorialDate` -->
 
-The date of the next Memorial celebration.
+Ang petsa ng susunod na Memoryal.
 
 **Format**: MM/DD/YYYY
 
-**Default**: Automatically retrieved periodically
+**Default**: Awtomatikong kinukuha paminsan-minsan
 
-### Meeting Schedule Changes {#meeting-schedule-changes}
+### Mga Pagbabago sa Iskedyul ng Pulong {#meeting-schedule-changes}
 
-These settings allow you to configure temporary changes to your meeting schedule:
+Sa mga setting na ito, puwede kang mag-set ng pansamantalang mga pagbabago sa iskedyul ng pulong:
 
-- **Change Date**: When the change takes effect
-- **One-time Change**: Whether this is a permanent or temporary change
-- **New Midweek Day**: New day for midweek meeting
-- **New Midweek Time**: New time for midweek meeting
-- **New Weekend Day**: New day for weekend meeting
-- **New Weekend Time**: New time for weekend meeting
+- **Petsa ng pagbabago sa iskedyul**: Kung kailan magiging epektibo ang pagbabago
+- **Isang linggo lamang i-apply ang iskedyul**: Kung permanente o pansamantala ang pagbabago
+- **Bagong araw ng pulong sa gitnang sanlinggo**: Bagong araw para sa pulong sa gitnang sanlinggo
+- **Bagong oras ng pulong sa gitnang sanlinggo**: Bagong oras para sa pulong sa gitnang sanlinggo
+- **Bagong araw ng pulong sa dulong sanlinggo**: Bagong araw para sa pulong sa dulong sanlinggo
+- **Bagong oras ng pulong sa dulong sanlinggo**: Bagong oras para sa pulong sa dulong sanlinggo
 
-### Automatic Meeting Schedule Updates {#automatic-meeting-schedule-updates}
+### Awtomatikong Pag-update ng Iskedyul ng Pulong {#automatic-meeting-schedule-updates}
 
 <!-- **Setting**: `enableAutomaticMeetingScheduleUpdates` -->
 
-When enabled, M³ periodically checks the official website of Jehovah's Witnesses for meeting day and time changes and updates the current profile automatically.
+Kapag naka-enable, regular na tinitingnan ng M³ sa opisyal na website ng mga Saksi ni Jehova kung may pagbabago sa araw at oras ng pulong, at awtomatiko nitong ina-update ang kasalukuyang profile.
 
-This only works for profiles that were added with congregation lookup and whose congregation name has not been manually changed. If synchronization was disabled because the congregation name changed, use **Enable schedule sync** to link the profile again.
+Gumagana lang ito sa mga profile na idinagdag gamit ang paghahanap ng kongregasyon at hindi binago nang manu-mano ang pangalan ng kongregasyon. Kung na-disable ang pag-sync dahil nagbago ang pangalan ng kongregasyon, gamitin ang **I-enable ang pag-sync ng iskedyul** para ma-link uli ang profile.
 
-#### Enable Schedule Sync {#relink-congregation}
+#### I-enable ang Pag-sync ng Iskedyul {#relink-congregation}
 
 <!-- **Setting**: `relinkCongregationButton` -->
 
-Re-links the current profile to congregation lookup so automatic meeting day and time updates can resume. Only shown once the congregation name has been changed manually, since that's what breaks the link in the first place.
+Ili-link uli nito ang kasalukuyang profile sa paghahanap ng kongregasyon para maituloy ang awtomatikong pag-update ng araw at oras ng pulong. Lumalabas lang ito kapag binago nang manu-mano ang pangalan ng kongregasyon, dahil iyon mismo ang pumuputol sa link.
 
-#### Refresh Meeting Schedule {#refresh-meeting-schedule}
+#### I-refresh ang Iskedyul ng Pulong {#refresh-meeting-schedule}
 
 <!-- **Setting**: `reSyncMeetingScheduleButton` -->
 
-Manually synchronize the current and future meeting schedule with the information from the official website.
+Manu-manong i-sync ang kasalukuyan at susunod na iskedyul ng pulong gamit ang impormasyon mula sa opisyal na website.
 
-### Help Set Up Zoom for Remote Participants {#zoom-display-setup-help}
+### Tumulong sa Pag-set Up ng Zoom Para sa mga Remote Participant {#zoom-display-setup-help}
 
 <!-- **Setting**: `zoomDisplaySetupHelp` -->
 
-Someone presenting a part from Zoom is seen on the TV through the Zoom window, which is normally hidden behind the media display: hide the media display to show it. Before each meeting, M³ asks whether any of the day's parts will be presented by someone on Zoom (before the weekend meeting, whether the speaker will be on Zoom). If so, it helps you get the Zoom window ready on the TV: it hides the media display for a moment so you can check that the Zoom window is on the TV and fills the whole screen, says how to make it full screen if it doesn't (double-click the middle of the Zoom window), shows the media display again on top of the Zoom window, points out the buttons that hide and show it when it's time to show the Zoom window, then tells you when everything's ready.
+Ang gumaganap ng bahagi mula sa Zoom ay nakikita sa TV sa pamamagitan ng window ng Zoom, na karaniwang nakatago sa likod ng media display: itago ang media display para maipakita ito. Bago ang bawat pulong, itinatanong ng M³ kung may bahagi sa araw na iyon na gagampanan ng isang nasa Zoom (bago ang pulong sa dulong sanlinggo, kung nasa Zoom ang tagapagsalita). Kung mayroon, tutulungan ka nitong ihanda ang window ng Zoom sa TV: itatago nito sandali ang media display para matiyak mo na nasa TV ang window ng Zoom at pinupuno nito ang buong screen, sasabihin nito kung paano ito gagawing full-screen kung hindi pa (i-double-click ang gitna ng window ng Zoom), ipapakita uli ang media display sa ibabaw ng window ng Zoom, ituturo ang mga button na nagtatago at nagpapakita nito kapag oras nang ipakita ang window ng Zoom, at saka sasabihin sa iyo kapag handa na ang lahat.
 
-With Zoom's **Meeting window view** set to **Dual window**, Zoom shows the participants in a second window that can stay on the TV. With the [Zoom Meeting Manager](#zoom-meeting-manager) turned on, M³ also moves that window to the TV and makes it full screen for you.
+Kapag naka-set sa **Dual window** ang **Meeting window view** ng Zoom, ipinapakita ng Zoom ang mga participant sa ikalawang window na puwedeng manatili sa TV. Kapag naka-on ang [Zoom Meeting Manager](#zoom-meeting-manager), ililipat din ng M³ ang window na iyon sa TV at gagawin itong full-screen para sa iyo.
 
-M³ asks once per meeting, from a little over an hour before it starts until it starts, and only while the media display fills a screen of its own. To turn the question off, choose **Don't ask me again**, then **Turn it off**.
+Isang beses itong itinatanong ng M³ sa bawat pulong, mula mahigit isang oras bago ito magsimula hanggang sa magsimula ito, at habang sakop lang ng media display ang isang screen na para rito lang. Para i-off ang tanong, piliin ang **Huwag nang itanong uli**, at saka ang **I-off ito**.
 
 **Default**: `true`
 
@@ -356,9 +356,9 @@ Enable subtitle support for media playback.
 
 Language for subtitles (can be different from media language).
 
-**Options**: All available languages from the official website of Jehovah's Witnesses
+**Mga opsiyon**: Lahat ng available na wika sa opisyal na website ng mga Saksi ni Jehova
 
-**Default**: None
+**Default**: Wala
 
 ### Cache Management {#cache-management}
 
@@ -436,7 +436,7 @@ These settings are in the **Integrations** category.
 
 M³ can add media to your meetings from a folder kept in sync by a cloud storage app, such as Dropbox, OneDrive, iCloud Drive or Google Drive. This is useful when others prepare media for their parts and share it with you, or when M³ is used on more than one computer. A folder on this computer or on your network works too.
 
-M³ creates a folder inside the shared folder for each upcoming meeting, named with the meeting's date written as year-month-day (for example, `2026-03-25`). Put photos, videos, audio files or JW Library playlists in a meeting's folder, and they're added to that meeting's media list automatically. To add files for another day, create a folder for it, named the same way. Anything else in the shared folder is ignored.
+M³ creates a folder inside the shared folder for each upcoming meeting, named with the meeting's date written as year-month-day (for example, `2026-03-25`). Put photos, videos, audio files or JW Library playlists in a meeting's folder, and they're added to that meeting's media list automatically. Para magdagdag ng mga file para sa ibang araw, gumawa ng folder para dito, na pinangalanan sa ganoon ding paraan. Anything else in the shared folder is ignored.
 
 :::tip Tip
 
@@ -559,7 +559,7 @@ Enable Zoom meeting integration features.
 
 Keyboard shortcut to trigger Zoom screen sharing.
 
-**Default**: None
+**Default**: Wala
 
 #### Auto-Focus Media Window {#zoom-auto-focus-media-window}
 
@@ -638,7 +638,7 @@ Enable OBS Studio integration for automatic scene switching.
 
 The port number for connecting to OBS Studio WebSocket.
 
-**Default**: None
+**Default**: Wala
 
 #### OBS Password {#obs-password}
 
@@ -646,7 +646,7 @@ The port number for connecting to OBS Studio WebSocket.
 
 The password for OBS Studio WebSocket connection.
 
-**Default**: None
+**Default**: Wala
 
 #### OBS Scenes {#obs-scenes}
 
@@ -691,7 +691,7 @@ Enable custom shortcuts that will be triggered when a specific event is detected
 
 Shortcut that is triggered when media is played.
 
-**Default**: None
+**Default**: Wala
 
 ##### Pause Media Shortcut {#custom-event-media-pause-shortcut}
 
@@ -699,7 +699,7 @@ Shortcut that is triggered when media is played.
 
 Shortcut that is triggered when media is paused.
 
-**Default**: None
+**Default**: Wala
 
 ##### Stop Media Shortcut {#custom-event-media-stop-shortcut}
 
@@ -707,7 +707,7 @@ Shortcut that is triggered when media is paused.
 
 Shortcut that is triggered when media is stopped.
 
-**Default**: None
+**Default**: Wala
 
 ##### Last Song Shortcut {#custom-event-last-song-shortcut}
 
@@ -715,7 +715,7 @@ Shortcut that is triggered when media is stopped.
 
 Shortcut that is triggered when the last song is played during a meeting.
 
-**Default**: None
+**Default**: Wala
 
 ### Meeting Recordings {#meeting-recordings}
 
@@ -802,7 +802,7 @@ The checklist categories and tasks for both the before-meeting and after-meeting
 
 ### Profile Settings Transfer {#profile-settings-transfer}
 
-Export the current profile's settings to a JSON file or import a previously exported profile settings file. Importing replaces the current profile's settings.
+Export the current profile's settings to a JSON file or import a previously exported profile settings file. Kapag nag-import ka, mapapalitan ang mga setting ng kasalukuyang profile.
 
 ### Danger Zone {#danger-zone}
 

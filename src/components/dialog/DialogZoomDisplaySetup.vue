@@ -53,11 +53,18 @@
           <q-btn
             color="primary"
             :label="t('yes')"
+            :loading="checking"
             no-caps
             unelevated
             @click="answerYes"
           />
-          <q-btn :label="t('no')" no-caps outline @click="answerNo" />
+          <q-btn
+            :disable="checking"
+            :label="t('no')"
+            no-caps
+            outline
+            @click="answerNo"
+          />
         </div>
         <q-btn
           class="q-mt-lg"
@@ -67,6 +74,72 @@
           size="sm"
           @click="confirmTurnOff = true"
         />
+      </template>
+
+      <!-- Zoom shows the meeting in one window: the participants can't be
+           put full screen on the TV on their own. -->
+      <template v-else-if="step === 'dual-window'">
+        <q-icon color="primary" name="mmm-window" size="64px" />
+        <div class="text-h5 text-weight-medium q-mt-lg">
+          {{ t('zoom-display-setup-dual-window-title') }}
+        </div>
+        <div
+          v-if="stillSingle"
+          class="zoom-display-setup__note zoom-display-setup__note--warning row no-wrap items-center q-mt-md"
+        >
+          <q-icon name="mmm-warning" size="20px" />
+          <span class="q-ml-sm text-left">
+            {{ t('zoom-display-setup-dual-window-still-off') }}
+          </span>
+        </div>
+        <p class="zoom-display-setup__text q-mt-md">
+          {{ t('zoom-display-setup-dual-window-explain') }}
+        </p>
+        <p class="zoom-display-setup__text">
+          {{ t('zoom-display-setup-dual-window-how') }}
+        </p>
+        <div class="zoom-display-setup__actions">
+          <q-btn
+            color="primary"
+            :label="t('zoom-display-setup-dual-window-check')"
+            :loading="checking"
+            no-caps
+            unelevated
+            @click="checkDualWindowAgain"
+          />
+          <q-btn
+            :disable="checking"
+            :label="t('zoom-display-setup-dual-window-skip')"
+            no-caps
+            outline
+            @click="goOnWithoutDualWindow"
+          />
+        </div>
+      </template>
+
+      <template v-else-if="step === 'single-window'">
+        <q-icon color="warning" name="mmm-warning" size="64px" />
+        <div class="text-h5 text-weight-medium q-mt-lg">
+          {{ t('zoom-display-setup-single-window-title') }}
+        </div>
+        <p class="zoom-display-setup__text q-mt-md">
+          {{ t('zoom-display-setup-single-window-explain') }}
+        </p>
+        <div class="zoom-display-setup__actions">
+          <q-btn
+            color="primary"
+            :label="t('continue')"
+            no-caps
+            unelevated
+            @click="step = 'explain'"
+          />
+          <q-btn
+            :label="t('back')"
+            no-caps
+            outline
+            @click="step = 'dual-window'"
+          />
+        </div>
       </template>
 
       <template v-else-if="step === 'explain'">
@@ -83,7 +156,7 @@
             )
           }}
         </p>
-        <p class="zoom-display-setup__tip text-caption">
+        <p v-if="!singleWindow" class="zoom-display-setup__tip text-caption">
           {{ t('zoom-display-setup-dual-window-tip') }}
         </p>
         <div class="zoom-display-setup__actions">
@@ -221,6 +294,7 @@
 </template>
 
 <script setup lang="ts">
+import { useEventListener } from '@vueuse/core';
 import BaseDialog from 'components/dialog/BaseDialog.vue';
 import ConfirmDialog from 'components/dialog/ConfirmDialog.vue';
 import DoneCheck from 'components/ui/DoneCheck.vue';
@@ -228,13 +302,17 @@ import LiquidSpinner from 'components/ui/LiquidSpinner.vue';
 import { storeToRefs } from 'pinia';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { wasSetUpThisSession } from 'src/helpers/feature-nudges';
+import { ZOOM_MEDIA_SHARE_STOPPED_EVENT } from 'src/helpers/zoom';
 import {
   askZoomDisplaySetup,
   canPlaceZoomForDisplaySetup,
+  confirmZoomOnTv,
   finishZoomDisplaySetup,
   getDueZoomDisplaySetup,
   hasMeetingStarted,
+  hasZoomSecondWindow,
   isMediaOnItsOwnScreen,
+  keepZoomSecondWindowOnTv,
   restoreMediaAfterZoomDisplaySetup,
   retryZoomDisplayPlacement,
   revealZoomForDisplaySetup,
@@ -265,7 +343,15 @@ interface PlacementNote {
   tone: 'positive' | 'warning';
 }
 
-type Step = 'ask' | 'check' | 'done' | 'explain' | 'fix' | 'placing';
+type Step =
+  | 'ask'
+  | 'check'
+  | 'done'
+  | 'dual-window'
+  | 'explain'
+  | 'fix'
+  | 'placing'
+  | 'single-window';
 
 const DIALOG_ID = 'zoom-display-setup';
 // Its turn to show, in the attention store.
@@ -379,9 +465,51 @@ const finish = (tour: boolean, finaleKind: Finale | null = null) => {
   else if (finaleKind) showFinale(finaleKind);
 };
 
-const answerYes = () => {
+// Looking at how many windows Zoom shows the meeting in.
+const checking = ref(false);
+// Looked again, and Zoom still shows the meeting in a single window.
+const stillSingle = ref(false);
+// The user goes on without Zoom's Dual window: Zoom's meeting window itself
+// goes on the TV, put there by the user.
+const singleWindow = ref(false);
+
+const hasSecondWindow = async () => {
+  checking.value = true;
+  try {
+    return await hasZoomSecondWindow();
+  } catch (error) {
+    errorCatcher(error, { contexts: { fn: { name: 'hasZoomSecondWindow' } } });
+    return null;
+  } finally {
+    checking.value = false;
+  }
+};
+
+// With the Zoom Meeting Manager on, M³ sees Zoom's windows: in a single
+// window, Zoom's Dual window is turned on first. When M³ can't tell (no
+// meeting open yet, say), the setup goes on, and says so after placing.
+const answerYes = async () => {
   augmented.value = canPlaceZoomForDisplaySetup();
+  if (augmented.value && (await hasSecondWindow()) === false) {
+    step.value = 'dual-window';
+    return;
+  }
   step.value = 'explain';
+};
+
+const checkDualWindowAgain = async () => {
+  const second = await hasSecondWindow();
+  stillSingle.value = second === false;
+  if (second !== false) step.value = 'explain';
+};
+
+// Then the user puts Zoom's window on the TV, as without the Zoom Meeting
+// Manager.
+const goOnWithoutDualWindow = () => {
+  log('Zoom display setup: going on without Dual window', 'zoom', 'info');
+  singleWindow.value = true;
+  augmented.value = false;
+  step.value = 'single-window';
 };
 
 const answerNo = () => {
@@ -408,12 +536,16 @@ const place = async (run: () => Promise<null | ZoomDisplayPlacement>) => {
   step.value = 'check';
 };
 
-const reveal = () => place(revealZoomForDisplaySetup);
+// Not placed by M³ once the user chose to go on without Dual window.
+const reveal = () =>
+  place(() => revealZoomForDisplaySetup({ place: augmented.value }));
 
 const retry = () => place(retryZoomDisplayPlacement);
 
 // The media display shows again, over Zoom's window, while the user reads.
+// Zoom's window there, M³ keeps it there for the meeting, if M³ put it there.
 const allSet = () => {
+  confirmZoomOnTv();
   restoreMediaAfterZoomDisplaySetup();
   step.value = 'done';
 };
@@ -535,8 +667,22 @@ onBeforeUnmount(() => {
   attention.releasePlace(SCREEN_REQUEST);
 });
 
+// Zoom moves its second window while sharing: once M³'s own media share is
+// over, M³ puts it back on the TV, if this meeting's setup put it there.
+useEventListener(globalThis, ZOOM_MEDIA_SHARE_STOPPED_EVENT, () => {
+  void keepZoomSecondWindowOnTv('share-stopped');
+});
+
 // A profile opened: its question keeps its place at once.
 watch(currentCongregation, updatePlace);
+
+// The media display hidden, the TV shows Zoom's window: still there?
+watch(
+  () => currentState.mediaWindowVisible,
+  (visible) => {
+    if (!visible) void keepZoomSecondWindowOnTv('media-hidden');
+  },
+);
 
 // Zoom's done for now (the check, an automation): the question is asked
 // right away, rather than at the next try. It still waits for its turn
@@ -559,6 +705,8 @@ watch(meeting, (value) => {
   step.value = 'ask';
   augmented.value = false;
   placement.value = null;
+  singleWindow.value = false;
+  stillSingle.value = false;
 });
 
 // The tour is over, however it ended: then comes the closing screen.

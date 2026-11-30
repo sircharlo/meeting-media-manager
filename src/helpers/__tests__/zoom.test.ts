@@ -569,6 +569,78 @@ describe('automated media sharing', () => {
 
     expect(commandTypes()).not.toContain('stop-share');
   });
+
+  // Zoom moves its second window while sharing, for M³ to put back then
+  // (see keepZoomSecondWindowOnTv).
+  it.each([
+    ['M³ stops it', false],
+    ['it was stopped in Zoom already', true],
+  ])('says when the share it started is over: %s', async (_, stoppedInZoom) => {
+    const over = vi.fn();
+    const { automateZoomMediaSharing, ZOOM_MEDIA_SHARE_STOPPED_EVENT } =
+      await import('../zoom');
+    globalThis.addEventListener(ZOOM_MEDIA_SHARE_STOPPED_EVENT, over);
+    try {
+      await automateZoomMediaSharing(true);
+      expect(over).not.toHaveBeenCalled();
+      if (stoppedInZoom) zoomSharing = false;
+
+      await automateZoomMediaSharing(false);
+      expect(over).toHaveBeenCalledTimes(1);
+
+      // Nothing left to stop.
+      await automateZoomMediaSharing(false);
+      expect(over).toHaveBeenCalledTimes(1);
+    } finally {
+      globalThis.removeEventListener(ZOOM_MEDIA_SHARE_STOPPED_EVENT, over);
+    }
+  });
+
+  it('never says so of a share the user started', async () => {
+    zoomSharing = true;
+    const over = vi.fn();
+    const { automateZoomMediaSharing, ZOOM_MEDIA_SHARE_STOPPED_EVENT } =
+      await import('../zoom');
+    globalThis.addEventListener(ZOOM_MEDIA_SHARE_STOPPED_EVENT, over);
+    try {
+      await automateZoomMediaSharing(true);
+      await automateZoomMediaSharing(false);
+      expect(over).not.toHaveBeenCalled();
+    } finally {
+      globalThis.removeEventListener(ZOOM_MEDIA_SHARE_STOPPED_EVENT, over);
+    }
+  });
+});
+
+describe("Zoom's second window on the TV", () => {
+  const TV = { height: 1080, width: 1920, x: 1920, y: 0 };
+
+  it('goes under the overlay, the mouse allowed, from the setup', async () => {
+    const { putZoomSecondWindowFullScreen } = await import('../zoom');
+
+    await putZoomSecondWindowFullScreen(TV);
+
+    expect(zoomState.beginRun).toHaveBeenCalled();
+    expect(zoomCommandMock).toHaveBeenCalledWith(
+      expect.not.objectContaining({ postedOnly: true }),
+    );
+  });
+
+  // Put back during the meeting, unasked: through window messages only.
+  it('goes quietly, without the mouse, when put back', async () => {
+    const { putZoomSecondWindowFullScreen } = await import('../zoom');
+
+    await putZoomSecondWindowFullScreen(TV, { quiet: true });
+
+    expect(zoomState.beginRun).not.toHaveBeenCalled();
+    expect(zoomCommandMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        postedOnly: true,
+        screen: TV,
+        type: 'second-window-full-screen',
+      }),
+    );
+  });
 });
 
 describe('meeting time', () => {
@@ -1586,6 +1658,48 @@ describe('the host microphone while media plays', () => {
     );
   });
 
+  // The notification goes nowhere else: Sentry hears of it too, with what
+  // Zoom showed then, once per way and error in a session.
+  it("tells Sentry what Zoom showed when it can't mute it, once", async () => {
+    const snapshot = {
+      shareToolbar: ['Mute, currently unmuted, Alt+A', 'Stop Share'],
+      sharing: true,
+      windows: ['ZPFloatToolbarClass', 'ConfMultiTabContentWndClass'],
+      zoomVersion: '7.2.5.51704',
+    };
+    const respond = zoomCommandMock.getMockImplementation();
+    zoomCommandMock.mockImplementation(async (command) =>
+      command.type === 'set-mic'
+        ? { error: 'meeting-toolbar-not-found', ok: false, snapshot }
+        : (respond?.(command) ?? { ok: true }),
+    );
+    const { automateZoomMediaSharing, play } = await loadZoom();
+
+    await automateZoomMediaSharing(true);
+    await play(VIDEO, [0, 6]);
+    // The next media fails the same way.
+    await play(SONG, [0, 6]);
+
+    expect(micCommands()).toEqual([false, false]);
+    await vi.waitFor(() =>
+      expect(sentryMocks.captureMessage).toHaveBeenCalled(),
+    );
+    expect(sentryMocks.captureMessage).toHaveBeenCalledTimes(1);
+    expect(sentryMocks.captureMessage).toHaveBeenCalledWith(
+      'Zoom host microphone not switched for media',
+      expect.objectContaining({
+        extra: expect.objectContaining({
+          ...snapshot,
+          error: 'meeting-toolbar-not-found',
+          wanted: 'mute',
+        }),
+        fingerprint: ['zoom-host-mic-for-media', 'meeting-toolbar-not-found'],
+        level: 'warning',
+        tags: { feature: 'zoom-meeting-manager', zoomVersion: '7.2.5.51704' },
+      }),
+    );
+  });
+
   it.each(['audio-not-joined', 'cancelled'])(
     'says nothing when it could not mute it for %s',
     async (error) => {
@@ -1599,6 +1713,7 @@ describe('the host microphone while media plays', () => {
       expect(notifyMock).not.toHaveBeenCalledWith(
         expect.objectContaining({ group: 'zoom-host' }),
       );
+      expect(sentryMocks.captureMessage).not.toHaveBeenCalled();
     },
   );
 
@@ -1618,6 +1733,17 @@ describe('the host microphone while media plays', () => {
         timeout: 0,
         type: 'negative',
       }),
+    );
+    await vi.waitFor(() =>
+      expect(sentryMocks.captureMessage).toHaveBeenCalledWith(
+        'Zoom host microphone not switched for media',
+        expect.objectContaining({
+          extra: expect.objectContaining({
+            error: 'share-toolbar-mic-button-not-found',
+            wanted: 'unmute',
+          }),
+        }),
+      ),
     );
   });
 

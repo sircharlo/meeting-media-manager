@@ -3,6 +3,7 @@ import type {
   DocumentItem,
   DownloadedFile,
   FileDownloader,
+  FileItem,
   ImageSizes,
   ImageTypeSizes,
   JwLangCode,
@@ -1165,6 +1166,55 @@ const findDbEntry = (contentsEntries: Record<string, number>) => {
   return { expectedDbName: '', expectedDbSize: 0 };
 };
 
+const MISSING_CONTENTS_ENTRIES_LOGGED = 5;
+
+/**
+ * Whether a 'contents' entry is missing from its extracted folder, or there
+ * at another size. An entry in a subfolder only needs the subfolder.
+ */
+const isContentsEntryMissing = (
+  name: string,
+  size: number,
+  folderItems: Map<string, FileItem>,
+) => {
+  const [topLevelName, ...nestedNames] = name.split('/');
+  if (!topLevelName) return false;
+  const item = folderItems.get(topLevelName);
+  if (!item) return true;
+  return !nestedNames.length && item.isFile && item.size !== size;
+};
+
+/**
+ * Extracts the files of 'contents' that its folder lacks, once the .db
+ * itself is fine. Only the .db's size used to decide whether to unzip, so a
+ * folder that kept its .db but lost the rest never got its images back
+ * (MMM-V2-3KY): on Windows, deleting a folder recursively removes every file
+ * except one still held open, such as a .db being read. Only the missing
+ * files are extracted, so a .db still open is never written over.
+ */
+const restoreMissingContentsEntries = async (
+  contentsPath: string,
+  outputPath: string,
+  contentsEntries: Record<string, number>,
+) => {
+  const folderItems = new Map(
+    (await readdir(outputPath, true)).map((item) => [item.name, item]),
+  );
+  const missing = Object.entries(contentsEntries)
+    .filter(([name, size]) => isContentsEntryMissing(name, size, folderItems))
+    .map(([name]) => name);
+  if (!missing.length) return;
+
+  const sample = missing.slice(0, MISSING_CONTENTS_ENTRIES_LOGGED).join(', ');
+  const more = missing.length > MISSING_CONTENTS_ENTRIES_LOGGED ? ', ...' : '';
+  log(
+    `[jwpubExtractor] ${missing.length} of the ${Object.keys(contentsEntries).length} files in ${contentsPath} are missing or incomplete in ${outputPath} (${sample}${more}). Extracting them again.`,
+    'mediaPlayback',
+    'warn',
+  );
+  await unzip(contentsPath, outputPath, { includes: missing });
+};
+
 /**
  * Reads the entries of the extracted 'contents' zip. The size check in
  * extractContentsFromJwpub can't tell a damaged 'contents' file of the right
@@ -1277,7 +1327,14 @@ const extractDbFromContents = async (outputPath: string, jwpubPath: string) => {
       await remove(jwpubPath);
       throw error;
     }
+    return;
   }
+
+  await restoreMissingContentsEntries(
+    contentsPath,
+    outputPath,
+    contentsEntries,
+  );
 };
 
 const jwpubExtractor = async (jwpubPath: string, outputPath: string) => {

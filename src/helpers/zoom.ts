@@ -120,7 +120,9 @@ const SILENT_COMMANDS = new Set<ZoomCommandType>([
 const isSilentCommand = (command: ZoomCommand) =>
   SILENT_COMMANDS.has(command.type) ||
   (command.type === 'meeting' && !command.reveal) ||
-  (command.type === 'place-windows' && !command.snap);
+  (command.type === 'place-windows' && !command.snap) ||
+  // Only window messages: no mouse or focus to warn about.
+  (command.type === 'second-window-full-screen' && !!command.postedOnly);
 
 /** What the overlay says about a single Zoom action, by its type. */
 const COMMAND_STEP_KEYS: Partial<Record<ZoomCommandType, string>> = {
@@ -1254,11 +1256,49 @@ const setHostMicForMedia = async (on: boolean) => {
   return result;
 };
 
+// The failures to switch the host microphone for media that Sentry has been
+// told about this session, by which way and why: one of each is enough.
+const reportedHostMicFailures = new Set<string>();
+
+/**
+ * Tells Sentry when the host microphone couldn't be muted or unmuted for
+ * media: the user's notification goes nowhere else, and the failed action's
+ * breadcrumb only reaches Sentry with a later event, if any. With what Zoom
+ * showed then (the helper's snapshot: its version, windows and button
+ * names, nothing personal), once per way and error per session.
+ */
+const reportHostMicFailure = async (on: boolean, result: ZoomCommandResult) => {
+  const error = result.error ?? 'unknown';
+  const key = `${on}:${error}`;
+  if (reportedHostMicFailures.has(key)) return;
+  reportedHostMicFailures.add(key);
+  try {
+    const { captureMessage } = await import('@sentry/vue');
+    captureMessage('Zoom host microphone not switched for media', {
+      extra: {
+        // Spread out: Sentry flattens the snapshot's lists if nested deeper.
+        ...result.snapshot,
+        detail: result.detail ?? null,
+        error,
+        wanted: on ? 'unmute' : 'mute',
+      },
+      fingerprint: ['zoom-host-mic-for-media', error],
+      level: 'warning',
+      tags: {
+        feature: 'zoom-meeting-manager',
+        zoomVersion: result.snapshot?.zoomVersion ?? 'unknown',
+      },
+    });
+  } catch (error) {
+    errorCatcher(error, { contexts: { fn: { name: 'reportHostMicFailure' } } });
+  }
+};
+
 /**
  * Mutes the host microphone for media with sound (see above), unless the
  * Zoom automations are paused. Says so if that failed, unless the host isn't
  * joined to computer audio (the microphone then sends Zoom nothing) or the
- * user stopped it.
+ * user stopped it, and tells Sentry too.
  */
 const muteHostMicForMedia = async () => {
   if (
@@ -1276,6 +1316,7 @@ const muteHostMicForMedia = async () => {
     result.error !== CANCELLED.error
   ) {
     notifyWarning('zoom-host', 'zoom-host-mic-mute-failed');
+    void reportHostMicFailure(false, result);
   }
 };
 
@@ -1287,6 +1328,9 @@ const unmuteHostMicAfterMedia = async () => {
   // The hall can't be heard in Zoom until someone unmutes it.
   if (!result.ok) {
     notifyFailure('zoom-host', 'zoom-host-mic-unmute-failed');
+    if (result.error !== CANCELLED.error) {
+      void reportHostMicFailure(true, result);
+    }
   }
 };
 
@@ -1560,20 +1604,32 @@ const startAutomatedMediaShare = async () => {
   return mediaShareStartedByM3;
 };
 
+/**
+ * The event dispatched once the share M³ started for media is over: Zoom
+ * moves its second window while sharing, which M³ may then put back (see
+ * DialogZoomDisplaySetup).
+ */
+export const ZOOM_MEDIA_SHARE_STOPPED_EVENT = 'zoomMediaShareStopped';
+
+const mediaShareOver = () => {
+  mediaShareStartedByM3 = false;
+  globalThis.dispatchEvent(new Event(ZOOM_MEDIA_SHARE_STOPPED_EVENT));
+};
+
 const stopAutomatedMediaShare = async () => {
   if (mediaShareStarting !== null) await mediaShareStarting;
   if (!mediaShareStartedByM3) return true;
   const meeting = await getZoomMeetingState();
   // Already stopped in Zoom, or the meeting was left.
   if (meeting && !meeting.sharing) {
-    mediaShareStartedByM3 = false;
+    mediaShareOver();
     await setHostMicMutedForMedia(false);
     return true;
   }
   const stopped = await withZoomRun('zoom-run-media-sharing-stop', () =>
     stopSharingMediaInZoom(),
   );
-  if (stopped) mediaShareStartedByM3 = false;
+  if (stopped) mediaShareOver();
   // The media is finished whether or not the share stopped. Most often, the
   // media stopping unmuted it already (see followZoomHostMicWithMedia).
   await setHostMicMutedForMedia(false);
@@ -1655,10 +1711,18 @@ export const openZoomParticipantsWhileSharing = async () =>
  * on a double-click in the window: the helper sends one, without the
  * mouse, which Zoom 7.2.1 takes even under the media window; only should
  * Zoom ignore it does it really double-click there, putting the mouse back
- * at once.
+ * at once. With `quiet` (M³ putting it back unasked), never with the mouse,
+ * and with no "M³ is operating Zoom" screen.
  */
-export const putZoomSecondWindowFullScreen = (screen: ZoomScreenRect) =>
-  runCommand({ screen, type: 'second-window-full-screen' });
+export const putZoomSecondWindowFullScreen = (
+  screen: ZoomScreenRect,
+  { quiet = false } = {},
+) =>
+  runCommand({
+    ...(quiet ? { postedOnly: true } : {}),
+    screen,
+    type: 'second-window-full-screen',
+  });
 
 // --- Setup assistant -------------------------------------------------------
 

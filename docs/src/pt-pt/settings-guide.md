@@ -1,193 +1,193 @@
-# Settings Guide {#settings-guide}
+# Guia de Definições {#settings-guide}
 
-This comprehensive guide explains all the settings available in M³, organized by category. Understanding these settings will help you configure M³ to work perfectly for your congregation's needs.
+Este guia completo explica todas as definições disponíveis no M³, organizadas por categoria. Compreender estas definições vai ajudá-lo a configurar o M³ para que funcione perfeitamente de acordo com as necessidades da sua congregação.
 
-## General {#application-configuration}
+## Geral {#application-configuration}
 
-### Display Language {#display-language}
+### Língua da Interface {#display-language}
 
 <!-- **Setting**: `localAppLang` -->
 
-Choose the language for M³'s interface. This is independent of the language used for media downloads.
+Escolha a língua da interface do M³. É independente da língua utilizada para descarregar a multimédia.
 
-**Options**: All available interface languages (English, Spanish, French, etc.)
+**Opções**: Todas as línguas de interface disponíveis (inglês, espanhol, francês, etc.)
 
-**Default**: English
+**Predefinição**: Inglês
 
-### Dark Mode {#dark-mode}
+### Modo Escuro {#dark-mode}
 
 <!-- **Setting**: `darkMode` -->
 
-Control the appearance theme of M³.
+Defina o tema de aparência do M³.
 
-**Options**:
+**Opções**:
 
-- Automatically switch based on system preference
-- Always use dark mode
-- Always use light mode
+- Mudar automaticamente de acordo com a preferência do sistema
+- Utilizar sempre o modo escuro
+- Utilizar sempre o modo claro
 
-**Default**: Auto
+**Predefinição**: Automático
 
-### First Day of Week {#first-day-of-week}
+### Primeiro Dia da Semana {#first-day-of-week}
 
 <!-- **Setting**: `firstDayOfWeek` -->
 
-Set which day should be considered the first day of the week in the date fields in Settings, such as the date of the circuit overseer's visit. The calendar at the top of the window always shows weeks from Monday to Sunday, like meeting weeks.
+Defina o dia que deve ser considerado o primeiro dia da semana nos campos de data das Definições, como a data da visita do superintendente de circuito. O calendário no topo da janela mostra sempre semanas de segunda-feira a domingo, como as semanas das reuniões.
 
-**Options**: Sunday through Saturday
+**Opções**: De domingo a sábado
 
-**Default**: Monday
+**Predefinição**: Segunda-feira
 
-### Date Format {#date-format}
+### Formato da Data {#date-format}
 
 <!-- **Setting**: `localDateFormat` -->
 
-Format used to display dates in the app.
+Formato utilizado para mostrar as datas na aplicação.
 
-**Example**: D MMMM YYYY
+**Exemplo**: D MMMM YYYY
 
-**Default**: D MMMM YYYY
+**Predefinição**: D MMMM YYYY
 
-### Auto-Start at Login {#auto-start-at-login}
+### Início Automático ao Iniciar o Computador {#auto-start-at-login}
 
 <!-- **Setting**: `autoStartAtLogin` -->
 
-Automatically start M³ when the computer boots up.
+Iniciar automaticamente o M³ quando o computador é ligado.
 
-**Default**: `false`
+**Predefinição**: `false`
 
-## Congregation Meetings {#congregation-meetings}
+## Reuniões da Congregação {#congregation-meetings}
 
-### Congregation Name {#congregation-name}
+### Nome da Congregação {#congregation-name}
 
 <!-- **Setting**: `congregationName` -->
 
-The name of your congregation. This is used for organization and display purposes.
+O nome da sua congregação. É utilizado para organização e apresentação.
 
-**Default**: Empty (must be set during setup)
+**Predefinição**: Vazio (a definir durante a configuração)
 
-### Meeting Language {#meeting-language}
+### Língua da Multimédia {#meeting-language}
 
 <!-- **Setting**: `lang` -->
 
-The primary language for media downloads. This should match the language used in your congregation's meetings.
+A língua principal para descarregar a multimédia. Deve corresponder à língua utilizada nas reuniões da sua congregação.
 
-**Options**: All available languages from the official website of Jehovah's Witnesses
+**Opções**: Todas as línguas disponíveis no site oficial das Testemunhas de Jeová
 
-**Default**: English (E)
+**Predefinição**: Inglês (E)
 
-### Fallback Language {#fallback-language}
+### Língua Secundária da Multimédia {#fallback-language}
 
 <!-- **Setting**: `langFallback` -->
 
-A secondary language to use when media isn't available in the primary language.
+Uma segunda língua a utilizar quando a multimédia não estiver disponível na língua principal.
 
-**Options**: All available languages from the official website of Jehovah's Witnesses
+**Opções**: Todas as línguas disponíveis no site oficial das Testemunhas de Jeová
 
-**Default**: None
+**Predefinição**: Nenhuma
 
-### Midweek Meeting Day {#midweek-meeting-day}
+### Dia da Reunião de Semana {#midweek-meeting-day}
 
 <!-- **Setting**: `mwDay` -->
 
-The day of the week when your midweek meeting is held.
+O dia da semana em que se realiza a sua reunião de semana.
 
-**Options**: Sunday through Saturday
+**Opções**: De domingo a sábado
 
-**Default**: None (must be set during setup)
+**Predefinição**: Nenhuma (a definir durante a configuração)
 
-### Midweek Meeting Time {#midweek-meeting-time}
+### Hora da Reunião de Semana {#midweek-meeting-time}
 
 <!-- **Setting**: `mwStartTime` -->
 
-The start time of your midweek meeting.
+A hora de início da sua reunião de semana.
 
-**Format**: HH:MM (24-hour format)
+**Formato**: HH:MM (formato de 24 horas)
 
-**Default**: None (must be set during setup)
+**Predefinição**: Nenhuma (a definir durante a configuração)
 
-### Weekend Meeting Day {#weekend-meeting-day}
+### Dia da Reunião de Fim de Semana {#weekend-meeting-day}
 
 <!-- **Setting**: `weDay` -->
 
-The day of the week when your weekend meeting is held.
+O dia da semana em que se realiza a sua reunião de fim de semana.
 
-**Options**: Sunday through Saturday
+**Opções**: De domingo a sábado
 
-**Default**: None (must be set during setup)
+**Predefinição**: Nenhuma (a definir durante a configuração)
 
-### Weekend Meeting Time {#weekend-meeting-time}
+### Hora da Reunião de Fim de Semana {#weekend-meeting-time}
 
 <!-- **Setting**: `weStartTime` -->
 
-The start time of your weekend meeting.
+A hora de início da sua reunião de fim de semana.
 
-**Format**: HH:MM (24-hour format)
+**Formato**: HH:MM (formato de 24 horas)
 
-**Default**: None (must be set during setup)
+**Predefinição**: Nenhuma (a definir durante a configuração)
 
-### Circuit Overseer Week {#circuit-overseer-week}
+### Semana da Visita do Superintendente de Circuito {#circuit-overseer-week}
 
 <!-- **Setting**: `coWeek` -->
 
-The week of the next circuit overseer's visit.
+A semana da próxima visita do superintendente de circuito.
 
-**Format**: MM/DD/YYYY
+**Formato**: MM/DD/YYYY
 
-**Default**: None
+**Predefinição**: Nenhuma
 
-### Memorial Date {#memorial-date}
+### Data do Memorial {#memorial-date}
 
 <!-- **Setting**: `memorialDate` -->
 
-The date of the next Memorial celebration.
+A data do próximo Memorial.
 
-**Format**: MM/DD/YYYY
+**Formato**: MM/DD/YYYY
 
-**Default**: Automatically retrieved periodically
+**Predefinição**: Obtida automaticamente, de tempos a tempos
 
-### Meeting Schedule Changes {#meeting-schedule-changes}
+### Alterações do Horário das Reuniões {#meeting-schedule-changes}
 
-These settings allow you to configure temporary changes to your meeting schedule:
+Estas definições permitem configurar alterações temporárias ao horário das reuniões:
 
-- **Change Date**: When the change takes effect
-- **One-time Change**: Whether this is a permanent or temporary change
-- **New Midweek Day**: New day for midweek meeting
-- **New Midweek Time**: New time for midweek meeting
-- **New Weekend Day**: New day for weekend meeting
-- **New Weekend Time**: New time for weekend meeting
+- **Data da alteração do horário**: Quando a alteração entra em vigor
+- **Aplicar alteração de horário apenas a uma semana**: Se a alteração é permanente ou temporária
+- **Novo dia da reunião de semana**: Novo dia para a reunião de semana
+- **Novo horário da reunião de semana**: Nova hora para a reunião de semana
+- **Novo dia para a reunião de fim de semana**: Novo dia para a reunião de fim de semana
+- **Novo horário para a reunião de fim de semana**: Nova hora para a reunião de fim de semana
 
-### Automatic Meeting Schedule Updates {#automatic-meeting-schedule-updates}
+### Atualizações Automáticas do Horário das Reuniões {#automatic-meeting-schedule-updates}
 
 <!-- **Setting**: `enableAutomaticMeetingScheduleUpdates` -->
 
-When enabled, M³ periodically checks the official website of Jehovah's Witnesses for meeting day and time changes and updates the current profile automatically.
+Quando esta opção está ativada, o M³ verifica periodicamente no site oficial das Testemunhas de Jeová se os dias e as horas das reuniões mudaram e atualiza automaticamente o perfil atual.
 
-This only works for profiles that were added with congregation lookup and whose congregation name has not been manually changed. If synchronization was disabled because the congregation name changed, use **Enable schedule sync** to link the profile again.
+Só funciona com perfis que foram adicionados através da pesquisa de congregação e cujo nome da congregação não foi alterado manualmente. Se a sincronização foi desativada porque o nome da congregação mudou, utilize **Ativar sincronização de horários** para voltar a ligar o perfil.
 
-#### Enable Schedule Sync {#relink-congregation}
+#### Ativar Sincronização de Horários {#relink-congregation}
 
 <!-- **Setting**: `relinkCongregationButton` -->
 
-Re-links the current profile to congregation lookup so automatic meeting day and time updates can resume. Only shown once the congregation name has been changed manually, since that's what breaks the link in the first place.
+Volta a ligar o perfil atual à pesquisa de congregação, para que as atualizações automáticas dos dias e das horas das reuniões possam ser retomadas. Só é mostrado depois de o nome da congregação ter sido alterado manualmente, uma vez que é isso que quebra a ligação.
 
-#### Refresh Meeting Schedule {#refresh-meeting-schedule}
+#### Atualizar o Horário das Reuniões {#refresh-meeting-schedule}
 
 <!-- **Setting**: `reSyncMeetingScheduleButton` -->
 
-Manually synchronize the current and future meeting schedule with the information from the official website.
+Sincronizar manualmente o horário atual e futuro das reuniões com as informações do site oficial.
 
-### Help Set Up Zoom for Remote Participants {#zoom-display-setup-help}
+### Ajudar a Configurar o Zoom para os Participantes Remotos {#zoom-display-setup-help}
 
 <!-- **Setting**: `zoomDisplaySetupHelp` -->
 
-Someone presenting a part from Zoom is seen on the TV through the Zoom window, which is normally hidden behind the media display: hide the media display to show it. Before each meeting, M³ asks whether any of the day's parts will be presented by someone on Zoom (before the weekend meeting, whether the speaker will be on Zoom). If so, it helps you get the Zoom window ready on the TV: it hides the media display for a moment so you can check that the Zoom window is on the TV and fills the whole screen, says how to make it full screen if it doesn't (double-click the middle of the Zoom window), shows the media display again on top of the Zoom window, points out the buttons that hide and show it when it's time to show the Zoom window, then tells you when everything's ready.
+Quem apresenta uma parte a partir do Zoom é visto na televisão através da janela do Zoom, que normalmente fica escondida atrás da janela de multimédia: oculte a janela de multimédia para a mostrar. Antes de cada reunião, o M³ pergunta se alguma das partes do dia vai ser apresentada por alguém no Zoom (antes da reunião de fim de semana, se o orador vai estar no Zoom). Se for o caso, ajuda-o a preparar a janela do Zoom na televisão: oculta a janela de multimédia por um momento para que possa verificar se a janela do Zoom está na televisão e ocupa o ecrã todo, explica como a colocar em ecrã inteiro se não ocupar (faça duplo clique no meio da janela do Zoom), volta a mostrar a janela de multimédia por cima da janela do Zoom, indica os botões que a ocultam e mostram quando chegar a altura de mostrar a janela do Zoom e, por fim, avisa-o quando estiver tudo pronto.
 
-With Zoom's **Meeting window view** set to **Dual window**, Zoom shows the participants in a second window that can stay on the TV. With the [Zoom Meeting Manager](#zoom-meeting-manager) turned on, M³ also moves that window to the TV and makes it full screen for you.
+Com a opção **Meeting window view** do Zoom definida como **Dual window**, o Zoom mostra os participantes numa segunda janela que pode ficar na televisão. Com o [Gestor de Reuniões do Zoom](#zoom-meeting-manager) ativado, o M³ também move essa janela para a televisão e coloca-a em ecrã inteiro por si.
 
-M³ asks once per meeting, from a little over an hour before it starts until it starts, and only while the media display fills a screen of its own. To turn the question off, choose **Don't ask me again**, then **Turn it off**.
+O M³ pergunta uma vez por reunião, desde pouco mais de uma hora antes do início até a reunião começar, e só enquanto a janela de multimédia ocupar um ecrã só para si. Para desativar a pergunta, escolha **Não voltar a perguntar** e, depois, **Desativar**.
 
-**Default**: `true`
+**Predefinição**: `true`
 
 ## Media & Playback {#media-retrieval-and-playback}
 
@@ -197,7 +197,7 @@ M³ asks once per meeting, from a little over an hour before it starts until it 
 
 Enable this if you're on a limited data connection to reduce bandwidth usage.
 
-**Default**: `false`
+**Predefinição**: `false`
 
 ### Media Display {#media-display-button}
 
@@ -205,7 +205,7 @@ Enable this if you're on a limited data connection to reduce bandwidth usage.
 
 Enable the media display functionality. This is required to present media on a second monitor.
 
-**Default**: `false`
+**Predefinição**: `false`
 
 #### Enable Media Preview {#enable-media-preview}
 
@@ -213,7 +213,7 @@ Enable the media display functionality. This is required to present media on a s
 
 Show a live preview of the media window while an image or video is being displayed.
 
-**Default**: `true`
+**Predefinição**: `true`
 
 #### Begin Playback Paused {#begin-playback-paused}
 
@@ -221,7 +221,7 @@ Show a live preview of the media window while an image or video is being display
 
 Start videos in a paused state when playback begins.
 
-**Default**: `false`
+**Predefinição**: `false`
 
 ### Background Music {#settings-guide-background-music}
 
@@ -231,7 +231,7 @@ Start videos in a paused state when playback begins.
 
 Enable background music functionality.
 
-**Default**: `true`
+**Predefinição**: `true`
 
 #### Auto-Start Music {#auto-start-music}
 
@@ -239,7 +239,7 @@ Enable background music functionality.
 
 Automatically start background music when M³ launches if appropriate.
 
-**Default**: `true`
+**Predefinição**: `true`
 
 #### Meeting Stop Buffer {#meeting-stop-buffer}
 
@@ -272,7 +272,7 @@ whether the media window feature is enabled at all). -->
 
 Enable fade-in/out transitions when showing or hiding the media window.
 
-**Default**: `true`
+**Predefinição**: `true`
 
 #### Enable Playback Speed Control {#enable-playback-speed-control}
 
@@ -280,7 +280,7 @@ Enable fade-in/out transitions when showing or hiding the media window.
 
 Allow audio and video playback speed to be adjusted from the media item's context menu.
 
-**Default**: `false`
+**Predefinição**: `false`
 
 #### Hide Media Logo {#hide-media-logo}
 
@@ -288,7 +288,7 @@ Allow audio and video playback speed to be adjusted from the media item's contex
 
 Hide the logo in the media window.
 
-**Default**: `false`
+**Predefinição**: `false`
 
 #### Maximum Resolution {#maximum-resolution}
 
@@ -306,7 +306,7 @@ Maximum resolution for downloaded media files.
 
 Include media from the printed publications in media downloads.
 
-**Default**: `true`
+**Predefinição**: `true`
 
 #### Exclude Footnotes {#exclude-footnotes}
 
@@ -314,7 +314,7 @@ Include media from the printed publications in media downloads.
 
 Exclude footnote images from media downloads when possible.
 
-**Default**: `false`
+**Predefinição**: `false`
 
 #### Exclude Additional Watchtower Study Videos {#exclude-additional-watchtower-study-videos}
 
@@ -322,7 +322,7 @@ Exclude footnote images from media downloads when possible.
 
 Exclude additional videos that are referenced in Watchtower Study paragraphs.
 
-**Default**: `false`
+**Predefinição**: `false`
 
 #### Exclude Congregation Bible Study Videos {#exclude-cbs-pubs}
 
@@ -338,7 +338,7 @@ Choose publications whose referenced videos should not be shown during the Congr
 
 Exclude media from the Teaching (th) brochure from media downloads.
 
-**Default**: `true`
+**Predefinição**: `true`
 
 ### Subtitles {#subtitles}
 
@@ -348,7 +348,7 @@ Exclude media from the Teaching (th) brochure from media downloads.
 
 Enable subtitle support for media playback.
 
-**Default**: `false`
+**Predefinição**: `false`
 
 #### Subtitle Language {#subtitle-language}
 
@@ -356,9 +356,9 @@ Enable subtitle support for media playback.
 
 Language for subtitles (can be different from media language).
 
-**Options**: All available languages from the official website of Jehovah's Witnesses
+**Opções**: Todas as línguas disponíveis no site oficial das Testemunhas de Jeová
 
-**Default**: None
+**Predefinição**: Nenhuma
 
 ### Cache Management {#cache-management}
 
@@ -368,7 +368,7 @@ Language for subtitles (can be different from media language).
 
 Cache all songbook videos ahead of time for better performance. Note that this increases the size of the media cache.
 
-**Default**: `false`
+**Predefinição**: `false`
 
 #### Cache Folder {#cache-folder}
 
@@ -384,7 +384,7 @@ Custom location for storing cached media files.
 
 Automatically clear old cached files to save disk space.
 
-**Default**: `true`
+**Predefinição**: `true`
 
 ### Pinyin Song Titles {#pinyin-song-titles}
 
@@ -394,7 +394,7 @@ Automatically clear old cached files to save disk space.
 
 When a pinyin version of a meeting song is found in the pinyin song folder, use it instead of the standard song.
 
-**Default**: `false`
+**Predefinição**: `false`
 
 #### Pinyin Song Folder {#pinyin-song-folder}
 
@@ -412,7 +412,7 @@ Folder containing pinyin video songs (e.g. `sjjm_s-Pi_CHS_066_r720P.mp4`). When 
 
 Automatically export media files to a specified folder.
 
-**Default**: `false`
+**Predefinição**: `false`
 
 #### Media Export Folder {#media-export-folder}
 
@@ -428,7 +428,7 @@ Folder path where media files will be automatically exported.
 
 Convert exported media files to MP4 format for better compatibility.
 
-**Default**: `false`
+**Predefinição**: `false`
 
 ### Shared Folder (Dropbox, OneDrive, iCloud Drive, Google Drive) {#settings-guide-folder-monitoring}
 
@@ -436,7 +436,7 @@ These settings are in the **Integrations** category.
 
 M³ can add media to your meetings from a folder kept in sync by a cloud storage app, such as Dropbox, OneDrive, iCloud Drive or Google Drive. This is useful when others prepare media for their parts and share it with you, or when M³ is used on more than one computer. A folder on this computer or on your network works too.
 
-M³ creates a folder inside the shared folder for each upcoming meeting, named with the meeting's date written as year-month-day (for example, `2026-03-25`). Put photos, videos, audio files or JW Library playlists in a meeting's folder, and they're added to that meeting's media list automatically. To add files for another day, create a folder for it, named the same way. Anything else in the shared folder is ignored.
+M³ creates a folder inside the shared folder for each upcoming meeting, named with the meeting's date written as year-month-day (for example, `2026-03-25`). Put photos, videos, audio files or JW Library playlists in a meeting's folder, and they're added to that meeting's media list automatically. Para adicionar ficheiros para outro dia, crie uma pasta para esse dia, com o nome no mesmo formato. Anything else in the shared folder is ignored.
 
 :::tip Dica
 
@@ -450,7 +450,7 @@ Create a new folder used only for this, such as "Meeting media", and set it to a
 
 Add the files put in the shared folder to the right meeting automatically.
 
-**Default**: `false`
+**Predefinição**: `false`
 
 #### Shared Folder {#folder-to-watch}
 
@@ -466,7 +466,7 @@ The folder to add media from. The setup wizard offers to set it up for you.
 
 When a week is over, delete that week's dated folders, along with the files in them, to keep the shared folder tidy. Since the folder is shared, they're also deleted for everyone else who uses it. Turn this off to keep them.
 
-**Default**: `true`
+**Predefinição**: `true`
 
 ## Meeting Timer {#meeting-timer}
 
@@ -476,7 +476,7 @@ When a week is over, delete that week's dated folders, along with the files in t
 
 Enable a separate timer window for timing meeting parts. This is a beta feature and should only be enabled if approved locally.
 
-**Default**: `false`
+**Predefinição**: `false`
 
 ### Timer Window Behavior {#timer-window-behavior}
 
@@ -501,7 +501,7 @@ Time the minute of counsel after the Bible reading and each Apply Yourself to th
 
 The counsel always takes one minute. The meeting's schedule, the planned start times and the ahead/behind indicator stay the same as with this setting off.
 
-**Default**: `false`
+**Predefinição**: `false`
 
 ### Timer Remote {#timer-remote}
 
@@ -551,7 +551,7 @@ This category also holds the [shared folder](#settings-guide-folder-monitoring) 
 
 Enable Zoom meeting integration features.
 
-**Default**: `false`
+**Predefinição**: `false`
 
 #### Screen Share Shortcut {#screen-share-shortcut}
 
@@ -559,7 +559,7 @@ Enable Zoom meeting integration features.
 
 Keyboard shortcut to trigger Zoom screen sharing.
 
-**Default**: None
+**Predefinição**: Nenhuma
 
 #### Auto-Focus Media Window {#zoom-auto-focus-media-window}
 
@@ -567,7 +567,7 @@ Keyboard shortcut to trigger Zoom screen sharing.
 
 Automatically focus the media window after Zoom screen sharing starts. This is usually not required, but can help on some systems if the media window regularly loses focus after screen sharing starts.
 
-**Default**: `false`
+**Predefinição**: `false`
 
 ### Zoom Meeting Manager {#zoom-meeting-manager}
 
@@ -591,7 +591,7 @@ If the [meeting timer](#meeting-timer) is enabled, a large hand with the partici
 
 Zoom marks raised hands in its own language, so M³ first needs to learn how: with your meeting open in Zoom, click **Learn how Zoom marks raised hands**. M³ raises your own hand, reads how Zoom marks it in the participants list and which menu entry lowers it, then lowers it again. The setup assistant offers this step too.
 
-**Default**: `false`
+**Predefinição**: `false`
 
 #### Window Layout {#zoom-meeting-manager-window-layout}
 
@@ -622,7 +622,7 @@ The **Arrange windows** button in the Zoom popup puts everything back in place a
 
 Enable OBS Studio integration for automatic scene switching.
 
-**Default**: `false`
+**Predefinição**: `false`
 
 :::warning Important Note
 
@@ -638,7 +638,7 @@ Enable OBS Studio integration for automatic scene switching.
 
 The port number for connecting to OBS Studio WebSocket.
 
-**Default**: None
+**Predefinição**: Nenhuma
 
 #### OBS Password {#obs-password}
 
@@ -646,7 +646,7 @@ The port number for connecting to OBS Studio WebSocket.
 
 The password for OBS Studio WebSocket connection.
 
-**Default**: None
+**Predefinição**: Nenhuma
 
 #### OBS Scenes {#obs-scenes}
 
@@ -681,7 +681,7 @@ Configure which OBS scenes to use for different purposes:
 
 Enable custom shortcuts that will be triggered when a specific event is detected (e.g., media is played, paused, or stopped).
 
-**Default**: `false`
+**Predefinição**: `false`
 
 #### Custom Event Shortcuts {#custom-event-shortcuts}
 
@@ -691,7 +691,7 @@ Enable custom shortcuts that will be triggered when a specific event is detected
 
 Shortcut that is triggered when media is played.
 
-**Default**: None
+**Predefinição**: Nenhuma
 
 ##### Pause Media Shortcut {#custom-event-media-pause-shortcut}
 
@@ -699,7 +699,7 @@ Shortcut that is triggered when media is played.
 
 Shortcut that is triggered when media is paused.
 
-**Default**: None
+**Predefinição**: Nenhuma
 
 ##### Stop Media Shortcut {#custom-event-media-stop-shortcut}
 
@@ -707,7 +707,7 @@ Shortcut that is triggered when media is paused.
 
 Shortcut that is triggered when media is stopped.
 
-**Default**: None
+**Predefinição**: Nenhuma
 
 ##### Last Song Shortcut {#custom-event-last-song-shortcut}
 
@@ -715,7 +715,7 @@ Shortcut that is triggered when media is stopped.
 
 Shortcut that is triggered when the last song is played during a meeting.
 
-**Default**: None
+**Predefinição**: Nenhuma
 
 ### Meeting Recordings {#meeting-recordings}
 
@@ -727,7 +727,7 @@ Let M³ control a separate recording application with keyboard shortcuts. This d
 
 This option is hidden when OBS recording controls are enabled. If you use OBS Studio, use the OBS recording controls in the OBS integration instead.
 
-**Default**: `false`
+**Predefinição**: `false`
 
 #### Recording Shortcuts and Folder {#recording-shortcuts-and-folder}
 
@@ -745,7 +745,7 @@ Configure the keyboard shortcut that starts recording, the optional shortcut tha
 
 Enable customizable keyboard shortcuts for media control.
 
-**Default**: `false`
+**Predefinição**: `false`
 
 #### Media Control Shortcuts {#media-control-shortcuts}
 
@@ -774,7 +774,7 @@ Choose which meeting sections show their own button for adding your own media, i
 
 Only show an icon for the "Add more media"/"Add a song" button in section headers. When disabled, the button also shows text alongside the icon when there's enough room.
 
-**Default**: `true`
+**Predefinição**: `true`
 
 ### Media Drag Handle {#media-drag-handle}
 
@@ -784,7 +784,7 @@ Only show an icon for the "Add more media"/"Add a song" button in section header
 
 Show a small handle on each media item for dragging it to reorder. Media items can always be reordered by dragging anywhere on them; this only affects whether the handle icon itself is shown.
 
-**Default**: `true`
+**Predefinição**: `true`
 
 ### Before/After Meeting Quick Actions {#before-after-meeting-quick-actions}
 
@@ -794,7 +794,7 @@ Show a small handle on each media item for dragging it to reorder. Media items c
 
 Show a before-meeting panel and an after-meeting panel with useful controls (background music, recording) and a customizable checklist for each.
 
-**Default**: `true`
+**Predefinição**: `true`
 
 The checklist categories and tasks for both the before-meeting and after-meeting panels are managed from this same settings section: add, rename, reorder, or delete categories and tasks as needed for your congregation.
 
@@ -802,7 +802,7 @@ The checklist categories and tasks for both the before-meeting and after-meeting
 
 ### Profile Settings Transfer {#profile-settings-transfer}
 
-Export the current profile's settings to a JSON file or import a previously exported profile settings file. Importing replaces the current profile's settings.
+Export the current profile's settings to a JSON file or import a previously exported profile settings file. A importação substitui as definições do perfil atual.
 
 ### Danger Zone {#danger-zone}
 
@@ -826,7 +826,7 @@ Base domain used to download publications and media.
 
 Disable hardware acceleration after restarting M³. This may help with graphical glitches or crashes on some systems, but is not otherwise recommended.
 
-**Default**: `false`
+**Predefinição**: `false`
 
 #### Suppress Hardware Acceleration Reminder {#suppress-hardware-acceleration-reminder}
 
@@ -834,7 +834,7 @@ Disable hardware acceleration after restarting M³. This may help with graphical
 
 Hide the reminder to re-enable hardware acceleration after it has been manually disabled.
 
-**Default**: `false`
+**Predefinição**: `false`
 
 #### Disable Media Fetching {#disable-media-fetching}
 
@@ -842,7 +842,7 @@ Hide the reminder to re-enable hardware acceleration after it has been manually 
 
 Completely disable automatic media downloads. Use this only for profiles that will be used for special events or other custom setups.
 
-**Default**: `false`
+**Predefinição**: `false`
 
 ## Tips for Optimal Configuration {#configuration-tips}
 

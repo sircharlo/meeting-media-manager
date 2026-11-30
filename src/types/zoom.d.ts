@@ -465,6 +465,17 @@ export interface ZoomWindowState {
 type ZoomCommandBody =
   | {
       /**
+       * Never uses the mouse, should Zoom ignore the double-clicks sent to
+       * its window: for M³ putting it back unasked (nothing on screen says
+       * M³ is operating Zoom then).
+       */
+      postedOnly?: boolean;
+      /** The screen it goes full screen on: the media window's (physical pixels). */
+      screen: ZoomScreenRect;
+      type: 'second-window-full-screen';
+    }
+  | {
+      /**
        * Only reads the participants panel if it's open already, pressing
        * and bringing back nothing (no `participants` while it's closed).
        */
@@ -520,11 +531,6 @@ type ZoomCommandBody =
        * read when the "Lower hand" button's name is known too. */
       phrase: null | string;
       type: 'set-participant-mic';
-    }
-  | {
-      /** The screen it goes full screen on: the media window's (physical pixels). */
-      screen: ZoomScreenRect;
-      type: 'second-window-full-screen';
     }
   | {
       /** Where M³'s main window goes, and its window handle. */

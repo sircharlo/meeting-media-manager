@@ -1,473 +1,473 @@
-# User Guide {#user-guide}
+# Gabay sa Paggamit {#user-guide}
 
-This comprehensive user guide will help you master all the features of M³, from basic setup to advanced media presentation techniques.
+Tutulungan ka ng kumpletong gabay na ito na magamay ang lahat ng feature ng M³, mula sa simpleng pag-set up hanggang sa mga advanced na paraan ng pagpapakita ng media.
 
-## Getting Started {#getting-started}
+## Pagsisimula {#getting-started}
 
-### Download and Install {#download-and-install}
+### Pag-download at Pag-install {#download-and-install}
 
-Get the latest version from the [Download page](download). It recommends the best build for your device and shows the latest version.
+Kunin ang pinakabagong bersiyon mula sa [page ng mga download](download). Inirerekomenda nito ang pinakaangkop na build para sa device mo, at ipinapakita nito ang pinakabagong bersiyon.
 
-### First Launch {#first-launch}
+### Unang Pagbubukas {#first-launch}
 
-When you first launch M³, you'll be guided through a setup wizard that will configure the essential settings for your congregation:
+Sa unang pagbubukas mo ng M³, gagabayan ka ng isang setup wizard sa pag-set ng mahahalagang setting para sa kongregasyon mo:
 
-1. **Choose your interface language** - This determines what language M³'s menus and buttons will be displayed in
-2. **Select profile type** - Choose "Regular" for normal congregation use or "Other" for special events
-3. **Configure congregation information** - Enter your congregation details or use the automatic lookup feature
-4. **Set up meeting schedule** - Configure your midweek and weekend meeting times
-5. **Optional features** - Configure OBS integration, background music, and other advanced features
+1. **Piliin ang wika ng interface** - Ito ang magiging wika ng mga menu at button ng M³
+2. **Piliin ang klase ng profile** - Piliin ang "Regular" para sa karaniwang gamit ng kongregasyon o ang "Iba pa" para sa mga espesyal na event
+3. **I-configure ang impormasyon ng kongregasyon** - Ilagay ang mga detalye ng kongregasyon mo o gamitin ang feature na awtomatikong paghahanap
+4. **I-set up ang iskedyul ng pulong** - I-set ang oras ng mga pulong mo sa gitnang sanlinggo at sa dulong sanlinggo
+5. **Mga opsiyonal na feature** - I-configure ang integration sa OBS, ang background music, at iba pang advanced na feature
 
 :::tip Tip
 
-Take your time during setup - but you can always change these settings later in the Settings menu.
+Huwag magmadali sa pag-set up - pero puwede mo pa ring baguhin ang mga setting na ito anumang oras sa Mga Setting.
 
 :::
 
-### Main Interface Overview {#main-interface}
+### Pangkalahatang-ideya ng Pangunahing Interface {#main-interface}
 
-The main M³ interface consists of several key areas:
+Binubuo ng ilang pangunahing bahagi ang pangunahing interface ng M³:
 
-- **Navigation Drawer** - Access different sections and settings
-- **Calendar View** - Browse media by date
-- **Media List** - View and manage media for selected dates
-- **Toolbar** - Quick access to common functions
-- **Status Bar** - Shows download progress, and background music and OBS Studio connection status
+- **Menu sa gilid** - Pumunta sa iba’t ibang seksiyon at sa mga setting
+- **Kalendaryo** - Tingnan ang media ayon sa petsa
+- **Listahan ng media** - Tingnan at i-manage ang media para sa mga napiling petsa
+- **Toolbar** - Mabilis na access sa mga karaniwang function
+- **Status bar** - Ipinapakita ang progreso ng pagda-download, at ang status ng background music at ng koneksiyon sa OBS Studio
 
-## Media Management {#user-guide-media-management}
+## Pag-manage ng Media {#user-guide-media-management}
 
-### Understanding the Calendar View {#calendar-view}
+### Pag-unawa sa Kalendaryo {#calendar-view}
 
-Click the date at the top of the window to open the calendar. It shows every week M³ prepares media for, starting with the current one:
+I-click ang petsa sa itaas ng window para buksan ang kalendaryo. Ipinapakita nito ang bawat linggong pinaghahandaan ng M³ ng media, simula sa kasalukuyang linggo:
 
-- **Weeks** - Each row is a week from Monday to Sunday, named "This week", "Next week", "In 2 weeks" and so on, with its dates
-- **Meeting Days** - Meeting days are tinted by their status: green when their media is ready, orange when it isn't ready yet, and red if it couldn't be fetched. Days with media you added yourself are purple. A legend under the calendar explains the colors
-- **Special Weeks** - During the circuit overseer's visit and the week of the Memorial, that week's meeting days take the week's color and the week is named under its dates. A label next to the date at the top of the window says what's different on the selected day
-- **Keyboard** - Use the arrow keys to move between days, and Enter to select one
+- **Mga linggo** - Ang bawat hanay ay isang linggo mula Lunes hanggang Linggo, na may pangalang "Sa linggong ito", "Sa susunod na linggo", "Pagkalipas ng 2 linggo", at iba pa, kasama ang mga petsa nito
+- **Mga araw ng pulong** - May kulay ang mga araw ng pulong ayon sa status ng mga ito: berde kapag handa na ang media, orange kapag hindi pa ito handa, at pula kung hindi ito makuha. Kulay-lila ang mga araw na may media na ikaw mismo ang nagdagdag. May paliwanag sa ilalim ng kalendaryo kung ano ang ibig sabihin ng mga kulay
+- **Mga espesyal na linggo** - Sa linggo ng dalaw ng tagapangasiwa ng sirkito at sa linggo ng Memoryal, nasa kulay ng linggong iyon ang mga araw ng pulong nito, at nakasulat ang pangalan ng linggo sa ilalim ng mga petsa nito. Ipinapakita ng isang label sa tabi ng petsa sa itaas ng window kung ano ang naiiba sa napiling araw
+- **Keyboard** - Gamitin ang mga arrow key para lumipat sa ibang araw, at ang Enter para pumili ng isa
 
-### Organizing Media {#organizing-media}
+### Pag-aayos ng Media {#organizing-media}
 
-M³ automatically organizes media by meeting type and section:
+Awtomatikong inaayos ng M³ ang media ayon sa klase ng pulong at seksiyon:
 
-- **Meeting Sections** - Media is grouped by meeting parts (Public Talk, Treasures from God's Word, etc.)
-- **Custom Sections** - You can create custom sections for additional media if no meeting is scheduled on that particular day
-- **Manual Sorting** - Drag media items into the order you need, or reset the order when needed
-- **Repeated Playback** - Loop a single media item or repeat every item in a section until playback is stopped manually
+- **Mga seksiyon ng pulong** - Nakagrupo ang media ayon sa mga bahagi ng pulong (Pahayag Pangmadla, Kayamanan Mula sa Salita ng Diyos, atbp.)
+- **Mga custom na seksiyon** - Puwede kang gumawa ng mga custom na seksiyon para sa karagdagang media kung walang nakaiskedyul na pulong sa araw na iyon
+- **Manu-manong pag-aayos** - I-drag ang mga media item sa pagkakasunod-sunod na kailangan mo, o i-reset ang pagkakasunod-sunod kapag kailangan
+- **Paulit-ulit na playback** - I-loop ang isang media item o ulitin ang lahat ng item sa isang seksiyon hanggang sa manu-manong ihinto ang playback
 
-### Hidden and Missing Media {#hidden-and-missing-media}
+### Nakatago at Nawawalang Media {#hidden-and-missing-media}
 
-Media can be hidden from the meeting list without deleting the automatically downloaded files. If media is hidden by mistake, use **Show hidden media** for the selected day.
+Puwedeng itago ang media sa listahan ng media ng pulong nang hindi dine-delete ang mga file na awtomatikong na-download. Kung naitago ang media nang hindi sinasadya, gamitin ang **Ipakita ang nakatagong media** para sa napiling araw.
 
-If M³ reports missing media, first check whether the item is expected to become available closer to the meeting date. You can also add the missing item manually with the **Add media** menu or by dragging it into the media list.
+Kung sinasabi ng M³ na may nawawalang media, suriin muna kung inaasahang magiging available ang item habang papalapit ang petsa ng pulong. Puwede mo ring manu-manong idagdag ang nawawalang item gamit ang menu na **Magdagdag ng media** o sa pag-drag nito sa listahan ng media.
 
-## Media Presentation {#media-presentation}
+## Pagpapakita ng Media {#media-presentation}
 
-### Opening the Media Player {#opening-media-player}
+### Pagbubukas ng Media Player {#opening-media-player}
 
-To present media during a meeting:
+Para ipakita ang media habang may pulong:
 
-1. Select the date and media item you want to present
-2. Click the play button or use the keyboard shortcut
-3. The media will start playing on the media display
-4. Use the controls to play, pause, or navigate through media
+1. Piliin ang petsa at ang media item na gusto mong ipakita
+2. I-click ang play button o gamitin ang keyboard shortcut
+3. Magsisimulang mag-play ang media sa media display
+4. Gamitin ang mga kontrol para i-play, i-pause, o lumipat-lipat sa media
 
-### Media Player Controls {#media-player-controls}
+### Mga Kontrol ng Media Player {#media-player-controls}
 
-The media player provides comprehensive controls:
+May kumpletong mga kontrol ang media player:
 
-- **Play/Pause** - Start or pause media playback
-- **Stop** - Stop playback
+- **I-play/i-pause** - Simulan o i-pause ang pag-play ng media
+- **Ihinto** - Ihinto ang playback
 
 <!-- - **Previous/Next** - Navigate between media items
 - **Volume** - Adjust playback volume -->
 
 <!-- - **Fullscreen** - Toggle fullscreen mode -->
 
-- **Zoom/Pan** - Hold Ctrl or Shift and use the mouse wheel, or pinch on a touchpad, to zoom, then drag to pan (for images)
-- **Live Preview** - When enabled, show a preview of the audience media window in the main app
-- **Playback Speed** - When enabled in settings, adjust audio and video speed from the media item context menu
+- **Zoom/pan** - Pindutin nang matagal ang Ctrl o Shift at gamitin ang mouse wheel, o mag-pinch sa touchpad, para mag-zoom, at saka mag-drag para mag-pan (para sa mga larawan)
+- **Live preview** - Kapag naka-enable, makikita sa pangunahing window ng app ang preview ng media window ng mga tagapakinig
+- **Bilis ng playback** - Kapag naka-enable sa mga setting, i-adjust ang bilis ng audio at video mula sa context menu ng media item
 
-### Advanced Presentation Features {#advanced-presentation}
+### Mga Advanced na Feature sa Pagpapakita {#advanced-presentation}
 
-#### Custom Timing {#custom-timing}
+#### Custom na Timing {#custom-timing}
 
-Set custom start and end times for media:
+Mag-set ng custom na oras ng simula at katapusan para sa media:
 
 <!-- 1. Right-click on a media item
 2. Select "Edit Timing" -->
 
-1. Click on the duration of a video on the top left of its thumbnail
-2. Set start and end times
-3. Save your changes
+1. I-click ang haba ng video sa kaliwang itaas ng thumbnail nito
+2. Itakda ang oras ng simula at katapusan
+3. I-save ang mga binago mo
 
-#### Zoom and Pan {#zoom-pan}
+#### Zoom at Pan {#zoom-pan}
 
-For images and videos:
+Para sa mga larawan at video:
 
-- **Zoom In/Out** - Hold Ctrl or Shift and use the mouse wheel, pinch on a touchpad, or use the zoom controls on the thumbnail
-- **Pan** - Once zoomed in, click and drag the thumbnail to move the image around (drag the rest of the row to reorder the item)
-- **Reset Zoom** - Click to return to original zoom
+- **I-zoom in/out** - Pindutin nang matagal ang Ctrl o Shift at gamitin ang mouse wheel, mag-pinch sa touchpad, o gamitin ang mga kontrol sa zoom sa thumbnail
+- **Pan** - Kapag naka-zoom in na, i-click at i-drag ang thumbnail para igalaw ang larawan (i-drag ang ibang bahagi ng row para baguhin ang puwesto ng item)
+- **I-reset ang zoom** - I-click para bumalik sa orihinal na zoom
 
-#### Keyboard Shortcuts {#user-guide-keyboard-shortcuts}
+#### Mga Keyboard Shortcut {#user-guide-keyboard-shortcuts}
 
-Configure custom keyboard shortcuts for quick access. Note that no keyboard shortcuts are set by default.
+Mag-configure ng sarili mong mga keyboard shortcut para sa mabilis na access. Tandaan na walang naka-set na keyboard shortcut bilang default.
 
-**Built-in Media Controls** (when main window is focused and showing the media list):
+**Mga built-in na kontrol sa media** (kapag naka-focus ang pangunahing window at ipinapakita nito ang listahan ng media):
 
-- **Tab/Shift+Tab** - Navigate between media items
-- **Up/Down Arrow** - Navigate between media items
-- **Space** - Play/Pause media
-- **Escape** - Stop media
+- **Tab/Shift+Tab** - Lumipat-lipat sa mga media item
+- **Up/Down Arrow** - Lumipat-lipat sa mga media item
+- **Space** - I-play/i-pause ang media
+- **Escape** - Ihinto ang media
 
-**Customizable Shortcuts** (when enabled in settings):
+**Mga shortcut na puwedeng i-customize** (kapag naka-enable sa mga setting):
 
-- **Media Window** - Open/close media window
-- **Previous/Next Media** - Navigate between media items
-- **Pause/Resume** - Control media playback
-- **Stop Media** - Stop media playback
-- **Music Toggle** - Control background music
+- **Media window** - Buksan/isara ang media window
+- **Nauna/susunod na media** - Lumipat-lipat sa mga media item
+- **I-pause/ituloy** - Kontrolin ang playback ng media
+- **Ihinto ang media** - Ihinto ang playback ng media
+- **Simulan/ihinto ang musika** - Kontrolin ang background music
 
-**Note (\*):** Global shortcut - available even when the app is not focused
+**Paalala (\*):** Global shortcut - gumagana kahit hindi naka-focus ang app
 
-## Display Tools {#display-tools}
+## Mga Tool sa Pagpapakita {#display-tools}
 
-### Media Display Window {#media-display-window}
+### Window ng Media Display {#media-display-window}
 
-The media display window is the audience-facing window. It can be placed on an external screen or used in a windowed setup depending on your equipment.
+Ang window ng media display ang window na nakikita ng mga tagapakinig. Puwede itong ilagay sa isang external na screen o gamitin nang naka-window, depende sa mga kagamitan mo.
 
-Use the display popup to:
+Gamitin ang menu ng media display para:
 
-- Show or hide the media display
-- Choose the display or window type
-- Select a temporary custom background instead of the yeartext
-- Use an available camera as the background. This is mostly used in sign-language congregations.
+- Ipakita o itago ang media display
+- Piliin ang screen o ang klase ng window
+- Pumili ng pansamantalang custom background sa halip na ang taunang teksto
+- Gamitin ang isang available na camera bilang background. Kadalasan itong ginagamit sa mga kongregasyon sa sign language.
 
-Please note that custom backgrounds are temporary and are not saved after M³ quits.
+Tandaan na pansamantala lang ang mga custom background at hindi naise-save ang mga ito kapag isinara ang M³.
 
-### Meeting Timer {#user-guide-meeting-timer}
+### Timer ng Pulong {#user-guide-meeting-timer}
 
-When the meeting timer is enabled, M³ can show a separate timer window for timing participant parts. The timer can count up or down, show the current time, show a meeting countdown before scheduled meetings, and optionally indicate overtime or whether the meeting is ahead of or behind schedule.
+Kapag naka-enable ang timer ng pulong, puwedeng magpakita ang M³ ng hiwalay na timer window para orasan ang mga bahagi ng mga kalahok. Puwedeng magbilang pataas o pababa ang timer, magpakita ng kasalukuyang oras, magpakita ng countdown bago ang mga nakaiskedyul na pulong, at kung gusto mo, ipakita kung lumampas sa oras o kung maaga o atrasado ang pulong sa iskedyul.
 
-The timer is a beta feature and should only be used when approved locally.
+Beta feature pa ang timer, at dapat lang itong gamitin kung aprobado ito sa kongregasyon mo.
 
-#### Meeting Parts {#user-guide-timer-parts}
+#### Mga Bahagi ng Pulong {#user-guide-timer-parts}
 
-The timer popup on the action island lists the parts of the selected day's meeting. For midweek meetings, choose how many Apply Yourself to the Field Ministry and Living as Christians parts there are; the section's minutes are shared out evenly, and each part can then be adjusted freely with the **+** and **−** buttons or by clicking the part. Any part can be set to any number of minutes, including 0 to skip it. A warning icon points out sections whose parts don't add up to the time allotted to them, but never changes anything on its own.
+Nakalista sa popup ng timer sa action island ang mga bahagi ng pulong sa napiling araw. Para sa mga pulong sa gitnang sanlinggo, piliin kung ilan ang bahagi sa Maging Mahusay sa Ministeryo at sa Pamumuhay Bilang Kristiyano; pantay na hahatiin ang mga minuto ng seksiyon, at puwede mo nang malayang i-adjust ang bawat bahagi gamit ang mga button na **+** at **−** o sa pag-click sa bahagi. Puwedeng i-set ang anumang bahagi sa kahit ilang minuto, pati sa 0 para laktawan ito. May icon ng babala na nagtuturo sa mga seksiyong hindi tugma ang kabuuang oras ng mga bahagi sa oras na nakalaan sa mga ito, pero hindi ito kailanman nagbabago ng anuman nang kusa.
 
-If the number of parts hasn't been chosen yet when a part of a midweek meeting is started, M³ asks for it first, once for each meeting. The part is timed from the moment it was started, even while M³ asks.
+Kung hindi pa napipili ang bilang ng mga bahagi kapag sinimulan ang isang bahagi ng pulong sa gitnang sanlinggo, itatanong muna ito ng M³, isang beses sa bawat pulong. Inoorasan ang bahagi mula nang simulan ito, kahit habang nagtatanong ang M³.
 
-With [**Time counsel separately**](/settings-guide#timer-separate-counsel) turned on, the minute of counsel after the Bible reading and each Apply Yourself to the Field Ministry part is listed under that part and timed on its own, so the chairman can see how much of it is left.
+Kapag naka-on ang [**Orasan nang hiwalay ang payo**](/settings-guide#timer-separate-counsel), ang isang minutong payo pagkatapos ng Pagbabasa ng Bibliya at ng bawat bahagi sa Maging Mahusay sa Ministeryo ay nakalista sa ilalim ng bahaging iyon at hiwalay na inoorasan, para makita ng chairman kung gaano pa katagal ang natitira rito.
 
-**Custom parts** can be added on any day, for Governing Body updates, special programs or anything else that isn't on the regular schedule. On days without a meeting, the timer starts with one custom part per custom media section.
+Puwedeng magdagdag ng **mga custom na bahagi** sa anumang araw, para sa mga update mula sa Lupong Tagapamahala, mga espesyal na programa, o anupamang wala sa regular na iskedyul. Sa mga araw na walang pulong, nagsisimula ang timer nang may isang custom na bahagi para sa bawat custom na seksiyon ng media.
 
-Part counts, changed durations, custom parts and recorded timings are kept with each day, so they survive restarting M³ and never mix one meeting's timings into another's. A day's recorded timings can be cleared in one go with **Reset all timings for this day**, and a PDF timing report can be exported at any time.
+Naka-save sa bawat araw ang bilang ng mga bahagi, ang mga binagong haba, ang mga custom na bahagi, at ang mga naitalang oras, kaya nananatili ang mga ito kahit i-restart ang M³, at hindi kailanman nahahalo ang oras ng isang pulong sa oras ng iba. Puwedeng burahin nang sabay-sabay ang mga naitalang oras ng isang araw gamit ang **I-reset ang lahat ng inorasan para sa araw na ito**, at puwedeng i-export anumang oras ang ulat sa oras ng pulong bilang PDF.
 
-#### Hand Alert {#user-guide-timer-hand-alert}
+#### Alerto ng Nakataas na Kamay {#user-guide-timer-hand-alert}
 
-A **Hand alert** button in the timer popup shows a large hand on the timer display, to get the chairman's attention, for example when someone on Zoom has raised their hand. With the [Zoom Meeting Manager's raised-hand helper](/settings-guide#zoom-meeting-manager-hand-alert), M³ shows it automatically whenever someone raises their hand in Zoom, with their name, and lets you unmute them, then mute them and lower their hand, with one click each.
+Ang button na **Alerto ng nakataas na kamay** sa popup ng timer ay nagpapakita ng malaking kamay sa timer display para makuha ang atensiyon ng chairman, halimbawa kapag may nagtaas ng kamay sa Zoom. Gamit ang [Pagbabantay sa nakataas na kamay ng Zoom Meeting Manager](/settings-guide#zoom-meeting-manager-hand-alert), awtomatiko itong ipinapakita ng M³ kasama ang pangalan ng tao tuwing may magtataas ng kamay sa Zoom, at sa tig-iisang click, puwede mo siyang i-unmute, at pagkatapos ay i-mute at ibaba ang kamay niya.
 
-#### Timer on a Tablet {#user-guide-timer-remote}
+#### Timer sa Tablet {#user-guide-timer-remote}
 
-The optional [timer remote](/settings-guide#timer-remote) serves a read-only copy of the timer display as a web page on your local network. Open the address shown in the timer popup in the browser of a tablet or phone at the lectern, and the speaker sees the remaining time privately, while all the controls stay in M³. Its optional focus layout shows the time in a progress ring, with the names of Zoom participants who raised their hand listed beside it. The page also keeps the tablet's screen awake while it's open, so it doesn't lock mid-part.
+Ipinapakita ng opsiyonal na [timer remote](/settings-guide#timer-remote) ang isang kopya ng timer display na pantingin lang, bilang web page sa local network mo. Buksan ang address na nakikita sa popup ng timer sa browser ng isang tablet o phone na nasa harap ng tagapagsalita, at siya lang ang makakakita ng natitirang oras, habang nasa M³ pa rin ang lahat ng kontrol. Ipinapakita ng opsiyonal na focus layout nito ang oras sa isang progress ring, at nakalista sa tabi nito ang pangalan ng mga participant sa Zoom na nagtaas ng kamay. Pinapanatili ring gising ng page ang screen ng tablet habang nakabukas ito, para hindi ito mag-lock sa gitna ng isang bahagi.
 
-#### Quick Access {#user-guide-timer-quick-access}
+#### Mabilis na Access {#user-guide-timer-quick-access}
 
-Hovering the timer button on the action island shows the part being timed, with Start, Pause, Stop and Next part buttons. A setting can also dock a timer panel on the right side of the main window with the whole list of parts and the timer controls, always in view. See the [Settings Guide](/settings-guide#timer-quick-access).
+Kapag itinapat ang mouse sa button ng timer sa action island, makikita ang bahaging inoorasan, kasama ang mga button na Simulan, I-pause, Ihinto, at Susunod na bahagi. May setting din para maglagay ng panel ng timer sa gawing kanan ng pangunahing window, kasama ang buong listahan ng mga bahagi at ang mga kontrol ng timer, na laging nakikita. Tingnan ang [Gabay sa mga Setting](/settings-guide#timer-quick-access).
 
 ## Background Music {#user-guide-background-music}
 
-### Setting Up Background Music {#background-music-setup}
+### Pag-set Up ng Background Music {#background-music-setup}
 
-Background music automatically plays before meetings and stops at the appropriate time:
+Awtomatikong nagpe-play ang background music bago ang mga pulong, at humihinto ito sa tamang oras:
 
-1. **Enable Music** - Turn on background music in settings
-2. **Auto-Start** - Music will start automatically when M³ launches, if appropriate
-3. **Meeting Stop** - Music stops automatically before meeting start time
-4. **Manual Control** - Use the music button in the status bar to start/stop manually
-5. **Restart** - Resume music after meetings with one click
+1. **I-enable ang musika** - I-on ang background music sa mga setting
+2. **Awtomatikong pagsisimula** - Awtomatikong magsisimula ang musika pagbukas ng M³, kung angkop
+3. **Paghinto bago ang pulong** - Awtomatikong humihinto ang musika bago ang oras ng pagsisimula ng pulong
+4. **Manu-manong kontrol** - Gamitin ang button ng musika sa status bar para manu-manong simulan/ihinto ito
+5. **I-play uli** - Ituloy ang musika pagkatapos ng mga pulong sa isang click lang
 
-## Zoom Integration {#user-guide-zoom-integration}
+## Integration sa Zoom {#user-guide-zoom-integration}
 
-M³ can integrate with Zoom for automatic screen sharing:
+Puwedeng ikonekta ang M³ sa Zoom para sa awtomatikong pagse-share ng screen:
 
-1. **Enable Integration** - Turn on Zoom integration in settings
-2. **Configure Shortcut** - Set up the screen sharing keyboard shortcut that is configured in Zoom. Make sure that the "global" checkbox is checked in Zoom.
-3. **Automatic Control** - M³ will automatically toggle screen sharing in Zoom as needed
-4. **Manual Override** - You can still manually control screen sharing using Zoom if needed
+1. **I-enable ang integration** - I-on ang integration sa Zoom sa mga setting
+2. **I-configure ang shortcut** - I-set up ang keyboard shortcut para sa pagse-share ng screen na naka-configure sa Zoom. Tiyaking may check ang checkbox na "global" sa Zoom.
+3. **Awtomatikong kontrol** - Awtomatikong sisimulan at ihihinto ng M³ ang pagse-share ng screen sa Zoom kapag kailangan
+4. **Manu-manong kontrol** - Puwede mo pa ring manu-manong kontrolin ang pagse-share ng screen sa Zoom kung kailangan
 
-## OBS Studio Integration {#user-guide-obs-integration}
+## Integration sa OBS Studio {#user-guide-obs-integration}
 
-### Setting Up OBS Integration {#user-guide-obs-setup}
+### Pag-set Up ng Integration sa OBS {#user-guide-obs-setup}
 
-To use M³ with OBS Studio for hybrid meetings:
+Para magamit ang M³ kasama ng OBS Studio sa mga hybrid na pulong:
 
-1. **Install OBS Studio** - Download and install OBS Studio
-2. **Enable WebSocket** - Install the WebSocket plugin in OBS
-3. **Configure M³** - Enter OBS port and password in M³ settings
-4. **Set Up Scenes** - Create scenes for camera, media, and other content
-5. **Test** - Verify playback works properly
+1. **I-install ang OBS Studio** - I-download at i-install ang OBS Studio
+2. **I-enable ang WebSocket** - I-install ang WebSocket plugin sa OBS
+3. **I-configure ang M³** - Ilagay ang port at password ng OBS sa mga setting ng M³
+4. **I-set up ang mga scene** - Gumawa ng mga scene para sa camera, media, at iba pang content
+5. **I-test** - Tiyaking maayos na gumagana ang playback
 
-### OBS Scene Management {#obs-scene-management}
+### Pag-manage ng mga Scene sa OBS {#obs-scene-management}
 
-M³ automatically switches OBS scenes during presentations:
+Awtomatikong nagpapalit ang M³ ng mga scene sa OBS habang ipinapakita ang media:
 
-- **Camera Scene** - Shows the lectern/camera view
-- **Media Scene** - Displays media content
-- **Image Scene** - Shows images (can be postponed if enabled)
-- **Automatic Switching** - Scenes change based on media type and settings
-- **Recording Controls** - If enabled, M³ can start and stop OBS recording from the OBS popup
+- **Camera scene** - Ipinapakita ang stage o ang kuha ng camera
+- **Media scene** - Ipinapakita ang media
+- **Scene para sa mga larawan** - Ipinapakita ang mga larawan (puwedeng ipagpaliban kung naka-enable)
+- **Awtomatikong pagpapalit** - Nagpapalit ang mga scene batay sa klase ng media at sa mga setting
+- **Mga kontrol sa pagre-record** - Kapag naka-enable, puwedeng simulan at ihinto ng M³ ang pagre-record sa OBS mula sa OBS popup
 
-### Advanced OBS Features {#advanced-obs}
+### Mga Advanced na Feature ng OBS {#advanced-obs}
 
-#### Do Not Automatically Share Images {#user-guide-postpone-images}
+#### Huwag Awtomatikong I-share ang mga Larawan {#user-guide-postpone-images}
 
-Enable this option to delay sharing images to OBS until manually triggered:
+I-enable ang opsiyong ito para ipagpaliban ang pagse-share ng mga larawan sa OBS hanggang sa manu-mano mong i-share ang mga ito:
 
-1. Enable "Do not automatically share images" in OBS settings
-2. Images will only be shared when you click the **Show image for Zoom participants** button on the image being displayed. This is useful for showing images to in-person audience first.
+1. I-enable ang "Huwag awtomatikong i-share ang mga larawan" sa mga setting ng OBS
+2. Ise-share lang ang mga larawan kapag na-click mo ang button na **Ipakita ang larawan sa Zoom** sa larawang ipinapakita. Makakatulong ito para maipakita muna ang mga larawan sa mga tagapakinig na personal na dumalo.
 
-#### Scene Switching Behavior {#user-guide-scene-switching}
+#### Paraan ng Pagpapalit ng Scene {#user-guide-scene-switching}
 
-Configure how M³ handles scene changes:
+I-configure kung paano magpapalit ng scene ang M³:
 
-- **Switch After Media** - Automatically return to previous scene
-- **Remember Previous Scene** - Restore the scene that was active before media
+- **Lumipat pagkatapos ng media** - Awtomatikong bumalik sa naunang scene
+- **Tandaan ang naunang scene** - Ibalik ang scene na aktibo bago ang media
 
-### Audio Configuration for Hybrid Meetings {#audio-configuration}
+### Pag-configure ng Audio Para sa mga Hybrid na Pulong {#audio-configuration}
 
-When using M³ with OBS Studio for hybrid meetings (in-person + Zoom), you need to configure audio settings to ensure meeting participants can hear the media:
+Kapag ginagamit mo ang M³ kasama ng OBS Studio sa mga hybrid na pulong (in-person + Zoom), kailangan mong i-configure ang mga setting ng audio para matiyak na naririnig ng mga dumadalo sa pulong ang media:
 
-#### Zoom Audio Settings {#zoom-audio-settings}
+#### Mga Setting ng Audio sa Zoom {#zoom-audio-settings}
 
-**Before every meeting, you must enable Original Audio in Zoom:**
+**Bago ang bawat pulong, kailangan mong i-enable ang Original Audio sa Zoom:**
 
-1. **Open Zoom** and go to Settings
-2. **Navigate to Audio** → **Advanced**
-3. **Enable "Show in-meeting option to 'Enable Original Sound'"**
-4. **Check "Disable echo cancellation"** (first checkbox)
-5. **Check "Disable noise suppression"** (second checkbox)
-6. **Uncheck "Disable high-fidelity music mode"** (third checkbox)
-7. **Before starting each meeting**, click the "Original Audio" button in the meeting controls
+1. **Buksan ang Zoom** at pumunta sa Settings
+2. **Pumunta sa Audio** → **Advanced**
+3. **I-enable ang "Show in-meeting option to 'Enable Original Sound'"**
+4. **Lagyan ng check ang "Disable echo cancellation"** (unang checkbox)
+5. **Lagyan ng check ang "Disable noise suppression"** (ikalawang checkbox)
+6. **Alisin ang check sa "Disable high-fidelity music mode"** (ikatlong checkbox)
+7. **Bago simulan ang bawat pulong**, i-click ang button na "Original Audio" sa mga kontrol ng Zoom meeting
 
-**Alternative: Share Computer Sound**
-If Original Audio doesn't work well in your setup:
+**Alternatibo: Share Computer Sound**
+Kung hindi maayos na gumagana ang Original Audio sa setup mo:
 
-1. **Before playing media**, go to **Advanced** tab in Zoom screen sharing options
-2. **Check "Share computer sound"**
-3. **Note**: This option must be enabled every time you start a new Zoom session
+1. **Bago mag-play ng media**, pumunta sa tab na **Advanced** sa mga opsiyon ng Zoom para sa pagse-share ng screen
+2. **Lagyan ng check ang "Share computer sound"**
+3. **Paalala**: Kailangang i-enable ang opsiyong ito tuwing magsisimula ka ng bagong Zoom meeting
 
-**Best Alternative**: Consider using M³'s Zoom integration instead of OBS Studio, as it uses Zoom's native screen sharing which handles audio more seamlessly and doesn't require complex audio configuration.
+**Pinakamagandang alternatibo**: Pag-isipang gamitin ang integration ng M³ sa Zoom sa halip na ang OBS Studio, dahil ginagamit nito ang mismong pagse-share ng screen ng Zoom, na mas maayos humawak ng audio at hindi nangangailangan ng komplikadong pag-configure ng audio.
 
-#### Why Audio Configuration is Necessary {#why-audio-config}
+#### Bakit Kailangang I-configure ang Audio {#why-audio-config}
 
-M³ plays media with sound on your computer, but this audio is **not automatically transmitted** through the video stream to OBS Studio. This is the same behavior you would experience with any other media player.
+Nagpe-play ang M³ ng media na may tunog sa computer mo, pero ang audio na ito ay **hindi awtomatikong naipapadala** sa OBS Studio sa pamamagitan ng video stream. Ganito rin ang mangyayari kung gagamit ka ng ibang media player.
 
-**The audio issue is not related to M³** - it's a limitation of how OBS Studio video streaming works with Zoom. The video stream acts like a virtual camera without sound, just like a webcam, so you must explicitly configure Zoom to capture the computer's audio. This implies that your computer has two sound cards, and if this isn't the case, you probably won't be able to use the OBS Studio integration successfully.
+**Walang kaugnayan sa M³ ang problemang ito sa audio** - limitasyon ito ng paraan ng paggana ng video streaming ng OBS Studio sa Zoom. Gumagana ang video stream na gaya ng isang virtual camera na walang tunog, katulad lang ng webcam, kaya kailangan mong sadyang i-configure ang Zoom para makuha nito ang audio ng computer. Ipinapalagay nito na may dalawang sound card ang computer mo, at kung wala, malamang na hindi mo magagamit nang maayos ang integration sa OBS Studio.
 
-**Alternative Solution**: Consider using the Zoom integration instead, as it uses Zoom's native screen and audio sharing, which handles audio more seamlessly.
+**Alternatibong solusyon**: Pag-isipang gamitin na lang ang integration sa Zoom, dahil ginagamit nito ang mismong pagse-share ng screen at audio ng Zoom, na mas maayos humawak ng audio.
 
-#### Troubleshooting Audio Issues {#audio-troubleshooting}
+#### Pag-aayos ng mga Problema sa Audio {#audio-troubleshooting}
 
-**Common Problems:**
+**Mga karaniwang problema:**
 
-- **No audio in Zoom**: Check if Original Audio is enabled and properly configured
-- **Poor audio quality**: Verify the three Original Audio checkboxes are set correctly
-- **Audio not working after Zoom restart**: Original Audio settings must be re-enabled for each new Zoom session
+- **Walang audio sa Zoom**: Suriin kung naka-enable at tama ang pagkaka-configure ng Original Audio
+- **Mahinang kalidad ng audio**: Tiyaking tama ang pagkaka-set ng tatlong checkbox ng Original Audio
+- **Hindi gumagana ang audio pagka-restart ng Zoom**: Kailangang i-enable uli ang mga setting ng Original Audio sa bawat bagong Zoom meeting
 
-**Best Practices:**
+**Mga inirerekomendang gawin:**
 
-- Test audio configuration and sharing before meetings
-- Create a checklist for audio setup
-- Consider using "Share Computer Sound" as a backup option
-- **Consider using Zoom integration instead of OBS Studio** for simpler audio handling
-- Ensure all AV operators are familiar with these settings
+- I-test ang pagkaka-configure ng audio at ang pagse-share bago ang mga pulong
+- Gumawa ng checklist para sa pag-set up ng audio
+- Pag-isipang gamitin ang "Share Computer Sound" bilang reserbang opsiyon
+- **Pag-isipang gamitin ang integration sa Zoom sa halip na ang OBS Studio** para mas simple ang paghawak sa audio
+- Tiyaking pamilyar sa mga setting na ito ang lahat ng A/V operator
 
-## Media Import and Management {#media-import}
+## Pag-import at Pag-manage ng Media {#media-import}
 
-### Importing Custom Media {#importing-custom-media}
+### Pag-import ng Custom na Media {#importing-custom-media}
 
-Add your own media files to M³:
+Magdagdag ng sarili mong mga media file sa M³:
 
-1. **File Import** - Use the import button to add videos, images, or audio files
-2. **Drag and Drop** - Drag files directly into M³
-3. **Shared Folder** - Add media automatically from a folder kept in sync by Dropbox, OneDrive, iCloud Drive or Google Drive
-4. **JWPUB Files and Playlists** - Import publications and playlists
-5. **Public Talk Media (S-34 / S-34mp)** - Import public talk media using S‑34 or S‑34mp JWPUB files
-6. **Videos from the official website** - Search for videos and add them to the selected date
-7. **Study Bible and sign-language Bible media** - Add images, videos, maps, historical references, or sign-language Bible videos for selected passages
+1. **Pag-import ng file** - Gamitin ang import button para magdagdag ng mga video, larawan, o audio file
+2. **I-drag at i-drop** - I-drag ang mga file nang direkta sa M³
+3. **Naka-share na folder** - Awtomatikong magdagdag ng media mula sa isang folder na naka-sync sa Dropbox, OneDrive, iCloud Drive o Google Drive
+4. **Mga JWPUB file at playlist** - Mag-import ng mga publikasyon at playlist
+5. **Media para sa pahayag pangmadla (S-34 / S-34mp)** - Mag-import ng media para sa pahayag pangmadla gamit ang mga S‑34 o S‑34mp JWPUB file
+6. **Mga video mula sa opisyal na website** - Maghanap ng mga video at idagdag ang mga ito sa napiling petsa
+7. **Media ng Bibliya Para sa Pag-aaral at ng Bibliya sa sign language** - Magdagdag ng mga larawan, video, mapa, reperensiya sa kasaysayan, o mga video ng Bibliya sa sign language para sa mga napiling talata
 
-### Managing Imported Media {#managing-imported-media}
+### Pag-manage ng Na-import na Media {#managing-imported-media}
 
-- **Organize by Date** - Assign imported media to specific dates
-- **Custom Sections** - Create custom sections for organization
-- **Edit Properties** - Modify titles, descriptions, and timing
-- **Remove Media** - Delete unwanted media items
+- **Ayusin ayon sa petsa** - Ilagay ang na-import na media sa mga espesipikong petsa
+- **Mga custom na seksiyon** - Gumawa ng mga custom na seksiyon para maging organisado ang media
+- **I-edit ang mga detalye** - Baguhin ang mga pamagat, paglalarawan, at timing
+- **Alisin ang media** - I-delete ang mga media item na hindi kailangan
 
-### Audio Bible Import {#audio-bible-import}
+### Pag-import ng Audio Rekording ng Bibliya {#audio-bible-import}
 
-Import audio recordings of Bible verses:
+Mag-import ng mga audio rekording ng mga talata sa Bibliya:
 
-1. Click the "Audio Bible" button
-2. Select the Bible book and chapter
-3. Choose specific verses or verse ranges
-4. Download the audio files
-5. Use them
+1. I-click ang button na "Audio rekording ng Bibliya"
+2. Piliin ang aklat at kabanata sa Bibliya
+3. Pumili ng espesipikong mga talata o hanay ng mga talata
+4. I-download ang mga audio file
+5. Gamitin ang mga ito
 
-### Profile Settings Import and Export {#profile-settings-import-export}
+### Pag-import at Pag-export ng mga Setting ng Profile {#profile-settings-import-export}
 
-Each profile's settings can be exported to a JSON file from Settings. Importing a profile settings file replaces the current profile's settings, which is useful when moving a setup to another computer or restoring a known configuration.
+Puwedeng i-export sa isang JSON file ang mga setting ng bawat profile mula sa Mga Setting. Kapag nag-import ka ng file ng mga setting ng profile, mapapalitan ang mga setting ng kasalukuyang profile; makakatulong ito kapag inililipat mo ang setup sa ibang computer o ibinabalik ang isang configuration na alam mong maayos.
 
-## Shared Folder and Export {#user-guide-folder-monitoring}
+## Naka-share na Folder at Pag-export {#user-guide-folder-monitoring}
 
-### Setting Up a Shared Folder {#folder-monitoring-setup}
+### Pag-set Up ng Naka-share na Folder {#folder-monitoring-setup}
 
-Add media from a folder kept in sync by a cloud storage app, such as Dropbox, OneDrive, iCloud Drive or Google Drive:
+Magdagdag ng media mula sa isang folder na naka-sync sa isang cloud storage app, gaya ng Dropbox, OneDrive, iCloud Drive o Google Drive:
 
-1. **Turn It On** - Answer "Yes" when the setup wizard asks about cloud storage apps, or go to **Settings** > **Integrations** > **Shared folder** and turn on **Add media from a shared folder**
-2. **Choose the Folder** - Pick a folder inside your cloud storage app, ideally a new one used only for this
-3. **Dated Folders** - M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day (for example, `2026-03-25`)
-4. **Add Files** - Put photos, videos, audio files or JW Library playlists in a meeting's folder, and they're added to that meeting's media list automatically. For another day, create a folder named the same way
-5. **Past Folders** - When a week is over, M³ deletes that week's folders and their files, for everyone who uses the shared folder. Turn off **Delete past meeting folders** to keep them
+1. **I-on ito** - Sumagot ng "Oo" kapag nagtanong ang setup wizard tungkol sa mga cloud storage app, o pumunta sa **Mga Setting** > **Mga Integration** > **Naka-share na folder** at i-on ang **Magdagdag ng media mula sa naka-share na folder**
+2. **Pumili ng folder** - Pumili ng folder sa loob ng cloud storage app mo, mas mabuti kung bagong folder na para lang dito
+3. **Mga folder na may petsa** - Gumagawa ang M³ ng folder sa loob nito para sa bawat darating na pulong, na ang pangalan ay ang petsa ng pulong sa ayos na taon-buwan-araw (halimbawa, `2026-03-25`)
+4. **Magdagdag ng mga file** - Maglagay ng mga larawan, video, audio file, o JW Library playlist sa folder ng isang pulong, at awtomatikong idadagdag ang mga ito sa listahan ng media ng pulong na iyon. Para sa ibang araw, gumawa ng folder na pinangalanan sa ganoon ding paraan
+5. **Mga nakaraang folder** - Kapag tapos na ang isang linggo, dine-delete ng M³ ang mga folder ng linggong iyon at ang mga file sa loob nito, para sa lahat ng gumagamit ng naka-share na folder. I-off ang **I-delete ang mga folder ng nakaraang mga pulong** para maitabi ang mga ito
 
-### Media Export {#user-guide-media-export}
+### Pag-export ng Media {#user-guide-media-export}
 
-Automatically export media to organized folders:
+Awtomatikong i-export ang media sa mga organisadong folder:
 
-1. **Enable Auto-Export** - Turn on media export in settings
-2. **Select Export Folder** - Choose where to save exported files
-3. **Automatic Organization** - Files are organized by date and section
-4. **Format Options** - Convert files to MP4 for better compatibility
+1. **I-enable ang auto-export** - I-on ang pag-export ng media sa mga setting
+2. **Pumili ng folder ng auto-export** - Piliin kung saan ise-save ang mga na-export na file
+3. **Awtomatikong pag-aayos** - Inaayos ang mga file ayon sa petsa at seksiyon
+4. **Mga opsiyon sa format** - I-convert sa MP4 ang mga file para mas maging compatible
 
-## Website Presentation {#website-presentation}
+## Pagpapakita ng Website {#website-presentation}
 
-### Presenting the Official Website {#presenting-the-website}
+### Pagpapakita ng Opisyal na Website {#presenting-the-website}
 
-Share the official website on external displays:
+Ipakita ang opisyal na website sa mga external na screen:
 
-1. **Open Website Mode** - Click the website presentation button
-2. **External Display** - The website opens in a new window
-3. **Navigation** - Use the browser controls to navigate
+1. **Buksan ang website mode** - I-click ang button para sa pagpapakita ng website
+2. **External na screen** - Bubukas ang website sa isang bagong window
+3. **Navigation** - Gamitin ang mga kontrol ng browser para mag-navigate
 
-### Website Controls {#website-controls}
+### Mga Kontrol sa Website {#website-controls}
 
-- **Open Website** - Open a separate website window
-- **Start Mirroring** - Show the website window in the media display for the audience
-- **Stop Mirroring** - Stop showing the website and return to the yeartext or media display background
-- **Navigation** - Standard browser navigation controls
-- **Refresh** - Reload the current page
-- **Close** - Exit website presentation mode
-- **Auto Return** - Optionally return to the media list automatically after stopping website mirroring
+- **Buksan ang website** - Magbukas ng hiwalay na window ng website
+- **Simulan ang pagmi-mirror** - Ipakita sa mga tagapakinig ang window ng website sa media display
+- **Ihinto ang pagmi-mirror** - Ihinto ang pagpapakita ng website at bumalik sa taunang teksto o sa background ng media display
+- **Navigation** - Mga karaniwang kontrol ng browser para sa navigation
+- **I-refresh** - I-reload ang kasalukuyang page
+- **Isara** - Lumabas sa mode ng pagpapakita ng website
+- **Awtomatikong pagbalik** - Kung gusto mo, awtomatikong bumalik sa listahan ng media pagkatapos ihinto ang pagmi-mirror ng website
 
 ## Meeting Recordings {#meeting-recordings}
 
-M³ can help control meeting recording, but it does not include a built-in recorder.
+Matutulungan ka ng M³ na kontrolin ang pagre-record ng pulong, pero wala itong built-in na recorder.
 
-- **OBS Recording** - If OBS recording controls are enabled, use the OBS popup to start and stop OBS recording
-- **External Recording App** - Configure keyboard shortcuts for a separate recording app, then use the meeting recordings popup to send those shortcuts
-- **Recording Folder** - Configure a recording folder to show a quick button that opens the folder where recordings are saved
+- **Pagre-record sa OBS** - Kung naka-enable ang mga kontrol sa pagre-record ng OBS, gamitin ang OBS popup para simulan at ihinto ang pagre-record sa OBS
+- **Ibang app sa pagre-record** - Mag-configure ng mga keyboard shortcut para sa isang hiwalay na app sa pagre-record, at saka gamitin ang popup na "Mga rekording ng pulong" para ipadala ang mga shortcut na iyon
+- **Folder ng rekording** - Mag-set ng folder ng rekording para magpakita ng button na mabilis na nagbubukas sa folder kung saan naka-save ang mga rekording
 
-## Advanced Features {#user-guide-advanced-features}
+## Mga Advanced na Feature {#user-guide-advanced-features}
 
-### Multiple Congregations {#user-guide-multiple-congregations}
+### Maraming Kongregasyon {#user-guide-multiple-congregations}
 
-Manage multiple congregations or groups:
+Mag-manage ng maraming kongregasyon o grupo:
 
-1. **Create Profiles** - Set up separate profiles for different congregations
-2. **Switch Profiles** - Use the congregation selector to switch between profiles
-3. **Separate Settings** - Each profile has its own settings and media
-4. **Shared Resources** - Media files are shared between profiles whenever possible
+1. **Gumawa ng mga profile** - Mag-set up ng magkakahiwalay na profile para sa iba’t ibang kongregasyon
+2. **Magpalit ng profile** - Gamitin ang menu ng kongregasyon para lumipat sa ibang profile
+3. **Hiwalay na mga setting** - May sariling mga setting at media ang bawat profile
+4. **Pinagsasaluhang resources** - Hangga’t posible, pinagsasaluhan ng mga profile ang mga media file
 
-### Keyboard Shortcuts {#keyboard-shortcuts-guide}
+### Mga Keyboard Shortcut {#keyboard-shortcuts-guide}
 
-Configure custom keyboard shortcuts for efficient operation:
+Mag-configure ng sarili mong mga keyboard shortcut para mas mabilis at maayos ang trabaho mo:
 
-1. **Enable Shortcuts** - Turn on keyboard shortcuts in settings
-2. **Configure Shortcuts** - Set up shortcuts for common actions
-3. **Practice** - Learn your shortcuts for faster operation
-4. **Customize** - Adjust shortcuts to match your preferences
+1. **I-enable ang mga shortcut** - I-on ang mga keyboard shortcut sa mga setting
+2. **I-configure ang mga shortcut** - Mag-set up ng mga shortcut para sa mga karaniwang ginagawa
+3. **Magsanay** - Kabisaduhin ang mga shortcut mo para mas mabilis kang makagawa
+4. **I-customize** - Baguhin ang mga shortcut ayon sa gusto mo
 
-## Troubleshooting {#troubleshooting-guide}
+## Pag-aayos ng Problema {#troubleshooting-guide}
 
-### Common Issues {#common-issues}
+### Mga Karaniwang Problema {#common-issues}
 
-#### Media Not Downloading {#user-guide-media-not-downloading}
+#### Hindi Nada-download ang Media {#user-guide-media-not-downloading}
 
-- Check your meeting schedule settings
-- Verify internet connection
-- Check if media is available in your selected language
+- Suriin ang mga setting ng iskedyul ng pulong mo
+- Suriin ang Internet connection
+- Suriin kung may available na media sa napili mong wika
 
-#### OBS Integration Not Working {#user-guide-obs-not-working}
+#### Hindi Gumagana ang Integration sa OBS {#user-guide-obs-not-working}
 
-- Verify OBS WebSocket plugin is installed
-- Check port and password settings
-- Ensure OBS is running
+- Tiyaking naka-install ang WebSocket plugin ng OBS
+- Suriin ang mga setting para sa port at password
+- Tiyaking bukas ang OBS
 
-#### Audio Issues in Zoom/OBS {#audio-issues}
+#### Mga Problema sa Audio sa Zoom/OBS {#audio-issues}
 
-- **No audio in Zoom**: Enable Original Audio in Zoom settings and before each meeting
-- **Poor audio quality**: Check the three Original Audio checkboxes (first two enabled, third disabled)
-- **Audio not working after restart**: Original Audio must be re-enabled for each new Zoom session
-- **Alternative solution**: Use "Share Computer Sound" option in Zoom screen sharing
+- **Walang audio sa Zoom**: I-enable ang Original Audio sa mga setting ng Zoom at bago ang bawat pulong
+- **Mahinang kalidad ng audio**: Suriin ang tatlong checkbox ng Original Audio (naka-enable ang unang dalawa, naka-disable ang ikatlo)
+- **Hindi gumagana ang audio pagka-restart**: Kailangang i-enable uli ang Original Audio sa bawat bagong Zoom meeting
+- **Alternatibong solusyon**: Gamitin ang opsiyong "Share Computer Sound" sa pagse-share ng screen sa Zoom
 
-#### Performance Issues {#user-guide-performance-issues}
+#### Mga Problema sa Performance {#user-guide-performance-issues}
 
-- Cache songbook video files
-- Reduce maximum resolution
-- Clear old cached files
-- Check available disk space
-- If the app shows graphical glitches or crashes, try disabling hardware acceleration and restart M³
+- I-cache ang mga video file ng songbook
+- Babaan ang maximum resolution
+- I-clear ang mga lumang naka-cache na file
+- Suriin ang available na disk space
+- Kung may glitch sa graphics o nagka-crash ang app, subukang i-disable ang hardware acceleration at i-restart ang M³
 
-#### Language Issues {#user-guide-language-issues}
+#### Mga Problema sa Wika {#user-guide-language-issues}
 
-- Check media language setting
-- Ensure language is available on JW.org
-- Try a fallback language
-- Verify interface language setting
+- Suriin ang setting para sa wika ng media
+- Tiyaking available ang wika sa JW.org
+- Subukan ang isang fallback na wika
+- Suriin ang setting para sa wika ng interface
 
-#### Forgotten Settings PIN {#user-guide-forgotten-settings-pin}
+#### Nakalimutang PIN ng mga Setting {#user-guide-forgotten-settings-pin}
 
-Only someone authorized to change M³'s settings should do this. After three wrong tries, M³ offers **Forgot the PIN?** wherever it asks for the PIN. To remove the PIN:
+Ang may pahintulot lang na baguhin ang mga setting ng M³ ang dapat gumawa nito. Pagkatapos ng tatlong maling subok, ipapakita ng M³ ang **Nakalimutan ang PIN?** saanman nito hinihingi ang PIN. Para alisin ang PIN:
 
-1. Select **Forgot the PIN?** and leave the window that opens in M³. It shows a folder on this computer.
-2. In your computer's file manager, go to that folder.
-3. Open the text file named `M3 settings PIN reset code.txt`, which M³ has just created there.
-4. Type the six-digit code from that file into M³, then confirm.
+1. Piliin ang **Nakalimutan ang PIN?** at huwag isara ang window na bubukas sa M³. Nagpapakita ito ng isang folder sa computer na ito.
+2. Sa file manager ng computer mo, pumunta sa folder na iyon.
+3. Buksan ang text file na `M3 settings PIN reset code.txt`, na kagagawa lang doon ng M³.
+4. I-type sa M³ ang code na may anim na numero mula sa file na iyon, at saka kumpirmahin.
 
-M³ then removes the PIN and deletes the file. To protect the settings again, set a new PIN under **Settings** > **Advanced**.
+Pagkatapos, aalisin ng M³ ang PIN at ide-delete ang file. Para maprotektahan uli ang mga setting, maglagay ng bagong PIN sa **Mga Setting** > **Advanced**.
 
-### Getting Help {#getting-help}
+### Paghingi ng Tulong {#getting-help}
 
-If you encounter issues:
+Kung may problema ka:
 
-1. **Check Documentation** - Review this guide and other available documentation
-2. **Search Issues** - Look for similar issues on GitHub
-3. **Report Problems** - Create a new issue with detailed information
+1. **Tingnan ang dokumentasyon** - Basahin ang gabay na ito at ang iba pang available na dokumentasyon
+2. **Maghanap sa mga isyu** - Maghanap ng katulad na mga isyu sa GitHub
+3. **Mag-ulat ng problema** - Gumawa ng bagong isyu na may detalyadong impormasyon
 
-## Best Practices {#best-practices}
+## Mga Inirerekomendang Gawin {#best-practices}
 
-### Before Meetings {#before-meetings}
+### Bago ang mga Pulong {#before-meetings}
 
-1. **Check Downloads** - Ensure all media is downloaded
-2. **Test Equipment** - Verify displays and audio work
-3. **Prepare Media** - Review and organize media for the meeting; make sure no media files are missing
-4. **Configure Audio** - For hybrid meetings, enable Original Audio in Zoom or set up "Share Computer Sound"
+1. **Suriin ang mga download** - Tiyaking na-download na ang lahat ng media
+2. **I-test ang mga kagamitan** - Tiyaking gumagana ang mga screen at audio
+3. **Ihanda ang media** - Suriin at ayusin ang media para sa pulong; tiyaking walang kulang na media file
+4. **I-configure ang audio** - Para sa mga hybrid na pulong, i-enable ang Original Audio sa Zoom o i-set up ang "Share Computer Sound"
 
-### During Meetings {#during-meetings}
+### Habang May Pulong {#during-meetings}
 
-1. **Stay Focused** - Use the clean and distraction-free interface
-2. **Use Shortcuts** - Master keyboard shortcuts for smooth operation
-3. **Monitor Audio** - Keep an eye on volume levels, if that's part of your responsibilities
-4. **Be Prepared** - Have the next media item ready
-5. **Verify Audio** - For hybrid meetings, ensure Zoom participants can hear the media
+1. **Manatiling nakapokus** - Gamitin ang malinis na interface na walang nakakagambala
+2. **Gumamit ng mga shortcut** - Gamayin ang mga keyboard shortcut para tuloy-tuloy ang trabaho mo
+3. **Bantayan ang audio** - Bantayan ang lakas ng volume, kung bahagi iyon ng atas mo
+4. **Maging handa** - Ihanda na ang susunod na media item
+5. **Suriin ang audio** - Para sa mga hybrid na pulong, tiyaking naririnig ng mga participant sa Zoom ang media
 
-### After Meetings {#after-meetings}
+### Pagkatapos ng mga Pulong {#after-meetings}
 
-1. **Start Background Music** - Start the playback of background music
-2. **Plan Ahead** - Prepare for the next meeting by making sure everything is in place
-3. **Clean Up** - Close media player when you're ready to leave
+1. **Simulan ang background music** - Simulan ang pag-play ng background music
+2. **Magplano nang maaga** - Maghanda para sa susunod na pulong sa pamamagitan ng pagtiyak na nakaayos na ang lahat
+3. **Magligpit** - Isara ang media player kapag paalis ka na
 
-### Regular Maintenance {#regular-maintenance}
+### Regular na Maintenance {#regular-maintenance}
 
-1. **Update M³** - Keep the application updated
-2. **Clear Cache** - Periodically clear old cached files
-3. **Check Settings** - Review and update settings as needed
+1. **I-update ang M³** - Panatilihing updated ang application
+2. **I-clear ang cache** - Paminsan-minsang i-clear ang mga lumang naka-cache na file
+3. **Suriin ang mga setting** - Suriin at i-update ang mga setting kung kailangan

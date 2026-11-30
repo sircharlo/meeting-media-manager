@@ -5,6 +5,7 @@ import { flushPromises, mount, type VueWrapper } from '@vue/test-utils';
 import { installQuasarPlugin } from 'app/test/vitest/helpers/install-quasar-plugin';
 import { installPinia } from 'app/test/vitest/mocks/pinia';
 import { defaultSettings } from 'src/constants/settings';
+import { ZOOM_MEDIA_SHARE_STOPPED_EVENT } from 'src/helpers/zoom';
 import { __testables } from 'src/helpers/zoom-display-setup';
 import { SCREEN_PRIORITY, useAttentionStore } from 'stores/attention';
 import { useCongregationSettingsStore } from 'stores/congregation-settings';
@@ -13,8 +14,10 @@ import { useDialogStateStore } from 'stores/dialog-state';
 import { useZoomDisplaySetupStore } from 'stores/zoom-display-setup';
 import { useZoomStateStore } from 'stores/zoom-state';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { defineComponent, h } from 'vue';
 import { createMemoryHistory, createRouter } from 'vue-router';
 
+import ZoomDisplaySetupTour from '../../ui/ZoomDisplaySetupTour.vue';
 import DialogZoomDisplaySetup from '../DialogZoomDisplaySetup.vue';
 
 const meeting = vi.hoisted(() => ({
@@ -24,10 +27,16 @@ const meeting = vi.hoisted(() => ({
 
 const zoom = vi.hoisted(() => ({
   canPlace: false,
+  // When the user confirmed Zoom on the TV.
+  confirmOnTv: vi.fn(),
   // What the setup did to the media window and to Zoom, in order.
   events: [] as string[],
+  // When M³ looked again at whether Zoom is still on the TV.
+  keepOnTv: vi.fn(),
   mediaOnItsOwnScreen: true,
   placements: [] as string[],
+  // Whether Zoom shows a second window ("Dual window"); null: can't tell.
+  secondWindow: true as boolean | null,
 }));
 
 vi.mock('src/helpers/date', async (importOriginal) => ({
@@ -57,12 +66,17 @@ vi.mock('src/helpers/zoom-display-setup', async (importOriginal) => {
   return {
     ...original,
     canPlaceZoomForDisplaySetup: () => zoom.canPlace,
+    confirmZoomOnTv: zoom.confirmOnTv,
+    hasZoomSecondWindow: async () => zoom.secondWindow,
     isMediaOnItsOwnScreen: async () => zoom.mediaOnItsOwnScreen,
+    keepZoomSecondWindowOnTv: zoom.keepOnTv,
     retryZoomDisplayPlacement: async () => nextPlacement(),
-    revealZoomForDisplaySetup: async () => {
+    revealZoomForDisplaySetup: async (
+      options?: Parameters<typeof original.revealZoomForDisplaySetup>[0],
+    ) => {
       // Hides the media display (the Zoom Meeting Manager is off here).
-      await original.revealZoomForDisplaySetup();
-      return zoom.canPlace ? nextPlacement() : null;
+      await original.revealZoomForDisplaySetup(options);
+      return zoom.canPlace && options?.place !== false ? nextPlacement() : null;
     },
   };
 });
@@ -83,10 +97,23 @@ const MEETING_START = new Date(2026, 9, 15, 19, 30);
 
 let wrapper: undefined | VueWrapper;
 
+interface MountOptions {
+  route?: string;
+  settings?: Partial<SettingsValues>;
+  /** With the tour next to it, as in the main layout (in its order). */
+  withTour?: boolean;
+}
+
+// The dialog and its tour, side by side as in the main layout.
+const SetupWithTour = defineComponent({
+  setup: () => () => [h(DialogZoomDisplaySetup), h(ZoomDisplaySetupTour)],
+});
+
 const mountSetup = async ({
   route = '/media-calendar',
   settings = {},
-}: { route?: string; settings?: Partial<SettingsValues> } = {}) => {
+  withTour = false,
+}: MountOptions = {}) => {
   const congregationSettings = useCongregationSettingsStore();
   congregationSettings.congregations = {
     [CONGREGATION_ID]: {
@@ -113,7 +140,7 @@ const mountSetup = async ({
   });
   await router.push(route);
   useCurrentStateStore().currentCongregation = CONGREGATION_ID;
-  wrapper = mount(DialogZoomDisplaySetup, {
+  wrapper = mount(withTour ? SetupWithTour : DialogZoomDisplaySetup, {
     attachTo: document.body,
     global: { plugins: [router] },
   });
@@ -138,16 +165,16 @@ const click = async (label: string) => {
 };
 
 /** Mounts the dialog and waits for its question. */
-const askQuestion = async (settings: Partial<SettingsValues> = {}) => {
-  await mountSetup({ settings });
+const askQuestion = async (options: MountOptions = {}) => {
+  await mountSetup(options);
   await wait(FIRST_TRY_MS);
 };
 
 const store = () => useZoomDisplaySetupStore();
 
 /** Answers yes up to the setup's last step, Zoom being full screen. */
-const reachTheEnd = async () => {
-  await askQuestion();
+const reachTheEnd = async (options: MountOptions = {}) => {
+  await askQuestion(options);
   await click('Yes');
   await click('Hide the media display');
   await click('Yes');
@@ -173,6 +200,7 @@ beforeEach(() => {
   zoom.events.length = 0;
   zoom.mediaOnItsOwnScreen = true;
   zoom.placements.length = 0;
+  zoom.secondWindow = true;
   __testables.reset();
   store().close();
   store().endTour();
@@ -460,6 +488,198 @@ describe('DialogZoomDisplaySetup: the answers', () => {
 
     expect(text()).toContain('Will the speaker be on Zoom today?');
     expect(text()).not.toContain("Great, you're all set!");
+  });
+});
+
+describe('DialogZoomDisplaySetup: Zoom kept on the TV', () => {
+  it.each([
+    ['"Yes" (Zoom full screen on the TV)', [], 'Yes'],
+    ['"Done" after fixing it', ['No'], 'Done'],
+  ])(
+    'counts Zoom as on the TV after %s',
+    async (_, before: string[], answer) => {
+      zoom.canPlace = true;
+      await askQuestion();
+      await click('Yes');
+      await click('Hide the media display');
+      for (const label of before) await click(label);
+      expect(zoom.confirmOnTv).not.toHaveBeenCalled();
+
+      await click(answer);
+
+      expect(zoom.confirmOnTv).toHaveBeenCalledTimes(1);
+    },
+  );
+
+  it('never counts it as on the TV after "Skip for now"', async () => {
+    zoom.canPlace = true;
+    await askQuestion();
+    await click('Yes');
+    await click('Hide the media display');
+    await click('No');
+
+    await click('Skip for now');
+
+    expect(zoom.confirmOnTv).not.toHaveBeenCalled();
+  });
+
+  // Zoom moves its second window while sharing: whether it's still on the
+  // TV is up to keepZoomSecondWindowOnTv.
+  it('looks again as the media display hides, and once M³ stops sharing', async () => {
+    await mountSetup();
+
+    useCurrentStateStore().mediaWindowVisible = false;
+    await flushPromises();
+    expect(zoom.keepOnTv).toHaveBeenCalledExactlyOnceWith('media-hidden');
+
+    useCurrentStateStore().mediaWindowVisible = true;
+    await flushPromises();
+    expect(zoom.keepOnTv).toHaveBeenCalledTimes(1);
+
+    globalThis.dispatchEvent(new Event(ZOOM_MEDIA_SHARE_STOPPED_EVENT));
+    expect(zoom.keepOnTv).toHaveBeenLastCalledWith('share-stopped');
+  });
+});
+
+describe('DialogZoomDisplaySetup: what waits for it', () => {
+  // Today's song check (or a feature tip) asked for its turn while the setup
+  // showed: going from the setup to its tour isn't a moment for it to open
+  // in, under the tour.
+  it.each([
+    ['"Show me"', () => reachTheEnd({ withTour: true }), 'Show me', READY],
+    [
+      '"Skip for now"',
+      async () => {
+        await askQuestion({ withTour: true });
+        await click('Yes');
+        await click('Hide the media display');
+        await click('No');
+      },
+      'Skip for now',
+      LATER,
+    ],
+  ])(
+    'waits for the tour after %s, then for the last screen',
+    async (_, reachTourButton, tourButton, finale) => {
+      await reachTourButton();
+      const opened: string[] = [];
+      useAttentionStore().request('meeting-song-check', {
+        open: (): undefined => {
+          opened.push('song check');
+          useDialogStateStore().openDialog('meeting-song-check', 'BaseDialog');
+        },
+        priority: SCREEN_PRIORITY.meetingSongCheck,
+      });
+      expect(opened).toEqual([]);
+
+      await click(tourButton);
+      expect(store().tourStep).toBe(0);
+      expect(opened).toEqual([]);
+
+      await endTour();
+      expect(text()).toContain(finale);
+      expect(opened).toEqual([]);
+
+      await wait(FINALE_MS + TRANSITION_MS);
+      expect(opened).toEqual(['song check']);
+    },
+  );
+});
+
+describe("DialogZoomDisplaySetup: Zoom's Dual window", () => {
+  const DUAL_WINDOW_OFF = "Zoom's Dual window doesn't seem to be on";
+  const STILL_OFF = 'Zoom still shows the meeting in a single window.';
+  const ON_YOUR_OWN =
+    "OK, you'll have to move Zoom's meeting window onto the TV yourself";
+
+  beforeEach(() => {
+    zoom.canPlace = true;
+    zoom.secondWindow = false;
+  });
+
+  it('says how to turn it on, then goes on once it is', async () => {
+    await askQuestion();
+    await click('Yes');
+    expect(text()).toContain(DUAL_WINDOW_OFF);
+    expect(text()).toContain('"Meeting window view" to "Dual window"');
+
+    await click('Check again');
+    expect(text()).toContain(DUAL_WINDOW_OFF);
+    expect(text()).toContain(STILL_OFF);
+
+    zoom.secondWindow = true;
+    await click('Check again');
+    expect(text()).toContain("Let's check the TV");
+    expect(text()).toContain("put Zoom's second window full screen on the TV");
+  });
+
+  it('goes on without it, the user putting Zoom on the TV', async () => {
+    await askQuestion();
+    await click('Yes');
+
+    await click("We won't use Dual window for now");
+    expect(text()).toContain(ON_YOUR_OWN);
+    expect(text()).toContain("This isn't the recommended setup");
+
+    await click('Continue');
+    expect(text()).toContain("Let's check the TV");
+    expect(text()).toContain('make sure Zoom');
+    // It was just turned down.
+    expect(text()).not.toContain('Tip: with');
+
+    await click('Hide the media display');
+    expect(zoom.events).toEqual(['media hidden']);
+    expect(text()).toContain("Is Zoom's window full screen on the TV?");
+  });
+
+  it('goes back from going on without it', async () => {
+    await askQuestion();
+    await click('Yes');
+    await click("We won't use Dual window for now");
+
+    await click('Back');
+
+    expect(text()).toContain(DUAL_WINDOW_OFF);
+  });
+
+  it.each([
+    [
+      'without the Zoom Meeting Manager',
+      () => {
+        zoom.canPlace = false;
+      },
+    ],
+    [
+      "when M³ can't tell (no meeting open yet, say)",
+      () => {
+        zoom.secondWindow = null;
+      },
+    ],
+  ])('goes straight on %s', async (_, change) => {
+    change();
+    await askQuestion();
+
+    await click('Yes');
+
+    expect(text()).not.toContain(DUAL_WINDOW_OFF);
+    expect(text()).toContain("Let's check the TV");
+  });
+
+  it('asks again the next time it opens, even after going on without it', async () => {
+    await askQuestion();
+    await click('Yes');
+    await click("We won't use Dual window for now");
+    await click('Continue');
+    await click('Hide the media display');
+    await click('Yes');
+    await click('Close');
+    await wait(FINALE_MS + TRANSITION_MS);
+
+    store().open('we');
+    await wait(1000);
+    await click('Yes');
+
+    expect(text()).toContain(DUAL_WINDOW_OFF);
   });
 });
 

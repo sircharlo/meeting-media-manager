@@ -64,6 +64,12 @@
   </recommends>
 
   <releases>
+    <release version="26.11.7" date="2026-11-29">
+      <url type="details">https://github.com/sircharlo/meeting-media-manager/releases/tag/v26.11.7</url>
+    </release>
+    <release version="26.11.6" date="2026-11-29">
+      <url type="details">https://github.com/sircharlo/meeting-media-manager/releases/tag/v26.11.6</url>
+    </release>
     <release version="26.11.5" date="2026-11-24">
       <url type="details">https://github.com/sircharlo/meeting-media-manager/releases/tag/v26.11.5</url>
     </release>

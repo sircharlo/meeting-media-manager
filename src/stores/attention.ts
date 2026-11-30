@@ -186,11 +186,16 @@ export const useAttentionStore = defineStore('attention', () => {
 
   const isPlaceKept = (name: string) => keptPlaces.value.has(name);
 
+  // Once Vue's update is over, not in the middle of it: a screen that hands
+  // over to the next (the Zoom display setup to its tour) closes as a
+  // component updates, and the next one claims the screen as another one
+  // does, later in the same update. In between, the screen only looks free.
   watch(
     () => !isScreenTaken.value && hasRequestToOpen.value,
     (ready) => {
       if (ready) openNext();
     },
+    { flush: 'post' },
   );
 
   return {

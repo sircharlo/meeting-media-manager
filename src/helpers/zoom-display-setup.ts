@@ -4,7 +4,10 @@ import { AUTO_START_WINDOW_HOURS } from 'src/constants/date';
 import { getMeetingStartToday, isMwMeetingDay } from 'src/helpers/date';
 import { getRendererPlatform } from 'src/helpers/fs';
 import { toggleMediaWindowVisibility } from 'src/helpers/mediaPlayback';
-import { putZoomSecondWindowFullScreen } from 'src/helpers/zoom';
+import {
+  getZoomWindowLayout,
+  putZoomSecondWindowFullScreen,
+} from 'src/helpers/zoom';
 import {
   getMediaScreenForZoom,
   isPresentationScreen,
@@ -59,6 +62,14 @@ const askedMeetings = new Set<string>();
  */
 const getStartToday = (now: Date) => getMeetingStartToday(now)?.getTime();
 
+/** Today's meeting, as `<congregation>:<day>`, if there's one with a start. */
+const todaysMeetingKey = (now: Date) => {
+  const congregation = useCurrentStateStore().currentCongregation;
+  const start = getStartToday(now);
+  if (!congregation || !start) return null;
+  return `${congregation}:${new Date(start).toDateString()}`;
+};
+
 /**
  * Today's meeting, if the question about it is due at `now`: from when
  * background music may start before it until it starts, unless the question
@@ -75,10 +86,10 @@ export const getDueZoomDisplaySetup = (
     return null;
   }
   const start = getStartToday(now);
-  if (!start) return null;
+  const key = todaysMeetingKey(now);
+  if (!start || !key) return null;
   const from = start - AUTO_START_WINDOW_HOURS * 3600 * 1000;
   if (now.getTime() < from || now.getTime() >= start) return null;
-  const key = `${congregation}:${new Date(start).toDateString()}`;
   if (askedMeetings.has(key)) return null;
   return { key, meeting: isMwMeetingDay(now) ? 'mw' : 'we' };
 };
@@ -89,9 +100,19 @@ export const hasMeetingStarted = (now = new Date()) => {
   return !start || now.getTime() >= start;
 };
 
+// The meeting the setup was last asked for, and what M³ last did with Zoom's
+// second window during that setup (null: nothing, or left to the user).
+let askedFor: null | string = null;
+let lastPlacement: null | ZoomDisplayPlacement = null;
+// The meeting whose setup ended with Zoom's second window full screen on the
+// TV, put there by M³: it's kept there (see keepZoomSecondWindowOnTv).
+let keptOnTv: null | string = null;
+
 /** Asks about today's meeting: once only, whatever the answer. */
 export const askZoomDisplaySetup = (due: DueZoomDisplaySetup) => {
   askedMeetings.add(due.key);
+  askedFor = due.key;
+  lastPlacement = null;
   log('Asking whether anyone on the program is on Zoom', 'zoom', 'info', {
     meeting: due.meeting,
   });
@@ -108,6 +129,18 @@ export const isMediaOnItsOwnScreen = async () => {
   return screens.some(
     (display) => display.mediaWindow && isPresentationScreen(display, screens),
   );
+};
+
+/**
+ * Whether Zoom shows its meeting in two windows (its "Dual window" meeting
+ * view), for the participants to stay full screen on the TV on their own,
+ * Zoom's controls staying on the main screen. Null when that can't be told:
+ * no meeting open, a share hiding the meeting window, or no answer.
+ */
+export const hasZoomSecondWindow = async (): Promise<boolean | null> => {
+  const layout = await getZoomWindowLayout();
+  if (!layout || layout.sharing || !layout.meeting) return null;
+  return !!layout.second;
 };
 
 /**
@@ -151,7 +184,8 @@ const toPlacement = (result: ZoomCommandResult): ZoomDisplayPlacement => {
 const placeZoom = async (): Promise<ZoomDisplayPlacement> => {
   if (!setupScreen) {
     log('Zoom display setup: the TV was not found', 'zoom', 'warn');
-    return 'failed';
+    lastPlacement = 'failed';
+    return lastPlacement;
   }
   const result = await putZoomSecondWindowFullScreen(setupScreen);
   const placement = toPlacement(result);
@@ -161,6 +195,7 @@ const placeZoom = async (): Promise<ZoomDisplayPlacement> => {
     placement === 'full-screen' ? 'info' : 'warn',
     { error: result.error, secondWindow: result.secondWindow },
   );
+  lastPlacement = placement;
   return placement;
 };
 
@@ -170,19 +205,26 @@ const placeZoom = async (): Promise<ZoomDisplayPlacement> => {
  * window there, full screen, and resolves to what it did; null when that's
  * left to the user.
  */
-export const revealZoomForDisplaySetup =
-  async (): Promise<null | ZoomDisplayPlacement> => {
-    const placing = canPlaceZoomForDisplaySetup();
-    // Worked out while the media window still shows on it.
-    setupScreen = placing ? await getMediaScreenForZoom() : null;
-    if (useCurrentStateStore().mediaWindowVisible) {
-      hiddenBySetup = true;
-      toggleMediaWindowVisibility(false);
-    }
-    if (!placing) return null;
-    await sleep(MEDIA_HIDE_SETTLE_MS);
-    return placeZoom();
-  };
+export const revealZoomForDisplaySetup = async ({
+  place = true,
+}: {
+  /** False once the user chose to place Zoom themselves (no Dual window). */
+  place?: boolean;
+} = {}): Promise<null | ZoomDisplayPlacement> => {
+  const placing = place && canPlaceZoomForDisplaySetup();
+  // Worked out while the media window still shows on it.
+  setupScreen = placing ? await getMediaScreenForZoom() : null;
+  if (useCurrentStateStore().mediaWindowVisible) {
+    hiddenBySetup = true;
+    toggleMediaWindowVisibility(false);
+  }
+  if (!placing) {
+    lastPlacement = null;
+    return null;
+  }
+  await sleep(MEDIA_HIDE_SETTLE_MS);
+  return placeZoom();
+};
 
 /**
  * Tries again, once a meeting or a second window that was missing may be
@@ -199,6 +241,87 @@ export const restoreMediaAfterZoomDisplaySetup = () => {
   if (!hiddenBySetup) return;
   hiddenBySetup = false;
   toggleMediaWindowVisibility(true);
+};
+
+/**
+ * The user confirmed that Zoom's window is full screen on the TV: if M³ put
+ * it there, M³ keeps it there for this meeting (see
+ * keepZoomSecondWindowOnTv). Not when the user placed it by hand, nor after
+ * M³ failed to: M³ only puts back what it could put there.
+ */
+export const confirmZoomOnTv = () => {
+  if (lastPlacement !== 'full-screen' || !askedFor) return;
+  keptOnTv = askedFor;
+  log(
+    'Zoom display setup: keeping the second window on the TV',
+    'zoom',
+    'info',
+  );
+};
+
+// While sharing stops, Zoom shows its meeting window again: the second
+// window is put back once that's done.
+const SHARE_STOP_SETTLE_MS = 1500;
+
+// Whether M³ is putting the second window back now (one at a time).
+let puttingBack = false;
+
+/** What made M³ look at where Zoom's second window is. */
+export type ZoomSecondWindowCheck = 'media-hidden' | 'share-stopped';
+
+/**
+ * Puts Zoom's second window back full screen on the TV, if it isn't there
+ * anymore: while sharing (M³'s media, say), Zoom moves it off the TV, to its
+ * meeting window's place or full screen on another screen, and leaves it
+ * there once sharing stops (Zoom 7.2.5).
+ * Only for the meeting whose setup M³ put it there for (see
+ * confirmZoomOnTv), with the Zoom Meeting Manager still on, and never while
+ * the setup runs, or while sharing. Through window messages only: no mouse,
+ * no focus, nothing on screen. Looked at once M³'s own media share stops
+ * (`share-stopped`, while the media display still covers the TV) and as the
+ * media display is hidden (`media-hidden`, to show Zoom on the TV): a window
+ * full screen there already is left as it is.
+ */
+export const keepZoomSecondWindowOnTv = async (why: ZoomSecondWindowCheck) => {
+  if (!keptOnTv || puttingBack || useZoomDisplaySetupStore().meeting) return;
+  if (keptOnTv !== todaysMeetingKey(new Date())) return;
+  if (!canPlaceZoomForDisplaySetup()) return;
+  puttingBack = true;
+  try {
+    if (why === 'share-stopped') await sleep(SHARE_STOP_SETTLE_MS);
+    const screen = await getMediaScreenForZoom();
+    if (!screen) return;
+    const result = await putZoomSecondWindowFullScreen(screen, { quiet: true });
+    const { secondWindow } = result;
+    if (result.ok && secondWindow?.fullScreen) {
+      if (secondWindow.via !== 'already') {
+        log(
+          'Zoom display setup: second window put back on the TV',
+          'zoom',
+          'info',
+          {
+            secondWindow,
+            why,
+          },
+        );
+      }
+      return;
+    }
+    // Zoom moves it around while sharing: once that's over, then.
+    if (result.error === 'sharing') return;
+    log(
+      'Zoom display setup: second window not put back on the TV',
+      'zoom',
+      'warn',
+      {
+        error: result.error,
+        secondWindow,
+        why,
+      },
+    );
+  } finally {
+    puttingBack = false;
+  }
 };
 
 /**
@@ -223,7 +346,11 @@ export const turnOffZoomDisplaySetup = () => {
 export const __testables = {
   reset: () => {
     askedMeetings.clear();
+    askedFor = null;
     hiddenBySetup = false;
+    keptOnTv = null;
+    lastPlacement = null;
+    puttingBack = false;
     setupScreen = null;
   },
 };

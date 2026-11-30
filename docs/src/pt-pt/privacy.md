@@ -1,82 +1,82 @@
-# Privacy policy {#privacy-policy}
+# Política de privacidade {#privacy-policy}
 
-Effective date: November 24, 2026
+Data de entrada em vigor: 24 de novembro de 2026
 
-Meeting Media Manager (M³) is a free, open-source app made by volunteers. This policy explains what data M³ handles and where it goes. It applies to every version of M³: the installers and portable version from this website, and the versions in the Microsoft Store and the Snap Store.
+O Meeting Media Manager (M³) é uma aplicação gratuita e de código aberto, feita por voluntários. Esta política explica que dados o M³ trata e para onde vão. Aplica-se a todas as versões do M³: os instaladores e a versão portátil deste site, e as versões da Microsoft Store e da Snap Store.
 
-**In short:** M³ has no accounts, no ads, and no advertising or marketing trackers. Your settings and media stay on your computer. To find and fix problems, M³ sends its developers diagnostic data: error reports, and information about each session and about how fast M³ runs. M³ leaves out of it what could identify you or your congregation, and your IP address isn't stored.
+**Em resumo:** o M³ não tem contas, nem anúncios, nem rastreadores de publicidade ou de marketing. As suas definições e a sua multimédia ficam no seu computador. Para encontrar e corrigir problemas, o M³ envia aos seus programadores dados de diagnóstico: relatórios de erros e informações sobre cada sessão e sobre a rapidez com que o M³ funciona. O M³ deixa de fora o que o poderia identificar a si ou à sua congregação, e o seu endereço IP não é guardado.
 
-## What stays on your computer {#on-your-computer}
+## O que fica no seu computador {#on-your-computer}
 
-M³ keeps the following in its data folder on your computer:
+O M³ guarda o seguinte na respetiva pasta de dados, no seu computador:
 
-- the settings of each congregation or group, such as its name, meeting schedule, language and integrations;
-- the media and publications it downloads, and the media you add;
-- the password for OBS Studio, if you use it. M³ encrypts it with your operating system's password storage when it's available; when it isn't, M³ stores it as plain text and tells you so;
-- your Zoom integration settings, if you use it.
+- as definições de cada congregação ou grupo, como o nome, o horário das reuniões, a língua e as integrações;
+- a multimédia e as publicações que descarrega, e a multimédia que adicionar;
+- a palavra-passe do OBS Studio, se o utilizar. O M³ encripta-a com o armazenamento de palavras-passe do seu sistema operativo, quando este está disponível; quando não está, o M³ guarda-a como texto simples e avisa-o disso;
+- as definições da sua integração com o Zoom, se a utilizar.
 
-Error reports include some of these settings (see below), but never the ones that could identify you or your congregation.
+Os relatórios de erros incluem algumas destas definições (ver abaixo), mas nunca as que o poderiam identificar a si ou à sua congregação.
 
-If you show a camera's feed on the media window (an option for sign-language congregations), it's only displayed: M³ doesn't record, save or send it. The preview of the media window that M³ shows you is captured on your computer and isn't saved or sent either.
+Se mostrar a imagem de uma câmara na janela de multimédia (uma opção para congregações de língua gestual), esta é apenas mostrada: o M³ não a grava, não a guarda nem a envia. A pré-visualização da janela de multimédia que o M³ lhe mostra é capturada no seu computador e também não é guardada nem enviada.
 
-You can delete all of this at any time by deleting M³'s data folder. On Windows, uninstalling M³ deletes it too. The Snap Store version keeps it when you uninstall it, unless you ask it not to (`snap remove --purge`).
+Pode apagar tudo isto a qualquer momento: basta apagar a pasta de dados do M³. No Windows, desinstalar o M³ também a apaga. A versão da Snap Store mantém-na quando a desinstala, a menos que peça o contrário (`snap remove --purge`).
 
-## Diagnostic data {#error-reports}
+## Dados de diagnóstico {#error-reports}
 
-M³ sends diagnostic data to [Sentry](https://sentry.io), the service its developers use to find and fix bugs.
+O M³ envia dados de diagnóstico para o [Sentry](https://sentry.io), o serviço que os seus programadores utilizam para encontrar e corrigir erros.
 
-**Error reports**, when something goes wrong in M³. A report can contain:
+**Relatórios de erros**, quando algo corre mal no M³. Um relatório pode conter:
 
-- the error, and where in M³'s code it happened;
-- M³'s version and how you installed it, your operating system and its version, your language and time zone, and basic information about your hardware, such as your graphics card;
-- the steps that led up to the error, such as the pages opened in M³ and the files it was downloading;
-- M³'s state at the time: its settings, and what it was doing, such as the media playing or the meeting it was preparing;
-- when part of M³ crashes, a crash report of that part, which can include some of its memory at the moment of the crash.
+- o erro e o ponto do código do M³ em que ocorreu;
+- a versão do M³ e a forma como o instalou, o seu sistema operativo e a respetiva versão, a sua língua e o fuso horário, e informações básicas sobre o seu hardware, como a placa gráfica;
+- os passos que levaram ao erro, como as páginas abertas no M³ e os ficheiros que estava a descarregar;
+- o estado do M³ nesse momento: as definições e o que estava a fazer, como a multimédia em reprodução ou a reunião que estava a preparar;
+- quando uma parte do M³ falha, um relatório de falha dessa parte, que pode incluir um excerto da respetiva memória no momento da falha.
 
-**Session information**, each time M³ runs: when it started and whether it ended normally or crashed, with M³'s version and your operating system.
+**Informações da sessão**, sempre que o M³ é executado: quando foi iniciado e se terminou normalmente ou falhou, com a versão do M³ e o seu sistema operativo.
 
-**Performance information**, in every session: how long M³'s pages take to open, and how long its requests to the servers below take, with their addresses.
+**Informações de desempenho**, em todas as sessões: quanto tempo as páginas do M³ demoram a abrir e quanto tempo demoram os seus pedidos aos servidores abaixo, com os respetivos endereços.
 
-### What M³ leaves out {#left-out}
+### O que o M³ deixa de fora {#left-out}
 
-Before sending its diagnostic data, M³ removes what could identify you or your congregation:
+Antes de enviar os dados de diagnóstico, o M³ remove o que o poderia identificar a si ou à sua congregação:
 
-- the congregation's name, its Zoom meeting ID, and the names of Zoom participants;
-- the settings PIN and the OBS Studio password;
-- the names of the folders and files on your computer: only a folder's drive or top folder, and a file's type, remain;
-- the address in the Website setting, when it isn't the default one;
-- your user name, in the folder paths of its reports.
+- o nome da congregação, o ID da sua reunião do Zoom e os nomes dos participantes do Zoom;
+- o PIN das definições e a palavra-passe do OBS Studio;
+- os nomes das pastas e dos ficheiros do seu computador: de uma pasta, resta apenas a unidade ou a pasta de nível superior e, de um ficheiro, o tipo;
+- o endereço na definição "Endereço do site", quando não é o predefinido;
+- o seu nome de utilizador, nos caminhos das pastas dos relatórios.
 
-The data contains no name, email address or account, since M³ has none of these. M³ asks Sentry not to record your IP address, and Sentry is set not to store it.
+Os dados não contêm nenhum nome, endereço de e-mail ou conta, uma vez que o M³ não tem nada disso. O M³ pede ao Sentry que não registe o seu endereço IP, e o Sentry está configurado para não o guardar.
 
-M³'s maintainers use this data only to find and fix problems. Sentry stores it in the United States and deletes it after a limited time. [Sentry's privacy policy](https://sentry.io/privacy/) explains how it handles it.
+Os responsáveis pela manutenção do M³ utilizam estes dados apenas para encontrar e corrigir problemas. O Sentry guarda-os nos Estados Unidos e apaga-os ao fim de um tempo limitado. A [política de privacidade do Sentry](https://sentry.io/privacy/) explica como os trata.
 
-## Servers M³ connects to {#connections}
+## Servidores a que o M³ se liga {#connections}
 
-To do its job, M³ connects to the servers below. As with any website you visit, these servers can see your computer's IP address.
+Para fazer o seu trabalho, o M³ liga-se aos servidores abaixo. Como acontece com qualquer site que visite, estes servidores podem ver o endereço IP do seu computador.
 
-- **The official website of Jehovah's Witnesses** and its download servers, to download meeting media and publications, and their information. That website's own privacy policy applies to what it receives.
-- **GitHub**, where M³ is published, to check for and download updates of M³ and to show what's new in it. The Microsoft Store and Snap Store versions get their updates from their store instead.
-- **jsDelivr**, to download the fonts some languages need, and the component M³ uses to read PDF files.
-- **Apple, Cloudflare, icanhazip.com and ipify.org**, to check whether your computer is connected to the internet.
-- **Sentry**, to send the diagnostic data above.
+- **O site oficial das Testemunhas de Jeová** e os respetivos servidores de download, para descarregar a multimédia e as publicações das reuniões, e as respetivas informações. A política de privacidade do próprio site aplica-se ao que este recebe.
+- **GitHub**, onde o M³ é publicado, para procurar e descarregar atualizações do M³ e para mostrar as suas novidades. Já as versões da Microsoft Store e da Snap Store recebem as atualizações da respetiva loja.
+- **jsDelivr**, para descarregar os tipos de letra de que algumas línguas precisam e o componente que o M³ utiliza para ler ficheiros PDF.
+- **Apple, Cloudflare, icanhazip.com e ipify.org**, para verificar se o seu computador está ligado à Internet.
+- **Sentry**, para enviar os dados de diagnóstico descritos acima.
 
-If you use them, M³ also works with these, on your computer or your local network:
+Se os utilizar, o M³ também funciona com os seguintes, no seu computador ou na sua rede local:
 
-- **Zoom:** M³ controls the Zoom app on your computer. It doesn't send anything to Zoom's servers itself.
-- **OBS Studio:** M³ connects to OBS Studio on your computer or local network.
-- **The timer remote:** M³ runs a small web server on your local network, so another device can show the meeting timer.
+- **Zoom:** o M³ controla a aplicação Zoom no seu computador. O próprio M³ não envia nada para os servidores do Zoom.
+- **OBS Studio:** o M³ liga-se ao OBS Studio no seu computador ou na sua rede local.
+- **O temporizador remoto:** o M³ executa um pequeno servidor web na sua rede local, para que outro dispositivo possa mostrar o temporizador da reunião.
 
-When you display the official website of Jehovah's Witnesses in M³'s website window, it works as it does in a web browser.
+Quando mostra o site oficial das Testemunhas de Jeová na janela do site do M³, este funciona como num navegador de Internet.
 
-## Stores {#stores}
+## Lojas de aplicações {#stores}
 
-If you install M³ from the Microsoft Store or the Snap Store, that store handles its installation and updates, under its own privacy policy. M³ itself works the same way in every version.
+Se instalar o M³ a partir da Microsoft Store ou da Snap Store, essa loja trata da instalação e das atualizações do M³, de acordo com a sua própria política de privacidade. O próprio M³ funciona da mesma forma em todas as versões.
 
-## Changes to this policy {#changes}
+## Alterações a esta política {#changes}
 
-If M³ starts handling data differently, this page will be updated, with a new date at the top. Its history is on [GitHub](https://github.com/sircharlo/meeting-media-manager/commits/master/docs/src/en/privacy.md).
+Se o M³ passar a tratar os dados de outra forma, esta página será atualizada, com uma nova data no topo. O histórico desta página está no [GitHub](https://github.com/sircharlo/meeting-media-manager/commits/master/docs/src/en/privacy.md).
 
-## Questions {#questions}
+## Perguntas {#questions}
 
-If you have a question about this policy or about your data, [open an issue on GitHub](https://github.com/sircharlo/meeting-media-manager/issues).
+Se tiver alguma pergunta sobre esta política ou sobre os seus dados, [abra um issue no GitHub](https://github.com/sircharlo/meeting-media-manager/issues).
