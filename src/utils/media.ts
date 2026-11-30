@@ -397,13 +397,14 @@ export const getVisibleMeetingItems = (
  * - strtok3 (every tokenizer) throws "End-Of-Stream" when it runs out of
  *   bytes mid-read.
  * - Since music-metadata 11.16.0, parsers check declared sizes against the
- *   file size up front, so a cut-short MP4/M4A fails with "Atom size exceeds
- *   remaining bytes: N > M" and a cut-short MP3 with "ID3v2 tag size N
- *   exceeds remaining file size M" instead.
+ *   file size up front, so a cut-short MP3 fails with "ID3v2 tag size N
+ *   exceeds remaining file size M" instead, and a cut-short MP4/M4A with
+ *   "Atom 'mdat' at offset N exceeds remaining bytes: N > M" (13.0.0 added
+ *   the atom's name and offset to what was "Atom size exceeds ...").
  */
 const TRUNCATED_MEDIA_ERROR_PATTERNS = [
   /^End-Of-Stream$/,
-  /^Atom size exceeds remaining bytes: \d+ > \d+$/,
+  /^Atom '[^']*' at offset \d+ exceeds remaining bytes: \d+ > \d+$/,
   /exceeds remaining file size/,
 ];
 
@@ -737,11 +738,13 @@ export const getMetadataFromMediaPath = async (
   mediaPath: string,
 ): Promise<IAudioMetadata> => {
   const defaultMetadata: IAudioMetadata = {
+    // music-metadata 13 made every common tag optional and added these two
+    // helpers, which nothing here calls (and which, being non-enumerable on
+    // a real parse result, don't survive the contextBridge crossing anyway).
     common: {
-      disk: { no: null, of: null },
-      movementIndex: { no: null, of: null },
+      getArtist: () => undefined,
+      getArtists: () => undefined,
       title: '',
-      track: { no: null, of: null },
     },
     format: {
       duration: 0,
