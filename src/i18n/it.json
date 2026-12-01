@@ -880,6 +880,7 @@
   "remote-view-pair-title": "Collega un dispositivo",
   "remote-view-pair-unavailable": "La vista remota non è disponibile al momento. Controlla che questo computer sia connesso a una rete e verifica la porta nelle impostazioni.",
   "remote-view-pair-waiting": "In attesa di un dispositivo…",
+  "remote-view-pair-waiting-another": "Pronto ad associare un altro dispositivo…",
   "remote-view-popup-settings": "Impostazioni della vista remota",
   "remote-view-popup-title": "Vista remota",
   "remote-view-port-in-use": "Impossibile avviare la vista remota: un altro programma usa già la sua porta. Scegli un'altra porta nelle impostazioni.",

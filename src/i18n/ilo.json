@@ -880,6 +880,7 @@
   "remote-view-pair-title": "Ikonekta ti device",
   "remote-view-pair-unavailable": "Saan a magun-od ti remote view ita. Kitaem no nakakonekta daytoy a kompiuter iti network, ken ti port iti Dagiti Setting.",
   "remote-view-pair-waiting": "Agur-uray iti device…",
+  "remote-view-pair-waiting-another": "Nakasagana a mang-pair iti sabali a device…",
   "remote-view-popup-settings": "Dagiti setting ti remote view",
   "remote-view-popup-title": "Remote view",
   "remote-view-port-in-use": "Saan a nakarugi ti remote view: us-usaren ti sabali a programa ti port-na. Agpili iti sabali a port iti Dagiti Setting.",

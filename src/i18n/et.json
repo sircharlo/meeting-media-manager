@@ -880,6 +880,7 @@
   "remote-view-pair-title": "Ühenda seade",
   "remote-view-pair-unavailable": "Kaugkuva pole praegu saadaval. Kontrolli, et see arvuti oleks võrguga ühendatud, ja vaata seadetes porti.",
   "remote-view-pair-waiting": "Seadme ootamine…",
+  "remote-view-pair-waiting-another": "Valmis siduma veel üht seadet…",
   "remote-view-popup-settings": "Kaugkuva seaded",
   "remote-view-popup-title": "Kaugkuva",
   "remote-view-port-in-use": "Kaugkuva ei saanud käivituda: mõni teine programm juba kasutab selle porti. Vali seadetes teine port.",
