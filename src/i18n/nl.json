@@ -880,6 +880,7 @@
   "remote-view-pair-title": "Een apparaat verbinden",
   "remote-view-pair-unavailable": "De weergave op afstand is nu niet beschikbaar. Controleer of deze computer met een netwerk verbonden is, en de poort in de instellingen.",
   "remote-view-pair-waiting": "Wachten op een apparaat…",
+  "remote-view-pair-waiting-another": "Klaar om nog een apparaat te koppelen…",
   "remote-view-popup-settings": "Instellingen voor weergave op afstand",
   "remote-view-popup-title": "Weergave op afstand",
   "remote-view-port-in-use": "De weergave op afstand kon niet starten: een ander programma gebruikt de poort al. Kies een andere poort in de instellingen.",
