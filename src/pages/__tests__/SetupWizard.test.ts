@@ -1,9 +1,11 @@
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils';
 import { installQuasarPlugin } from 'app/test/vitest/helpers/install-quasar-plugin';
 import { installPinia } from 'app/test/vitest/mocks/pinia';
+import PageView from 'components/ui/PageView.vue';
 import { Platform } from 'quasar';
 import { defaultSettings } from 'src/constants/settings';
 import { wasSetUpThisSession } from 'src/helpers/feature-nudges';
+import { setupWizardLocation } from 'src/helpers/setup-wizard';
 import { useAttentionStore } from 'stores/attention';
 import { useCongregationSettingsStore } from 'stores/congregation-settings';
 import { useCurrentStateStore } from 'stores/current-state';
@@ -466,5 +468,123 @@ describe('SetupWizard, unfinished setup', () => {
     await click('Media playback');
 
     expect(router.currentRoute.value.path).toBe('/media-calendar');
+  });
+});
+
+// The profile picker opens the wizard for another profile (one it has just
+// created, or one whose setup is unfinished) while a wizard is open.
+describe('SetupWizard, another profile to set up', () => {
+  const FINAL_STEP = 300;
+  const NEXT_ID = 'next-cong';
+  let router: Router;
+
+  // As in the main layout, whose page view gives each profile its wizard.
+  const mountInPageView = async () => {
+    setPlatform(true);
+    removedCaches.length = 0;
+    useCongregationSettingsStore().congregations = {
+      [CONGREGATION_ID]: { ...defaultSettings },
+      [NEXT_ID]: { ...defaultSettings },
+    };
+    useCongregationSettingsStore().setupUnfinished = { [NEXT_ID]: true };
+    const currentState = useCurrentStateStore();
+    currentState.currentCongregation = CONGREGATION_ID;
+    currentState.congregationSwitcherOpen = false;
+    router = createRouter({
+      history: createMemoryHistory(),
+      routes: [{ component: SetupWizard, path: '/setup-wizard' }],
+    });
+    await router.push(setupWizardLocation(CONGREGATION_ID));
+    wrapper = mount(PageView, {
+      attachTo: document.body,
+      global: { plugins: [router] },
+    });
+    await flushPromises();
+  };
+
+  const wizard = () => {
+    const found = wrapper?.findComponent(SetupWizard);
+    if (!found?.exists()) throw new Error('The wizard is not mounted');
+    return found.vm as unknown as { step: number };
+  };
+  // Which wizard instance is open (each findComponent wraps it anew).
+  const wizardId = () => wrapper?.findComponent(SetupWizard).vm.$.uid;
+
+  const goToWizardStep = async (step: number) => {
+    wizard().step = step;
+    await nextTick();
+    await flushPromises();
+  };
+
+  // What the picker does: switch to the profile, then open its wizard.
+  const pickProfileToSetUp = async (id: string) => {
+    const currentState = useCurrentStateStore();
+    currentState.congregationSwitcherOpen = true;
+    currentState.currentCongregation = id;
+    const navigation = router.push(setupWizardLocation(id));
+    await flushPromises();
+    return { navigation };
+  };
+
+  const hasProfile = (id: string) =>
+    id in useCongregationSettingsStore().congregations;
+  const askedToLeave = () => text().includes('Are you sure you want to leave?');
+
+  it('starts a new wizard for it once the user leaves this setup', async () => {
+    await mountInPageView();
+    await goToWizardStep(ZOOM_STEP);
+    const firstWizard = wizardId();
+
+    const { navigation } = await pickProfileToSetUp(NEXT_ID);
+    expect(askedToLeave()).toBe(true);
+    expect(useCurrentStateStore().congregationSwitcherOpen).toBe(false);
+
+    await click('Confirm');
+    await navigation;
+    await flushPromises();
+
+    expect(hasProfile(CONGREGATION_ID)).toBe(false);
+    expect(removedCaches).toEqual([CONGREGATION_ID]);
+    expect(useCurrentStateStore().currentCongregation).toBe(NEXT_ID);
+    expect(router.currentRoute.value.query.profile).toBe(NEXT_ID);
+    // A new wizard, from its first step, for the profile picked.
+    expect(wizardId()).not.toBe(firstWizard);
+    expect(wizard().step).toBe(1);
+    expect(useCongregationSettingsStore().setupUnfinished[NEXT_ID]).toBe(true);
+    expect(useAttentionStore().isClaimed('setup-wizard')).toBe(true);
+  });
+
+  it('stays on this setup when the user goes on with it', async () => {
+    await mountInPageView();
+    await goToWizardStep(ZOOM_STEP);
+    const firstWizard = wizardId();
+
+    const { navigation } = await pickProfileToSetUp(NEXT_ID);
+    await click('Cancel');
+    await navigation;
+    await flushPromises();
+
+    expect(hasProfile(CONGREGATION_ID)).toBe(true);
+    expect(hasProfile(NEXT_ID)).toBe(true);
+    expect(removedCaches).toEqual([]);
+    expect(useCurrentStateStore().currentCongregation).toBe(CONGREGATION_ID);
+    expect(router.currentRoute.value.query.profile).toBe(CONGREGATION_ID);
+    expect(wizardId()).toBe(firstWizard);
+    expect(wizard().step).toBe(ZOOM_STEP);
+  });
+
+  it("doesn't ask once this setup is over", async () => {
+    await mountInPageView();
+    await goToWizardStep(FINAL_STEP);
+    const firstWizard = wizardId();
+
+    const { navigation } = await pickProfileToSetUp(NEXT_ID);
+    await navigation;
+    await flushPromises();
+
+    expect(askedToLeave()).toBe(false);
+    expect(hasProfile(CONGREGATION_ID)).toBe(true);
+    expect(wizardId()).not.toBe(firstWizard);
+    expect(wizard().step).toBe(1);
   });
 });

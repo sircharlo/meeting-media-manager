@@ -296,6 +296,7 @@ import {
   checkLowDiskSpaceAndNotify,
   createTemporaryNotification,
 } from 'src/helpers/notifications';
+import { setupWizardLocation } from 'src/helpers/setup-wizard';
 import { exportProfileSettingsToFile } from 'src/utils/profile-settings';
 import { useAppSettingsStore } from 'stores/app-settings';
 import { useCongregationSettingsStore } from 'stores/congregation-settings';
@@ -303,7 +304,11 @@ import { useCurrentStateStore } from 'stores/current-state';
 import { useJwStore } from 'stores/jw';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useRouter } from 'vue-router';
+import {
+  isNavigationFailure,
+  NavigationFailureType,
+  useRouter,
+} from 'vue-router';
 
 const { getDateLocale } = useLocale();
 const { t } = useI18n({ useScope: 'global' });
@@ -465,7 +470,19 @@ async function chooseCongregation(
         initialLoad ||
         congregationSettings.setupUnfinished[String(congregation)]
       ) {
-        await router.push('/setup-wizard');
+        // A wizard already open for another profile asks first whether to
+        // leave that profile's setup (see SetupWizard.vue).
+        const failure = await router.push(
+          setupWizardLocation(String(congregation)),
+        );
+        // Kept on that setup, the user won't set up the profile just
+        // created for it.
+        if (
+          initialLoad &&
+          isNavigationFailure(failure, NavigationFailureType.aborted)
+        ) {
+          await removeCongregation(congregation);
+        }
       } else if (invalidSettingsConfigured) {
         await router.push('/settings');
       } else {

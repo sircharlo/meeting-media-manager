@@ -21,6 +21,16 @@ vi.mock('src/helpers/notifications', async (importOriginal) => ({
   checkLowDiskSpaceAndNotify: vi.fn(),
 }));
 
+// The profiles whose cached files were removed.
+const removedCaches = vi.hoisted(() => [] as string[]);
+
+vi.mock('src/helpers/cleanup', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  removeCongregationCache: async (congId: string) => {
+    removedCaches.push(congId);
+  },
+}));
+
 installQuasarPlugin();
 installPinia({ stubActions: false });
 
@@ -49,6 +59,7 @@ const launch = async (
   congregations: Record<string, typeof defaultSettings>,
   setupUnfinished: Record<string, boolean> = {},
 ) => {
+  removedCaches.length = 0;
   const congregationSettings = useCongregationSettingsStore();
   congregationSettings.congregations = { ...congregations };
   congregationSettings.setupUnfinished = { ...setupUnfinished };
@@ -95,6 +106,8 @@ describe('DialogCongregationSwitcher, opening the only profile', () => {
 
     expect(useCurrentStateStore().currentCongregation).toBe(CONGREGATION_ID);
     expect(router.currentRoute.value.path).toBe('/setup-wizard');
+    // Its own wizard, not one already open for another profile.
+    expect(router.currentRoute.value.query.profile).toBe(CONGREGATION_ID);
   });
 
   it('resumes it even once every required setting is filled in', async () => {
@@ -128,5 +141,35 @@ describe('DialogCongregationSwitcher, without any profile', () => {
     expect(ids).toHaveLength(1);
     expect(setupUnfinished[ids[0] ?? '']).toBe(true);
     expect(router.currentRoute.value.path).toBe('/setup-wizard');
+    expect(router.currentRoute.value.query.profile).toBe(ids[0]);
+  });
+});
+
+describe('DialogCongregationSwitcher, a new profile during a setup', () => {
+  it('removes it when the user goes on with the setup already open', async () => {
+    const router = await launch(
+      { [CONGREGATION_ID]: { ...defaultSettings } },
+      { [CONGREGATION_ID]: true },
+    );
+    // What the open wizard does when the user goes on with its setup (see
+    // SetupWizard.vue): back to its profile, and no navigation.
+    router.beforeEach(async () => {
+      await useCurrentStateStore().setCongregation(CONGREGATION_ID);
+      return false;
+    });
+
+    useCurrentStateStore().openCongregationSwitcher();
+    await flushPromises();
+    document.querySelector<HTMLButtonElement>('.congregation-new')?.click();
+    await flushPromises();
+
+    expect(Object.keys(useCongregationSettingsStore().congregations)).toEqual([
+      CONGREGATION_ID,
+    ]);
+    expect(removedCaches).toHaveLength(1);
+    expect(removedCaches).not.toContain(CONGREGATION_ID);
+    expect(useCurrentStateStore().currentCongregation).toBe(CONGREGATION_ID);
+    expect(router.currentRoute.value.query.profile).toBe(CONGREGATION_ID);
+    expect(useCurrentStateStore().congregationSwitcherOpen).toBe(false);
   });
 });
