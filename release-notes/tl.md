@@ -4,7 +4,7 @@
 
 Para makita ang buong listahan ng mga pagbabago sa pagitan ng mga bersiyon, tingnan ang CHANGELOG.md file namin sa GitHub.
 
-## UPCOMING VERSION
+## SUSUNOD NA BERSYON
 
 ### ✨ Mga Bagong Feature
 
