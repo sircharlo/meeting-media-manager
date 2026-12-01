@@ -1,9 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import {
+  getCaptureFrameRate,
   getCaptureSizeBounds,
   getContainFitRect,
   getFileNameMaskFromPubMediaId,
+  getFrameRateFromFrameSteps,
   isAudio,
   isExpectedMediaAccessError,
   isGpuDecodeError,
@@ -15,6 +17,7 @@ import {
   isPdf,
   isSvg,
   isVideo,
+  watchVideoFrameRate,
 } from '../media';
 
 // Mock electron API
@@ -357,6 +360,114 @@ describe('Media Utilities', () => {
           sizeFollowingViolations(getCaptureSizeBounds(width, height)),
         ).toEqual([]);
       }
+    });
+  });
+
+  describe('getCaptureFrameRate', () => {
+    it.each([
+      // Half, so every other frame gets through, evenly.
+      [24000 / 1001, 12],
+      [24, 12],
+      [30000 / 1001, 15],
+      [30, 15],
+      [50, 25],
+      // Rounded up: a cap a hair under half would skip an extra frame.
+      [25, 13],
+      // Measured a hair over a whole number: not rounded up to the next one.
+      [30.0001, 15],
+      // At most 30.
+      [60000 / 1001, 30],
+      [120, 30],
+      // Under 16 fps, every frame: half would look like a slideshow.
+      [16, 8],
+      [15, 15],
+      [10, 10],
+      [0.5, 1],
+    ])('caps a %f fps video at %i', (videoFrameRate, cap) => {
+      expect(getCaptureFrameRate(videoFrameRate)).toBe(cap);
+    });
+
+    it.each([undefined, 0, Number.NaN, Number.POSITIVE_INFINITY])(
+      'uses 12 when the frame rate is %s',
+      (videoFrameRate) => {
+        expect(getCaptureFrameRate(videoFrameRate)).toBe(12);
+      },
+    );
+  });
+
+  describe('getFrameRateFromFrameSteps', () => {
+    it('is one over the median step, so a seek or a stray long step does not skew it', () => {
+      const frame = 1001 / 30000;
+      expect(
+        getFrameRateFromFrameSteps([frame, frame, 3 * frame, frame, 12, -40]),
+      ).toBeCloseTo(30000 / 1001, 6);
+    });
+
+    it('is 0 without a usable step', () => {
+      expect(getFrameRateFromFrameSteps([])).toBe(0);
+      expect(getFrameRateFromFrameSteps([0, -1, 5])).toBe(0);
+    });
+  });
+
+  describe('watchVideoFrameRate', () => {
+    // A video whose requestVideoFrameCallback presents the frames it's given.
+    const fakeVideo = () => {
+      let pending: undefined | VideoFrameRequestCallback;
+      const video = {
+        cancelVideoFrameCallback: vi.fn(() => {
+          pending = undefined;
+        }),
+        requestVideoFrameCallback: vi.fn((callback) => {
+          pending = callback;
+          return 1;
+        }),
+      };
+      const present = (mediaTime: number, presentedFrames: number) => {
+        const callback = pending;
+        pending = undefined;
+        callback?.(0, {
+          mediaTime,
+          presentedFrames,
+        } as VideoFrameCallbackMetadata);
+      };
+      return { present, video: video as unknown as HTMLVideoElement };
+    };
+
+    it('reports the frame rate once, from consecutive frames only', () => {
+      const { present, video } = fakeVideo();
+      const onFrameRate = vi.fn();
+      watchVideoFrameRate(video, onFrameRate);
+
+      const frame = 1001 / 24000;
+      let presented = 0;
+      for (let n = 0; n < 40; n++) {
+        // A dropped frame in between: its double step doesn't count.
+        if (n === 5) presented++;
+        present(n * frame, ++presented);
+      }
+
+      expect(onFrameRate).toHaveBeenCalledTimes(1);
+      expect(onFrameRate.mock.calls[0]?.[0]).toBeCloseTo(24000 / 1001, 6);
+    });
+
+    it('stops when asked, and reports nothing for a video that never plays', () => {
+      const { present, video } = fakeVideo();
+      const onFrameRate = vi.fn();
+      const stop = watchVideoFrameRate(video, onFrameRate);
+
+      present(0, 1);
+      stop();
+      present(1 / 30, 2);
+
+      expect(video.cancelVideoFrameCallback).toHaveBeenCalledTimes(1);
+      expect(onFrameRate).not.toHaveBeenCalled();
+    });
+
+    it('does nothing where requestVideoFrameCallback is missing', () => {
+      const onFrameRate = vi.fn();
+      const stop = watchVideoFrameRate({} as HTMLVideoElement, onFrameRate);
+      expect(() => stop()).not.toThrow();
+      expect(onFrameRate).not.toHaveBeenCalled();
     });
   });
 

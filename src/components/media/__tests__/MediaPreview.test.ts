@@ -1,3 +1,5 @@
+import type * as VueUse from '@vueuse/core';
+
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils';
 import { installQuasarPlugin } from 'app/test/vitest/helpers/install-quasar-plugin';
 import { installPinia } from 'app/test/vitest/mocks/pinia';
@@ -6,11 +8,27 @@ import { type CaptureSizeBounds, getCaptureSizeBounds } from 'src/utils/media';
 import { useCongregationSettingsStore } from 'stores/congregation-settings';
 import { useCurrentStateStore } from 'stores/current-state';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { nextTick } from 'vue';
+import { nextTick, ref, type Ref } from 'vue';
 
 import MediaPreview from '../MediaPreview.vue';
 
 vi.mock('src/helpers/error-catcher', () => ({ errorCatcher: vi.fn() }));
+
+// The media window reports to the preview over BroadcastChannels: feed them
+// directly instead.
+const channels = new Map<string, Ref<unknown>>();
+const channel = (name: string) => {
+  if (!channels.has(name)) channels.set(name, ref());
+  return channels.get(name) as Ref<unknown>;
+};
+
+vi.mock('@vueuse/core', async (importOriginal) => ({
+  ...(await importOriginal<typeof VueUse>()),
+  useBroadcastChannel: ({ name }: { name: string }) => ({
+    data: channel(name),
+    post: vi.fn(),
+  }),
+}));
 
 installQuasarPlugin();
 installPinia();
@@ -31,6 +49,7 @@ const mountPreview = () => {
 };
 afterEach(() => {
   while (mounted.length) mounted.pop()?.unmount();
+  for (const data of channels.values()) data.value = undefined;
 });
 
 const seedStores = () => {
@@ -372,7 +391,7 @@ describe('MediaPreview capture mode (dev toggle)', () => {
     expect(wrapper.get('.media-preview-mode-toggle').text()).toBe('video');
   });
 
-  it('shows the captured stream as it is, sized for the collapsed preview at up to 15 frames a second', async () => {
+  it('shows the captured stream as it is, sized for the collapsed preview at up to 12 frames a second until the media window has measured the video', async () => {
     localStorage.setItem('mediaPreviewRenderMode', 'video');
     const { getUserMedia, stream } = mockCaptureSuccess();
     seedStores();
@@ -382,7 +401,7 @@ describe('MediaPreview capture mode (dev toggle)', () => {
     expect(getMandatory(getUserMedia)).toMatchObject({
       chromeMediaSource: 'tab',
       chromeMediaSourceId: 'media-window-source-1',
-      maxFrameRate: 15,
+      maxFrameRate: 12,
       // The bounds also keep Chromium off its tab-capture default of a
       // fixed frame sized from the largest dimensions across all displays,
       // which letterboxes the media window with black bars baked into every
@@ -420,13 +439,63 @@ describe('MediaPreview capture mode (dev toggle)', () => {
     expect(getUserMedia).toHaveBeenCalledTimes(2);
     expect(getMandatory(getUserMedia)).toMatchObject({
       ...getZoomedInBounds(),
-      maxFrameRate: 15,
+      maxFrameRate: 12,
     });
 
     await wrapper.get('.media-preview').trigger('click');
     await flushPromises();
     expect(getUserMedia).toHaveBeenCalledTimes(3);
     expect(getMandatory(getUserMedia)).toEqual(collapsed);
+  });
+
+  it('captures at half the frame rate the media window measured, once it has', async () => {
+    localStorage.setItem('mediaPreviewRenderMode', 'video');
+    const { getUserMedia } = mockCaptureSuccess();
+    seedStores();
+
+    await startCapture();
+    expect(getUserMedia).toHaveBeenCalledTimes(1);
+
+    // A 24 fps video is already captured at 12: nothing to redo.
+    channel('media-frame-rate').value = {
+      frameRate: 24000 / 1001,
+      url: VIDEO_URL,
+    };
+    await flushPromises();
+    expect(getUserMedia).toHaveBeenCalledTimes(1);
+
+    // A late report for another video changes nothing either.
+    channel('media-frame-rate').value = {
+      frameRate: 30000 / 1001,
+      url: 'file:///tmp/previous-video.mp4',
+    };
+    await flushPromises();
+    expect(getUserMedia).toHaveBeenCalledTimes(1);
+
+    // A 30 fps video: every other frame is 15 a second.
+    channel('media-frame-rate').value = {
+      frameRate: 30000 / 1001,
+      url: VIDEO_URL,
+    };
+    await flushPromises();
+    expect(getUserMedia).toHaveBeenCalledTimes(2);
+    expect(getMandatory(getUserMedia)?.maxFrameRate).toBe(15);
+  });
+
+  it('follows the playback rate: a 24 fps video at double speed is captured at 24', async () => {
+    localStorage.setItem('mediaPreviewRenderMode', 'video');
+    const { getUserMedia } = mockCaptureSuccess();
+    seedStores();
+    useCurrentStateStore().mediaPlaying.playbackRate = 2;
+    channel('media-frame-rate').value = {
+      frameRate: 24000 / 1001,
+      url: VIDEO_URL,
+    };
+
+    await startCapture();
+
+    expect(getUserMedia).toHaveBeenCalledTimes(1);
+    expect(getMandatory(getUserMedia)?.maxFrameRate).toBe(24);
   });
 
   it('stops the running capture before asking for another, one request at a time', async () => {
@@ -698,7 +767,7 @@ describe('MediaPreview capture mode (dev toggle)', () => {
       expect(getUserMedia).toHaveBeenCalledTimes(3);
       expect(getMandatory(getUserMedia)).toMatchObject({
         ...getZoomedInBounds(original.width * 2, original.height * 2),
-        maxFrameRate: 15,
+        maxFrameRate: 12,
       });
     } finally {
       setViewport(original.width, original.height);
