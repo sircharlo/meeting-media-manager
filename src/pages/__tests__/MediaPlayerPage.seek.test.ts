@@ -100,6 +100,22 @@ describe('MediaPlayerPage seeking', () => {
     expect(clip().currentTime).toBe(10);
   });
 
+  // A drag on the time bar sends one seek per move, each its own message.
+  it('applies only the latest of a burst of seeks, and sends that back', async () => {
+    const { nextTick } = await import('vue');
+    await mountPlaying();
+    posted.delete('current-time');
+
+    for (const position of [40, 30, 20, 10, 0]) {
+      channel('seek-to').value = { position, requestedAt: position };
+      await nextTick();
+    }
+    await vi.advanceTimersByTimeAsync(1);
+
+    expect(clip().currentTime).toBe(0);
+    expect(posted.get('current-time')).toEqual([0]);
+  });
+
   // The main window's time bar shows the position the media window sends
   // back: at once after a seek, not with the next report up to 300 ms later.
   it('sends the new position back as soon as it seeks', async () => {

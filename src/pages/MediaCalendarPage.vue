@@ -313,7 +313,7 @@ import {
   getTempPath,
   isFileUrl,
 } from 'src/utils/fs';
-import { sleep } from 'src/utils/general';
+import { latestOnly, sleep } from 'src/utils/general';
 import {
   getMetadataFromMediaPath,
   getVisibleMeetingItems,
@@ -680,6 +680,17 @@ const { data: lastEndTimestamp } = useBroadcastChannel<
 const { data: currentTimeData } = useBroadcastChannel<number, number>({
   name: 'current-time',
 });
+
+// The latest position only (see latestOnly): while the time bar is dragged,
+// the media window sends one per move, faster than this window can redraw
+// what follows the position (the bar, the preview), which then replayed the
+// drag in slow motion.
+const applyReportedPosition = latestOnly(
+  (position: typeof currentTimeData.value) => {
+    mediaPlaying.value.currentPosition = position;
+    mediaPlaying.value.currentPositionUpdatedAt = Date.now();
+  },
+);
 
 const { data: durationData } = useBroadcastChannel<number, number>({
   name: 'media-duration',
@@ -3216,10 +3227,7 @@ watch(
 watch(
   () => currentTimeData.value,
   (newCurrentTime) => {
-    void nextTick(() => {
-      mediaPlaying.value.currentPosition = newCurrentTime;
-      mediaPlaying.value.currentPositionUpdatedAt = Date.now();
-    });
+    applyReportedPosition(newCurrentTime);
 
     // Confirm playback only once the media window's reported position has
     // actually advanced since this play request started - the first report

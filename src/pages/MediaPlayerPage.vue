@@ -205,7 +205,7 @@ import {
 } from 'src/helpers/media-window-zoom-pan';
 import { createTemporaryNotification } from 'src/helpers/notifications';
 import { log } from 'src/shared/vanilla';
-import { sleep } from 'src/utils/general';
+import { latestOnly, sleep } from 'src/utils/general';
 import { mmmIconMapFn } from 'src/utils/icon-map';
 import {
   isAudio,
@@ -1419,14 +1419,18 @@ const startWebsiteMirrorStream = async () => {
 };
 
 // Every request moves the media, the start (0) and a place sought before
-// included: each one is a new message (see SeekRequest). The new position
-// goes back at once, not with the next throttled report (up to 300 ms
-// later), so the main window's time bar and time follow the thumb.
-watch(seekToData, (request) => {
+// included: each one is a new message (see SeekRequest). Only the latest of
+// a burst is applied (a drag on the time bar sends one per move), and its
+// position goes back at once, not with the next throttled report (up to
+// 300 ms later), so the main window's time bar and time follow the thumb.
+const seekToLatest = latestOnly((position: number) => {
   const element = currentMediaElement.value;
-  if (!request || !element) return;
-  element.currentTime = request.position;
+  if (!element) return;
+  element.currentTime = position;
   postCurrentTime(element.currentTime);
+});
+watch(seekToData, (request) => {
+  if (request) seekToLatest(request.position);
 });
 
 whenever(

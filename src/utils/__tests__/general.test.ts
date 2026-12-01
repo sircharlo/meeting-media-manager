@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { uuid } from '../../shared/vanilla';
 import {
@@ -10,6 +10,7 @@ import {
   isUUID,
   isVersionWithinBounds,
   kebabToCamelCase,
+  latestOnly,
   pad,
   parseJsonSafe,
   parseVersion,
@@ -193,5 +194,28 @@ describe('decodeEntities', () => {
     [undefined, ''],
   ])('decodes entities and strips tags for %#', (input, expected) => {
     expect(decodeEntities(input)).toBe(expected);
+  });
+});
+
+describe('latestOnly', () => {
+  it('handles a burst of values once, with the latest', async () => {
+    vi.useFakeTimers();
+    try {
+      const apply = vi.fn();
+      const push = latestOnly(apply);
+
+      // A drag on the time bar: one position per move.
+      [40, 30, 20, 10, 0].forEach(push);
+      expect(apply).not.toHaveBeenCalled();
+      await vi.advanceTimersByTimeAsync(0);
+      expect(apply.mock.calls).toEqual([[0]]);
+
+      // The next one, on its own, is handled too.
+      push(12);
+      await vi.advanceTimersByTimeAsync(0);
+      expect(apply.mock.calls).toEqual([[0], [12]]);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
