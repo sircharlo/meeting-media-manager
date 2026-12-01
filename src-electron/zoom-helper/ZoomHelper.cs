@@ -503,6 +503,7 @@ namespace M3.ZoomHelper
         const string HotkeyVideo = "Alt+V";
         const string HotkeyMuteAll = "Alt+M";
         const string HotkeyParticipants = "Alt+U";
+        const string HotkeyShare = "Alt+S";
         // Zoom's default for its plain Raise hand/Lower hand button, which it
         // shows instead of the Reactions button on accounts without reactions.
         const string HotkeyRaiseHand = "Alt+Y";
@@ -3185,18 +3186,46 @@ namespace M3.ZoomHelper
             return new Dictionary<string, object> { { "entries", entries }, { "moreEntries", moreEntries } };
         }
 
+        /// <summary>The toolbar's Share button, before its name is learned: the
+        /// one whose name has Zoom's Share shortcut, which Zoom adds in every
+        /// language ("Partager, Alt+S", "Поделиться, Alt+S"). -1 if none has
+        /// it (the user moved it, or a narrow toolbar keeps Share in "More",
+        /// whose entries don't show shortcuts).</summary>
+        public static int FindShareButton(IList<string> names)
+        {
+            for (var i = 0; i < names.Count; i++)
+                if (HasHotkey(names[i], HotkeyShare)) return i;
+            return -1;
+        }
+
         /// <summary>Opens the share picker: "open" if one already was, else how
-        /// Share was pressed ("toolbar", "more" or "shortcut").</summary>
+        /// Share was pressed ("toolbar", "toolbar-shortcut", "more", or
+        /// "shortcut", typed, with "-not-in-front" if Zoom wasn't in front to
+        /// get it).</summary>
         static string OpenSharePicker(El window, string shareTitle)
         {
             if (TopWindows(SharePickerClass, true).Count > 0) return "open";
             var wanted = FirstSegment(shareTitle);
             if (wanted.Length == 0)
             {
-                // Nothing captured: try Zoom's default share shortcut, Alt+S.
+                // Nothing captured: the button with Zoom's Share shortcut,
+                // pressed, which needs no focus. Typing the shortcut does, and
+                // Windows can keep Zoom from coming to the front: the keys then
+                // go to another window (MMM-V2-3NC: typed twice, and Zoom
+                // opened nothing).
+                var buttons = ToolbarButtons(window);
+                var names = new List<string>();
+                foreach (var button in buttons) names.Add(button.Name);
+                var share = FindShareButton(names);
+                if (share >= 0)
+                {
+                    Press(buttons[share]);
+                    return "toolbar-shortcut";
+                }
                 Focus(window);
+                var inFront = Native.GetForegroundWindow() == window.Raw.CurrentNativeWindowHandle;
                 AltKey('S');
-                return "shortcut";
+                return inFront ? "shortcut" : "shortcut-not-in-front";
             }
             foreach (var button in ToolbarButtons(window))
             {

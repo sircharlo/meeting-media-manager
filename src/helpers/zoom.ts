@@ -1879,8 +1879,9 @@ export const joinZoomAudioForSetup = async (): Promise<
 };
 
 /**
- * Checks that Zoom's share picker opens through the given Share entry (or
- * Zoom's default shortcut, if none) and offers M³'s media window, without
+ * Checks that Zoom's share picker opens through the given Share entry (or, if
+ * none, the toolbar button with Zoom's default Share shortcut, or that
+ * shortcut, typed) and offers M³'s media window, without
  * sharing anything. When the picker doesn't open, also says how Share was
  * pressed, what Zoom showed instead and which of its windows the press left
  * open (MMM-V2-3NC: the report only said the picker never came).
