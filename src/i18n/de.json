@@ -880,6 +880,7 @@
   "remote-view-pair-title": "Gerät verbinden",
   "remote-view-pair-unavailable": "Die Fernanzeige ist gerade nicht verfügbar. Prüfen Sie, ob dieser Computer mit einem Netzwerk verbunden ist, und den Port in den Einstellungen.",
   "remote-view-pair-waiting": "Warten auf ein Gerät…",
+  "remote-view-pair-waiting-another": "Bereit, ein weiteres Gerät zu koppeln…",
   "remote-view-popup-settings": "Einstellungen der Fernanzeige",
   "remote-view-popup-title": "Fernanzeige",
   "remote-view-port-in-use": "Die Fernanzeige konnte nicht gestartet werden: Ein anderes Programm verwendet bereits ihren Port. Wählen Sie in den Einstellungen einen anderen Port.",
