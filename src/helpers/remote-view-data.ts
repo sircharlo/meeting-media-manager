@@ -131,13 +131,14 @@ const REMOTE_VIEW_JUMP_S = 1;
 const REMOTE_VIEW_SYNC_MS = 5000;
 
 // What the page draws, less a playing video's position: the page carries
-// that on by itself.
+// that on by itself. A paused one's is what it shows, so any seek while
+// paused is sent, however small.
 const remoteViewKey = (data: RemoteViewData) =>
   JSON.stringify({
     ...data,
     media: data.media && {
       ...data.media,
-      position: undefined,
+      position: data.media.paused ? data.media.position : undefined,
       positionAt: undefined,
     },
   });

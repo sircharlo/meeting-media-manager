@@ -105,6 +105,7 @@ import type {
 
 import {
   useBroadcastChannel,
+  useDebounceFn,
   useEventListener,
   useIntervalFn,
   useThrottleFn,
@@ -1372,6 +1373,13 @@ const pushRemoteViewMedia = () => {
   }
 };
 const pushRemoteViewMediaView = useThrottleFn(pushRemoteViewMedia, 500, true);
+// The position alone waits until it settles: dragging the time bar moves
+// it many times a second, and the page only needs where it ends up. While a
+// video plays, it still goes every half second at most (the gate then sends
+// it every 5 seconds, or at once after a seek).
+const pushRemoteViewPosition = useDebounceFn(pushRemoteViewMedia, 200, {
+  maxWait: 500,
+});
 
 onMounted(() => {
   void cleanTempPathOnStartup();
@@ -2057,7 +2065,8 @@ watchImmediate(
 );
 
 // The remote view plays the media window's pictures and videos itself, in
-// step with it (see pushRemoteViewMedia).
+// step with it (see pushRemoteViewMedia): told at once what plays and how,
+// and where it is once that settles (see pushRemoteViewPosition).
 watch(
   () => [
     mediaPlaying.value.url,
@@ -2067,9 +2076,14 @@ watch(
     mediaPlaying.value.uniqueId,
     mediaPlaying.value.playToken,
     mediaPlaying.value.playbackConfirmedToken,
-    mediaPlaying.value.currentPosition,
   ],
   pushRemoteViewMedia,
+);
+watch(
+  () => mediaPlaying.value.currentPosition,
+  () => {
+    void pushRemoteViewPosition();
+  },
 );
 watch(
   () => [

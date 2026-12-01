@@ -45,6 +45,28 @@ export const sleep = (ms: number) =>
   });
 
 /**
+ * Wraps `apply` so that a burst of values costs one call, with the latest:
+ * it runs once what's already queued has been handled. For a window that
+ * gets values faster than it can act on each, as the media's position while
+ * the time bar is dragged: the ones in between are already out of date.
+ * @param apply What to do with the latest value.
+ * @returns The function to call with each value.
+ */
+export const latestOnly = <T>(apply: (value: T) => void) => {
+  let latest: T;
+  let scheduled = false;
+  return (value: T) => {
+    latest = value;
+    if (scheduled) return;
+    scheduled = true;
+    setTimeout(() => {
+      scheduled = false;
+      apply(latest);
+    });
+  };
+};
+
+/**
  * Capitalizes the first letter of a string.
  * @param str The string to capitalize.
  * @returns The capitalized string.
