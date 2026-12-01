@@ -505,7 +505,7 @@ M³ создает в общей папке папку для каждой пр�
 
 ### Удаленный таймер {#timer-remote}
 
-The timer remote is now the [remote view](#remote-view), with a section of its own in Settings: besides the timer, it can show the countdown to the meeting and Zoom's raised hands. Profiles that had the timer remote on have the remote view on, showing the timer, on the same port. The tablet pairs once with a code (see [Pairing Devices](#remote-view-pairing)).
+Удаленный таймер теперь называется [удаленный просмотр](#remote-view) и имеет свой раздел в настройках: кроме таймера, он может показывать обратный отсчет до встречи и поднятые руки в Zoom. В профилях, где был включен удаленный таймер, включен удаленный просмотр с таймером, на том же порту. Планшет привязывается один раз с помощью кода (см. [Привязка устройств](#remote-view-pairing)).
 
 ### Форматы отображения таймера {#timer-display-formats}
 
@@ -527,34 +527,34 @@ The timer remote is now the [remote view](#remote-view), with a section of its o
 
 Настройте размер и цвета текста таймера, а также индикаторы превышения времени, например другие цвета, мигание и показ только величины превышения в режиме прямого отсчета.
 
-## Remote View {#remote-view}
+## Удаленный просмотр {#remote-view}
 
-### Remote View {#remote-view-enable}
+### Удаленный просмотр {#remote-view-enable}
 
 <!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
 
-When turned on, M³ serves a read-only screen on your local network for a tablet or phone at the lectern, so the speaker sees the time without it being on the congregation's screen or in a Zoom share. All the controls stay in M³, and only [paired devices](#remote-view-pairing) can see it.
+Если эта функция включена, M³ показывает в вашей локальной сети экран только для просмотра для планшета или телефона на трибуне, чтобы докладчик видел время, а оно не появлялось на экране собрания или в демонстрации Zoom. Все элементы управления остаются в M³, и видеть его могут только [привязанные устройства](#remote-view-pairing).
 
-What it shows has a setting of its own for each part:
+Для каждого элемента, который он показывает, есть своя настройка:
 
-- **Show the meeting timer**: the part being timed, the time left and the overtime, during the meeting. It's only offered when the meeting timer is on.
-- **Show the countdown to the meeting**: before the meeting, a countdown to its start time, from the meeting schedule. **Start the countdown this many minutes before** sets when it appears.
-- **Show raised hands from Zoom**: the Zoom participants whose hand is raised, in the order they raised them. It's only offered when the Zoom Meeting Manager's raised-hand alert is on (Windows).
-- **Show the media window** (beta): the pictures and videos the media window shows (see [Media Window](#remote-view-media)).
+- **Показывать таймер встречи**: часть, для которой идет отсчет, оставшееся время и превышение времени во время встречи. Эта настройка доступна, только если включен таймер встречи.
+- **Показывать обратный отсчет до встречи**: перед встречей — обратный отсчет до ее начала по расписанию встреч. **Начинать обратный отсчет за столько минут** определяет, когда он появляется.
+- **Показывать поднятые руки в Zoom**: участники Zoom с поднятой рукой в том порядке, в котором они ее подняли. Эта настройка доступна, только если включен помощник для поднятых рук в Менеджере конференций Zoom (Windows).
+- **Показывать окно мультимедиа** (бета): изображения и видео, которые показывает окно мультимедиа (см. [Окно мультимедиа](#remote-view-media)).
 
-When there's nothing else to show, the screen shows the time of day. With **Keep the screen on** (on by default), the page keeps the device's screen awake while it's open, so a tablet at the lectern doesn't lock or dim mid-part. It's set here, in M³, not on the device. Там, где браузер не разрешает это на обычном HTTP-адресе страницы, она вместо этого воспроизводит беззвучное видео, чтобы экран оставался включенным.
+Когда больше нечего показывать, на экране отображается текущее время. Если включен параметр **Не выключать экран** (включен по умолчанию), страница не дает экрану устройства гаснуть, пока она открыта, чтобы планшет на трибуне не блокировался и не темнел посреди части. Он настраивается здесь, в M³, а не на устройстве. Там, где браузер не разрешает это на обычном HTTP-адресе страницы, она вместо этого воспроизводит беззвучное видео, чтобы экран оставался включенным.
 
-**Default**: `false`; when on, the timer, the countdown (from 10 minutes before) and the raised hands are shown.
+**По умолчанию**: `false`; если включено, показываются таймер, обратный отсчет (за 10 минут) и поднятые руки.
 
-### Media Window (Beta) {#remote-view-media}
+### Окно мультимедиа (бета) {#remote-view-media}
 
 <!-- **Settings**: `remoteViewShowMedia` -->
 
-Shows the picture or video the media window shows, so the speaker sees what the congregation sees, with the time left in a video. For a song, it shows its title and the time left. The timer moves to a card beside it, with the raised hands under it, and on a phone held upright, everything is stacked. When nothing else is shown, the media takes the whole screen.
+Показывает изображение или видео из окна мультимедиа, чтобы докладчик видел то же, что и собрание, а для видео — оставшееся время. Для песни показываются ее название и оставшееся время. Таймер перемещается в карточку рядом, поднятые руки — под ней, а на телефоне в вертикальном положении все располагается одно под другим. Когда больше ничего не показывается, медиа занимает весь экран.
 
-The device plays the file itself, muted, so this computer does no extra work: a picture follows M³ as it's zoomed and moved, and a video starts once it really plays in the media window, then follows M³'s position and speed. The device keeps to M³'s clock, measuring the network's delay, so a video isn't behind by the time it takes to get there; a small difference is made up by playing a little faster or slower, and one of more than half a second by a jump. M³ only tells the device when something changes (play, pause, stop, speed, a jump to another point) and checks the video's position every 5 seconds. A website being shown isn't. Each file is only reachable by paired devices, at an address made for it that stops working once it's no longer shown. A device that can't play a video's format shows its title and time left instead.
+Устройство воспроизводит файл само, без звука, поэтому у этого компьютера нет дополнительной работы: изображение следует за M³ при увеличении и перемещении, а видео начинается, как только оно действительно воспроизводится в окне мультимедиа, а затем следует за позицией и скоростью в M³. Устройство сверяется с часами M³, измеряя задержку сети, поэтому видео не отстает на время передачи; небольшая разница выравнивается чуть более быстрым или медленным воспроизведением, а разница больше полсекунды — переходом. M³ сообщает устройству только об изменениях (воспроизведение, пауза, остановка, скорость, переход к другому месту) и проверяет позицию видео каждые 5 секунд. Веб-сайт, показанный в окне мультимедиа, на устройстве не отображается. Каждый файл доступен только привязанным устройствам по адресу, созданному для него, который перестает работать, как только файл больше не показывается. Устройство, которое не может воспроизвести формат видео, вместо него показывает название и оставшееся время.
 
-**Default**: `false`.
+**По умолчанию**: `false`.
 
 ### Focus Layout {#remote-view-focus-layout}
 

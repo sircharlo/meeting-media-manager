@@ -505,7 +505,7 @@ M³ створює у спільній папці папку для кожног
 
 ### Віддалений таймер {#timer-remote}
 
-The timer remote is now the [remote view](#remote-view), with a section of its own in Settings: besides the timer, it can show the countdown to the meeting and Zoom's raised hands. Profiles that had the timer remote on have the remote view on, showing the timer, on the same port. The tablet pairs once with a code (see [Pairing Devices](#remote-view-pairing)).
+Віддалений таймер тепер називається [віддалений перегляд](#remote-view) і має власний розділ у налаштуваннях: крім таймера, він може показувати зворотний відлік до зібрання й підняті руки в Zoom. У профілях, де був увімкнений віддалений таймер, увімкнено віддалений перегляд із таймером, на тому самому порту. Планшет прив’язується один раз за допомогою коду (див. [Прив’язка пристроїв](#remote-view-pairing)).
 
 ### Формати відображення таймера {#timer-display-formats}
 
@@ -527,34 +527,34 @@ The timer remote is now the [remote view](#remote-view), with a section of its o
 
 Налаштуйте розмір тексту й кольори таймера, а також індикатори перевищення часу, як-от інші кольори, блимання та показ лише тривалості перевищення в режимі прямого відліку.
 
-## Remote View {#remote-view}
+## Віддалений перегляд {#remote-view}
 
-### Remote View {#remote-view-enable}
+### Віддалений перегляд {#remote-view-enable}
 
 <!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
 
-When turned on, M³ serves a read-only screen on your local network for a tablet or phone at the lectern, so the speaker sees the time without it being on the congregation's screen or in a Zoom share. All the controls stay in M³, and only [paired devices](#remote-view-pairing) can see it.
+Якщо цю функцію ввімкнено, M³ показує у вашій локальній мережі екран лише для перегляду для планшета чи телефона на кафедрі, щоб промовець бачив час, а той не з’являвся на екрані збору чи в демонстрації Zoom. Усі елементи керування залишаються в M³, і бачити його можуть лише [прив’язані пристрої](#remote-view-pairing).
 
-What it shows has a setting of its own for each part:
+Для кожного елемента, який він показує, є власне налаштування:
 
-- **Show the meeting timer**: the part being timed, the time left and the overtime, during the meeting. It's only offered when the meeting timer is on.
-- **Show the countdown to the meeting**: before the meeting, a countdown to its start time, from the meeting schedule. **Start the countdown this many minutes before** sets when it appears.
-- **Show raised hands from Zoom**: the Zoom participants whose hand is raised, in the order they raised them. It's only offered when the Zoom Meeting Manager's raised-hand alert is on (Windows).
-- **Show the media window** (beta): the pictures and videos the media window shows (see [Media Window](#remote-view-media)).
+- **Показувати таймер зібрання**: частина, для якої йде відлік, залишок часу та перевищення часу під час зібрання. Це налаштування доступне, лише якщо ввімкнено таймер зібрання.
+- **Показувати зворотний відлік до зібрання**: перед зібранням — зворотний відлік до його початку за розкладом зібрань. **Починати зворотний відлік за стільки хвилин** визначає, коли він з’являється.
+- **Показувати підняті руки в Zoom**: учасники Zoom із піднятою рукою в тому порядку, у якому вони її підняли. Це налаштування доступне, лише якщо ввімкнено помічника для піднятих рук у Менеджері конференцій Zoom (Windows).
+- **Показувати вікно медіа** (бета): зображення та відео, які показує вікно медіа (див. [Вікно медіа](#remote-view-media)).
 
-When there's nothing else to show, the screen shows the time of day. With **Keep the screen on** (on by default), the page keeps the device's screen awake while it's open, so a tablet at the lectern doesn't lock or dim mid-part. It's set here, in M³, not on the device. Там, де браузер не дозволяє це на звичайній HTTP-адресі сторінки, вона натомість відтворює беззвучне відео, щоб екран залишався ввімкненим.
+Коли більше нічого показувати, на екрані показується поточний час. Якщо ввімкнено параметр **Не вимикати екран** (увімкнений за замовчуванням), сторінка не дає екрану пристрою згаснути, поки вона відкрита, щоб планшет на кафедрі не блокувався й не тьмянів посеред частини. Це налаштовується тут, у M³, а не на пристрої. Там, де браузер не дозволяє це на звичайній HTTP-адресі сторінки, вона натомість відтворює беззвучне відео, щоб екран залишався ввімкненим.
 
-**Default**: `false`; when on, the timer, the countdown (from 10 minutes before) and the raised hands are shown.
+**За замовчуванням**: `false`; якщо ввімкнено, показуються таймер, зворотний відлік (за 10 хвилин) і підняті руки.
 
-### Media Window (Beta) {#remote-view-media}
+### Вікно медіа (бета) {#remote-view-media}
 
 <!-- **Settings**: `remoteViewShowMedia` -->
 
-Shows the picture or video the media window shows, so the speaker sees what the congregation sees, with the time left in a video. For a song, it shows its title and the time left. The timer moves to a card beside it, with the raised hands under it, and on a phone held upright, everything is stacked. When nothing else is shown, the media takes the whole screen.
+Показує зображення чи відео з вікна медіа, щоб промовець бачив те саме, що й збір, а для відео — залишок часу. Для пісні показуються її назва та залишок часу. Таймер переміщується в картку поруч, підняті руки — під неї, а на телефоні у вертикальному положенні все розташовується одне під одним. Коли більше нічого не показується, медіа займає весь екран.
 
-The device plays the file itself, muted, so this computer does no extra work: a picture follows M³ as it's zoomed and moved, and a video starts once it really plays in the media window, then follows M³'s position and speed. The device keeps to M³'s clock, measuring the network's delay, so a video isn't behind by the time it takes to get there; a small difference is made up by playing a little faster or slower, and one of more than half a second by a jump. M³ only tells the device when something changes (play, pause, stop, speed, a jump to another point) and checks the video's position every 5 seconds. A website being shown isn't. Each file is only reachable by paired devices, at an address made for it that stops working once it's no longer shown. A device that can't play a video's format shows its title and time left instead.
+Пристрій відтворює файл сам, без звуку, тож цей комп’ютер не виконує додаткової роботи: зображення стежить за M³, коли його збільшують і переміщують, а відео починається, щойно воно справді відтворюється у вікні медіа, а потім стежить за позицією та швидкістю в M³. Пристрій звіряється з годинником M³, вимірюючи затримку мережі, тож відео не відстає на час передавання; невелику різницю вирівнює трохи швидше чи повільніше відтворення, а різницю понад пів секунди — перехід. M³ повідомляє пристрій лише про зміни (відтворення, пауза, зупинка, швидкість, перехід до іншого місця) і перевіряє позицію відео кожні 5 секунд. Вебсайт, показаний у вікні медіа, на пристрої не показується. Кожен файл доступний лише прив’язаним пристроям за адресою, створеною для нього, яка перестає працювати, щойно файл більше не показується. Пристрій, який не може відтворити формат відео, натомість показує його назву та залишок часу.
 
-**Default**: `false`.
+**За замовчуванням**: `false`.
 
 ### Focus Layout {#remote-view-focus-layout}
 

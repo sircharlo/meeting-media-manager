@@ -8,7 +8,7 @@
 
 ### ✨ 新功能
 
-- ✨ **Remote View**: The timer remote is now the remote view, with a section of its own in Settings. Besides the timer, it can show the countdown to the meeting (from the meeting schedule), the names of Zoom participants who raised their hand, and, in beta, the pictures and videos the media window shows (the device plays them itself, muted and in step with M³, with the time left in videos), each with its own switch. It keeps the device's screen on, unless **Keep the screen on** is turned off in M³, and is black, whatever colors the timer window uses. A tablet or phone now has to be paired before it can see anything: scan the QR code M³ shows, or open the address and type the 6-digit code, which changes every minute and only works while M³ shows it. Paired devices are remembered, can be renamed or forgotten, and a new remote view button on the action island shows whether one is connected and opens its popup, with the QR code, the code and the paired devices. On meeting days, M³ opens that popup by itself after the Zoom steps and the song check, until a paired device connects. Profiles that used the timer remote keep it on, on the same port; their tablet pairs once.
+- ✨ **远程显示**：远程计时器现在改为远程显示，并在设置中有了自己的部分。除了计时器，它还可以显示聚会倒计时（根据聚会时间表）、举手的 Zoom 参与者姓名，以及（测试版）媒体窗口中显示的图片和视频（设备会自行静音播放，并与 M³ 保持同步，视频会显示剩余时间），每一项都有自己的开关。除非在 M³ 中关闭了**保持屏幕常亮**，否则它会让设备屏幕保持常亮；无论计时器窗口使用什么颜色，它都是黑色的。现在，平板电脑或手机必须先配对才能看到任何内容：扫描 M³ 显示的二维码，或打开地址并输入 6 位数代码。这个代码每分钟更换一次，只有在 M³ 显示时才有效。已配对的设备会被记住，可以重命名或忘记；操作图标上新增的远程显示按钮会显示是否有设备已连接，并打开它的弹出窗口，其中包含二维码、代码和已配对的设备。在聚会日，M³ 会在完成 Zoom 步骤和诗歌检查后自动打开这个弹出窗口，直到有已配对的设备连接为止。之前使用远程计时器的配置会继续启用它，并使用同一个端口；它们的平板电脑只需配对一次。
 
 ## v26.11.6
 

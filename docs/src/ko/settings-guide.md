@@ -505,7 +505,7 @@ M³는 공유 폴더 안에 예정된 집회마다 폴더를 만들고, 집회 �
 
 ### 원격 타이머 {#timer-remote}
 
-The timer remote is now the [remote view](#remote-view), with a section of its own in Settings: besides the timer, it can show the countdown to the meeting and Zoom's raised hands. Profiles that had the timer remote on have the remote view on, showing the timer, on the same port. The tablet pairs once with a code (see [Pairing Devices](#remote-view-pairing)).
+원격 타이머가 이제 [원격 화면](#remote-view)이 되었으며, 설정에 별도의 섹션이 있습니다. 타이머 외에도 집회 시작 카운트다운과 Zoom에서 손을 든 참여자를 표시할 수 있습니다. 원격 타이머를 켜 두었던 프로필은 원격 화면이 켜진 상태로 같은 포트에서 타이머를 표시합니다. 태블릿은 코드로 한 번만 페어링하면 됩니다([기기 페어링](#remote-view-pairing) 참조).
 
 ### 타이머 표시 형식 {#timer-display-formats}
 
@@ -527,34 +527,34 @@ The timer remote is now the [remote view](#remote-view), with a section of its o
 
 타이머의 글자 크기와 색상을 사용자 지정하고, 다른 색상, 깜박임, 카운트업 모드에서 초과 시간만 표시하기 등 시간 초과 표시 방식을 설정합니다.
 
-## Remote View {#remote-view}
+## 원격 화면 {#remote-view}
 
-### Remote View {#remote-view-enable}
+### 원격 화면 {#remote-view-enable}
 
 <!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
 
-When turned on, M³ serves a read-only screen on your local network for a tablet or phone at the lectern, so the speaker sees the time without it being on the congregation's screen or in a Zoom share. All the controls stay in M³, and only [paired devices](#remote-view-pairing) can see it.
+이 기능을 켜면 M³가 로컬 네트워크에서 연단의 태블릿이나 휴대폰용 읽기 전용 화면을 제공하므로, 연사는 회중이 보는 화면이나 Zoom 공유 화면에 시간을 표시하지 않고도 시간을 볼 수 있습니다. 모든 제어는 M³에서 하며, [페어링된 기기](#remote-view-pairing)만 이 화면을 볼 수 있습니다.
 
-What it shows has a setting of its own for each part:
+표시되는 각 항목에 별도의 설정이 있습니다.
 
-- **Show the meeting timer**: the part being timed, the time left and the overtime, during the meeting. It's only offered when the meeting timer is on.
-- **Show the countdown to the meeting**: before the meeting, a countdown to its start time, from the meeting schedule. **Start the countdown this many minutes before** sets when it appears.
-- **Show raised hands from Zoom**: the Zoom participants whose hand is raised, in the order they raised them. It's only offered when the Zoom Meeting Manager's raised-hand alert is on (Windows).
-- **Show the media window** (beta): the pictures and videos the media window shows (see [Media Window](#remote-view-media)).
+- **집회 타이머 표시**: 집회 중에 시간을 재고 있는 프로그램, 남은 시간, 초과 시간. 집회 타이머가 켜져 있을 때만 사용할 수 있습니다.
+- **집회 시작 카운트다운 표시**: 집회 전에 집회 일정에 따라 시작 시간까지 카운트다운합니다. 카운트다운이 표시되는 시점은 **카운트다운 시작 시점(집회 몇 분 전)** 설정으로 정합니다.
+- **Zoom에서 손을 든 참여자 표시**: 손을 든 Zoom 참여자를 손을 든 순서대로 표시합니다. Zoom 회의 관리자의 손 들기 도우미가 켜져 있을 때만 사용할 수 있습니다(Windows).
+- **미디어 창 표시**(베타): 미디어 창에 표시되는 사진과 동영상([미디어 창](#remote-view-media) 참조).
 
-When there's nothing else to show, the screen shows the time of day. With **Keep the screen on** (on by default), the page keeps the device's screen awake while it's open, so a tablet at the lectern doesn't lock or dim mid-part. It's set here, in M³, not on the device. 브라우저가 페이지의 일반 HTTP 주소에서 이를 허용하지 않으면 대신 무음 동영상을 재생해 화면을 켜 둡니다.
+다른 내용이 없을 때는 현재 시각이 표시됩니다. **화면 켜 두기**(기본적으로 켜짐)를 사용하면 페이지가 열려 있는 동안 기기 화면이 켜진 상태로 유지되므로, 연단의 태블릿이 프로그램 중에 잠기거나 어두워지지 않습니다. 이 설정은 기기가 아니라 여기 M³에서 합니다. 브라우저가 페이지의 일반 HTTP 주소에서 이를 허용하지 않으면 대신 무음 동영상을 재생해 화면을 켜 둡니다.
 
-**Default**: `false`; when on, the timer, the countdown (from 10 minutes before) and the raised hands are shown.
+**기본값**: `false`. 켜면 타이머, 카운트다운(10분 전부터), 손을 든 참여자가 표시됩니다.
 
-### Media Window (Beta) {#remote-view-media}
+### 미디어 창(베타) {#remote-view-media}
 
 <!-- **Settings**: `remoteViewShowMedia` -->
 
-Shows the picture or video the media window shows, so the speaker sees what the congregation sees, with the time left in a video. For a song, it shows its title and the time left. The timer moves to a card beside it, with the raised hands under it, and on a phone held upright, everything is stacked. When nothing else is shown, the media takes the whole screen.
+미디어 창에 표시되는 사진이나 동영상을 보여 주므로, 연사는 회중이 보는 것을 동영상의 남은 시간과 함께 볼 수 있습니다. 노래는 제목과 남은 시간을 표시합니다. 타이머는 옆의 카드로 이동하고 손을 든 참여자는 그 아래에 표시되며, 휴대폰을 세로로 들면 모든 항목이 세로로 쌓입니다. 다른 항목이 표시되지 않으면 미디어가 화면 전체를 채웁니다.
 
-The device plays the file itself, muted, so this computer does no extra work: a picture follows M³ as it's zoomed and moved, and a video starts once it really plays in the media window, then follows M³'s position and speed. The device keeps to M³'s clock, measuring the network's delay, so a video isn't behind by the time it takes to get there; a small difference is made up by playing a little faster or slower, and one of more than half a second by a jump. M³ only tells the device when something changes (play, pause, stop, speed, a jump to another point) and checks the video's position every 5 seconds. A website being shown isn't. Each file is only reachable by paired devices, at an address made for it that stops working once it's no longer shown. A device that can't play a video's format shows its title and time left instead.
+기기가 직접 파일을 음소거 상태로 재생하므로 이 컴퓨터에 추가 작업이 없습니다. 사진은 M³에서 확대하거나 이동하는 대로 따라가고, 동영상은 미디어 창에서 실제로 재생되기 시작할 때 시작된 다음 M³의 재생 위치와 속도를 따라갑니다. 기기는 네트워크 지연 시간을 측정하여 M³의 시계에 맞추므로, 동영상이 전송 시간만큼 늦어지지 않습니다. 작은 차이는 조금 더 빠르거나 느리게 재생하여 맞추고, 0.5초가 넘는 차이는 건너뛰어 맞춥니다. M³는 무언가 바뀔 때(재생, 일시 중지, 정지, 속도, 다른 지점으로 이동)만 기기에 알리며, 5초마다 동영상의 위치를 확인합니다. 미디어 창에 표시되는 웹사이트는 기기에 표시되지 않습니다. 각 파일은 페어링된 기기만 해당 파일용으로 만든 주소에서 열 수 있으며, 그 주소는 파일이 더 이상 표시되지 않으면 작동하지 않습니다. 동영상 형식을 재생할 수 없는 기기에는 대신 제목과 남은 시간이 표시됩니다.
 
-**Default**: `false`.
+**기본값**: `false`.
 
 ### Focus Layout {#remote-view-focus-layout}
 
