@@ -556,40 +556,40 @@ Het apparaat speelt het bestand zelf af, zonder geluid, zodat deze computer geen
 
 **Standaard**: `false`.
 
-### Focus Layout {#remote-view-focus-layout}
+### Focusindeling {#remote-view-focus-layout}
 
 <!-- **Settings**: `remoteViewFocusLayout` -->
 
-Shows the time in a large progress ring instead of the plain time: teal while there's time to spare, yellow in the last minute, then red with the amount of overtime (`+02:18`). The raised hands are listed beside it, in the order they were raised, with the first four by name and a count of the rest, and each new hand flashes a "Hand raised" banner for a few seconds.
+Toont de tijd in een grote voortgangsring in plaats van de gewone tijd: blauwgroen zolang er nog tijd genoeg is, geel in de laatste minuut en daarna rood met de hoeveelheid over tijd (`+02:18`). Ernaast staan de opgestoken handen, in de volgorde waarin ze zijn opgestoken, de eerste vier met naam en de rest als aantal, en bij elke nieuwe hand verschijnt een paar seconden lang een banner ‘Hand opgestoken’.
 
 **Standaard**: `true`
 
-### Pairing Devices {#remote-view-pairing}
+### Apparaten koppelen {#remote-view-pairing}
 
 <!-- **Settings**: `remoteViewPairBeforeMeeting`, `remoteViewPair` -->
 
-A tablet or phone has to be paired once before it can see the remote view; until then it only sees a screen asking for a code. The remote view button on the action island (or **Pair a device** here) opens the remote view's popup, with a QR code, the address to open, and a 6-digit code:
+Een tablet of telefoon moet één keer gekoppeld worden voordat die de weergave op afstand kan zien; tot dan ziet die alleen een scherm dat om een code vraagt. De knop van de weergave op afstand op de actiebalk (of hier **Apparaat koppelen**) opent het pop-upvenster van de weergave op afstand, met een QR-code, het adres dat je moet openen en een 6-cijferige code:
 
-- Scan the QR code with the device's camera, and it's paired right away.
-- Or open the address in the device's browser and type the code. The code changes every minute, and the previous one keeps working for another minute.
+- Scan de QR-code met de camera van het apparaat, en het is meteen gekoppeld.
+- Of open het adres in de browser van het apparaat en typ de code. De code verandert elke minuut, en de vorige blijft nog een minuut werken.
 
-Codes only work while that popup is open in M³. After 5 wrong codes in a minute, a device has to wait a minute, and M³ warns you if someone keeps trying. A paired device is remembered on this computer, and connects by itself next time. The same popup lists the paired devices, which are connected now, and lets you rename them or forget one, which disconnects it at once. A device that hasn't connected for 90 days is forgotten.
+Codes werken alleen zolang dat pop-upvenster in M³ open is. Na 5 verkeerde codes binnen een minuut moet een apparaat een minuut wachten, en M³ waarschuwt je als iemand het blijft proberen. Een gekoppeld apparaat wordt op deze computer onthouden en maakt de volgende keer vanzelf verbinding. Hetzelfde pop-upvenster toont de gekoppelde apparaten en welke er nu verbonden zijn, en laat je ze een andere naam geven of er een vergeten, waardoor de verbinding meteen wordt verbroken. Een apparaat dat 90 dagen geen verbinding heeft gemaakt, wordt vergeten.
 
-With **Show the pairing screen before each meeting** on, M³ opens this popup by itself on meeting days, after the Zoom steps and the song check, unless a paired device has already connected that day.
+Met **Koppelscherm vóór elke vergadering tonen** aan opent M³ dit pop-upvenster vanzelf op vergaderdagen, na de Zoom-stappen en de controle van de liederen, tenzij een gekoppeld apparaat die dag al verbinding heeft gemaakt.
 
-On an iPad or iPhone, a remote view added to the Home Screen keeps its own data apart from Safari: pair it from there, by typing the code.
+Op een iPad of iPhone houdt een weergave op afstand die aan het beginscherm is toegevoegd, haar eigen gegevens gescheiden van Safari: koppel haar van daaruit, door de code te typen.
 
-**Default**: `true` (show before each meeting)
+**Standaard**: `true` (tonen vóór elke vergadering)
 
-### Port and Network {#remote-view-port}
+### Poort en netwerk {#remote-view-port}
 
 <!-- **Settings**: `remoteViewPort` -->
 
-The network port the remote view is served on. Change it only if another program already uses it. The addresses to open on the device are listed under this setting, with a copy button, the one this computer is on the network with first (not that of a virtual adapter, such as WSL's, a virtual machine's or a VPN's).
+De netwerkpoort waarop de weergave op afstand wordt aangeboden. Wijzig deze alleen als een ander programma de poort al gebruikt. De adressen die je op het apparaat moet openen, staan onder deze instelling, met een kopieerknop, eerst het adres waarmee deze computer op het netwerk zit (niet dat van een virtuele adapter, zoals die van WSL, een virtuele machine of een VPN).
 
 Als de pagina wel op deze computer opent maar niet op de tablet, blokkeert Windows Firewall hem waarschijnlijk. Windows vraagt maar één keer of M³ verbindingen mag aannemen, en als die vraag is weggeklikt, of als M³ alleen op privénetwerken is toegestaan terwijl het netwerk van de computer openbaar is, blijft Windows blokkeren zonder het opnieuw te vragen. In Windows waarschuwt M³ daarvoor onder de adressen, en **Toestaan in Windows Firewall** laat de pagina door nadat Windows om de toestemming van een beheerder heeft gevraagd. De versie uit de Microsoft Store staat dit bij de installatie al toe.
 
-**Default**: `8787`
+**Standaard**: `8787`
 
 ## Integraties {#integrations}
 
@@ -637,7 +637,7 @@ Zoom biedt geen echte interface voor automatisering, dus M³ bestuurt de Zoom-ap
 
 <!-- **Settings**: `zoomMeetingManagerHandAlert` -->
 
-During a meeting, M³ watches Zoom's participants list for raised hands, every second. While you share in Zoom, Zoom hides its meeting window and the list with it: M³ then opens the list in a window of its own from Zoom's share toolbar, to keep reading it. Als iemand de hand opsteekt, kun je via een melding in M³ met één klik **het dempen van die deelnemer opheffen**, en als die klaar is met spreken, met nog een klik **de deelnemer weer dempen en de hand laten zakken**. De Zoom-knop op de actiebalk toont de opgestoken handen met dezelfde knoppen. Elke actie gaat naar de eigen rij van die deelnemer in Zoom, op basis van de exacte naam; als twee deelnemers dezelfde naam hebben, doet M³ bij geen van beiden iets.
+Tijdens een vergadering kijkt M³ elke seconde in de deelnemerslijst van Zoom of er handen zijn opgestoken. Terwijl je in Zoom deelt, verbergt Zoom zijn vergadervenster en daarmee ook de lijst: M³ opent de lijst dan in een eigen venster via de werkbalk voor delen van Zoom, om hem te kunnen blijven lezen. Als iemand de hand opsteekt, kun je via een melding in M³ met één klik **het dempen van die deelnemer opheffen**, en als die klaar is met spreken, met nog een klik **de deelnemer weer dempen en de hand laten zakken**. De Zoom-knop op de actiebalk toont de opgestoken handen met dezelfde knoppen. Elke actie gaat naar de eigen rij van die deelnemer in Zoom, op basis van de exacte naam; als twee deelnemers dezelfde naam hebben, doet M³ bij geen van beiden iets.
 
 Als de [vergadertimer](#meeting-timer) is ingeschakeld, verschijnt er voor de voorzitter ook een grote hand met de naam van de deelnemer op de timerweergave, en met een knop **Handsignaal** in de pop-upvensters van de timer en Zoom kun je die zelf tonen. Dit deel heeft de timerweergave nodig; de meldingen en knoppen werken ook zonder.
 

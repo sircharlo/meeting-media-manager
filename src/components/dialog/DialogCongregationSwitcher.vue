@@ -296,6 +296,7 @@ import {
   checkLowDiskSpaceAndNotify,
   createTemporaryNotification,
 } from 'src/helpers/notifications';
+import { setupWizardLocation } from 'src/helpers/setup-wizard';
 import { exportProfileSettingsToFile } from 'src/utils/profile-settings';
 import { useAppSettingsStore } from 'stores/app-settings';
 import { useCongregationSettingsStore } from 'stores/congregation-settings';
@@ -303,7 +304,11 @@ import { useCurrentStateStore } from 'stores/current-state';
 import { useJwStore } from 'stores/jw';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useRouter } from 'vue-router';
+import {
+  isNavigationFailure,
+  NavigationFailureType,
+  useRouter,
+} from 'vue-router';
 
 const { getDateLocale } = useLocale();
 const { t } = useI18n({ useScope: 'global' });
@@ -315,7 +320,8 @@ const currentState = useCurrentStateStore();
 const jwStore = useJwStore();
 const { updateYeartext } = jwStore;
 const { congregationCount, congregations } = storeToRefs(congregationSettings);
-const { createCongregation, deleteCongregation } = congregationSettings;
+const { createCongregation, deleteCongregation, setSetupUnfinished } =
+  congregationSettings;
 const { invalidSettings, setCongregation } = currentState;
 const {
   congregationSwitcherBootstrap,
@@ -457,8 +463,26 @@ async function chooseCongregation(
       // page was already mounted underneath (e.g. an unconfigured media
       // calendar) for a frame or two before the real destination route
       // takes over, a visible flash of the wrong screen.
-      if (initialLoad) {
-        await router.push('/setup-wizard');
+      // A profile whose setup was left unfinished (e.g. the app was closed
+      // during it, which skips the wizard's own clean-up) goes back to the
+      // wizard: the settings alone don't set a profile up the same way.
+      if (
+        initialLoad ||
+        congregationSettings.setupUnfinished[String(congregation)]
+      ) {
+        // A wizard already open for another profile asks first whether to
+        // leave that profile's setup (see SetupWizard.vue).
+        const failure = await router.push(
+          setupWizardLocation(String(congregation)),
+        );
+        // Kept on that setup, the user won't set up the profile just
+        // created for it.
+        if (
+          initialLoad &&
+          isNavigationFailure(failure, NavigationFailureType.aborted)
+        ) {
+          await removeCongregation(congregation);
+        }
       } else if (invalidSettingsConfigured) {
         await router.push('/settings');
       } else {
@@ -479,6 +503,9 @@ async function chooseCongregation(
 
 function createNewCongregation() {
   const id = createCongregation();
+  // Saved with the profile itself, so the setup resumes if the app closes
+  // before the wizard is finished.
+  setSetupUnfinished(id, true);
   congregationIdPendingNavigation.value = id;
   void chooseCongregation(id, true);
 }

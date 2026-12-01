@@ -556,40 +556,40 @@ Das Gerät spielt die Datei selbst ab, stumm, sodass dieser Computer keine zusä
 
 **Standard**: `false`.
 
-### Focus Layout {#remote-view-focus-layout}
+### Fokusansicht {#remote-view-focus-layout}
 
 <!-- **Settings**: `remoteViewFocusLayout` -->
 
-Shows the time in a large progress ring instead of the plain time: teal while there's time to spare, yellow in the last minute, then red with the amount of overtime (`+02:18`). The raised hands are listed beside it, in the order they were raised, with the first four by name and a count of the rest, and each new hand flashes a "Hand raised" banner for a few seconds.
+Zeigt die Zeit in einem großen Fortschrittsring statt der einfachen Zeitanzeige: blaugrün, solange noch genug Zeit bleibt, gelb in der letzten Minute, dann rot mit der Überziehungszeit (`+02:18`). Daneben werden die erhobenen Hände in der Reihenfolge aufgelistet, in der sie erhoben wurden, die ersten vier mit Namen und die übrigen als Anzahl, und bei jeder neuen Hand erscheint für einige Sekunden ein Banner „Hand erhoben“.
 
 **Standard**: `true`
 
-### Pairing Devices {#remote-view-pairing}
+### Geräte koppeln {#remote-view-pairing}
 
 <!-- **Settings**: `remoteViewPairBeforeMeeting`, `remoteViewPair` -->
 
-A tablet or phone has to be paired once before it can see the remote view; until then it only sees a screen asking for a code. The remote view button on the action island (or **Pair a device** here) opens the remote view's popup, with a QR code, the address to open, and a 6-digit code:
+Ein Tablet oder Smartphone muss einmal gekoppelt werden, bevor es die Fernanzeige sehen kann; bis dahin sieht es nur einen Bildschirm, der nach einem Code fragt. Die Schaltfläche der Fernanzeige auf der Aktionsinsel (oder hier **Gerät koppeln**) öffnet das Popup der Fernanzeige mit einem QR-Code, der zu öffnenden Adresse und einem 6-stelligen Code:
 
-- Scan the QR code with the device's camera, and it's paired right away.
-- Or open the address in the device's browser and type the code. The code changes every minute, and the previous one keeps working for another minute.
+- Scannen Sie den QR-Code mit der Kamera des Geräts, und es ist sofort gekoppelt.
+- Oder öffnen Sie die Adresse im Browser des Geräts und geben Sie den Code ein. Der Code ändert sich jede Minute, und der vorherige funktioniert noch eine weitere Minute.
 
-Codes only work while that popup is open in M³. After 5 wrong codes in a minute, a device has to wait a minute, and M³ warns you if someone keeps trying. A paired device is remembered on this computer, and connects by itself next time. The same popup lists the paired devices, which are connected now, and lets you rename them or forget one, which disconnects it at once. A device that hasn't connected for 90 days is forgotten.
+Codes funktionieren nur, solange dieses Popup in M³ geöffnet ist. Nach 5 falschen Codes innerhalb einer Minute muss ein Gerät eine Minute warten, und M³ warnt Sie, wenn es jemand weiter versucht. Ein gekoppeltes Gerät wird auf diesem Computer gespeichert und verbindet sich beim nächsten Mal von selbst. Dasselbe Popup listet die gekoppelten Geräte auf, zeigt, welche gerade verbunden sind, und lässt Sie sie umbenennen oder eines entfernen, das dann sofort getrennt wird. Ein Gerät, das sich 90 Tage lang nicht verbunden hat, wird entfernt.
 
-With **Show the pairing screen before each meeting** on, M³ opens this popup by itself on meeting days, after the Zoom steps and the song check, unless a paired device has already connected that day.
+Ist **Kopplungsbildschirm vor jeder Zusammenkunft zeigen** eingeschaltet, öffnet M³ dieses Popup an Zusammenkunftstagen von selbst, nach den Zoom-Schritten und der Liederprüfung, es sei denn, ein gekoppeltes Gerät hat sich an diesem Tag bereits verbunden.
 
-On an iPad or iPhone, a remote view added to the Home Screen keeps its own data apart from Safari: pair it from there, by typing the code.
+Auf einem iPad oder iPhone hat eine zum Home-Bildschirm hinzugefügte Fernanzeige ihre eigenen Daten, getrennt von Safari: Koppeln Sie sie von dort aus, indem Sie den Code eingeben.
 
-**Default**: `true` (show before each meeting)
+**Standard**: `true` (vor jeder Zusammenkunft anzeigen)
 
-### Port and Network {#remote-view-port}
+### Port und Netzwerk {#remote-view-port}
 
 <!-- **Settings**: `remoteViewPort` -->
 
-The network port the remote view is served on. Change it only if another program already uses it. The addresses to open on the device are listed under this setting, with a copy button, the one this computer is on the network with first (not that of a virtual adapter, such as WSL's, a virtual machine's or a VPN's).
+Der Netzwerkport, über den die Fernanzeige bereitgestellt wird. Ändern Sie ihn nur, wenn ein anderes Programm ihn bereits verwendet. Die auf dem Gerät zu öffnenden Adressen werden unter dieser Einstellung mit einer Schaltfläche zum Kopieren aufgelistet, zuerst die, mit der dieser Computer im Netzwerk ist (nicht die eines virtuellen Adapters wie dem von WSL, einer virtuellen Maschine oder eines VPN).
 
 Wenn sich die Seite auf diesem Computer öffnen lässt, aber nicht auf dem Tablet, blockiert sie wahrscheinlich die Windows-Firewall. Windows fragt nur einmal, ob M³ Verbindungen annehmen darf, und wenn diese Frage weggeklickt wurde oder M³ nur in privaten Netzwerken zugelassen wurde, während das Netzwerk des Computers öffentlich ist, blockiert Windows weiter, ohne erneut zu fragen. Unter Windows weist M³ unter den Adressen darauf hin, und **In der Windows-Firewall zulassen** lässt die Seite durch, nachdem Windows um die Erlaubnis eines Administrators gebeten hat. Die Version aus dem Microsoft Store lässt sie bei der Installation zu.
 
-**Default**: `8787`
+**Standard**: `8787`
 
 ## Integrationen {#integrations}
 
@@ -637,7 +637,7 @@ Zoom bietet keine richtige Automatisierungsschnittstelle, daher steuert M³ die 
 
 <!-- **Settings**: `zoomMeetingManagerHandAlert` -->
 
-During a meeting, M³ watches Zoom's participants list for raised hands, every second. While you share in Zoom, Zoom hides its meeting window and the list with it: M³ then opens the list in a window of its own from Zoom's share toolbar, to keep reading it. Wenn jemand die Hand hebt, können Sie über eine Benachrichtigung in M³ mit einem Klick für diesen Teilnehmer **die Stummschaltung aufheben** und ihn, sobald er fertig gesprochen hat, mit einem weiteren Klick **wieder stummschalten und seine Hand senken**. Die Zoom-Schaltfläche auf der Aktionsinsel listet die erhobenen Hände mit denselben Schaltflächen auf. Jede Aktion wirkt anhand des genauen Namens auf die Zeile genau dieses Teilnehmers in Zoom; haben zwei Teilnehmer denselben Namen, lässt M³ beide unberührt.
+Während einer Zusammenkunft prüft M³ jede Sekunde die Teilnehmerliste von Zoom auf erhobene Hände. Während Sie in Zoom freigeben, blendet Zoom sein Meetingfenster und damit auch die Liste aus: M³ öffnet die Liste dann über die Freigabe-Symbolleiste von Zoom in einem eigenen Fenster, um sie weiter lesen zu können. Wenn jemand die Hand hebt, können Sie über eine Benachrichtigung in M³ mit einem Klick für diesen Teilnehmer **die Stummschaltung aufheben** und ihn, sobald er fertig gesprochen hat, mit einem weiteren Klick **wieder stummschalten und seine Hand senken**. Die Zoom-Schaltfläche auf der Aktionsinsel listet die erhobenen Hände mit denselben Schaltflächen auf. Jede Aktion wirkt anhand des genauen Namens auf die Zeile genau dieses Teilnehmers in Zoom; haben zwei Teilnehmer denselben Namen, lässt M³ beide unberührt.
 
 Ist der [Zusammenkunfts-Timer](#meeting-timer) aktiviert, erscheint für den Vorsitzenden außerdem eine große Hand mit dem Namen des Teilnehmers auf der Timer-Anzeige, und die Schaltfläche **Handsignal** im Timer- und im Zoom-Popup blendet sie manuell ein. Dieser Teil erfordert die Timer-Anzeige; die Benachrichtigungen und Schaltflächen funktionieren auch ohne sie.
 
