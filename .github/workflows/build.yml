@@ -299,13 +299,21 @@ jobs:
   # GitHub release. Its failure is reported loudly instead (last step).
   # Betas and releases also build the arm64 snap, on GitHub's ARM runner
   # (snapcraft builds for the machine it runs on).
+  #
+  # Each step that needs the Snap Store has its own time limit, well under
+  # the job's: when the store doesn't answer, `snapcraft upload` just waits
+  # (2026-12-01, a Snap Store outage: both uploads of a beta still waiting
+  # after 20 minutes). A step that runs out of time fails, which
+  # continue-on-error covers, so the beta still gets published; the job's
+  # own limit is only a backstop. Usual times, from a beta: LXD 40 s,
+  # Snapcraft 10 s, the build 5 minutes, the upload 2 to 5.
   snap:
     name: build (snap${{ matrix.runner == 'ubuntu-24.04-arm' && ', arm64' || '' }})
     runs-on: ${{ matrix.runner }}
     needs: [quality]
     if: ${{ !inputs.quality-only }}
     continue-on-error: true
-    timeout-minutes: 45
+    timeout-minutes: 50
     strategy:
       matrix:
         runner: ${{ fromJSON(inputs.publish-release && '["ubuntu-latest", "ubuntu-24.04-arm"]' || '["ubuntu-latest"]') }}
@@ -340,6 +348,7 @@ jobs:
       # (adm) LXD's socket, and lets the container's traffic past Docker's
       # firewall rules.
       - name: Set up LXD
+        timeout-minutes: 5
         uses: canonical/setup-lxd@8c6a87bfb56aa48f3fb9b830baa18562d8bfd4ee # v1
         with:
           channel: 5.21/stable
@@ -350,8 +359,11 @@ jobs:
       # '/root/project/snap/meta/gui/meeting-media-manager.desktop': file
       # does not exist".
       - name: Install Snapcraft
+        timeout-minutes: 5
         run: sudo snap install snapcraft --classic --channel=8.x/stable
+      # Its container fetches its base snap from the Snap Store.
       - name: Build the snap
+        timeout-minutes: 20
         run: |
           yarn generate:icons
           yarn generate:logos
@@ -369,6 +381,7 @@ jobs:
       # Until the repository has the credentials, the snap is only built.
       - name: Upload to the Snap Store
         if: ${{ inputs.publish-release }}
+        timeout-minutes: 10
         env:
           SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
         run: |
