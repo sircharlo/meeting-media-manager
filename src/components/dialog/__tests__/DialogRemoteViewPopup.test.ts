@@ -224,6 +224,31 @@ describe('DialogRemoteViewPopup', () => {
     expect(api.forgetRemoteViewDevice).toHaveBeenCalledWith('ipad');
   });
 
+  // While pairing is open, under the paired devices, laid out like them.
+  it.each([
+    { devices: [], label: 'Waiting for a device…' },
+    {
+      devices: [device({ connected: true })],
+      label: 'Ready to pair another device…',
+    },
+  ])(
+    'says "$label" with $devices.length paired',
+    async ({ devices, label }) => {
+      api.getRemoteViewDevices.mockResolvedValue(devices);
+      await mountScreen();
+      if (devices.length) {
+        globalThis.dispatchEvent(new CustomEvent('openRemoteViewPairing'));
+        await flushPromises();
+      }
+
+      const row = document.querySelector('.remote-view-popup__waiting');
+      expect(row?.textContent?.trim()).toBe(label);
+      expect(
+        row?.querySelector('.q-item__section--avatar .liquid-spinner'),
+      ).not.toBeNull();
+    },
+  );
+
   it('follows the devices and warns when someone guesses codes', async () => {
     await mountScreen();
     emitEvent?.({ devices: [device({ connected: true })], type: 'devices' });
