@@ -880,6 +880,7 @@
   "remote-view-pair-title": "Poveži napravo",
   "remote-view-pair-unavailable": "Oddaljeni prikaz trenutno ni na voljo. Preveri, ali je ta računalnik povezan z omrežjem, in vrata v nastavitvah.",
   "remote-view-pair-waiting": "Čakanje na napravo…",
+  "remote-view-pair-waiting-another": "Pripravljeno za seznanitev še ene naprave…",
   "remote-view-popup-settings": "Nastavitve oddaljenega prikaza",
   "remote-view-popup-title": "Oddaljeni prikaz",
   "remote-view-port-in-use": "Oddaljenega prikaza ni bilo mogoče zagnati: njegova vrata že uporablja drug program. Izberi druga vrata v nastavitvah.",
