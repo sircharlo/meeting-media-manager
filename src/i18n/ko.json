@@ -880,6 +880,7 @@
   "remote-view-pair-title": "기기 연결",
   "remote-view-pair-unavailable": "지금은 원격 화면을 사용할 수 없습니다. 이 컴퓨터가 네트워크에 연결되어 있는지, 설정의 포트가 올바른지 확인하십시오.",
   "remote-view-pair-waiting": "기기를 기다리는 중…",
+  "remote-view-pair-waiting-another": "다른 기기를 페어링할 준비가 되었습니다…",
   "remote-view-popup-settings": "원격 화면 설정",
   "remote-view-popup-title": "원격 화면",
   "remote-view-port-in-use": "원격 화면을 시작할 수 없습니다. 다른 프로그램이 이미 해당 포트를 사용하고 있습니다. 설정에서 다른 포트를 선택하십시오.",
