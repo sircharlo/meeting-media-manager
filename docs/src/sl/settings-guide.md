@@ -505,7 +505,7 @@ Nasveti vedno trajajo eno minuto. Razpored shoda, načrtovani začetki točk in 
 
 ### Oddaljeni časovnik {#timer-remote}
 
-The timer remote is now the [remote view](#remote-view), with a section of its own in Settings: besides the timer, it can show the countdown to the meeting and Zoom's raised hands. Profiles that had the timer remote on have the remote view on, showing the timer, on the same port. The tablet pairs once with a code (see [Pairing Devices](#remote-view-pairing)).
+Oddaljeni časovnik je zdaj [oddaljeni prikaz](#remote-view), z lastnim razdelkom v Nastavitvah: poleg časovnika lahko prikazuje odštevanje do začetka shoda in dvignjene roke v Zoomu. Profili, v katerih je bil oddaljeni časovnik vklopljen, imajo vklopljen oddaljeni prikaz, ki prikazuje časovnik, na istih vratih. Tablico je treba s kodo seznaniti samo enkrat (glej [Seznanjanje naprav](#remote-view-pairing)).
 
 ### Prikazi časovnika {#timer-display-formats}
 
@@ -527,34 +527,34 @@ Prikaži odštevalnik pred načrtovanimi shodi in po želji prikazuj, ali progra
 
 Prilagodi velikost besedila časovnika in barve ter nastavi indikatorje prekoračitve časa, kot so alternativne barve, utripanje ali prikaz samo prekoračenega časa v načinu štetja navzgor.
 
-## Remote View {#remote-view}
+## Oddaljeni prikaz {#remote-view}
 
-### Remote View {#remote-view-enable}
+### Oddaljeni prikaz {#remote-view-enable}
 
 <!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
 
-When turned on, M³ serves a read-only screen on your local network for a tablet or phone at the lectern, so the speaker sees the time without it being on the congregation's screen or in a Zoom share. All the controls stay in M³, and only [paired devices](#remote-view-pairing) can see it.
+Ko je ta možnost vklopljena, M³ v tvojem lokalnem omrežju streže zaslon samo za ogled za tablico ali telefon na govorniškem pultu, da govornik vidi čas, ne da bi bil prikazan na občinskem zaslonu ali deljen prek Zooma. Vse kontrole ostanejo v M³, vidijo pa ga lahko samo [seznanjene naprave](#remote-view-pairing).
 
-What it shows has a setting of its own for each part:
+Vse, kar prikazuje, ima svojo nastavitev:
 
-- **Show the meeting timer**: the part being timed, the time left and the overtime, during the meeting. It's only offered when the meeting timer is on.
-- **Show the countdown to the meeting**: before the meeting, a countdown to its start time, from the meeting schedule. **Start the countdown this many minutes before** sets when it appears.
-- **Show raised hands from Zoom**: the Zoom participants whose hand is raised, in the order they raised them. It's only offered when the Zoom Meeting Manager's raised-hand alert is on (Windows).
-- **Show the media window** (beta): the pictures and videos the media window shows (see [Media Window](#remote-view-media)).
+- **Prikaži časovnik shoda**: točka, ki se ji meri čas, preostali čas in prekoračitev, med shodom. Na voljo je le, ko je časovnik shoda vklopljen.
+- **Prikaži odštevanje do začetka shoda**: pred shodom odštevanje do njegovega začetka glede na razpored shodov. **Odštevanje začni toliko minut prej** določa, kdaj se prikaže.
+- **Prikaži dvignjene roke iz Zooma**: udeleženci Zooma, ki imajo dvignjeno roko, po vrstnem redu, kot so jo dvignili. Na voljo je le, ko je vklopljen pomočnik za dvignjene roke v Upravitelju Zoom shoda (Windows).
+- **Prikaži multimedijsko okno** (beta): slike in videoposnetki, ki jih prikazuje multimedijsko okno (glej [Multimedijsko okno](#remote-view-media)).
 
-When there's nothing else to show, the screen shows the time of day. With **Keep the screen on** (on by default), the page keeps the device's screen awake while it's open, so a tablet at the lectern doesn't lock or dim mid-part. It's set here, in M³, not on the device. Kjer brskalnik tega na preprostem naslovu HTTP strani ne dovoli, predvaja nem video, da zaslon ostane vklopljen.
+Ko ni ničesar drugega za prikaz, zaslon prikazuje trenutni čas. Z možnostjo **Zaslon naj ostane vklopljen** (privzeto vklopljena) stran ohranja zaslon naprave vklopljen, dokler je odprta, da se tablica na govorniškem pultu med točko ne zaklene ali zatemni. To se nastavi tukaj, v M³, ne na napravi. Kjer brskalnik tega na preprostem naslovu HTTP strani ne dovoli, predvaja nem video, da zaslon ostane vklopljen.
 
-**Default**: `false`; when on, the timer, the countdown (from 10 minutes before) and the raised hands are shown.
+**Privzeto**: `false`; ko je vklopljeno, so prikazani časovnik, odštevanje (od 10 minut prej) in dvignjene roke.
 
-### Media Window (Beta) {#remote-view-media}
+### Multimedijsko okno (beta) {#remote-view-media}
 
 <!-- **Settings**: `remoteViewShowMedia` -->
 
-Shows the picture or video the media window shows, so the speaker sees what the congregation sees, with the time left in a video. For a song, it shows its title and the time left. The timer moves to a card beside it, with the raised hands under it, and on a phone held upright, everything is stacked. When nothing else is shown, the media takes the whole screen.
+Prikazuje sliko ali videoposnetek, ki ga prikazuje multimedijsko okno, da govornik vidi to, kar vidi občina, pri videoposnetku s preostalim časom. Pri pesmi prikaže njen naslov in preostali čas. Časovnik se premakne na kartico ob strani, dvignjene roke pod njo, na pokonci držanem telefonu pa je vse naloženo eno pod drugim. Ko ni prikazano nič drugega, medij zapolni ves zaslon.
 
-The device plays the file itself, muted, so this computer does no extra work: a picture follows M³ as it's zoomed and moved, and a video starts once it really plays in the media window, then follows M³'s position and speed. The device keeps to M³'s clock, measuring the network's delay, so a video isn't behind by the time it takes to get there; a small difference is made up by playing a little faster or slower, and one of more than half a second by a jump. M³ only tells the device when something changes (play, pause, stop, speed, a jump to another point) and checks the video's position every 5 seconds. A website being shown isn't. Each file is only reachable by paired devices, at an address made for it that stops working once it's no longer shown. A device that can't play a video's format shows its title and time left instead.
+Naprava datoteko predvaja sama, brez zvoka, zato ta računalnik nima dodatnega dela: slika sledi M³, ko jo povečaš ali premakneš, videoposnetek pa se začne, ko se v multimedijskem oknu res začne predvajati, nato pa sledi položaju in hitrosti v M³. Naprava se ravna po uri M³ in meri zakasnitev omrežja, zato videoposnetek ne zaostaja za časom prenosa; majhna razlika se izravna z nekoliko hitrejšim ali počasnejšim predvajanjem, razlika več kot pol sekunde pa s skokom. M³ napravo obvesti le, ko se kaj spremeni (predvajanje, premor, ustavitev, hitrost, skok na drugo mesto), položaj videoposnetka pa preveri vsakih 5 sekund. Spletna stran, prikazana v multimedijskem oknu, se na napravi ne prikaže. Vsaka datoteka je dostopna samo seznanjenim napravam, na naslovu, ustvarjenem zanjo, ki preneha delovati, ko datoteka ni več prikazana. Naprava, ki ne more predvajati oblike videoposnetka, namesto tega prikaže njegov naslov in preostali čas.
 
-**Default**: `false`.
+**Privzeto**: `false`.
 
 ### Focus Layout {#remote-view-focus-layout}
 

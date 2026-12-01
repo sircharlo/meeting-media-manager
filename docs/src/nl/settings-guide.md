@@ -505,7 +505,7 @@ De raad duurt altijd één minuut. Het schema van de vergadering, de geplande be
 
 ### Timer op afstand {#timer-remote}
 
-The timer remote is now the [remote view](#remote-view), with a section of its own in Settings: besides the timer, it can show the countdown to the meeting and Zoom's raised hands. Profiles that had the timer remote on have the remote view on, showing the timer, on the same port. The tablet pairs once with a code (see [Pairing Devices](#remote-view-pairing)).
+De timer op afstand is nu de [weergave op afstand](#remote-view), met een eigen onderdeel in Instellingen: naast de timer kan die het aftellen tot de vergadering en de opgestoken handen in Zoom tonen. Profielen waarin de timer op afstand aan stond, hebben de weergave op afstand aan, met de timer, op dezelfde poort. De tablet wordt één keer met een code gekoppeld (zie [Apparaten koppelen](#remote-view-pairing)).
 
 ### Weergaveformaten van de timer {#timer-display-formats}
 
@@ -527,34 +527,34 @@ Toon een aftelling vóór geplande vergaderingen en laat optioneel zien of de ve
 
 Pas de tekstgrootte en kleuren van de timer aan en stel indicatoren voor overschrijding in, zoals afwijkende kleuren, knipperen en in optelmodus alleen de verstreken overschrijding tonen.
 
-## Remote View {#remote-view}
+## Weergave op afstand {#remote-view}
 
-### Remote View {#remote-view-enable}
+### Weergave op afstand {#remote-view-enable}
 
 <!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
 
-When turned on, M³ serves a read-only screen on your local network for a tablet or phone at the lectern, so the speaker sees the time without it being on the congregation's screen or in a Zoom share. All the controls stay in M³, and only [paired devices](#remote-view-pairing) can see it.
+Als deze optie aan staat, biedt M³ op je lokale netwerk een alleen-lezen scherm aan voor een tablet of telefoon bij het spreekgestoelte, zodat de spreker de tijd ziet zonder dat die op het scherm van de gemeente of in een Zoom-deling te zien is. Alle bediening blijft in M³, en alleen [gekoppelde apparaten](#remote-view-pairing) kunnen het zien.
 
-What it shows has a setting of its own for each part:
+Wat het toont, heeft voor elk onderdeel een eigen instelling:
 
-- **Show the meeting timer**: the part being timed, the time left and the overtime, during the meeting. It's only offered when the meeting timer is on.
-- **Show the countdown to the meeting**: before the meeting, a countdown to its start time, from the meeting schedule. **Start the countdown this many minutes before** sets when it appears.
-- **Show raised hands from Zoom**: the Zoom participants whose hand is raised, in the order they raised them. It's only offered when the Zoom Meeting Manager's raised-hand alert is on (Windows).
-- **Show the media window** (beta): the pictures and videos the media window shows (see [Media Window](#remote-view-media)).
+- **Vergadertimer tonen**: het onderdeel dat getimed wordt, de resterende tijd en de overtijd, tijdens de vergadering. Dit wordt alleen aangeboden als de vergadertimer aan staat.
+- **Aftellen tot de vergadering tonen**: vóór de vergadering een aftelling tot de begintijd, volgens het vergaderschema. **Begin zoveel minuten van tevoren met aftellen** bepaalt wanneer die verschijnt.
+- **Opgestoken handen uit Zoom tonen**: de Zoom-deelnemers die hun hand hebben opgestoken, in de volgorde waarin ze dat deden. Dit wordt alleen aangeboden als de hulp bij opgestoken handen van de Zoom-vergaderbeheerder aan staat (Windows).
+- **Mediavenster tonen** (bèta): de foto's en video's die het mediavenster toont (zie [Mediavenster](#remote-view-media)).
 
-When there's nothing else to show, the screen shows the time of day. With **Keep the screen on** (on by default), the page keeps the device's screen awake while it's open, so a tablet at the lectern doesn't lock or dim mid-part. It's set here, in M³, not on the device. Waar de browser dat niet toestaat op het gewone HTTP-adres van de pagina, speelt hij een stille video af om het scherm aan te houden.
+Als er verder niets te tonen is, toont het scherm de tijd. Met **Scherm aan houden** (standaard aan) houdt de pagina het scherm van het apparaat wakker zolang ze open is, zodat een tablet bij het spreekgestoelte niet vergrendelt of dimt midden in een onderdeel. Dit stel je hier in M³ in, niet op het apparaat. Waar de browser dat niet toestaat op het gewone HTTP-adres van de pagina, speelt hij een stille video af om het scherm aan te houden.
 
-**Default**: `false`; when on, the timer, the countdown (from 10 minutes before) and the raised hands are shown.
+**Standaard**: `false`; als het aan staat, worden de timer, het aftellen (vanaf 10 minuten van tevoren) en de opgestoken handen getoond.
 
-### Media Window (Beta) {#remote-view-media}
+### Mediavenster (bèta) {#remote-view-media}
 
 <!-- **Settings**: `remoteViewShowMedia` -->
 
-Shows the picture or video the media window shows, so the speaker sees what the congregation sees, with the time left in a video. For a song, it shows its title and the time left. The timer moves to a card beside it, with the raised hands under it, and on a phone held upright, everything is stacked. When nothing else is shown, the media takes the whole screen.
+Toont de foto of video die het mediavenster toont, zodat de spreker ziet wat de gemeente ziet, met de resterende tijd van een video. Bij een lied toont het de titel en de resterende tijd. De timer verhuist naar een kaart ernaast, met de opgestoken handen eronder, en op een rechtop gehouden telefoon staat alles onder elkaar. Als er verder niets getoond wordt, neemt de media het hele scherm in.
 
-The device plays the file itself, muted, so this computer does no extra work: a picture follows M³ as it's zoomed and moved, and a video starts once it really plays in the media window, then follows M³'s position and speed. The device keeps to M³'s clock, measuring the network's delay, so a video isn't behind by the time it takes to get there; a small difference is made up by playing a little faster or slower, and one of more than half a second by a jump. M³ only tells the device when something changes (play, pause, stop, speed, a jump to another point) and checks the video's position every 5 seconds. A website being shown isn't. Each file is only reachable by paired devices, at an address made for it that stops working once it's no longer shown. A device that can't play a video's format shows its title and time left instead.
+Het apparaat speelt het bestand zelf af, zonder geluid, zodat deze computer geen extra werk heeft: een foto volgt M³ als die wordt ingezoomd en verschoven, en een video start zodra die echt in het mediavenster speelt en volgt daarna de positie en snelheid van M³. Het apparaat houdt de klok van M³ aan en meet de vertraging van het netwerk, zodat een video niet achterloopt door de tijd die het kost om er te komen; een klein verschil wordt goedgemaakt door iets sneller of langzamer af te spelen, en een verschil van meer dan een halve seconde door een sprong. M³ laat het apparaat alleen iets weten als er iets verandert (afspelen, pauzeren, stoppen, snelheid, een sprong naar een ander punt) en controleert de positie van de video elke 5 seconden. Een website die in het mediavenster wordt getoond, verschijnt niet op het apparaat. Elk bestand is alleen bereikbaar voor gekoppelde apparaten, op een adres dat ervoor gemaakt is en dat niet meer werkt zodra het niet meer getoond wordt. Een apparaat dat het formaat van een video niet kan afspelen, toont in plaats daarvan de titel en de resterende tijd.
 
-**Default**: `false`.
+**Standaard**: `false`.
 
 ### Focus Layout {#remote-view-focus-layout}
 

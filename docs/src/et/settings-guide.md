@@ -505,7 +505,7 @@ Nõuanded kestavad alati ühe minuti. Koosoleku ajakava, planeeritud algusajad j
 
 ### Taimeri kaugkuva {#timer-remote}
 
-The timer remote is now the [remote view](#remote-view), with a section of its own in Settings: besides the timer, it can show the countdown to the meeting and Zoom's raised hands. Profiles that had the timer remote on have the remote view on, showing the timer, on the same port. The tablet pairs once with a code (see [Pairing Devices](#remote-view-pairing)).
+Taimeri kaugkuva on nüüd [kaugkuva](#remote-view), millel on seadetes oma jaotis: lisaks taimerile saab see näidata tagasilugemist koosoleku alguseni ja Zoomis tõstetud käsi. Profiilides, kus taimeri kaugkuva oli sisse lülitatud, on kaugkuva sisse lülitatud ja näitab taimerit samas pordis. Tahvelarvuti seotakse koodiga ainult üks kord (vt [Seadmete sidumine](#remote-view-pairing)).
 
 ### Taimeri kuvamisvormingud {#timer-display-formats}
 
@@ -527,34 +527,34 @@ Näita enne planeeritud koosolekuid tagasiarvestust ja vajaduse korral ka seda, 
 
 Saate kohandada taimeri teksti suurust ja värve ning seadistada üle aja näitajaid, nagu näiteks vahelduvad värvid, vilkumine ja ainult möödunud üle aja kuvamine loendamisrežiimis.
 
-## Remote View {#remote-view}
+## Kaugkuva {#remote-view}
 
-### Remote View {#remote-view-enable}
+### Kaugkuva {#remote-view-enable}
 
 <!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
 
-When turned on, M³ serves a read-only screen on your local network for a tablet or phone at the lectern, so the speaker sees the time without it being on the congregation's screen or in a Zoom share. All the controls stay in M³, and only [paired devices](#remote-view-pairing) can see it.
+Kui see on sisse lülitatud, pakub M³ sinu kohalikus võrgus ainult vaatamiseks mõeldud ekraani kõnepuldi juures olevale tahvelarvutile või telefonile, et kõneleja näeks aega, ilma et see oleks koguduse ekraanil või Zoomi jagamises. Kõik juhtnupud jäävad M³-sse ja seda näevad ainult [seotud seadmed](#remote-view-pairing).
 
-What it shows has a setting of its own for each part:
+Igal asjal, mida see näitab, on oma seade:
 
-- **Show the meeting timer**: the part being timed, the time left and the overtime, during the meeting. It's only offered when the meeting timer is on.
-- **Show the countdown to the meeting**: before the meeting, a countdown to its start time, from the meeting schedule. **Start the countdown this many minutes before** sets when it appears.
-- **Show raised hands from Zoom**: the Zoom participants whose hand is raised, in the order they raised them. It's only offered when the Zoom Meeting Manager's raised-hand alert is on (Windows).
-- **Show the media window** (beta): the pictures and videos the media window shows (see [Media Window](#remote-view-media)).
+- **Näita koosoleku taimerit**: ajastatav programmiosa, järelejäänud aeg ja üleaeg koosoleku ajal. Seda pakutakse ainult siis, kui koosoleku taimer on sisse lülitatud.
+- **Näita tagasilugemist koosoleku alguseni**: enne koosolekut tagasilugemine selle algusajani, koosolekute ajakava järgi. **Alusta tagasilugemist nii mitu minutit enne** määrab, millal see ilmub.
+- **Näita Zoomis tõstetud käsi**: Zoomi osalejad, kelle käsi on tõstetud, selles järjekorras, nagu nad käe tõstsid. Seda pakutakse ainult siis, kui Zoomi koosolekuhalduri tõstetud käte abiline on sisse lülitatud (Windows).
+- **Näita meediaakent** (beeta): pildid ja videod, mida meediaaken näitab (vt [Meediaaken](#remote-view-media)).
 
-When there's nothing else to show, the screen shows the time of day. With **Keep the screen on** (on by default), the page keeps the device's screen awake while it's open, so a tablet at the lectern doesn't lock or dim mid-part. It's set here, in M³, not on the device. Kui brauser ei luba seda lehe tavalisel HTTP-aadressil, esitab see ekraani sisselülitamiseks vaikse video.
+Kui muud näidata pole, näitab ekraan kellaaega. Kui **Hoia ekraan sees** on sisse lülitatud (vaikimisi sees), hoiab leht seadme ekraani avatud olles ärkvel, et kõnepuldi juures olev tahvelarvuti programmiosa keskel lukku ei läheks ega tumeneks. See seatakse siin, M³-s, mitte seadmes. Kui brauser ei luba seda lehe tavalisel HTTP-aadressil, esitab see ekraani sisselülitamiseks vaikse video.
 
-**Default**: `false`; when on, the timer, the countdown (from 10 minutes before) and the raised hands are shown.
+**Vaikimisi**: `väljas`; sisse lülitatuna näidatakse taimerit, tagasilugemist (alates 10 minutist enne) ja tõstetud käsi.
 
-### Media Window (Beta) {#remote-view-media}
+### Meediaaken (beeta) {#remote-view-media}
 
 <!-- **Settings**: `remoteViewShowMedia` -->
 
-Shows the picture or video the media window shows, so the speaker sees what the congregation sees, with the time left in a video. For a song, it shows its title and the time left. The timer moves to a card beside it, with the raised hands under it, and on a phone held upright, everything is stacked. When nothing else is shown, the media takes the whole screen.
+Näitab pilti või videot, mida meediaaken näitab, et kõneleja näeks seda, mida kogudus näeb, video puhul koos järelejäänud ajaga. Laulu puhul näitab see pealkirja ja järelejäänud aega. Taimer liigub kõrvale kaardile, tõstetud käed selle alla, ja püsti hoitud telefonis on kõik üksteise all. Kui midagi muud ei näidata, täidab meedia kogu ekraani.
 
-The device plays the file itself, muted, so this computer does no extra work: a picture follows M³ as it's zoomed and moved, and a video starts once it really plays in the media window, then follows M³'s position and speed. The device keeps to M³'s clock, measuring the network's delay, so a video isn't behind by the time it takes to get there; a small difference is made up by playing a little faster or slower, and one of more than half a second by a jump. M³ only tells the device when something changes (play, pause, stop, speed, a jump to another point) and checks the video's position every 5 seconds. A website being shown isn't. Each file is only reachable by paired devices, at an address made for it that stops working once it's no longer shown. A device that can't play a video's format shows its title and time left instead.
+Seade esitab faili ise, vaigistatult, nii et see arvuti ei tee lisatööd: pilt järgib M³-i, kui seda suurendatakse ja liigutatakse, ja video algab siis, kui see meediaaknas päriselt mängima hakkab, ning järgib seejärel M³ asukohta ja kiirust. Seade hoiab end M³ kellaga kooskõlas, mõõtes võrgu viivitust, nii et video ei jää maha selle aja võrra, mis kulub sinna jõudmiseks; väike erinevus tasandatakse veidi kiirema või aeglasema esitamisega ja üle poolesekundiline erinevus hüppega. M³ teavitab seadet ainult siis, kui midagi muutub (esitus, paus, peatamine, kiirus, hüpe teise kohta), ja kontrollib video asukohta iga 5 sekundi järel. Meediaaknas näidatavat veebisaiti seadmes ei näidata. Iga fail on kättesaadav ainult seotud seadmetele, selle jaoks loodud aadressil, mis lakkab töötamast kohe, kui faili enam ei näidata. Seade, mis ei suuda video vormingut esitada, näitab selle asemel pealkirja ja järelejäänud aega.
 
-**Default**: `false`.
+**Vaikimisi**: `väljas`.
 
 ### Focus Layout {#remote-view-focus-layout}
 

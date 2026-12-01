@@ -505,7 +505,7 @@ Der Rat dauert immer eine Minute. Der Zeitplan der Zusammenkunft, die geplanten 
 
 ### Timer-Fernanzeige {#timer-remote}
 
-The timer remote is now the [remote view](#remote-view), with a section of its own in Settings: besides the timer, it can show the countdown to the meeting and Zoom's raised hands. Profiles that had the timer remote on have the remote view on, showing the timer, on the same port. The tablet pairs once with a code (see [Pairing Devices](#remote-view-pairing)).
+Die Timer-Fernanzeige ist jetzt die [Fernanzeige](#remote-view) mit einem eigenen Abschnitt in den Einstellungen: Neben dem Timer kann sie den Countdown bis zur Zusammenkunft und die erhobenen Hände in Zoom anzeigen. Profile, in denen die Timer-Fernanzeige eingeschaltet war, haben die Fernanzeige eingeschaltet, mit dem Timer, auf demselben Port. Das Tablet wird einmal mit einem Code gekoppelt (siehe [Geräte koppeln](#remote-view-pairing)).
 
 ### Timer-Anzeigeformate {#timer-display-formats}
 
@@ -527,34 +527,34 @@ Zeigen Sie vor geplanten Zusammenkünften einen Countdown an und lassen Sie opti
 
 Passen Sie Textgröße und Farben des Timers an und konfigurieren Sie Hinweise auf Überziehungen, etwa andere Farben, Blinken oder die Anzeige nur der überzogenen Zeit im Hochzählmodus.
 
-## Remote View {#remote-view}
+## Fernanzeige {#remote-view}
 
-### Remote View {#remote-view-enable}
+### Fernanzeige {#remote-view-enable}
 
 <!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
 
-When turned on, M³ serves a read-only screen on your local network for a tablet or phone at the lectern, so the speaker sees the time without it being on the congregation's screen or in a Zoom share. All the controls stay in M³, and only [paired devices](#remote-view-pairing) can see it.
+Wenn diese Option eingeschaltet ist, stellt M³ in Ihrem lokalen Netzwerk eine reine Anzeige für ein Tablet oder Smartphone am Rednerpult bereit, damit der Redner die Zeit sieht, ohne dass sie auf dem Bildschirm im Saal oder in einer Zoom-Freigabe erscheint. Die gesamte Steuerung bleibt in M³, und nur [gekoppelte Geräte](#remote-view-pairing) können sie sehen.
 
-What it shows has a setting of its own for each part:
+Was sie anzeigt, hat für jeden Teil eine eigene Einstellung:
 
-- **Show the meeting timer**: the part being timed, the time left and the overtime, during the meeting. It's only offered when the meeting timer is on.
-- **Show the countdown to the meeting**: before the meeting, a countdown to its start time, from the meeting schedule. **Start the countdown this many minutes before** sets when it appears.
-- **Show raised hands from Zoom**: the Zoom participants whose hand is raised, in the order they raised them. It's only offered when the Zoom Meeting Manager's raised-hand alert is on (Windows).
-- **Show the media window** (beta): the pictures and videos the media window shows (see [Media Window](#remote-view-media)).
+- **Zusammenkunfts-Timer anzeigen**: der Programmpunkt, dessen Zeit gemessen wird, die verbleibende Zeit und die Überziehung, während der Zusammenkunft. Die Option wird nur angeboten, wenn der Zusammenkunfts-Timer eingeschaltet ist.
+- **Countdown bis zur Zusammenkunft anzeigen**: vor der Zusammenkunft ein Countdown bis zu ihrem Beginn, laut dem Zusammenkunftsplan. **Countdown so viele Minuten vorher starten** legt fest, wann er erscheint.
+- **Erhobene Hände aus Zoom anzeigen**: die Zoom-Teilnehmer, die die Hand erhoben haben, in der Reihenfolge, in der sie sie erhoben haben. Die Option wird nur angeboten, wenn der Helfer für erhobene Hände des Zoom Meeting Managers eingeschaltet ist (Windows).
+- **Medienfenster anzeigen** (Beta): die Bilder und Videos, die das Medienfenster zeigt (siehe [Medienfenster](#remote-view-media)).
 
-When there's nothing else to show, the screen shows the time of day. With **Keep the screen on** (on by default), the page keeps the device's screen awake while it's open, so a tablet at the lectern doesn't lock or dim mid-part. It's set here, in M³, not on the device. Wo der Browser das auf der einfachen HTTP-Adresse der Seite nicht zulässt, spielt sie stattdessen ein stummes Video ab, um den Bildschirm eingeschaltet zu halten.
+Wenn nichts anderes anzuzeigen ist, zeigt der Bildschirm die Uhrzeit. Mit **Bildschirm eingeschaltet lassen** (standardmäßig eingeschaltet) hält die Seite den Bildschirm des Geräts wach, solange sie geöffnet ist, damit ein Tablet am Rednerpult während eines Programmpunkts nicht sperrt oder dunkler wird. Das wird hier in M³ eingestellt, nicht auf dem Gerät. Wo der Browser das auf der einfachen HTTP-Adresse der Seite nicht zulässt, spielt sie stattdessen ein stummes Video ab, um den Bildschirm eingeschaltet zu halten.
 
-**Default**: `false`; when on, the timer, the countdown (from 10 minutes before) and the raised hands are shown.
+**Standard**: `false`; wenn eingeschaltet, werden der Timer, der Countdown (ab 10 Minuten vorher) und die erhobenen Hände angezeigt.
 
-### Media Window (Beta) {#remote-view-media}
+### Medienfenster (Beta) {#remote-view-media}
 
 <!-- **Settings**: `remoteViewShowMedia` -->
 
-Shows the picture or video the media window shows, so the speaker sees what the congregation sees, with the time left in a video. For a song, it shows its title and the time left. The timer moves to a card beside it, with the raised hands under it, and on a phone held upright, everything is stacked. When nothing else is shown, the media takes the whole screen.
+Zeigt das Bild oder Video, das das Medienfenster zeigt, damit der Redner sieht, was die Versammlung sieht, bei einem Video mit der verbleibenden Zeit. Bei einem Lied werden der Titel und die verbleibende Zeit angezeigt. Der Timer rückt in eine Karte daneben, mit den erhobenen Händen darunter, und auf einem hochkant gehaltenen Smartphone wird alles untereinander angeordnet. Wenn sonst nichts angezeigt wird, nimmt das Medium den ganzen Bildschirm ein.
 
-The device plays the file itself, muted, so this computer does no extra work: a picture follows M³ as it's zoomed and moved, and a video starts once it really plays in the media window, then follows M³'s position and speed. The device keeps to M³'s clock, measuring the network's delay, so a video isn't behind by the time it takes to get there; a small difference is made up by playing a little faster or slower, and one of more than half a second by a jump. M³ only tells the device when something changes (play, pause, stop, speed, a jump to another point) and checks the video's position every 5 seconds. A website being shown isn't. Each file is only reachable by paired devices, at an address made for it that stops working once it's no longer shown. A device that can't play a video's format shows its title and time left instead.
+Das Gerät spielt die Datei selbst ab, stumm, sodass dieser Computer keine zusätzliche Arbeit hat: Ein Bild folgt M³, wenn es vergrößert und verschoben wird, und ein Video startet, sobald es im Medienfenster wirklich abgespielt wird, und folgt dann der Position und Geschwindigkeit von M³. Das Gerät richtet sich nach der Uhr von M³ und misst die Verzögerung des Netzwerks, sodass ein Video nicht um die Übertragungszeit hinterherhinkt; ein kleiner Unterschied wird durch etwas schnelleres oder langsameres Abspielen ausgeglichen, einer von mehr als einer halben Sekunde durch einen Sprung. M³ benachrichtigt das Gerät nur, wenn sich etwas ändert (Wiedergabe, Pause, Stopp, Geschwindigkeit, ein Sprung an eine andere Stelle), und prüft die Position des Videos alle 5 Sekunden. Eine Website, die im Medienfenster gezeigt wird, erscheint nicht auf dem Gerät. Jede Datei ist nur für gekoppelte Geräte erreichbar, unter einer eigens dafür erstellten Adresse, die nicht mehr funktioniert, sobald die Datei nicht mehr gezeigt wird. Ein Gerät, das das Format eines Videos nicht abspielen kann, zeigt stattdessen seinen Titel und die verbleibende Zeit.
 
-**Default**: `false`.
+**Standard**: `false`.
 
 ### Focus Layout {#remote-view-focus-layout}
 

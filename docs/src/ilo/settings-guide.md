@@ -505,7 +505,7 @@ Maysa a minuto latta ti balakad. Agpada latta ti eskediul ti gimong, dagiti napl
 
 ### Remote ti Timer {#timer-remote}
 
-The timer remote is now the [remote view](#remote-view), with a section of its own in Settings: besides the timer, it can show the countdown to the meeting and Zoom's raised hands. Profiles that had the timer remote on have the remote view on, showing the timer, on the same port. The tablet pairs once with a code (see [Pairing Devices](#remote-view-pairing)).
+Ti remote ti timer ket [remote view](#remote-view) itan, nga addaan iti bukodna a seksion iti Dagiti Setting: malaksid iti timer, maipakitana ti countdown ti gimong ken dagiti nakangato nga ima iti Zoom. Dagiti profile a naka-on ti remote ti timer ket naka-on ti remote view-da, nga ipakpakitana ti timer, iti isu met laeng a port. Maminsan laeng a ma-pair ti tablet babaen ti code (kitaem ti [Panag-pair kadagiti Device](#remote-view-pairing)).
 
 ### Dagiti Pormat ti Pannakaipakita ti Timer {#timer-display-formats}
 
@@ -533,26 +533,26 @@ I-customize ti kadakkel ken kolor ti teksto ti timer, ken i-set up dagiti pagila
 
 <!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
 
-When turned on, M³ serves a read-only screen on your local network for a tablet or phone at the lectern, so the speaker sees the time without it being on the congregation's screen or in a Zoom share. All the controls stay in M³, and only [paired devices](#remote-view-pairing) can see it.
+No naka-on, mangipaay ti M³ iti iskrin a para laeng iti panangkita iti lokal a network-mo para iti tablet wenno telepono iti pulpito, tapno makita ti ispiker ti oras a saan nga agparang dayta iti iskrin ti kongregasion wenno iti panangi-share iti Zoom. Agtalinaed iti M³ amin a kontrol, ket dagiti laeng [naka-pair a device](#remote-view-pairing) ti makakita iti dayta.
 
-What it shows has a setting of its own for each part:
+Addaan ti tunggal paset nga ipakpakitana iti bukodna a setting:
 
-- **Show the meeting timer**: the part being timed, the time left and the overtime, during the meeting. It's only offered when the meeting timer is on.
-- **Show the countdown to the meeting**: before the meeting, a countdown to its start time, from the meeting schedule. **Start the countdown this many minutes before** sets when it appears.
-- **Show raised hands from Zoom**: the Zoom participants whose hand is raised, in the order they raised them. It's only offered when the Zoom Meeting Manager's raised-hand alert is on (Windows).
-- **Show the media window** (beta): the pictures and videos the media window shows (see [Media Window](#remote-view-media)).
+- **Ipakita ti timer ti gimong**: ti paset nga or-orasan, ti nabati nga oras, ken ti sobra nga oras, bayat ti gimong. Maipaay laeng daytoy no naka-on ti timer ti gimong.
+- **Ipakita ti countdown ti gimong**: sakbay ti gimong, maysa a countdown agingga iti oras ti pangrugianna, a maibatay iti eskediul ti gimong. Ti **Rugian ti countdown iti kastoy a minuto sakbayna** ti mangikeddeng no kaano nga agparang dayta.
+- **Ipakita dagiti nakangato nga ima manipud iti Zoom**: dagiti participant iti Zoom a nakangato ti imada, iti urnos ti panangingatoda. Maipaay laeng daytoy no naka-on ti Katulongan iti nakangato nga ima ti Zoom Meeting Manager (Windows).
+- **Ipakita ti window ti media** (beta): dagiti ladawan ken video nga ipakpakita ti window ti media (kitaem ti [Window ti Media](#remote-view-media)).
 
-When there's nothing else to show, the screen shows the time of day. With **Keep the screen on** (on by default), the page keeps the device's screen awake while it's open, so a tablet at the lectern doesn't lock or dim mid-part. It's set here, in M³, not on the device. No saan nga ipalubos dayta ti browser iti plain-HTTP nga address ti panid, mangi-play ketdi iti video nga awan unina tapno agtalinaed a naka-on ti iskrin.
+No awanen ti sabali nga ipakita, ipakita ti iskrin ti oras. No naka-on ti **Pagtalinaeden a naka-on ti iskrin** (naka-on a kas default), pagtalinaeden ti panid a naka-on ti iskrin ti device bayat a nakalukat dayta, tapno saan nga ag-lock wenno agkusnaw ti tablet iti pulpito iti tengnga ti paset. Maikabil daytoy ditoy, iti M³, saan nga iti device. No saan nga ipalubos dayta ti browser iti plain-HTTP nga address ti panid, mangi-play ketdi iti video nga awan unina tapno agtalinaed a naka-on ti iskrin.
 
-**Default**: `false`; when on, the timer, the countdown (from 10 minutes before) and the raised hands are shown.
+**Default**: `false`; no naka-on, maipakita ti timer, ti countdown (manipud 10 minuto sakbayna), ken dagiti nakangato nga ima.
 
-### Media Window (Beta) {#remote-view-media}
+### Window ti Media (Beta) {#remote-view-media}
 
 <!-- **Settings**: `remoteViewShowMedia` -->
 
-Shows the picture or video the media window shows, so the speaker sees what the congregation sees, with the time left in a video. For a song, it shows its title and the time left. The timer moves to a card beside it, with the raised hands under it, and on a phone held upright, everything is stacked. When nothing else is shown, the media takes the whole screen.
+Ipakitana ti ladawan wenno video nga ipakpakita ti window ti media, tapno makita ti ispiker ti makitkita ti kongregasion, agraman ti nabati nga oras ti video. No kanta, ipakitana ti titulo ken ti nabati nga oras. Maiyalis ti timer iti card iti abayna, nga adda dagiti nakangato nga ima iti baba, ket iti telepono a nakatakder, agsasaruno amin iti agpababa. No awan ti sabali a maipakpakita, sakupen ti media ti intero nga iskrin.
 
-The device plays the file itself, muted, so this computer does no extra work: a picture follows M³ as it's zoomed and moved, and a video starts once it really plays in the media window, then follows M³'s position and speed. The device keeps to M³'s clock, measuring the network's delay, so a video isn't behind by the time it takes to get there; a small difference is made up by playing a little faster or slower, and one of more than half a second by a jump. M³ only tells the device when something changes (play, pause, stop, speed, a jump to another point) and checks the video's position every 5 seconds. A website being shown isn't. Each file is only reachable by paired devices, at an address made for it that stops working once it's no longer shown. A device that can't play a video's format shows its title and time left instead.
+Ti device a mismo ti mangi-play iti file, naka-mute, isu nga awan ti sobra a trabaho daytoy a kompiuter: suroten ti ladawan ti M³ no ma-zoom ken maiyalis, ket mangrugi ti video apaman a pudno nga ag-play dayta iti window ti media, sa surotenna ti posision ken kapartak ti M³. Suroten ti device ti relo ti M³, babaen ti panangrukod iti delay ti network, isu a saan a maladaw ti video iti oras a kasapulan tapno makadanon; ti bassit a pagdumaan ket maibalubal babaen ti bassit a kapartak wenno kabannayat a panag-play, ken ti nasurok a kagudua ti segundo babaen ti panaglagto. Ibaga laeng ti M³ iti device no adda agbaliw (play, pause, stop, kapartak, panaglagto iti sabali a paset) ken kitaenna ti posision ti video iti tunggal 5 segundo. Saan nga agparang iti device ti website a maipakpakita iti window ti media. Dagiti laeng naka-pair a device ti makaserrek iti tunggal file, iti address a naaramid para iti dayta a saanen nga agandar no saanen a maipakpakita. Ti device a saan a makapag-play iti format ti video ket ipakitana ketdi ti titulo ken nabati nga orasna.
 
 **Default**: `false`.
 
