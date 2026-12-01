@@ -220,7 +220,10 @@ describe('MediaGroup, hidden', () => {
       props: {
         element: {
           ...mockElement,
-          children: [{ ...mockElement.children[0], hidden: true }],
+          children: mockElement.children.map((child) => ({
+            ...child,
+            hidden: true,
+          })),
         },
         expanded: false,
       },
