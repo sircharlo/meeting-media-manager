@@ -96,7 +96,7 @@ Mídias para as reuniões das Testemunhas de Jeová podem ser baixadas automatic
 
 ### Idiomas de interface {#interface-languages}
 
-O próprio M³ foi traduzido para vários idiomas por voluntários. Você pode escolher o idioma da interface do M³, independentemente do idioma usado para baixar as mídias. Isso significa que você pode usar o M3 no seu idioma de preferência, enquanto baixa mídia em qualquer outro idioma suportado.
+O próprio M³ foi traduzido para vários idiomas por voluntários. Você pode escolher o idioma da interface do M³, independentemente do idioma usado para baixar as mídias. Isso significa que você pode usar o M³ no seu idioma de preferência, enquanto baixa mídia em qualquer outro idioma suportado.
 
 Para detalhes sobre idiomas alternativos e legendas, consulte as [Perguntas frequentes](faq#language-support).
 
