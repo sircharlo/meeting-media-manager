@@ -28,6 +28,12 @@ interface Store {
   /** Answers to the "Did you know?" feature suggestions, per profile. */
   featureNudges: Partial<Record<string, FeatureNudgeProfileState>>;
   quickStartTourSeen: Partial<Record<string, boolean>>;
+  /**
+   * Profiles whose setup wizard was started but never reached its last step,
+   * e.g. because the app was closed during it. Opening one goes back to the
+   * wizard instead of the settings.
+   */
+  setupUnfinished: Partial<Record<string, boolean>>;
 }
 
 /**
@@ -170,6 +176,7 @@ export const useCongregationSettingsStore = defineStore(
         delete this.dateReminderSnoozes[congId];
         delete this.featureNudges[congId];
         delete this.quickStartTourSeen[congId];
+        delete this.setupUnfinished[congId];
         delete useJwStore().lookupPeriod[congId];
       },
       dismissAnnouncement(congId: string, id: string) {
@@ -198,6 +205,15 @@ export const useCongregationSettingsStore = defineStore(
       resetFeatureNudges(congId: string) {
         if (!congId) return;
         delete this.featureNudges[congId];
+      },
+      /** Whether the profile's setup wizard is still to be finished. */
+      setSetupUnfinished(congId: string, unfinished: boolean) {
+        if (!congId) return;
+        if (unfinished) {
+          this.setupUnfinished[congId] = true;
+        } else {
+          delete this.setupUnfinished[congId];
+        }
       },
       /**
        * Keeps a profile's reminder to add a special date quiet until `until`
@@ -344,6 +360,7 @@ export const useCongregationSettingsStore = defineStore(
         dateReminderSnoozes: {},
         featureNudges: {},
         quickStartTourSeen: {},
+        setupUnfinished: {},
       };
     },
   },

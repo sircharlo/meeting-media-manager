@@ -33,7 +33,7 @@
     <!-- Main content -->
     <q-page-container class="app-main-scroll main-bg">
       <AnnouncementBanner />
-      <router-view />
+      <PageView />
     </q-page-container>
 
     <MediaPreview />
@@ -132,6 +132,7 @@ import TimerDockPanel from 'components/media/TimerDockPanel.vue';
 import ActionIsland from 'components/ui/ActionIsland.vue';
 import AnnouncementBanner from 'components/ui/AnnouncementBanner.vue';
 import NavDrawer from 'components/ui/NavDrawer.vue';
+import PageView from 'components/ui/PageView.vue';
 import ZoomDisplaySetupTour from 'components/ui/ZoomDisplaySetupTour.vue';
 import { storeToRefs } from 'pinia';
 import { useMeta, useQuasar } from 'quasar';

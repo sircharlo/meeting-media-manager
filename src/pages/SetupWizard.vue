@@ -777,7 +777,7 @@
             <q-btn
               color="primary"
               :label="t('media-playback')"
-              @click="goToPage('/media-calendar')"
+              @click="finishSetup"
             />
           </q-stepper-navigation>
         </q-step>
@@ -832,6 +832,7 @@ import { markSetUpThisSession } from 'src/helpers/feature-nudges';
 import { getRendererPlatform } from 'src/helpers/fs';
 import { downloadSongbookVideos, fetchMedia } from 'src/helpers/jw-media';
 import { createTemporaryNotification } from 'src/helpers/notifications';
+import { pageProfile } from 'src/helpers/setup-wizard';
 import { matchSystemLocale } from 'src/helpers/system-locale';
 import { localeOptions } from 'src/i18n';
 import { addToDate, formatDate, getLocalDate } from 'src/utils/date';
@@ -843,7 +844,7 @@ import { useJwStore } from 'stores/jw';
 import { useObsStateStore } from 'stores/obs-state';
 import { computed, nextTick, onMounted, ref, useTemplateRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { onBeforeRouteLeave, useRouter } from 'vue-router';
+import { onBeforeRouteLeave, onBeforeRouteUpdate, useRouter } from 'vue-router';
 
 const { t } = useI18n();
 useMeta({ title: t('setup-wizard') });
@@ -973,8 +974,8 @@ const goToPage = (path: string) => {
 
 // Shared by the explicit Cancel button and the route-leave guard below -
 // each caller handles navigation/cache-removal timing itself (the button
-// fires goToPage before awaiting cache removal; the guard needs to let the
-// already-in-flight navigation proceed via next() at the same point).
+// fires goToPage before awaiting cache removal; the guard lets the
+// already-in-flight navigation go on without waiting for it).
 const resetAfterCancelingSetup = (congId: string) => {
   deleteCongregation(congId);
   currentCongregation.value = '';
@@ -1015,15 +1016,13 @@ const cancelAbandonSetup = () => {
   resolveAbandonSetupConfirm = null;
 };
 
-onBeforeRouteLeave(async (_to, _from, next) => {
+/** Whether the navigation may leave this setup, once the user is asked. */
+const confirmLeavingSetup = async (): Promise<boolean> => {
   // Already handled by the explicit Cancel button's own cleanup - don't
   // re-prompt for the navigation that button itself triggers. Also skip
   // once setup has essentially completed (the final "congratulations" step)
   // - leaving from there is finishing, not abandoning.
-  if (isPerformingCancelCleanup || step.value === 300) {
-    next();
-    return;
-  }
+  if (isPerformingCancelCleanup || step.value === FINAL_STEP) return true;
 
   const congId = setupProfileId();
   // Leaving through the profile picker: it has already switched to the
@@ -1040,8 +1039,7 @@ onBeforeRouteLeave(async (_to, _from, next) => {
   if (!confirmed) {
     // Back to the setup, on the profile it sets up.
     if (switchedProfile) await currentState.setCongregation(congId);
-    next(false);
-    return;
+    return false;
   }
 
   if (switchedProfile) {
@@ -1050,11 +1048,33 @@ onBeforeRouteLeave(async (_to, _from, next) => {
   } else {
     resetAfterCancelingSetup(congId);
   }
-  next();
-  await removeCongregationCache(congId);
-});
+  // The navigation doesn't wait for the files.
+  void removeCongregationCache(congId);
+  return true;
+};
+
+onBeforeRouteLeave(confirmLeavingSetup);
+
+// The profile picker opens the wizard for another profile (one it has just
+// created, or one whose setup was left unfinished) at another address, where
+// the main layout shows a new wizard for it (see PageView.vue): this one's
+// setup is left, as when leaving the page.
+onBeforeRouteUpdate((to, from) =>
+  pageProfile(to) === pageProfile(from) ? true : confirmLeavingSetup(),
+);
 
 const step = ref(1);
+/** The "M³ is now ready to be used" step, reached once the setup is done. */
+const FINAL_STEP = 300;
+
+/** Media playback needs every required setting, like the side menu's link. */
+const finishSetup = () => {
+  goToPage(
+    currentState.invalidSettings(setupProfileId())
+      ? '/settings'
+      : '/media-calendar',
+  );
+};
 
 // The Zoom Meeting Manager (Windows only) is offered in place of the older
 // Zoom integration, which only sends a screen-sharing keyboard shortcut.
@@ -1195,6 +1215,16 @@ const openCongregationLookup = () => {
 
 watch(isSetupDone, (isDone) => {
   if (isDone) celebrateSetup();
+});
+
+// Until its last step, the profile is still to be set up: if the app closes
+// meanwhile (which skips the leave guard above), opening the profile again
+// comes back here.
+watchImmediate(step, (current) => {
+  congregationSettings.setSetupUnfinished(
+    setupProfileId(),
+    current !== FINAL_STEP,
+  );
 });
 
 watch(step, () => {
