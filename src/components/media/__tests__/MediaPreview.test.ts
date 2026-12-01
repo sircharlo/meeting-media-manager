@@ -372,7 +372,7 @@ describe('MediaPreview capture mode (dev toggle)', () => {
     expect(wrapper.get('.media-preview-mode-toggle').text()).toBe('video');
   });
 
-  it('shows the captured stream as it is, sized for the collapsed preview at up to 30 frames a second', async () => {
+  it('shows the captured stream as it is, sized for the collapsed preview at up to 15 frames a second', async () => {
     localStorage.setItem('mediaPreviewRenderMode', 'video');
     const { getUserMedia, stream } = mockCaptureSuccess();
     seedStores();
@@ -382,7 +382,7 @@ describe('MediaPreview capture mode (dev toggle)', () => {
     expect(getMandatory(getUserMedia)).toMatchObject({
       chromeMediaSource: 'tab',
       chromeMediaSourceId: 'media-window-source-1',
-      maxFrameRate: 30,
+      maxFrameRate: 15,
       // The bounds also keep Chromium off its tab-capture default of a
       // fixed frame sized from the largest dimensions across all displays,
       // which letterboxes the media window with black bars baked into every
@@ -420,7 +420,7 @@ describe('MediaPreview capture mode (dev toggle)', () => {
     expect(getUserMedia).toHaveBeenCalledTimes(2);
     expect(getMandatory(getUserMedia)).toMatchObject({
       ...getZoomedInBounds(),
-      maxFrameRate: 30,
+      maxFrameRate: 15,
     });
 
     await wrapper.get('.media-preview').trigger('click');
@@ -698,7 +698,7 @@ describe('MediaPreview capture mode (dev toggle)', () => {
       expect(getUserMedia).toHaveBeenCalledTimes(3);
       expect(getMandatory(getUserMedia)).toMatchObject({
         ...getZoomedInBounds(original.width * 2, original.height * 2),
-        maxFrameRate: 30,
+        maxFrameRate: 15,
       });
     } finally {
       setViewport(original.width, original.height);

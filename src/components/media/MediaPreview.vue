@@ -303,9 +303,12 @@ const stopCaptureStream = (keepLastFrame = false) => {
   releaseCaptureStream(keepLastFrame);
 };
 
-// The 30 frames a second nearly all media has, without following a 60 fps
-// fade or animation in the media window frame for frame.
-const CAPTURE_MAX_FRAME_RATE = 30;
+// Every captured frame is read back from the GPU, and while it's captured the
+// media window gives up its hardware video path, so the capture's cost grows
+// with its frame rate. 15 a second is smooth enough to follow along in a
+// preview, and costs about a third less CPU than following a 24-30 fps video
+// frame for frame.
+const CAPTURE_MAX_FRAME_RATE = 15;
 
 // The preview box's size in CSS px, from the same rules as its CSS
 // (.media-preview and .media-preview--fullscreen) rather than measured: the

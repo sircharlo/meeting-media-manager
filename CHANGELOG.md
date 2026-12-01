@@ -14,6 +14,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 
 - 🛠️ **Zoom on the TV**: With the Zoom Meeting Manager on, when you answer **Yes** to the question about Zoom on the TV while Zoom shows the meeting in a single window, M³ now says so first, and how to turn on Zoom's **Dual window**, which shows the participants in a window of their own that M³ puts full screen on the TV. Once it's on, **Check again** goes on with the setup. **We won't use Dual window for now** goes on with you putting Zoom's meeting window on the TV yourself, which isn't the recommended setup: it's more for the operator to handle, and more distracting for the audience.
 - 🛠️ **Zoom Meeting Manager**: M³ now notices a raised hand within a second, instead of up to 4 seconds later. Once it has found Zoom's participants list, it reads it in about a hundredth of a second, instead of looking through all of Zoom's meeting window each time, so reading it every second doesn't slow Zoom down.
+- 🛠️ **Media Preview**: While a video plays, the media preview now shows it at up to 15 frames a second instead of 30. That's still smooth enough to follow along, and it takes about a third less of the computer's processor.
 
 ### 🐞 Bug Fixes
 
