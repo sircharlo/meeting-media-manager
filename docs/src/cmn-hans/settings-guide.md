@@ -505,7 +505,7 @@ M³ 会在共享文件夹中为每个即将举行的聚会创建一个文件夹�
 
 ### 远程计时器 {#timer-remote}
 
-The timer remote is now the [remote view](#remote-view), with a section of its own in Settings: besides the timer, it can show the countdown to the meeting and Zoom's raised hands. Profiles that had the timer remote on have the remote view on, showing the timer, on the same port. The tablet pairs once with a code (see [Pairing Devices](#remote-view-pairing)).
+远程计时器现在改为[远程显示](#remote-view)，并在设置中有了自己的部分：除了计时器，它还可以显示聚会倒计时和 Zoom 中举手的参与者。之前开启了远程计时器的配置现在会开启远程显示，显示计时器，并使用同一个端口。平板电脑只需用代码配对一次（请参阅[配对设备](#remote-view-pairing)）。
 
 ### 计时器显示格式 {#timer-display-formats}
 
@@ -527,34 +527,34 @@ The timer remote is now the [remote view](#remote-view), with a section of its o
 
 可以自定义计时器的文字大小和颜色，并设置超时提示，例如不同的背景和文字颜色、闪烁效果，以及在正计时模式下只显示超出的时间。
 
-## Remote View {#remote-view}
+## 远程显示 {#remote-view}
 
-### Remote View {#remote-view-enable}
+### 远程显示 {#remote-view-enable}
 
 <!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
 
-When turned on, M³ serves a read-only screen on your local network for a tablet or phone at the lectern, so the speaker sees the time without it being on the congregation's screen or in a Zoom share. All the controls stay in M³, and only [paired devices](#remote-view-pairing) can see it.
+开启后，M³ 会在你的本地网络上为讲台上的平板电脑或手机提供一个只读屏幕，让讲者看到时间，而不必将其显示在会众的屏幕上或 Zoom 共享画面中。所有控制仍保留在 M³ 中，只有[已配对的设备](#remote-view-pairing)才能查看。
 
-What it shows has a setting of its own for each part:
+它显示的每一项都有自己的设置：
 
-- **Show the meeting timer**: the part being timed, the time left and the overtime, during the meeting. It's only offered when the meeting timer is on.
-- **Show the countdown to the meeting**: before the meeting, a countdown to its start time, from the meeting schedule. **Start the countdown this many minutes before** sets when it appears.
-- **Show raised hands from Zoom**: the Zoom participants whose hand is raised, in the order they raised them. It's only offered when the Zoom Meeting Manager's raised-hand alert is on (Windows).
-- **Show the media window** (beta): the pictures and videos the media window shows (see [Media Window](#remote-view-media)).
+- **显示聚会计时器**：聚会期间正在计时的节目部分、剩余时间和超时时间。只有在开启聚会计时器时才会提供此选项。
+- **显示聚会倒计时**：聚会开始前，根据聚会时间表倒数到开始时间。**在聚会前多少分钟开始倒计时**决定倒计时何时出现。
+- **显示 Zoom 中举手的参与者**：按举手顺序列出已举手的 Zoom 参与者。只有在开启 Zoom 会议管理器的举手助手时才会提供此选项（Windows）。
+- **显示媒体窗口**（测试版）：媒体窗口中显示的图片和视频（请参阅[媒体窗口](#remote-view-media)）。
 
-When there's nothing else to show, the screen shows the time of day. With **Keep the screen on** (on by default), the page keeps the device's screen awake while it's open, so a tablet at the lectern doesn't lock or dim mid-part. It's set here, in M³, not on the device. 如果浏览器不允许在该页面的普通 HTTP 地址上这样做，页面会播放无声视频来保持屏幕常亮。
+没有其他内容可显示时，屏幕会显示当前时间。开启**保持屏幕常亮**（默认开启）后，页面打开期间会让设备屏幕保持常亮，以免讲台上的平板电脑在节目进行中锁定或变暗。此选项在 M³ 中设置，而不是在设备上设置。如果浏览器不允许在该页面的普通 HTTP 地址上这样做，页面会播放无声视频来保持屏幕常亮。
 
-**Default**: `false`; when on, the timer, the countdown (from 10 minutes before) and the raised hands are shown.
+**默认**：`false`；开启后会显示计时器、倒计时（从 10 分钟前开始）和举手的参与者。
 
-### Media Window (Beta) {#remote-view-media}
+### 媒体窗口（测试版） {#remote-view-media}
 
 <!-- **Settings**: `remoteViewShowMedia` -->
 
-Shows the picture or video the media window shows, so the speaker sees what the congregation sees, with the time left in a video. For a song, it shows its title and the time left. The timer moves to a card beside it, with the raised hands under it, and on a phone held upright, everything is stacked. When nothing else is shown, the media takes the whole screen.
+显示媒体窗口中显示的图片或视频，让讲者看到会众所看到的内容，视频还会显示剩余时间。如果是诗歌，则显示标题和剩余时间。计时器会移到旁边的卡片中，举手的参与者显示在它下面；在竖着拿的手机上，所有内容会上下堆叠。没有其他内容显示时，媒体会占满整个屏幕。
 
-The device plays the file itself, muted, so this computer does no extra work: a picture follows M³ as it's zoomed and moved, and a video starts once it really plays in the media window, then follows M³'s position and speed. The device keeps to M³'s clock, measuring the network's delay, so a video isn't behind by the time it takes to get there; a small difference is made up by playing a little faster or slower, and one of more than half a second by a jump. M³ only tells the device when something changes (play, pause, stop, speed, a jump to another point) and checks the video's position every 5 seconds. A website being shown isn't. Each file is only reachable by paired devices, at an address made for it that stops working once it's no longer shown. A device that can't play a video's format shows its title and time left instead.
+设备会自行静音播放文件，因此这台计算机不需要做额外的工作：图片会随着 M³ 中的缩放和移动而变化，视频会在媒体窗口中真正开始播放后才开始，然后跟随 M³ 的播放位置和速度。设备会测量网络延迟，与 M³ 的时钟保持一致，因此视频不会因传输时间而落后；较小的差异会通过稍快或稍慢地播放来弥补，超过半秒的差异则直接跳转。 M³ 只在有变化时（播放、暂停、停止、速度、跳转到其他位置）通知设备，并每 5 秒检查一次视频的位置。媒体窗口中显示的网站不会显示在设备上。每个文件只能由已配对的设备通过专门为它创建的地址访问，文件不再显示后，该地址就会失效。如果设备无法播放某个视频格式，就会改为显示它的标题和剩余时间。
 
-**Default**: `false`.
+**默认**：`false`.
 
 ### Focus Layout {#remote-view-focus-layout}
 
