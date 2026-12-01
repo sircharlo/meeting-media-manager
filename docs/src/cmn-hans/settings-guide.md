@@ -556,40 +556,40 @@ M³ 会在共享文件夹中为每个即将举行的聚会创建一个文件夹�
 
 **默认**：`false`.
 
-### Focus Layout {#remote-view-focus-layout}
+### 聚焦布局 {#remote-view-focus-layout}
 
 <!-- **Settings**: `remoteViewFocusLayout` -->
 
-Shows the time in a large progress ring instead of the plain time: teal while there's time to spare, yellow in the last minute, then red with the amount of overtime (`+02:18`). The raised hands are listed beside it, in the order they were raised, with the first four by name and a count of the rest, and each new hand flashes a "Hand raised" banner for a few seconds.
+用大号进度环代替普通的时间显示：时间充裕时为青绿色，最后一分钟变为黄色，超时后变为红色并显示超时时间（`+02:18`）。举手的参与者会按举手顺序列在旁边，前四位显示名字，其余的显示人数；每当有新的人举手，就会出现几秒钟的“有人举手”横幅。
 
 **默认**：`true`
 
-### Pairing Devices {#remote-view-pairing}
+### 配对设备 {#remote-view-pairing}
 
 <!-- **Settings**: `remoteViewPairBeforeMeeting`, `remoteViewPair` -->
 
-A tablet or phone has to be paired once before it can see the remote view; until then it only sees a screen asking for a code. The remote view button on the action island (or **Pair a device** here) opens the remote view's popup, with a QR code, the address to open, and a 6-digit code:
+平板电脑或手机必须先配对一次，才能看到远程显示；在此之前，它只会看到一个要求输入代码的屏幕。操作图标上的远程显示按钮（或此处的**配对设备**）会打开远程显示的弹出窗口，其中有二维码、要打开的地址和 6 位数代码：
 
-- Scan the QR code with the device's camera, and it's paired right away.
-- Or open the address in the device's browser and type the code. The code changes every minute, and the previous one keeps working for another minute.
+- 用设备的摄像头扫描二维码，即可立即完成配对。
+- 或者在设备的浏览器中打开地址并输入代码。代码每分钟更换一次，旧代码在接下来的一分钟内仍然有效。
 
-Codes only work while that popup is open in M³. After 5 wrong codes in a minute, a device has to wait a minute, and M³ warns you if someone keeps trying. A paired device is remembered on this computer, and connects by itself next time. The same popup lists the paired devices, which are connected now, and lets you rename them or forget one, which disconnects it at once. A device that hasn't connected for 90 days is forgotten.
+只有在 M³ 中打开该弹出窗口时，代码才有效。一分钟内输错 5 次代码后，设备需要等待一分钟；如果有人一直尝试，M³ 会提醒你。已配对的设备会保存在这台计算机上，下次会自动连接。同一个弹出窗口会列出已配对的设备以及当前已连接的设备，你可以重命名设备或忘记某个设备，忘记后它会立即断开连接。 90 天内未连接过的设备会被忘记。
 
-With **Show the pairing screen before each meeting** on, M³ opens this popup by itself on meeting days, after the Zoom steps and the song check, unless a paired device has already connected that day.
+开启**每次聚会前显示配对界面**后，在聚会日，M³ 会在完成 Zoom 步骤和诗歌检查后自动打开这个弹出窗口，除非当天已有已配对的设备连接过。
 
-On an iPad or iPhone, a remote view added to the Home Screen keeps its own data apart from Safari: pair it from there, by typing the code.
+在 iPad 或 iPhone 上，添加到主屏幕的远程显示会与 Safari 分开保存自己的数据：请从主屏幕打开它，输入代码进行配对。
 
-**Default**: `true` (show before each meeting)
+**默认**：`true`（每次聚会前显示）
 
-### Port and Network {#remote-view-port}
+### 端口和网络 {#remote-view-port}
 
 <!-- **Settings**: `remoteViewPort` -->
 
-The network port the remote view is served on. Change it only if another program already uses it. The addresses to open on the device are listed under this setting, with a copy button, the one this computer is on the network with first (not that of a virtual adapter, such as WSL's, a virtual machine's or a VPN's).
+提供远程显示所使用的网络端口。只有在其他程序已占用此端口时才需要更改。要在设备上打开的地址列在此设置下方，并带有复制按钮；排在最前面的是这台计算机在网络上使用的地址（而不是虚拟网卡的地址，例如 WSL、虚拟机或 VPN 的地址）。
 
 如果网页能在这台计算机上打开，但在平板电脑上打不开，很可能是 Windows 防火墙在阻止它。 Windows 只会询问一次是否允许 M³ 接受连接；如果这个问题被关闭了，或者 M³ 只被允许在专用网络上运行，而计算机所在的网络是公用网络，Windows 就会继续阻止，不再询问。在 Windows 上，M³ 会在地址下方提示这一点，点击 **在 Windows 防火墙中允许**，Windows 请求管理员许可后，就会放行该网页。 Microsoft Store 版本在安装时就会允许。
 
-**Default**: `8787`
+**默认**：`8787`
 
 ## 集成 {#integrations}
 
@@ -637,7 +637,7 @@ Zoom 没有提供合适的自动化接口，因此 M³ 通过 Zoom 应用的辅�
 
 <!-- **Settings**: `zoomMeetingManagerHandAlert` -->
 
-During a meeting, M³ watches Zoom's participants list for raised hands, every second. While you share in Zoom, Zoom hides its meeting window and the list with it: M³ then opens the list in a window of its own from Zoom's share toolbar, to keep reading it. 有人举手时，M³ 中的通知可以让您一键为该参与者 **取消静音**，在对方讲完后再一键 **将其静音并放下举手**。操作图标上的 Zoom 按钮也会列出举手的人，并提供相同的按钮。每项操作都会根据确切的名字，作用于该参与者在 Zoom 中自己的那一行；如果两位参与者同名，M³ 不会对其中任何一位进行操作。
+聚会期间，M³ 每秒检查一次 Zoom 的参与者列表，看看有没有人举手。你在 Zoom 中共享时，Zoom 会隐藏它的会议窗口，参与者列表也随之隐藏：这时 M³ 会通过 Zoom 的共享工具栏，用单独的窗口打开参与者列表，以便继续读取。有人举手时，M³ 中的通知可以让您一键为该参与者 **取消静音**，在对方讲完后再一键 **将其静音并放下举手**。操作图标上的 Zoom 按钮也会列出举手的人，并提供相同的按钮。每项操作都会根据确切的名字，作用于该参与者在 Zoom 中自己的那一行；如果两位参与者同名，M³ 不会对其中任何一位进行操作。
 
 如果启用了[聚会计时器](#meeting-timer)，计时器显示上还会为主席显示一只带有参与者名字的大手，计时器和 Zoom 弹出窗口中的 **举手提示** 按钮也可以手动显示它。这部分需要计时器显示；通知和按钮在没有计时器显示时也能使用。
 
