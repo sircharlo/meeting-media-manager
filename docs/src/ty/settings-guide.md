@@ -505,7 +505,7 @@ Hō’ē noa minuti te a’o i te mau taime ato’a. E vai noa te fa’anahora�
 
 ### Haapa'oraa taime mai te ātea {#timer-remote}
 
-The timer remote is now the [remote view](#remote-view), with a section of its own in Settings: besides the timer, it can show the countdown to the meeting and Zoom's raised hands. Profiles that had the timer remote on have the remote view on, showing the timer, on the same port. The tablet pairs once with a code (see [Pairing Devices](#remote-view-pairing)).
+Ua riro te Fa’atere taime ātea ei [Hi’ora’a mai te ātea](#remote-view), ma tōna tuha’a iho i roto i te mau fa’anahora’a: hau atu i te fa’atere-hora, e nehenehe tāna e fa’a’ite i te tāpūra’a-muri nō te putuputura’a ’e te mau rima i fa’ateiteihia i roto ia Zoom. I roto i te mau tōfati i ama ai te Fa’atere taime ātea, e ama te Hi’ora’a mai te ātea, ma te fa’a’ite i te fa’atere-hora, i ni’a i te port hō’ē ā. Hō’ē noa taime e tā’amuhia ai te tablet nā roto i te hō’ē tāpa’o (’a hi’o [Tā’amura’a i te mau mātini](#remote-view-pairing)).
 
 ### Te mau huru fa’a’itera’a o te tāime {#timer-display-formats}
 
@@ -527,34 +527,34 @@ A fa’a’ite i te tāime tāta’u hou te mau putuputura’a i fa’anahohia, 
 
 A fa’anaho i te rahi e te mau fa’a’ine’ine o te tāreta tāime, e a fa’anaho i te mau fa’aara tāime hau mai te mau fa’a’ine’ine ta’a ’ē, te ’ana’anatae, e te fa’a’itera’a i te tāime hau i ravehia noa i roto i te huru tāta’u i ni’a.
 
-## Remote View {#remote-view}
+## Hi’ora’a mai te ātea {#remote-view}
 
-### Remote View {#remote-view-enable}
+### Hi’ora’a mai te ātea {#remote-view-enable}
 
 <!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
 
-When turned on, M³ serves a read-only screen on your local network for a tablet or phone at the lectern, so the speaker sees the time without it being on the congregation's screen or in a Zoom share. All the controls stay in M³, and only [paired devices](#remote-view-pairing) can see it.
+’Ia ama te reira, e hōro’a M³ i ni’a i tō ’oe reni itenati nō te fare i te hō’ē paruai nō te hi’o noa nō te hō’ē tablet ’aore rā te hō’ē niuniu i te ’amura’i ’ōrero, ’ia ’ite te ’ōrero i te taime ma te ’ore e fa’a’itehia i ni’a i te paruai o te ’āmuira’a ’aore rā i roto i te ’ōperera’a Zoom. E vai noa te mau fa’aterera’a ato’a i roto ia M³, ’e te mau [mātini i tā’amuhia](#remote-view-pairing) ana’e te nehenehe e ’ite i te reira.
 
-What it shows has a setting of its own for each part:
+Tē vai ra tāna iho fa’anahora’a nō te tuha’a tāta’itahi e fa’a’itehia:
 
-- **Show the meeting timer**: the part being timed, the time left and the overtime, during the meeting. It's only offered when the meeting timer is on.
-- **Show the countdown to the meeting**: before the meeting, a countdown to its start time, from the meeting schedule. **Start the countdown this many minutes before** sets when it appears.
-- **Show raised hands from Zoom**: the Zoom participants whose hand is raised, in the order they raised them. It's only offered when the Zoom Meeting Manager's raised-hand alert is on (Windows).
-- **Show the media window** (beta): the pictures and videos the media window shows (see [Media Window](#remote-view-media)).
+- **’A fa’a’ite i te fa’atere-hora nō te putuputura’a**: te tuha’a e fāitohia ra te taime, te taime e toe ra ’e te taime hau, i te roara’a o te putuputura’a. E hōro’ahia noa te reira ’ia ama te fa’atere-hora nō te putuputura’a.
+- **’A fa’a’ite i te tāpūra’a-muri nō te putuputura’a**: hou te putuputura’a, te hō’ē tāpūra’a-muri e tae roa i tōna hora ha’amatara’a, mai te tāpura o te mau putuputura’a. Nā **’A ha’amata i te tāpūra’a-muri teie mau minuti na mua** e fa’aoti āfea te reira e fa’a’itehia ai.
+- **’A fa’a’ite i te mau rima i fa’ateiteihia nō Zoom**: te mau ta’ata o Zoom tei fa’ateitei i tō rātou rima, mai te huru i fa’ateitei ai rātou. E hōro’ahia noa te reira ’ia ama te Tauturu nō te mau rima i fa’ateiteihia a te Fa’atere Putuputura’a Zoom (Windows).
+- **’A fa’a’ite i te ha’amāramarama media** (beta): te mau hōho’a ’e te mau video e fa’a’itehia e te ha’amāramarama media (’a hi’o [Ha’amāramarama media](#remote-view-media)).
 
-When there's nothing else to show, the screen shows the time of day. With **Keep the screen on** (on by default), the page keeps the device's screen awake while it's open, so a tablet at the lectern doesn't lock or dim mid-part. It's set here, in M³, not on the device. I reira te porotarama e ’ore e fa’ati’a i te reira i nia i te vāhi HTTP māmā o te ’api, e fa’a’oti te reira i te hō’ē video māma no te fa’aara i te paruai.
+’Ia ’ore e mea ’ē atu e fa’a’ite, e fa’a’ite te paruai i te hora. Nā roto i te **’A tāpe’a i te paruai ’ia ama noa** (e ama mai te mātāmua), e tāpe’a te ’api i te paruai o te mātini ’ia ama noa i te taime e matara ra te reira, ’ia ’ore te tablet i te ’amura’i ’ōrero e ponohia ’aore rā e pōiri i roto i te hō’ē tuha’a. E fa’anahohia te reira i ’ō nei, i roto ia M³, ’eiaha i ni’a i te mātini. I reira te porotarama e ’ore e fa’ati’a i te reira i nia i te vāhi HTTP māmā o te ’api, e fa’a’oti te reira i te hō’ē video māma no te fa’aara i te paruai.
 
-**Default**: `false`; when on, the timer, the countdown (from 10 minutes before) and the raised hands are shown.
+**Fa’anahora’a tumu**: `false`; ’ia ama, e fa’a’itehia te fa’atere-hora, te tāpūra’a-muri (mai te 10 minuti na mua) ’e te mau rima i fa’ateiteihia.
 
-### Media Window (Beta) {#remote-view-media}
+### Ha’amāramarama media (Beta) {#remote-view-media}
 
 <!-- **Settings**: `remoteViewShowMedia` -->
 
-Shows the picture or video the media window shows, so the speaker sees what the congregation sees, with the time left in a video. For a song, it shows its title and the time left. The timer moves to a card beside it, with the raised hands under it, and on a phone held upright, everything is stacked. When nothing else is shown, the media takes the whole screen.
+E fa’a’ite i te hōho’a ’aore rā te video e fa’a’itehia e te ha’amāramarama media, ’ia ’ite te ’ōrero i te mea e ’ite ra te ’āmuira’a, ’e te taime e toe ra i roto i te hō’ē video. Nō te hō’ē hīmene, e fa’a’ite te reira i tōna upo’o parau ’e te taime e toe ra. E haere te fa’atere-hora i ni’a i te hō’ē ’api i te taha, ’e te mau rima i fa’ateiteihia i raro a’e, ’e i ni’a i te hō’ē niuniu e tāpe’ahia ma te ti’a, e tu’uhia te mau mea ato’a te tahi i ni’a i te tahi. ’Ia ’ore e mea ’ē atu e fa’a’itehia, e ī te media i te paruai ato’a.
 
-The device plays the file itself, muted, so this computer does no extra work: a picture follows M³ as it's zoomed and moved, and a video starts once it really plays in the media window, then follows M³'s position and speed. The device keeps to M³'s clock, measuring the network's delay, so a video isn't behind by the time it takes to get there; a small difference is made up by playing a little faster or slower, and one of more than half a second by a jump. M³ only tells the device when something changes (play, pause, stop, speed, a jump to another point) and checks the video's position every 5 seconds. A website being shown isn't. Each file is only reachable by paired devices, at an address made for it that stops working once it's no longer shown. A device that can't play a video's format shows its title and time left instead.
+Nā te mātini iho e ha’uti i te faira, ma te ’ore te ta’i, nō reira ’aita e ’ohipa hau tā teie roro uira: e pe’e te hōho’a ia M³ ’ia fa’arahihia ’e ’ia ha’amaiuhia, ’e e ha’amata te video i te taime mau e ha’utihia ai i roto i te ha’amāramarama media, ’e i muri iho e pe’e i te vāhi ’e te vitiviti o M³. E pe’e te mātini i te hora a M³, ma te fāito i te taime ha’amaoro o te reni itenati, nō reira ’aita te video e ma’iri i muri; e fa’aauhia te hō’ē ta’a-’ē-ra’a iti nā roto i te ha’uti vitiviti ’aore rā māriri iti a’e, ’e te hō’ē hau atu i te ’āfa tetoni nā roto i te hō’ē ’ōu’a. E fa’a’ite noa M³ i te mātini ’ia taui te tahi mea (ha’uti, fa’aea, tāpū, vitiviti, ’ōu’a i te tahi atu vāhi) ’e e hi’opo’a i te vāhi o te video i te mau 5 tetoni ato’a. ’Aita te hō’ē ’api itenati e fa’a’itehia ra i roto i te ha’amāramarama media e fa’a’itehia i ni’a i te mātini. E nehenehe noa te mau mātini i tā’amuhia e tae i te faira tāta’itahi, i ni’a i te hō’ē vāhi i hāmanihia nō te reira, ’e e fa’aea te reira i te ’ohipa ’ia ’ore te faira e fa’a’itehia fa’ahou. Te hō’ē mātini ’aita e nehenehe e ha’uti i te huru o te hō’ē video, e fa’a’ite te reira i tōna upo’o parau ’e te taime e toe ra.
 
-**Default**: `false`.
+**Fa’anahora’a tumu**: `false`.
 
 ### Focus Layout {#remote-view-focus-layout}
 
