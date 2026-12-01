@@ -482,6 +482,68 @@ describe('MediaPreview capture mode (dev toggle)', () => {
     expect(getMandatory(getUserMedia)?.maxFrameRate).toBe(15);
   });
 
+  // The full-size preview's quality switch: low (half the frames) for every
+  // video and every time the preview opens, high on request.
+  it('switches the full-size preview to high quality on request, and back to low when it closes or the video changes', async () => {
+    localStorage.setItem('mediaPreviewRenderMode', 'video');
+    const { getUserMedia } = mockCaptureSuccess();
+    seedStores();
+    channel('media-frame-rate').value = {
+      frameRate: 30000 / 1001,
+      url: VIDEO_URL,
+    };
+    const wrapper = await startCapture();
+    const qualitySwitch = () => wrapper.find('.media-preview-quality');
+    const toggleFullSize = async () => {
+      await wrapper.get('.media-preview').trigger('click');
+      await flushPromises();
+    };
+    // Not while the preview is small.
+    expect(qualitySwitch().exists()).toBe(false);
+
+    await toggleFullSize();
+    expect(qualitySwitch().text()).toBe('Low quality');
+    expect(getMandatory(getUserMedia)?.maxFrameRate).toBe(15);
+
+    const calls = getUserMedia.mock.calls.length;
+    await qualitySwitch().trigger('click');
+    await flushPromises();
+    expect(qualitySwitch().text()).toBe('High quality');
+    expect(getUserMedia).toHaveBeenCalledTimes(calls + 1);
+    expect(getMandatory(getUserMedia)?.maxFrameRate).toBe(30);
+    // The click doesn't close the preview.
+    expect(wrapper.find('.media-preview--fullscreen').exists()).toBe(true);
+
+    // Closed, then opened again: low quality.
+    await toggleFullSize();
+    expect(getMandatory(getUserMedia)?.maxFrameRate).toBe(15);
+    await toggleFullSize();
+    expect(qualitySwitch().text()).toBe('Low quality');
+
+    // High quality, then another video: low quality (12 until it's measured).
+    await qualitySwitch().trigger('click');
+    await flushPromises();
+    expect(getMandatory(getUserMedia)?.maxFrameRate).toBe(30);
+    useCurrentStateStore().mediaPlaying.url = 'file:///tmp/next-video.mp4';
+    await flushPromises();
+    expect(qualitySwitch().text()).toBe('Low quality');
+    expect(getMandatory(getUserMedia)?.maxFrameRate).toBe(12);
+  });
+
+  it('has no quality switch for a video whose low quality already shows every frame', async () => {
+    localStorage.setItem('mediaPreviewRenderMode', 'video');
+    mockCaptureSuccess();
+    seedStores();
+    channel('media-frame-rate').value = { frameRate: 15, url: VIDEO_URL };
+    const wrapper = await startCapture();
+
+    await wrapper.get('.media-preview').trigger('click');
+    await flushPromises();
+
+    expect(wrapper.find('.media-preview--fullscreen').exists()).toBe(true);
+    expect(wrapper.find('.media-preview-quality').exists()).toBe(false);
+  });
+
   it('follows the playback rate: a 24 fps video at double speed is captured at 24', async () => {
     localStorage.setItem('mediaPreviewRenderMode', 'video');
     const { getUserMedia } = mockCaptureSuccess();

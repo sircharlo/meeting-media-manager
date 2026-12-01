@@ -393,6 +393,21 @@ describe('Media Utilities', () => {
         expect(getCaptureFrameRate(videoFrameRate)).toBe(12);
       },
     );
+
+    // The full-size preview's "High quality".
+    it.each([
+      [24000 / 1001, 24],
+      [30000 / 1001, 30],
+      [25, 25],
+      [60000 / 1001, 30],
+      [10, 10],
+      [undefined, 30],
+    ])(
+      'keeps every frame of a %s fps video in high quality (%i)',
+      (videoFrameRate, cap) => {
+        expect(getCaptureFrameRate(videoFrameRate, true)).toBe(cap);
+      },
+    );
   });
 
   describe('getFrameRateFromFrameSteps', () => {
