@@ -556,40 +556,40 @@ Nā te mātini iho e ha’uti i te faira, ma te ’ore te ta’i, nō reira ’a
 
 **Fa’anahora’a tumu**: `false`.
 
-### Focus Layout {#remote-view-focus-layout}
+### Fa’anahora’a fa’atāpū {#remote-view-focus-layout}
 
 <!-- **Settings**: `remoteViewFocusLayout` -->
 
-Shows the time in a large progress ring instead of the plain time: teal while there's time to spare, yellow in the last minute, then red with the amount of overtime (`+02:18`). The raised hands are listed beside it, in the order they were raised, with the first four by name and a count of the rest, and each new hand flashes a "Hand raised" banner for a few seconds.
+E fa’a’ite i te taime i roto i te hō’ē tāpura rahi e fa’aite i te haere mua o te taime, eiaha te taime ’ohie: ninamu matie ’ia rava’i ā te taime, re’are’a i roto i te minuti hope’a, ’e i muri iho ’ute’ute ma te rahi o te taime hau (`+02:18`). E tāpurahia te mau rima i fa’ateiteihia i te taha, mai te huru i fa’ateiteihia ai, nā rima e maha mātāmua ma tō rātou i’oa ’e te toe’a ma tō rātou nūmera, ’e nō te rima ’āpī tāta’itahi, e fa’a’itehia te hō’ē fa’aarara’a “’Ua fa’ateiteihia te rima” i te tahi mau tetoni.
 
 **Fa’anahora’a tumu**: `true`
 
-### Pairing Devices {#remote-view-pairing}
+### Tā’amura’a i te mau mātini {#remote-view-pairing}
 
 <!-- **Settings**: `remoteViewPairBeforeMeeting`, `remoteViewPair` -->
 
-A tablet or phone has to be paired once before it can see the remote view; until then it only sees a screen asking for a code. The remote view button on the action island (or **Pair a device** here) opens the remote view's popup, with a QR code, the address to open, and a 6-digit code:
+E ti’a ia tā’amu hō’ē taime i te hō’ē tablet ’aore rā te hō’ē niuniu hou ’oia e ’ite ai i te Hi’ora’a mai te ātea; e tae noa atu i reira, e ’ite noa ’oia i te hō’ē paruai e ani ra i te hō’ē tāpa’o. Te pitopito Hi’ora’a mai te ātea i ni’a i te motu ha’atere (’aore rā **’A tā’amu i te hō’ē mātini** i ’ō nei) e ’iriti i te ha’amāramarama iti o te Hi’ora’a mai te ātea, ma te hō’ē tāpa’o QR, te vāhi e ’iriti, ’e te hō’ē tāpa’o e 6 nūmera:
 
-- Scan the QR code with the device's camera, and it's paired right away.
-- Or open the address in the device's browser and type the code. The code changes every minute, and the previous one keeps working for another minute.
+- ’A scan i te tāpa’o QR nā roto i te pata hōho’a a te mātini, ’e e tā’amuhia ’oia i reira iho.
+- ’Aore rā ’a ’iriti i te vāhi i roto i te porotarama itenati a te mātini ’e ’a pāpa’i i te tāpa’o. E taui te tāpa’o i te mau minuti ato’a, ’e e ’ohipa noa te tāpa’o nā mua hō’ē minuti ā.
 
-Codes only work while that popup is open in M³. After 5 wrong codes in a minute, a device has to wait a minute, and M³ warns you if someone keeps trying. A paired device is remembered on this computer, and connects by itself next time. The same popup lists the paired devices, which are connected now, and lets you rename them or forget one, which disconnects it at once. A device that hasn't connected for 90 days is forgotten.
+E ’ohipa noa te mau tāpa’o i te taime e matara ra taua ha’amāramarama iti ra i roto ia M³. I muri a’e e 5 tāpa’o hape i roto i te hō’ē minuti, e ti’a i te mātini ’ia tīa’i hō’ē minuti, ’e e fa’aara M³ ia ’oe mai te peu e tāmata noa te tahi ta’ata. E ha’amana’ohia te hō’ē mātini i tā’amuhia i ni’a i teie roro uira, ’e e tū’ati ’oia iāna iho i te taime i muri iho. E tāpura taua ha’amāramarama iti ra i te mau mātini i tā’amuhia ’e tei hea tei tū’ati i teie nei, ’e e nehenehe ’oe e taui i tō rātou i’oa ’aore rā e mo’e i te hō’ē, ’e e fa’aea ’oia i te tū’ati i reira iho. E mo’ehia te hō’ē mātini ’aita i tū’ati mai e 90 mahana i teie nei.
 
-With **Show the pairing screen before each meeting** on, M³ opens this popup by itself on meeting days, after the Zoom steps and the song check, unless a paired device has already connected that day.
+’Ia ama **’A fa’a’ite i te paruai tā’amura’a hou te putuputura’a tāta’itahi**, e ’iriti M³ iāna iho i teie ha’amāramarama iti i te mau mahana putuputura’a, i muri a’e i te mau ta’ahira’a Zoom ’e te hi’opo’ara’a i te mau hīmene, maori rā ’ua tū’ati a’ena te hō’ē mātini i tā’amuhia i taua mahana ra.
 
-On an iPad or iPhone, a remote view added to the Home Screen keeps its own data apart from Safari: pair it from there, by typing the code.
+I ni’a i te hō’ē iPad ’aore rā iPhone, e tāpe’a te hō’ē Hi’ora’a mai te ātea i tu’uhia i ni’a i te paruai mātāmua i tōna iho mau fa’a’ite, ta’a ’ē ia Safari: ’a tā’amu iāna mai reira mai, nā roto i te pāpa’ira’a i te tāpa’o.
 
-**Default**: `true` (show before each meeting)
+**Fa’anahora’a tumu**: `true` (e fa’a’itehia hou te putuputura’a tāta’itahi)
 
-### Port and Network {#remote-view-port}
+### Port ’e reni itenati {#remote-view-port}
 
 <!-- **Settings**: `remoteViewPort` -->
 
-The network port the remote view is served on. Change it only if another program already uses it. The addresses to open on the device are listed under this setting, with a copy button, the one this computer is on the network with first (not that of a virtual adapter, such as WSL's, a virtual machine's or a VPN's).
+Te port o te reni itenati e fa’a’ohipahia e te Hi’ora’a mai te ātea. ’A taui noa i te reira mai te peu e tē fa’a’ohipa ra te tahi atu porotarama i te reira. E tāpurahia te mau vāhi e ’iriti i ni’a i te mātini i raro a’e i teie fa’anahora’a, ma te hō’ē pitopito nō te hōho’a, i te mātāmua te vāhi e tū’ati ai teie roro uira i te reni itenati (eiaha te vāhi o te hō’ē adapter virtual, mai tō WSL, tō te hō’ē mātini virtual ’aore rā tō te hō’ē VPN).
 
 Mai te peu e e ’iriti te ’api i ni’a i teie mātini, ’aita rā i ni’a i te papa’i rorouira, e tāpe’a paha te Windows Firewall i te reira. Hō’ē noa taime Windows e ui ai mai te peu e e nehenehe te M³ e fāri’i i te mau tū’atira’a, ’e mai te peu ’ua ha’apae-noa-hia taua uira’a ra, ’aore rā ’ua fa’ati’a-noa-hia te M³ i ni’a i te mau reni itenati taiha’a, ’a riro ai te reni itenati o te mātini ’ei reni itenati no te ta’ata ato’a, e tāpe’a noa ’oia ma te ’ore e ui fa’ahou. I ni’a i Windows, e fa’aara te M³ i te reira i raro a’e i te mau vāhi, ’e e fa’ati’a te **Faatia i roto i te Windows Firewall** i te ’api i muri a’e i te anira’a a Windows i te parau fa’ati’a a te hō’ē ti’a fa’aterehau. E fa’ati’a te huru o te Microsoft Store i te reira i te taime e ha’amau-ana’e-hia ’oia.
 
-**Default**: `8787`
+**Fa’anahora’a tumu**: `8787`
 
 ## Te mau tāpirira’a {#integrations}
 
@@ -637,7 +637,7 @@ E fa’ahoro te Fa’atere Putuputura’a Zoom (beta, Windows ana’e) i te poro
 
 <!-- **Settings**: `zoomMeetingManagerHandAlert` -->
 
-During a meeting, M³ watches Zoom's participants list for raised hands, every second. While you share in Zoom, Zoom hides its meeting window and the list with it: M³ then opens the list in a window of its own from Zoom's share toolbar, to keep reading it. ’Ia fa’ateitei te hō’ē ta’ata i tōna rima, e vaiiho te hō’ē fa’aarara’a i roto ia M³ ia ’oe ’ia **fa’amatara i tōna reo** nā roto i hō’ē noa patara’a, ’e ’ia oti ’oia i te paraparau, ’ia **tāpe’a fa’ahou i tōna reo ’e ’ia tu’u i tōna rima i raro** nā roto i te tahi atu patara’a. E fa’aite ato’a te pitopito Zoom i ni’a i te motu ha’atere i te mau rima i fa’ateiteihia ma te mau pitopito ato’a. E tae te ohipa tā’itahi i te reni iho o taua ta’ata ra i roto ia Zoom, nā roto i tōna i’oa mau; mai te peu e hō’ē ā i’oa tō e piti ta’ata, e’ita M³ e fāfā i te hō’ē o rāua.
+I te taime o te putuputura’a, e hi’o M³ i te tāpura o te feiā i putuputu mai a Zoom i te mau tetoni ato’a nō te ’ite i te mau rima i fa’ateiteihia. I te taime e ’ōpere ai ’oe i roto ia Zoom, e huna Zoom i tōna ha’amāramarama putuputura’a ’e te tāpura ato’a: e ’iriti ïa M³ i te tāpura i roto i te hō’ē ha’amāramarama ta’a ’ē nā roto i te tāpura pitopito ’ōperera’a a Zoom, nō te tai’o noa i te reira. ’Ia fa’ateitei te hō’ē ta’ata i tōna rima, e vaiiho te hō’ē fa’aarara’a i roto ia M³ ia ’oe ’ia **fa’amatara i tōna reo** nā roto i hō’ē noa patara’a, ’e ’ia oti ’oia i te paraparau, ’ia **tāpe’a fa’ahou i tōna reo ’e ’ia tu’u i tōna rima i raro** nā roto i te tahi atu patara’a. E fa’aite ato’a te pitopito Zoom i ni’a i te motu ha’atere i te mau rima i fa’ateiteihia ma te mau pitopito ato’a. E tae te ohipa tā’itahi i te reni iho o taua ta’ata ra i roto ia Zoom, nā roto i tōna i’oa mau; mai te peu e hō’ē ā i’oa tō e piti ta’ata, e’ita M³ e fāfā i te hō’ē o rāua.
 
 Mai te peu ’ua fa’atupuhia te [fa’atere-hora nō te putuputura’a](#meeting-timer), e fa’aitehia ato’a te hō’ē rima rahi ’e te i’oa o te ta’ata i ni’a i te tapura hora nō te ti’a’au, ’e e fa’aite te pitopito **Tapao rima** i roto i te ha’amāramarama iti o te fa’atere-hora ’e o Zoom i te reira mā te rima. E tītau teie tuha’a i te tapura hora; e ha’a te mau fa’aarara’a ’e te mau pitopito noa atu ’aita te reira.
 
