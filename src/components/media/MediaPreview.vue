@@ -34,6 +34,31 @@
         <q-icon name="mmm-clear" size="sm" />
         <q-tooltip :delay="1000">{{ t('close') }}</q-tooltip>
       </span>
+      <!-- Out of the tab order, like the backdrop: any key closes the
+           full-size preview (see the keydown listener below). -->
+      <button
+        v-if="showQualitySwitch"
+        class="media-preview-quality"
+        :class="{ 'media-preview-quality--high': highQuality }"
+        tabindex="-1"
+        type="button"
+        @click.stop="highQuality = !highQuality"
+        @dragstart.prevent.stop
+        @pointerdown.stop
+      >
+        {{
+          highQuality
+            ? t('media-preview-quality-high')
+            : t('media-preview-quality-low')
+        }}
+        <q-tooltip :delay="500" max-width="320px">
+          {{
+            highQuality
+              ? t('media-preview-quality-high-explain')
+              : t('media-preview-quality-low-explain')
+          }}
+        </q-tooltip>
+      </button>
       <div class="media-preview-surface">
         <!--
           Capture mode mirrors literally whatever the media window is
@@ -261,6 +286,20 @@ const videoFrameRate = computed(() => {
   if (!videoPreview.value || report?.url !== currentUrl.value) return undefined;
   return report.frameRate * (mediaPlaying.value.playbackRate || 1);
 });
+// The full-size preview's "Low quality" / "High quality" switch: low (half
+// the video's frames, see getCaptureFrameRate) unless the user asks for
+// high, and low again for every video and every time the preview opens.
+const highQuality = ref(false);
+// Only where high quality shows more: a video mirrored from the media
+// window (capture mode), whose low quality leaves frames out.
+const showQualitySwitch = computed(
+  () =>
+    modalOpen.value &&
+    isCaptureMode.value &&
+    videoPreview.value &&
+    getCaptureFrameRate(videoFrameRate.value) !==
+      getCaptureFrameRate(videoFrameRate.value, true),
+);
 const previewEnabled = computed(
   () =>
     !!currentSettings.value?.enableMediaDisplayButton &&
@@ -304,6 +343,8 @@ let activeCaptureStream: MediaStream | undefined;
 // getCaptureBounds, getCaptureFrameRate and refreshCapture.
 let activeCaptureBounds: CaptureSizeBounds | undefined;
 let activeCaptureFrameRate: number | undefined;
+// Whether that stream is in high quality (see highQuality).
+let activeCaptureHighQuality: boolean | undefined;
 let captureAttempted = false;
 let captureUnavailable = false;
 // Bumped by every acquisition and every stop, so an acquisition that's
@@ -319,6 +360,7 @@ const releaseCaptureStream = (keepLastFrame = false) => {
   activeCaptureStream = undefined;
   activeCaptureBounds = undefined;
   activeCaptureFrameRate = undefined;
+  activeCaptureHighQuality = undefined;
   if (captureVideo.value && !keepLastFrame) captureVideo.value.srcObject = null;
 };
 
@@ -399,7 +441,8 @@ const startCaptureStream = async (request: number): Promise<boolean> => {
     if (request !== captureRequest) return true;
     // Before the source id, so its 10 seconds go to the capture alone.
     const bounds = await getCaptureBounds();
-    const frameRate = getCaptureFrameRate(videoFrameRate.value);
+    const quality = highQuality.value;
+    const frameRate = getCaptureFrameRate(videoFrameRate.value, quality);
     const sourceId =
       await globalThis.electronApi.getMediaWindowCaptureSourceId();
     if (!sourceId) return false;
@@ -422,7 +465,8 @@ const startCaptureStream = async (request: number): Promise<boolean> => {
           // window letterboxed inside it, black bars and all. Both are
           // explained on getCaptureSizeBounds.
           ...bounds,
-          // Half the video's frame rate: see getCaptureFrameRate.
+          // Half the video's frame rate, or all of it in high quality: see
+          // getCaptureFrameRate.
           maxFrameRate: frameRate,
         },
       },
@@ -438,6 +482,7 @@ const startCaptureStream = async (request: number): Promise<boolean> => {
     activeCaptureStream = stream;
     activeCaptureBounds = bounds;
     activeCaptureFrameRate = frameRate;
+    activeCaptureHighQuality = quality;
     if (captureVideo.value) captureVideo.value.srcObject = stream;
 
     const track = stream.getVideoTracks()[0];
@@ -1322,9 +1367,13 @@ const refreshCapture = () =>
       ratio(next.maxWidth, current.maxWidth) >= CAPTURE_REACQUIRE_RATIO ||
       ratio(next.maxHeight, current.maxHeight) >= CAPTURE_REACQUIRE_RATIO;
     const frameRate = videoFrameRate.value;
+    // The user switching quality always takes a new stream, rate known or
+    // not (see highQuality).
     const retimed =
-      frameRate !== undefined &&
-      getCaptureFrameRate(frameRate) !== activeCaptureFrameRate;
+      activeCaptureHighQuality !== highQuality.value ||
+      (frameRate !== undefined &&
+        getCaptureFrameRate(frameRate, highQuality.value) !==
+          activeCaptureFrameRate);
     if (!resized && !retimed) return true;
 
     return startCaptureStream(++captureRequest);
@@ -1396,7 +1445,13 @@ watch(
   { immediate: true },
 );
 
-watch(modalOpen, () => {
+watch(modalOpen, (open) => {
+  // Every time the full-size preview opens, it's in low quality.
+  if (!open) highQuality.value = false;
+  void refreshCapture();
+});
+
+watch(highQuality, () => {
   void refreshCapture();
 });
 
@@ -1436,6 +1491,8 @@ watch(
 watch(currentUrl, () => {
   recentDriftCorrections.value = [];
   imageLoadError.value = false;
+  // Every video starts in low quality.
+  highQuality.value = false;
 });
 
 watch(
@@ -1584,6 +1641,35 @@ watch(
   border-radius: 50%;
   place-items: center;
   cursor: pointer;
+}
+
+/* Across from the close button, as tall. */
+.media-preview-quality {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  height: 40px;
+  padding: 0 16px;
+  font: inherit;
+  font-size: 14px;
+  color: white;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.35);
+  border: none;
+  border-radius: 20px;
+}
+
+.media-preview-quality:hover {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.media-preview-quality--high {
+  background: rgba(48, 209, 88, 0.55);
+}
+
+.media-preview-quality--high:hover {
+  background: rgba(48, 209, 88, 0.75);
 }
 
 .media-preview-progress {

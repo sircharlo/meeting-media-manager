@@ -333,14 +333,21 @@ const FRAME_RATE_ROUNDING_ALLOWANCE = 0.01;
  * 12, 29.97 gives 15), since a cap a hair under half would have to skip an
  * extra frame now and then. At most 30, and a video under 16 fps keeps every
  * frame.
+ *
+ * `highQuality` (the full-size preview's "High quality", see MediaPreview)
+ * keeps every frame, up to 30, and 30 for a video not measured yet.
  */
-export const getCaptureFrameRate = (videoFrameRate?: number) => {
+export const getCaptureFrameRate = (
+  videoFrameRate?: number,
+  highQuality = false,
+) => {
   if (!videoFrameRate || !Number.isFinite(videoFrameRate)) {
-    return CAPTURE_DEFAULT_FRAME_RATE;
+    return highQuality ? CAPTURE_MAX_FRAME_RATE : CAPTURE_DEFAULT_FRAME_RATE;
   }
 
   const half = videoFrameRate / 2;
-  const target = half >= CAPTURE_MIN_HALF_FRAME_RATE ? half : videoFrameRate;
+  const target =
+    !highQuality && half >= CAPTURE_MIN_HALF_FRAME_RATE ? half : videoFrameRate;
   return Math.min(
     CAPTURE_MAX_FRAME_RATE,
     Math.max(1, Math.ceil(target - FRAME_RATE_ROUNDING_ALLOWANCE)),
