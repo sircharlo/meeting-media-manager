@@ -556,40 +556,40 @@ Seade esitab faili ise, vaigistatult, nii et see arvuti ei tee lisatööd: pilt 
 
 **Vaikimisi**: `väljas`.
 
-### Focus Layout {#remote-view-focus-layout}
+### Fookusvaade {#remote-view-focus-layout}
 
 <!-- **Settings**: `remoteViewFocusLayout` -->
 
-Shows the time in a large progress ring instead of the plain time: teal while there's time to spare, yellow in the last minute, then red with the amount of overtime (`+02:18`). The raised hands are listed beside it, in the order they were raised, with the first four by name and a count of the rest, and each new hand flashes a "Hand raised" banner for a few seconds.
+Näitab aega lihtsa aja asemel suures edenemisrõngas: sinakasroheline, kuni aega on küllalt, kollane viimasel minutil ja seejärel punane koos üleajaga (`+02:18`). Selle kõrval on loetletud tõstetud käed nende tõstmise järjekorras, neli esimest nimega ja ülejäänud arvuna, ning iga uue käe puhul ilmub mõneks sekundiks riba „Käsi tõstetud“.
 
 **Vaikimisi**: `lubatud`
 
-### Pairing Devices {#remote-view-pairing}
+### Seadmete sidumine {#remote-view-pairing}
 
 <!-- **Settings**: `remoteViewPairBeforeMeeting`, `remoteViewPair` -->
 
-A tablet or phone has to be paired once before it can see the remote view; until then it only sees a screen asking for a code. The remote view button on the action island (or **Pair a device** here) opens the remote view's popup, with a QR code, the address to open, and a 6-digit code:
+Tahvelarvuti või telefon tuleb üks kord siduda, enne kui see kaugkuva näeb; seni näeb see ainult ekraani, mis küsib koodi. Tegevussaarel olev kaugkuva nupp (või siin **Seo seade**) avab kaugkuva hüpikakna QR-koodi, avatava aadressi ja 6-kohalise koodiga:
 
-- Scan the QR code with the device's camera, and it's paired right away.
-- Or open the address in the device's browser and type the code. The code changes every minute, and the previous one keeps working for another minute.
+- Skanni QR-kood seadme kaameraga ja see seotakse kohe.
+- Või ava aadress seadme brauseris ja sisesta kood. Kood muutub iga minuti järel ja eelmine töötab veel ühe minuti.
 
-Codes only work while that popup is open in M³. After 5 wrong codes in a minute, a device has to wait a minute, and M³ warns you if someone keeps trying. A paired device is remembered on this computer, and connects by itself next time. The same popup lists the paired devices, which are connected now, and lets you rename them or forget one, which disconnects it at once. A device that hasn't connected for 90 days is forgotten.
+Koodid töötavad ainult siis, kui see hüpikaken on M³-s avatud. Pärast 5 vale koodi ühe minuti jooksul peab seade minuti ootama ja M³ hoiatab sind, kui keegi proovimist jätkab. Seotud seade jäetakse selles arvutis meelde ja järgmisel korral ühendub see ise. Samas hüpikaknas on loetletud seotud seadmed ja need, mis on praegu ühendatud, ning seal saad neid ümber nimetada või mõne unustada, mis katkestab kohe selle ühenduse. Seade, mis pole 90 päeva jooksul ühendunud, unustatakse.
 
-With **Show the pairing screen before each meeting** on, M³ opens this popup by itself on meeting days, after the Zoom steps and the song check, unless a paired device has already connected that day.
+Kui **Näita sidumisekraani enne iga koosolekut** on sisse lülitatud, avab M³ koosolekupäevadel selle hüpikakna ise pärast Zoomi samme ja laulude kontrolli, välja arvatud juhul, kui mõni seotud seade on sel päeval juba ühendunud.
 
-On an iPad or iPhone, a remote view added to the Home Screen keeps its own data apart from Safari: pair it from there, by typing the code.
+iPadis või iPhone’is hoiab avakuvale lisatud kaugkuva oma andmeid Safarist eraldi: seo see sealt, sisestades koodi.
 
-**Default**: `true` (show before each meeting)
+**Vaikimisi**: `sees` (näidatakse enne iga koosolekut)
 
-### Port and Network {#remote-view-port}
+### Port ja võrk {#remote-view-port}
 
 <!-- **Settings**: `remoteViewPort` -->
 
-The network port the remote view is served on. Change it only if another program already uses it. The addresses to open on the device are listed under this setting, with a copy button, the one this computer is on the network with first (not that of a virtual adapter, such as WSL's, a virtual machine's or a VPN's).
+Võrguport, mille kaudu kaugkuva pakutakse. Muuda seda ainult siis, kui mõni teine programm seda juba kasutab. Seadmes avatavad aadressid on loetletud selle sätte all koos kopeerimisnupuga, esimesena see, millega see arvuti võrgus on (mitte virtuaalse adapteri oma, nagu WSL-i, virtuaalmasina või VPN-i oma).
 
 Kui leht avaneb selles arvutis, kuid mitte tahvelarvutis, blokeerib seda tõenäoliselt Windowsi tulemüür. Windows küsib ainult ühe korra, kas M³ võib ühendusi vastu võtta, ja kui see küsimus suleti või M³ lubati ainult privaatvõrkudes, samal ajal kui arvuti võrk on avalik, blokeerib see edasi ilma uuesti küsimata. Windowsis hoiatab M³ selle eest aadresside all ning nupp **Luba Windowsi tulemüüris** laseb lehe läbi pärast seda, kui Windows on küsinud administraatori luba. Microsoft Store'i versioon lubab selle juba installimisel.
 
-**Default**: `8787`
+**Vaikimisi**: `8787`
 
 ## Koostöö {#integrations}
 
@@ -637,7 +637,7 @@ Zoom ei paku korralikku automatiseerimisliidest, seega juhib M³ Zoomi rakendust
 
 <!-- **Settings**: `zoomMeetingManagerHandAlert` -->
 
-During a meeting, M³ watches Zoom's participants list for raised hands, every second. While you share in Zoom, Zoom hides its meeting window and the list with it: M³ then opens the list in a window of its own from Zoom's share toolbar, to keep reading it. Kui keegi tõstab käe, saad M³ teate kaudu ühe klõpsuga selle osaleja **mikrofoni sisse lülitada** ja pärast tema rääkimist teise klõpsuga **ta uuesti vaigistada ja käe langetada**. Tegevussaare Zoomi nupp loetleb tõstetud käed samade nuppudega. Iga toiming läheb Zoomis selle osaleja enda reale tema täpse nime järgi; kui kahel osalejal on sama nimi, ei puutu M³ kumbagi.
+Koosoleku ajal jälgib M³ iga sekund Zoomi osalejate loendit, et näha tõstetud käsi. Kui sa Zoomis jagad, peidab Zoom oma koosolekuakna ja koos sellega ka loendi: siis avab M³ loendi Zoomi jagamise tööriistaribalt eraldi aknas, et seda edasi lugeda. Kui keegi tõstab käe, saad M³ teate kaudu ühe klõpsuga selle osaleja **mikrofoni sisse lülitada** ja pärast tema rääkimist teise klõpsuga **ta uuesti vaigistada ja käe langetada**. Tegevussaare Zoomi nupp loetleb tõstetud käed samade nuppudega. Iga toiming läheb Zoomis selle osaleja enda reale tema täpse nime järgi; kui kahel osalejal on sama nimi, ei puutu M³ kumbagi.
 
 Kui [koosoleku taimer](#meeting-timer) on sisse lülitatud, ilmub juhataja jaoks taimeri ekraanile ka suur käsi koos osaleja nimega ning taimeri ja Zoomi hüpikakende nupp **Käetõstmise märguanne** näitab seda käsitsi. See osa vajab taimeri ekraani; teated ja nupud töötavad ka ilma selleta.
 
