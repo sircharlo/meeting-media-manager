@@ -5,7 +5,7 @@ import { defaultSettings } from 'src/constants/settings';
 import { useCongregationSettingsStore } from 'stores/congregation-settings';
 import { useCurrentStateStore } from 'stores/current-state';
 import { afterEach, describe, expect, it } from 'vitest';
-import { nextTick } from 'vue';
+import { nextTick, reactive } from 'vue';
 
 import MediaGroup from '../MediaGroup.vue';
 
@@ -47,16 +47,16 @@ const openMoveSubmenu = async (wrapper: ReturnType<typeof mount>) => {
 // keyboard-accessible alternative for a group's own position in the
 // top-level list was two header buttons; it's now the "..." menu, like a
 // media item's, since those buttons looked just like the expand chevron.
-describe('MediaGroup header actions', () => {
-  // q-menu teleports its content to document.body: the menu tests attach
-  // there to reach it, so clear it between tests.
-  afterEach(() => {
-    document.body.innerHTML = '';
-  });
-  // Unmounting clears an open menu's transition timer (see MediaItem.test).
-  // Registered after the hook above so it runs first.
-  enableAutoUnmount(afterEach);
+// q-menu teleports its content to document.body: the menu tests attach
+// there to reach it, so clear it between tests.
+afterEach(() => {
+  document.body.innerHTML = '';
+});
+// Unmounting clears an open menu's transition timer (see MediaItem.test).
+// Registered after the hook above so it runs first.
+enableAutoUnmount(afterEach);
 
+describe('MediaGroup header actions', () => {
   it('has no separate move buttons in the header', () => {
     const wrapper = mount(MediaGroup, {
       props: {
@@ -165,5 +165,70 @@ describe('MediaGroup header actions', () => {
 
     const header = wrapper.get('.q-expansion-item__container > .q-item');
     expect(header.classes()).toContain('section-drag-handle');
+  });
+});
+
+describe('MediaGroup, hidden', () => {
+  const group = () => document.body.querySelector('.media-children');
+
+  it('goes away when hidden from its menu, opened by a right-click on its header', async () => {
+    const element = reactive({
+      ...mockElement,
+      children: mockElement.children.map((child) => ({ ...child })),
+      hidden: false,
+    });
+    const wrapper = mount(MediaGroup, {
+      attachTo: document.body,
+      props: {
+        element,
+        expanded: false,
+        // As the media list does (see MediaList.vue).
+        'onUpdate:hidden': (hidden: boolean) => {
+          element.hidden = hidden;
+        },
+      },
+    });
+
+    await wrapper
+      .get('.q-expansion-item__container > .q-item')
+      .trigger('contextmenu');
+    await nextTick();
+    findMenuItem('Hide from media list')?.click();
+    await nextTick();
+
+    expect(element.hidden).toBe(true);
+    expect(group()).toBeNull();
+    // Its items stay as they were, for "Show hidden media" to bring back.
+    expect(element.children.every((child) => !('hidden' in child))).toBe(true);
+  });
+
+  it.each([
+    { hidden: true, name: 'is hidden itself', shown: false },
+    { hidden: false, name: 'has an item shown', shown: true },
+  ])('shows only while it $name', ({ hidden, shown }) => {
+    mount(MediaGroup, {
+      attachTo: document.body,
+      props: { element: { ...mockElement, hidden }, expanded: false },
+    });
+
+    expect(!!group()).toBe(shown);
+  });
+
+  it('goes away once all its items are hidden', () => {
+    mount(MediaGroup, {
+      attachTo: document.body,
+      props: {
+        element: {
+          ...mockElement,
+          children: mockElement.children.map((child) => ({
+            ...child,
+            hidden: true,
+          })),
+        },
+        expanded: false,
+      },
+    });
+
+    expect(group()).toBeNull();
   });
 });

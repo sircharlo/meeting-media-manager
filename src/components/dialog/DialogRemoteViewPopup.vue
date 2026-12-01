@@ -171,13 +171,26 @@
         </q-item-section>
       </q-item>
     </q-list>
-    <div
-      v-if="pairing.open"
-      class="row items-center no-wrap q-gutter-x-sm text-dark-grey q-px-md q-pb-sm"
-    >
-      <LiquidSpinner size="16px" />
-      <span class="text-caption">{{ t('remote-view-pair-waiting') }}</span>
-    </div>
+    <!-- Laid out as a device's row, so the spinner and the text line up
+         with their icons and names. -->
+    <q-list v-if="pairing.open" class="q-px-sm" dense>
+      <q-item class="remote-view-popup__waiting">
+        <q-item-section avatar>
+          <div class="remote-view-popup__waiting-icon">
+            <LiquidSpinner size="18px" />
+          </div>
+        </q-item-section>
+        <q-item-section>
+          <q-item-label caption>
+            {{
+              devices.length
+                ? t('remote-view-pair-waiting-another')
+                : t('remote-view-pair-waiting')
+            }}
+          </q-item-label>
+        </q-item-section>
+      </q-item>
+    </q-list>
 
     <q-expansion-item
       dense
@@ -561,5 +574,14 @@ onBeforeUnmount(() => {
 
 .remote-view-popup__device--new {
   background: rgba(48, 209, 88, 0.1);
+}
+
+/* The size of a device's icon (24px), the spinner centred in it. */
+.remote-view-popup__waiting-icon {
+  align-items: center;
+  display: flex;
+  height: 24px;
+  justify-content: center;
+  width: 24px;
 }
 </style>

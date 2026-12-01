@@ -1,6 +1,10 @@
 <template>
+  <!--
+    Hidden as a whole (its menu's "Hide from media list", or a selection
+    hidden with it) or once all its items are.
+  -->
   <q-list
-    v-if="element.children?.some((m) => !m.hidden)"
+    v-if="!element.hidden && element.children?.some((m) => !m.hidden)"
     bordered
     class="q-mx-sm q-my-sm media-children rounded-borders overflow-hidden"
   >
