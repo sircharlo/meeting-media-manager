@@ -32,7 +32,9 @@
     >
       <span v-if="modalOpen" class="media-preview-close">
         <q-icon name="mmm-clear" size="sm" />
-        <q-tooltip :delay="1000">{{ t('close') }}</q-tooltip>
+        <q-tooltip class="media-preview-tooltip" :delay="1000">
+          {{ t('close') }}
+        </q-tooltip>
       </span>
       <!-- Out of the tab order, like the backdrop: any key closes the
            full-size preview (see the keydown listener below). -->
@@ -46,12 +48,17 @@
         @dragstart.prevent.stop
         @pointerdown.stop
       >
-        {{
-          highQuality
-            ? t('media-preview-quality-high')
-            : t('media-preview-quality-low')
-        }}
-        <q-tooltip :delay="500" max-width="320px">
+        <!-- "Preview:" from the existing, translated "preview" string, so
+             the quality strings stay as they are. -->
+        <span class="media-preview-quality__label">{{ t('preview') }}:</span>
+        <span>
+          {{
+            highQuality
+              ? t('media-preview-quality-high')
+              : t('media-preview-quality-low')
+          }}
+        </span>
+        <q-tooltip class="media-preview-tooltip" :delay="500" max-width="320px">
           {{
             highQuality
               ? t('media-preview-quality-high-explain')
@@ -1649,6 +1656,9 @@ watch(
   top: 12px;
   left: 12px;
   z-index: 1;
+  display: inline-flex;
+  gap: 0.35em;
+  align-items: center;
   height: 40px;
   padding: 0 16px;
   font: inherit;
@@ -1662,6 +1672,18 @@ watch(
 
 .media-preview-quality:hover {
   background: rgba(0, 0, 0, 0.55);
+}
+
+.media-preview-quality__label {
+  opacity: 0.8;
+}
+
+/* Quasar puts tooltips in <body>, at its tooltip level (9000), which is
+   under the full-size preview (10001, see .media-preview--fullscreen): the
+   tooltips of its controls go above it. Global, as they're outside this
+   component. */
+:global(.q-tooltip.media-preview-tooltip) {
+  z-index: 10002;
 }
 
 .media-preview-quality--high {

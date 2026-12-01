@@ -494,6 +494,13 @@ describe('MediaPreview capture mode (dev toggle)', () => {
     };
     const wrapper = await startCapture();
     const qualitySwitch = () => wrapper.find('.media-preview-quality');
+    // "Preview:" comes from the existing "preview" string, in a span of its
+    // own (the gap between the two is the button's).
+    const label = () =>
+      qualitySwitch()
+        .findAll('span')
+        .map((span) => span.text())
+        .join(' ');
     const toggleFullSize = async () => {
       await wrapper.get('.media-preview').trigger('click');
       await flushPromises();
@@ -502,13 +509,20 @@ describe('MediaPreview capture mode (dev toggle)', () => {
     expect(qualitySwitch().exists()).toBe(false);
 
     await toggleFullSize();
-    expect(qualitySwitch().text()).toBe('Low quality');
+    expect(label()).toBe('Preview: Low quality');
     expect(getMandatory(getUserMedia)?.maxFrameRate).toBe(15);
+    // Its tooltip, like the close button's, goes above the full-size
+    // preview: Quasar puts tooltips under it otherwise.
+    expect(
+      wrapper
+        .findAllComponents({ name: 'QTooltip' })
+        .map((tooltip) => tooltip.vm.$attrs.class),
+    ).toEqual(['media-preview-tooltip', 'media-preview-tooltip']);
 
     const calls = getUserMedia.mock.calls.length;
     await qualitySwitch().trigger('click');
     await flushPromises();
-    expect(qualitySwitch().text()).toBe('High quality');
+    expect(label()).toBe('Preview: High quality');
     expect(getUserMedia).toHaveBeenCalledTimes(calls + 1);
     expect(getMandatory(getUserMedia)?.maxFrameRate).toBe(30);
     // The click doesn't close the preview.
@@ -518,7 +532,7 @@ describe('MediaPreview capture mode (dev toggle)', () => {
     await toggleFullSize();
     expect(getMandatory(getUserMedia)?.maxFrameRate).toBe(15);
     await toggleFullSize();
-    expect(qualitySwitch().text()).toBe('Low quality');
+    expect(label()).toBe('Preview: Low quality');
 
     // High quality, then another video: low quality (12 until it's measured).
     await qualitySwitch().trigger('click');
@@ -526,7 +540,7 @@ describe('MediaPreview capture mode (dev toggle)', () => {
     expect(getMandatory(getUserMedia)?.maxFrameRate).toBe(30);
     useCurrentStateStore().mediaPlaying.url = 'file:///tmp/next-video.mp4';
     await flushPromises();
-    expect(qualitySwitch().text()).toBe('Low quality');
+    expect(label()).toBe('Preview: Low quality');
     expect(getMandatory(getUserMedia)?.maxFrameRate).toBe(12);
   });
 
