@@ -136,6 +136,16 @@ export type MeetingCheckStatus = 'checking' | 'complete' | 'error';
 
 export type MeetingCheckStatuses = Record<string, MeetingCheckStatus>;
 
+/**
+ * The main window asking the media window to move the media to `position`
+ * (in seconds). `requestedAt` makes every request a new message, so the
+ * same position twice, or the start (0), still moves it.
+ */
+export interface SeekRequest {
+  position: number;
+  requestedAt: number;
+}
+
 export interface SongItem {
   duration?: number; // or the correct type for duration
   filesize?: number;

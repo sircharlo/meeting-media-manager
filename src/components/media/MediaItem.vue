@@ -676,7 +676,6 @@
                     mediaPlaying.action === 'pause' ? undefined : '0'
                   "
                   track-color="negative"
-                  @update:model-value="seekTo"
                 />
               </div>
               <div
@@ -1445,6 +1444,7 @@
 import type {
   DownloadProgressItem,
   MediaItem,
+  SeekRequest,
   Tag,
   VideoMarker,
 } from 'src/types';
@@ -2830,7 +2830,9 @@ const cancelMediaDuration = () => {
   mediaDurationPopup.value = false;
 };
 
-const { post } = useBroadcastChannel<number, number>({ name: 'seek-to' });
+const { post } = useBroadcastChannel<SeekRequest, SeekRequest>({
+  name: 'seek-to',
+});
 
 const playbackRate = ref(1);
 
@@ -2855,7 +2857,7 @@ const changePlaybackRate = (delta: number, reset = false) => {
 
 const seekTo = (newSeekTo: null | number) => {
   if (newSeekTo !== null) {
-    post(newSeekTo);
+    post({ position: newSeekTo, requestedAt: Date.now() });
     if (!mediaWindowVisible.value) {
       toggleMediaWindowVisibility(true);
     }

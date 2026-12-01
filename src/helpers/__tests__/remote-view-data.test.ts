@@ -306,6 +306,16 @@ describe('createRemoteViewGate', () => {
     expect(gate(data(at(30, 20_100, { paused: true }), '04:11'), 20_100)).toBe(
       true,
     );
+    // Even by less than a second, back to the start, say.
+    expect(gate(data(at(0.4, 20_150, { paused: true }), '04:11'), 20_150)).toBe(
+      true,
+    );
+    expect(gate(data(at(0, 20_160, { paused: true }), '04:11'), 20_160)).toBe(
+      true,
+    );
+    expect(gate(data(at(0, 20_170, { paused: true }), '04:11'), 20_170)).toBe(
+      false,
+    );
     expect(gate(data(at(30, 20_200, { rate: 2 }), '04:11'), 20_200)).toBe(true);
     expect(gate(data(null, '04:11'), 20_300)).toBe(true);
   });

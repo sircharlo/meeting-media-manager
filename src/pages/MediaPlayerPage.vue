@@ -176,6 +176,8 @@
 </template>
 
 <script setup lang="ts">
+import type { SeekRequest } from 'src/types';
+
 import {
   useBroadcastChannel,
   watchDeep,
@@ -373,8 +375,8 @@ const { data: mediaPlayerSubtitlesUrl } = useBroadcastChannel<
 });
 
 const { data: seekToData } = useBroadcastChannel<
-  number | undefined,
-  number | undefined
+  SeekRequest | undefined,
+  SeekRequest | undefined
 >({
   name: 'seek-to',
 });
@@ -1416,14 +1418,13 @@ const startWebsiteMirrorStream = async () => {
   playMediaElement(false, true);
 };
 
-whenever(
-  () => seekToData.value,
-  (newSeekTo) => {
-    if (currentMediaElement.value) {
-      currentMediaElement.value.currentTime = newSeekTo;
-    }
-  },
-);
+// Every request moves the media, the start (0) and a place sought before
+// included: each one is a new message (see SeekRequest).
+watch(seekToData, (request) => {
+  if (request && currentMediaElement.value) {
+    currentMediaElement.value.currentTime = request.position;
+  }
+});
 
 whenever(
   () => playbackRateData.value,
