@@ -556,40 +556,40 @@ M³는 공유 폴더 안에 예정된 집회마다 폴더를 만들고, 집회 �
 
 **기본값**: `false`.
 
-### Focus Layout {#remote-view-focus-layout}
+### 집중 레이아웃 {#remote-view-focus-layout}
 
 <!-- **Settings**: `remoteViewFocusLayout` -->
 
-Shows the time in a large progress ring instead of the plain time: teal while there's time to spare, yellow in the last minute, then red with the amount of overtime (`+02:18`). The raised hands are listed beside it, in the order they were raised, with the first four by name and a count of the rest, and each new hand flashes a "Hand raised" banner for a few seconds.
+일반 시간 대신 큰 진행 링으로 시간을 표시합니다. 시간이 넉넉할 때는 청록색이고, 마지막 1분 동안은 노란색이 되며, 그다음에는 초과 시간(`+02:18`)과 함께 빨간색이 됩니다. 그 옆에는 손을 든 참여자가 손을 든 순서대로 표시되는데, 처음 네 명은 이름으로, 나머지는 인원수로 표시되며, 새로 손을 들 때마다 ‘손을 들었습니다’ 배너가 몇 초 동안 나타납니다.
 
 **기본값**: `true`
 
-### Pairing Devices {#remote-view-pairing}
+### 기기 페어링 {#remote-view-pairing}
 
 <!-- **Settings**: `remoteViewPairBeforeMeeting`, `remoteViewPair` -->
 
-A tablet or phone has to be paired once before it can see the remote view; until then it only sees a screen asking for a code. The remote view button on the action island (or **Pair a device** here) opens the remote view's popup, with a QR code, the address to open, and a 6-digit code:
+태블릿이나 휴대폰으로 원격 화면을 보려면 먼저 한 번 페어링해야 합니다. 그 전까지는 코드를 요청하는 화면만 표시됩니다. 작업 아일랜드의 원격 화면 버튼(또는 여기의 **기기 페어링**)을 누르면 QR 코드, 열어야 할 주소, 6자리 코드가 있는 원격 화면 팝업이 열립니다.
 
-- Scan the QR code with the device's camera, and it's paired right away.
-- Or open the address in the device's browser and type the code. The code changes every minute, and the previous one keeps working for another minute.
+- 기기의 카메라로 QR 코드를 스캔하면 바로 페어링됩니다.
+- 또는 기기의 브라우저에서 주소를 열고 코드를 입력하십시오. 코드는 1분마다 바뀌며, 이전 코드는 1분 더 사용할 수 있습니다.
 
-Codes only work while that popup is open in M³. After 5 wrong codes in a minute, a device has to wait a minute, and M³ warns you if someone keeps trying. A paired device is remembered on this computer, and connects by itself next time. The same popup lists the paired devices, which are connected now, and lets you rename them or forget one, which disconnects it at once. A device that hasn't connected for 90 days is forgotten.
+코드는 M³에서 이 팝업이 열려 있는 동안에만 작동합니다. 1분 안에 잘못된 코드를 5번 입력하면 해당 기기는 1분을 기다려야 하며, 누군가 계속 시도하면 M³가 알려 줍니다. 페어링된 기기는 이 컴퓨터에 기억되며, 다음부터는 자동으로 연결됩니다. 같은 팝업에는 페어링된 기기와 현재 연결된 기기가 표시되며, 기기 이름을 바꾸거나 기기를 삭제할 수 있습니다. 삭제한 기기는 즉시 연결이 끊어집니다. 90일 동안 연결되지 않은 기기는 삭제됩니다.
 
-With **Show the pairing screen before each meeting** on, M³ opens this popup by itself on meeting days, after the Zoom steps and the song check, unless a paired device has already connected that day.
+**집회 전마다 페어링 화면 표시**를 켜 두면, 집회일에 Zoom 단계와 노래 확인이 끝난 뒤 M³가 이 팝업을 자동으로 엽니다. 단, 그날 페어링된 기기가 이미 연결되었다면 열지 않습니다.
 
-On an iPad or iPhone, a remote view added to the Home Screen keeps its own data apart from Safari: pair it from there, by typing the code.
+iPad나 iPhone에서 홈 화면에 추가한 원격 화면은 Safari와 별도로 자체 데이터를 보관합니다. 따라서 홈 화면에 추가한 원격 화면에서 코드를 입력하여 페어링하십시오.
 
-**Default**: `true` (show before each meeting)
+**기본값**: `true`(각 집회 전에 표시)
 
-### Port and Network {#remote-view-port}
+### 포트 및 네트워크 {#remote-view-port}
 
 <!-- **Settings**: `remoteViewPort` -->
 
-The network port the remote view is served on. Change it only if another program already uses it. The addresses to open on the device are listed under this setting, with a copy button, the one this computer is on the network with first (not that of a virtual adapter, such as WSL's, a virtual machine's or a VPN's).
+원격 화면을 제공하는 네트워크 포트입니다. 다른 프로그램이 이미 이 포트를 사용하는 경우에만 변경하십시오. 기기에서 열어야 할 주소는 이 설정 아래에 복사 버튼과 함께 표시되며, 이 컴퓨터가 네트워크에 연결된 주소가 맨 앞에 옵니다(WSL, 가상 머신, VPN 등의 가상 어댑터 주소는 해당되지 않음).
 
 이 컴퓨터에서는 페이지가 열리지만 태블릿에서는 열리지 않는다면 Windows 방화벽이 차단하고 있을 가능성이 높습니다. Windows는 M³가 연결을 받아도 되는지 한 번만 묻습니다. 그 질문을 닫았거나, 컴퓨터의 네트워크가 공용인데 M³를 개인 네트워크에서만 허용한 경우에는 다시 묻지 않고 계속 차단합니다. Windows에서는 M³가 주소 아래에 이를 알려 주며, **Windows 방화벽에서 허용**을 누르면 Windows가 관리자의 권한을 요청한 뒤 페이지를 허용합니다. Microsoft Store 버전은 설치할 때 허용됩니다.
 
-**Default**: `8787`
+**기본값**: `8787`
 
 ## 연동 기능 {#integrations}
 
@@ -637,7 +637,7 @@ Zoom에는 제대로 된 자동화 인터페이스가 없으므로 M³는 Zoom�
 
 <!-- **Settings**: `zoomMeetingManagerHandAlert` -->
 
-During a meeting, M³ watches Zoom's participants list for raised hands, every second. While you share in Zoom, Zoom hides its meeting window and the list with it: M³ then opens the list in a window of its own from Zoom's share toolbar, to keep reading it. 누군가 손을 들면 M³에 알림이 표시되어 클릭 한 번으로 해당 참여자의 **음소거를 해제**할 수 있고, 말을 마치면 다시 클릭 한 번으로 **다시 음소거하고 손을 내릴** 수 있습니다. 작업 아일랜드의 Zoom 버튼에도 손을 든 참여자가 같은 버튼과 함께 표시됩니다. 모든 작업은 정확한 이름을 기준으로 Zoom에서 해당 참여자의 행에만 적용되며, 같은 이름을 가진 참여자가 두 명이면 M³는 두 사람 모두 건드리지 않습니다.
+집회 중에 M³는 손을 든 참여자를 찾기 위해 Zoom 참가자 목록을 매초 확인합니다. Zoom에서 화면을 공유하는 동안에는 Zoom이 회의 창과 함께 참가자 목록도 숨깁니다. 그러면 M³가 목록을 계속 읽을 수 있도록 Zoom 공유 도구 모음에서 목록을 별도의 창으로 엽니다. 누군가 손을 들면 M³에 알림이 표시되어 클릭 한 번으로 해당 참여자의 **음소거를 해제**할 수 있고, 말을 마치면 다시 클릭 한 번으로 **다시 음소거하고 손을 내릴** 수 있습니다. 작업 아일랜드의 Zoom 버튼에도 손을 든 참여자가 같은 버튼과 함께 표시됩니다. 모든 작업은 정확한 이름을 기준으로 Zoom에서 해당 참여자의 행에만 적용되며, 같은 이름을 가진 참여자가 두 명이면 M³는 두 사람 모두 건드리지 않습니다.
 
 [집회 타이머](#meeting-timer)가 활성화되어 있으면 사회자를 위해 타이머 화면에도 참여자의 이름과 함께 큰 손 모양이 표시되며, 타이머 팝업과 Zoom 팝업의 **손 들기 알림** 버튼으로 직접 표시할 수도 있습니다. 이 기능에는 타이머 화면이 필요하지만, 알림과 버튼은 타이머 화면 없이도 작동합니다.
 
