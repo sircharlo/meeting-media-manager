@@ -103,6 +103,12 @@ describe('MediaPlayerPage frame rate report', () => {
     await vi.advanceTimersByTimeAsync(10);
 
     await wrapper.get('video').trigger('loadedmetadata');
+    // Playing (a happy-dom video never plays by itself): frames shown while
+    // paused don't count (see watchVideoFrameRate).
+    Object.defineProperty(wrapper.get('video').element, 'paused', {
+      configurable: true,
+      value: false,
+    });
     const frame = 1001 / 30000;
     for (let n = 0; n < 40; n++) present(n * frame, n + 1);
 

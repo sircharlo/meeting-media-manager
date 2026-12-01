@@ -417,6 +417,7 @@ describe('Media Utilities', () => {
         cancelVideoFrameCallback: vi.fn(() => {
           pending = undefined;
         }),
+        paused: false,
         requestVideoFrameCallback: vi.fn((callback) => {
           pending = callback;
           return 1;
@@ -430,7 +431,14 @@ describe('Media Utilities', () => {
           presentedFrames,
         } as VideoFrameCallbackMetadata);
       };
-      return { present, video: video as unknown as HTMLVideoElement };
+      const setPaused = (paused: boolean) => {
+        video.paused = paused;
+      };
+      return {
+        present,
+        setPaused,
+        video: video as unknown as HTMLVideoElement,
+      };
     };
 
     it('reports the frame rate once, from consecutive frames only', () => {
@@ -445,6 +453,26 @@ describe('Media Utilities', () => {
         if (n === 5) presented++;
         present(n * frame, ++presented);
       }
+
+      expect(onFrameRate).toHaveBeenCalledTimes(1);
+      expect(onFrameRate.mock.calls[0]?.[0]).toBeCloseTo(24000 / 1001, 6);
+    });
+
+    // "Begin playback paused": the time bar dragged before the video plays.
+    it('leaves out the frames seeks show while paused, however many', () => {
+      const { present, setPaused, video } = fakeVideo();
+      const onFrameRate = vi.fn();
+      watchVideoFrameRate(video, onFrameRate);
+
+      setPaused(true);
+      let presented = 0;
+      // Each seek shows one new frame, half a second further on.
+      for (let n = 0; n < 300; n++) present(n * 0.5, ++presented);
+      expect(onFrameRate).not.toHaveBeenCalled();
+
+      setPaused(false);
+      const frame = 1001 / 24000;
+      for (let n = 0; n < 30; n++) present(150 + n * frame, ++presented);
 
       expect(onFrameRate).toHaveBeenCalledTimes(1);
       expect(onFrameRate.mock.calls[0]?.[0]).toBeCloseTo(24000 / 1001, 6);

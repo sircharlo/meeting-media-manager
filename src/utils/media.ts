@@ -368,8 +368,9 @@ const FRAME_RATE_MAX_FRAMES = 240;
 /**
  * Measures the frame rate of a playing video from its first presented
  * frames (media time from each to the next, skipping any the compositor
- * dropped in between) and passes it to `onFrameRate`, once. Nothing if the
- * video doesn't present enough frames to tell, e.g. it stays paused.
+ * dropped in between, and any shown while paused) and passes it to
+ * `onFrameRate`, once. Nothing if the video doesn't present enough frames
+ * to tell, e.g. it stays paused.
  * @returns A function that stops measuring.
  */
 export const watchVideoFrameRate = (
@@ -387,6 +388,15 @@ export const watchVideoFrameRate = (
 
   const onFrame: VideoFrameRequestCallback = (_now, metadata) => {
     handle = undefined;
+    // A frame shown while paused comes from a seek (the time bar dragged
+    // before the video plays, with "begin playback paused"), not from the
+    // video's own pace: left out, and not paired with the next frame, nor
+    // counted against the frames waited through.
+    if (video.paused) {
+      previous = undefined;
+      handle = video.requestVideoFrameCallback(onFrame);
+      return;
+    }
     frames++;
     if (previous && metadata.presentedFrames === previous.presentedFrames + 1) {
       steps.push(metadata.mediaTime - previous.mediaTime);
