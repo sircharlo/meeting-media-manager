@@ -556,40 +556,40 @@ Naprava datoteko predvaja sama, brez zvoka, zato ta računalnik nima dodatnega d
 
 **Privzeto**: `false`.
 
-### Focus Layout {#remote-view-focus-layout}
+### Osrednji prikaz {#remote-view-focus-layout}
 
 <!-- **Settings**: `remoteViewFocusLayout` -->
 
-Shows the time in a large progress ring instead of the plain time: teal while there's time to spare, yellow in the last minute, then red with the amount of overtime (`+02:18`). The raised hands are listed beside it, in the order they were raised, with the first four by name and a count of the rest, and each new hand flashes a "Hand raised" banner for a few seconds.
+Čas prikaže v velikem krogu napredka namesto preprostega časa: modrozelen, dokler je časa dovolj, rumen v zadnji minuti, nato pa rdeč s časom prekoračitve (`+02:18`). Ob njem so naštete dvignjene roke po vrstnem redu, kot so bile dvignjene, prve štiri z imenom, ostale pa s številom, in ob vsaki novi roki se za nekaj sekund prikaže pasica »Roka dvignjena«.
 
 **Privzeto**: `true`
 
-### Pairing Devices {#remote-view-pairing}
+### Seznanjanje naprav {#remote-view-pairing}
 
 <!-- **Settings**: `remoteViewPairBeforeMeeting`, `remoteViewPair` -->
 
-A tablet or phone has to be paired once before it can see the remote view; until then it only sees a screen asking for a code. The remote view button on the action island (or **Pair a device** here) opens the remote view's popup, with a QR code, the address to open, and a 6-digit code:
+Tablico ali telefon je treba enkrat seznaniti, preden lahko vidi oddaljeni prikaz; do takrat vidi le zaslon, ki zahteva kodo. Gumb oddaljenega prikaza v orodni vrstici (ali tukaj **Seznani napravo**) odpre pojavno okno oddaljenega prikaza s kodo QR, naslovom, ki ga je treba odpreti, in 6-mestno kodo:
 
-- Scan the QR code with the device's camera, and it's paired right away.
-- Or open the address in the device's browser and type the code. The code changes every minute, and the previous one keeps working for another minute.
+- S kamero naprave skeniraj kodo QR in naprava je takoj seznanjena.
+- Ali pa v brskalniku naprave odpri naslov in vnesi kodo. Koda se spremeni vsako minuto, prejšnja pa deluje še eno minuto.
 
-Codes only work while that popup is open in M³. After 5 wrong codes in a minute, a device has to wait a minute, and M³ warns you if someone keeps trying. A paired device is remembered on this computer, and connects by itself next time. The same popup lists the paired devices, which are connected now, and lets you rename them or forget one, which disconnects it at once. A device that hasn't connected for 90 days is forgotten.
+Kode delujejo le, dokler je to pojavno okno odprto v M³. Po 5 napačnih kodah v eni minuti mora naprava počakati minuto, M³ pa te opozori, če nekdo poskuša naprej. Seznanjeno napravo si ta računalnik zapomni in naslednjič se poveže sama. Isto pojavno okno prikazuje seznanjene naprave in katere so trenutno povezane ter ti omogoča, da jih preimenuješ ali katero pozabiš, s čimer se ta takoj odklopi. Naprava, ki se 90 dni ni povezala, je pozabljena.
 
-With **Show the pairing screen before each meeting** on, M³ opens this popup by itself on meeting days, after the Zoom steps and the song check, unless a paired device has already connected that day.
+Ko je vklopljena možnost **Pred vsakim shodom prikaži zaslon za seznanjanje**, M³ na dneve shodov to pojavno okno odpre sam, po korakih za Zoom in preverjanju pesmi, razen če se je seznanjena naprava ta dan že povezala.
 
-On an iPad or iPhone, a remote view added to the Home Screen keeps its own data apart from Safari: pair it from there, by typing the code.
+Na iPadu ali iPhonu oddaljeni prikaz, dodan na začetni zaslon, hrani svoje podatke ločeno od Safarija: seznani ga od tam, tako da vneseš kodo.
 
-**Default**: `true` (show before each meeting)
+**Privzeto**: `true` (prikaz pred vsakim shodom)
 
-### Port and Network {#remote-view-port}
+### Vrata in omrežje {#remote-view-port}
 
 <!-- **Settings**: `remoteViewPort` -->
 
-The network port the remote view is served on. Change it only if another program already uses it. The addresses to open on the device are listed under this setting, with a copy button, the one this computer is on the network with first (not that of a virtual adapter, such as WSL's, a virtual machine's or a VPN's).
+Omrežna vrata, na katerih se streže oddaljeni prikaz. Spremeni jih le, če jih že uporablja kak drug program. Naslovi, ki jih je treba odpreti v napravi, so navedeni pod to nastavitvijo z gumbom za kopiranje, najprej tisti, s katerim je ta računalnik v omrežju (ne naslov navideznega vmesnika, na primer WSL, navideznega računalnika ali VPN).
 
 Če se stran odpre v tem računalniku, ne pa tudi v tablici, jo verjetno blokira požarni zid Windows. Windows samo enkrat vpraša, ali lahko M³ sprejema povezave, in če je bilo to vprašanje zaprto ali je bil M³ dovoljen samo v zasebnih omrežjih, medtem ko je omrežje računalnika javno, ga še naprej blokira, ne da bi znova vprašal. V sistemu Windows M³ na to opozori pod naslovi, gumb **Dovoli v požarnem zidu Windows** pa spusti stran skozi, ko Windows zaprosi za dovoljenje skrbnika. Različica iz trgovine Microsoft Store to dovoli že ob namestitvi.
 
-**Default**: `8787`
+**Privzeto**: `8787`
 
 ## Povezovanje {#integrations}
 
@@ -637,7 +637,7 @@ Zoom ne ponuja ustreznega vmesnika za avtomatizacijo, zato M³ upravlja aplikaci
 
 <!-- **Settings**: `zoomMeetingManagerHandAlert` -->
 
-During a meeting, M³ watches Zoom's participants list for raised hands, every second. While you share in Zoom, Zoom hides its meeting window and the list with it: M³ then opens the list in a window of its own from Zoom's share toolbar, to keep reading it. Ko nekdo dvigne roko, te M³ z obvestilom opozori, da lahko tega udeleženca z enim klikom povabiš, naj si vklopi mikrofon, in ko neha govoriti, ga z drugim klikom znova utišaš ter spustiš njegovo roko. Gumb za Zoom na orodni vrstici prikazuje dvignjene roke z enakimi gumbi. Vsako dejanje se izvede v vrstici tega udeleženca v Zoomu, po njegovem natančnem imenu; če imata dva udeleženca enako ime, se M³ ne dotakne nobenega.
+Med shodom M³ vsako sekundo pregleda Zoomov seznam udeležencev, da zazna dvignjene roke. Medtem ko deliš v Zoomu, Zoom skrije svoje okno shoda in z njim seznam: M³ takrat odpre seznam v ločenem oknu prek Zoomove orodne vrstice za deljenje, da ga lahko še naprej bere. Ko nekdo dvigne roko, te M³ z obvestilom opozori, da lahko tega udeleženca z enim klikom povabiš, naj si vklopi mikrofon, in ko neha govoriti, ga z drugim klikom znova utišaš ter spustiš njegovo roko. Gumb za Zoom na orodni vrstici prikazuje dvignjene roke z enakimi gumbi. Vsako dejanje se izvede v vrstici tega udeleženca v Zoomu, po njegovem natančnem imenu; če imata dva udeleženca enako ime, se M³ ne dotakne nobenega.
 
 Če je [časovnik shoda](#meeting-timer) omogočen, se na prikazu časovnika za predsedujočega pojavi velika roka z imenom udeleženca, gumb »Opozorilo glede roka« v časovniku in pojavnih oknih Zooma pa jo lahko prikaže ročno. Ta del potrebuje prikaz časovnika; obvestila in gumbi delujejo tudi brez njega.
 

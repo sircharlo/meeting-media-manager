@@ -556,40 +556,40 @@ M³ создает в общей папке папку для каждой пр�
 
 **По умолчанию**: `false`.
 
-### Focus Layout {#remote-view-focus-layout}
+### Режим фокусировки {#remote-view-focus-layout}
 
 <!-- **Settings**: `remoteViewFocusLayout` -->
 
-Shows the time in a large progress ring instead of the plain time: teal while there's time to spare, yellow in the last minute, then red with the amount of overtime (`+02:18`). The raised hands are listed beside it, in the order they were raised, with the first four by name and a count of the rest, and each new hand flashes a "Hand raised" banner for a few seconds.
+Показывает время в большом кольце прогресса вместо простого времени: бирюзовым, пока времени достаточно, желтым в последнюю минуту, а затем красным с указанием переработки (`+02:18`). Рядом перечисляются поднятые руки в том порядке, в котором их подняли: первые четыре с именами, а остальные числом, и при каждой новой поднятой руке на несколько секунд появляется баннер «Рука поднята».
 
 **По умолчанию**: `true`
 
-### Pairing Devices {#remote-view-pairing}
+### Привязка устройств {#remote-view-pairing}
 
 <!-- **Settings**: `remoteViewPairBeforeMeeting`, `remoteViewPair` -->
 
-A tablet or phone has to be paired once before it can see the remote view; until then it only sees a screen asking for a code. The remote view button on the action island (or **Pair a device** here) opens the remote view's popup, with a QR code, the address to open, and a 6-digit code:
+Планшет или телефон нужно один раз привязать, прежде чем на нем появится удаленный просмотр; до этого на нем виден только экран с запросом кода. Кнопка удаленного просмотра на панели действий (или здесь **Привязать устройство**) открывает всплывающее окно удаленного просмотра с QR-кодом, адресом, который нужно открыть, и 6-значным кодом:
 
-- Scan the QR code with the device's camera, and it's paired right away.
-- Or open the address in the device's browser and type the code. The code changes every minute, and the previous one keeps working for another minute.
+- Отсканируйте QR-код камерой устройства, и оно сразу будет привязано.
+- Или откройте адрес в браузере устройства и введите код. Код меняется каждую минуту, а предыдущий действует еще минуту.
 
-Codes only work while that popup is open in M³. After 5 wrong codes in a minute, a device has to wait a minute, and M³ warns you if someone keeps trying. A paired device is remembered on this computer, and connects by itself next time. The same popup lists the paired devices, which are connected now, and lets you rename them or forget one, which disconnects it at once. A device that hasn't connected for 90 days is forgotten.
+Коды работают, только пока это всплывающее окно открыто в M³. После 5 неверных кодов за минуту устройству нужно подождать минуту, а M³ предупредит вас, если кто-то продолжает попытки. Привязанное устройство запоминается на этом компьютере и в следующий раз подключается само. В этом же всплывающем окне перечислены привязанные устройства и указано, какие из них сейчас подключены; там же их можно переименовать или удалить, и удаленное устройство сразу отключается. Устройство, которое не подключалось 90 дней, удаляется.
 
-With **Show the pairing screen before each meeting** on, M³ opens this popup by itself on meeting days, after the Zoom steps and the song check, unless a paired device has already connected that day.
+Если включен параметр **Показывать экран привязки перед каждой встречей**, в дни встреч M³ сам открывает это окно после шагов Zoom и проверки песен, если только привязанное устройство уже не подключалось в этот день.
 
-On an iPad or iPhone, a remote view added to the Home Screen keeps its own data apart from Safari: pair it from there, by typing the code.
+На iPad или iPhone удаленный просмотр, добавленный на экран «Домой», хранит свои данные отдельно от Safari: привязывайте его оттуда, вводя код.
 
-**Default**: `true` (show before each meeting)
+**По умолчанию**: `true` (показывать перед каждой встречей)
 
-### Port and Network {#remote-view-port}
+### Порт и сеть {#remote-view-port}
 
 <!-- **Settings**: `remoteViewPort` -->
 
-The network port the remote view is served on. Change it only if another program already uses it. The addresses to open on the device are listed under this setting, with a copy button, the one this computer is on the network with first (not that of a virtual adapter, such as WSL's, a virtual machine's or a VPN's).
+Сетевой порт, через который доступен удаленный просмотр. Меняйте его, только если он уже используется другой программой. Адреса, которые нужно открыть на устройстве, перечислены под этим параметром с кнопкой копирования; первым идет адрес, с которым этот компьютер находится в сети (а не адрес виртуального адаптера, например WSL, виртуальной машины или VPN).
 
 Если страница открывается на этом компьютере, но не на планшете, скорее всего, ее блокирует брандмауэр Windows. Windows лишь один раз спрашивает, может ли M³ принимать подключения, и если этот вопрос был закрыт или M³ разрешили только в частных сетях, а сеть компьютера общедоступная, брандмауэр продолжает блокировать страницу, не спрашивая снова. В Windows M³ предупреждает об этом под адресами, а кнопка **Разрешить в брандмауэре Windows** открывает доступ к странице после того, как Windows запросит разрешение администратора. Версия из Microsoft Store разрешает это при установке.
 
-**Default**: `8787`
+**По умолчанию**: `8787`
 
 ## Интеграции {#integrations}
 
@@ -637,7 +637,7 @@ The network port the remote view is served on. Change it only if another program
 
 <!-- **Settings**: `zoomMeetingManagerHandAlert` -->
 
-During a meeting, M³ watches Zoom's participants list for raised hands, every second. While you share in Zoom, Zoom hides its meeting window and the list with it: M³ then opens the list in a window of its own from Zoom's share toolbar, to keep reading it. Когда кто-то поднимает руку, уведомление в M³ позволяет одним нажатием **включить звук** этому участнику, а когда он закончит говорить, еще одним нажатием **снова выключить ему звук и опустить руку**. Кнопка Zoom на панели действий показывает список поднятых рук с теми же кнопками. Каждое действие выполняется в строке именно этого участника в Zoom, по его точному имени; если у двух участников одинаковые имена, M³ не трогает ни одного из них.
+Во время встречи M³ каждую секунду проверяет список участников Zoom, чтобы видеть поднятые руки. Пока вы ведете демонстрацию в Zoom, Zoom скрывает окно конференции, а вместе с ним и список: тогда M³ открывает список в отдельном окне через панель инструментов демонстрации Zoom, чтобы продолжать его считывать. Когда кто-то поднимает руку, уведомление в M³ позволяет одним нажатием **включить звук** этому участнику, а когда он закончит говорить, еще одним нажатием **снова выключить ему звук и опустить руку**. Кнопка Zoom на панели действий показывает список поднятых рук с теми же кнопками. Каждое действие выполняется в строке именно этого участника в Zoom, по его точному имени; если у двух участников одинаковые имена, M³ не трогает ни одного из них.
 
 Если [таймер встречи](#meeting-timer) включен, для председателя на экране таймера также появляется большая рука с именем участника, а кнопка **Сигнал поднятой руки** во всплывающих окнах таймера и Zoom позволяет показать ее вручную. Для этого нужен экран таймера; уведомления и кнопки работают и без него.
 

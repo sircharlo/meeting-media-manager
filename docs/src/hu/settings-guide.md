@@ -556,40 +556,40 @@ Az eszköz maga játssza le a fájlt, némítva, így ennek a számítógépnek 
 
 **Alapértelmezett**: `false`.
 
-### Focus Layout {#remote-view-focus-layout}
+### Fókuszált elrendezés {#remote-view-focus-layout}
 
 <!-- **Settings**: `remoteViewFocusLayout` -->
 
-Shows the time in a large progress ring instead of the plain time: teal while there's time to spare, yellow in the last minute, then red with the amount of overtime (`+02:18`). The raised hands are listed beside it, in the order they were raised, with the first four by name and a count of the rest, and each new hand flashes a "Hand raised" banner for a few seconds.
+A sima idő helyett egy nagy folyamatjelző gyűrűben mutatja az időt: kékeszöld, amíg bőven van idő, sárga az utolsó percben, majd piros a túllépés mértékével (`+02:18`). Mellette láthatók a felemelt kezek, a felemelésük sorrendjében, az első négy névvel, a többi pedig számmal, és minden új kéznél néhány másodpercre megjelenik egy „Kéz felemelve” sáv.
 
 **Alapértelmezett**: `true`
 
-### Pairing Devices {#remote-view-pairing}
+### Eszközök párosítása {#remote-view-pairing}
 
 <!-- **Settings**: `remoteViewPairBeforeMeeting`, `remoteViewPair` -->
 
-A tablet or phone has to be paired once before it can see the remote view; until then it only sees a screen asking for a code. The remote view button on the action island (or **Pair a device** here) opens the remote view's popup, with a QR code, the address to open, and a 6-digit code:
+Egy táblagépet vagy telefont egyszer párosítani kell, mielőtt láthatná a távoli nézetet; addig csak egy kódot kérő képernyőt lát. A műveleti panel távoli nézet gombja (vagy itt az **Eszköz párosítása**) megnyitja a távoli nézet felugró ablakát egy QR-kóddal, a megnyitandó címmel és egy 6 jegyű kóddal:
 
-- Scan the QR code with the device's camera, and it's paired right away.
-- Or open the address in the device's browser and type the code. The code changes every minute, and the previous one keeps working for another minute.
+- Olvassa be a QR-kódot az eszköz kamerájával, és az eszköz azonnal párosítva lesz.
+- Vagy nyissa meg a címet az eszköz böngészőjében, és írja be a kódot. A kód percenként változik, az előző pedig még egy percig működik.
 
-Codes only work while that popup is open in M³. After 5 wrong codes in a minute, a device has to wait a minute, and M³ warns you if someone keeps trying. A paired device is remembered on this computer, and connects by itself next time. The same popup lists the paired devices, which are connected now, and lets you rename them or forget one, which disconnects it at once. A device that hasn't connected for 90 days is forgotten.
+A kódok csak addig működnek, amíg ez a felugró ablak nyitva van az M³-ban. Ha egy percen belül 5 hibás kódot írnak be, az eszköznek egy percet várnia kell, és az M³ figyelmezteti Önt, ha valaki tovább próbálkozik. A párosított eszközt ez a számítógép megjegyzi, és legközelebb magától csatlakozik. Ugyanez a felugró ablak felsorolja a párosított eszközöket és azt, hogy melyik csatlakozik éppen, és lehetővé teszi, hogy átnevezze őket, vagy elfelejtsen egyet, amelynek a kapcsolata ekkor azonnal megszakad. Az M³ elfelejti azt az eszközt, amely 90 napja nem csatlakozott.
 
-With **Show the pairing screen before each meeting** on, M³ opens this popup by itself on meeting days, after the Zoom steps and the song check, unless a paired device has already connected that day.
+Ha **A párosítási képernyő megjelenítése minden összejövetel előtt** be van kapcsolva, az M³ az összejövetelek napján magától megnyitja ezt a felugró ablakot a Zoom-lépések és az énekek ellenőrzése után, hacsak egy párosított eszköz aznap már nem csatlakozott.
 
-On an iPad or iPhone, a remote view added to the Home Screen keeps its own data apart from Safari: pair it from there, by typing the code.
+iPaden vagy iPhone-on a Főképernyőhöz adott távoli nézet a Safaritól elkülönítve tárolja az adatait: onnan párosítsa, a kód beírásával.
 
-**Default**: `true` (show before each meeting)
+**Alapértelmezett**: `true` (minden összejövetel előtt megjelenik)
 
-### Port and Network {#remote-view-port}
+### Port és hálózat {#remote-view-port}
 
 <!-- **Settings**: `remoteViewPort` -->
 
-The network port the remote view is served on. Change it only if another program already uses it. The addresses to open on the device are listed under this setting, with a copy button, the one this computer is on the network with first (not that of a virtual adapter, such as WSL's, a virtual machine's or a VPN's).
+A hálózati port, amelyen a távoli nézet elérhető. Csak akkor módosítsa, ha egy másik program már használja. Az eszközön megnyitandó címek ez alatt a beállítás alatt láthatók, egy másolás gombbal, elöl azzal, amellyel ez a számítógép a hálózaton van (nem egy virtuális adapterével, például a WSL-ével, egy virtuális gépével vagy egy VPN-ével).
 
 Ha az oldal ezen a számítógépen megnyílik, de a táblagépen nem, valószínűleg a Windows tűzfal blokkolja. A Windows csak egyszer kérdezi meg, hogy az M³ fogadhat-e kapcsolatokat, és ha ezt a kérdést elutasították, vagy az M³-at csak magánhálózatokon engedélyezték, miközben a számítógép hálózata nyilvános, akkor újabb kérdés nélkül továbbra is blokkolja. Windowson az M³ figyelmeztet erre a címek alatt, és az **Engedélyezés a Windows tűzfalban** gomb átengedi az oldalt, miután a Windows rendszergazdai engedélyt kért. A Microsoft Store-verzió a telepítéskor engedélyezi.
 
-**Default**: `8787`
+**Alapértelmezett**: `8787`
 
 ## Integrációk {#integrations}
 
@@ -637,7 +637,7 @@ A Zoom nem kínál megfelelő automatizálási felületet, ezért az M³ az akad
 
 <!-- **Settings**: `zoomMeetingManagerHandAlert` -->
 
-During a meeting, M³ watches Zoom's participants list for raised hands, every second. While you share in Zoom, Zoom hides its meeting window and the list with it: M³ then opens the list in a window of its own from Zoom's share toolbar, to keep reading it. Amikor valaki felemeli a kezét, az M³ értesítésében egy kattintással **feloldhatja a résztvevő némítását**, majd amikor befejezte a hozzászólást, egy újabb kattintással **ismét némíthatja, és leengedheti a kezét**. A műveleti panel Zoom-gombja ugyanezekkel a gombokkal sorolja fel a felemelt kezeket. Minden művelet az adott résztvevő saját sorára vonatkozik a Zoomban, a pontos neve alapján; ha két résztvevőnek ugyanaz a neve, az M³ egyikükhöz sem nyúl.
+Összejövetel közben az M³ másodpercenként figyeli a Zoom résztvevőlistáját, hogy észlelje a felemelt kezeket. Amíg Ön a Zoomban megoszt, a Zoom elrejti az értekezletablakát, és vele a listát is: az M³ ilyenkor a Zoom megosztási eszköztáráról egy külön ablakban nyitja meg a listát, hogy tovább olvashassa. Amikor valaki felemeli a kezét, az M³ értesítésében egy kattintással **feloldhatja a résztvevő némítását**, majd amikor befejezte a hozzászólást, egy újabb kattintással **ismét némíthatja, és leengedheti a kezét**. A műveleti panel Zoom-gombja ugyanezekkel a gombokkal sorolja fel a felemelt kezeket. Minden művelet az adott résztvevő saját sorára vonatkozik a Zoomban, a pontos neve alapján; ha két résztvevőnek ugyanaz a neve, az M³ egyikükhöz sem nyúl.
 
 Ha az [összejöveteli időzítő](#meeting-timer) engedélyezve van, az elnök számára az időzítő kijelzőjén is megjelenik egy nagy kéz a résztvevő nevével, az időzítő és a Zoom felugró ablakában pedig a **Kézfelemelés-jelzés** gombbal kézzel is megjeleníthető. Ehhez a részhez szükség van az időzítő kijelzőjére; az értesítések és a gombok nélküle is működnek.
 
