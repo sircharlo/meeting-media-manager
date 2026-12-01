@@ -505,7 +505,7 @@ A tanácsadás mindig egy percig tart. Az összejövetel időbeosztása, a terve
 
 ### Távoli időzítő {#timer-remote}
 
-The timer remote is now the [remote view](#remote-view), with a section of its own in Settings: besides the timer, it can show the countdown to the meeting and Zoom's raised hands. Profiles that had the timer remote on have the remote view on, showing the timer, on the same port. The tablet pairs once with a code (see [Pairing Devices](#remote-view-pairing)).
+A távoli időzítőből [távoli nézet](#remote-view) lett, saját szakasszal a Beállításokban: az időzítő mellett megjelenítheti az összejövetel kezdetéig tartó visszaszámlálást és a Zoomban felemelt kezeket. Azokban a profilokban, ahol a távoli időzítő be volt kapcsolva, a távoli nézet is be van kapcsolva, az időzítőt mutatja, ugyanazon a porton. A táblagépet egyszer kell párosítani egy kóddal (lásd: [Eszközök párosítása](#remote-view-pairing)).
 
 ### Az időzítő megjelenítési formátumai {#timer-display-formats}
 
@@ -527,34 +527,34 @@ Visszaszámlálás megjelenítése a tervezett összejövetelek előtt, és igé
 
 Testreszabhatja az időzítő szövegméretét és színeit, valamint beállíthatja az időtúllépés jelzéseit, például az eltérő színeket, a villogást, illetve azt, hogy felfelé számláló módban csak a túllépés mértéke jelenjen meg.
 
-## Remote View {#remote-view}
+## Távoli nézet {#remote-view}
 
-### Remote View {#remote-view-enable}
+### Távoli nézet {#remote-view-enable}
 
 <!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
 
-When turned on, M³ serves a read-only screen on your local network for a tablet or phone at the lectern, so the speaker sees the time without it being on the congregation's screen or in a Zoom share. All the controls stay in M³, and only [paired devices](#remote-view-pairing) can see it.
+Bekapcsolva az M³ csak olvasható képernyőt tesz elérhetővé a helyi hálózaton egy pulpitusnál lévő táblagép vagy telefon számára, így az előadó látja az időt anélkül, hogy az a gyülekezet képernyőjén vagy a Zoom-megosztásban megjelenne. Minden vezérlő az M³-ban marad, és csak a [párosított eszközök](#remote-view-pairing) láthatják.
 
-What it shows has a setting of its own for each part:
+Mindennek, amit mutat, saját beállítása van:
 
-- **Show the meeting timer**: the part being timed, the time left and the overtime, during the meeting. It's only offered when the meeting timer is on.
-- **Show the countdown to the meeting**: before the meeting, a countdown to its start time, from the meeting schedule. **Start the countdown this many minutes before** sets when it appears.
-- **Show raised hands from Zoom**: the Zoom participants whose hand is raised, in the order they raised them. It's only offered when the Zoom Meeting Manager's raised-hand alert is on (Windows).
-- **Show the media window** (beta): the pictures and videos the media window shows (see [Media Window](#remote-view-media)).
+- **Az összejöveteli időzítő megjelenítése**: az összejövetel alatt a mért programrész, a hátralévő idő és a túllépés. Csak akkor érhető el, ha az összejöveteli időzítő be van kapcsolva.
+- **Visszaszámlálás megjelenítése az összejövetel kezdetéig**: az összejövetel előtt visszaszámlálás a kezdési időpontig, az összejöveteli időbeosztás alapján. **A visszaszámlálás ennyi perccel előtte induljon** határozza meg, mikor jelenik meg.
+- **A Zoomban felemelt kezek megjelenítése**: azok a Zoom-résztvevők, akiknek fel van emelve a kezük, abban a sorrendben, ahogy felemelték. Csak akkor érhető el, ha a Zoom-értekezletkezelő kézfelemelés-segédje be van kapcsolva (Windows).
+- **A médiaablak megjelenítése** (béta): a médiaablakban látható képek és videók (lásd: [Médiaablak](#remote-view-media)).
 
-When there's nothing else to show, the screen shows the time of day. With **Keep the screen on** (on by default), the page keeps the device's screen awake while it's open, so a tablet at the lectern doesn't lock or dim mid-part. It's set here, in M³, not on the device. Ahol a böngésző ezt az oldal egyszerű HTTP-címén nem engedi, néma videót játszik le a képernyő bekapcsolva tartásához.
+Ha nincs más megjelenítendő, a képernyő a pontos időt mutatja. A **Képernyő ébren tartása** beállítással (alapértelmezés szerint bekapcsolva) az oldal ébren tartja az eszköz képernyőjét, amíg nyitva van, hogy a pulpitusnál lévő táblagép egy programrész közben ne záródjon le és ne sötétedjen el. Ez itt, az M³-ban állítható be, nem az eszközön. Ahol a böngésző ezt az oldal egyszerű HTTP-címén nem engedi, néma videót játszik le a képernyő bekapcsolva tartásához.
 
-**Default**: `false`; when on, the timer, the countdown (from 10 minutes before) and the raised hands are shown.
+**Alapértelmezett**: `false`; bekapcsolva az időzítő, a visszaszámlálás (10 perccel előtte kezdve) és a felemelt kezek láthatók.
 
-### Media Window (Beta) {#remote-view-media}
+### Médiaablak (béta) {#remote-view-media}
 
 <!-- **Settings**: `remoteViewShowMedia` -->
 
-Shows the picture or video the media window shows, so the speaker sees what the congregation sees, with the time left in a video. For a song, it shows its title and the time left. The timer moves to a card beside it, with the raised hands under it, and on a phone held upright, everything is stacked. When nothing else is shown, the media takes the whole screen.
+A médiaablakban látható képet vagy videót mutatja, így az előadó azt látja, amit a gyülekezet, videónál a hátralévő idővel. Éneknél a címét és a hátralévő időt mutatja. Az időzítő egy mellette lévő kártyára kerül, alatta a felemelt kezekkel, álló helyzetben tartott telefonon pedig minden egymás alá kerül. Ha semmi más nem látható, a média kitölti az egész képernyőt.
 
-The device plays the file itself, muted, so this computer does no extra work: a picture follows M³ as it's zoomed and moved, and a video starts once it really plays in the media window, then follows M³'s position and speed. The device keeps to M³'s clock, measuring the network's delay, so a video isn't behind by the time it takes to get there; a small difference is made up by playing a little faster or slower, and one of more than half a second by a jump. M³ only tells the device when something changes (play, pause, stop, speed, a jump to another point) and checks the video's position every 5 seconds. A website being shown isn't. Each file is only reachable by paired devices, at an address made for it that stops working once it's no longer shown. A device that can't play a video's format shows its title and time left instead.
+Az eszköz maga játssza le a fájlt, némítva, így ennek a számítógépnek nincs vele többletmunkája: a kép követi az M³-at, amikor nagyítják vagy mozgatják, a videó pedig akkor indul, amikor a médiaablakban valóban elindul, majd követi az M³ pozícióját és sebességét. Az eszköz az M³ órájához igazodik, és méri a hálózat késését, így a videó nem késik annyival, amennyi idő alatt az adat odaér; a kis eltérést kicsit gyorsabb vagy lassabb lejátszással hozza be, a fél másodpercnél nagyobbat pedig ugrással. Az M³ csak akkor szól az eszköznek, ha valami változik (lejátszás, szünet, leállítás, sebesség, ugrás egy másik pontra), és 5 másodpercenként ellenőrzi a videó pozícióját. A médiaablakban megjelenített weboldal nem jelenik meg az eszközön. Minden fájl csak a párosított eszközök számára érhető el, egy erre a célra létrehozott címen, amely megszűnik működni, amint a fájl már nem látható. Az az eszköz, amely nem tudja lejátszani a videó formátumát, ehelyett a címét és a hátralévő időt mutatja.
 
-**Default**: `false`.
+**Alapértelmezett**: `false`.
 
 ### Focus Layout {#remote-view-focus-layout}
 
