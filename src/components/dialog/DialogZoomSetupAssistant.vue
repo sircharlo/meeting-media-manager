@@ -1161,8 +1161,9 @@ const testShare = async (entry: null | string) => {
 };
 
 const checkSharing = async () => {
-  // The Share entry already learned, or else Zoom's default shortcut. Only
-  // when that doesn't open Zoom's share window is the user asked to pick.
+  // The Share entry already learned, or else the toolbar button with Zoom's
+  // default Share shortcut (or that shortcut, typed). Only when that doesn't
+  // open Zoom's share window is the user asked to pick.
   if (await testShare(currentSettings.value?.zoomShareButtonTitle ?? null)) {
     return;
   }

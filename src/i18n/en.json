@@ -880,6 +880,7 @@
   "remote-view-pair-title": "Connect a device",
   "remote-view-pair-unavailable": "The remote view isn't available right now. Check that this computer is connected to a network, and the port in the settings.",
   "remote-view-pair-waiting": "Waiting for a device…",
+  "remote-view-pair-waiting-another": "Ready to pair another device…",
   "remote-view-popup-settings": "Remote view settings",
   "remote-view-popup-title": "Remote view",
   "remote-view-port-in-use": "The remote view couldn't start: another program already uses its port. Choose another port in the settings.",
