@@ -880,6 +880,7 @@
   "remote-view-pair-title": "Connecter un appareil",
   "remote-view-pair-unavailable": "L'affichage à distance n'est pas disponible pour le moment. Vérifiez que cet ordinateur est connecté à un réseau, ainsi que le port dans les paramètres.",
   "remote-view-pair-waiting": "En attente d'un appareil…",
+  "remote-view-pair-waiting-another": "Prêt à associer un autre appareil…",
   "remote-view-popup-settings": "Paramètres de l'affichage à distance",
   "remote-view-popup-title": "Affichage à distance",
   "remote-view-port-in-use": "L'affichage à distance n'a pas pu démarrer : un autre programme utilise déjà son port. Choisissez un autre port dans les paramètres.",

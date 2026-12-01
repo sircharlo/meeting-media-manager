@@ -880,6 +880,7 @@
   "remote-view-pair-title": "Eszköz csatlakoztatása",
   "remote-view-pair-unavailable": "A távoli nézet most nem érhető el. Ellenőrizze, hogy ez a számítógép csatlakozik-e egy hálózathoz, és nézze meg a portot a beállításokban.",
   "remote-view-pair-waiting": "Várakozás egy eszközre…",
+  "remote-view-pair-waiting-another": "Készen áll egy újabb eszköz párosítására…",
   "remote-view-popup-settings": "A távoli nézet beállításai",
   "remote-view-popup-title": "Távoli nézet",
   "remote-view-port-in-use": "A távoli nézetet nem sikerült elindítani: egy másik program már használja a portját. Válasszon másik portot a beállításokban.",

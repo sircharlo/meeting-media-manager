@@ -880,6 +880,7 @@
   "remote-view-pair-title": "连接设备",
   "remote-view-pair-unavailable": "远程显示目前不可用。请检查这台计算机是否已连接到网络，并检查设置中的端口。",
   "remote-view-pair-waiting": "正在等待设备…",
+  "remote-view-pair-waiting-another": "已准备好配对另一台设备…",
   "remote-view-popup-settings": "远程显示设置",
   "remote-view-popup-title": "远程显示",
   "remote-view-port-in-use": "远程显示无法启动：其端口已被另一个程序占用。请在设置中选择其他端口。",

@@ -880,6 +880,7 @@
   "remote-view-pair-title": "Magkonekta ng device",
   "remote-view-pair-unavailable": "Hindi available ngayon ang remote view. Tiyaking nakakonekta sa isang network ang computer na ito, at tingnan ang port sa mga setting.",
   "remote-view-pair-waiting": "Naghihintay ng device…",
+  "remote-view-pair-waiting-another": "Handa nang mag-pair ng isa pang device…",
   "remote-view-popup-settings": "Mga setting ng remote view",
   "remote-view-popup-title": "Remote view",
   "remote-view-port-in-use": "Hindi nagsimula ang remote view: ginagamit na ng ibang program ang port nito. Pumili ng ibang port sa mga setting.",
