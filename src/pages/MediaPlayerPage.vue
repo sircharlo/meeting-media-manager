@@ -1419,11 +1419,14 @@ const startWebsiteMirrorStream = async () => {
 };
 
 // Every request moves the media, the start (0) and a place sought before
-// included: each one is a new message (see SeekRequest).
+// included: each one is a new message (see SeekRequest). The new position
+// goes back at once, not with the next throttled report (up to 300 ms
+// later), so the main window's time bar and time follow the thumb.
 watch(seekToData, (request) => {
-  if (request && currentMediaElement.value) {
-    currentMediaElement.value.currentTime = request.position;
-  }
+  const element = currentMediaElement.value;
+  if (!request || !element) return;
+  element.currentTime = request.position;
+  postCurrentTime(element.currentTime);
 });
 
 whenever(

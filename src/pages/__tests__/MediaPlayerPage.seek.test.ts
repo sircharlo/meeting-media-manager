@@ -13,12 +13,16 @@ const channel = (name: string) => {
   if (!channels.has(name)) channels.set(name, ref());
   return channels.get(name) as Ref<unknown>;
 };
+// What the media window sends back, per channel.
+const posted = vi.hoisted(() => new Map<string, unknown[]>());
 
 vi.mock('@vueuse/core', async (importOriginal) => ({
   ...(await importOriginal<typeof VueUse>()),
   useBroadcastChannel: ({ name }: { name: string }) => ({
     data: channel(name),
-    post: vi.fn(),
+    post: (value: unknown) => {
+      posted.set(name, [...(posted.get(name) ?? []), value]);
+    },
   }),
 }));
 
@@ -71,6 +75,7 @@ afterEach(() => {
   wrapper?.unmount();
   wrapper = undefined;
   channels.clear();
+  posted.clear();
   vi.useRealTimers();
 });
 
@@ -93,5 +98,18 @@ describe('MediaPlayerPage seeking', () => {
     await seek(10);
 
     expect(clip().currentTime).toBe(10);
+  });
+
+  // The main window's time bar shows the position the media window sends
+  // back: at once after a seek, not with the next report up to 300 ms later.
+  it('sends the new position back as soon as it seeks', async () => {
+    await mountPlaying();
+    clip().currentTime = 42;
+    posted.delete('current-time');
+
+    await seek(12.3);
+    await seek(0);
+
+    expect(posted.get('current-time')).toEqual([12.3, 0]);
   });
 });
