@@ -90,8 +90,9 @@ interface ParticipantsRequest {
 // tryZoomParticipantsEntry in src/helpers/zoom.ts): with the name kept, or
 // the picked entry instead, then keeps what the helper learned, then the
 // picked entry once it found the button (to close and reopen the panel).
-const PARTICIPANTS_PROBE = String.raw`
-param([string]$Interop, [string]$Source, [string]$In, [string]$Out)
+// Then looks for the Share button in each toolbar of $ShareIn.
+const NAMES_PROBE = String.raw`
+param([string]$Interop, [string]$Source, [string]$In, [string]$Out, [string]$ShareIn, [string]$ShareOut)
 $ErrorActionPreference = 'Stop'
 [Reflection.Assembly]::LoadFrom($Interop) | Out-Null
 Add-Type -Path $Source -ReferencedAssemblies $Interop, 'System.Web.Extensions', 'WindowsBase'
@@ -129,6 +130,11 @@ foreach ($scenario in $scenarios) {
   [void]$replies.Add($scenarioReplies)
 }
 [IO.File]::WriteAllText($Out, $json.Serialize($replies), (New-Object Text.UTF8Encoding $false))
+$shareButtons = New-Object System.Collections.ArrayList
+foreach ($toolbar in $json.DeserializeObject([IO.File]::ReadAllText($ShareIn, [Text.Encoding]::UTF8))) {
+  [void]$shareButtons.Add([M3.ZoomHelper.Helper]::FindShareButton([string[]]$toolbar))
+}
+[IO.File]::WriteAllText($ShareOut, $json.Serialize($shareButtons), (New-Object Text.UTF8Encoding $false))
 `;
 
 const PARTICIPANTS_SCENARIOS: {
@@ -236,6 +242,41 @@ const PARTICIPANTS_SCENARIOS: {
     saved: 'participant·es',
   },
 ];
+
+// --- The Share button, before its name is learned -------------------------
+// With no Share entry learned, the helper presses the toolbar button with
+// Zoom's Share shortcut rather than typing it, which only reaches Zoom when
+// Zoom comes to the front (MMM-V2-3NC). Its index in each toolbar, -1: none.
+const SHARE_SCENARIOS: { expected: number; name: string; toolbar: string[] }[] =
+  [
+    {
+      expected: 4,
+      name: 'finds it by its shortcut, in Russian Zoom 7.1.9 as MMM-V2-3NC showed it',
+      toolbar: [
+        'Включить звук, сейчас отключен, Alt+A, Используйте функцию «Включить мой звук» (Alt+A). Или нажмите и удерживайте клавишу Space, чтобы временно включить звук. ',
+        'Включить мое видео, Alt+V',
+        'Чат, открыть панель, Alt+H',
+        'Поднять руку',
+        'Поделиться, Alt+S',
+        'Участники, закрыть панель, 2 участников, Alt+U',
+        'Выйти, Alt+Q',
+      ],
+    },
+    {
+      expected: -1,
+      name: "doesn't take a longer shortcut that starts the same (Alt+Shift+S)",
+      toolbar: [
+        'Couper le son, son actuellement rétabli, Alt+A',
+        'Nouveau partage (Alt+Shift+S)',
+        'Fin, Alt+Q',
+      ],
+    },
+    {
+      expected: -1,
+      name: 'finds none once the user moved its shortcut',
+      toolbar: MOVED_SHORTCUTS_TOOLBAR,
+    },
+  ];
 
 /** Runs PowerShell to the end: its exit code and what it wrote to stderr. */
 const runPowerShell = (args: string[]) =>
@@ -460,8 +501,9 @@ describe.runIf(process.platform === 'win32')(
       TIMEOUT,
     );
 
-    describe("the name of Zoom's Participants button", () => {
+    describe("Zoom's toolbar names", () => {
       let replies: ParticipantsReply[][] = [];
+      let shareButtons: number[] = [];
 
       /** The interop the helper generated, generated now if it isn't yet. */
       const findInterop = async () => {
@@ -492,7 +534,14 @@ describe.runIf(process.platform === 'win32')(
           const probe = join(probeDir, 'probe.ps1');
           const input = join(probeDir, 'scenarios.json');
           const output = join(probeDir, 'replies.json');
-          writeFileSync(probe, PARTICIPANTS_PROBE, 'utf8');
+          const shareInput = join(probeDir, 'share-toolbars.json');
+          const shareOutput = join(probeDir, 'share-buttons.json');
+          writeFileSync(probe, NAMES_PROBE, 'utf8');
+          writeFileSync(
+            shareInput,
+            JSON.stringify(SHARE_SCENARIOS.map(({ toolbar }) => toolbar)),
+            'utf8',
+          );
           writeFileSync(
             input,
             JSON.stringify(
@@ -514,6 +563,10 @@ describe.runIf(process.platform === 'win32')(
             input,
             '-Out',
             output,
+            '-ShareIn',
+            shareInput,
+            '-ShareOut',
+            shareOutput,
           ]);
           if (code !== 0) {
             throw new Error(`The probe exited with ${code}: ${stderr}`);
@@ -521,18 +574,31 @@ describe.runIf(process.platform === 'win32')(
           replies = JSON.parse(
             readFileSync(output, 'utf8'),
           ) as ParticipantsReply[][];
+          shareButtons = JSON.parse(
+            readFileSync(shareOutput, 'utf8'),
+          ) as number[];
         } finally {
           await removeWhenReleased(probeDir);
         }
       }, TIMEOUT);
 
-      it.each(
-        PARTICIPANTS_SCENARIOS.map((scenario, index) => ({
-          ...scenario,
-          index,
-        })),
-      )('$name', ({ expected, index }) => {
-        expect(replies[index]).toEqual(expected);
+      describe('the Participants button', () => {
+        it.each(
+          PARTICIPANTS_SCENARIOS.map((scenario, index) => ({
+            ...scenario,
+            index,
+          })),
+        )('$name', ({ expected, index }) => {
+          expect(replies[index]).toEqual(expected);
+        });
+      });
+
+      describe('the Share button, before its name is learned', () => {
+        it.each(
+          SHARE_SCENARIOS.map((scenario, index) => ({ ...scenario, index })),
+        )('$name', ({ expected, index }) => {
+          expect(shareButtons[index]).toBe(expected);
+        });
       });
     });
   },
