@@ -63,6 +63,7 @@ describe('transformObsPasswords', () => {
       dateReminderSnoozes: {},
       featureNudges: {},
       quickStartTourSeen: {},
+      setupUnfinished: {},
     };
 
     const result = transformObsPasswords(state, (value) => `T(${value})`);
@@ -78,6 +79,7 @@ describe('transformObsPasswords', () => {
       dateReminderSnoozes: {},
       featureNudges: {},
       quickStartTourSeen: {},
+      setupUnfinished: {},
     };
 
     transformObsPasswords(state, (value) => `T(${value})`);
@@ -106,6 +108,7 @@ describe('serializeCongregationSettings / deserializeCongregationSettings', () =
       dateReminderSnoozes: {},
       featureNudges: {},
       quickStartTourSeen: {},
+      setupUnfinished: {},
     };
 
     const serialized = serializeCongregationSettings(state);
@@ -131,6 +134,7 @@ describe('serializeCongregationSettings / deserializeCongregationSettings', () =
       dateReminderSnoozes: {},
       featureNudges: {},
       quickStartTourSeen: {},
+      setupUnfinished: {},
     };
 
     const serialized = serializeCongregationSettings(state);
@@ -149,6 +153,7 @@ describe('obsPassword encryption caching', () => {
     dateReminderSnoozes: {},
     featureNudges: {},
     quickStartTourSeen: {},
+    setupUnfinished: {},
   });
 
   beforeEach(() => {
@@ -243,6 +248,7 @@ describe('obsPassword encryption caching', () => {
       dateReminderSnoozes: {},
       featureNudges: {},
       quickStartTourSeen: {},
+      setupUnfinished: {},
     });
 
     // Hydrate: decrypt the persisted ciphertext back to plaintext in memory.
@@ -397,5 +403,39 @@ describe('date reminder snoozes', () => {
     store.deleteCongregation('abc');
 
     expect(store.dateReminderSnoozes['abc']).toBeUndefined();
+  });
+});
+
+describe('unfinished setup', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia());
+  });
+
+  it('marks and clears a profile whose setup is unfinished', () => {
+    const store = useCongregationSettingsStore();
+
+    store.setSetupUnfinished('abc', true);
+    store.setSetupUnfinished('def', true);
+    expect(store.setupUnfinished).toEqual({ abc: true, def: true });
+
+    store.setSetupUnfinished('abc', false);
+    expect(store.setupUnfinished).toEqual({ def: true });
+  });
+
+  it("doesn't mark a new profile by itself (demo profiles skip the wizard)", () => {
+    const store = useCongregationSettingsStore();
+    const id = store.createCongregation();
+
+    expect(store.setupUnfinished[id]).toBeUndefined();
+  });
+
+  it('forgets a deleted profile', () => {
+    const store = useCongregationSettingsStore();
+    store.congregations['abc'] = { ...defaultSettings };
+    store.setSetupUnfinished('abc', true);
+
+    store.deleteCongregation('abc');
+
+    expect(store.setupUnfinished['abc']).toBeUndefined();
   });
 });

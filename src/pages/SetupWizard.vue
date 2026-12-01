@@ -777,7 +777,7 @@
             <q-btn
               color="primary"
               :label="t('media-playback')"
-              @click="goToPage('/media-calendar')"
+              @click="finishSetup"
             />
           </q-stepper-navigation>
         </q-step>
@@ -1020,7 +1020,7 @@ onBeforeRouteLeave(async (_to, _from, next) => {
   // re-prompt for the navigation that button itself triggers. Also skip
   // once setup has essentially completed (the final "congratulations" step)
   // - leaving from there is finishing, not abandoning.
-  if (isPerformingCancelCleanup || step.value === 300) {
+  if (isPerformingCancelCleanup || step.value === FINAL_STEP) {
     next();
     return;
   }
@@ -1055,6 +1055,17 @@ onBeforeRouteLeave(async (_to, _from, next) => {
 });
 
 const step = ref(1);
+/** The "M³ is now ready to be used" step, reached once the setup is done. */
+const FINAL_STEP = 300;
+
+/** Media playback needs every required setting, like the side menu's link. */
+const finishSetup = () => {
+  goToPage(
+    currentState.invalidSettings(setupProfileId())
+      ? '/settings'
+      : '/media-calendar',
+  );
+};
 
 // The Zoom Meeting Manager (Windows only) is offered in place of the older
 // Zoom integration, which only sends a screen-sharing keyboard shortcut.
@@ -1195,6 +1206,16 @@ const openCongregationLookup = () => {
 
 watch(isSetupDone, (isDone) => {
   if (isDone) celebrateSetup();
+});
+
+// Until its last step, the profile is still to be set up: if the app closes
+// meanwhile (which skips the leave guard above), opening the profile again
+// comes back here.
+watchImmediate(step, (current) => {
+  congregationSettings.setSetupUnfinished(
+    setupProfileId(),
+    current !== FINAL_STEP,
+  );
 });
 
 watch(step, () => {

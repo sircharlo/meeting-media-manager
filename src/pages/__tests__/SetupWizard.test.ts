@@ -385,3 +385,86 @@ describe('SetupWizard, leaving before the end', () => {
     expect(removedCaches).toEqual([CONGREGATION_ID]);
   });
 });
+
+// Closing the app during the setup skips the leave guard, so the profile
+// stays marked until the last step: opening it again resumes the setup.
+describe('SetupWizard, unfinished setup', () => {
+  const FINAL_STEP = 300;
+  let router: Router;
+
+  const unfinished = () =>
+    useCongregationSettingsStore().setupUnfinished[CONGREGATION_ID];
+
+  const mountInRouter = async () => {
+    setPlatform(true);
+    useCongregationSettingsStore().congregations = {
+      [CONGREGATION_ID]: { ...defaultSettings },
+    };
+    useCongregationSettingsStore().setupUnfinished = {};
+    useCurrentStateStore().currentCongregation = CONGREGATION_ID;
+    router = createRouter({
+      history: createMemoryHistory(),
+      routes: [
+        { component: SetupWizard, path: '/setup-wizard' },
+        { component: { template: '<div />' }, path: '/settings' },
+        { component: { template: '<div />' }, path: '/media-calendar' },
+      ],
+    });
+    await router.push('/setup-wizard');
+    wrapper = mount(RouterView, {
+      attachTo: document.body,
+      global: { plugins: [router] },
+    });
+    await flushPromises();
+  };
+
+  // The wizard page itself, under the RouterView.
+  const goToWizardStep = async (step: number) => {
+    const wizard = wrapper?.findComponent(SetupWizard);
+    if (!wizard?.exists()) throw new Error('The wizard is not mounted');
+    (wizard.vm as unknown as { step: number }).step = step;
+    await nextTick();
+    await flushPromises();
+  };
+
+  it('keeps the profile marked until the last step', async () => {
+    await mountInRouter();
+    expect(unfinished()).toBe(true);
+
+    await goToWizardStep(ZOOM_STEP);
+    expect(unfinished()).toBe(true);
+
+    await goToWizardStep(FINAL_STEP);
+    expect(unfinished()).toBeUndefined();
+
+    await click('Start over');
+    expect(unfinished()).toBe(true);
+  });
+
+  it('goes to the settings from the last step while a required setting is missing', async () => {
+    await mountInRouter();
+    await goToWizardStep(FINAL_STEP);
+    expect(useCurrentStateStore().invalidSettings(CONGREGATION_ID)).toBe(true);
+
+    await click('Media playback');
+
+    expect(router.currentRoute.value.path).toBe('/settings');
+  });
+
+  it('goes to media playback from the last step once everything is set', async () => {
+    await mountInRouter();
+    Object.assign(settings(), {
+      congregationName: 'Test Congregation',
+      mwDay: '2',
+      mwStartTime: '19:00',
+      weDay: '6',
+      weStartTime: '10:00',
+    });
+    await goToWizardStep(FINAL_STEP);
+    expect(useCurrentStateStore().invalidSettings(CONGREGATION_ID)).toBe(false);
+
+    await click('Media playback');
+
+    expect(router.currentRoute.value.path).toBe('/media-calendar');
+  });
+});
