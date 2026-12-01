@@ -304,6 +304,123 @@ export const getCaptureSizeBounds = (
 };
 
 /**
+ * The capture's frame rate cap while its frame rate isn't known: an image,
+ * or a video the media window hasn't measured yet. Half of 24 fps, the rate
+ * of most JW videos.
+ */
+export const CAPTURE_DEFAULT_FRAME_RATE = 12;
+const CAPTURE_MAX_FRAME_RATE = 30;
+// Below this, half the frame rate would look like a slideshow, for little
+// saving, so a video that slow is captured frame for frame.
+const CAPTURE_MIN_HALF_FRAME_RATE = 8;
+// A rate measured a hair over a whole number (30.0001) shouldn't round up
+// to the next one.
+const FRAME_RATE_ROUNDING_ALLOWANCE = 0.01;
+
+/**
+ * The frame rate cap (`maxFrameRate`) for the media preview's capture of the
+ * media window, given the frame rate of the video it shows (frames per
+ * second of playback time, so already scaled by its playback rate).
+ *
+ * Every captured frame is read back from the GPU, and while it's captured
+ * the media window gives up its hardware video path, so the capture's cost
+ * grows with its frame rate. Half the video's rate halves it and still looks
+ * smooth, as long as it's exactly half: Chromium lets frames through at the
+ * cap's average rate, so a cap that doesn't divide the video's rate mixes
+ * one- and two-frame gaps in an uneven rhythm, which reads as stutter (15 on
+ * a 24 fps video shows frames 42 and 83 ms apart, where 12 shows every other
+ * one, 83 ms apart). Rounded up to a whole frame a second (23.976 fps gives
+ * 12, 29.97 gives 15), since a cap a hair under half would have to skip an
+ * extra frame now and then. At most 30, and a video under 16 fps keeps every
+ * frame.
+ */
+export const getCaptureFrameRate = (videoFrameRate?: number) => {
+  if (!videoFrameRate || !Number.isFinite(videoFrameRate)) {
+    return CAPTURE_DEFAULT_FRAME_RATE;
+  }
+
+  const half = videoFrameRate / 2;
+  const target = half >= CAPTURE_MIN_HALF_FRAME_RATE ? half : videoFrameRate;
+  return Math.min(
+    CAPTURE_MAX_FRAME_RATE,
+    Math.max(1, Math.ceil(target - FRAME_RATE_ROUNDING_ALLOWANCE)),
+  );
+};
+
+/**
+ * A video's frame rate from the steps in media time (seconds) between
+ * consecutively presented frames: one over the median step, so a seek or a
+ * stray long step doesn't skew it. 0 without any usable step.
+ */
+export const getFrameRateFromFrameSteps = (steps: number[]) => {
+  const usable = steps
+    .filter((step) => step > 0 && step < 1)
+    .sort((a, b) => a - b);
+  const median = usable[Math.floor(usable.length / 2)];
+  return median ? 1 / median : 0;
+};
+
+// How many frame-to-frame steps watchVideoFrameRate measures (a second of a
+// 24 fps video), and how many frames it waits through for them at most.
+const FRAME_RATE_SAMPLE_STEPS = 24;
+const FRAME_RATE_MAX_FRAMES = 240;
+
+/**
+ * Measures the frame rate of a playing video from its first presented
+ * frames (media time from each to the next, skipping any the compositor
+ * dropped in between, and any shown while paused) and passes it to
+ * `onFrameRate`, once. Nothing if the video doesn't present enough frames
+ * to tell, e.g. it stays paused.
+ * @returns A function that stops measuring.
+ */
+export const watchVideoFrameRate = (
+  video: HTMLVideoElement,
+  onFrameRate: (frameRate: number) => void,
+) => {
+  if (typeof video.requestVideoFrameCallback !== 'function') {
+    return () => undefined;
+  }
+
+  const steps: number[] = [];
+  let previous: undefined | VideoFrameCallbackMetadata;
+  let frames = 0;
+  let handle: number | undefined;
+
+  const onFrame: VideoFrameRequestCallback = (_now, metadata) => {
+    handle = undefined;
+    // A frame shown while paused comes from a seek (the time bar dragged
+    // before the video plays, with "begin playback paused"), not from the
+    // video's own pace: left out, and not paired with the next frame, nor
+    // counted against the frames waited through.
+    if (video.paused) {
+      previous = undefined;
+      handle = video.requestVideoFrameCallback(onFrame);
+      return;
+    }
+    frames++;
+    if (previous && metadata.presentedFrames === previous.presentedFrames + 1) {
+      steps.push(metadata.mediaTime - previous.mediaTime);
+    }
+    previous = metadata;
+
+    if (steps.length >= FRAME_RATE_SAMPLE_STEPS) {
+      const frameRate = getFrameRateFromFrameSteps(steps);
+      if (frameRate) onFrameRate(frameRate);
+      return;
+    }
+    if (frames < FRAME_RATE_MAX_FRAMES) {
+      handle = video.requestVideoFrameCallback(onFrame);
+    }
+  };
+
+  handle = video.requestVideoFrameCallback(onFrame);
+  return () => {
+    if (handle !== undefined) video.cancelVideoFrameCallback(handle);
+    handle = undefined;
+  };
+};
+
+/**
  * Checks if a media item is a song.
  * @param multimediaItem The multimedia item to check.
  * @returns False if the multimedia item is not a song, otherwise the track number.

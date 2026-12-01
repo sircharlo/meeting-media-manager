@@ -136,13 +136,19 @@
 </template>
 
 <script setup lang="ts">
-import { useDebounceFn, useEventListener, useThrottleFn } from '@vueuse/core';
+import {
+  useBroadcastChannel,
+  useDebounceFn,
+  useEventListener,
+  useThrottleFn,
+} from '@vueuse/core';
 import { storeToRefs } from 'pinia';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { createTemporaryNotification } from 'src/helpers/notifications';
 import { log } from 'src/shared/vanilla';
 import {
   type CaptureSizeBounds,
+  getCaptureFrameRate,
   getCaptureSizeBounds,
   getContainFitRect,
   isExpectedMediaAccessError,
@@ -239,6 +245,22 @@ const realPlaybackConfirmed = computed(
     mediaPlaying.value.playbackConfirmedToken === mediaPlaying.value.playToken,
 );
 const videoPreview = computed(() => isVideo(currentUrl.value));
+// The media window measures the playing video's frame rate and reports it
+// with the url it measured (see watchFrameRate in MediaPlayerPage.vue).
+const { data: mediaFrameRate } = useBroadcastChannel<
+  { frameRate: number; url: string },
+  { frameRate: number; url: string }
+>({
+  name: 'media-frame-rate',
+});
+// How many of the video's frames a second the media window shows: its own
+// frame rate, sped up or slowed down with it. Undefined for anything but a
+// video, and until the media window has measured this one.
+const videoFrameRate = computed(() => {
+  const report = mediaFrameRate.value;
+  if (!videoPreview.value || report?.url !== currentUrl.value) return undefined;
+  return report.frameRate * (mediaPlaying.value.playbackRate || 1);
+});
 const previewEnabled = computed(
   () =>
     !!currentSettings.value?.enableMediaDisplayButton &&
@@ -278,9 +300,10 @@ const reportPreviewError = (error: unknown, name: string) => {
 };
 
 let activeCaptureStream: MediaStream | undefined;
-// The size cap the active stream was acquired with - see getCaptureBounds
-// and refreshCaptureSize.
+// The size and frame rate caps the active stream was acquired with - see
+// getCaptureBounds, getCaptureFrameRate and refreshCapture.
 let activeCaptureBounds: CaptureSizeBounds | undefined;
+let activeCaptureFrameRate: number | undefined;
 let captureAttempted = false;
 let captureUnavailable = false;
 // Bumped by every acquisition and every stop, so an acquisition that's
@@ -295,6 +318,7 @@ const releaseCaptureStream = (keepLastFrame = false) => {
   stopMediaStreamTracks(activeCaptureStream);
   activeCaptureStream = undefined;
   activeCaptureBounds = undefined;
+  activeCaptureFrameRate = undefined;
   if (captureVideo.value && !keepLastFrame) captureVideo.value.srcObject = null;
 };
 
@@ -302,10 +326,6 @@ const stopCaptureStream = (keepLastFrame = false) => {
   captureRequest++;
   releaseCaptureStream(keepLastFrame);
 };
-
-// The 30 frames a second nearly all media has, without following a 60 fps
-// fade or animation in the media window frame for frame.
-const CAPTURE_MAX_FRAME_RATE = 30;
 
 // The preview box's size in CSS px, from the same rules as its CSS
 // (.media-preview and .media-preview--fullscreen) rather than measured: the
@@ -379,6 +399,7 @@ const startCaptureStream = async (request: number): Promise<boolean> => {
     if (request !== captureRequest) return true;
     // Before the source id, so its 10 seconds go to the capture alone.
     const bounds = await getCaptureBounds();
+    const frameRate = getCaptureFrameRate(videoFrameRate.value);
     const sourceId =
       await globalThis.electronApi.getMediaWindowCaptureSourceId();
     if (!sourceId) return false;
@@ -401,7 +422,8 @@ const startCaptureStream = async (request: number): Promise<boolean> => {
           // window letterboxed inside it, black bars and all. Both are
           // explained on getCaptureSizeBounds.
           ...bounds,
-          maxFrameRate: CAPTURE_MAX_FRAME_RATE,
+          // Half the video's frame rate: see getCaptureFrameRate.
+          maxFrameRate: frameRate,
         },
       },
     } as unknown as MediaStreamConstraints);
@@ -415,6 +437,7 @@ const startCaptureStream = async (request: number): Promise<boolean> => {
 
     activeCaptureStream = stream;
     activeCaptureBounds = bounds;
+    activeCaptureFrameRate = frameRate;
     if (captureVideo.value) captureVideo.value.srcObject = stream;
 
     const track = stream.getVideoTracks()[0];
@@ -1264,7 +1287,7 @@ useEventListener(globalThis, 'pointerup', () => {
   if (resizeStart.value) {
     suppressNextClick.value = resizeMoved.value;
     resizeStart.value = undefined;
-    if (resizeMoved.value) void refreshCaptureSize();
+    if (resizeMoved.value) void refreshCapture();
     return;
   }
 
@@ -1280,31 +1303,37 @@ useEventListener(globalThis, 'pointerup', () => {
 // stream fits better: a preview that grew would show soft, upscaled frames,
 // and one that shrank keeps paying for pixels it can't show. Not for every
 // small change: a new stream isn't free, and the preview holds still on its
-// last frame until the new stream's first one. Queued like an acquisition,
-// so it compares against the stream the ones before it left running
-// (zooming in and straight back out ends up with the collapsed size).
+// last frame until the new stream's first one. Likewise once the media
+// window has measured a video whose frame rate calls for another cap (see
+// getCaptureFrameRate); a rate that isn't known yet keeps the running cap.
+// Queued like an acquisition, so it compares against the stream the ones
+// before it left running (zooming in and straight back out ends up with the
+// collapsed size).
 const CAPTURE_REACQUIRE_RATIO = 1.25;
 const ratio = (a: number, b: number) => Math.max(a, b) / Math.min(a, b);
-const refreshCaptureSize = () =>
+const refreshCapture = () =>
   queueCaptureTask(async () => {
     const current = activeCaptureBounds;
     if (!current) return true;
     const next = await getCaptureBounds();
-    if (
-      activeCaptureBounds !== current ||
-      (ratio(next.maxWidth, current.maxWidth) < CAPTURE_REACQUIRE_RATIO &&
-        ratio(next.maxHeight, current.maxHeight) < CAPTURE_REACQUIRE_RATIO)
-    ) {
-      return true;
-    }
+    if (activeCaptureBounds !== current) return true;
+
+    const resized =
+      ratio(next.maxWidth, current.maxWidth) >= CAPTURE_REACQUIRE_RATIO ||
+      ratio(next.maxHeight, current.maxHeight) >= CAPTURE_REACQUIRE_RATIO;
+    const frameRate = videoFrameRate.value;
+    const retimed =
+      frameRate !== undefined &&
+      getCaptureFrameRate(frameRate) !== activeCaptureFrameRate;
+    if (!resized && !retimed) return true;
 
     return startCaptureStream(++captureRequest);
   });
-const debouncedRefreshCaptureSize = useDebounceFn(refreshCaptureSize, 500);
+const debouncedRefreshCapture = useDebounceFn(refreshCapture, 500);
 
 useEventListener(globalThis, 'resize', () => {
   void debouncedNormalizeCollapsedPreviewAfterResize();
-  void debouncedRefreshCaptureSize();
+  void debouncedRefreshCapture();
 });
 
 useEventListener(
@@ -1368,7 +1397,11 @@ watch(
 );
 
 watch(modalOpen, () => {
-  void refreshCaptureSize();
+  void refreshCapture();
+});
+
+watch(videoFrameRate, (frameRate) => {
+  if (frameRate !== undefined) void refreshCapture();
 });
 
 watch(

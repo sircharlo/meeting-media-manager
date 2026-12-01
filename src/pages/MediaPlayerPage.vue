@@ -215,6 +215,7 @@ import {
   isNoDecoderError,
   isVideo,
   stopMediaStreamTracks,
+  watchVideoFrameRate,
 } from 'src/utils/media';
 import { useJwStore } from 'stores/jw';
 import {
@@ -417,6 +418,15 @@ const { post: postCurrentTime } = useBroadcastChannel<number, number>({
 
 const { post: postDuration } = useBroadcastChannel<number, number>({
   name: 'media-duration',
+});
+
+// The playing video's frame rate, for the main window's media preview,
+// which captures this window at half of it (see getCaptureFrameRate).
+const { post: postFrameRate } = useBroadcastChannel<
+  { frameRate: number; url: string },
+  { frameRate: number; url: string }
+>({
+  name: 'media-frame-rate',
 });
 
 const { data: mediaAction } = useBroadcastChannel<string, string>({
@@ -925,6 +935,22 @@ const fadeOutDurationInMilliseconds = fadeOutDurationInSeconds * 1000;
 // case.
 const OBS_CAMERA_SCENE_REVEAL_DELAY_MS = 600;
 
+let stopFrameRateWatch: (() => void) | undefined;
+
+// Measures the frame rate once the video plays, and reports it with the url
+// it belongs to, so a late report for the previous video can't be taken for
+// this one's.
+const watchFrameRate = (element: HTMLAudioElement | HTMLVideoElement) => {
+  stopFrameRateWatch?.();
+  stopFrameRateWatch = undefined;
+  const url = mediaPlayingUrl.value;
+  if (!url || !(element instanceof HTMLVideoElement)) return;
+
+  stopFrameRateWatch = watchVideoFrameRate(element, (frameRate) => {
+    postFrameRate({ frameRate, url });
+  });
+};
+
 const playMedia = () => {
   log(
     '🔄 [playMedia] Playing media',
@@ -944,6 +970,7 @@ const playMedia = () => {
     // progress bar) treat 0 as "unknown" already.
     const { duration } = currentMediaElement.value;
     postDuration(Number.isFinite(duration) ? duration : 0);
+    watchFrameRate(currentMediaElement.value);
 
     let lastUpdate = 0;
     const updateInterval = fadeOutDurationInMilliseconds;
@@ -1751,6 +1778,7 @@ onBeforeUnmount(() => {
   cleanupMediaElement(mediaElement2.value);
   cleanupMediaElement(cameraElement.value);
   stopZoomPanAnimation();
+  stopFrameRateWatch?.();
 });
 </script>
 
