@@ -560,32 +560,32 @@ Ti device a mismo ti mangi-play iti file, naka-mute, isu nga awan ti sobra a tra
 
 <!-- **Settings**: `remoteViewFocusLayout` -->
 
-Shows the time in a large progress ring instead of the plain time: teal while there's time to spare, yellow in the last minute, then red with the amount of overtime (`+02:18`). The raised hands are listed beside it, in the order they were raised, with the first four by name and a count of the rest, and each new hand flashes a "Hand raised" banner for a few seconds.
+Ipakitana ti oras iti dakkel a progress ring imbes a ti oras laeng: berde nga asul bayat nga adda pay umdas nga oras, duyaw iti naudi a minuto, sa nalabaga a kadua ti kaadu ti sobra nga oras (`+02:18`). Mailista iti abayna dagiti nakangato nga ima, iti urnos ti panangingatoda, ti umuna nga uppat babaen ti naganda ken ti bilang dagiti dadduma, ket iti tunggal baro nga ima, agparang iti sumagmamano a segundo ti banner a “Nakangato ti ima”.
 
 **Default**: `true`
 
-### Pairing Devices {#remote-view-pairing}
+### Panag-pair kadagiti Device {#remote-view-pairing}
 
 <!-- **Settings**: `remoteViewPairBeforeMeeting`, `remoteViewPair` -->
 
-A tablet or phone has to be paired once before it can see the remote view; until then it only sees a screen asking for a code. The remote view button on the action island (or **Pair a device** here) opens the remote view's popup, with a QR code, the address to open, and a 6-digit code:
+Masapul a maminsan a ma-pair ti tablet wenno telepono sakbay a makitana ti remote view; agingga iti dayta, iskrin laeng a mangdawat iti code ti makitana. Ti button ti remote view iti isla dagiti aksion (wenno ti **I-pair ti device** ditoy) ti manglukat iti popup ti remote view, nga addaan iti QR code, ti address a lukatan, ken 6-digit a code:
 
-- Scan the QR code with the device's camera, and it's paired right away.
-- Or open the address in the device's browser and type the code. The code changes every minute, and the previous one keeps working for another minute.
+- I-scan ti QR code babaen ti camera ti device, ket ma-pair dayta a dagus.
+- Wenno luktam ti address iti browser ti device ket i-type ti code. Agbaliw ti code iti tunggal minuto, ket agandar pay ti napalabas a code iti maysa pay a minuto.
 
-Codes only work while that popup is open in M³. After 5 wrong codes in a minute, a device has to wait a minute, and M³ warns you if someone keeps trying. A paired device is remembered on this computer, and connects by itself next time. The same popup lists the paired devices, which are connected now, and lets you rename them or forget one, which disconnects it at once. A device that hasn't connected for 90 days is forgotten.
+Agandar laeng dagiti code bayat a nakalukat dayta a popup iti M³. Kalpasan ti 5 a biddut a code iti maysa a minuto, masapul nga aguray ti device iti maysa a minuto, ket ballaagannaka ti M³ no adda latta agpadpadas. Malagip iti daytoy a kompiuter ti naka-pair a device, ket kusa nga agkonekta dayta iti sumaruno a daras. Ilista met laeng dayta a popup dagiti naka-pair a device ken no ania kadagitoy ti nakakonekta ita, ket mabalinmo a sukatan ti naganda wenno lipaten ti maysa, a mangputed a dagus iti koneksionna. Malipatan ti device a saan a nagkonekta iti 90 nga aldaw.
 
-With **Show the pairing screen before each meeting** on, M³ opens this popup by itself on meeting days, after the Zoom steps and the song check, unless a paired device has already connected that day.
+No naka-on ti **Ipakita ti iskrin ti panag-pair sakbay ti tunggal gimong**, kusa a lukatan ti M³ daytoy a popup kadagiti aldaw ti gimong, kalpasan dagiti addang iti Zoom ken ti panangsukimat kadagiti kanta, malaksid no adda naka-pair a device a nagkonekta metten iti dayta nga aldaw.
 
-On an iPad or iPhone, a remote view added to the Home Screen keeps its own data apart from Safari: pair it from there, by typing the code.
+Iti iPad wenno iPhone, ti remote view a nainayon iti Home Screen ket addaan iti bukodna a data a naisina iti Safari: i-pair dayta manipud sadiay, babaen ti panangi-type iti code.
 
-**Default**: `true` (show before each meeting)
+**Default**: `true` (ipakita sakbay ti tunggal gimong)
 
-### Port and Network {#remote-view-port}
+### Port ken Network {#remote-view-port}
 
 <!-- **Settings**: `remoteViewPort` -->
 
-The network port the remote view is served on. Change it only if another program already uses it. The addresses to open on the device are listed under this setting, with a copy button, the one this computer is on the network with first (not that of a virtual adapter, such as WSL's, a virtual machine's or a VPN's).
+Ti port ti network a pakaipakitaan ti remote view. Sukatam laeng daytoy no us-usaren ti sabali a programa. Mailista iti baba daytoy a setting dagiti address a lukatan iti device, nga addaan iti button a pangkopia, nga umuna ti address a pakaikonektaan daytoy a kompiuter iti network (saan a ti address ti virtual adapter, kas iti WSL, virtual machine wenno VPN).
 
 No aglukat ti panid iti daytoy a kompiuter ngem saan iti tablet, nalabit a bloblokean dayta ti Windows Firewall. Maminsan laeng nga agsaludsod ti Windows no mabalin nga umawat ti M³ iti koneksion, ket no naiwaksi dayta a saludsod, wenno impalubos laeng ti M³ kadagiti pribado a network bayat a publiko ti network ti kompiuter, agtultuloy a bloblokeanna dayta nga awan ti panagsaludsodna manen. Iti Windows, ballaagan ti M³ dayta iti baba dagiti address, ket ti **Ipalubos iti Windows Firewall** ti mangpalabas iti panid kalpasan ti panagdawat ti Windows iti pammalubos ti maysa nga administrator. Ipalubos dayta ti bersion ti Microsoft Store inton maikabil dayta.
 
@@ -637,7 +637,7 @@ Awan ti umiso nga automation interface ti Zoom, isu a kontrolen ti M³ ti app ti
 
 <!-- **Settings**: `zoomMeetingManagerHandAlert` -->
 
-During a meeting, M³ watches Zoom's participants list for raised hands, every second. While you share in Zoom, Zoom hides its meeting window and the list with it: M³ then opens the list in a window of its own from Zoom's share toolbar, to keep reading it. No adda mangingato iti imana, ti pakaammo iti M³ ket mangipalubos kenka nga **i-unmute** dayta a participant iti maysa a click, ken no nalpasen nga agsao, mabalinmo nga **i-mute manen ken ibaba ti imana** iti maysa pay a click. Ipakita ti button ti Zoom iti isla dagiti aksion ti listaan dagiti nakangato nga ima, a kadua dagiti isu met laeng a button. Tunggal aksion ket maaramid iti bukod a linia dayta a participant iti Zoom, babaen ti eksakto a naganna; no dua a participant ti agpada ti naganda, saan a galawen ti M³ ti uray maysa kadakuada.
+Bayat ti gimong, kitkitaen ti M³ ti listaan dagiti participant iti Zoom iti tunggal segundo para kadagiti nakangato nga ima. Bayat ti panangi-share-mo iti Zoom, ilemmeng ti Zoom ti window ti gimongna agraman ti listaan: luktan ngarud ti M³ ti listaan iti bukodna a window manipud iti toolbar ti panangi-share iti Zoom, tapno mabasana latta dayta. No adda mangingato iti imana, ti pakaammo iti M³ ket mangipalubos kenka nga **i-unmute** dayta a participant iti maysa a click, ken no nalpasen nga agsao, mabalinmo nga **i-mute manen ken ibaba ti imana** iti maysa pay a click. Ipakita ti button ti Zoom iti isla dagiti aksion ti listaan dagiti nakangato nga ima, a kadua dagiti isu met laeng a button. Tunggal aksion ket maaramid iti bukod a linia dayta a participant iti Zoom, babaen ti eksakto a naganna; no dua a participant ti agpada ti naganda, saan a galawen ti M³ ti uray maysa kadakuada.
 
 No naka-enable ti [timer ti gimong](#meeting-timer), agparang met ti dakkel nga ima a kadua ti nagan ti participant iti iskrin ti timer para iti tserman, ket ti button a **Pakaammo babaen ti ima** kadagiti popup ti timer ken ti Zoom ti mangipakita iti dayta no kayatmo. Masapul daytoy a paset ti iskrin ti timer; agandar dagiti pakaammo ken button uray awan dayta.
 
