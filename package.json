@@ -121,7 +121,7 @@
     "globals": "^17.14.0",
     "happy-dom": "^21.0.4",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.2",
+    "lint-staged": "^17.6.3",
     "lodash-es": "^4.18.1",
     "msw": "^3.0.8",
     "playwright": "^1.65.1",
