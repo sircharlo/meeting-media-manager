@@ -4,7 +4,7 @@
 
 Para a lista completa de alterações entre versões, consulte o ficheiro CHANGELOG.md no GitHub.
 
-## UPCOMING VERSION
+## PRÓXIMA VERSÃO
 
 ### ✨ Novas Funcionalidades
 
