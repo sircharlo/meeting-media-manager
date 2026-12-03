@@ -428,18 +428,26 @@ export const getYeartextFontUrlsFromCss = (
   return fontUrls;
 };
 
+// A character that shows as nothing, or as no width of its own: format
+// characters (zero-width space, bidi controls, soft hyphen, the BOM), the
+// separators JSON leaves as they are (line and paragraph separators, the
+// spaces other than U+0020), and controls (which JSON already escapes, kept
+// for anything that reaches this without it). A plain space is deliberately
+// left alone: it's how most names separate their words.
+const INVISIBLE_REPORT_CHARS = /(?!\u0020)[\p{Cc}\p{Cf}\p{Zl}\p{Zp}\p{Zs}]/gu;
+
 /**
- * A string for a report: quoted, with the characters that don't show escaped,
- * so two strings that look alike can be told apart (MMM-V2-3PN, MMM-V2-3PQ).
+ * A string for a report: quoted, with every character that doesn't show
+ * escaped, so two strings that look alike can be told apart (MMM-V2-3PN,
+ * MMM-V2-3PQ). By Unicode category rather than a list, so a character added
+ * to one of those categories is covered too.
  * @param value The string to describe, or a non-string
  * @returns It quoted and escaped, or "null"
  */
 export const describeForReport = (value: unknown) =>
   typeof value === 'string'
     ? JSON.stringify(value).replace(
-        // No-break and other space- or direction-only characters, and the
-        // BOM: between two words they read as nothing.
-        /[\u00a0\u00ad\u200b-\u200f\u2028-\u202f\u2060\ufeff]/g,
+        INVISIBLE_REPORT_CHARS,
         (char) =>
           String.raw`\u${(char.codePointAt(0) ?? 0).toString(16).padStart(4, '0')}`,
       )
