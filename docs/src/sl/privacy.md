@@ -44,7 +44,7 @@ Preden M³ pošlje svoje diagnostične podatke, odstrani vse, kar bi lahko ident
 - ime občine, ID številko njenega Zoom shoda in imena udeležencev v Zoomu;
 - kodo PIN za nastavitve in geslo za OBS Studio;
 - imena map in datotek na tvojem računalniku: pri mapi ostane le njen pogon ali najvišja nadrejena mapa, pri datoteki pa le njena vrsta;
-- the notes you add to media items;
+- opombe, ki jih dodaš multimedijskim datotekam;
 - naslov v nastavitvi »Naslov spletnega mesta«, kadar ni privzeti;
 - tvoje uporabniško ime v poteh do map v njegovih poročilih.
 
