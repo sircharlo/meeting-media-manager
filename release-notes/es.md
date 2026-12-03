@@ -4,6 +4,14 @@
 
 Para ver la lista completa de cambios entre versiones, consulta nuestro archivo CHANGELOG.md en GitHub.
 
+## PRÓXIMA VERSIÓN
+
+### ✨ Nuevas funciones
+
+- ✨ **Notas de archivos multimedia**: Una nueva opción, **Notas en los archivos multimedia**, te permite añadir una nota breve a cualquier archivo multimedia desde su menú, como la palabra o frase que el discursante usará como señal para mostrar una imagen o un video durante el discurso público. La nota aparece debajo del nombre del archivo, en letra más pequeña y cursiva; al pasar el cursor sobre ella se ve completa, y la búsqueda de la lista de archivos multimedia también la encuentra. Es solo para ti, en M³: nunca se muestra en la ventana de archivos multimedia ni en la vista remota, nunca se usa en los nombres de los archivos exportados ni se incluye en los informes de errores, y el archivo conserva su propio nombre. Las notas se mantienen con sus archivos cuando se mueven, se ordenan o se vuelven a descargar, y desactivar la opción solo las oculta. Está desactivada de forma predeterminada, en Configuración, dentro de Interfaz y atajos.
+- ✨ **Zoom/Pan**: Two new settings help move a zoomed-in image exactly sideways or up and down, which is easy to miss when dragging its thumbnail, especially once it's zoomed in a lot. **Show arrows on zoomed-in images** brings back the arrows at the top of a zoomed-in image's thumbnail, alongside dragging: click one to move a little, or hold it down to keep moving, with the mouse or a finger. With **Hold Shift to move zoomed-in images in a straight line**, holding Shift while dragging the thumbnail moves the image only the way you're dragging it the most. Shift + click still selects a range of media items, and Shift + mouse wheel still zooms. Both are off by default, under Interface & Shortcuts in Settings.
+- ✨ **Undo in the Media List**: A new setting, **Undo changes to the media list**, makes hiding, deleting and moving media items easy to take back, for example after a wrong click during a meeting. After each of these changes, M³ shows an **Undo** button for a few seconds, and Ctrl+Z (Cmd+Z on a Mac) undoes the recent changes one at a time, up to the last 20, until another day or profile is shown. Moving includes a new order, by dragging or with **Move up**/**Move down**, **Move to section** and **Reset order**. In text fields, Ctrl+Z still undoes typing. Está desactivada de forma predeterminada, en Configuración, dentro de Interfaz y atajos.
+
 ## v26.12.0
 
 ### ✨ Nuevas funciones
