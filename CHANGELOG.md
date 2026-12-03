@@ -25,6 +25,10 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - 🐞 **Remote View**: After a short loss of connection (a Wi-Fi blip, M³ restarting), the device could show only the video's title, without the video, until the next media item. It now keeps playing the video through the interruption, and loads it again once M³ is back if it needs to. When M³ took more than a couple of seconds to come back, the device stayed on "Reconnecting…" until the page was reloaded: it now keeps trying until M³ answers. A device that went to sleep with the remote view open also notices that its connection was lost, and connects again.
 - 🐞 **Remote View**: On an iPhone or iPad, a video that the device doesn't load in advance now starts playing. When the device won't start a video by itself (in Low Power Mode, for example), the remote view now shows **Tap to play** over it instead of a still picture.
 
+### 🔧 Chores
+
+- 🔧 **Localization**: The buttons on the documentation's home page in Portuguese (Portugal) now open its Portuguese (Portugal) pages instead of the English ones. The automated Crowdin repair didn't recognize that language's folder, so every translation update put the English links back.
+
 ## v26.12.0
 
 ### ✨ New Features
