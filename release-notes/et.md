@@ -4,6 +4,14 @@
 
 Täielik nimekiri versioonide vahelistest muudatustest on esitatud failis CHANGELOG.md GitHubis.
 
+## TULEVANE VERSIOON
+
+### ✨ Uued funktsioonid
+
+- ✨ **Meediamärkmed**: Uus seade **Meediaelementide märkmed** võimaldab lisada mis tahes meediaelemendile selle menüüst lühikese märkme, näiteks sõna või fraasi, mille kõneleja avaliku kõne ajal ütleb ja mis on sulle märguandeks pildi või video näitamiseks. Märge kuvatakse elemendi nime all väiksemas kaldkirjas, hiirekursori viimisel selle kohale näed kogu märget ning meedialoendi otsing leiab ka märkmed. See on ainult sinu jaoks, M³-s: seda ei näidata kunagi meediaaknas ega kaugkuval, seda ei kasutata kunagi eksporditud failide nimedes ega lisata kunagi veaaruannetesse ning element säilitab oma nime. Märkmed jäävad oma elementide juurde, kui neid liigutatakse, sorteeritakse või uuesti alla laaditakse, ja seade väljalülitamine ainult peidab need. Vaikimisi on see välja lülitatud; selle leiad seadetest jaotisest Kasutajaliides & otseteed.
+- ✨ **Zoom/Pan**: Two new settings help move a zoomed-in image exactly sideways or up and down, which is easy to miss when dragging its thumbnail, especially once it's zoomed in a lot. **Show arrows on zoomed-in images** brings back the arrows at the top of a zoomed-in image's thumbnail, alongside dragging: click one to move a little, or hold it down to keep moving, with the mouse or a finger. With **Hold Shift to move zoomed-in images in a straight line**, holding Shift while dragging the thumbnail moves the image only the way you're dragging it the most. Shift + click still selects a range of media items, and Shift + mouse wheel still zooms. Both are off by default, under Interface & Shortcuts in Settings.
+- ✨ **Undo in the Media List**: A new setting, **Undo changes to the media list**, makes hiding, deleting and moving media items easy to take back, for example after a wrong click during a meeting. After each of these changes, M³ shows an **Undo** button for a few seconds, and Ctrl+Z (Cmd+Z on a Mac) undoes the recent changes one at a time, up to the last 20, until another day or profile is shown. Moving includes a new order, by dragging or with **Move up**/**Move down**, **Move to section** and **Reset order**. In text fields, Ctrl+Z still undoes typing. Vaikimisi on see välja lülitatud; selle leiad seadetest jaotisest Kasutajaliides & otseteed.
+
 ## v26.12.0
 
 ### ✨ Uued funktsioonid
