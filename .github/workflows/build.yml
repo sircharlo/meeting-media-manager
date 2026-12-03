@@ -97,6 +97,107 @@ jobs:
         run: |
           echo "::error::SonarQube scan failed - check that SONAR_TOKEN is still valid and review the Sonar dashboard. This job is non-blocking (continue-on-error), so merges aren't affected, but the integration itself needs attention."
 
+  # The SonarCloud quality gate, and the check-run it reports, both stay green
+  # while new-code issues are still open (seen on PR #11167: gate OK, two code
+  # smells open), so the issue list is the only truth. The `sonarqube` job
+  # above can't enforce it - it is continue-on-error by design (CI-2), so
+  # nothing inside it can block a merge. This job reads the public API (no
+  # token) after the scan has uploaded and fails when the PR has open issues.
+  sonar-issues:
+    name: SonarQube issues
+    runs-on: ubuntu-latest
+    needs: sonarqube
+    # Not in the modes where `sonarqube` is skipped (quality-only, a given
+    # branch), and not when the run is cancelled. It still runs when the scan
+    # failed (`!cancelled()`): a missing analysis is then reported here, with
+    # the scan's own failure, instead of passing unseen.
+    if: ${{ !cancelled() && !inputs.quality-only && inputs.ref == '' }}
+    steps:
+      - name: Check SonarCloud issues on the pull request
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          # The commit SonarCloud records for the PR: its head, not the merge
+          # commit `pull_request` runs on.
+          PR_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          PROJECT=sircharlo_meeting-media-manager
+          API=https://sonarcloud.io/api
+
+          # A reusable workflow keeps its caller's event, so the pull request
+          # is normally in the event. refs/pull/<n>/merge covers the callers
+          # that don't expose it, and anything else (a push to master) has
+          # nothing to check.
+          PR="${PR_NUMBER:-}"
+          if [[ -z "$PR" && "$GITHUB_REF" == refs/pull/* ]]; then
+            PR="${GITHUB_REF#refs/pull/}"
+            PR="${PR%%/*}"
+          fi
+          if [[ ! "$PR" =~ ^[0-9]+$ ]]; then
+            echo "Not a pull request ($GITHUB_REF); nothing to check."
+            exit 0
+          fi
+
+          # The scan above uploads at the end of its step; SonarCloud then
+          # needs a moment to process it. The issue search answers 0 for a PR
+          # it has never seen as well as for a clean one, and a PR pushed again
+          # keeps its previous commit's analysis, so wait for the analysis of
+          # THIS commit before reading the issues - otherwise the previous,
+          # possibly clean, commit's findings are what gets read.
+          # (project_analyses/search ignores its pullRequest parameter and only
+          # lists master's analyses, so the PR's own record is the place to
+          # look: it carries .commit.sha, the head commit.)
+          analyzed=false
+          for attempt in $(seq 1 12); do
+            status=$(curl -sS --max-time 30 -o prs.json -w '%{http_code}' \
+              "$API/project_pull_requests/list?project=$PROJECT") || status=000
+            case "$status" in
+              200)
+                if [ -n "$PR_SHA" ]; then
+                  analyzed=$(jq -r --arg pr "$PR" --arg sha "$PR_SHA" \
+                    '[.pullRequests[] | select(.key == $pr and .commit.sha == $sha)] | length > 0' prs.json)
+                else
+                  analyzed=$(jq -r --arg pr "$PR" \
+                    '[.pullRequests[] | select(.key == $pr)] | length > 0' prs.json)
+                fi
+                if [ "$analyzed" = true ]; then break; fi
+                ;;
+              # Not analysed yet, or the call didn't get through: keep waiting.
+              000 | 404) ;;
+              *)
+                echo "::error::SonarCloud's API answered $status, so PR #$PR couldn't be checked. SonarCloud's status page: https://status.sonarcloud.io"
+                exit 1
+                ;;
+            esac
+            echo "Waiting for SonarCloud's analysis of ${PR_SHA:-PR #$PR} ($attempt/12)..."
+            sleep 15
+          done
+          if [ "$analyzed" != true ]; then
+            echo "::error::SonarCloud has no analysis of ${PR_SHA:-PR #$PR} after three minutes. The scan above didn't upload (see its log) or the API couldn't be read; fix that rather than merging code nobody checked."
+            exit 1
+          fi
+
+          status=$(curl -sS --max-time 30 -o issues.json -w '%{http_code}' \
+            "$API/issues/search?componentKeys=$PROJECT&pullRequest=$PR&resolved=false&ps=100") || status=000
+          if [ "$status" != 200 ]; then
+            echo "::error::SonarCloud's issue list answered $status for PR #$PR, so it couldn't be checked (the analysis exists)."
+            exit 1
+          fi
+
+          total=$(jq -r '.total // 0' issues.json)
+          if [ "$total" -eq 0 ]; then
+            echo "SonarCloud: no open issues on PR #$PR."
+            exit 0
+          fi
+
+          # The gate can be green with these open, so list them all: each one
+          # is a finding to fix rather than merge past.
+          echo "::error::SonarCloud reports $total open issue(s) on PR #$PR. Fix them; the quality gate alone can stay green with them open."
+          jq -r '.issues[] | "\(.rule)  \(.component | sub("^[^:]*:"; "")):\(.line // "-")  \(.message)"' issues.json
+          echo "Dashboard: https://sonarcloud.io/dashboard?id=$PROJECT&pullRequest=$PR"
+          echo "Rules: https://rules.sonarsource.com/"
+          exit 1
+
   quality:
     name: Lint and test
     runs-on: ubuntu-latest

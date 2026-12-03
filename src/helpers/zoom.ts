@@ -260,22 +260,122 @@ const rememberLearnedTitles = (learned: undefined | ZoomKnownTitles) => {
   }
 };
 
+/** A title for a report, quoted and escaped, or nothing when M³ had none. */
+const describedTitle = (title: null | string | undefined) =>
+  typeof title === 'string' ? describeForReport(title) : undefined;
+
+/**
+ * The names M³ looked for in a command that failed: the one it expected, and
+ * for a button with two states, the other state's name. Escaped, so a name
+ * that differs from Zoom's by a character that doesn't show can be told apart
+ * (MMM-V2-3PQ).
+ */
+const describeCommandTitles = (command: ZoomCommand) => {
+  switch (command.type) {
+    case 'learn-hand-raised': {
+      return {
+        expectedTitle: describedTitle(command.handRaiseTitle),
+        otherTitle: describedTitle(command.reactButtonTitle),
+      };
+    }
+    case 'lower-participant-hand': {
+      return { expectedTitle: describedTitle(command.lowerHandTitle) };
+    }
+    case 'set-mic':
+    case 'set-video': {
+      return {
+        expectedTitle: describedTitle(
+          command.on ? command.onTitle : command.offTitle,
+        ),
+        otherTitle: describedTitle(
+          command.on ? command.offTitle : command.onTitle,
+        ),
+      };
+    }
+    case 'set-participant-mic': {
+      return {
+        expectedTitle: describedTitle(
+          command.on ? command.micOnTitle : command.micOffTitle,
+        ),
+        otherTitle: describedTitle(
+          command.on ? command.micOffTitle : command.micOnTitle,
+        ),
+      };
+    }
+    case 'start-share':
+    case 'test-share-picker': {
+      return { expectedTitle: describedTitle(command.shareButtonTitle) };
+    }
+    case 'test-mute-all-entry':
+    case 'test-stop-share-entry': {
+      return { expectedTitle: describedTitle(command.title) };
+    }
+    default: {
+      return {};
+    }
+  }
+};
+
+/**
+ * The names M³ goes by, quoted and escaped, for a report (MMM-V2-3PQ).
+ * @param titles The titles from the settings
+ * @returns Those M³ has, by name; none when it has none to go by
+ */
+export const describeZoomTitles = (titles: ZoomTitles) => {
+  const entries: [string, string][] = [];
+  const add = (key: string, title: null | string) => {
+    if (typeof title === 'string')
+      entries.push([key, describeForReport(title)]);
+  };
+  add('micOffTitle', titles.micOffTitle);
+  add('micOnTitle', titles.micOnTitle);
+  add('shareButtonTitle', titles.shareButtonTitle);
+  add('videoOffTitle', titles.videoOffTitle);
+  add('videoOnTitle', titles.videoOnTitle);
+  return Object.fromEntries(entries);
+};
+
+/**
+ * The names Zoom showed in a failure's snapshot, quoted and escaped, so they
+ * can be compared with the ones M³ looked for (MMM-V2-3PQ).
+ * @param snapshot What Zoom showed when the action failed
+ * @returns The lists it had, by name, escaped
+ */
+export const describeSnapshotTitles = (snapshot?: ZoomFailureSnapshot) => {
+  const entries: [string, string[]][] = [];
+  const add = (key: string, names: string[] | undefined) => {
+    if (names?.length) entries.push([key, names.map(describeForReport)]);
+  };
+  add('panelRowTitles', snapshot?.panelRow);
+  add('shareToolbarTitles', snapshot?.shareToolbar);
+  add('toolbarMenuTitles', snapshot?.toolbarMenus);
+  add('toolbarTitles', snapshot?.toolbar);
+  return Object.fromEntries(entries);
+};
+
 /**
  * Leaves what Zoom showed when an action failed (its version, windows and
  * button names: nothing personal) on the Sentry trail, so a report of
- * paused automations says what M³ was looking at.
+ * paused automations says what M³ was looking at, and what it looked for, to
+ * compare with those names (MMM-V2-3PQ).
  */
 const leaveFailureBreadcrumb = async (
-  commandType: ZoomCommandType,
+  command: ZoomCommand,
   result: ZoomCommandResult,
 ) => {
   try {
     const { addBreadcrumb } = await import('@sentry/vue');
     addBreadcrumb({
       category: 'zoom',
-      data: { error: result.error, ...result.snapshot },
+      data: {
+        ...describeCommandTitles(command),
+        error: result.error,
+        shareToolbarTitles:
+          result.snapshot?.shareToolbar?.map(describeForReport),
+        ...result.snapshot,
+      },
       level: 'warning',
-      message: `Zoom action failed: ${commandType}`,
+      message: `Zoom action failed: ${command.type}`,
     });
   } catch (error) {
     errorCatcher(error, {
@@ -290,6 +390,10 @@ export interface ZoomActionFailure {
   /** Why the helper couldn't start, for the log (see ZoomCommandResult). */
   detail?: string;
   error?: string;
+  /** The name M³ expected, escaped, for the check's report (MMM-V2-3PQ). */
+  expectedTitle?: string;
+  /** The button's other state, escaped, when it has two (MMM-V2-3PQ). */
+  otherTitle?: string;
   snapshot?: ZoomFailureSnapshot;
 }
 
@@ -299,11 +403,14 @@ export interface ZoomActionFailure {
 const MAX_KEPT_FAILURES = 20;
 const actionFailures: ZoomActionFailure[] = [];
 
-const keepFailure = (action: ZoomCommandType, result: ZoomCommandResult) => {
+const keepFailure = (command: ZoomCommand, result: ZoomCommandResult) => {
   actionFailures.push({
-    action,
+    action: command.type,
     detail: result.detail,
     error: result.error,
+    // Kept with the failure: the settings' titles may differ by the time the
+    // check reports (MMM-V2-3PQ).
+    ...describeCommandTitles(command),
     snapshot: result.snapshot,
   });
   if (actionFailures.length > MAX_KEPT_FAILURES) actionFailures.shift();
@@ -323,8 +430,8 @@ const sendCommand = async (
     rememberLearnedTitles(result.learned);
     if (!result.ok) {
       log(`Zoom action failed: ${command.type}`, 'zoom', 'warn', result);
-      keepFailure(command.type, result);
-      void leaveFailureBreadcrumb(command.type, result);
+      keepFailure(command, result);
+      void leaveFailureBreadcrumb(command, result);
     }
     return result;
   } catch (error) {

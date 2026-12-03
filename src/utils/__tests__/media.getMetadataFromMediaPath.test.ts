@@ -77,6 +77,7 @@ const makeParseErrorMock = (parseError: Error | { message: string }) => {
 describe('getMetadataFromMediaPath', () => {
   beforeEach(() => {
     vi.mocked(errorCatcher).mockClear();
+    vi.mocked(noticeUnopenableMedia).mockClear();
   });
 
   it('silently returns default metadata on a partial-file End-Of-Stream parse failure', async () => {
@@ -159,6 +160,34 @@ describe('getMetadataFromMediaPath', () => {
       mediaPath,
       'UNKNOWN: unknown error, read',
     );
+  });
+
+  // MMM-V2-3PP: a OneDrive file that hasn't come down yet fails its first
+  // read and is there a moment later, so a cloud file is read once more
+  // before the user is told it can't be opened.
+  it('reads a cloud file again when the OS gave up the first time', async () => {
+    const parseMediaFile = vi
+      .fn()
+      .mockRejectedValueOnce(new Error('UNKNOWN: unknown error, read'))
+      .mockResolvedValueOnce({ format: { duration: 12.5 } });
+    vi.stubGlobal('electronApi', {
+      ...electronApi,
+      fileUrlToPath: (fileurl: string) => fileurl,
+      fs: { ...electronApi.fs, pathExists: vi.fn(async () => true) },
+      parseMediaFile,
+      pathToFileURL: (path: string) => path,
+    } as unknown as ElectronApi);
+    vi.resetModules();
+    const { getMetadataFromMediaPath } = await import('../media');
+
+    const metadata = await getMetadataFromMediaPath(
+      'C:/Users/test/OneDrive/Meeting Media Manager/1 - Intro.mp4',
+    );
+
+    expect(parseMediaFile).toHaveBeenCalledTimes(2);
+    expect(metadata.format.duration).toBe(12.5);
+    expect(noticeUnopenableMedia).not.toHaveBeenCalled();
+    expect(errorCatcher).not.toHaveBeenCalled();
   });
 
   it('still reports genuine metadata-parse failures', async () => {

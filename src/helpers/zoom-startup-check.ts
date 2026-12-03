@@ -16,6 +16,8 @@ import { errorCatcher } from 'src/helpers/error-catcher';
 import { createTemporaryNotification } from 'src/helpers/notifications';
 import {
   countZoomMeetingParticipants,
+  describeSnapshotTitles,
+  describeZoomTitles,
   diagnoseZoom,
   getZoomMeetingState,
   getZoomSnapshot,
@@ -526,10 +528,22 @@ const reportFailedCheck = async (
     // the last failed action's shows what that action ran into.
     const shown = snapshot ?? last?.snapshot;
     const snapshotAction = snapshot ? 'snapshot' : (last?.action ?? null);
+    // What M³ looked for, next to the names Zoom showed, both escaped: a
+    // name that looks the same can differ by a character that doesn't show
+    // (MMM-V2-3PQ).
+    const failedExpectedTitles = failures
+      .filter(({ expectedTitle }) => expectedTitle)
+      .map(
+        ({ action, expectedTitle, otherTitle }) =>
+          `${action}: expected ${expectedTitle}, other ${otherTitle ?? 'none'}`,
+      );
     captureMessage('Zoom check failed: automations paused', {
       extra: {
         // Spread out: Sentry flattens the snapshot's lists if nested deeper.
         ...shown,
+        ...describeSnapshotTitles(shown),
+        ...describeZoomTitles(getZoomTitlesFromSettings()),
+        ...(failedExpectedTitles.length ? { failedExpectedTitles } : {}),
         failedActionDetails: failures
           .filter(({ detail }) => detail)
           .map(({ action, detail }) => `${action}: ${detail}`),

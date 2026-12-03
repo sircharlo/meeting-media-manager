@@ -49,7 +49,10 @@ vi.mock('stores/current-state', () => ({
   useCurrentStateStore: () => currentState,
 }));
 
-vi.mock('src/helpers/zoom', () => ({
+vi.mock('src/helpers/zoom', async (importOriginal) => ({
+  // The real report helpers (describeZoomTitles, describeSnapshotTitles) are
+  // used as they are; only what talks to Zoom is mocked.
+  ...(await importOriginal<object>()),
   countZoomMeetingParticipants: zoom.countZoomMeetingParticipants,
   diagnoseZoom: zoom.diagnoseZoom,
   getZoomMeetingState: zoom.getZoomMeetingState,
@@ -579,8 +582,13 @@ describe('Zoom startup check', () => {
             meeting: false,
             namesChanged: false,
             problems: ['zoom-check-problem-meeting'],
+            // MMM-V2-3PQ: what M³ goes by, escaped, to compare with the names
+            // Zoom showed above.
+            shareButtonTitle: '"Share"',
             sharing: false,
             snapshotAction: 'snapshot',
+            videoOffTitle: '"Start Video"',
+            videoOnTitle: '"Stop Video"',
             windows: ['SomeZoomDialog'],
             zoomVersion: '7.2.5.51704',
           },
@@ -718,8 +726,14 @@ describe('Zoom startup check', () => {
               'zoom-self-test-step-video-off',
               'zoom-setup-check-host',
             ],
+            shareButtonTitle: '"Share"',
             snapshotAction: 'set-video',
             toolbar: ['Start my video, Alt+V'],
+            // MMM-V2-3PQ: the names Zoom showed, escaped, next to the ones
+            // M³ goes by.
+            toolbarTitles: ['"Start my video, Alt+V"'],
+            videoOffTitle: '"Start Video"',
+            videoOnTitle: '"Stop Video"',
             zoomVersion: '7.2.1',
           },
           fingerprint: [
