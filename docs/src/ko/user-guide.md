@@ -52,12 +52,13 @@ M³는 집회 유형과 섹션에 따라 미디어를 자동으로 정리합니�
 - **집회 섹션** - 미디어가 집회 프로그램별로 묶입니다(공개 강연, 성경에 담긴 보물 등).
 - **사용자 지정 섹션** - 해당 날짜에 예정된 집회가 없으면 추가 미디어를 위한 사용자 지정 섹션을 만들 수 있습니다.
 - **수동 정렬** - 미디어 항목을 원하는 순서로 끌어다 놓거나, 필요할 때 순서를 초기화합니다.
+- **Undo** - Turn on **Undo changes to the media list** in the settings to undo hiding, deleting or moving media, with the **Undo** button M³ shows for a few seconds or with Ctrl+Z (Cmd+Z on a Mac)
 - **반복 재생** - 직접 재생을 중지할 때까지 미디어 항목 하나를 반복하거나 섹션의 모든 항목을 반복 재생합니다.
-- **Notes for the Operator** - With **Notes on media items** turned on in Settings, add a short note to a media item from its menu, such as the word the speaker will say when it's time to show it. The note shows under the item's name, in M³ only: the audience never sees it
+- **운영자용 메모** - 설정에서 **미디어 항목 메모**를 켜면 항목 메뉴에서 미디어 항목에 짧은 메모를 추가할 수 있습니다. 예를 들어 연사가 어떤 단어를 말할 때 그 항목을 표시해야 하는지 적어 둘 수 있습니다. 메모는 M³에서만 항목 이름 아래에 표시되며, 청중에게는 보이지 않습니다.
 
 ### 숨긴 미디어 및 누락된 미디어 {#hidden-and-missing-media}
 
-자동으로 다운로드된 파일을 삭제하지 않고도 미디어를 집회 목록에서 숨길 수 있습니다. 실수로 미디어를 숨긴 경우 선택한 날짜에서 **숨긴 미디어 표시**를 사용하십시오.
+자동으로 다운로드된 파일을 삭제하지 않고도 미디어를 집회 목록에서 숨길 수 있습니다. If media is hidden by mistake, use **Show hidden media** for the selected day, or undo it right away if **Undo changes to the media list** is turned on.
 
 M³에 누락된 미디어가 있다고 표시되면 먼저 해당 항목이 집회 날짜가 가까워지면 제공될 예정인지 확인하십시오. **미디어 추가** 메뉴를 사용하거나 미디어 목록으로 끌어다 놓아 누락된 항목을 직접 추가할 수도 있습니다.
 
@@ -84,7 +85,7 @@ M³에 누락된 미디어가 있다고 표시되면 먼저 해당 항목이 집
 
 <!-- - **Fullscreen** - Toggle fullscreen mode -->
 
-- **확대/이동** - Ctrl 또는 Shift 키를 누른 채 마우스 휠을 사용하거나 터치패드에서 두 손가락을 오므리거나 벌려 확대/축소한 다음, 드래그하여 화면을 이동합니다(이미지의 경우).
+- **Zoom/Pan** - Hold Ctrl or Shift and use the mouse wheel, or pinch on a touchpad, to zoom, then drag to pan (for images; see [Zoom and Pan](#zoom-pan) for moving in a straight line)
 - **실시간 미리 보기** - 활성화하면 청중에게 보이는 미디어 창의 미리 보기를 메인 창에 표시합니다.
 - **재생 속도** - 설정에서 활성화하면 미디어 항목의 컨텍스트 메뉴에서 오디오와 동영상의 재생 속도를 조정할 수 있습니다.
 
@@ -107,6 +108,9 @@ M³에 누락된 미디어가 있다고 표시되면 먼저 해당 항목이 집
 
 - **확대/축소** - Ctrl 또는 Shift 키를 누른 채 마우스 휠을 사용하거나, 터치패드에서 두 손가락을 오므리거나 벌리거나, 썸네일의 확대/축소 컨트롤을 사용합니다.
 - **이동** - 확대한 상태에서 썸네일을 클릭하고 드래그하면 이미지를 이동할 수 있습니다(항목의 순서를 바꾸려면 행의 나머지 부분을 드래그합니다).
+- **Move in a Straight Line** - To move a zoomed-in image exactly sideways or up and down, turn on one or both of these settings, under Interface & Shortcuts:
+  - [**Hold Shift to move zoomed-in images in a straight line**](/settings-guide#enable-image-pan-axis-lock): hold Shift while you drag the thumbnail, and the image only moves the way you're dragging it the most
+  - [**Show arrows on zoomed-in images**](/settings-guide#show-image-pan-buttons): arrows show at the top right of the thumbnail when you point at it. Click one to move a little in that direction, or hold it down to keep moving
 - **확대/축소 초기화** - 클릭하면 원래 크기로 돌아갑니다.
 
 #### 키보드 단축키 {#user-guide-keyboard-shortcuts}

@@ -52,12 +52,13 @@ M³ автоматично впорядковує медіа за типом з�
 - **Розділи зібрання** — медіа згруповано за частинами зібрання («Публічна промова», «Скарби з Божого слова» тощо)
 - **Власні розділи** — якщо на певний день зібрання не заплановано, можна створити власні розділи для додаткових медіа
 - **Сортування вручну** — перетягуйте медіаелементи в потрібному порядку або за потреби скидайте порядок
+- **Undo** - Turn on **Undo changes to the media list** in the settings to undo hiding, deleting or moving media, with the **Undo** button M³ shows for a few seconds or with Ctrl+Z (Cmd+Z on a Mac)
 - **Повторне відтворення** — зациклюйте окремий медіаелемент або повторюйте всі елементи розділу, доки відтворення не буде зупинено вручну
-- **Notes for the Operator** - With **Notes on media items** turned on in Settings, add a short note to a media item from its menu, such as the word the speaker will say when it's time to show it. The note shows under the item's name, in M³ only: the audience never sees it
+- **Нотатки для оператора** — якщо в налаштуваннях увімкнено параметр **Нотатки до медіафайлів**, до медіафайлу можна додати через його меню коротку нотатку, наприклад слово, яке скаже промовець, коли настане час показати цей медіафайл. Нотатка показується під назвою медіафайлу й лише в M³: слухачі її ніколи не бачать
 
 ### Приховані та відсутні медіа {#hidden-and-missing-media}
 
-Медіа можна приховати зі списку медіа зібрання, не видаляючи автоматично завантажених файлів. Якщо медіа приховано помилково, скористайтеся пунктом **Показати приховані медіа** для вибраного дня.
+Медіа можна приховати зі списку медіа зібрання, не видаляючи автоматично завантажених файлів. If media is hidden by mistake, use **Show hidden media** for the selected day, or undo it right away if **Undo changes to the media list** is turned on.
 
 Якщо M³ повідомляє про відсутні медіа, спершу перевірте, чи не має цей елемент з’явитися ближче до дати зібрання. Також відсутній елемент можна додати вручну через меню **Додати медіа** або перетягнувши його в список медіа.
 
@@ -84,7 +85,7 @@ M³ автоматично впорядковує медіа за типом з�
 
 <!-- - **Fullscreen** - Toggle fullscreen mode -->
 
-- **Масштабування/панорамування** — щоб змінити масштаб, утримуйте Ctrl або Shift і прокручуйте коліщатко миші або зводьте чи розводьте пальці на сенсорній панелі, а потім перетягуйте, щоб панорамувати (для зображень)
+- **Zoom/Pan** - Hold Ctrl or Shift and use the mouse wheel, or pinch on a touchpad, to zoom, then drag to pan (for images; see [Zoom and Pan](#zoom-pan) for moving in a straight line)
 - **Попередній перегляд наживо** — якщо цю функцію ввімкнено, у головному вікні програми показується попередній перегляд вікна медіа, яке бачать присутні
 - **Швидкість відтворення** — якщо цю функцію ввімкнено в налаштуваннях, швидкість аудіо й відео можна змінювати в контекстному меню медіаелемента
 
@@ -107,6 +108,9 @@ M³ автоматично впорядковує медіа за типом з�
 
 - **Збільшення/зменшення** — утримуйте Ctrl або Shift і прокручуйте коліщатко миші, зводьте чи розводьте пальці на сенсорній панелі або скористайтеся кнопками масштабування на мініатюрі
 - **Панорамування** — після збільшення натисніть на мініатюру й перетягуйте її, щоб переміщати зображення (щоб змінити порядок елемента, перетягуйте решту рядка)
+- **Move in a Straight Line** - To move a zoomed-in image exactly sideways or up and down, turn on one or both of these settings, under Interface & Shortcuts:
+  - [**Hold Shift to move zoomed-in images in a straight line**](/settings-guide#enable-image-pan-axis-lock): hold Shift while you drag the thumbnail, and the image only moves the way you're dragging it the most
+  - [**Show arrows on zoomed-in images**](/settings-guide#show-image-pan-buttons): arrows show at the top right of the thumbnail when you point at it. Click one to move a little in that direction, or hold it down to keep moving
 - **Скидання масштабу** — натисніть, щоб повернути початковий масштаб
 
 #### Комбінації клавіш {#user-guide-keyboard-shortcuts}

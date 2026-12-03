@@ -52,12 +52,13 @@ M³ korraldab meedia automaatselt koosoleku tüübi ja sektsiooni järgi:
 - **Koosoleku osad** – Meedia on rühmitatud koosoleku osade järgi (avalik kõne, Aarded Jumala sõnast jne)
 - **Kohandatud osad** – võid luua kohandatud osad täiendavate meediafailide jaoks, kui sellel konkreetsel päeval ei ole ühtegi koosolekut plaanis
 - **Käsitsi sorteerimine** – lohista meediaelemendid soovitud järjekorda või taasta vajaduse korral algne järjekord
+- **Undo** - Turn on **Undo changes to the media list** in the settings to undo hiding, deleting or moving media, with the **Undo** button M³ shows for a few seconds or with Ctrl+Z (Cmd+Z on a Mac)
 - **Kordus** – ühe meediaelemendi kordamine või jaotises olevate elementide kordamine, kuni taasesitus käsitsi peatatakse
-- **Notes for the Operator** - With **Notes on media items** turned on in Settings, add a short note to a media item from its menu, such as the word the speaker will say when it's time to show it. The note shows under the item's name, in M³ only: the audience never sees it
+- **Märkmed operaatorile** – Kui seadetes on **Meediaelementide märkmed** sisse lülitatud, lisa meediaelemendile selle menüüst lühike märge, näiteks sõna, mille kõneleja ütleb, kui on aeg seda näidata. Märge on näha elemendi nime all ainult M³-s: kuulajad ei näe seda kunagi
 
 ### Peidetud ja puuduvad meediaelemendid {#hidden-and-missing-media}
 
-Meediafailid saab koosolekute nimekirjast peita, ilma et automaatselt alla laaditud faile kustutataks. Kui meedia on kogemata peidetud, kasuta valitud päeva puhul funktsiooni **Näita peidetud meediat**.
+Meediafailid saab koosolekute nimekirjast peita, ilma et automaatselt alla laaditud faile kustutataks. If media is hidden by mistake, use **Show hidden media** for the selected day, or undo it right away if **Undo changes to the media list** is turned on.
 
 Kui M³ teatab puuduvatest materjalidest, kontrollige esmalt, kas need peaksid saadaval olema lähemalt koosoleku kuupäevale. Võid puuduva elemendi lisada ka käsitsi menüüvaliku **Lisa meedia** kaudu või lohistades selle meedianimekirja.
 
@@ -84,7 +85,7 @@ Meediamängija pakub põhjalikke juhtnuppe:
 
 <!-- - **Fullscreen** - Toggle fullscreen mode -->
 
-- **Suumimine/nihutamine** - Suumimiseks hoia all Ctrl- või Shift-klahvi ja keera hiirerullikut või kasuta puuteplaadil näpistusžesti, seejärel lohista nihutamiseks (piltide puhul)
+- **Zoom/Pan** - Hold Ctrl or Shift and use the mouse wheel, or pinch on a touchpad, to zoom, then drag to pan (for images; see [Zoom and Pan](#zoom-pan) for moving in a straight line)
 - **Reaalajas eelvaade** – Kui see on sisse lülitatud, kuvatakse peaaknas vaatajaskonna meediaakna eelvaade
 - **Taasesituskiirus** – Kui see on seadetes sisse lülitatud, saad meediaelemendi kontekstimenüüst reguleerida heli ja video taasesituskiirust
 
@@ -107,6 +108,9 @@ Piltide ja videote puhul:
 
 - **Suurenda/vähenda** - Hoia all Ctrl- või Shift-klahvi ja keera hiirerullikut, kasuta puuteplaadil näpistusžesti või pisipildi suuminuppe
 - **Nihuta** - Kui pilt on suurendatud, klõpsa ja lohista pisipilti, et pilti liigutada (üksuse ümberjärjestamiseks lohista rea ülejäänud osa)
+- **Move in a Straight Line** - To move a zoomed-in image exactly sideways or up and down, turn on one or both of these settings, under Interface & Shortcuts:
+  - [**Hold Shift to move zoomed-in images in a straight line**](/settings-guide#enable-image-pan-axis-lock): hold Shift while you drag the thumbnail, and the image only moves the way you're dragging it the most
+  - [**Show arrows on zoomed-in images**](/settings-guide#show-image-pan-buttons): arrows show at the top right of the thumbnail when you point at it. Click one to move a little in that direction, or hold it down to keep moving
 - **Suurenduse lähtestamine** – Ühe klõpsuga algvaatele
 
 #### Kiirklahvid {#user-guide-keyboard-shortcuts}

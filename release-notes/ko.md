@@ -4,6 +4,14 @@
 
 버전별 전체 변경 사항은 GitHub의 CHANGELOG.md 파일을 확인해 주세요.
 
+## 출시 예정 버전
+
+### ✨ 새로운 기능
+
+- ✨ **미디어 메모**: 새로운 설정인 **미디어 항목 메모**를 사용하면 항목 메뉴에서 미디어 항목에 짧은 메모를 추가할 수 있습니다. 예를 들어 공개 강연 중에 사진이나 동영상을 표시하라는 신호가 되는 연사의 단어나 구절을 적어 둘 수 있습니다. 메모는 항목 이름 아래에 더 작은 기울임꼴 글자로 표시되고, 마우스를 올리면 메모 전체를 볼 수 있으며, 미디어 목록의 검색으로도 찾을 수 있습니다. 메모는 M³에서 본인만 보는 것으로, 미디어 화면이나 원격 화면에는 절대 표시되지 않고, 내보낸 파일의 이름에 사용되거나 오류 보고서에 포함되는 일도 없으며, 항목의 원래 이름도 그대로 유지됩니다. 메모는 항목을 옮기거나 정렬하거나 다시 다운로드해도 해당 항목에 그대로 남아 있으며, 설정을 끄면 메모가 숨겨지기만 합니다. 기본적으로 꺼져 있으며, 설정의 인터페이스 및 단축키에 있습니다.
+- ✨ **Zoom/Pan**: Two new settings help move a zoomed-in image exactly sideways or up and down, which is easy to miss when dragging its thumbnail, especially once it's zoomed in a lot. **Show arrows on zoomed-in images** brings back the arrows at the top of a zoomed-in image's thumbnail, alongside dragging: click one to move a little, or hold it down to keep moving, with the mouse or a finger. With **Hold Shift to move zoomed-in images in a straight line**, holding Shift while dragging the thumbnail moves the image only the way you're dragging it the most. Shift + click still selects a range of media items, and Shift + mouse wheel still zooms. Both are off by default, under Interface & Shortcuts in Settings.
+- ✨ **Undo in the Media List**: A new setting, **Undo changes to the media list**, makes hiding, deleting and moving media items easy to take back, for example after a wrong click during a meeting. After each of these changes, M³ shows an **Undo** button for a few seconds, and Ctrl+Z (Cmd+Z on a Mac) undoes the recent changes one at a time, up to the last 20, until another day or profile is shown. Moving includes a new order, by dragging or with **Move up**/**Move down**, **Move to section** and **Reset order**. In text fields, Ctrl+Z still undoes typing. 기본적으로 꺼져 있으며, 설정의 인터페이스 및 단축키에 있습니다.
+
 ## v26.12.0
 
 ### ✨ 새로운 기능

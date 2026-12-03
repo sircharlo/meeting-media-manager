@@ -52,12 +52,13 @@ Automatiko nga urnosen ti M³ ti media babaen ti kita ti gimong ken seksion:
 - **Dagiti Seksion ti Gimong** - Naurnos ti media sigun kadagiti paset ti gimong (Palawag publiko, Gameng Manipud iti Sao ti Dios, ken dadduma pay)
 - **Dagiti Custom a Seksion** - Mabalinmo ti mangaramid kadagiti custom a seksion para iti kanayonan a media no awan ti naiskediul a gimong iti dayta nga aldaw
 - **Manual a Panangurnos** - I-drag-mo dagiti media iti urnos a kasapulam, wenno i-reset ti urnos no kasapulan
+- **Undo** - Turn on **Undo changes to the media list** in the settings to undo hiding, deleting or moving media, with the **Undo** button M³ shows for a few seconds or with Ctrl+Z (Cmd+Z on a Mac)
 - **Ulit-ulit a Panangi-play** - Ulit-ulitan ti maysa a media wenno ulit-ulitan amin nga item iti maysa a seksion agingga nga isardengmo ti panangi-play
-- **Notes for the Operator** - With **Notes on media items** turned on in Settings, add a short note to a media item from its menu, such as the word the speaker will say when it's time to show it. The note shows under the item's name, in M³ only: the audience never sees it
+- **Dagiti Nota para iti Operator** - No naka-on ti **Dagiti nota kadagiti media** iti Dagiti Setting, inayon ti ababa a nota iti maysa a media manipud iti menu-na, kas iti sao a kunaen ti ispiker no oras ti panangipakita iti dayta. Agparang ti nota iti baba ti nagan ti media, iti M³ laeng: saan a pulos a makita dayta dagiti dumdumngeg
 
 ### Nailemmeng ken Kurang a Media {#hidden-and-missing-media}
 
-Mabalin nga ilemmeng ti media iti listaan ti gimong a saan a mai-delete dagiti file nga automatiko a nai-download. No nailemmeng ti media gapu iti biddut, usarem ti **Ipakita dagiti nailemmeng a media** para iti napili nga aldaw.
+Mabalin nga ilemmeng ti media iti listaan ti gimong a saan a mai-delete dagiti file nga automatiko a nai-download. If media is hidden by mistake, use **Show hidden media** for the selected day, or undo it right away if **Undo changes to the media list** is turned on.
 
 No ipakaammo ti M³ nga adda kurang a media, sukimatem nga umuna no ninamnama a magun-od ti item inton umasidegen ti petsa ti gimong. Mabalinmo met nga inayon a mismo ti kurang nga item babaen ti menu nga **Inayon ti media** wenno babaen ti panangi-drag iti dayta iti listaan ti media.
 
@@ -84,7 +85,7 @@ Addaan ti media player iti naan-anay a kontrol:
 
 <!-- - **Fullscreen** - Toggle fullscreen mode -->
 
-- **Zoom/pan** - Tapno ag-zoom, usarem ti wheel ti mouse bayat a pindutem ti Ctrl wenno Shift, wenno i-pinch-mo iti touchpad; sa i-drag-mo tapno ag-pan (para kadagiti ladawan)
+- **Zoom/Pan** - Hold Ctrl or Shift and use the mouse wheel, or pinch on a touchpad, to zoom, then drag to pan (for images; see [Zoom and Pan](#zoom-pan) for moving in a straight line)
 - **Live a Preview** - No naka-enable, ipakitana ti preview ti window ti media a makita dagiti dumdumngeg iti kangrunaan a window ti app
 - **Kapartak ti panangi-play** - No naka-enable kadagiti setting, baliwan ti kapartak ti audio ken video manipud iti context menu ti media
 
@@ -107,6 +108,9 @@ Para kadagiti ladawan ken video:
 
 - **I-zoom in/out** - Usarem ti wheel ti mouse bayat a pindutem ti Ctrl wenno Shift, i-pinch-mo iti touchpad, wenno usarem dagiti kontrol ti zoom iti thumbnail
 - **Pan** - No naka-zoom in, i-click ken i-drag-mo ti thumbnail tapno iyakar ti ladawan (i-drag-mo ti dadduma a paset ti intar tapno baliwan ti urnos ti media)
+- **Move in a Straight Line** - To move a zoomed-in image exactly sideways or up and down, turn on one or both of these settings, under Interface & Shortcuts:
+  - [**Hold Shift to move zoomed-in images in a straight line**](/settings-guide#enable-image-pan-axis-lock): hold Shift while you drag the thumbnail, and the image only moves the way you're dragging it the most
+  - [**Show arrows on zoomed-in images**](/settings-guide#show-image-pan-buttons): arrows show at the top right of the thumbnail when you point at it. Click one to move a little in that direction, or hold it down to keep moving
 - **I-reset ti zoom** - I-click tapno agsubli iti orihinal a zoom
 
 #### Dagiti Keyboard Shortcut {#user-guide-keyboard-shortcuts}

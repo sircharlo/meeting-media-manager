@@ -44,7 +44,7 @@ Bevor M³ seine Diagnosedaten sendet, entfernt es daraus, was Sie oder Ihre Vers
 - den Namen der Versammlung, ihre Zoom-Meeting-ID und die Namen von Zoom-Teilnehmern;
 - die Einstellungs-PIN und das Passwort für OBS Studio;
 - die Namen der Ordner und Dateien auf Ihrem Computer: Erhalten bleiben nur das Laufwerk oder der oberste Ordner eines Ordners und der Typ einer Datei;
-- the notes you add to media items;
+- die Notizen, die Sie zu Medienelementen hinzufügen;
 - die Adresse in der Einstellung "Adresse der Website", wenn sie nicht die Standardadresse ist;
 - Ihren Benutzernamen in den Ordnerpfaden seiner Berichte.
 

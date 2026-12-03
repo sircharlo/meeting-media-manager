@@ -838,13 +838,47 @@ M³ может поставить окно конференции Zoom и сво
 
 **По умолчанию**: `true`
 
-### Media Notes {#media-notes}
+### Заметки к медиа {#media-notes}
 
-#### Notes on Media Items {#enable-media-item-notes}
+#### Заметки к медиафайлам {#enable-media-item-notes}
 
 <!-- **Setting**: `enableMediaItemNotes` -->
 
-Add a short note to any media item, with **Add a note** in its menu: for example, the word or phrase the speaker will use as the cue to show a picture or a video during the public talk. The note shows under the item's name, in M³ only. It's never shown on the media display or the remote view, never used for the names of exported files, and never included in error reports. The item's own name stays the same. Turning this setting off hides the notes without deleting them.
+Добавьте короткую заметку к любому медиафайлу с помощью пункта **Добавить заметку** в его меню: например, слово или фразу докладчика, которые подскажут, когда во время публичной речи показать изображение или видео. Заметка показывается под названием медиафайла и только в M³. Она никогда не показывается в окне мультимедиа или в удаленном просмотре, никогда не используется в названиях экспортированных файлов и никогда не включается в отчеты об ошибках. Само название медиафайла не меняется. Если выключить эту настройку, заметки будут скрыты, но не удалены.
+
+**По умолчанию**: `false`
+
+### Zoomed-In Images {#image-zoom-pan}
+
+Once an image is zoomed in, dragging its thumbnail moves the image around. These settings help move it exactly sideways or up and down, which is easy to miss by dragging, especially when it's zoomed in a lot. See [Zoom and Pan](/user-guide#zoom-pan).
+
+#### Show Arrows on Zoomed-In Images {#show-image-pan-buttons}
+
+<!-- **Setting**: `showImagePanButtons` -->
+
+Show arrow buttons at the top right of a zoomed-in image's thumbnail, while you point at it, to move around in the image in a straight line: up, down, left or right. Click an arrow to move a little, or hold it down to keep moving. Dragging the thumbnail still works too.
+
+**По умолчанию**: `false`
+
+#### Hold Shift to Move Zoomed-In Images in a Straight Line {#enable-image-pan-axis-lock}
+
+<!-- **Setting**: `enableImagePanAxisLock` -->
+
+While you drag the thumbnail of a zoomed-in image, hold Shift to move the image only sideways or only up and down, whichever way you're dragging it the most since you started dragging. Let go of Shift to move it freely again. Shift + click still selects a range of media items, and Shift + mouse wheel still zooms.
+
+**По умолчанию**: `false`
+
+### Undo {#undo}
+
+#### Undo Changes to the Media List {#enable-media-list-undo}
+
+<!-- **Setting**: `enableMediaListUndo` -->
+
+After you hide, delete or move media items, M³ shows a notification with an **Undo** button for a few seconds. Moving includes dragging items into a new order or to another section, **Move to section**, **Move up**/**Move down**, and **Reset order**.
+
+You can also press Ctrl+Z (Cmd+Z on a Mac) in the media list to undo your recent changes one at a time, up to the last 20. Changes can be undone until you go to another day or switch profiles. In a text field, Ctrl+Z still undoes your typing, as usual. If you assigned Ctrl+Z to one of M³'s [keyboard shortcuts](#settings-guide-keyboard-shortcuts), that shortcut comes first: use the **Undo** button instead.
+
+If the media list changed in the meantime, for example because a meeting's media was updated and an item it would bring back is gone, M³ says that the change can't be undone anymore and leaves the list as it is.
 
 **По умолчанию**: `false`
 

@@ -52,12 +52,13 @@ O M³ organiza automaticamente a multimédia por tipo de reunião e por secção
 - **Secções da Reunião** - A multimédia é agrupada pelas partes da reunião (Discurso público, Tesouros da Palavra de Deus, etc.)
 - **Secções Personalizadas** - Pode criar secções personalizadas para multimédia adicional se não houver nenhuma reunião agendada nesse dia
 - **Ordenação Manual** - Arraste os itens multimédia para a ordem de que precisa ou reponha a ordem quando for necessário
+- **Undo** - Turn on **Undo changes to the media list** in the settings to undo hiding, deleting or moving media, with the **Undo** button M³ shows for a few seconds or with Ctrl+Z (Cmd+Z on a Mac)
 - **Reprodução Repetida** - Repita continuamente um único item multimédia ou repita todos os itens de uma secção até a reprodução ser parada manualmente
-- **Notes for the Operator** - With **Notes on media items** turned on in Settings, add a short note to a media item from its menu, such as the word the speaker will say when it's time to show it. The note shows under the item's name, in M³ only: the audience never sees it
+- **Notas para o Operador** - Com a opção **Notas nos itens multimédia** ativada nas Definições, adicione uma nota curta a um item multimédia a partir do respetivo menu, como a palavra que o orador vai dizer quando chegar a altura de o mostrar. A nota aparece por baixo do nome do item, apenas no M³: a assistência nunca a vê
 
 ### Multimédia Oculta e em Falta {#hidden-and-missing-media}
 
-A multimédia pode ser ocultada da lista da reunião sem apagar os ficheiros descarregados automaticamente. Se alguma multimédia for ocultada por engano, use **Mostrar multimédia oculta** no dia selecionado.
+A multimédia pode ser ocultada da lista da reunião sem apagar os ficheiros descarregados automaticamente. If media is hidden by mistake, use **Show hidden media** for the selected day, or undo it right away if **Undo changes to the media list** is turned on.
 
 Se o M³ indicar que há multimédia em falta, verifique primeiro se é provável que o item fique disponível mais perto da data da reunião. Também pode adicionar manualmente o item em falta com o menu **Adicionar multimédia** ou arrastá-lo para a lista de multimédia.
 
@@ -84,7 +85,7 @@ O leitor multimédia oferece controlos completos:
 
 <!-- - **Fullscreen** - Toggle fullscreen mode -->
 
-- **Zoom/Deslocamento** - Mantenha premida a tecla Ctrl ou Shift e use a roda do rato, ou faça o gesto de pinça no painel tátil, para fazer zoom e, depois, arraste para deslocar a imagem (nas imagens)
+- **Zoom/Pan** - Hold Ctrl or Shift and use the mouse wheel, or pinch on a touchpad, to zoom, then drag to pan (for images; see [Zoom and Pan](#zoom-pan) for moving in a straight line)
 - **Pré-visualização em Direto** - Quando esta opção está ativada, mostra na aplicação principal uma pré-visualização da janela de multimédia que a assistência vê
 - **Velocidade de Reprodução** - Quando esta opção está ativada nas definições, ajuste a velocidade do áudio e do vídeo a partir do menu de contexto do item multimédia
 
@@ -107,6 +108,9 @@ Para imagens e vídeos:
 
 - **Aproximar/Afastar** - Mantenha premida a tecla Ctrl ou Shift e use a roda do rato, faça o gesto de pinça no painel tátil ou use os controlos de zoom na miniatura
 - **Deslocar** - Depois de aproximar, clique na miniatura e arraste-a para mover a imagem (arraste o resto da linha para reordenar o item)
+- **Move in a Straight Line** - To move a zoomed-in image exactly sideways or up and down, turn on one or both of these settings, under Interface & Shortcuts:
+  - [**Hold Shift to move zoomed-in images in a straight line**](/settings-guide#enable-image-pan-axis-lock): hold Shift while you drag the thumbnail, and the image only moves the way you're dragging it the most
+  - [**Show arrows on zoomed-in images**](/settings-guide#show-image-pan-buttons): arrows show at the top right of the thumbnail when you point at it. Click one to move a little in that direction, or hold it down to keep moving
 - **Repor o Zoom** - Clique para voltar ao zoom original
 
 #### Atalhos de Teclado {#user-guide-keyboard-shortcuts}

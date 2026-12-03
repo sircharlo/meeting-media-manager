@@ -52,12 +52,13 @@ Te vāhi matapihi mātāmua o te M³ e rave rahi ïa tu’u vāhi faufa’a rahi
 - **Te mau tu’u vāhi o te putuputura’a** — ’A pū’ohu-pū-hia te mau rorouira ia au i te mau tu’u vāhi o te putuputura’a (A’ora’a no te Ta’ata Teie, Te mau tao’a faufa’a no roto mai i te Parau a te Atua, e te tahi atu)
 - **Te mau tu’u vāhi ta’a ’ē** — ’E nehenehe tā ’oe e hāmani i te mau tu’u vāhi ta’a ’ē nō te mau rorouira tāpiri, mai te peu ’aore e putuputura’a i taua mahana ra
 - **Fa’anahora’a na roto i te rima** - A huti i te mau rāve’a ha’ata’i i roto i te rēni ’oe e hina’aro, ’aore rā a fa’aho’i fa’ahou i te rēni i te tahi atu taime
+- **Undo** - Turn on **Undo changes to the media list** in the settings to undo hiding, deleting or moving media, with the **Undo** button M³ shows for a few seconds or with Ctrl+Z (Cmd+Z on a Mac)
 - **Fa’ata’i-fa’ahou-ra’a** - A fa’ata’i i te ho’e ana’e rāve’a ha’ata’i ma te fa’a’ohipa i te huru loop, ’aore rā a fa’ata’i fa’ahou i te mau mea ato’a i roto i te hō’ē tuha’a e tae roa atu i te taime e fa’aore-ā-hia ai e ’oe
-- **Notes for the Operator** - With **Notes on media items** turned on in Settings, add a short note to a media item from its menu, such as the word the speaker will say when it's time to show it. The note shows under the item's name, in M³ only: the audience never sees it
+- **Te mau nota nō te ta’ata fa’atere** - ’Ia fa’atupuhia **Te mau nota nō te mau media** i roto i te mau fa’anahora’a, ’a pāpa’i i te hō’ē nota poto nō te hō’ē media nā roto i tōna tāpura, mai te ta’o tā te ’ōrero e fa’ahiti ’ia tae i te taime nō te fa’a’ite i te reira. E fa’a’itehia te nota i raro a’e i te i’oa o te media, i roto ana’e iā M³: e’ita roa te feiā i putuputu mai e ’ite i te reira
 
 ### Te mau rāve’a ha’ata’i hunahia ’e tei mo’ehia {#hidden-and-missing-media}
 
-E nehenehe te mau rāve’a ha’ata’i e hunahia i roto i te tāpura putuputura’a, ma te ’ore e ha’amou i te mau rēni i uta-’o’e-hia mai. Mai te peu e hunahia te media mā te hape, ’a fa’a’ohipa i te **’A hō’iho’i mai i te mau media i hunahia** nō te mahana i mā’itihia.
+E nehenehe te mau rāve’a ha’ata’i e hunahia i roto i te tāpura putuputura’a, ma te ’ore e ha’amou i te mau rēni i uta-’o’e-hia mai. If media is hidden by mistake, use **Show hidden media** for the selected day, or undo it right away if **Undo changes to the media list** is turned on.
 
 Mai te mea e fa’aite te M³ i te mau rāve’a ha’ata’i i mo’e, a hi’o na i te mātāmua e mea tītauhia ānei te reira rāve’a ha’ata’i ia matara mai i te rā o te putuputura’a. E nehenehe ato’a ’oe e ’āmui mā te rima i te mea e ere ra nā roto i te tāpura **’A fa’ahou mai i te media** ’aore rā mā te tāhuti i te reira i roto i te tāpura media.
 
@@ -84,7 +85,7 @@ E hōro’a te ta’o’o rorouira i te mau taviri fa’atere ato’a:
 
 <!-- - **Fullscreen** - Toggle fullscreen mode -->
 
-- **Fa’arahi/Fa’ane’e** - ’A tāpe’a i te Ctrl ’aore rā te Shift ’e ’a fa’ati’a i te huira o te ’iore, ’aore rā ’a ’ōmi i ni’a i te touchpad, nō te fa’arahi, ’e i muri iho ’a tāhuti nō te fa’ane’e (nō te mau hōho’a)
+- **Zoom/Pan** - Hold Ctrl or Shift and use the mouse wheel, or pinch on a touchpad, to zoom, then drag to pan (for images; see [Zoom and Pan](#zoom-pan) for moving in a straight line)
 - **Fa’a’ite-ātea i te ha’amata-ra’a** - Ia fa’a’ohipahia, a fa’a’ite i te hō’ē fa’a’ite-ātea o te ha’amāramarama o te rāve’a ha’ata’i nō te feiā mata’ita’i i roto i te tauihaa matamua
 - **Tere o te fa’ata’i-ra’a** - Ia fa’a’ohipahia i roto i te mau fa’anahora’a, a fa’atano i te tere o te haruharu ’e te hōho’a mai roto mai i te tāpura fa’anahora’a o te rāve’a ha’ata’i
 
@@ -107,6 +108,9 @@ Nō te mau hoho’a e te mau video:
 
 - **Fa’arahi/Fa’ana’ina’i** - ’A tāpe’a i te Ctrl ’aore rā te Shift ’e ’a fa’ati’a i te huira o te ’iore, ’a ’ōmi i ni’a i te touchpad, ’aore rā ’a fa’a’ohipa i te mau pitopito fa’arahi i ni’a i te hōho’a iti
 - **Fa’ane’e** - ’Ia fa’arahihia, ’a pata ’e ’a tāhuti i te hōho’a iti nō te fa’ane’e i te hōho’a (’a tāhuti i te toe’a o te reni nō te taui i te vaira’a o te tuha’a)
+- **Move in a Straight Line** - To move a zoomed-in image exactly sideways or up and down, turn on one or both of these settings, under Interface & Shortcuts:
+  - [**Hold Shift to move zoomed-in images in a straight line**](/settings-guide#enable-image-pan-axis-lock): hold Shift while you drag the thumbnail, and the image only moves the way you're dragging it the most
+  - [**Show arrows on zoomed-in images**](/settings-guide#show-image-pan-buttons): arrows show at the top right of the thumbnail when you point at it. Click one to move a little in that direction, or hold it down to keep moving
 - **Fa’aho’i i te rahira’a tumu** - ’Ia tu’i i te reira nō te fa’aho’i i te rahira’a hōho’a i tō na huru mātāmua
 
 #### Mau rāve’a poto nō te tāpapa-matini {#user-guide-keyboard-shortcuts}

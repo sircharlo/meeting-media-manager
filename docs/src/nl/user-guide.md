@@ -52,12 +52,13 @@ M³ organiseert media automatisch per vergadertype en sectie:
 - **Vergadersecties** - Media is gegroepeerd per vergaderonderdeel (Openbare lezing, Schatten uit Gods Woord, enz.)
 - **Aangepaste secties** - Je kunt aangepaste secties maken voor extra media als er op die specifieke dag geen vergadering gepland is
 - **Handmatig sorteren** - Sleep media-items in de gewenste volgorde, of reset de volgorde als dat nodig is
+- **Undo** - Turn on **Undo changes to the media list** in the settings to undo hiding, deleting or moving media, with the **Undo** button M³ shows for a few seconds or with Ctrl+Z (Cmd+Z on a Mac)
 - **Herhaald afspelen** - Herhaal één media-item of herhaal elk item in een sectie totdat het afspelen handmatig wordt gestopt
-- **Notes for the Operator** - With **Notes on media items** turned on in Settings, add a short note to a media item from its menu, such as the word the speaker will say when it's time to show it. The note shows under the item's name, in M³ only: the audience never sees it
+- **Notities voor de mediabediener** - Als **Notities bij media-items** is ingeschakeld in de instellingen, voeg je via het menu van een media-item een korte notitie toe, zoals het woord dat de spreker zegt wanneer het tijd is om het item te tonen. De notitie staat onder de naam van het item, alleen in M³: de toehoorders zien haar nooit
 
 ### Verborgen en ontbrekende media {#hidden-and-missing-media}
 
-Je kunt media in de medialijst van de vergadering verbergen zonder de automatisch gedownloade bestanden te verwijderen. Is media per ongeluk verborgen, gebruik dan **Verborgen media tonen** voor de geselecteerde dag.
+Je kunt media in de medialijst van de vergadering verbergen zonder de automatisch gedownloade bestanden te verwijderen. If media is hidden by mistake, use **Show hidden media** for the selected day, or undo it right away if **Undo changes to the media list** is turned on.
 
 Als M³ meldt dat er media ontbreekt, controleer dan eerst of het item naar verwachting dichter bij de vergaderdatum beschikbaar komt. Je kunt het ontbrekende item ook zelf toevoegen via het menu **Media toevoegen** of door het naar de medialijst te slepen.
 
@@ -84,7 +85,7 @@ De mediaspeler biedt uitgebreide bedieningselementen:
 
 <!-- - **Fullscreen** - Toggle fullscreen mode -->
 
-- **Zoomen/verschuiven** - Houd Ctrl of Shift ingedrukt en gebruik het muiswiel, of knijp op een touchpad, om te zoomen, en sleep dan om te verschuiven (bij afbeeldingen)
+- **Zoom/Pan** - Hold Ctrl or Shift and use the mouse wheel, or pinch on a touchpad, to zoom, then drag to pan (for images; see [Zoom and Pan](#zoom-pan) for moving in a straight line)
 - **Livevoorbeeld** - Als dit is ingeschakeld, toont de app een voorbeeld van het mediavenster dat het publiek ziet
 - **Afspeelsnelheid** - Als dit in de instellingen is ingeschakeld, pas je de snelheid van audio en video aan via het contextmenu van het media-item
 
@@ -107,6 +108,9 @@ Voor afbeeldingen en video's:
 
 - **In-/uitzoomen** - Houd Ctrl of Shift ingedrukt en gebruik het muiswiel, knijp op een touchpad of gebruik de zoomknoppen op de miniatuur
 - **Verschuiven** - Klik na het inzoomen op de miniatuur en sleep om de afbeelding te verplaatsen (sleep aan de rest van de rij om de volgorde van het item te wijzigen)
+- **Move in a Straight Line** - To move a zoomed-in image exactly sideways or up and down, turn on one or both of these settings, under Interface & Shortcuts:
+  - [**Hold Shift to move zoomed-in images in a straight line**](/settings-guide#enable-image-pan-axis-lock): hold Shift while you drag the thumbnail, and the image only moves the way you're dragging it the most
+  - [**Show arrows on zoomed-in images**](/settings-guide#show-image-pan-buttons): arrows show at the top right of the thumbnail when you point at it. Click one to move a little in that direction, or hold it down to keep moving
 - **Zoomniveau herstellen** - Klik om terug te gaan naar het oorspronkelijke zoomniveau
 
 #### Sneltoetsen {#user-guide-keyboard-shortcuts}

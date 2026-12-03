@@ -4,6 +4,14 @@
 
 No te tā’āto’ara’a o te mau fa’ahopura’a i rotopū i te mau nūmera parau, a hi’o i ta māua pu’e parau CHANGELOG.md i ni’a i GitHub.
 
+## FAAOHIPARAA API TA MURI MAI
+
+### ✨ Te mau rave’a ‘āpī
+
+- ✨ **Te mau nota media**: Nā roto i te hō’ē fa’anahora’a ’āpī, **Te mau nota nō te mau media**, e nehenehe ’oe e pāpa’i i te hō’ē nota poto nō te media tā’itahi nā roto i tōna tāpura, mai te ta’o ’aore rā te parau tā te ’ōrero e fa’ahiti ’ei tāpa’o nō te fa’a’ite i te hō’ē hōho’a ’aore rā te hō’ē video i te roara’a o te ’orerora’a parau huira’atira. E fa’a’itehia te nota i raro a’e i te i’oa o te media, ma te mau reta na’ina’i a’e ’e te tītaha, e fa’a’itehia te nota tā’āto’a ’ia tu’u ’oe i te ’iore i ni’a iho, ’e e ’itehia ato’a te reira e te ’imira’a o te tāpura media. Nō ’oe ana’e te reira, i roto iā M³: e’ita roa te reira e fa’a’itehia i ni’a i te fa’a’itera’a media ’aore rā i te Hi’ora’a mai te ātea, e’ita roa e fa’a’ohipahia nō te i’oa o te mau putu’ite i hā’utuhia, ’e e’ita roa e tu’uhia i roto i te mau parau nō te hapa, ’e e vai noa te i’oa iho o te media. E vai noa te mau nota i ni’a i tō rātou media ’ia fa’ane’ehia, ’ia fa’anahohia ’aore rā ’ia roromi-fa’ahou-hia te reira, ’e ’ia tāpohehia te fa’anahora’a, e hunahia noa te mau nota. Ua tāpohehia te reira mai te mātāmua mai; tei roto ’oia i te mau fa’anahora’a, i raro a’e i Te mau nota mata'ita'i e te mau ara i mua.
+- ✨ **Zoom/Pan**: Two new settings help move a zoomed-in image exactly sideways or up and down, which is easy to miss when dragging its thumbnail, especially once it's zoomed in a lot. **Show arrows on zoomed-in images** brings back the arrows at the top of a zoomed-in image's thumbnail, alongside dragging: click one to move a little, or hold it down to keep moving, with the mouse or a finger. With **Hold Shift to move zoomed-in images in a straight line**, holding Shift while dragging the thumbnail moves the image only the way you're dragging it the most. Shift + click still selects a range of media items, and Shift + mouse wheel still zooms. Both are off by default, under Interface & Shortcuts in Settings.
+- ✨ **Undo in the Media List**: A new setting, **Undo changes to the media list**, makes hiding, deleting and moving media items easy to take back, for example after a wrong click during a meeting. After each of these changes, M³ shows an **Undo** button for a few seconds, and Ctrl+Z (Cmd+Z on a Mac) undoes the recent changes one at a time, up to the last 20, until another day or profile is shown. Moving includes a new order, by dragging or with **Move up**/**Move down**, **Move to section** and **Reset order**. In text fields, Ctrl+Z still undoes typing. Ua tāpohehia te reira mai te mātāmua mai; tei roto ’oia i te mau fa’anahora’a, i raro a’e i Te mau nota mata'ita'i e te mau ara i mua.
+
 ## v26.12.0
 
 ### ✨ Te mau rave’a ‘āpī

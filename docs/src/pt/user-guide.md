@@ -52,12 +52,13 @@ O M³ organiza automaticamente a mídia por tipo de reunião e por seção:
 - **Seções da reunião** - A mídia é agrupada pelas partes da reunião (Discurso público, Tesouros da Palavra de Deus etc.)
 - **Seções personalizadas** - Você pode criar seções personalizadas para mídia adicional se não houver reunião programada nesse dia
 - **Classificação manual** - Arraste os itens de mídia para a ordem que você precisa, ou redefina a ordem quando necessário
+- **Undo** - Turn on **Undo changes to the media list** in the settings to undo hiding, deleting or moving media, with the **Undo** button M³ shows for a few seconds or with Ctrl+Z (Cmd+Z on a Mac)
 - **Reprodução repetida** - Repita um único item de mídia ou repita cada item em uma seção até que a reprodução seja parada manualmente
-- **Notes for the Operator** - With **Notes on media items** turned on in Settings, add a short note to a media item from its menu, such as the word the speaker will say when it's time to show it. The note shows under the item's name, in M³ only: the audience never sees it
+- **Notas para o operador** - Com a opção **Notas nos itens de mídia** ativada nas Configurações, adicione uma nota curta a um item de mídia pelo menu dele, como a palavra que o orador vai dizer quando for a hora de mostrá-lo. A nota aparece abaixo do nome do item, apenas no M³: a assistência nunca a vê
 
 ### Mídia oculta e ausente {#hidden-and-missing-media}
 
-A mídia pode ser ocultada da lista de mídia da reunião sem excluir os arquivos baixados automaticamente. Se alguma mídia for ocultada por engano, use **Mostrar mídia oculta** no dia selecionado.
+A mídia pode ser ocultada da lista de mídia da reunião sem excluir os arquivos baixados automaticamente. If media is hidden by mistake, use **Show hidden media** for the selected day, or undo it right away if **Undo changes to the media list** is turned on.
 
 Se o M³ informar que há mídia faltando, primeiro verifique se o item deve ficar disponível mais perto da data da reunião. Você também pode adicionar o item que falta manualmente usando o menu **Adicionar mídia** ou arrastando-o para a lista de mídia.
 
@@ -84,7 +85,7 @@ O reprodutor de mídia oferece controles completos:
 
 <!-- - **Fullscreen** - Toggle fullscreen mode -->
 
-- **Zoom/deslocamento** - Mantenha Ctrl ou Shift pressionado e use a roda do mouse, ou faça o gesto de pinça no touchpad, para aplicar zoom; depois arraste para mover a imagem (em imagens)
+- **Zoom/Pan** - Hold Ctrl or Shift and use the mouse wheel, or pinch on a touchpad, to zoom, then drag to pan (for images; see [Zoom and Pan](#zoom-pan) for moving in a straight line)
 - **Visualização ao vivo** - Quando ativado, mostra uma visualização da janela de mídia do público no aplicativo principal
 - **Velocidade de reprodução** - Quando ativada nas configurações, ajuste a velocidade do áudio e do vídeo pelo menu de contexto do item de mídia
 
@@ -107,6 +108,9 @@ Para imagens e vídeos:
 
 - **Aumentar/diminuir zoom** - Mantenha Ctrl ou Shift pressionado e use a roda do mouse, faça o gesto de pinça no touchpad ou use os controles de zoom na miniatura
 - **Deslocar** - Depois de aplicar o zoom, clique e arraste a miniatura para mover a imagem (arraste o restante da linha para reordenar o item)
+- **Move in a Straight Line** - To move a zoomed-in image exactly sideways or up and down, turn on one or both of these settings, under Interface & Shortcuts:
+  - [**Hold Shift to move zoomed-in images in a straight line**](/settings-guide#enable-image-pan-axis-lock): hold Shift while you drag the thumbnail, and the image only moves the way you're dragging it the most
+  - [**Show arrows on zoomed-in images**](/settings-guide#show-image-pan-buttons): arrows show at the top right of the thumbnail when you point at it. Click one to move a little in that direction, or hold it down to keep moving
 - **Redefinir zoom** - Clique para voltar ao zoom original
 
 #### Atalhos de teclado {#user-guide-keyboard-shortcuts}

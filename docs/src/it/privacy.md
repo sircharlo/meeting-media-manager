@@ -44,7 +44,7 @@ Prima di inviare i suoi dati diagnostici, M³ rimuove ciò che potrebbe identifi
 - il nome della congregazione, l'ID della sua adunanza Zoom e i nomi dei partecipanti Zoom;
 - il PIN delle impostazioni e la password di OBS Studio;
 - i nomi delle cartelle e dei file sul tuo computer: restano solo l'unità o la cartella di primo livello di una cartella, e il tipo di un file;
-- the notes you add to media items;
+- le note che aggiungi agli elementi multimediali;
 - l'indirizzo nell'impostazione «Indirizzo web», quando non è quello predefinito;
 - il tuo nome utente, nei percorsi delle cartelle presenti nelle sue segnalazioni.
 
