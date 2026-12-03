@@ -44,6 +44,7 @@ Sakbay nga itulodna ti diagnostic a data-na, ikkaten ti M³ dagiti mabalin a mak
 - ti nagan ti kongregasion, ti Meeting ID-na iti Zoom, ken dagiti nagan dagiti participant iti Zoom;
 - ti PIN dagiti setting ken ti password ti OBS Studio;
 - dagiti nagan dagiti folder ken file iti kompiutermo: ti laeng mabati ket ti drive wenno ti kangatoan a folder ti maysa a folder, ken ti kita ti maysa a file;
+- the notes you add to media items;
 - ti address iti setting a "Address ti website", no saan a dayta ti default nga address;
 - ti user name-mo, kadagiti path ti folder kadagiti report-na.
 

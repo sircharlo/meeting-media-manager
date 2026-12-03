@@ -53,6 +53,7 @@ M³ organisiert Medien automatisch nach Zusammenkunftstyp und Abschnitt:
 - **Benutzerdefinierte Abschnitte** - Sie können benutzerdefinierte Abschnitte für zusätzliche Medien erstellen, wenn an diesem bestimmten Tag keine Zusammenkunft geplant ist
 - **Manuelle Sortierung** - Ziehen Sie Medienelemente in die gewünschte Reihenfolge oder setzen Sie die Reihenfolge bei Bedarf zurück
 - **Wiederholte Wiedergabe** - Spielen Sie ein einzelnes Medienelement in einer Schleife ab oder wiederholen Sie alle Elemente eines Abschnitts, bis die Wiedergabe manuell gestoppt wird
+- **Notes for the Operator** - With **Notes on media items** turned on in Settings, add a short note to a media item from its menu, such as the word the speaker will say when it's time to show it. The note shows under the item's name, in M³ only: the audience never sees it
 
 ### Verborgene und fehlende Medien {#hidden-and-missing-media}
 

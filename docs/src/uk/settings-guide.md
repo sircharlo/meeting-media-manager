@@ -838,6 +838,16 @@ M³ може поставити вікно конференції Zoom і сво
 
 **За замовчуванням**: `true`
 
+### Media Notes {#media-notes}
+
+#### Notes on Media Items {#enable-media-item-notes}
+
+<!-- **Setting**: `enableMediaItemNotes` -->
+
+Add a short note to any media item, with **Add a note** in its menu: for example, the word or phrase the speaker will use as the cue to show a picture or a video during the public talk. The note shows under the item's name, in M³ only. It's never shown on the media display or the remote view, never used for the names of exported files, and never included in error reports. The item's own name stays the same. Turning this setting off hides the notes without deleting them.
+
+**За замовчуванням**: `false`
+
 ### Швидкі дії до й після зібрання {#before-after-meeting-quick-actions}
 
 #### Показувати швидкі дії для зібрань {#enable-meeting-quick-actions}

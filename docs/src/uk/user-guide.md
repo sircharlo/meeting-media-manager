@@ -53,6 +53,7 @@ M³ автоматично впорядковує медіа за типом з�
 - **Власні розділи** — якщо на певний день зібрання не заплановано, можна створити власні розділи для додаткових медіа
 - **Сортування вручну** — перетягуйте медіаелементи в потрібному порядку або за потреби скидайте порядок
 - **Повторне відтворення** — зациклюйте окремий медіаелемент або повторюйте всі елементи розділу, доки відтворення не буде зупинено вручну
+- **Notes for the Operator** - With **Notes on media items** turned on in Settings, add a short note to a media item from its menu, such as the word the speaker will say when it's time to show it. The note shows under the item's name, in M³ only: the audience never sees it
 
 ### Приховані та відсутні медіа {#hidden-and-missing-media}
 

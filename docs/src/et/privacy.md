@@ -44,6 +44,7 @@ Enne diagnostikaandmete saatmist eemaldab M³ neist selle, mis võiks tuvastada 
 - koguduse nime, selle Zoomi koosoleku ID ja Zoomi osalejate nimed;
 - seadete PIN-koodi ja OBS Studio salasõna;
 - sinu arvutis olevate kaustade ja failide nimed: alles jäävad ainult kausta ketas või ülemise taseme kaust ning faili tüüp;
+- the notes you add to media items;
 - seades „Veebisaidi aadress“ oleva aadressi, kui see pole vaikeaadress;
 - sinu kasutajanime selle aruannetes olevates kaustateedes.
 
