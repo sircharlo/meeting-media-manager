@@ -88,6 +88,18 @@ export const getFilesystemErrorCode = (error: unknown) => {
     : resolvedCode;
 };
 
+/**
+ * Whether an error is a read the OS couldn't describe: libuv's UV_UNKNOWN,
+ * which cloud-sync and phone-storage drivers surface when a placeholder won't
+ * come down, or when something on the computer refuses the file
+ * (MMM-V2-3PP). The file can't be read here, but nothing in M³ is broken, so
+ * it's answered as an unopenable media file rather than reported.
+ * @param error The error to check
+ * @returns Whether the OS gave no reason for the failure
+ */
+export const isUndescribedReadError = (error: unknown) =>
+  getFilesystemErrorCode(error) === 'UNKNOWN';
+
 export const getFilesystemErrorSyscall = (error: unknown) => {
   if (typeof error !== 'object' || error === null) return undefined;
 

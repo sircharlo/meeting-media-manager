@@ -22,8 +22,12 @@ import {
 } from 'src/constants/media';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { noticeUnopenableMedia } from 'src/helpers/unopenable-media';
-import { getFilesystemErrorCode } from 'src/shared/filesystem-errors';
-import { log } from 'src/shared/vanilla';
+import {
+  isCloudStoragePath,
+  isPhoneStoragePath,
+  isUndescribedReadError,
+} from 'src/shared/filesystem-errors';
+import { delay, log } from 'src/shared/vanilla';
 
 const {
   fileUrlToPath,
@@ -933,7 +937,7 @@ const handleMetadataReadFailure = (error: unknown, mediaPath: string) => {
   // come down (OneDrive, iCloud Drive), or something on the computer
   // refusing the file, rather than a bug in M³. The file can't be opened
   // here, so the user is told, as for any media Chromium can't open.
-  if (getFilesystemErrorCode(error) === 'UNKNOWN') {
+  if (isUndescribedReadError(error)) {
     noticeUnopenableMedia(
       mediaPath,
       error instanceof Error ? error.message : undefined,
@@ -943,6 +947,75 @@ const handleMetadataReadFailure = (error: unknown, mediaPath: string) => {
   errorCatcher(error, {
     contexts: { fn: { mediaPath, name: 'getMetadataFromMediaPath' } },
   });
+};
+
+// A file on a cloud drive or a phone's storage is often just not here yet:
+// its first read fails while the placeholder hydrates, and the same read a
+// moment later gets it (MMM-V2-3PP). Only those paths are read twice, so a
+// file that is genuinely unreadable still reaches the user at once, and no
+// other read is slowed down.
+const CLOUD_READ_RETRY_MS = 750;
+
+const isHydratingCloudMedia = (error: unknown, mediaPath: string) =>
+  isUndescribedReadError(error) &&
+  (isCloudStoragePath(mediaPath) || isPhoneStoragePath(mediaPath));
+
+/**
+ * Reads a media file's metadata, once.
+ * @param mediaPath The path to the media file.
+ * @param defaultMetadata What to return for the parts that can't be read.
+ * @returns The metadata of the media file.
+ */
+const readMediaMetadata = async (
+  mediaPath: string,
+  defaultMetadata: IAudioMetadata,
+): Promise<IAudioMetadata> => {
+  mediaPath = fileUrlToPath(mediaPath);
+  if (!mediaPath || !(await pathExists(mediaPath))) {
+    return defaultMetadata;
+  }
+  // The parser can't read these containers ("Guessed MIME-type not
+  // supported: video/vnd.avi", for every imported AVI: MMM-V2-3PB) and
+  // Chromium can't open them either: the import offers to convert the file
+  // instead, and the converted copy's metadata is read then.
+  if (isFileOfType(mediaPath, UNPLAYABLE_VIDEO_CONTAINERS)) {
+    return defaultMetadata;
+  }
+
+  let metadata = defaultMetadata;
+  if (isFileOfType(mediaPath, ['mov', '3gp'])) {
+    const videoDuration = await getVideoDuration(mediaPath);
+    metadata = {
+      ...metadata,
+      format: { ...metadata.format, duration: videoDuration?.seconds || 0 },
+    };
+  } else {
+    metadata = await parseMediaFile(mediaPath);
+  }
+
+  if (!metadata.format.duration) {
+    const video = document.createElement('video');
+    const loading = new Promise<void>((resolve, reject) => {
+      video.src = pathToFileURL(mediaPath);
+      video.onloadedmetadata = () => {
+        metadata = {
+          ...metadata,
+          format: { ...metadata.format, duration: video.duration },
+        };
+        video.remove();
+        resolve();
+      };
+      video.onerror = () => {
+        video.remove();
+        const rejectionError = new Error(`Failed to load video: ${mediaPath}`);
+        reportDurationLoadFailure(rejectionError, video.error, mediaPath);
+        reject(rejectionError);
+      };
+      video.load();
+    });
+    await withMediaElementTimeout(loading, video, mediaPath);
+  }
+  return metadata;
 };
 
 /**
@@ -972,55 +1045,17 @@ export const getMetadataFromMediaPath = async (
     quality: { warnings: [] },
   };
   try {
-    mediaPath = fileUrlToPath(mediaPath);
-    if (!mediaPath || !(await pathExists(mediaPath))) {
-      return defaultMetadata;
-    }
-    // The parser can't read these containers ("Guessed MIME-type not
-    // supported: video/vnd.avi", for every imported AVI: MMM-V2-3PB) and
-    // Chromium can't open them either: the import offers to convert the file
-    // instead, and the converted copy's metadata is read then.
-    if (isFileOfType(mediaPath, UNPLAYABLE_VIDEO_CONTAINERS)) {
-      return defaultMetadata;
-    }
-
-    let metadata = defaultMetadata;
-    if (isFileOfType(mediaPath, ['mov', '3gp'])) {
-      const videoDuration = await getVideoDuration(mediaPath);
-      metadata = {
-        ...metadata,
-        format: { ...metadata.format, duration: videoDuration?.seconds || 0 },
-      };
-    } else {
-      metadata = await parseMediaFile(mediaPath);
-    }
-
-    if (!metadata.format.duration) {
-      const video = document.createElement('video');
-      const loading = new Promise<void>((resolve, reject) => {
-        video.src = pathToFileURL(mediaPath);
-        video.onloadedmetadata = () => {
-          metadata = {
-            ...metadata,
-            format: { ...metadata.format, duration: video.duration },
-          };
-          video.remove();
-          resolve();
-        };
-        video.onerror = () => {
-          video.remove();
-          const rejectionError = new Error(
-            `Failed to load video: ${mediaPath}`,
-          );
-          reportDurationLoadFailure(rejectionError, video.error, mediaPath);
-          reject(rejectionError);
-        };
-        video.load();
-      });
-      await withMediaElementTimeout(loading, video, mediaPath);
-    }
-    return metadata;
+    return await readMediaMetadata(mediaPath, defaultMetadata);
   } catch (error) {
+    if (isHydratingCloudMedia(error, mediaPath)) {
+      await delay(CLOUD_READ_RETRY_MS);
+      try {
+        return await readMediaMetadata(mediaPath, defaultMetadata);
+      } catch (retryError) {
+        handleMetadataReadFailure(retryError, mediaPath);
+        return defaultMetadata;
+      }
+    }
     handleMetadataReadFailure(error, mediaPath);
     return defaultMetadata;
   }

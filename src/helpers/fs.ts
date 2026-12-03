@@ -14,7 +14,10 @@ import { Platform } from 'quasar';
 import { FULL_HD } from 'src/constants/media';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { noticeUnopenableMedia } from 'src/helpers/unopenable-media';
-import { getFilesystemErrorCode } from 'src/shared/filesystem-errors';
+import {
+  getFilesystemErrorCode,
+  isUndescribedReadError,
+} from 'src/shared/filesystem-errors';
 import { log } from 'src/shared/vanilla';
 import { fetchJson } from 'src/utils/api';
 import { getCachedUserDataPath, getPublicationDirectory } from 'src/utils/fs';
@@ -328,6 +331,17 @@ const reportThumbnailFailure = (
   // The file's problem, not M³'s: the user is told instead (MMM-V2-3CF).
   if (filepath && error instanceof Error && isUnopenableMediaError(error)) {
     noticeUnopenableMedia(filepath, error.message);
+    return;
+  }
+  // A thumbnail's own read can fail the same way a duration's does
+  // (MMM-V2-3PP): the OS gave no reason (a cloud placeholder that won't come
+  // down, a file something on the computer refuses), so the file is named
+  // as one that can't be opened rather than reported as a bug in M³.
+  if (filepath && isUndescribedReadError(error)) {
+    noticeUnopenableMedia(
+      filepath,
+      error instanceof Error ? error.message : undefined,
+    );
     return;
   }
   errorCatcher(error, {
