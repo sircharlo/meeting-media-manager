@@ -93,17 +93,17 @@ M³ 会按聚会类型和节目部分自动整理媒体：
 
 #### 自定义播放时间 {#custom-timing}
 
-Set custom start and end times for videos and audio files, so only part of them plays on screen. This happens in the Prepare view (see [Prepare Media Before Showing It](#prepare-media)):
+可以为视频和音频文件设置自定义开始和结束时间，让屏幕上只播放其中一部分。此操作在准备视图中进行（请参阅[在显示前准备媒体](#prepare-media)）：
 
-1. Click the duration on the top left of the item's thumbnail, or choose **Prepare** in its menu
-2. Set the start and end: drag the handles of the green bar, type the times, or go to the right frame and click **Start here** or **End here**
-3. Close the view. Changes apply as you make them: **Undo changes** puts back what the item had when the view opened, and **Reset** plays the whole file again
+1. 点击项目缩略图左上角显示的“时长”区域，或在其菜单中选择**准备**
+2. 设置开始和结束：拖动绿色条的手柄、输入时间，或者转到正确的帧并点击**从这里开始**或**在这里结束**
+3. 关闭视图。更改会立即生效：**撤销更改**会恢复打开视图时项目原有的设置，**重置**则会重新播放整个文件
 
-The duration on the thumbnail then shows the start and end times.
+之后，缩略图上的时长会显示开始和结束时间。
 
 #### 缩放与平移 {#zoom-pan}
 
-For images:
+适用于图片：
 
 - **放大/缩小** - 按住 Ctrl 或 Shift 并滚动鼠标滚轮、在触控板上双指捏合，或使用缩略图上的缩放控件
 - **平移** - 放大后，单击并拖动缩略图来移动图片（拖动该行的其他部分可调整项目顺序）
@@ -112,25 +112,25 @@ For images:
   - [**在放大后的图片上显示箭头**](/settings-guide#show-image-pan-buttons)：将鼠标指针移到缩略图上时，右上角会显示箭头。点击箭头可朝该方向稍微移动，按住箭头可持续移动
 - **重置** —— 一键恢复原始缩放比例
 
-#### Prepare Media Before Showing It {#prepare-media}
+#### 在显示前准备媒体 {#prepare-media}
 
-A video, audio file or image can be made ready in the main window before anyone sees it. Choose **Prepare** in its menu (its **…** button, or a right-click on it), or click the duration on its thumbnail. The view that opens is marked **Not live** with a dashed green frame: nothing in it reaches the media display, and videos play there without sound.
+视频、音频文件或图片可以在任何人看到之前，先在主窗口中准备好。在其菜单（点击其 **…** 按钮，或右键单击它）中选择**准备**，或点击其缩略图上的时长。打开的视图会标示为**未播出**，并带有绿色虚线框：其中的任何内容都不会出现在媒体窗口中，视频在这里播放时也没有声音。
 
-For videos and audio files:
+适用于视频和音频文件：
 
-- **Time bar** - Drag it to find a moment in the media
-- **Previous/Next Frame** - Go back or forward one frame at a time with the arrow buttons, or the **←** and **→** keys (hold **Shift** to move one second). Audio files move a little at a time instead
-- **Green bar** - The part that plays on screen. Drag its handles to move the start or the end, and the media shows where they are. A handle that has the focus moves one frame with **←** and **→** (one second with **Shift**)
-- **Start here / End here** - Make the current position where the media starts or stops on screen
-- **Start / End fields** - Type an exact time, such as `1:05.5` (or `65.5` seconds), then press **Enter**. A start after the end plays to the end of the file, and an end before the start plays from the beginning. A time the media can't have is put back
-- **Length** - How long the media plays on screen. **Reset** plays the whole file again
-- **Frame Rate** - Until a video has been played in this view for a moment, M³ assumes it has 24 frames per second. Play it briefly, and the frame buttons step exactly one of its own frames at a time
+- **时间条** —— 拖动它可以找到媒体中的某个时刻
+- **上一帧/下一帧** —— 使用箭头按钮或 **←** 和 **→** 键一次后退或前进一帧（按住 **Shift** 可移动一秒）。音频文件则每次移动一小段
+- **绿色条** —— 在屏幕上播放的部分。拖动它的手柄可以移动开始或结束位置，媒体会显示手柄所在位置的画面。获得焦点的手柄可以用 **←** 和 **→** 移动一帧（按住 **Shift** 则移动一秒）
+- **从这里开始/在这里结束** —— 将当前位置设为媒体在屏幕上开始或停止播放的位置
+- **开始/结束字段** —— 输入精确的时间，例如 `1:05.5`（或 `65.5` 秒），然后按 **Enter** 键。开始时间晚于结束时间时，会播放到文件末尾；结束时间早于开始时间时，会从头开始播放。媒体中不存在的时间会被还原
+- **时长** —— 媒体在屏幕上播放的时长。**重置**会重新播放整个文件
+- **帧率** —— 在此视图中播放视频片刻之前，M³ 会假定它每秒 24 帧。短暂播放后，帧按钮就会按视频自身的帧精确地逐帧移动
 
-Changes apply as you make them, and the duration on the thumbnail follows. **Undo changes** puts back the start, end, zoom and pan the item had when the view opened. If a file is missing, its start and end can still be set, by typing them or with the green bar.
+更改会立即生效，缩略图上的时长也会随之更新。**撤销更改**会恢复打开视图时项目原有的开始、结束、缩放和平移。如果文件缺失，仍然可以通过输入时间或使用绿色条来设置它的开始和结束。
 
-For images, zoom with the mouse wheel, a touchpad pinch or the zoom buttons, and drag the image to move it. The image's thumbnail follows, and so does the media display once the image is shown. With the settings to move zoomed-in images in a straight line turned on (see [Zoom and Pan](#zoom-pan)), the arrows show at the top right of the zoomed-in image here too, and holding Shift while dragging keeps it moving sideways or up and down.
+对于图片，可以使用鼠标滚轮、在触控板上双指捏合或使用缩放按钮来缩放，并拖动图片来移动它。图片的缩略图会随之更新；图片显示后，媒体窗口也会随之更新。如果开启了沿直线移动放大后图片的设置（请参阅[缩放与平移](#zoom-pan)），这里放大后的图片右上角也会显示箭头，而且拖动时按住 Shift 可以让图片只左右或上下移动。
 
-**Show on screen** closes the view and shows the item, just as its play button does. It isn't available while a video or audio file is playing: stop it first. The item that is currently on screen can't be prepared, since its changes would show right away.
+**在屏幕上显示**会关闭视图并显示该项目，就像点击它的播放按钮一样。视频或音频文件正在播放时无法使用此按钮：请先停止播放。当前正在屏幕上显示的项目无法准备，因为对它的更改会立即显示出来。
 
 #### 键盘快捷键 {#user-guide-keyboard-shortcuts}
 

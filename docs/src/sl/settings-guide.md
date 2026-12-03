@@ -856,7 +856,7 @@ Ko je slika povečana, jo premikaš tako, da vlečeš njeno sličico. Te nastavi
 
 <!-- **Setting**: `showImagePanButtons` -->
 
-Prikaži gumbe s puščicami v zgornjem desnem kotu sličice povečane slike, ko s kazalcem pokažeš nanjo, da se po sliki premikaš v ravni črti: gor, dol, levo ali desno. Klikni puščico, da se malo premakneš, ali jo pridrži, da se premikaš neprekinjeno. Vlečenje sličice še vedno deluje. The arrows also show over a zoomed-in image in the [Prepare view](/user-guide#prepare-media).
+Prikaži gumbe s puščicami v zgornjem desnem kotu sličice povečane slike, ko s kazalcem pokažeš nanjo, da se po sliki premikaš v ravni črti: gor, dol, levo ali desno. Klikni puščico, da se malo premakneš, ali jo pridrži, da se premikaš neprekinjeno. Vlečenje sličice še vedno deluje. Puščice se prikažejo tudi nad povečano sliko v [pogledu za pripravo](/user-guide#prepare-media).
 
 **Privzeto**: `false`
 
@@ -864,7 +864,7 @@ Prikaži gumbe s puščicami v zgornjem desnem kotu sličice povečane slike, ko
 
 <!-- **Setting**: `enableImagePanAxisLock` -->
 
-Ko vlečeš sličico povečane slike, drži Shift, da sliko premikaš samo vodoravno ali samo navpično, v smeri, v kateri se je od začetka vlečenja najbolj premaknila. Ko spustiš Shift, jo spet premikaš prosto. Shift + klik še vedno izbere več zaporednih multimedijskih datotek, Shift + kolešček miške pa še vedno spreminja povečavo. This works the same way when you drag an image in the [Prepare view](/user-guide#prepare-media).
+Ko vlečeš sličico povečane slike, drži Shift, da sliko premikaš samo vodoravno ali samo navpično, v smeri, v kateri se je od začetka vlečenja najbolj premaknila. Ko spustiš Shift, jo spet premikaš prosto. Shift + klik še vedno izbere več zaporednih multimedijskih datotek, Shift + kolešček miške pa še vedno spreminja povečavo. Enako deluje, ko vlečeš sliko v [pogledu za pripravo](/user-guide#prepare-media).
 
 **Privzeto**: `false`
 

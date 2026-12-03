@@ -856,7 +856,7 @@ Ha egy kép nagyítva van, a miniatűrje húzásával mozgathatja a képet. Ezek
 
 <!-- **Setting**: `showImagePanButtons` -->
 
-Nyílgombok megjelenítése a nagyított kép miniatűrjének jobb felső sarkában, amíg az egérmutató rajta van, hogy egyenes vonalban mozgathassa a képet: fel, le, balra vagy jobbra. Kattintson egy nyílra egy kis elmozduláshoz, vagy tartsa lenyomva a folyamatos mozgatáshoz. A miniatűr húzása továbbra is működik. The arrows also show over a zoomed-in image in the [Prepare view](/user-guide#prepare-media).
+Nyílgombok megjelenítése a nagyított kép miniatűrjének jobb felső sarkában, amíg az egérmutató rajta van, hogy egyenes vonalban mozgathassa a képet: fel, le, balra vagy jobbra. Kattintson egy nyílra egy kis elmozduláshoz, vagy tartsa lenyomva a folyamatos mozgatáshoz. A miniatűr húzása továbbra is működik. A nyilak az [előkészítő nézetben](/user-guide#prepare-media) is megjelennek a nagyított kép fölött.
 
 **Alapértelmezett**: `false`
 
@@ -864,7 +864,7 @@ Nyílgombok megjelenítése a nagyított kép miniatűrjének jobb felső sarká
 
 <!-- **Setting**: `enableImagePanAxisLock` -->
 
-Ha egy nagyított kép miniatűrjének húzása közben lenyomva tartja a Shift billentyűt, a kép csak oldalirányban vagy csak fel-le mozog, attól függően, hogy a húzás kezdete óta melyik irányba húzta leginkább. Ha felengedi a Shift billentyűt, a kép ismét szabadon mozgatható. A Shift + kattintás továbbra is médiaelemek egy tartományát jelöli ki, a Shift + egérgörgő pedig továbbra is a nagyításra szolgál. This works the same way when you drag an image in the [Prepare view](/user-guide#prepare-media).
+Ha egy nagyított kép miniatűrjének húzása közben lenyomva tartja a Shift billentyűt, a kép csak oldalirányban vagy csak fel-le mozog, attól függően, hogy a húzás kezdete óta melyik irányba húzta leginkább. Ha felengedi a Shift billentyűt, a kép ismét szabadon mozgatható. A Shift + kattintás továbbra is médiaelemek egy tartományát jelöli ki, a Shift + egérgörgő pedig továbbra is a nagyításra szolgál. Ugyanígy működik, amikor egy képet az [előkészítő nézetben](/user-guide#prepare-media) húz.
 
 **Alapértelmezett**: `false`
 

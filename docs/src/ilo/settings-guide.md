@@ -856,7 +856,7 @@ No naka-zoom in ti maysa a ladawan, maiyakar ti ladawan no i-drag-mo ti thumbnai
 
 <!-- **Setting**: `showImagePanButtons` -->
 
-Ipakita dagiti button a pana iti ngato a kannawan ti thumbnail ti naka-zoom in a ladawan, bayat nga i-hover-mo dayta, tapno makaakar iti ladawan iti nalinteg a linia: agpangato, agpababa, agpakannigid, wenno agpakannawan. I-click ti pana tapno umakar iti bassit, wenno pagtalinaedem a napindut dayta tapno agtuloy ti panagakar. Mabalin latta met nga i-drag ti thumbnail. The arrows also show over a zoomed-in image in the [Prepare view](/user-guide#prepare-media).
+Ipakita dagiti button a pana iti ngato a kannawan ti thumbnail ti naka-zoom in a ladawan, bayat nga i-hover-mo dayta, tapno makaakar iti ladawan iti nalinteg a linia: agpangato, agpababa, agpakannigid, wenno agpakannawan. I-click ti pana tapno umakar iti bassit, wenno pagtalinaedem a napindut dayta tapno agtuloy ti panagakar. Mabalin latta met nga i-drag ti thumbnail. Agparang met dagiti pana iti rabaw ti naka-zoom in a ladawan iti [view ti panangisagana](/user-guide#prepare-media).
 
 **Default**: `false`
 
@@ -864,7 +864,7 @@ Ipakita dagiti button a pana iti ngato a kannawan ti thumbnail ti naka-zoom in a
 
 <!-- **Setting**: `enableImagePanAxisLock` -->
 
-Bayat nga i-drag-mo ti thumbnail ti naka-zoom in a ladawan, pindutem ti Shift tapno agpaigid laeng wenno agpangato ken agpababa laeng ti panagakar ti ladawan, sigun iti kangrunaan a direksion ti panangi-drag-mo iti dayta manipud idi inrugim ti panangi-drag. Ibbatam ti Shift tapno mabalinmo manen nga iyakar dayta a siwayawaya. Agpili latta ti Shift + click kadagiti agsasaruno a media, ken ag-zoom latta ti Shift + wheel ti mouse. This works the same way when you drag an image in the [Prepare view](/user-guide#prepare-media).
+Bayat nga i-drag-mo ti thumbnail ti naka-zoom in a ladawan, pindutem ti Shift tapno agpaigid laeng wenno agpangato ken agpababa laeng ti panagakar ti ladawan, sigun iti kangrunaan a direksion ti panangi-drag-mo iti dayta manipud idi inrugim ti panangi-drag. Ibbatam ti Shift tapno mabalinmo manen nga iyakar dayta a siwayawaya. Agpili latta ti Shift + click kadagiti agsasaruno a media, ken ag-zoom latta ti Shift + wheel ti mouse. Kasta met laeng ti panagandarna no i-drag-mo ti ladawan iti [view ti panangisagana](/user-guide#prepare-media).
 
 **Default**: `false`
 

@@ -93,17 +93,17 @@ Addaan ti media player iti naan-anay a kontrol:
 
 #### Custom nga Oras {#custom-timing}
 
-Set custom start and end times for videos and audio files, so only part of them plays on screen. This happens in the Prepare view (see [Prepare Media Before Showing It](#prepare-media)):
+I-set ti custom nga oras ti panangrugi ken panaggibus dagiti video ken audio file, tapno paset laeng dagitoy ti mai-play iti iskrin. Maaramid daytoy iti view ti panangisagana (kitaem ti [Panangisagana iti Media Sakbay nga Ipakita Dayta](#prepare-media)):
 
-1. Click the duration on the top left of the item's thumbnail, or choose **Prepare** in its menu
-2. Set the start and end: drag the handles of the green bar, type the times, or go to the right frame and click **Start here** or **End here**
-3. Close the view. Changes apply as you make them: **Undo changes** puts back what the item had when the view opened, and **Reset** plays the whole file again
+1. I-click-mo ti kabayag iti ngato a kannigid ti thumbnail ti media, wenno piliem ti **Isagana** iti menu-na
+2. I-set-mo ti panangrugi ken panaggibus: i-drag-mo dagiti handle ti berde a bar, i-type dagiti oras, wenno mapanka iti husto a frame sa i-click ti **Irugi ditoy** wenno **Gibusen ditoy**
+3. Iserram ti view. Mai-apply dagiti panagbaliw bayat nga aramidem dagitoy: isubli ti **I-undo dagiti panagbaliw** ti adda iti media idi naluktan ti view, ket babaen ti **I-reset**, mai-play manen ti intero a file
 
-The duration on the thumbnail then shows the start and end times.
+Kalpasanna, ipakita ti kabayag iti thumbnail ti oras ti panangrugi ken panaggibus.
 
 #### Zoom ken Pan {#zoom-pan}
 
-For images:
+Para kadagiti ladawan:
 
 - **I-zoom in/out** - Usarem ti wheel ti mouse bayat a pindutem ti Ctrl wenno Shift, i-pinch-mo iti touchpad, wenno usarem dagiti kontrol ti zoom iti thumbnail
 - **Pan** - No naka-zoom in, i-click ken i-drag-mo ti thumbnail tapno iyakar ti ladawan (i-drag-mo ti dadduma a paset ti intar tapno baliwan ti urnos ti media)
@@ -112,25 +112,25 @@ For images:
   - [**Ipakita dagiti pana kadagiti naka-zoom in a ladawan**](/settings-guide#show-image-pan-buttons): agparang dagiti pana iti ngato a kannawan ti thumbnail no i-hover-mo dayta. I-click ti maysa tapno umakar iti bassit iti dayta a direksion, wenno pagtalinaedem a napindut dayta tapno agtuloy ti panagakar
 - **I-reset ti zoom** - I-click tapno agsubli iti orihinal a zoom
 
-#### Prepare Media Before Showing It {#prepare-media}
+#### Panangisagana iti Media Sakbay nga Ipakita Dayta {#prepare-media}
 
-A video, audio file or image can be made ready in the main window before anyone sees it. Choose **Prepare** in its menu (its **…** button, or a right-click on it), or click the duration on its thumbnail. The view that opens is marked **Not live** with a dashed green frame: nothing in it reaches the media display, and videos play there without sound.
+Mabalin nga isagana ti video, audio file, wenno ladawan iti kangrunaan a window sakbay a makita ti siasinoman. Piliem ti **Isagana** iti menu-na (ti **…** a button-na, wenno babaen ti panangi-right-click iti dayta), wenno i-click ti kabayag iti thumbnail-na. Ti view a maluktan ket namarkaan iti **Saan a live** nga addaan iti berde a putput-ol a linia iti aglawlawna: awan ti aniaman a dumanon iti iskrin ti media, ket mai-play sadiay dagiti video nga awan ti uni.
 
-For videos and audio files:
+Para kadagiti video ken audio file:
 
-- **Time bar** - Drag it to find a moment in the media
-- **Previous/Next Frame** - Go back or forward one frame at a time with the arrow buttons, or the **←** and **→** keys (hold **Shift** to move one second). Audio files move a little at a time instead
-- **Green bar** - The part that plays on screen. Drag its handles to move the start or the end, and the media shows where they are. A handle that has the focus moves one frame with **←** and **→** (one second with **Shift**)
-- **Start here / End here** - Make the current position where the media starts or stops on screen
-- **Start / End fields** - Type an exact time, such as `1:05.5` (or `65.5` seconds), then press **Enter**. A start after the end plays to the end of the file, and an end before the start plays from the beginning. A time the media can't have is put back
-- **Length** - How long the media plays on screen. **Reset** plays the whole file again
-- **Frame Rate** - Until a video has been played in this view for a moment, M³ assumes it has 24 frames per second. Play it briefly, and the frame buttons step exactly one of its own frames at a time
+- **Bar ti oras** - I-drag dayta tapno biroken ti maysa a kanito iti media
+- **Napalabas/Sumaruno a Frame** - Agsubli wenno umabante iti maysa a frame iti tunggal maminsan babaen dagiti button a pana, wenno dagiti key a **←** ken **→** (pindutem ti **Shift** tapno umakar iti maysa a segundo). Umakar ketdi iti bassit dagiti audio file iti tunggal maminsan
+- **Berde a bar** - Ti paset a mai-play iti iskrin. I-drag dagiti handle-na tapno iyakar ti panangrugi wenno panaggibus, ket ipakita ti media no sadino ti ayanda. Ti handle a naka-focus ket umakar iti maysa a frame babaen ti **←** ken **→** (maysa a segundo babaen ti **Shift**)
+- **Irugi ditoy / Gibusen ditoy** - Pagbalinen ti agdama a posision a pangrugian wenno pagsardengan ti media iti iskrin
+- **Dagiti Field ti Panangrugi / Panaggibus** - I-type ti husto nga oras, kas iti `1:05.5` (wenno `65.5` a segundo), sa pinduten ti **Enter**. No kalpasan ti panaggibus ti panangrugi, mai-play agingga iti ngudo ti file, ken no sakbay ti panangrugi ti panaggibus, mai-play manipud iti rugi. Maisubli ti oras a saan a mabalin para iti media
+- **Kabayag** - No kasano kabayag a mai-play ti media iti iskrin. Babaen ti **I-reset**, mai-play manen ti intero a file
+- **Frame Rate** - Agingga a mai-play ti video iti apagbiit iti daytoy a view, ibilang ti M³ nga addaan dayta iti 24 a frame iti tunggal segundo. I-play dayta iti apagbiit, ket husto a maysa kadagiti bukodna a frame ti iyakar dagiti button ti frame iti tunggal maminsan
 
-Changes apply as you make them, and the duration on the thumbnail follows. **Undo changes** puts back the start, end, zoom and pan the item had when the view opened. If a file is missing, its start and end can still be set, by typing them or with the green bar.
+Mai-apply dagiti panagbaliw bayat nga aramidem dagitoy, ket sumurot ti kabayag iti thumbnail. Isubli ti **I-undo dagiti panagbaliw** ti panangrugi, panaggibus, zoom, ken pan nga adda iti media idi naluktan ti view. No kurang ti maysa a file, mabalin latta nga i-set ti panangrugi ken panaggibusna, babaen ti panangi-type kadagitoy wenno babaen ti berde a bar.
 
-For images, zoom with the mouse wheel, a touchpad pinch or the zoom buttons, and drag the image to move it. The image's thumbnail follows, and so does the media display once the image is shown. With the settings to move zoomed-in images in a straight line turned on (see [Zoom and Pan](#zoom-pan)), the arrows show at the top right of the zoomed-in image here too, and holding Shift while dragging keeps it moving sideways or up and down.
+Para kadagiti ladawan, ag-zoom babaen ti wheel ti mouse, panangi-pinch iti touchpad, wenno dagiti button ti zoom, ken i-drag ti ladawan tapno iyakar dayta. Sumurot ti thumbnail ti ladawan, ken kasta met ti iskrin ti media no maipakitan ti ladawan. No naka-on dagiti setting a pangiyakar kadagiti naka-zoom in a ladawan iti nalinteg a linia (kitaem ti [Zoom ken Pan](#zoom-pan)), agparang met ditoy dagiti pana iti ngato a kannawan ti naka-zoom in a ladawan, ken no pindutem ti Shift bayat ti panangi-drag, agpaigid wenno agpangato ken agpababa laeng ti panagakarna.
 
-**Show on screen** closes the view and shows the item, just as its play button does. It isn't available while a video or audio file is playing: stop it first. The item that is currently on screen can't be prepared, since its changes would show right away.
+Iserra ti **Ipakita iti iskrin** ti view ken ipakitana ti media, kas iti aramiden ti button a pang-play-na. Saan a magun-od dayta bayat a mai-play ti video wenno audio file: isardengmo nga umuna dayta. Saan a maisagana ti media nga agdama a maipakpakita iti iskrin, gapu ta dagus nga agparang dagiti panagbaliwna.
 
 #### Dagiti Keyboard Shortcut {#user-guide-keyboard-shortcuts}
 

@@ -856,7 +856,7 @@ OBS Studio WebSocket 连接所使用的密码。
 
 <!-- **Setting**: `showImagePanButtons` -->
 
-将鼠标指针移到放大后图片的缩略图上时，在缩略图右上角显示箭头按钮，以便沿直线在图片中移动：向上、向下、向左或向右。点击箭头可稍微移动，按住箭头可持续移动。拖动缩略图也仍然可以移动图片。 The arrows also show over a zoomed-in image in the [Prepare view](/user-guide#prepare-media).
+将鼠标指针移到放大后图片的缩略图上时，在缩略图右上角显示箭头按钮，以便沿直线在图片中移动：向上、向下、向左或向右。点击箭头可稍微移动，按住箭头可持续移动。拖动缩略图也仍然可以移动图片。在[准备视图](/user-guide#prepare-media)中，放大后的图片上方也会显示这些箭头。
 
 **默认**：`false`
 
@@ -864,7 +864,7 @@ OBS Studio WebSocket 连接所使用的密码。
 
 <!-- **Setting**: `enableImagePanAxisLock` -->
 
-拖动放大后图片的缩略图时，按住 Shift，图片就只会左右移动或只会上下移动，具体取决于你从开始拖动以来主要往哪个方向拖动。松开 Shift 后，就可以再次自由移动图片。 Shift + 点击仍然可以连续选择多个媒体项目，Shift + 鼠标滚轮仍然可以缩放。 This works the same way when you drag an image in the [Prepare view](/user-guide#prepare-media).
+拖动放大后图片的缩略图时，按住 Shift，图片就只会左右移动或只会上下移动，具体取决于你从开始拖动以来主要往哪个方向拖动。松开 Shift 后，就可以再次自由移动图片。 Shift + 点击仍然可以连续选择多个媒体项目，Shift + 鼠标滚轮仍然可以缩放。在[准备视图](/user-guide#prepare-media)中拖动图片时，也是同样的效果。
 
 **默认**：`false`
 
