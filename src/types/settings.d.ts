@@ -220,6 +220,7 @@ export type SettingsItemSubgroup =
   | 'timerColors'
   | 'timerCountdown'
   | 'timerDisplay'
+  | 'undo'
   | 'zoomIntegration'
   | 'zoomMeetingManager';
 
@@ -269,6 +270,8 @@ export interface SettingsValues {
   enableMediaDisplayButton: boolean;
   /** Notes on media items, for the operator only (MediaItem.note). */
   enableMediaItemNotes: boolean;
+  /** Undo hiding, deleting and moving media (session only, per day shown). */
+  enableMediaListUndo: boolean;
   enableMediaPreview: boolean;
   enableMediaWindowFadeTransitions: boolean;
   enableMeetingQuickActions: boolean;

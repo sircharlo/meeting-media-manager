@@ -1158,6 +1158,11 @@ export const settingsDefinitions: SettingsItems = {
     subgroup: 'imageZoomPan',
     type: 'toggle',
   },
+  enableMediaListUndo: {
+    group: 'interfaceShortcuts',
+    subgroup: 'undo',
+    type: 'toggle',
+  },
   // The toggle and the checklist/category arrays are all rendered by
   // SettingsMeetingChecklists.vue (a hand-written editor, not BaseInput) so
   // they read as one consistently-styled settings card instead of the
@@ -1275,6 +1280,7 @@ export const defaultSettings: SettingsValues = {
   enableMediaAutoExport: false,
   enableMediaDisplayButton: false,
   enableMediaItemNotes: false,
+  enableMediaListUndo: false,
   enableMediaPreview: true,
   enableMediaWindowFadeTransitions: true,
   enableMeetingQuickActions: true,

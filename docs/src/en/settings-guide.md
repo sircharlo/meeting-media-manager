@@ -868,6 +868,20 @@ While you drag the thumbnail of a zoomed-in image, hold Shift to move the image 
 
 **Default**: `false`
 
+### Undo {#undo}
+
+#### Undo Changes to the Media List {#enable-media-list-undo}
+
+<!-- **Setting**: `enableMediaListUndo` -->
+
+After you hide, delete or move media items, M³ shows a notification with an **Undo** button for a few seconds. Moving includes dragging items into a new order or to another section, **Move to section**, **Move up**/**Move down**, and **Reset order**.
+
+You can also press Ctrl+Z (Cmd+Z on a Mac) in the media list to undo your recent changes one at a time, up to the last 20. Changes can be undone until you go to another day or switch profiles. In a text field, Ctrl+Z still undoes your typing, as usual. If you assigned Ctrl+Z to one of M³'s [keyboard shortcuts](#settings-guide-keyboard-shortcuts), that shortcut comes first: use the **Undo** button instead.
+
+If the media list changed in the meantime, for example because a meeting's media was updated and an item it would bring back is gone, M³ says that the change can't be undone anymore and leaves the list as it is.
+
+**Default**: `false`
+
 ### Before/After Meeting Quick Actions {#before-after-meeting-quick-actions}
 
 #### Show Meeting Quick Actions {#enable-meeting-quick-actions}

@@ -1020,13 +1020,7 @@
               v-close-popup
               clickable
               :disable="isCurrentlyPlaying"
-              @click="
-                hideMediaItems(
-                  selectedMediaItems || [],
-                  currentCongregation,
-                  selectedDateObject,
-                )
-              "
+              @click="hideSelectedMedia"
             >
               <q-item-section avatar>
                 <q-icon name="mmm-file-hidden" />
@@ -1581,6 +1575,7 @@ import {
   mixWithWhite,
   withAlpha,
 } from 'src/helpers/media-sections';
+import { trackMediaListChange } from 'src/helpers/media-undo';
 import { toggleMediaWindowVisibility } from 'src/helpers/mediaPlayback';
 import { triggerMediaWindowAutoHide } from 'src/helpers/mediaWindowAutoHide';
 import { createTemporaryNotification } from 'src/helpers/notifications';
@@ -3483,12 +3478,15 @@ const mediaImage = useTemplateRef<QImg>('mediaImage');
 const randomId = ref('mediaImage-' + uuid());
 
 function deleteMedia() {
-  if (!mediaToDelete.value) return;
-  removeFromAdditionMediaMap(
-    mediaToDelete.value,
-    currentCongregation.value,
-    selectedDateObject.value,
-  );
+  const uniqueId = mediaToDelete.value;
+  if (!uniqueId) return;
+  trackMediaListChange('delete', () => {
+    removeFromAdditionMediaMap(
+      uniqueId,
+      currentCongregation.value,
+      selectedDateObject.value,
+    );
+  });
   mediaToDelete.value = '';
 }
 
@@ -3500,11 +3498,23 @@ const confirmDeleteSelectedMedia = () => {
 
 const doDeleteSelectedMedia = () => {
   deleteSelectedMediaConfirmPending.value = false;
-  deleteMediaItems(
-    deletableSelectedMediaItems.value,
-    currentCongregation.value,
-    selectedDateObject.value,
-  );
+  trackMediaListChange('delete', () => {
+    deleteMediaItems(
+      deletableSelectedMediaItems.value,
+      currentCongregation.value,
+      selectedDateObject.value,
+    );
+  });
+};
+
+const hideSelectedMedia = () => {
+  trackMediaListChange('hide', () => {
+    hideMediaItems(
+      props.selectedMediaItems ?? [],
+      currentCongregation.value,
+      selectedDateObject.value,
+    );
+  });
 };
 
 onMounted(async () => {

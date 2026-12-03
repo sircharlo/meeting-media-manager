@@ -314,10 +314,7 @@
     :title="t('delete-all-additional-media')"
     @cancel="mediaDeleteAllPending = false"
     @confirm="
-      clearAdditionalMediaForSelectedDate(
-        currentCongregation,
-        selectedDateObject,
-      );
+      deleteAllAdditionalMedia();
       mediaDeleteAllPending = false;
     "
   />
@@ -461,6 +458,7 @@ import {
   getJwMediaInfo,
   getPubMediaLinks,
 } from 'src/helpers/jw-media';
+import { trackMediaListChange } from 'src/helpers/media-undo';
 import { withPendingSectionImport } from 'src/helpers/pending-section-imports';
 import { getSpecialWeek } from 'src/helpers/special-weeks';
 import { convertImageIfNeeded } from 'src/utils/converters';
@@ -839,7 +837,8 @@ const mediaSortCanBeReset = computed<boolean>(() => {
   return false; // Array is sorted
 });
 
-const resetSort = () => {
+// Puts every item of the day back in its own section, in its original order.
+const resetDayOrder = () => {
   if (!selectedDateObject.value?.mediaSections) return;
 
   // First, move items back to their original sections based on originalSection
@@ -951,6 +950,19 @@ const resetSort = () => {
   });
 
   globalThis.dispatchEvent(new CustomEvent('reset-sort-order'));
+};
+
+const resetSort = () => {
+  trackMediaListChange('reset-order', resetDayOrder);
+};
+
+const deleteAllAdditionalMedia = () => {
+  trackMediaListChange('delete', () => {
+    clearAdditionalMediaForSelectedDate(
+      currentCongregation.value,
+      selectedDateObject.value,
+    );
+  });
 };
 
 const openCustomSectionEdit = () => {

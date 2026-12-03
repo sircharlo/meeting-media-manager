@@ -246,6 +246,7 @@ import { storeToRefs } from 'pinia';
 import { type QInput, useMeta, useQuasar } from 'quasar';
 import { useLocale } from 'src/composables/useLocale';
 import { useMediaSectionRepeat } from 'src/composables/useMediaSectionRepeat';
+import { useMediaUndoShortcut } from 'src/composables/useMediaUndoShortcut';
 import { useQuickStartTour } from 'src/composables/useQuickStartTour';
 import { SORTER } from 'src/constants/general';
 import { MEDIA_STOP_FADE_DURATION_SECONDS } from 'src/constants/media';
@@ -282,6 +283,7 @@ import {
   getDisplayedMediaSections,
   getOrCreateMediaSection,
 } from 'src/helpers/media-sections';
+import { trackMediaListChange } from 'src/helpers/media-undo';
 import { toggleMediaWindowVisibility } from 'src/helpers/mediaPlayback';
 import { triggerMediaWindowAutoHide } from 'src/helpers/mediaWindowAutoHide';
 import {
@@ -553,6 +555,8 @@ const showFileImport = ref(false);
 // as this page stays mounted then.
 const { requestQuickStartTour, visible: showQuickStartGuide } =
   useQuickStartTour();
+// Ctrl+Z (Cmd+Z on a Mac): undo the last change to the media list.
+useMediaUndoShortcut();
 const showSectionPicker = ref(false);
 const showMediaPicker = ref(false);
 const selectedDocument = ref<DocumentItem | undefined>();
@@ -2193,11 +2197,13 @@ const pendingDeletableSelectedMediaItems = ref<string[]>([]);
 
 function confirmDeleteSelectedKeyboard() {
   deleteSelectedConfirmPending.value = false;
-  deleteMediaItems(
-    pendingDeletableSelectedMediaItems.value,
-    currentCongregation.value,
-    selectedDateObject.value,
-  );
+  trackMediaListChange('delete', () => {
+    deleteMediaItems(
+      pendingDeletableSelectedMediaItems.value,
+      currentCongregation.value,
+      selectedDateObject.value,
+    );
+  });
   // Clear selection after deletion
   selectedMediaItems.value = [];
 }
@@ -2206,11 +2212,13 @@ const hideSelectedConfirmPending = ref(false);
 
 function confirmHideSelected() {
   hideSelectedConfirmPending.value = false;
-  hideMediaItems(
-    selectedMediaItems.value,
-    currentCongregation.value,
-    selectedDateObject.value,
-  );
+  trackMediaListChange('hide', () => {
+    hideMediaItems(
+      selectedMediaItems.value,
+      currentCongregation.value,
+      selectedDateObject.value,
+    );
+  });
   // Clear selection after hiding
   selectedMediaItems.value = [];
 }

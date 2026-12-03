@@ -93,16 +93,12 @@
             "
             @move="(delta) => moveTopLevelItem(index, delta)"
             @update:child-hidden="
-              (hidden, childUniqueId) => {
-                const child = element.children?.find(
-                  (c) => c.uniqueId === childUniqueId,
-                );
-                if (child) child.hidden = !!hidden;
-              }
+              (hidden, childUniqueId) =>
+                setChildHidden(element, childUniqueId, hidden)
             "
-            @update:children-order="element.children = $event"
+            @update:children-order="setChildrenOrder(element, $event)"
             @update:expanded="expandedGroups[element.uniqueId] = $event"
-            @update:hidden="element.hidden = !!$event"
+            @update:hidden="setHidden(element, $event)"
           />
           <!-- Render media items -->
           <MediaItem
@@ -127,7 +123,7 @@
             @update:custom-duration="
               element.customDuration = JSON.parse($event) || undefined
             "
-            @update:hidden="element.hidden = !!$event"
+            @update:hidden="setHidden(element, $event)"
             @update:relink="Object.assign(element, $event)"
             @update:tag="element.tag = $event"
             @update:title="
@@ -163,6 +159,10 @@ import {
   getTextColor,
   saveWatchedMediaLayout,
 } from 'src/helpers/media-sections';
+import {
+  MEDIA_LIST_RESTORED_EVENT,
+  trackMediaListChange,
+} from 'src/helpers/media-undo';
 import { useCurrentStateStore } from 'stores/current-state';
 import { computed, nextTick, ref, watch } from 'vue';
 
@@ -300,6 +300,29 @@ function queueWatchedMediaPersistence() {
   });
 }
 
+function setChildHidden(
+  group: MediaItemType,
+  childUniqueId: string,
+  hidden: boolean | undefined,
+) {
+  const child = group.children?.find((c) => c.uniqueId === childUniqueId);
+  if (child) setHidden(child, hidden);
+}
+
+function setChildrenOrder(group: MediaItemType, children: MediaItemType[]) {
+  trackMediaListChange('move', () => {
+    group.children = children;
+  });
+}
+
+// Hiding (from the item's or the group's menu) can be undone, when undo is
+// turned on; showing again is what undoing it does.
+function setHidden(item: MediaItemType, hidden: boolean | undefined) {
+  trackMediaListChange('hide', () => {
+    item.hidden = !!hidden;
+  });
+}
+
 function updateStoreMediaOrder(items: MediaItemType[]) {
   if (!selectedDateObject.value || !props.mediaList.config) return;
 
@@ -307,12 +330,14 @@ function updateStoreMediaOrder(items: MediaItemType[]) {
     (section) => section.config.uniqueId === props.mediaList.config.uniqueId,
   );
 
-  if (
-    sectionIndex !== -1 &&
-    selectedDateObject.value.mediaSections[sectionIndex]
-  ) {
-    selectedDateObject.value.mediaSections[sectionIndex].items = items;
-  }
+  const section = selectedDateObject.value.mediaSections[sectionIndex];
+  if (!section) return;
+
+  // A drag between two sections updates each of them here, in the same
+  // update: they're recorded together, as one change to undo.
+  trackMediaListChange('move', () => {
+    section.items = items;
+  });
 }
 
 // Listen for sort order reset events
@@ -320,6 +345,14 @@ useEventListener(globalThis, 'reset-sort-order', () => {
   // Reset the sortable items to the original order from mediaList.items
   if (!sortableItems.value?.length || !props.mediaList.items?.length) return;
   sortableItems.value = props.mediaList.items;
+});
+
+// An undo put this section's items back in another order: sortableItems
+// keeps its own array, so take the store's again (a change of the number of
+// items remounts this list anyway, see MediaCalendarPage's key).
+useEventListener(globalThis, MEDIA_LIST_RESTORED_EVENT, () => {
+  const items = sectionData.value?.items;
+  if (items) sortableItems.value = items;
 });
 
 // Computed styles
