@@ -932,7 +932,7 @@ const handleVideoCanPlay = () => {
     return;
   }
 
-  if (mediaAction.value === 'play' && currentMediaElement) {
+  if (mediaAction.value === 'play' && currentMediaElement.value) {
     // Try to start playing if the action is 'play' but video isn't playing yet
     // Add a small delay to ensure the video is fully ready
     setTimeout(() => {
