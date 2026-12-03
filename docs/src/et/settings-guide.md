@@ -856,7 +856,7 @@ Kui pilt on suurendatud, saad seda liigutada pisipilti lohistades. Need seaded a
 
 <!-- **Setting**: `showImagePanButtons` -->
 
-Kui hiirekursor on suurendatud pildi pisipildi kohal, näita selle paremas ülanurgas noolenuppe, et liikuda pildis sirgjooneliselt: üles, alla, vasakule või paremale. Klõpsa noolel, et veidi liikuda, või hoia seda all, et liikumist jätkata. Pisipildi lohistamine töötab samuti edasi. The arrows also show over a zoomed-in image in the [Prepare view](/user-guide#prepare-media).
+Kui hiirekursor on suurendatud pildi pisipildi kohal, näita selle paremas ülanurgas noolenuppe, et liikuda pildis sirgjooneliselt: üles, alla, vasakule või paremale. Klõpsa noolel, et veidi liikuda, või hoia seda all, et liikumist jätkata. Pisipildi lohistamine töötab samuti edasi. Nooled on näha ka suurendatud pildi kohal [ettevalmistusvaates](/user-guide#prepare-media).
 
 **Vaikimisi**: `väljas`
 
@@ -864,7 +864,7 @@ Kui hiirekursor on suurendatud pildi pisipildi kohal, näita selle paremas ülan
 
 <!-- **Setting**: `enableImagePanAxisLock` -->
 
-Kui lohistad suurendatud pildi pisipilti, hoia all Shift-klahvi, et liigutada pilti ainult külgsuunas või ainult üles-alla, olenevalt sellest, kummas suunas oled seda lohistamise algusest peale rohkem lohistanud. Vabasta Shift-klahv, et pilti jälle vabalt liigutada. Shift + klõps valib endiselt meediaelementide vahemiku ja Shift + hiirerullik suumib endiselt. This works the same way when you drag an image in the [Prepare view](/user-guide#prepare-media).
+Kui lohistad suurendatud pildi pisipilti, hoia all Shift-klahvi, et liigutada pilti ainult külgsuunas või ainult üles-alla, olenevalt sellest, kummas suunas oled seda lohistamise algusest peale rohkem lohistanud. Vabasta Shift-klahv, et pilti jälle vabalt liigutada. Shift + klõps valib endiselt meediaelementide vahemiku ja Shift + hiirerullik suumib endiselt. Sama toimib ka siis, kui lohistad pilti [ettevalmistusvaates](/user-guide#prepare-media).
 
 **Vaikimisi**: `väljas`
 
