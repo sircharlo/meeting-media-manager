@@ -52,13 +52,13 @@ M³ автоматично впорядковує медіа за типом з�
 - **Розділи зібрання** — медіа згруповано за частинами зібрання («Публічна промова», «Скарби з Божого слова» тощо)
 - **Власні розділи** — якщо на певний день зібрання не заплановано, можна створити власні розділи для додаткових медіа
 - **Сортування вручну** — перетягуйте медіаелементи в потрібному порядку або за потреби скидайте порядок
-- **Undo** - Turn on **Undo changes to the media list** in the settings to undo hiding, deleting or moving media, with the **Undo** button M³ shows for a few seconds or with Ctrl+Z (Cmd+Z on a Mac)
+- **Скасування змін** — увімкніть у налаштуваннях параметр **Скасування змін у списку медіа**, щоб скасовувати приховування, видалення чи переміщення медіа кнопкою **Скасувати**, яку M³ показує кілька секунд, або комбінацією Ctrl+Z (Cmd+Z на Mac)
 - **Повторне відтворення** — зациклюйте окремий медіаелемент або повторюйте всі елементи розділу, доки відтворення не буде зупинено вручну
 - **Нотатки для оператора** — якщо в налаштуваннях увімкнено параметр **Нотатки до медіафайлів**, до медіафайлу можна додати через його меню коротку нотатку, наприклад слово, яке скаже промовець, коли настане час показати цей медіафайл. Нотатка показується під назвою медіафайлу й лише в M³: слухачі її ніколи не бачать
 
 ### Приховані та відсутні медіа {#hidden-and-missing-media}
 
-Медіа можна приховати зі списку медіа зібрання, не видаляючи автоматично завантажених файлів. If media is hidden by mistake, use **Show hidden media** for the selected day, or undo it right away if **Undo changes to the media list** is turned on.
+Медіа можна приховати зі списку медіа зібрання, не видаляючи автоматично завантажених файлів. Якщо медіа приховано помилково, скористайтеся пунктом **Показати приховані медіа** для вибраного дня або одразу скасуйте приховування, якщо ввімкнено параметр **Скасування змін у списку медіа**.
 
 Якщо M³ повідомляє про відсутні медіа, спершу перевірте, чи не має цей елемент з’явитися ближче до дати зібрання. Також відсутній елемент можна додати вручну через меню **Додати медіа** або перетягнувши його в список медіа.
 
@@ -85,7 +85,7 @@ M³ автоматично впорядковує медіа за типом з�
 
 <!-- - **Fullscreen** - Toggle fullscreen mode -->
 
-- **Zoom/Pan** - Hold Ctrl or Shift and use the mouse wheel, or pinch on a touchpad, to zoom, then drag to pan (for images; see [Zoom and Pan](#zoom-pan) for moving in a straight line)
+- **Масштабування/панорамування** — щоб змінити масштаб, утримуйте Ctrl або Shift і прокручуйте коліщатко миші або зводьте чи розводьте пальці на сенсорній панелі, а потім перетягуйте, щоб панорамувати (для зображень; про переміщення по прямій див. [Масштабування й панорамування](#zoom-pan))
 - **Попередній перегляд наживо** — якщо цю функцію ввімкнено, у головному вікні програми показується попередній перегляд вікна медіа, яке бачать присутні
 - **Швидкість відтворення** — якщо цю функцію ввімкнено в налаштуваннях, швидкість аудіо й відео можна змінювати в контекстному меню медіаелемента
 
@@ -93,25 +93,44 @@ M³ автоматично впорядковує медіа за типом з�
 
 #### Власний час відтворення {#custom-timing}
 
-Задайте власний час початку й закінчення медіа:
+Set custom start and end times for videos and audio files, so only part of them plays on screen. This happens in the Prepare view (see [Prepare Media Before Showing It](#prepare-media)):
 
-<!-- 1. Right-click on a media item
-2. Select "Edit Timing" -->
+1. Click the duration on the top left of the item's thumbnail, or choose **Prepare** in its menu
+2. Set the start and end: drag the handles of the green bar, type the times, or go to the right frame and click **Start here** or **End here**
+3. Close the view. Changes apply as you make them: **Undo changes** puts back what the item had when the view opened, and **Reset** plays the whole file again
 
-1. Натисніть на тривалість відео у верхньому лівому куті його мініатюри
-2. Задайте час початку й закінчення
-3. Збережіть зміни
+The duration on the thumbnail then shows the start and end times.
 
 #### Масштабування й панорамування {#zoom-pan}
 
-Для зображень і відео:
+For images:
 
 - **Збільшення/зменшення** — утримуйте Ctrl або Shift і прокручуйте коліщатко миші, зводьте чи розводьте пальці на сенсорній панелі або скористайтеся кнопками масштабування на мініатюрі
 - **Панорамування** — після збільшення натисніть на мініатюру й перетягуйте її, щоб переміщати зображення (щоб змінити порядок елемента, перетягуйте решту рядка)
-- **Move in a Straight Line** - To move a zoomed-in image exactly sideways or up and down, turn on one or both of these settings, under Interface & Shortcuts:
-  - [**Hold Shift to move zoomed-in images in a straight line**](/settings-guide#enable-image-pan-axis-lock): hold Shift while you drag the thumbnail, and the image only moves the way you're dragging it the most
-  - [**Show arrows on zoomed-in images**](/settings-guide#show-image-pan-buttons): arrows show at the top right of the thumbnail when you point at it. Click one to move a little in that direction, or hold it down to keep moving
+- **Переміщення по прямій** — щоб переміщувати збільшене зображення точно по горизонталі чи по вертикалі, увімкніть одне або обидва ці налаштування в розділі «Інтерфейс і комбінації клавіш»:
+  - [**Переміщувати збільшені зображення по прямій, утримуючи Shift**](/settings-guide#enable-image-pan-axis-lock): утримуйте Shift, перетягуючи мініатюру, і зображення рухатиметься лише в тому напрямку, у якому ви перетягуєте його найбільше
+  - [**Показувати стрілки на збільшених зображеннях**](/settings-guide#show-image-pan-buttons): стрілки з’являються в правому верхньому куті мініатюри, коли ви наводите на неї вказівник. Натисніть одну з них, щоб трохи зсунутися в цьому напрямку, або утримуйте її, щоб рухатися безперервно
 - **Скидання масштабу** — натисніть, щоб повернути початковий масштаб
+
+#### Prepare Media Before Showing It {#prepare-media}
+
+A video, audio file or image can be made ready in the main window before anyone sees it. Choose **Prepare** in its menu (its **…** button, or a right-click on it), or click the duration on its thumbnail. The view that opens is marked **Not live** with a dashed green frame: nothing in it reaches the media display, and videos play there without sound.
+
+For videos and audio files:
+
+- **Time bar** - Drag it to find a moment in the media
+- **Previous/Next Frame** - Go back or forward one frame at a time with the arrow buttons, or the **←** and **→** keys (hold **Shift** to move one second). Audio files move a little at a time instead
+- **Green bar** - The part that plays on screen. Drag its handles to move the start or the end, and the media shows where they are. A handle that has the focus moves one frame with **←** and **→** (one second with **Shift**)
+- **Start here / End here** - Make the current position where the media starts or stops on screen
+- **Start / End fields** - Type an exact time, such as `1:05.5` (or `65.5` seconds), then press **Enter**. A start after the end plays to the end of the file, and an end before the start plays from the beginning. A time the media can't have is put back
+- **Length** - How long the media plays on screen. **Reset** plays the whole file again
+- **Frame Rate** - Until a video has been played in this view for a moment, M³ assumes it has 24 frames per second. Play it briefly, and the frame buttons step exactly one of its own frames at a time
+
+Changes apply as you make them, and the duration on the thumbnail follows. **Undo changes** puts back the start, end, zoom and pan the item had when the view opened. If a file is missing, its start and end can still be set, by typing them or with the green bar.
+
+For images, zoom with the mouse wheel, a touchpad pinch or the zoom buttons, and drag the image to move it. The image's thumbnail follows, and so does the media display once the image is shown. With the settings to move zoomed-in images in a straight line turned on (see [Zoom and Pan](#zoom-pan)), the arrows show at the top right of the zoomed-in image here too, and holding Shift while dragging keeps it moving sideways or up and down.
+
+**Show on screen** closes the view and shows the item, just as its play button does. It isn't available while a video or audio file is playing: stop it first. The item that is currently on screen can't be prepared, since its changes would show right away.
 
 #### Комбінації клавіш {#user-guide-keyboard-shortcuts}
 

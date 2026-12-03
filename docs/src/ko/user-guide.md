@@ -52,13 +52,13 @@ M³는 집회 유형과 섹션에 따라 미디어를 자동으로 정리합니�
 - **집회 섹션** - 미디어가 집회 프로그램별로 묶입니다(공개 강연, 성경에 담긴 보물 등).
 - **사용자 지정 섹션** - 해당 날짜에 예정된 집회가 없으면 추가 미디어를 위한 사용자 지정 섹션을 만들 수 있습니다.
 - **수동 정렬** - 미디어 항목을 원하는 순서로 끌어다 놓거나, 필요할 때 순서를 초기화합니다.
-- **Undo** - Turn on **Undo changes to the media list** in the settings to undo hiding, deleting or moving media, with the **Undo** button M³ shows for a few seconds or with Ctrl+Z (Cmd+Z on a Mac)
+- **실행 취소** - 설정에서 **미디어 목록 변경 사항 실행 취소**를 켜면 M³가 몇 초 동안 표시하는 **실행 취소** 버튼이나 Ctrl+Z(Mac에서는 Cmd+Z)로 미디어를 숨기거나 삭제하거나 이동한 것을 실행 취소할 수 있습니다.
 - **반복 재생** - 직접 재생을 중지할 때까지 미디어 항목 하나를 반복하거나 섹션의 모든 항목을 반복 재생합니다.
 - **운영자용 메모** - 설정에서 **미디어 항목 메모**를 켜면 항목 메뉴에서 미디어 항목에 짧은 메모를 추가할 수 있습니다. 예를 들어 연사가 어떤 단어를 말할 때 그 항목을 표시해야 하는지 적어 둘 수 있습니다. 메모는 M³에서만 항목 이름 아래에 표시되며, 청중에게는 보이지 않습니다.
 
 ### 숨긴 미디어 및 누락된 미디어 {#hidden-and-missing-media}
 
-자동으로 다운로드된 파일을 삭제하지 않고도 미디어를 집회 목록에서 숨길 수 있습니다. If media is hidden by mistake, use **Show hidden media** for the selected day, or undo it right away if **Undo changes to the media list** is turned on.
+자동으로 다운로드된 파일을 삭제하지 않고도 미디어를 집회 목록에서 숨길 수 있습니다. 실수로 미디어를 숨긴 경우 선택한 날짜에서 **숨긴 미디어 표시**를 사용하거나, **미디어 목록 변경 사항 실행 취소**가 켜져 있으면 바로 실행 취소하십시오.
 
 M³에 누락된 미디어가 있다고 표시되면 먼저 해당 항목이 집회 날짜가 가까워지면 제공될 예정인지 확인하십시오. **미디어 추가** 메뉴를 사용하거나 미디어 목록으로 끌어다 놓아 누락된 항목을 직접 추가할 수도 있습니다.
 
@@ -85,7 +85,7 @@ M³에 누락된 미디어가 있다고 표시되면 먼저 해당 항목이 집
 
 <!-- - **Fullscreen** - Toggle fullscreen mode -->
 
-- **Zoom/Pan** - Hold Ctrl or Shift and use the mouse wheel, or pinch on a touchpad, to zoom, then drag to pan (for images; see [Zoom and Pan](#zoom-pan) for moving in a straight line)
+- **확대/이동** - Ctrl 또는 Shift 키를 누른 채 마우스 휠을 사용하거나 터치패드에서 두 손가락을 오므리거나 벌려 확대/축소한 다음, 드래그하여 화면을 이동합니다(이미지의 경우, 직선으로 이동하는 방법은 [확대/축소 및 이동](#zoom-pan) 참조).
 - **실시간 미리 보기** - 활성화하면 청중에게 보이는 미디어 창의 미리 보기를 메인 창에 표시합니다.
 - **재생 속도** - 설정에서 활성화하면 미디어 항목의 컨텍스트 메뉴에서 오디오와 동영상의 재생 속도를 조정할 수 있습니다.
 
@@ -93,25 +93,44 @@ M³에 누락된 미디어가 있다고 표시되면 먼저 해당 항목이 집
 
 #### 재생 구간 지정 {#custom-timing}
 
-미디어의 시작 시간과 종료 시간을 직접 지정할 수 있습니다.
+Set custom start and end times for videos and audio files, so only part of them plays on screen. This happens in the Prepare view (see [Prepare Media Before Showing It](#prepare-media)):
 
-<!-- 1. Right-click on a media item
-2. Select "Edit Timing" -->
+1. Click the duration on the top left of the item's thumbnail, or choose **Prepare** in its menu
+2. Set the start and end: drag the handles of the green bar, type the times, or go to the right frame and click **Start here** or **End here**
+3. Close the view. Changes apply as you make them: **Undo changes** puts back what the item had when the view opened, and **Reset** plays the whole file again
 
-1. 동영상 썸네일 왼쪽 위에 표시된 재생 시간을 클릭합니다.
-2. 시작 시간과 종료 시간을 설정합니다.
-3. 변경 사항을 저장합니다.
+The duration on the thumbnail then shows the start and end times.
 
 #### 확대/축소 및 이동 {#zoom-pan}
 
-이미지 및 동영상의 경우:
+For images:
 
 - **확대/축소** - Ctrl 또는 Shift 키를 누른 채 마우스 휠을 사용하거나, 터치패드에서 두 손가락을 오므리거나 벌리거나, 썸네일의 확대/축소 컨트롤을 사용합니다.
 - **이동** - 확대한 상태에서 썸네일을 클릭하고 드래그하면 이미지를 이동할 수 있습니다(항목의 순서를 바꾸려면 행의 나머지 부분을 드래그합니다).
-- **Move in a Straight Line** - To move a zoomed-in image exactly sideways or up and down, turn on one or both of these settings, under Interface & Shortcuts:
-  - [**Hold Shift to move zoomed-in images in a straight line**](/settings-guide#enable-image-pan-axis-lock): hold Shift while you drag the thumbnail, and the image only moves the way you're dragging it the most
-  - [**Show arrows on zoomed-in images**](/settings-guide#show-image-pan-buttons): arrows show at the top right of the thumbnail when you point at it. Click one to move a little in that direction, or hold it down to keep moving
+- **직선으로 이동** - 확대한 이미지를 정확히 좌우 또는 상하로 이동하려면 설정의 인터페이스 및 단축키에서 다음 설정 중 하나 또는 둘 다를 켜십시오.
+  - [**Shift 키를 누른 채 확대한 이미지를 직선으로 이동**](/settings-guide#enable-image-pan-axis-lock): 썸네일을 드래그하는 동안 Shift 키를 누르고 있으면 가장 많이 드래그하는 방향으로만 이미지가 이동합니다.
+  - [**확대한 이미지에 화살표 표시**](/settings-guide#show-image-pan-buttons): 썸네일 위에 마우스를 올리면 오른쪽 위에 화살표가 표시됩니다. 화살표를 클릭하면 그 방향으로 조금 이동하고, 누르고 있으면 계속 이동합니다.
 - **확대/축소 초기화** - 클릭하면 원래 크기로 돌아갑니다.
+
+#### Prepare Media Before Showing It {#prepare-media}
+
+A video, audio file or image can be made ready in the main window before anyone sees it. Choose **Prepare** in its menu (its **…** button, or a right-click on it), or click the duration on its thumbnail. The view that opens is marked **Not live** with a dashed green frame: nothing in it reaches the media display, and videos play there without sound.
+
+For videos and audio files:
+
+- **Time bar** - Drag it to find a moment in the media
+- **Previous/Next Frame** - Go back or forward one frame at a time with the arrow buttons, or the **←** and **→** keys (hold **Shift** to move one second). Audio files move a little at a time instead
+- **Green bar** - The part that plays on screen. Drag its handles to move the start or the end, and the media shows where they are. A handle that has the focus moves one frame with **←** and **→** (one second with **Shift**)
+- **Start here / End here** - Make the current position where the media starts or stops on screen
+- **Start / End fields** - Type an exact time, such as `1:05.5` (or `65.5` seconds), then press **Enter**. A start after the end plays to the end of the file, and an end before the start plays from the beginning. A time the media can't have is put back
+- **Length** - How long the media plays on screen. **Reset** plays the whole file again
+- **Frame Rate** - Until a video has been played in this view for a moment, M³ assumes it has 24 frames per second. Play it briefly, and the frame buttons step exactly one of its own frames at a time
+
+Changes apply as you make them, and the duration on the thumbnail follows. **Undo changes** puts back the start, end, zoom and pan the item had when the view opened. If a file is missing, its start and end can still be set, by typing them or with the green bar.
+
+For images, zoom with the mouse wheel, a touchpad pinch or the zoom buttons, and drag the image to move it. The image's thumbnail follows, and so does the media display once the image is shown. With the settings to move zoomed-in images in a straight line turned on (see [Zoom and Pan](#zoom-pan)), the arrows show at the top right of the zoomed-in image here too, and holding Shift while dragging keeps it moving sideways or up and down.
+
+**Show on screen** closes the view and shows the item, just as its play button does. It isn't available while a video or audio file is playing: stop it first. The item that is currently on screen can't be prepared, since its changes would show right away.
 
 #### 키보드 단축키 {#user-guide-keyboard-shortcuts}
 

@@ -848,37 +848,37 @@ OBS 녹화 컨트롤이 활성화되어 있으면 이 옵션은 표시되지 않
 
 **기본값**: `false`
 
-### Zoomed-In Images {#image-zoom-pan}
+### 확대한 이미지 {#image-zoom-pan}
 
-Once an image is zoomed in, dragging its thumbnail moves the image around. These settings help move it exactly sideways or up and down, which is easy to miss by dragging, especially when it's zoomed in a lot. See [Zoom and Pan](/user-guide#zoom-pan).
+이미지를 확대한 상태에서 썸네일을 드래그하면 이미지를 이동할 수 있습니다. 이 설정을 사용하면 이미지를 정확히 좌우 또는 상하로 이동할 수 있습니다. 드래그만으로는 정확히 맞추기 어려우며, 많이 확대했을 때는 더욱 그렇습니다. [확대/축소 및 이동](/user-guide#zoom-pan)을 참조하십시오.
 
-#### Show Arrows on Zoomed-In Images {#show-image-pan-buttons}
+#### 확대한 이미지에 화살표 표시 {#show-image-pan-buttons}
 
 <!-- **Setting**: `showImagePanButtons` -->
 
-Show arrow buttons at the top right of a zoomed-in image's thumbnail, while you point at it, to move around in the image in a straight line: up, down, left or right. Click an arrow to move a little, or hold it down to keep moving. Dragging the thumbnail still works too.
+확대한 이미지의 썸네일 위에 마우스를 올리면 오른쪽 위에 화살표 버튼을 표시하여 이미지 안에서 위, 아래, 왼쪽, 오른쪽으로 직선으로 이동할 수 있게 합니다. 화살표를 클릭하면 조금씩 이동하고, 누르고 있으면 계속 이동합니다. 썸네일을 드래그하여 이동할 수도 있습니다. The arrows also show over a zoomed-in image in the [Prepare view](/user-guide#prepare-media).
 
 **기본값**: `false`
 
-#### Hold Shift to Move Zoomed-In Images in a Straight Line {#enable-image-pan-axis-lock}
+#### Shift 키를 누른 채 확대한 이미지를 직선으로 이동 {#enable-image-pan-axis-lock}
 
 <!-- **Setting**: `enableImagePanAxisLock` -->
 
-While you drag the thumbnail of a zoomed-in image, hold Shift to move the image only sideways or only up and down, whichever way you're dragging it the most since you started dragging. Let go of Shift to move it freely again. Shift + click still selects a range of media items, and Shift + mouse wheel still zooms.
+확대한 이미지의 썸네일을 드래그하는 동안 Shift 키를 누르고 있으면, 드래그를 시작한 후 가장 많이 드래그한 방향에 따라 이미지가 좌우로만 또는 상하로만 이동합니다. Shift 키를 놓으면 다시 자유롭게 이동할 수 있습니다. Shift + 클릭으로 여러 미디어 항목을 범위로 선택하는 기능과 Shift + 마우스 휠로 확대/축소하는 기능은 그대로 작동합니다. This works the same way when you drag an image in the [Prepare view](/user-guide#prepare-media).
 
 **기본값**: `false`
 
-### Undo {#undo}
+### 실행 취소 {#undo}
 
-#### Undo Changes to the Media List {#enable-media-list-undo}
+#### 미디어 목록 변경 사항 실행 취소 {#enable-media-list-undo}
 
 <!-- **Setting**: `enableMediaListUndo` -->
 
-After you hide, delete or move media items, M³ shows a notification with an **Undo** button for a few seconds. Moving includes dragging items into a new order or to another section, **Move to section**, **Move up**/**Move down**, and **Reset order**.
+미디어 항목을 숨기거나 삭제하거나 이동하면 M³가 몇 초 동안 **실행 취소** 버튼이 있는 알림을 표시합니다. 이동에는 항목을 드래그하여 순서를 바꾸거나 다른 섹션으로 옮기는 것과 **섹션으로 이동**, **위로 이동**/**아래로 이동**, **순서 초기화**가 포함됩니다.
 
-You can also press Ctrl+Z (Cmd+Z on a Mac) in the media list to undo your recent changes one at a time, up to the last 20. Changes can be undone until you go to another day or switch profiles. In a text field, Ctrl+Z still undoes your typing, as usual. If you assigned Ctrl+Z to one of M³'s [keyboard shortcuts](#settings-guide-keyboard-shortcuts), that shortcut comes first: use the **Undo** button instead.
+미디어 목록에서 Ctrl+Z(Mac에서는 Cmd+Z)를 눌러 최근 변경 사항을 최대 20개까지 하나씩 실행 취소할 수도 있습니다. 다른 날짜로 이동하거나 프로필을 전환하기 전까지 변경 사항을 실행 취소할 수 있습니다. 텍스트 필드에서는 평소처럼 Ctrl+Z로 입력한 내용을 실행 취소합니다. Ctrl+Z를 M³의 [키보드 단축키](#settings-guide-keyboard-shortcuts) 중 하나에 지정했다면 그 단축키가 우선 적용되므로 **실행 취소** 버튼을 사용하십시오.
 
-If the media list changed in the meantime, for example because a meeting's media was updated and an item it would bring back is gone, M³ says that the change can't be undone anymore and leaves the list as it is.
+그 사이에 미디어 목록이 바뀐 경우(예: 집회 미디어가 업데이트되어 되돌릴 항목이 없어진 경우) M³는 변경 사항을 더 이상 실행 취소할 수 없다고 알리고 목록을 그대로 둡니다.
 
 **기본값**: `false`
 

@@ -848,37 +848,37 @@ Bármelyik médiaelemhez rövid jegyzetet adhat a menüjében található **Jegy
 
 **Alapértelmezett**: `false`
 
-### Zoomed-In Images {#image-zoom-pan}
+### Nagyított képek {#image-zoom-pan}
 
-Once an image is zoomed in, dragging its thumbnail moves the image around. These settings help move it exactly sideways or up and down, which is easy to miss by dragging, especially when it's zoomed in a lot. See [Zoom and Pan](/user-guide#zoom-pan).
+Ha egy kép nagyítva van, a miniatűrje húzásával mozgathatja a képet. Ezek a beállítások segítenek pontosan oldalirányban vagy pontosan fel-le mozgatni, ami kézi húzással nehezen sikerül pontosan, főleg erős nagyításnál. Lásd: [Nagyítás és mozgatás](/user-guide#zoom-pan).
 
-#### Show Arrows on Zoomed-In Images {#show-image-pan-buttons}
+#### Nyilak megjelenítése a nagyított képeken {#show-image-pan-buttons}
 
 <!-- **Setting**: `showImagePanButtons` -->
 
-Show arrow buttons at the top right of a zoomed-in image's thumbnail, while you point at it, to move around in the image in a straight line: up, down, left or right. Click an arrow to move a little, or hold it down to keep moving. Dragging the thumbnail still works too.
+Nyílgombok megjelenítése a nagyított kép miniatűrjének jobb felső sarkában, amíg az egérmutató rajta van, hogy egyenes vonalban mozgathassa a képet: fel, le, balra vagy jobbra. Kattintson egy nyílra egy kis elmozduláshoz, vagy tartsa lenyomva a folyamatos mozgatáshoz. A miniatűr húzása továbbra is működik. The arrows also show over a zoomed-in image in the [Prepare view](/user-guide#prepare-media).
 
 **Alapértelmezett**: `false`
 
-#### Hold Shift to Move Zoomed-In Images in a Straight Line {#enable-image-pan-axis-lock}
+#### Nagyított képek egyenes vonalú mozgatása a Shift lenyomva tartásával {#enable-image-pan-axis-lock}
 
 <!-- **Setting**: `enableImagePanAxisLock` -->
 
-While you drag the thumbnail of a zoomed-in image, hold Shift to move the image only sideways or only up and down, whichever way you're dragging it the most since you started dragging. Let go of Shift to move it freely again. Shift + click still selects a range of media items, and Shift + mouse wheel still zooms.
+Ha egy nagyított kép miniatűrjének húzása közben lenyomva tartja a Shift billentyűt, a kép csak oldalirányban vagy csak fel-le mozog, attól függően, hogy a húzás kezdete óta melyik irányba húzta leginkább. Ha felengedi a Shift billentyűt, a kép ismét szabadon mozgatható. A Shift + kattintás továbbra is médiaelemek egy tartományát jelöli ki, a Shift + egérgörgő pedig továbbra is a nagyításra szolgál. This works the same way when you drag an image in the [Prepare view](/user-guide#prepare-media).
 
 **Alapértelmezett**: `false`
 
-### Undo {#undo}
+### Visszavonás {#undo}
 
-#### Undo Changes to the Media List {#enable-media-list-undo}
+#### Médialista módosításainak visszavonása {#enable-media-list-undo}
 
 <!-- **Setting**: `enableMediaListUndo` -->
 
-After you hide, delete or move media items, M³ shows a notification with an **Undo** button for a few seconds. Moving includes dragging items into a new order or to another section, **Move to section**, **Move up**/**Move down**, and **Reset order**.
+Médiaelemek elrejtése, törlése vagy áthelyezése után az M³ néhány másodpercig egy értesítést jelenít meg a **Visszavonás** gombbal. Áthelyezésnek számít az elemek új sorrendbe vagy másik szakaszba húzása, valamint az **Áthelyezés szakaszba**, a **Felfelé mozgat**/**Lefelé mozgat** és a **Sorrend visszaállítása** is.
 
-You can also press Ctrl+Z (Cmd+Z on a Mac) in the media list to undo your recent changes one at a time, up to the last 20. Changes can be undone until you go to another day or switch profiles. In a text field, Ctrl+Z still undoes your typing, as usual. If you assigned Ctrl+Z to one of M³'s [keyboard shortcuts](#settings-guide-keyboard-shortcuts), that shortcut comes first: use the **Undo** button instead.
+A médialistában a Ctrl+Z (Macen Cmd+Z) billentyűkombinációval is visszavonhatja a legutóbbi módosításait egyenként, legfeljebb az utolsó 20-at. A módosítások addig vonhatók vissza, amíg másik napra nem lép vagy profilt nem vált. Szövegmezőben a Ctrl+Z a szokásos módon a gépelést vonja vissza. Ha a Ctrl+Z-t hozzárendelte az M³ egyik [billentyűparancsához](#settings-guide-keyboard-shortcuts), az a billentyűparancs élvez elsőbbséget: használja helyette a **Visszavonás** gombot.
 
-If the media list changed in the meantime, for example because a meeting's media was updated and an item it would bring back is gone, M³ says that the change can't be undone anymore and leaves the list as it is.
+Ha a médialista időközben megváltozott, például mert frissült egy összejövetel médiája, és egy elem, amelyet a visszavonás visszahozna, már nincs meg, az M³ jelzi, hogy a módosítás már nem vonható vissza, és a listát változatlanul hagyja.
 
 **Alapértelmezett**: `false`
 

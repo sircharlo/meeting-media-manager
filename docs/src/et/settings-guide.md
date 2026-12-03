@@ -848,37 +848,37 @@ Lisa mis tahes meediaelemendile lühike märge, valides selle menüüst **Lisa m
 
 **Vaikimisi**: `väljas`
 
-### Zoomed-In Images {#image-zoom-pan}
+### Suurendatud pildid {#image-zoom-pan}
 
-Once an image is zoomed in, dragging its thumbnail moves the image around. These settings help move it exactly sideways or up and down, which is easy to miss by dragging, especially when it's zoomed in a lot. See [Zoom and Pan](/user-guide#zoom-pan).
+Kui pilt on suurendatud, saad seda liigutada pisipilti lohistades. Need seaded aitavad pilti liigutada täpselt külgsuunas või üles-alla, mida on lohistades raske täpselt tabada, eriti kui pilt on palju suurendatud. Vt [Suurenda ja liiguta](/user-guide#zoom-pan).
 
-#### Show Arrows on Zoomed-In Images {#show-image-pan-buttons}
+#### Näita suurendatud piltidel nooli {#show-image-pan-buttons}
 
 <!-- **Setting**: `showImagePanButtons` -->
 
-Show arrow buttons at the top right of a zoomed-in image's thumbnail, while you point at it, to move around in the image in a straight line: up, down, left or right. Click an arrow to move a little, or hold it down to keep moving. Dragging the thumbnail still works too.
+Kui hiirekursor on suurendatud pildi pisipildi kohal, näita selle paremas ülanurgas noolenuppe, et liikuda pildis sirgjooneliselt: üles, alla, vasakule või paremale. Klõpsa noolel, et veidi liikuda, või hoia seda all, et liikumist jätkata. Pisipildi lohistamine töötab samuti edasi. The arrows also show over a zoomed-in image in the [Prepare view](/user-guide#prepare-media).
 
 **Vaikimisi**: `väljas`
 
-#### Hold Shift to Move Zoomed-In Images in a Straight Line {#enable-image-pan-axis-lock}
+#### Hoia all Shift-klahvi, et liigutada suurendatud pilte sirgjooneliselt {#enable-image-pan-axis-lock}
 
 <!-- **Setting**: `enableImagePanAxisLock` -->
 
-While you drag the thumbnail of a zoomed-in image, hold Shift to move the image only sideways or only up and down, whichever way you're dragging it the most since you started dragging. Let go of Shift to move it freely again. Shift + click still selects a range of media items, and Shift + mouse wheel still zooms.
+Kui lohistad suurendatud pildi pisipilti, hoia all Shift-klahvi, et liigutada pilti ainult külgsuunas või ainult üles-alla, olenevalt sellest, kummas suunas oled seda lohistamise algusest peale rohkem lohistanud. Vabasta Shift-klahv, et pilti jälle vabalt liigutada. Shift + klõps valib endiselt meediaelementide vahemiku ja Shift + hiirerullik suumib endiselt. This works the same way when you drag an image in the [Prepare view](/user-guide#prepare-media).
 
 **Vaikimisi**: `väljas`
 
-### Undo {#undo}
+### Tagasivõtmine {#undo}
 
-#### Undo Changes to the Media List {#enable-media-list-undo}
+#### Meedialoendi muudatuste tagasivõtmine {#enable-media-list-undo}
 
 <!-- **Setting**: `enableMediaListUndo` -->
 
-After you hide, delete or move media items, M³ shows a notification with an **Undo** button for a few seconds. Moving includes dragging items into a new order or to another section, **Move to section**, **Move up**/**Move down**, and **Reset order**.
+Kui peidad, kustutad või liigutad meediaelemente, näitab M³ mõne sekundi jooksul teadet nupuga **Võta tagasi**. Liigutamine hõlmab elementide lohistamist uude järjekorda või teise jaotisesse ning valikuid **Liiguta jaotisesse**, **Liiguta üles**/**Liiguta alla** ja **Lähtesta järjestus**.
 
-You can also press Ctrl+Z (Cmd+Z on a Mac) in the media list to undo your recent changes one at a time, up to the last 20. Changes can be undone until you go to another day or switch profiles. In a text field, Ctrl+Z still undoes your typing, as usual. If you assigned Ctrl+Z to one of M³'s [keyboard shortcuts](#settings-guide-keyboard-shortcuts), that shortcut comes first: use the **Undo** button instead.
+Samuti saad meedialoendis vajutada Ctrl+Z (Macis Cmd+Z), et võtta viimased muudatused ükshaaval tagasi, kõige rohkem 20 viimast. Muudatusi saab tagasi võtta seni, kuni lähed teisele päevale või vahetad profiili. Tekstiväljas võtab Ctrl+Z nagu tavaliselt tagasi sinu sisestatud teksti. Kui oled määranud Ctrl+Z mõnele M³ [kiirklahvile](#settings-guide-keyboard-shortcuts), on see kiirklahv eelisjärjekorras: kasuta selle asemel nuppu **Võta tagasi**.
 
-If the media list changed in the meantime, for example because a meeting's media was updated and an item it would bring back is gone, M³ says that the change can't be undone anymore and leaves the list as it is.
+Kui meedialoend on vahepeal muutunud, näiteks kuna koosoleku meediat uuendati ja element, mida tagasivõtmine taastaks, on kadunud, teatab M³, et muudatust ei saa enam tagasi võtta, ja jätab loendi nii, nagu see on.
 
 **Vaikimisi**: `väljas`
 

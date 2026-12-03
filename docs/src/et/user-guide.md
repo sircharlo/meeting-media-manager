@@ -52,13 +52,13 @@ M³ korraldab meedia automaatselt koosoleku tüübi ja sektsiooni järgi:
 - **Koosoleku osad** – Meedia on rühmitatud koosoleku osade järgi (avalik kõne, Aarded Jumala sõnast jne)
 - **Kohandatud osad** – võid luua kohandatud osad täiendavate meediafailide jaoks, kui sellel konkreetsel päeval ei ole ühtegi koosolekut plaanis
 - **Käsitsi sorteerimine** – lohista meediaelemendid soovitud järjekorda või taasta vajaduse korral algne järjekord
-- **Undo** - Turn on **Undo changes to the media list** in the settings to undo hiding, deleting or moving media, with the **Undo** button M³ shows for a few seconds or with Ctrl+Z (Cmd+Z on a Mac)
+- **Tagasivõtmine** – Lülita seadetes sisse **Meedialoendi muudatuste tagasivõtmine**, et võtta meedia peitmine, kustutamine või liigutamine tagasi nupuga **Võta tagasi**, mida M³ näitab mõne sekundi jooksul, või klahvidega Ctrl+Z (Macis Cmd+Z)
 - **Kordus** – ühe meediaelemendi kordamine või jaotises olevate elementide kordamine, kuni taasesitus käsitsi peatatakse
 - **Märkmed operaatorile** – Kui seadetes on **Meediaelementide märkmed** sisse lülitatud, lisa meediaelemendile selle menüüst lühike märge, näiteks sõna, mille kõneleja ütleb, kui on aeg seda näidata. Märge on näha elemendi nime all ainult M³-s: kuulajad ei näe seda kunagi
 
 ### Peidetud ja puuduvad meediaelemendid {#hidden-and-missing-media}
 
-Meediafailid saab koosolekute nimekirjast peita, ilma et automaatselt alla laaditud faile kustutataks. If media is hidden by mistake, use **Show hidden media** for the selected day, or undo it right away if **Undo changes to the media list** is turned on.
+Meediafailid saab koosolekute nimekirjast peita, ilma et automaatselt alla laaditud faile kustutataks. Kui meedia on kogemata peidetud, kasuta valitud päeva puhul funktsiooni **Näita peidetud meediafaile** või võta peitmine kohe tagasi, kui **Meedialoendi muudatuste tagasivõtmine** on sisse lülitatud.
 
 Kui M³ teatab puuduvatest materjalidest, kontrollige esmalt, kas need peaksid saadaval olema lähemalt koosoleku kuupäevale. Võid puuduva elemendi lisada ka käsitsi menüüvaliku **Lisa meedia** kaudu või lohistades selle meedianimekirja.
 
@@ -85,7 +85,7 @@ Meediamängija pakub põhjalikke juhtnuppe:
 
 <!-- - **Fullscreen** - Toggle fullscreen mode -->
 
-- **Zoom/Pan** - Hold Ctrl or Shift and use the mouse wheel, or pinch on a touchpad, to zoom, then drag to pan (for images; see [Zoom and Pan](#zoom-pan) for moving in a straight line)
+- **Suumimine/nihutamine** - Suumimiseks hoia all Ctrl- või Shift-klahvi ja keera hiirerullikut või kasuta puuteplaadil näpistusžesti, seejärel lohista nihutamiseks (piltide puhul; sirgjooneliseks liigutamiseks vt [Suurenda ja liiguta](#zoom-pan))
 - **Reaalajas eelvaade** – Kui see on sisse lülitatud, kuvatakse peaaknas vaatajaskonna meediaakna eelvaade
 - **Taasesituskiirus** – Kui see on seadetes sisse lülitatud, saad meediaelemendi kontekstimenüüst reguleerida heli ja video taasesituskiirust
 
@@ -93,25 +93,44 @@ Meediamängija pakub põhjalikke juhtnuppe:
 
 #### Kasutaja määratud ajastus {#custom-timing}
 
-Määra meediale kohandatud algus- ja lõpuajad:
+Set custom start and end times for videos and audio files, so only part of them plays on screen. This happens in the Prepare view (see [Prepare Media Before Showing It](#prepare-media)):
 
-<!-- 1. Right-click on a media item
-2. Select "Edit Timing" -->
+1. Click the duration on the top left of the item's thumbnail, or choose **Prepare** in its menu
+2. Set the start and end: drag the handles of the green bar, type the times, or go to the right frame and click **Start here** or **End here**
+3. Close the view. Changes apply as you make them: **Undo changes** puts back what the item had when the view opened, and **Reset** plays the whole file again
 
-1. Klõpsa video kestusel, mis asub pisipildi vasakus ülanurgas
-2. Salvesta alguse ja lõpu ajad
-3. Salvesta muudatused
+The duration on the thumbnail then shows the start and end times.
 
 #### Suurenda ja liiguta {#zoom-pan}
 
-Piltide ja videote puhul:
+For images:
 
 - **Suurenda/vähenda** - Hoia all Ctrl- või Shift-klahvi ja keera hiirerullikut, kasuta puuteplaadil näpistusžesti või pisipildi suuminuppe
 - **Nihuta** - Kui pilt on suurendatud, klõpsa ja lohista pisipilti, et pilti liigutada (üksuse ümberjärjestamiseks lohista rea ülejäänud osa)
-- **Move in a Straight Line** - To move a zoomed-in image exactly sideways or up and down, turn on one or both of these settings, under Interface & Shortcuts:
-  - [**Hold Shift to move zoomed-in images in a straight line**](/settings-guide#enable-image-pan-axis-lock): hold Shift while you drag the thumbnail, and the image only moves the way you're dragging it the most
-  - [**Show arrows on zoomed-in images**](/settings-guide#show-image-pan-buttons): arrows show at the top right of the thumbnail when you point at it. Click one to move a little in that direction, or hold it down to keep moving
+- **Liiguta sirgjooneliselt** - Suurendatud pildi liigutamiseks täpselt külgsuunas või üles-alla lülita jaotises Kasutajaliides & otseteed sisse üks neist seadetest või mõlemad:
+  - [**Hoia all Shift-klahvi, et liigutada suurendatud pilte sirgjooneliselt**](/settings-guide#enable-image-pan-axis-lock): hoia pisipildi lohistamise ajal all Shift-klahvi ja pilt liigub ainult selles suunas, kuhu sa seda kõige rohkem lohistad
+  - [**Näita suurendatud piltidel nooli**](/settings-guide#show-image-pan-buttons): kui viid hiirekursori pisipildi kohale, ilmuvad selle paremasse ülanurka nooled. Klõpsa ühel neist, et selles suunas veidi liikuda, või hoia seda all, et liikumist jätkata
 - **Suurenduse lähtestamine** – Ühe klõpsuga algvaatele
+
+#### Prepare Media Before Showing It {#prepare-media}
+
+A video, audio file or image can be made ready in the main window before anyone sees it. Choose **Prepare** in its menu (its **…** button, or a right-click on it), or click the duration on its thumbnail. The view that opens is marked **Not live** with a dashed green frame: nothing in it reaches the media display, and videos play there without sound.
+
+For videos and audio files:
+
+- **Time bar** - Drag it to find a moment in the media
+- **Previous/Next Frame** - Go back or forward one frame at a time with the arrow buttons, or the **←** and **→** keys (hold **Shift** to move one second). Audio files move a little at a time instead
+- **Green bar** - The part that plays on screen. Drag its handles to move the start or the end, and the media shows where they are. A handle that has the focus moves one frame with **←** and **→** (one second with **Shift**)
+- **Start here / End here** - Make the current position where the media starts or stops on screen
+- **Start / End fields** - Type an exact time, such as `1:05.5` (or `65.5` seconds), then press **Enter**. A start after the end plays to the end of the file, and an end before the start plays from the beginning. A time the media can't have is put back
+- **Length** - How long the media plays on screen. **Reset** plays the whole file again
+- **Frame Rate** - Until a video has been played in this view for a moment, M³ assumes it has 24 frames per second. Play it briefly, and the frame buttons step exactly one of its own frames at a time
+
+Changes apply as you make them, and the duration on the thumbnail follows. **Undo changes** puts back the start, end, zoom and pan the item had when the view opened. If a file is missing, its start and end can still be set, by typing them or with the green bar.
+
+For images, zoom with the mouse wheel, a touchpad pinch or the zoom buttons, and drag the image to move it. The image's thumbnail follows, and so does the media display once the image is shown. With the settings to move zoomed-in images in a straight line turned on (see [Zoom and Pan](#zoom-pan)), the arrows show at the top right of the zoomed-in image here too, and holding Shift while dragging keeps it moving sideways or up and down.
+
+**Show on screen** closes the view and shows the item, just as its play button does. It isn't available while a video or audio file is playing: stop it first. The item that is currently on screen can't be prepared, since its changes would show right away.
 
 #### Kiirklahvid {#user-guide-keyboard-shortcuts}
 

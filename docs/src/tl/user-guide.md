@@ -52,13 +52,13 @@ Awtomatikong inaayos ng M³ ang media ayon sa klase ng pulong at seksiyon:
 - **Mga seksiyon ng pulong** - Nakagrupo ang media ayon sa mga bahagi ng pulong (Pahayag Pangmadla, Kayamanan Mula sa Salita ng Diyos, atbp.)
 - **Mga custom na seksiyon** - Puwede kang gumawa ng mga custom na seksiyon para sa karagdagang media kung walang nakaiskedyul na pulong sa araw na iyon
 - **Manu-manong pag-aayos** - I-drag ang mga media item sa pagkakasunod-sunod na kailangan mo, o i-reset ang pagkakasunod-sunod kapag kailangan
-- **Undo** - Turn on **Undo changes to the media list** in the settings to undo hiding, deleting or moving media, with the **Undo** button M³ shows for a few seconds or with Ctrl+Z (Cmd+Z on a Mac)
+- **Pag-undo** - I-on ang **I-undo ang mga pagbabago sa listahan ng media** sa mga setting para ma-undo ang pagtatago, pag-delete, o paglilipat ng media, gamit ang button na **I-undo** na ipinapakita ng M³ sa loob ng ilang segundo o gamit ang Ctrl+Z (Cmd+Z sa Mac)
 - **Paulit-ulit na playback** - I-loop ang isang media item o ulitin ang lahat ng item sa isang seksiyon hanggang sa manu-manong ihinto ang playback
 - **Mga note para sa operator** - Kapag naka-on ang **Mga note sa mga media item** sa Mga Setting, magdagdag ng maikling note sa isang media item mula sa menu nito, gaya ng salitang sasabihin ng tagapagsalita kapag oras nang ipakita ito. Lumalabas ang note sa ilalim ng pangalan ng item, sa M³ lang: hindi ito kailanman makikita ng mga tagapakinig
 
 ### Nakatago at Nawawalang Media {#hidden-and-missing-media}
 
-Puwedeng itago ang media sa listahan ng media ng pulong nang hindi dine-delete ang mga file na awtomatikong na-download. If media is hidden by mistake, use **Show hidden media** for the selected day, or undo it right away if **Undo changes to the media list** is turned on.
+Puwedeng itago ang media sa listahan ng media ng pulong nang hindi dine-delete ang mga file na awtomatikong na-download. Kung naitago ang media nang hindi sinasadya, gamitin ang **Ipakita ang nakatagong media** para sa napiling araw, o i-undo ito agad kung naka-on ang **I-undo ang mga pagbabago sa listahan ng media**.
 
 Kung sinasabi ng M³ na may nawawalang media, suriin muna kung inaasahang magiging available ang item habang papalapit ang petsa ng pulong. Puwede mo ring manu-manong idagdag ang nawawalang item gamit ang menu na **Magdagdag ng media** o sa pag-drag nito sa listahan ng media.
 
@@ -85,7 +85,7 @@ May kumpletong mga kontrol ang media player:
 
 <!-- - **Fullscreen** - Toggle fullscreen mode -->
 
-- **Zoom/Pan** - Hold Ctrl or Shift and use the mouse wheel, or pinch on a touchpad, to zoom, then drag to pan (for images; see [Zoom and Pan](#zoom-pan) for moving in a straight line)
+- **Zoom/pan** - Pindutin nang matagal ang Ctrl o Shift at gamitin ang mouse wheel, o mag-pinch sa touchpad, para mag-zoom, at saka mag-drag para mag-pan (para sa mga larawan; tingnan ang [Zoom at Pan](#zoom-pan) para maigalaw ito nang diretso)
 - **Live preview** - Kapag naka-enable, makikita sa pangunahing window ng app ang preview ng media window ng mga tagapakinig
 - **Bilis ng playback** - Kapag naka-enable sa mga setting, i-adjust ang bilis ng audio at video mula sa context menu ng media item
 
@@ -93,25 +93,44 @@ May kumpletong mga kontrol ang media player:
 
 #### Custom na Timing {#custom-timing}
 
-Mag-set ng custom na oras ng simula at katapusan para sa media:
+Set custom start and end times for videos and audio files, so only part of them plays on screen. This happens in the Prepare view (see [Prepare Media Before Showing It](#prepare-media)):
 
-<!-- 1. Right-click on a media item
-2. Select "Edit Timing" -->
+1. Click the duration on the top left of the item's thumbnail, or choose **Prepare** in its menu
+2. Set the start and end: drag the handles of the green bar, type the times, or go to the right frame and click **Start here** or **End here**
+3. Close the view. Changes apply as you make them: **Undo changes** puts back what the item had when the view opened, and **Reset** plays the whole file again
 
-1. I-click ang haba ng video sa kaliwang itaas ng thumbnail nito
-2. Itakda ang oras ng simula at katapusan
-3. I-save ang mga binago mo
+The duration on the thumbnail then shows the start and end times.
 
 #### Zoom at Pan {#zoom-pan}
 
-Para sa mga larawan at video:
+For images:
 
 - **I-zoom in/out** - Pindutin nang matagal ang Ctrl o Shift at gamitin ang mouse wheel, mag-pinch sa touchpad, o gamitin ang mga kontrol sa zoom sa thumbnail
 - **Pan** - Kapag naka-zoom in na, i-click at i-drag ang thumbnail para igalaw ang larawan (i-drag ang ibang bahagi ng row para baguhin ang puwesto ng item)
-- **Move in a Straight Line** - To move a zoomed-in image exactly sideways or up and down, turn on one or both of these settings, under Interface & Shortcuts:
-  - [**Hold Shift to move zoomed-in images in a straight line**](/settings-guide#enable-image-pan-axis-lock): hold Shift while you drag the thumbnail, and the image only moves the way you're dragging it the most
-  - [**Show arrows on zoomed-in images**](/settings-guide#show-image-pan-buttons): arrows show at the top right of the thumbnail when you point at it. Click one to move a little in that direction, or hold it down to keep moving
+- **Igalaw nang diretso** - Para maigalaw ang naka-zoom in na larawan nang eksaktong pakaliwa't pakanan o pataas at pababa, i-on ang isa o ang dalawa sa mga setting na ito, sa ilalim ng Interface at mga Shortcut:
+  - [**Pindutin nang matagal ang Shift para maigalaw nang diretso ang mga naka-zoom in na larawan**](/settings-guide#enable-image-pan-axis-lock): pindutin nang matagal ang Shift habang dina-drag mo ang thumbnail, at gagalaw lang ang larawan sa direksiyon kung saan mo ito mas dina-drag
+  - [**Ipakita ang mga arrow sa mga naka-zoom in na larawan**](/settings-guide#show-image-pan-buttons): lumalabas ang mga arrow sa kanang itaas ng thumbnail kapag itinapat mo rito ang mouse. I-click ang isa para gumalaw nang kaunti sa direksiyong iyon, o pindutin ito nang matagal para tuloy-tuloy na gumalaw
 - **I-reset ang zoom** - I-click para bumalik sa orihinal na zoom
+
+#### Prepare Media Before Showing It {#prepare-media}
+
+A video, audio file or image can be made ready in the main window before anyone sees it. Choose **Prepare** in its menu (its **…** button, or a right-click on it), or click the duration on its thumbnail. The view that opens is marked **Not live** with a dashed green frame: nothing in it reaches the media display, and videos play there without sound.
+
+For videos and audio files:
+
+- **Time bar** - Drag it to find a moment in the media
+- **Previous/Next Frame** - Go back or forward one frame at a time with the arrow buttons, or the **←** and **→** keys (hold **Shift** to move one second). Audio files move a little at a time instead
+- **Green bar** - The part that plays on screen. Drag its handles to move the start or the end, and the media shows where they are. A handle that has the focus moves one frame with **←** and **→** (one second with **Shift**)
+- **Start here / End here** - Make the current position where the media starts or stops on screen
+- **Start / End fields** - Type an exact time, such as `1:05.5` (or `65.5` seconds), then press **Enter**. A start after the end plays to the end of the file, and an end before the start plays from the beginning. A time the media can't have is put back
+- **Length** - How long the media plays on screen. **Reset** plays the whole file again
+- **Frame Rate** - Until a video has been played in this view for a moment, M³ assumes it has 24 frames per second. Play it briefly, and the frame buttons step exactly one of its own frames at a time
+
+Changes apply as you make them, and the duration on the thumbnail follows. **Undo changes** puts back the start, end, zoom and pan the item had when the view opened. If a file is missing, its start and end can still be set, by typing them or with the green bar.
+
+For images, zoom with the mouse wheel, a touchpad pinch or the zoom buttons, and drag the image to move it. The image's thumbnail follows, and so does the media display once the image is shown. With the settings to move zoomed-in images in a straight line turned on (see [Zoom and Pan](#zoom-pan)), the arrows show at the top right of the zoomed-in image here too, and holding Shift while dragging keeps it moving sideways or up and down.
+
+**Show on screen** closes the view and shows the item, just as its play button does. It isn't available while a video or audio file is playing: stop it first. The item that is currently on screen can't be prepared, since its changes would show right away.
 
 #### Mga Keyboard Shortcut {#user-guide-keyboard-shortcuts}
 

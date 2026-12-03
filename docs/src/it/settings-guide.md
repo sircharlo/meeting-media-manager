@@ -850,35 +850,35 @@ Aggiungi una breve nota a qualsiasi elemento multimediale con **Aggiungi una not
 
 ### Immagini Ingrandite {#image-zoom-pan}
 
-Una volta che un'immagine viene ingrandita, trascinando la sua miniatura sposta l'immagine in giro. Queste impostazioni aiutano a spostarlo esattamente lateralmente o su e giù, che è facile da perdere trascinando, soprattutto quando è ingrandito in un sacco. Vedi [Zoom e Pan](/user-guide#zoom-pan).
+Una volta ingrandita un'immagine, trascinandone la miniatura si sposta l'immagine. Queste impostazioni aiutano a spostarla esattamente in orizzontale o in verticale, cosa difficile da ottenere trascinando, soprattutto quando è molto ingrandita. Vedi [Zoom e Pan](/user-guide#zoom-pan).
 
-#### Mostra le frecce sulle immagini Zoomed-In {#show-image-pan-buttons}
+#### Mostra le frecce sulle immagini ingrandite {#show-image-pan-buttons}
 
 <!-- **Setting**: `showImagePanButtons` -->
 
-Mostra i pulsanti freccia in alto a destra della miniatura di un'immagine ingrandita mentre la punti, per muoversi nell'immagine in linea retta: in alto, in basso, a sinistra o a destra. Fare clic su una freccia per spostare un po 'o tenerla giù per continuare a muoversi. Trascinare la miniatura funziona ancora troppo.
+Mostra i pulsanti freccia in alto a destra della miniatura di un'immagine ingrandita mentre la punti, per muoversi nell'immagine in linea retta: in alto, in basso, a sinistra o a destra. Fai clic su una freccia per spostarti di poco, oppure tienila premuta per continuare a spostarti. Anche il trascinamento della miniatura continua a funzionare. The arrows also show over a zoomed-in image in the [Prepare view](/user-guide#prepare-media).
 
 **Predefinito**: `false`
 
-#### Tieni premuto Maiusc per spostare le immagini ingrandite in una linea dritta {#enable-image-pan-axis-lock}
+#### Tieni premuto Maiusc per spostare le immagini ingrandite in linea retta {#enable-image-pan-axis-lock}
 
 <!-- **Setting**: `enableImagePanAxisLock` -->
 
-Mentre si trascina la miniatura di un'immagine ingrandita, tenere premuto Maiusc per spostare l'immagine solo di lato o solo su e giù, qualunque sia il modo in cui lo stai trascinando più da quando hai iniziato a trascinare. Lasciate andare di Shift per spostarlo liberamente di nuovo. Maiusc + clic seleziona ancora una gamma di elementi multimediali, e Maiusc + rotellina del mouse rimpicciolisce.
+Mentre trascini la miniatura di un'immagine ingrandita, tieni premuto Maiusc per spostare l'immagine solo in orizzontale o solo in verticale, a seconda della direzione in cui l'hai trascinata di più da quando hai iniziato a trascinarla. Rilascia Maiusc per spostarla di nuovo liberamente. Maiusc + clic seleziona ancora un intervallo di elementi multimediali, e Maiusc + rotellina del mouse continua a regolare lo zoom. This works the same way when you drag an image in the [Prepare view](/user-guide#prepare-media).
 
 **Predefinito**: `false`
 
-### Ripristina {#undo}
+### Annullamento {#undo}
 
-#### Annulla le modifiche alla Media List {#enable-media-list-undo}
+#### Consenti di annullare le modifiche all'elenco dei media {#enable-media-list-undo}
 
 <!-- **Setting**: `enableMediaListUndo` -->
 
-Dopo aver nascosto, cancellato o spostato gli elementi multimediali, M3 mostra una notifica con un pulsante **Annulla** per alcuni secondi. Lo spostamento include il trascinamento degli elementi in un nuovo ordine o in un'altra sezione, **Sposta nella sezione**, **Sposta su**/**Sposta in giù**, e **Resetta l'ordine**.
+Dopo che hai nascosto, eliminato o spostato elementi multimediali, M³ mostra per alcuni secondi una notifica con un pulsante **Annulla**. Lo spostamento comprende il trascinamento degli elementi in un nuovo ordine o in un'altra sezione, **Sposta nella sezione**, **Sposta in alto**/**Sposta in basso** e **Reimposta ordine**.
 
-Puoi anche premere Ctrl+Z (Cmd+Z su un Mac) nell'elenco multimediale per annullare le modifiche recenti una alla volta, fino alle ultime 20. Le modifiche possono essere annullate fino a quando si va in un altro giorno o cambiare profilo. In un campo di testo, Ctrl+Z annulla la digitazione, come al solito. Se hai assegnato Ctrl+Z a una delle [scorciatoie da tastiera](#settings-guide-keyboard-shortcuts), questa scorciatoia viene per prima: usa invece il pulsante **Annulla**.
+Puoi anche premere Ctrl+Z (Cmd+Z su un Mac) nell'elenco multimediale per annullare le modifiche recenti una alla volta, fino alle ultime 20. Le modifiche possono essere annullate finché non passi a un altro giorno o cambi profilo. In un campo di testo, Ctrl+Z annulla la digitazione, come al solito. Se hai assegnato Ctrl+Z a una delle [scorciatoie da tastiera](#settings-guide-keyboard-shortcuts), questa scorciatoia viene per prima: usa invece il pulsante **Annulla**.
 
-Se la lista dei media fosse cambiata nel frattempo, ad esempio perché i media di una riunione sono stati aggiornati e un elemento che riporterebbe è scomparso, M3 dice che il cambiamento non può più essere annullato e lascia la lista così com'è.
+Se nel frattempo l'elenco dei media è cambiato, ad esempio perché i media di un'adunanza sono stati aggiornati e un elemento che verrebbe ripristinato non c'è più, M³ avvisa che la modifica non può più essere annullata e lascia l'elenco così com'è.
 
 **Predefinito**: `false`
 

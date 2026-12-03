@@ -52,13 +52,13 @@ Az M³ automatikusan rendezi a médiát az összejövetel típusa és részei sz
 - **Összejöveteli szakaszok** - A média az összejövetel programrészei szerint van csoportosítva (Nyilvános előadás, Gyöngyszemek Isten Szavából stb.)
 - **Egyéni szakaszok** – Ha az adott napon nincs tervezett összejövetel, egyéni szakaszokat hozhat létre további médiaelemek számára
 - **Kézi sorrend** - Húzza a médiaelemeket a kívánt sorrendbe, vagy szükség esetén állítsa vissza az eredeti sorrendet
-- **Undo** - Turn on **Undo changes to the media list** in the settings to undo hiding, deleting or moving media, with the **Undo** button M³ shows for a few seconds or with Ctrl+Z (Cmd+Z on a Mac)
+- **Visszavonás** - Kapcsolja be a beállításokban a **Médialista módosításainak visszavonása** beállítást, hogy visszavonhassa a média elrejtését, törlését vagy áthelyezését az M³ által néhány másodpercig megjelenített **Visszavonás** gombbal vagy a Ctrl+Z (Macen Cmd+Z) billentyűkombinációval
 - **Ismételt lejátszás** - Ismételtessen egyetlen médiaelemet vagy egy szakasz összes elemét, amíg kézzel le nem állítja a lejátszást
 - **Jegyzetek a médiakezelő számára** - Ha a beállításokban be van kapcsolva a **Jegyzetek a médiaelemekhez** beállítás, egy médiaelem menüjéből rövid jegyzetet adhat hozzá, például azt a szót, amelyet az előadó akkor mond ki, amikor meg kell jeleníteni az elemet. A jegyzet az elem neve alatt jelenik meg, csak az M³-ban: a hallgatóság soha nem látja
 
 ### Rejtett és hiányzó média {#hidden-and-missing-media}
 
-A média elrejthető az összejövetel médialistájáról anélkül, hogy az automatikusan letöltött fájlok törlődnének. If media is hidden by mistake, use **Show hidden media** for the selected day, or undo it right away if **Undo changes to the media list** is turned on.
+A média elrejthető az összejövetel médialistájáról anélkül, hogy az automatikusan letöltött fájlok törlődnének. Ha véletlenül rejtett el valamit, használja a kiválasztott napnál a **Rejtett média megjelenítése** lehetőséget, vagy vonja vissza azonnal, ha a **Médialista módosításainak visszavonása** be van kapcsolva.
 
 Ha az M³ hiányzó médiát jelez, először ellenőrizze, hogy az elem várhatóan elérhetővé válik-e az összejövetel időpontjának közeledtével. A hiányzó elemet kézzel is hozzáadhatja a **Média hozzáadása** menüvel, vagy úgy, hogy behúzza a médialistába.
 
@@ -85,7 +85,7 @@ A médialejátszó többféle vezérlést biztosít:
 
 <!-- - **Fullscreen** - Toggle fullscreen mode -->
 
-- **Zoom/Pan** - Hold Ctrl or Shift and use the mouse wheel, or pinch on a touchpad, to zoom, then drag to pan (for images; see [Zoom and Pan](#zoom-pan) for moving in a straight line)
+- **Nagyítás/mozgatás** - Nagyításhoz tartsa lenyomva a Ctrl vagy a Shift billentyűt, és görgessen az egérrel, vagy használjon csippentő mozdulatot az érintőpadon, majd húzással mozgassa a képet (képeknél; az egyenes vonalú mozgatáshoz lásd: [Nagyítás és mozgatás](#zoom-pan))
 - **Élő előnézet** - Ha engedélyezve van, a főablakban megjelenik a hallgatóság felé mutatott médiaablak előnézete
 - **Lejátszási sebesség** - Ha a beállításokban engedélyezve van, a médiaelem helyi menüjéből módosíthatja a hang- és videofájlok lejátszási sebességét
 
@@ -93,25 +93,44 @@ A médialejátszó többféle vezérlést biztosít:
 
 #### Egyéni időzítés {#custom-timing}
 
-Állítson be egyéni kezdési és befejezési időpontot a médiaelemekhez:
+Set custom start and end times for videos and audio files, so only part of them plays on screen. This happens in the Prepare view (see [Prepare Media Before Showing It](#prepare-media)):
 
-<!-- 1. Right-click on a media item
-2. Select "Edit Timing" -->
+1. Click the duration on the top left of the item's thumbnail, or choose **Prepare** in its menu
+2. Set the start and end: drag the handles of the green bar, type the times, or go to the right frame and click **Start here** or **End here**
+3. Close the view. Changes apply as you make them: **Undo changes** puts back what the item had when the view opened, and **Reset** plays the whole file again
 
-1. Kattintson a videó időtartamára a miniatűr bal felső sarkában
-2. Állítsa be a kezdési és befejezési időpontokat
-3. Mentse el a változtatásokat
+The duration on the thumbnail then shows the start and end times.
 
 #### Nagyítás és mozgatás {#zoom-pan}
 
-Képek és videók esetén:
+For images:
 
 - **Nagyítás/kicsinyítés** - Tartsa lenyomva a Ctrl vagy a Shift billentyűt, és görgessen az egérrel, használjon csippentő mozdulatot az érintőpadon, vagy használja a miniatűrön lévő nagyítási vezérlőket
 - **Mozgatás** - Nagyítás után kattintson a miniatűrre, és húzással mozgassa a képet (az elem átrendezéséhez a sor többi részét húzza)
-- **Move in a Straight Line** - To move a zoomed-in image exactly sideways or up and down, turn on one or both of these settings, under Interface & Shortcuts:
-  - [**Hold Shift to move zoomed-in images in a straight line**](/settings-guide#enable-image-pan-axis-lock): hold Shift while you drag the thumbnail, and the image only moves the way you're dragging it the most
-  - [**Show arrows on zoomed-in images**](/settings-guide#show-image-pan-buttons): arrows show at the top right of the thumbnail when you point at it. Click one to move a little in that direction, or hold it down to keep moving
+- **Mozgatás egyenes vonalban** - Ha egy nagyított képet pontosan oldalirányban vagy fel-le szeretne mozgatni, kapcsolja be az alábbi beállítások egyikét vagy mindkettőt a Felület és billentyűparancsok alatt:
+  - [**Nagyított képek egyenes vonalú mozgatása a Shift lenyomva tartásával**](/settings-guide#enable-image-pan-axis-lock): a miniatűr húzása közben tartsa lenyomva a Shift billentyűt, és a kép csak abba az irányba mozog, amerre leginkább húzza
+  - [**Nyilak megjelenítése a nagyított képeken**](/settings-guide#show-image-pan-buttons): a miniatűr jobb felső sarkában nyilak jelennek meg, amikor az egérmutató rajta van. Kattintson egy nyílra, hogy a kép egy kicsit elmozduljon abba az irányba, vagy tartsa lenyomva a folyamatos mozgatáshoz
 - **Nagyítás visszaállítása** - Kattintással visszatérhet az eredeti nagyításhoz
+
+#### Prepare Media Before Showing It {#prepare-media}
+
+A video, audio file or image can be made ready in the main window before anyone sees it. Choose **Prepare** in its menu (its **…** button, or a right-click on it), or click the duration on its thumbnail. The view that opens is marked **Not live** with a dashed green frame: nothing in it reaches the media display, and videos play there without sound.
+
+For videos and audio files:
+
+- **Time bar** - Drag it to find a moment in the media
+- **Previous/Next Frame** - Go back or forward one frame at a time with the arrow buttons, or the **←** and **→** keys (hold **Shift** to move one second). Audio files move a little at a time instead
+- **Green bar** - The part that plays on screen. Drag its handles to move the start or the end, and the media shows where they are. A handle that has the focus moves one frame with **←** and **→** (one second with **Shift**)
+- **Start here / End here** - Make the current position where the media starts or stops on screen
+- **Start / End fields** - Type an exact time, such as `1:05.5` (or `65.5` seconds), then press **Enter**. A start after the end plays to the end of the file, and an end before the start plays from the beginning. A time the media can't have is put back
+- **Length** - How long the media plays on screen. **Reset** plays the whole file again
+- **Frame Rate** - Until a video has been played in this view for a moment, M³ assumes it has 24 frames per second. Play it briefly, and the frame buttons step exactly one of its own frames at a time
+
+Changes apply as you make them, and the duration on the thumbnail follows. **Undo changes** puts back the start, end, zoom and pan the item had when the view opened. If a file is missing, its start and end can still be set, by typing them or with the green bar.
+
+For images, zoom with the mouse wheel, a touchpad pinch or the zoom buttons, and drag the image to move it. The image's thumbnail follows, and so does the media display once the image is shown. With the settings to move zoomed-in images in a straight line turned on (see [Zoom and Pan](#zoom-pan)), the arrows show at the top right of the zoomed-in image here too, and holding Shift while dragging keeps it moving sideways or up and down.
+
+**Show on screen** closes the view and shows the item, just as its play button does. It isn't available while a video or audio file is playing: stop it first. The item that is currently on screen can't be prepared, since its changes would show right away.
 
 #### Billentyűparancsok {#user-guide-keyboard-shortcuts}
 

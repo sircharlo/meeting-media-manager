@@ -52,13 +52,13 @@ M³ organizza automaticamente i media per tipo di adunanza e sezione:
 - **Sezioni dell'adunanza** - I media sono raggruppati per parti dell'adunanza (Discorso pubblico, Tesori della Parola di Dio, ecc.)
 - **Sezioni personalizzate** - Se in un determinato giorno non è prevista alcuna adunanza, puoi creare sezioni personalizzate per media aggiuntivi
 - **Ordinamento manuale** - Trascina gli elementi multimediali nell'ordine che ti serve, oppure reimposta l'ordine quando necessario
-- **Annulla** - Attiva **Annulla le modifiche alla lista multimediale** nelle impostazioni per annullare la nascondere, l'eliminazione o lo spostamento del supporto, con il pulsante \*\*Annulla \*\* M3 mostra per alcuni secondi o con Ctrl+Z (Cmd+Z su un Mac)
+- **Annullamento** - Attiva **Consenti di annullare le modifiche all'elenco dei media** nelle impostazioni per poter annullare quando nascondi, elimini o sposti dei media, con il pulsante **Annulla** che M³ mostra per alcuni secondi o con Ctrl+Z (Cmd+Z su un Mac)
 - **Riproduzione ripetuta** - Metti in loop un singolo elemento multimediale o ripeti ogni elemento di una sezione finché la riproduzione non viene interrotta manualmente
 - **Note per l'operatore** - Con l'opzione **Note sugli elementi multimediali** attivata nelle Impostazioni, aggiungi una breve nota a un elemento multimediale dal suo menu, come la parola che l'oratore dirà quando è il momento di mostrarlo. La nota compare sotto il nome dell'elemento, solo in M³: l'uditorio non la vede mai
 
 ### Media nascosti e mancanti {#hidden-and-missing-media}
 
-I media possono essere nascosti dall'elenco dell'adunanza senza eliminare i file scaricati automaticamente. Se i media sono nascosti per errore, usa **Mostra supporti nascosti** per il giorno selezionato, o annullalo subito se **Annulla modifiche alla lista multimediale** è attivata.
+I media possono essere nascosti dall'elenco dell'adunanza senza eliminare i file scaricati automaticamente. Se un media viene nascosto per errore, usa **Mostra media nascosti** per il giorno selezionato, oppure annulla subito l'operazione se l'opzione **Consenti di annullare le modifiche all'elenco dei media** è attiva.
 
 Se M³ segnala media mancanti, controlla prima se è previsto che l'elemento diventi disponibile più vicino alla data dell'adunanza. Puoi anche aggiungere manualmente l'elemento mancante con il menu **Aggiungi media** o trascinandolo nell'elenco dei media.
 
@@ -85,7 +85,7 @@ Il lettore multimediale offre comandi completi:
 
 <!-- - **Fullscreen** - Toggle fullscreen mode -->
 
-- **Zoom/Pan** - Tenere premuto Ctrl o Maiusc e utilizzare la rotellina del mouse, o pizzicare su un touchpad, per ingrandire, quindi trascinare sul pannello (per le immagini; vedere [Zoom and Pan](#zoom-pan) per muoversi in linea retta.
+- **Zoom/Pan** - Tenere premuto Ctrl o Maiusc e utilizzare la rotellina del mouse, o pizzicare su un touchpad, per ingrandire, quindi trascinare sul pannello (per le immagini; vedere [Zoom e panoramica](#zoom-pan) per spostarsi in linea retta)
 - **Anteprima dal vivo** - Quando abilitata, mostra un'anteprima della finestra multimediale destinata al pubblico nell'app principale
 - **Velocità di riproduzione** - Quando abilitata nelle impostazioni, regola la velocità di audio e video dal menu contestuale dell'elemento multimediale
 
@@ -93,25 +93,44 @@ Il lettore multimediale offre comandi completi:
 
 #### Tempi personalizzati {#custom-timing}
 
-Imposta orari di inizio e di fine personalizzati per i media:
+Set custom start and end times for videos and audio files, so only part of them plays on screen. This happens in the Prepare view (see [Prepare Media Before Showing It](#prepare-media)):
 
-<!-- 1. Right-click on a media item
-2. Select "Edit Timing" -->
+1. Click the duration on the top left of the item's thumbnail, or choose **Prepare** in its menu
+2. Set the start and end: drag the handles of the green bar, type the times, or go to the right frame and click **Start here** or **End here**
+3. Close the view. Changes apply as you make them: **Undo changes** puts back what the item had when the view opened, and **Reset** plays the whole file again
 
-1. Fai clic sulla durata di un video, in alto a sinistra nella sua miniatura
-2. Imposta l'orario di inizio e di fine
-3. Salva le modifiche
+The duration on the thumbnail then shows the start and end times.
 
 #### Zoom e panoramica {#zoom-pan}
 
-Per immagini e video:
+For images:
 
 - **Zoom In/Out** - Tenere premuto Ctrl o Maiusc e utilizzare la rotellina del mouse, pizzicare su un touchpad, o utilizzare i controlli di zoom sulla miniatura
 - **Pan** - Una volta ingrandito, clicca e trascina la miniatura per spostare l'immagine (trascina il resto della riga per riordinare l'elemento)
-- **Muovi in una linea dritta** - Per spostare un'immagine ingrandita esattamente di lato o in alto, attiva una o entrambe queste impostazioni, sotto Interfaccia & Scorciatoie:
-  - [**Tieni premuto Maiusc per spostare le immagini ingrandite in una linea diritta**](/settings-guide#enable-image-pan-axis-lock): tieni premuto Maiusc mentre trascini le miniature, e l'immagine muove solo il modo in cui la stai trascinando più
-  - [**Mostra le frecce sulle immagini ingrandite**](/settings-guide#show-image-pan-buttons): le frecce sono mostrate in alto a destra della miniatura quando ci si rivolge. Fare clic su uno per spostare un po 'in quella direzione, o tenere premuto per continuare a muoversi
+- **Sposta in linea retta** - Per spostare un'immagine ingrandita esattamente in orizzontale o in verticale, attiva una di queste impostazioni o entrambe, sotto Interfaccia e scorciatoie:
+  - [**Tieni premuto Maiusc per spostare le immagini ingrandite in linea retta**](/settings-guide#enable-image-pan-axis-lock): tieni premuto Maiusc mentre trascini la miniatura, e l'immagine si sposta solo nella direzione in cui la stai trascinando di più
+  - [**Mostra le frecce sulle immagini ingrandite**](/settings-guide#show-image-pan-buttons): le frecce compaiono in alto a destra nella miniatura quando ci passi sopra con il mouse. Fai clic su una freccia per spostarti di poco in quella direzione, oppure tienila premuta per continuare a spostarti
 - **Ripristina zoom** - Fai clic per tornare allo zoom originale
+
+#### Prepare Media Before Showing It {#prepare-media}
+
+A video, audio file or image can be made ready in the main window before anyone sees it. Choose **Prepare** in its menu (its **…** button, or a right-click on it), or click the duration on its thumbnail. The view that opens is marked **Not live** with a dashed green frame: nothing in it reaches the media display, and videos play there without sound.
+
+For videos and audio files:
+
+- **Time bar** - Drag it to find a moment in the media
+- **Previous/Next Frame** - Go back or forward one frame at a time with the arrow buttons, or the **←** and **→** keys (hold **Shift** to move one second). Audio files move a little at a time instead
+- **Green bar** - The part that plays on screen. Drag its handles to move the start or the end, and the media shows where they are. A handle that has the focus moves one frame with **←** and **→** (one second with **Shift**)
+- **Start here / End here** - Make the current position where the media starts or stops on screen
+- **Start / End fields** - Type an exact time, such as `1:05.5` (or `65.5` seconds), then press **Enter**. A start after the end plays to the end of the file, and an end before the start plays from the beginning. A time the media can't have is put back
+- **Length** - How long the media plays on screen. **Reset** plays the whole file again
+- **Frame Rate** - Until a video has been played in this view for a moment, M³ assumes it has 24 frames per second. Play it briefly, and the frame buttons step exactly one of its own frames at a time
+
+Changes apply as you make them, and the duration on the thumbnail follows. **Undo changes** puts back the start, end, zoom and pan the item had when the view opened. If a file is missing, its start and end can still be set, by typing them or with the green bar.
+
+For images, zoom with the mouse wheel, a touchpad pinch or the zoom buttons, and drag the image to move it. The image's thumbnail follows, and so does the media display once the image is shown. With the settings to move zoomed-in images in a straight line turned on (see [Zoom and Pan](#zoom-pan)), the arrows show at the top right of the zoomed-in image here too, and holding Shift while dragging keeps it moving sideways or up and down.
+
+**Show on screen** closes the view and shows the item, just as its play button does. It isn't available while a video or audio file is playing: stop it first. The item that is currently on screen can't be prepared, since its changes would show right away.
 
 #### Scorciatoie da tastiera {#user-guide-keyboard-shortcuts}
 
