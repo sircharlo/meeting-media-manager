@@ -218,6 +218,7 @@ import type {
   DateInfo,
   DocumentItem,
   MediaItem,
+  MediaPositionReport,
   MediaSectionIdentifier,
   MediaSectionWithConfig,
   PublicationFetcher,
@@ -327,6 +328,7 @@ import {
   isPdf,
   isRemoteFile,
   isVideo,
+  readPositionReport,
 } from 'src/utils/media';
 import { sendObsSceneEvent } from 'src/utils/obs';
 import {
@@ -677,20 +679,22 @@ const { data: lastEndTimestamp } = useBroadcastChannel<
   name: 'last-end-timestamp',
 });
 
-const { data: currentTimeData } = useBroadcastChannel<number, number>({
+const { data: currentTimeData } = useBroadcastChannel<
+  MediaPositionReport,
+  MediaPositionReport
+>({
   name: 'current-time',
 });
 
 // The latest position only (see latestOnly): while the time bar is dragged,
 // the media window sends one per move, faster than this window can redraw
 // what follows the position (the bar, the preview), which then replayed the
-// drag in slow motion.
-const applyReportedPosition = latestOnly(
-  (position: typeof currentTimeData.value) => {
-    mediaPlaying.value.currentPosition = position;
-    mediaPlaying.value.currentPositionUpdatedAt = Date.now();
-  },
-);
+// drag in slow motion. Its time is when the media window read it, not when
+// it's applied here (see readPositionReport).
+const applyReportedPosition = latestOnly((report: MediaPositionReport) => {
+  mediaPlaying.value.currentPosition = report.time;
+  mediaPlaying.value.currentPositionUpdatedAt = report.at;
+});
 
 const { data: durationData } = useBroadcastChannel<number, number>({
   name: 'media-duration',
@@ -3226,8 +3230,11 @@ watch(
 
 watch(
   () => currentTimeData.value,
-  (newCurrentTime) => {
-    applyReportedPosition(newCurrentTime);
+  (data) => {
+    const report = readPositionReport(data);
+    if (!report) return;
+    applyReportedPosition(report);
+    const newCurrentTime = report.time;
 
     // Confirm playback only once the media window's reported position has
     // actually advanced since this play request started - the first report
@@ -3235,10 +3242,7 @@ watch(
     // playback is really moving. Consumers (e.g. the media preview) hold
     // off starting until this catches up, so they start already in sync
     // instead of playing early and needing a visible resync.
-    if (
-      mediaPlaying.value.action === 'play' &&
-      typeof newCurrentTime === 'number'
-    ) {
+    if (mediaPlaying.value.action === 'play') {
       if (lastConfirmingPosition === undefined) {
         lastConfirmingPosition = newCurrentTime;
       } else if (newCurrentTime > lastConfirmingPosition) {

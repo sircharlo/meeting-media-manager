@@ -1386,7 +1386,7 @@ const pushRemoteViewMediaView = useThrottleFn(pushRemoteViewMedia, 500, true);
 // The position alone waits until it settles: dragging the time bar moves
 // it many times a second, and the page only needs where it ends up. While a
 // video plays, it still goes every half second at most (the gate then sends
-// it every 5 seconds, or at once after a seek).
+// it every 5 seconds, or as soon as it strays from where the page has it).
 const pushRemoteViewPosition = useDebounceFn(pushRemoteViewMedia, 200, {
   maxWait: 500,
 });
@@ -2089,8 +2089,14 @@ watch(
   ],
   pushRemoteViewMedia,
 );
+// Each report counts, the same position at a later time included: once a
+// seek is done, the media window reports where it sought to again, from
+// when the video plays on from there.
 watch(
-  () => mediaPlaying.value.currentPosition,
+  () => [
+    mediaPlaying.value.currentPosition,
+    mediaPlaying.value.currentPositionUpdatedAt,
+  ],
   () => {
     void pushRemoteViewPosition();
   },

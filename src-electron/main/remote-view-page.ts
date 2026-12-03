@@ -46,6 +46,7 @@ export const PAGE_HTML = `<!doctype html>
       <video id="mediaVideo" class="media__video" muted playsinline preload="auto" hidden></video>
       <div class="media__chips"><span id="mediaLive" class="chip"></span><span id="mediaBeta" class="chip chip--beta"></span></div>
       <div id="mediaPause" class="media__pause" hidden></div>
+      <div id="mediaTap" class="media__tap" hidden></div>
     </div>
     <div class="media__info">
       <span id="mediaKind" class="media__kind"></span>
@@ -206,6 +207,10 @@ body { box-sizing: border-box; padding: env(safe-area-inset-top, 0px) env(safe-a
 .chip--beta { background: rgba(18,14,38,.75); box-shadow: inset 0 0 0 1px currentColor; color: #b3a6ff; }
 .media__pause { background: rgba(0,0,0,.5); border-radius: 50%; box-shadow: inset 0 0 0 .3vmin rgba(255,255,255,.85); height: 10vmin; left: 50%; position: absolute; top: 50%; transform: translate(-50%, -50%); width: 10vmin; }
 .media__pause::before { background: linear-gradient(90deg, #fff 0 34%, transparent 34% 66%, #fff 66%); content: ''; height: 3.8vmin; left: 50%; position: absolute; top: 50%; transform: translate(-50%, -50%); width: 3.4vmin; }
+/* The browser wouldn't start the video by itself (an iPhone or iPad in Low
+   Power Mode): a tap anywhere does. */
+.media__tap { align-items: center; background: rgba(0,0,0,.62); border-radius: 999px; box-shadow: inset 0 0 0 .3vmin rgba(255,255,255,.85); display: flex; font-size: clamp(.9rem, 3vmin, 1.6rem); font-weight: 800; gap: .6em; left: 50%; padding: .6em 1.2em; position: absolute; top: 50%; transform: translate(-50%, -50%); white-space: nowrap; }
+.media__tap::before { border-bottom: .5em solid transparent; border-left: .8em solid #fff; border-top: .5em solid transparent; content: ''; }
 .media__info { align-items: baseline; column-gap: 1.4vmin; display: grid; grid-template-areas: "kind title left" "bar bar bar"; grid-template-columns: auto minmax(0, 1fr) auto; row-gap: 1vmin; }
 .media__kind { color: rgba(255,255,255,.55); font-size: clamp(.6rem, 1.8vmin, 1rem); font-weight: 800; grid-area: kind; letter-spacing: .14em; text-transform: uppercase; }
 .media__title { font-size: clamp(.8rem, 2.7vmin, 1.5rem); font-weight: 700; grid-area: title; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -331,6 +336,7 @@ export const PAGE_JS = String.raw`(function () {
     pause: document.getElementById('mediaPause'),
     pos: document.getElementById('mediaPos'),
     root: document.getElementById('media'),
+    tap: document.getElementById('mediaTap'),
     tile: document.getElementById('mediaTile'),
     title: document.getElementById('mediaTitle')
   };
@@ -340,36 +346,46 @@ export const PAGE_JS = String.raw`(function () {
   // the quickest of a few round trips to /api/clock, half of which is taken
   // as the way back. A video's position comes with when it was M3's (by
   // M3's clock), so whatever the network's delay, the device knows where M3
-  // is now.
+  // is now. Measured before the page connects (the data it gets then is
+  // placed by it), when it's shown again (this device's clock may have been
+  // set meanwhile) and every 5 minutes; after a slow round trip, whose
+  // answer can be off by up to half of it, again 30 seconds later.
   var clockOffset = 0;
   var clockRtt = Infinity;
+  var clockSyncing = false;
+  var clockTimer = null;
+  var clockWaiting = [];
   var CLOCK_SAMPLES = 5;
   var CLOCK_EVERY_MS = 300000;
-  // The media shown now (its one-time address), one this device couldn't
-  // play, and the video's state when it was last brought in step.
-  var shownSource = '';
-  var failedSource = '';
-  var syncedKey = '';
-  var syncedAt = 0;
-  var SYNC_TOLERANCE_S = 0.5;
-  var SYNC_EVERY_MS = 5000;
-  // Further off than this, M3's video was moved to another point.
-  var SYNC_JUMP_S = 2;
-  // Closer than this, a playing video is brought into step by playing it a
-  // little faster or slower (up to 10%) rather than by a jump.
-  var NUDGE_FROM_S = 0.04;
-  var NUDGE_MAX = 0.1;
-  // How long a seek takes this device, for a playing video to land where M3
-  // is once it's done (measured as it seeks).
-  var seekLead = 0.15;
-  var seekStartedAt = 0;
+  var CLOCK_RETRY_MS = 30000;
+  var CLOCK_GOOD_RTT_MS = 100;
   media.video.muted = true;
 
   function m3Now() { return Date.now() + clockOffset; }
-  function syncClock() {
+  function syncClock(done) {
+    if (done) clockWaiting.push(done);
+    if (clockSyncing) return;
+    clockSyncing = true;
+    clearTimeout(clockTimer);
     var left = CLOCK_SAMPLES;
     var best = Infinity;
     var bestOffset = 0;
+    function finish() {
+      clockSyncing = false;
+      // A measure as good as the last replaces it, and so does one the last
+      // doesn't fit (a clock was set meanwhile).
+      if (best !== Infinity && (best <= clockRtt || Math.abs(bestOffset - clockOffset) > best / 2)) {
+        clockOffset = bestOffset;
+        clockRtt = best;
+      }
+      clockTimer = setTimeout(function () {
+        if (connected) syncClock();
+      }, best <= CLOCK_GOOD_RTT_MS ? CLOCK_EVERY_MS : CLOCK_RETRY_MS);
+      var waiting = clockWaiting;
+      clockWaiting = [];
+      if (!waiting.length) render();
+      for (var i = 0; i < waiting.length; i++) waiting[i]();
+    }
     function sample() {
       var sentAt = Date.now();
       fetch('/api/clock', { cache: 'no-store', credentials: 'same-origin' }).then(function (response) {
@@ -383,14 +399,8 @@ export const PAGE_JS = String.raw`(function () {
         }
       }).catch(function () { /* the next round */ }).then(function () {
         left -= 1;
-        if (left > 0) {
-          setTimeout(sample, 100);
-          return;
-        }
-        if (best === Infinity) return;
-        clockOffset = bestOffset;
-        clockRtt = best;
-        render();
+        if (left > 0) setTimeout(sample, 100);
+        else finish();
       });
     }
     sample();
@@ -490,23 +500,98 @@ export const PAGE_JS = String.raw`(function () {
   // ---- Media (beta) ----
   // The device plays the media window's picture or video itself, from the
   // one-time address M3 gives it, in step with M3: a picture as it's zoomed
-  // and moved, a video (muted) at M3's position and speed, brought back in
-  // step when it's more than half a second off: when it starts, is paused,
-  // played, sped up or moved on M3, and every five seconds. A song only shows
-  // its title and time left.
+  // and moved, a video (muted) at M3's position and speed, within its trim,
+  // and again from its start on repeat. A song only shows its title and time
+  // left.
+  //
+  // A playing video is kept in step without it showing: from a tenth of a
+  // second off, it plays a little faster or slower (3, 6 or 10%, the least
+  // that catches up within 4 seconds) until it's back in step; from half a
+  // second off, it jumps, aimed where M3 will be once the jump is done. Its
+  // speed changes, or it jumps, once a second at most, and it jumps every
+  // 2.5 seconds at most (less and less often while jumps don't hold, on a
+  // device too slow to keep up). When M3 starts, resumes or moves the video,
+  // it jumps there at once from 0.15 s off. Paused, it shows M3's very frame.
+  //
+  // The media shown now (its one-time address), one this device can't play,
+  // one it's loading again after it was lost on the way, and whether what's
+  // shown needs loading again (once M3 is back).
+  var shownSource = '';
+  var failedSource = '';
+  var retriedSource = '';
+  var reloadNeeded = false;
+  var PAUSED_TOLERANCE_S = 0.04;
+  var STEER_FROM_S = 0.1;
+  var STEER_UNTIL_S = 0.03;
+  var STEER_STEPS = [0.03, 0.06, 0.1];
+  var STEER_WITHIN_S = 4;
+  var SEEK_FROM_S = 0.5;
+  // M3's position moving this far between two messages: moved on M3.
+  var MOVED_FROM_S = 0.5;
+  var MOVED_SEEK_FROM_S = 0.15;
+  var CHANGE_EVERY_MS = 1000;
+  var SEEK_GAP_MS = 2500;
+  var SEEK_GAP_MAX_MS = 20000;
+  var SEEK_SETTLE_MS = 10000;
+  var SEEK_LEAD_MAX_S = 3;
+  // How often the video is checked (see the interval at the end).
+  var CHECK_EVERY_S = 0.5;
+  // M3's video this close to its end ends there: so does the device's.
+  var END_S = 0.1;
+  // The video's state (its file, paused or not, speed, trim and repeat) when
+  // it was last brought in step, and whether M3 started, resumed or moved it
+  // since.
+  var syncedKey = '';
+  var moved = true;
+  // The change of speed being made (0.06: 6% faster), when the speed last
+  // changed or the video last jumped, and the least time until the next jump.
+  var steering = 0;
+  var changedAt = 0;
+  var seekedAt = 0;
+  var seekGap = SEEK_GAP_MS;
+  // The frame a paused video was moved to.
+  var heldAt = -1;
+  // How long a jump takes this device, until it plays on (measured as it
+  // jumps): a playing video lands where M3 is once it's done.
+  var seekLead = 0.15;
+  var seekStartedAt = 0;
+  var endTimer = null;
+  // The browser won't start the video by itself (an iPhone or iPad in Low
+  // Power Mode): a tap does.
+  var needsTap = false;
+
+  function startOf(item) { return item.start > 0 ? item.start : 0; }
+  function endOf(item) {
+    var end = item.duration || 0;
+    if (item.end > 0 && (!end || item.end < end)) end = item.end;
+    return end;
+  }
   function expectedPosition(item) {
     var at = typeof item.positionAt === 'number' ? item.positionAt : dataAt + clockOffset;
     var elapsed = item.paused ? 0 : Math.max(0, (m3Now() - at) / 1000) * (item.rate || 1);
     var position = item.position + elapsed;
-    return item.duration ? Math.min(position, item.duration) : position;
+    var start = startOf(item);
+    var end = endOf(item);
+    if (!end) return position;
+    // On repeat, past its end, it's playing from its start again.
+    if (item.loop && position > end && end - start > 0.5) return start + (position - end) % (end - start);
+    return Math.min(position, end);
+  }
+  // M3's video moved (a seek there): the device follows at once.
+  function noteMove(previous, next) {
+    if (!previous || !next || next.kind !== 'video' || previous.source !== next.source) return;
+    if (Math.abs(expectedPosition(next) - expectedPosition(previous)) > MOVED_FROM_S) moved = true;
   }
   function stopVideo() {
+    clearTimeout(endTimer);
+    steering = 0;
     media.video.pause();
     media.video.removeAttribute('src');
     media.video.load();
     media.video.hidden = true;
   }
   function clearMedia() {
+    reloadNeeded = false;
     if (!shownSource) return;
     shownSource = '';
     media.img.removeAttribute('src');
@@ -518,7 +603,10 @@ export const PAGE_JS = String.raw`(function () {
       clearMedia();
       return;
     }
-    if (item.source === shownSource) return;
+    // Nothing loads while M3 is out of reach (it would only fail): what's
+    // shown stays, and what needs loading loads once M3 is back.
+    if (!connected || (item.source === shownSource && !reloadNeeded)) return;
+    reloadNeeded = false;
     shownSource = item.source;
     syncedKey = '';
     if (item.kind === 'image') {
@@ -534,6 +622,7 @@ export const PAGE_JS = String.raw`(function () {
     }
     media.img.removeAttribute('src');
     media.img.hidden = true;
+    steering = 0;
     media.video.src = item.source;
     media.video.hidden = false;
   }
@@ -541,66 +630,215 @@ export const PAGE_JS = String.raw`(function () {
     var view = item.view || { x: 0, y: 0, zoom: 1 };
     media.img.style.transform = 'scale(' + view.zoom + ') translate(' + (view.x * 100) + '%, ' + (view.y * 100) + '%)';
   }
-  function seekVideo(position, playing) {
+  // M3's speed, changed by the given step (0.06: 6% faster).
+  function setSpeed(video, rate, step) {
+    steering = step;
+    var speed = rate * (1 + step);
+    if (Math.abs(video.playbackRate - speed) > 0.0001) video.playbackRate = speed;
+  }
+  function seekTo(video, position, playing) {
     seekStartedAt = playing ? Date.now() : 0;
-    try { media.video.currentTime = Math.max(0, position); } catch (e) { /* not seekable yet */ }
+    var last = video.duration > 0 ? video.duration : Infinity;
+    try { video.currentTime = Math.max(0, Math.min(position, last)); } catch (e) { /* not seekable yet */ }
   }
-  function syncVideo(item) {
-    var video = media.video;
-    if (video.readyState < 1 || video.seeking) return;
-    var rate = item.rate || 1;
-    var expected = expectedPosition(item);
-    // Ahead of M3 when positive.
-    var drift = video.currentTime - expected;
-    var off = Math.abs(drift);
-    var key = item.source + '|' + item.paused + '|' + rate;
-    var now = Date.now();
-    var due = key !== syncedKey || now - syncedAt >= SYNC_EVERY_MS || off > SYNC_JUMP_S;
-    if (due) {
-      syncedKey = key;
-      syncedAt = now;
-    }
-    if (item.paused) {
-      if (!video.paused) video.pause();
-      if (video.playbackRate !== rate) video.playbackRate = rate;
-      // Paused, it shows M3's very frame.
-      if (off > NUDGE_FROM_S) seekVideo(expected, false);
-      return;
-    }
-    if (due && off > SYNC_TOLERANCE_S) {
-      // A jump, aimed where M3 will be once the seek is done.
-      if (video.playbackRate !== rate) video.playbackRate = rate;
-      seekVideo(expected + seekLead * rate, true);
-    } else {
-      var nudge = off > NUDGE_FROM_S && off <= SYNC_TOLERANCE_S ? Math.max(-NUDGE_MAX, Math.min(NUDGE_MAX, -drift / 2)) : 0;
-      var target = rate * (1 + nudge);
-      if (Math.abs(video.playbackRate - target) > 0.001) video.playbackRate = target;
-    }
-    if (video.paused) {
-      var playing = video.play();
-      if (playing && playing.catch) playing.catch(function () {});
-    }
-  }
-  media.video.addEventListener('seeked', function () {
+  // How long that jump took, until the video could play on: half of it goes
+  // into the next jump's aim.
+  function learnSeekLead() {
     if (!seekStartedAt) return;
     var took = (Date.now() - seekStartedAt) / 1000;
     seekStartedAt = 0;
-    seekLead = Math.min(1, seekLead / 2 + took / 2);
-  });
-  // Its length known, a new video catches up at once.
-  media.video.addEventListener('loadedmetadata', function () {
-    syncedKey = '';
+    seekLead = Math.min(SEEK_LEAD_MAX_S, seekLead / 2 + took / 2);
+  }
+  function play(video) {
+    if (!video.paused || video.ended) return;
+    var playing;
+    try { playing = video.play(); } catch (e) { return; }
+    if (!playing || !playing.then) return;
+    playing.then(function () {
+      if (!needsTap) return;
+      needsTap = false;
+      render();
+    }, function (error) {
+      if (needsTap || !error || error.name !== 'NotAllowedError') return;
+      needsTap = true;
+      render();
+    });
+  }
+  // At its end (or its trimmed end): it stays on its last frame there,
+  // rather than starting again (unless on repeat).
+  function isAtEnd(video, item) {
+    return video.ended || (!item.loop && video.currentTime >= endOf(item) - 0.02);
+  }
+  // Paused, or at its end: M3's very frame, sought once for each.
+  function holdFrame(video, position, rate) {
+    if (!video.paused) video.pause();
+    setSpeed(video, rate, 0);
+    if (video.readyState < 1 || video.seeking || Math.abs(position - heldAt) < 0.001) return;
+    heldAt = position;
+    if (video.ended && position >= video.duration - PAUSED_TOLERANCE_S) return;
+    if (Math.abs(video.currentTime - position) > PAUSED_TOLERANCE_S) seekTo(video, position, false);
+  }
+  // A jump, aimed where M3 will be once it's done.
+  function jump(video, item, expected, rate, now) {
+    setSpeed(video, rate, 0);
+    changedAt = now;
+    seekedAt = now;
+    var target = expected + seekLead * rate;
+    var end = endOf(item);
+    seekTo(video, end ? Math.min(target, end) : target, true);
+  }
+  // The least step that catches up within 4 seconds (10% beyond).
+  function stepFor(off, rate) {
+    for (var i = 0; i < STEER_STEPS.length - 1; i++) {
+      if (off / (STEER_STEPS[i] * rate) <= STEER_WITHIN_S) return STEER_STEPS[i];
+    }
+    return STEER_STEPS[STEER_STEPS.length - 1];
+  }
+  // A little faster or slower, until in step: within 0.03 s, or before the
+  // next check would find it past M3 (or it's past already).
+  function steer(video, drift, rate, now) {
+    var off = Math.abs(drift);
+    var toward = drift < 0 ? 1 : -1;
+    var wanted = 0;
+    if (steering) {
+      var done = toward * steering < 0 || off < STEER_UNTIL_S || off < Math.abs(steering) * rate * CHECK_EVERY_S;
+      if (!done) wanted = toward * Math.max(Math.abs(steering), stepFor(off, rate));
+    } else if (off > STEER_FROM_S) {
+      wanted = toward * stepFor(off, rate);
+    }
+    if (wanted === steering) return;
+    // Back to M3's speed at once; any other change once a second at most.
+    if (wanted && now - changedAt < CHANGE_EVERY_MS) return;
+    changedAt = now;
+    setSpeed(video, rate, wanted);
+  }
+  function correct(video, item, expected, rate) {
+    var now = Date.now();
+    // Ahead of M3 when positive.
+    var drift = video.currentTime - expected;
+    var off = Math.abs(drift);
+    if (moved) {
+      moved = false;
+      if (off > MOVED_SEEK_FROM_S) {
+        jump(video, item, expected, rate, now);
+        return;
+      }
+    }
+    if (off > SEEK_FROM_S && now - changedAt >= CHANGE_EVERY_MS && now - seekedAt >= seekGap) {
+      // Jumps that don't hold come less and less often.
+      seekGap = now - seekedAt < seekGap + SEEK_SETTLE_MS ? Math.min(seekGap * 2, SEEK_GAP_MAX_MS) : SEEK_GAP_MS;
+      jump(video, item, expected, rate, now);
+      return;
+    }
+    steer(video, drift, rate, now);
+  }
+  // A trimmed video stops (or starts again, on repeat) right at its trimmed
+  // end, not at the next check.
+  function watchEnd(item) {
+    clearTimeout(endTimer);
+    var video = media.video;
+    if (video.paused || video.seeking) return;
+    var left = (endOf(item) - video.currentTime) / (video.playbackRate || 1);
+    if (left < CHECK_EVERY_S * 2) endTimer = setTimeout(atEnd, Math.max(0, left * 1000));
+  }
+  function atEnd() {
+    var item = data && data.media;
+    var video = media.video;
+    if (!item || item.kind !== 'video' || item.source !== shownSource || item.paused || video.seeking) return;
+    if (!video.ended && video.currentTime < endOf(item) - 0.02) {
+      watchEnd(item);
+      return;
+    }
+    if (!item.loop) {
+      video.pause();
+      return;
+    }
+    // On repeat: from its (trimmed) start again, as M3 does.
+    seekTo(video, startOf(item), false);
+    play(video);
+  }
+  function syncVideo(item) {
+    var video = media.video;
+    var rate = item.rate || 1;
+    var key = [item.source, item.paused, rate, !!item.loop, startOf(item), endOf(item)].join('|');
+    if (key !== syncedKey) {
+      syncedKey = key;
+      moved = true;
+      heldAt = -1;
+    }
+    var expected = expectedPosition(item);
+    if (item.paused) {
+      holdFrame(video, expected, rate);
+      return;
+    }
+    // M3's video ends: the device's stays on its last frame (it plays on to
+    // it when it's nearly there).
+    if (!item.loop && expected >= endOf(item) - END_S) {
+      if (video.paused || Math.abs(video.currentTime - expected) > SEEK_FROM_S) holdFrame(video, endOf(item), rate);
+      else watchEnd(item);
+      return;
+    }
+    heldAt = -1;
+    // Not loaded yet: an iPhone or iPad only loads it once asked to play.
+    if (video.readyState < 1) {
+      play(video);
+      return;
+    }
+    // Waiting for a tap: it stays where it is until then.
+    if (needsTap && video.paused) return;
+    // Nothing to correct mid-jump, or while it waits for more of the video.
+    if (!video.seeking && (video.paused || video.readyState >= 3)) correct(video, item, expected, rate);
+    if (!isAtEnd(video, item)) play(video);
+    watchEnd(item);
+  }
+  media.video.addEventListener('seeked', function () {
+    // It plays on at once, or once it has enough of the video.
+    if (media.video.readyState >= 3) learnSeekLead();
     render();
   });
-  // What this device can't play (a format it doesn't know): its title and
-  // time left only.
-  function onMediaError() {
-    if (!shownSource) return;
-    failedSource = shownSource;
+  media.video.addEventListener('canplay', function () {
+    if (!media.video.seeking) learnSeekLead();
+    render();
+  });
+  media.video.addEventListener('ended', atEnd);
+  // Its length known, a new video catches up at once.
+  media.video.addEventListener('loadedmetadata', function () {
+    moved = true;
+    render();
+  });
+  // A picture or video that didn't load. One this device can't play (a
+  // format it doesn't know) has its title and time left only. One lost on
+  // the way (M3 out of reach a moment) loads again once M3 is back, or at
+  // once (just once) if it is.
+  function onMediaError(event) {
+    var element = event && event.target;
+    if (!shownSource || (element && element.hidden)) return;
+    var error = element === media.video ? media.video.error : null;
+    var unplayable = !error || error.code === 3 || error.code === 4;
+    if (connected && (unplayable || retriedSource === shownSource)) {
+      failedSource = shownSource;
+    } else {
+      if (connected) retriedSource = shownSource;
+      reloadNeeded = true;
+    }
     render();
   }
   media.img.addEventListener('error', onMediaError);
   media.video.addEventListener('error', onMediaError);
+  // A tap starts what the browser wouldn't start by itself.
+  function playAfterTap() {
+    if (!needsTap) return;
+    needsTap = false;
+    moved = true;
+    var video = media.video;
+    if (video.paused && !video.ended) {
+      var playing = video.play();
+      if (playing && playing.catch) playing.catch(function () {});
+    }
+    render();
+  }
+  document.addEventListener('click', playAfterTap);
+  document.addEventListener('touchend', playAfterTap);
 
   function mediaKindText(item) {
     if (item.kind === 'image') return text.mediaImage || 'Image';
@@ -619,7 +857,8 @@ export const PAGE_JS = String.raw`(function () {
       return;
     }
     showSource(item);
-    var pausedVideo = item.kind === 'video' && item.paused;
+    // Asked to play on M3, and about to: not shown as paused.
+    var pausedVideo = item.kind === 'video' && item.paused && !item.starting;
     var playable = isPlayable(item);
     media.tile.hidden = !playable;
     setClass(media.root, 'media' + (playable ? '' : ' media--strip'));
@@ -630,18 +869,23 @@ export const PAGE_JS = String.raw`(function () {
     media.beta.textContent = text.beta || 'Beta';
     setClass(media.tile, 'media__tile' + (pausedVideo ? ' is-paused' : ''));
     media.pause.hidden = !pausedVideo;
+    media.tap.hidden = !(needsTap && playable && item.kind === 'video' && !item.paused);
+    media.tap.textContent = text.tapToPlay || 'Tap to play';
     if (item.kind === 'image') showView(item);
     if (item.kind === 'video' && playable) syncVideo(item);
     var timed = item.kind !== 'image' && item.duration > 0;
     media.bar.hidden = !timed;
     media.leftWrap.hidden = !timed;
     if (!timed) return;
+    // Within its trim, if it has one.
     var position = expectedPosition(item);
-    media.pos.textContent = formatCountdown(position);
-    media.dur.textContent = formatCountdown(item.duration);
-    media.left.textContent = '-' + formatCountdown(item.duration - position);
+    var start = startOf(item);
+    var end = endOf(item);
+    media.pos.textContent = formatCountdown(position - start);
+    media.dur.textContent = formatCountdown(end - start);
+    media.left.textContent = '-' + formatCountdown(end - position);
     media.leftLabel.textContent = text.mediaLeft || 'left';
-    media.fill.style.width = (position / item.duration * 100) + '%';
+    media.fill.style.width = (end > start ? Math.max(0, Math.min(1, (position - start) / (end - start))) * 100 : 0) + '%';
   }
 
   function render() {
@@ -860,7 +1104,11 @@ export const PAGE_JS = String.raw`(function () {
     if (event.persisted) location.reload();
   });
 
+  // M3 out of reach (restarting, the Wi-Fi down): asked again until it
+  // answers.
+  var sessionRetry = null;
   function checkSession() {
+    clearTimeout(sessionRetry);
     if (pair.success) return Promise.resolve();
     return api('GET', '/api/session').then(function (session) {
       if (isOutdated(session)) return;
@@ -886,6 +1134,7 @@ export const PAGE_JS = String.raw`(function () {
     }).catch(function () {
       connected = false;
       render();
+      sessionRetry = setTimeout(checkSession, POLL_MS);
     });
   }
 
@@ -967,33 +1216,65 @@ export const PAGE_JS = String.raw`(function () {
     }).catch(function () { return false; });
   }
 
+  // M3's clock first: the data the stream starts with (the last M3 sent)
+  // is placed by it.
+  var streamPending = false;
+  // M3 says the stream is alive every 20 seconds: silent for 45, it's gone
+  // (a device that slept, a network that dropped it without a word), and
+  // the page connects again.
+  var STREAM_SILENT_MS = 45000;
+  var lastEventAt = 0;
   function connect() {
+    if (source || streamPending) return;
+    streamPending = true;
+    syncClock(openStream);
+  }
+  function openStream() {
+    streamPending = false;
+    if (source) return;
+    lastEventAt = Date.now();
     source = new EventSource('/events');
     source.onopen = function () {
       connected = true;
-      syncClock();
+      lastEventAt = Date.now();
+      // Back: what failed while M3 was out of reach is tried again.
+      if (failedSource && failedSource === shownSource) reloadNeeded = true;
+      failedSource = '';
+      retriedSource = '';
       render();
     };
     source.onmessage = function (event) {
-      try { data = JSON.parse(event.data); } catch (e) { return; }
+      var next;
+      try { next = JSON.parse(event.data); } catch (e) { return; }
+      connected = true;
+      lastEventAt = Date.now();
+      noteMove(data && data.media, next && next.media);
+      data = next;
       dataAt = Date.now();
       keepAwake();
       render();
     };
-    source.onerror = function () {
-      connected = false;
-      clearMedia();
-      render();
-      if (source) source.close();
-      source = null;
-      // Still paired (M3 restarted, Wi-Fi blip)? Then it reconnects; if
-      // this device was forgotten in M3, the pairing screen comes back.
-      setTimeout(checkSession, 2000);
-    };
+    source.addEventListener('ping', function () {
+      lastEventAt = Date.now();
+    });
+    source.onerror = dropStream;
+  }
+  // Still paired (M3 restarted, Wi-Fi blip)? Then it reconnects; if this
+  // device was forgotten in M3, the pairing screen comes back. What's shown
+  // stays meanwhile: a video plays on from what it has.
+  function dropStream() {
+    connected = false;
+    if (source) source.close();
+    source = null;
+    render();
+    clearTimeout(sessionRetry);
+    sessionRetry = setTimeout(checkSession, 2000);
   }
 
-  setInterval(render, 500);
-  setInterval(function () { if (connected) syncClock(); }, CLOCK_EVERY_MS);
+  setInterval(render, CHECK_EVERY_S * 1000);
+  setInterval(function () {
+    if (source && Date.now() - lastEventAt > STREAM_SILENT_MS) dropStream();
+  }, 5000);
   pairFromLink().then(function (paired) {
     if (!paired) checkSession();
   });
@@ -1060,6 +1341,12 @@ export const PAGE_JS = String.raw`(function () {
     checkBuild();
     keepAwake();
     playAwakeVideo();
+    // Back from sleep: a stream that died meanwhile is noticed now, and M3's
+    // clock measured again (this device's may have been set meanwhile).
+    if (source && Date.now() - lastEventAt > STREAM_SILENT_MS) dropStream();
+    else if (connected) syncClock();
+    // And the video in step at once (it may have been paused meanwhile).
+    moved = true;
   });
   document.addEventListener('pointerdown', playAwakeVideo, { passive: true });
   keepAwake();

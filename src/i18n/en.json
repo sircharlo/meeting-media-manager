@@ -903,6 +903,7 @@
   "remote-view-status-connected": "Connected: {names}",
   "remote-view-status-none": "No device connected",
   "remote-view-status-unavailable": "Not available on the network",
+  "remote-view-tap-to-play": "Tap to play",
   "remoteParticipants": "Remote participants",
   "remoteView": "Remote View",
   "remoteViewAccess": "Devices and pairing",

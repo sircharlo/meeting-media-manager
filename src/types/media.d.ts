@@ -116,6 +116,15 @@ export interface MediaItem {
   uniqueId: string;
 }
 
+/**
+ * The media window telling the main window where its media is: `time` (in
+ * seconds), read at `at` (Date.now() in the media window, the same clock).
+ */
+export interface MediaPositionReport {
+  at: number;
+  time: number;
+}
+
 export interface MediaSection {
   bgColor?: string;
   documentTitle?: string;

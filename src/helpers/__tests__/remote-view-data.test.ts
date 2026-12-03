@@ -1,11 +1,11 @@
-import type { MediaSectionWithConfig, TimerData } from 'src/types';
+import type { MediaItem, TimerData } from 'src/types';
 
 import { describe, expect, it } from 'vitest';
 
 import {
   createRemoteViewGate,
-  findMediaItemTitle,
   isRemoteViewOn,
+  toPlayingItem,
   toRemoteViewData,
   toRemoteViewMedia,
 } from '../remote-view-data';
@@ -138,41 +138,23 @@ describe('toRemoteViewData', () => {
 
 // The operator's notes are for the operator: the speaker at the lectern
 // sees the media's title, never its note.
-describe('findMediaItemTitle', () => {
-  const sections: MediaSectionWithConfig[] = [
-    {
-      config: { uniqueId: 'pt' },
-      items: [
-        {
-          note: 'Show when the speaker says “harvest”',
-          title: 'A field ready for harvest',
-          type: 'media',
-          uniqueId: 'picture-1',
-        },
-        {
-          children: [
-            {
-              note: 'Second scripture',
-              title: 'A map',
-              type: 'media',
-              uniqueId: 'child-1',
-            },
-          ],
-          title: 'Group',
-          type: 'media',
-          uniqueId: 'group-1',
-        },
-      ],
-    },
-  ];
+describe('toPlayingItem', () => {
+  const picture: MediaItem = {
+    customDuration: { max: 0, min: 2 },
+    note: 'Show when the speaker says “harvest”',
+    repeat: true,
+    title: 'A field ready for harvest',
+    type: 'media',
+    uniqueId: 'picture-1',
+  };
 
-  it("gives the item's title, never its note, also in a group", () => {
-    expect(findMediaItemTitle(sections, 'picture-1')).toBe(
-      'A field ready for harvest',
-    );
-    expect(findMediaItemTitle(sections, 'child-1')).toBe('A map');
-    expect(findMediaItemTitle(sections, 'other')).toBeUndefined();
-    expect(findMediaItemTitle(sections, undefined)).toBeUndefined();
+  it("keeps the item's title, trim and repeat, never its note", () => {
+    expect(toPlayingItem(picture)).toEqual({
+      customDuration: { max: 0, min: 2 },
+      repeat: true,
+      title: 'A field ready for harvest',
+    });
+    expect(toPlayingItem(undefined)).toBeUndefined();
   });
 
   it("sends the page nothing of the playing item's note", () => {
@@ -192,12 +174,12 @@ describe('findMediaItemTitle', () => {
           url: 'file:///media/field.jpg',
           zoom: 1,
         },
-        findMediaItemTitle(sections, 'picture-1'),
+        toPlayingItem(picture),
       ),
     );
 
     expect(data.media?.title).toBe('A field ready for harvest');
-    expect(JSON.stringify(data)).not.toContain('harvest”');
+    expect(JSON.stringify(data)).not.toContain('speaker says');
   });
 });
 
@@ -217,7 +199,7 @@ describe('toRemoteViewMedia', () => {
   };
 
   it("gives a playing video's last report and when it came, its file and speed", () => {
-    const media = toRemoteViewMedia(playing, 'Sample clip');
+    const media = toRemoteViewMedia(playing, { title: 'Sample clip' });
     expect(media).toMatchObject({
       duration: 222,
       kind: 'video',
@@ -232,10 +214,14 @@ describe('toRemoteViewMedia', () => {
     });
     expect(toRemoteViewMedia({ ...playing, playbackRate: 2 })?.rate).toBe(2);
 
-    const before = Date.now();
+    // Paused, the report's time too: the gate carries a report read before
+    // the pause on to it (see createRemoteViewGate).
     const paused = toRemoteViewMedia({ ...playing, action: 'pause' });
-    expect(paused).toMatchObject({ paused: true, position: 70 });
-    expect(paused?.positionAt).toBeGreaterThanOrEqual(before);
+    expect(paused).toMatchObject({
+      paused: true,
+      position: 70,
+      positionAt: reportedAt,
+    });
     // Never past its end.
     expect(
       toRemoteViewMedia({ ...playing, currentPosition: 230 })?.position,
@@ -251,15 +237,19 @@ describe('toRemoteViewMedia', () => {
         playbackConfirmedToken: 0,
         playToken: 0,
       }),
-    ).toMatchObject({ paused: true, position: 0 });
-    // Asked to play, not playing yet: the device waits at the start.
+    ).toMatchObject({ paused: true, position: 0, starting: true });
+    // Asked to play, not playing yet: the device waits at the start, without
+    // showing it as paused.
     expect(
       toRemoteViewMedia({
         ...playing,
         currentPosition: 0,
         playbackConfirmedToken: 2,
       }),
-    ).toMatchObject({ paused: true, position: 0 });
+    ).toMatchObject({ paused: true, position: 0, starting: true });
+    expect(
+      toRemoteViewMedia({ ...playing, action: 'pause' })?.starting,
+    ).toBeUndefined();
     // A picture has nothing to wait for.
     expect(
       toRemoteViewMedia({
@@ -288,6 +278,33 @@ describe('toRemoteViewMedia', () => {
     expect(
       toRemoteViewMedia({ ...playing, url: 'file:///media/song.mp3' }),
     ).toMatchObject({ kind: 'audio', source: undefined });
+  });
+
+  it("gives a video's trim and repeat, as the media window plays it", () => {
+    expect(
+      toRemoteViewMedia(playing, {
+        customDuration: { max: 200, min: 12.5 },
+        repeat: true,
+      }),
+    ).toMatchObject({ end: 200, loop: true, start: 12.5 });
+    // A trim's end of 0, or at the end, is the file's end; no trim, no repeat.
+    expect(
+      toRemoteViewMedia(playing, { customDuration: { max: 0, min: 0 } }),
+    ).toMatchObject({ end: undefined, loop: undefined, start: undefined });
+    expect(
+      toRemoteViewMedia(playing, { customDuration: { max: 222, min: 0 } })?.end,
+    ).toBeUndefined();
+    // Repeated by the section's repeat.
+    expect(toRemoteViewMedia({ ...playing, shouldLoop: true })?.loop).toBe(
+      true,
+    );
+    // A picture has neither.
+    expect(
+      toRemoteViewMedia(
+        { ...playing, url: 'file:///media/slide.jpg' },
+        { customDuration: { max: 5, min: 1 }, repeat: true },
+      ),
+    ).toMatchObject({ end: undefined, loop: undefined, start: undefined });
   });
 
   it('has nothing for a website or an empty media window', () => {
@@ -350,44 +367,102 @@ describe('createRemoteViewGate', () => {
 
   it("sends what changes, a video's jumps, and its position every 5 seconds", () => {
     const gate = createRemoteViewGate();
-    expect(gate(data(), 0)).toBe(true);
+    const sends = (...args: Parameters<typeof gate>) => gate(...args) !== null;
+    expect(sends(data(), 0)).toBe(true);
     // New reports, the video carried on as expected: nothing to send.
-    expect(gate(data(at(10.5, 500)), 520)).toBe(false);
-    expect(gate(data(at(13, 3000)), 3010)).toBe(false);
+    expect(sends(data(at(10.5, 500)), 520)).toBe(false);
+    expect(sends(data(at(13, 3000)), 3010)).toBe(false);
     // The timer's time changes: sent.
-    expect(gate(data(at(13.2, 3200), '04:11'), 3210)).toBe(true);
-    expect(gate(data(at(13.7, 3700), '04:11'), 3710)).toBe(false);
+    expect(sends(data(at(13.2, 3200), '04:11'), 3210)).toBe(true);
+    expect(sends(data(at(13.7, 3700), '04:11'), 3710)).toBe(false);
     // Five seconds on: the position, for the device to check it's in step.
-    expect(gate(data(at(18.2, 8200), '04:11'), 8210)).toBe(true);
+    expect(sends(data(at(18.2, 8200), '04:11'), 8210)).toBe(true);
     // A seek on M3.
-    expect(gate(data(at(60, 8400), '04:11'), 8410)).toBe(true);
+    expect(sends(data(at(60, 8400), '04:11'), 8410)).toBe(true);
     // Paused, sped up, stopped: each sent at once.
     const paused = at(60.3, 8700, { paused: true });
-    expect(gate(data(paused, '04:11'), 8710)).toBe(true);
+    expect(sends(data(paused, '04:11'), 8700)).toBe(true);
     // Paused, nothing moves: no periodic sends.
-    expect(gate(data({ ...paused, positionAt: 20_000 }, '04:11'), 20_000)).toBe(
-      false,
-    );
+    expect(
+      sends(data({ ...paused, positionAt: 20_000 }, '04:11'), 20_000),
+    ).toBe(false);
     // Moved while paused.
-    expect(gate(data(at(30, 20_100, { paused: true }), '04:11'), 20_100)).toBe(
+    expect(sends(data(at(30, 20_100, { paused: true }), '04:11'), 20_100)).toBe(
       true,
     );
     // Even by less than a second, back to the start, say.
-    expect(gate(data(at(0.4, 20_150, { paused: true }), '04:11'), 20_150)).toBe(
+    expect(
+      sends(data(at(0.4, 20_150, { paused: true }), '04:11'), 20_150),
+    ).toBe(true);
+    expect(sends(data(at(0, 20_160, { paused: true }), '04:11'), 20_160)).toBe(
       true,
     );
-    expect(gate(data(at(0, 20_160, { paused: true }), '04:11'), 20_160)).toBe(
-      true,
-    );
-    expect(gate(data(at(0, 20_170, { paused: true }), '04:11'), 20_170)).toBe(
+    expect(sends(data(at(0, 20_170, { paused: true }), '04:11'), 20_170)).toBe(
       false,
     );
-    expect(gate(data(at(30, 20_200, { rate: 2 }), '04:11'), 20_200)).toBe(true);
-    expect(gate(data(null, '04:11'), 20_300)).toBe(true);
+    expect(sends(data(at(30, 20_200, { rate: 2 }), '04:11'), 20_200)).toBe(
+      true,
+    );
+    expect(sends(data(null, '04:11'), 20_300)).toBe(true);
+  });
+
+  // The device brings its video back in step from 0.1 s off: M3's seeks of
+  // less than a second, and the media window catching up after one, reach
+  // it at once rather than with the 5-second check.
+  it('sends a playing video moved by more than a tenth of a second', () => {
+    const gate = createRemoteViewGate();
+    const sends = (...args: Parameters<typeof gate>) => gate(...args) !== null;
+    expect(sends(data(at(10, 0)), 0)).toBe(true);
+    // Reports a frame or so off: nothing.
+    expect(sends(data(at(10.53, 500)), 510)).toBe(false);
+    expect(sends(data(at(10.97, 1000)), 1010)).toBe(false);
+    // Moved back 0.3 s on M3.
+    expect(sends(data(at(11.2, 1500)), 1510)).toBe(true);
+    // The seek's own report goes before the video got there; once it's done
+    // (0.25 s later), the media window reports the same place again.
+    expect(sends(data(at(20, 2000)), 2010)).toBe(true);
+    expect(sends(data(at(20, 2250)), 2260)).toBe(true);
+    expect(sends(data(at(20.5, 2750)), 2760)).toBe(false);
+  });
+
+  it('carries a report read before a pause on to it', () => {
+    const gate = createRemoteViewGate();
+    expect(gate(data(at(10, 1000)), 1000)).not.toBeNull();
+    // Paused in M3 250 ms after the media window's last report, read while
+    // it played: the device pauses where it got to, not 250 ms back.
+    const pausedAt = gate(data(at(10, 1000, { paused: true })), 1250);
+    expect(pausedAt?.media).toMatchObject({ paused: true, position: 10.25 });
+    // Still that report: nothing new.
+    expect(gate(data(at(10, 1000, { paused: true })), 1500)).toBeNull();
+    // The media window's own report, from when it paused: sent as it is.
+    const exact = gate(data(at(10.27, 1270, { paused: true })), 1600);
+    expect(exact?.media).toMatchObject({ position: 10.27 });
+    // Resumed: M3 only knows it plays once its reports move, so the report
+    // that says so is as it is.
+    const resumed = gate(data(at(10.6, 2100)), 2110);
+    expect(resumed?.media).toMatchObject({
+      paused: false,
+      position: 10.6,
+      positionAt: 2100,
+    });
+  });
+
+  it('carries a report read before a change of speed on to it, at the speed it played', () => {
+    const gate = createRemoteViewGate();
+    expect(gate(data(at(10, 1000)), 1000)).not.toBeNull();
+    const faster = gate(data(at(10, 1000, { rate: 2 })), 1300);
+    expect(faster?.media).toMatchObject({
+      position: 10.3,
+      positionAt: 1300,
+      rate: 2,
+    });
+    // On from there at the new speed: the next report agrees.
+    expect(gate(data(at(10.8, 1550, { rate: 2 })), 1560)).toBeNull();
   });
 
   it("doesn't resend a still picture, but sends its zoom", () => {
     const gate = createRemoteViewGate();
+    const sends = (...args: Parameters<typeof gate>) => gate(...args) !== null;
     const picture = {
       duration: 0,
       kind: 'image' as const,
@@ -397,14 +472,18 @@ describe('createRemoteViewGate', () => {
       source: 'file:///media/slide.jpg',
       view: { x: 0, y: 0, zoom: 1 },
     };
-    expect(gate(data(picture), 0)).toBe(true);
-    expect(gate(data(picture), 60_000)).toBe(false);
+    expect(sends(data(picture), 0)).toBe(true);
+    expect(sends(data(picture), 60_000)).toBe(false);
     expect(
-      gate(data({ ...picture, view: { x: 0.1, y: 0, zoom: 2 } }), 60_100),
+      sends(data({ ...picture, view: { x: 0.1, y: 0, zoom: 2 } }), 60_100),
     ).toBe(true);
     // Forced: sent anyway (a page that has nothing yet).
     expect(
-      gate(data({ ...picture, view: { x: 0.1, y: 0, zoom: 2 } }), 60_200, true),
+      sends(
+        data({ ...picture, view: { x: 0.1, y: 0, zoom: 2 } }),
+        60_200,
+        true,
+      ),
     ).toBe(true);
   });
 });

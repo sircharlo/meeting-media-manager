@@ -15,6 +15,11 @@ const channel = (name: string) => {
 };
 // What the media window sends back, per channel.
 const posted = vi.hoisted(() => new Map<string, unknown[]>());
+// The positions it sent the main window, in seconds.
+const postedPositions = () =>
+  (posted.get('current-time') ?? []).map(
+    (report) => (report as { time: number }).time,
+  );
 
 vi.mock('@vueuse/core', async (importOriginal) => ({
   ...(await importOriginal<typeof VueUse>()),
@@ -113,7 +118,7 @@ describe('MediaPlayerPage seeking', () => {
     await vi.advanceTimersByTimeAsync(1);
 
     expect(clip().currentTime).toBe(0);
-    expect(posted.get('current-time')).toEqual([0]);
+    expect(postedPositions()).toEqual([0]);
   });
 
   // The main window's time bar shows the position the media window sends
@@ -126,6 +131,39 @@ describe('MediaPlayerPage seeking', () => {
     await seek(12.3);
     await seek(0);
 
-    expect(posted.get('current-time')).toEqual([12.3, 0]);
+    expect(postedPositions()).toEqual([12.3, 0]);
+  });
+
+  // A seek's own report goes before the video got there: once it has, the
+  // video plays on from there, from then (the remote view's devices count
+  // from when a position was read).
+  it('reports the position again once a seek is done', async () => {
+    await mountPlaying();
+    await seek(12.3);
+    await vi.advanceTimersByTimeAsync(250);
+    posted.delete('current-time');
+
+    clip().dispatchEvent(new Event('seeked'));
+
+    expect(posted.get('current-time')).toEqual([
+      { at: Date.now(), time: 12.3 },
+    ]);
+  });
+
+  // The main window gets it a moment later: the remote view and the media
+  // preview count from when it was read here.
+  it('sends each position with when it was read', async () => {
+    await mountPlaying();
+    posted.delete('current-time');
+    const before = Date.now();
+
+    await seek(12.3);
+
+    expect(posted.get('current-time')).toEqual([
+      { at: expect.any(Number), time: 12.3 },
+    ]);
+    const [report] = posted.get('current-time') as { at: number }[];
+    expect(report?.at).toBeGreaterThanOrEqual(before);
+    expect(report?.at).toBeLessThanOrEqual(Date.now());
   });
 });

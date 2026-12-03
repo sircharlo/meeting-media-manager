@@ -17,6 +17,7 @@ import {
   isPdf,
   isSvg,
   isVideo,
+  readPositionReport,
   watchVideoFrameRate,
 } from '../media';
 
@@ -406,6 +407,39 @@ describe('Media Utilities', () => {
       'keeps every frame of a %s fps video in high quality (%i)',
       (videoFrameRate, cap) => {
         expect(getCaptureFrameRate(videoFrameRate, true)).toBe(cap);
+      },
+    );
+  });
+
+  describe('readPositionReport', () => {
+    it('keeps when the media window read the position', () => {
+      expect(readPositionReport({ at: 1000, time: 12.5 }, 1040)).toEqual({
+        at: 1000,
+        time: 12.5,
+      });
+    });
+
+    it('never dates a position later than now', () => {
+      expect(readPositionReport({ at: 2000, time: 3 }, 1500)).toEqual({
+        at: 1500,
+        time: 3,
+      });
+    });
+
+    it('takes now when the report has no usable time of reading', () => {
+      expect(readPositionReport({ time: 3 }, 1500)).toEqual({
+        at: 1500,
+        time: 3,
+      });
+      expect(
+        readPositionReport({ at: Number.NaN, time: 3 }, 1500),
+      ).toEqual({ at: 1500, time: 3 });
+    });
+
+    it.each([undefined, null, 4, 'x', {}, { at: 1, time: Number.NaN }])(
+      'ignores anything that is not a position report (%s)',
+      (report) => {
+        expect(readPositionReport(report, 1500)).toBeNull();
       },
     );
   });

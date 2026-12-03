@@ -118,6 +118,19 @@ const sendJsonEvent = (client: ServerResponse, data: RemoteViewData) => {
   client.write(`data: ${JSON.stringify(data)}\n\n`);
 };
 
+// Every 20 seconds, to each open stream: an event the page sees (a comment
+// it wouldn't), so it notices a stream that died without a word (a device
+// that slept, a network that dropped it) and connects again.
+const pingClients = () => {
+  for (const client of clients.keys()) {
+    try {
+      client.write('event: ping\ndata: {}\n\n');
+    } catch {
+      clients.delete(client);
+    }
+  }
+};
+
 const escapeAttribute = (value: string) =>
   value
     .replaceAll('&', '&amp;')
@@ -524,15 +537,7 @@ export const startRemoteView = async (
     httpServer.listen(port, () => {
       server = httpServer;
       serverPort = port;
-      keepaliveTimer = setInterval(() => {
-        for (const client of clients.keys()) {
-          try {
-            client.write(': keepalive\n\n');
-          } catch {
-            clients.delete(client);
-          }
-        }
-      }, KEEPALIVE_MS);
+      keepaliveTimer = setInterval(pingClients, KEEPALIVE_MS);
       log('[remoteView] Listening', 'remoteView', 'log', { port });
       resolve({ running: true, urls: getRemoteViewUrls(port) });
     });
@@ -560,4 +565,5 @@ export const __testables = {
   getPairingState,
   getServerPort: () => serverPort,
   isAllowedHost,
+  pingClients,
 };
