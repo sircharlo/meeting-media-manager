@@ -856,7 +856,7 @@ Depois de fazer zoom numa imagem, arrastar a respetiva miniatura desloca a image
 
 <!-- **Setting**: `showImagePanButtons` -->
 
-Mostrar botões de seta no canto superior direito da miniatura de uma imagem com zoom, enquanto passa o rato por cima dela, para deslocar a imagem em linha reta: para cima, para baixo, para a esquerda ou para a direita. Clique numa seta para deslocar a imagem um pouco ou mantenha-a premida para que continue a deslocar-se. Também continua a ser possível arrastar a miniatura. The arrows also show over a zoomed-in image in the [Prepare view](/user-guide#prepare-media).
+Mostrar botões de seta no canto superior direito da miniatura de uma imagem com zoom, enquanto passa o rato por cima dela, para deslocar a imagem em linha reta: para cima, para baixo, para a esquerda ou para a direita. Clique numa seta para deslocar a imagem um pouco ou mantenha-a premida para que continue a deslocar-se. Também continua a ser possível arrastar a miniatura. As setas também aparecem sobre uma imagem com zoom na [vista Preparar](/user-guide#prepare-media).
 
 **Predefinição**: `false`
 
@@ -864,7 +864,7 @@ Mostrar botões de seta no canto superior direito da miniatura de uma imagem com
 
 <!-- **Setting**: `enableImagePanAxisLock` -->
 
-Enquanto arrasta a miniatura de uma imagem com zoom, mantenha a tecla Shift premida para deslocar a imagem só na horizontal ou só na vertical, consoante a direção em que mais a arrastou desde que começou a arrastar. Solte a tecla Shift para voltar a deslocá-la livremente. Shift + clique continua a selecionar um intervalo de itens multimédia, e Shift + roda do rato continua a fazer zoom. This works the same way when you drag an image in the [Prepare view](/user-guide#prepare-media).
+Enquanto arrasta a miniatura de uma imagem com zoom, mantenha a tecla Shift premida para deslocar a imagem só na horizontal ou só na vertical, consoante a direção em que mais a arrastou desde que começou a arrastar. Solte a tecla Shift para voltar a deslocá-la livremente. Shift + clique continua a selecionar um intervalo de itens multimédia, e Shift + roda do rato continua a fazer zoom. Funciona da mesma forma quando arrasta uma imagem na [vista Preparar](/user-guide#prepare-media).
 
 **Predefinição**: `false`
 
