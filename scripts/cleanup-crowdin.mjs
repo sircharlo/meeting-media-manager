@@ -135,7 +135,9 @@ const DOCS_ORPHAN_LOCALE_FOLDERS = new Set(['bzs', 'cmn-hant', 'zh']);
 // A few docs locale folders don't match Crowdin's own language id even via
 // twoLettersCode (mirrors apply-translation-quality-fixes.mjs's override of
 // the same name, confirmed live against the project rather than guessed).
-const DOCS_LANGUAGE_ID_OVERRIDES = { 'cmn-hans': 'zh-CN' };
+// `pt` is Brazilian Portuguese: pt-BR and pt-PT both have the
+// twoLettersCode `pt`, so it can't be told from that.
+const DOCS_LANGUAGE_ID_OVERRIDES = { 'cmn-hans': 'zh-CN', pt: 'pt-BR' };
 
 // Matches a release-notes version header exactly as it appears in the source
 // (`## v26.7.0`, including the legacy separator-less `## 25.6.0` form). The
@@ -401,6 +403,12 @@ function resolveDocsLanguageId(
   ) {
     return DOCS_LANGUAGE_ID_OVERRIDES[folder];
   }
+  // A regional language's folder is its id in lower case (`pt-pt` for
+  // `pt-PT`, from the project's language mapping). Without this, pt-PT
+  // matched nothing, and its hero links exported as the English paths.
+  for (const id of targetLanguageIds) {
+    if (id.toLowerCase() === folder) return id;
+  }
   return languageIdByTwoLetters.get(folder) ?? null;
 }
 
@@ -472,12 +480,18 @@ async function approveTranslations(ctx, translationIds, label) {
 function buildDocsLocaleFolderMap(project) {
   const docsLocaleFolderByLanguage = new Map();
   const targetLanguageIdSet = new Set(project.targetLanguageIds ?? []);
-  const languageIdByTwoLetters = new Map(
-    (project.targetLanguages ?? []).map((lang) => [
-      lang.twoLettersCode,
-      lang.id,
-    ]),
-  );
+  // Only twoLettersCodes that belong to one target language: a shared one
+  // (`pt`, for pt-BR and pt-PT) would otherwise go to whichever is listed
+  // last.
+  const languageIdByTwoLetters = new Map();
+  const sharedTwoLetters = new Set();
+  for (const lang of project.targetLanguages ?? []) {
+    if (languageIdByTwoLetters.has(lang.twoLettersCode)) {
+      sharedTwoLetters.add(lang.twoLettersCode);
+    }
+    languageIdByTwoLetters.set(lang.twoLettersCode, lang.id);
+  }
+  for (const code of sharedTwoLetters) languageIdByTwoLetters.delete(code);
   for (const folder of loadActiveDocsLocales()) {
     const languageId = resolveDocsLanguageId(
       folder,
