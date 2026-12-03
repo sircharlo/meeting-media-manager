@@ -53,6 +53,7 @@ M³ organiseert media automatisch per vergadertype en sectie:
 - **Aangepaste secties** - Je kunt aangepaste secties maken voor extra media als er op die specifieke dag geen vergadering gepland is
 - **Handmatig sorteren** - Sleep media-items in de gewenste volgorde, of reset de volgorde als dat nodig is
 - **Herhaald afspelen** - Herhaal één media-item of herhaal elk item in een sectie totdat het afspelen handmatig wordt gestopt
+- **Notes for the Operator** - With **Notes on media items** turned on in Settings, add a short note to a media item from its menu, such as the word the speaker will say when it's time to show it. The note shows under the item's name, in M³ only: the audience never sees it
 
 ### Verborgen en ontbrekende media {#hidden-and-missing-media}
 
