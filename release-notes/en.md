@@ -4,6 +4,12 @@
 
 For the full list of changes between versions, see our CHANGELOG.md file on GitHub.
 
+## UPCOMING VERSION
+
+### ✨ New Features
+
+- ✨ **Media Notes**: A new setting, **Notes on media items**, lets you add a short note to any media item from its menu, such as the word or phrase the speaker will use as the cue to show a picture or a video during the public talk. The note shows under the item's name, in smaller italic text, with the whole note when you point at it, and the media list's search finds it too. It's only for you, in M³: it's never shown on the media display or the remote view, never used for the names of exported files, and never included in error reports, and the item keeps its own name. Notes stay with their items when they're moved, sorted, or fetched again, and turning the setting off only hides them. It's off by default, under Interface & Shortcuts in Settings.
+
 ## v26.12.0
 
 ### ✨ New Features
