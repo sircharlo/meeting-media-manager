@@ -848,37 +848,37 @@ Inayon ti ababa a nota iti aniaman a media, babaen ti **Inayon ti nota** iti men
 
 **Default**: `false`
 
-### Zoomed-In Images {#image-zoom-pan}
+### Dagiti Naka-zoom In a Ladawan {#image-zoom-pan}
 
-Once an image is zoomed in, dragging its thumbnail moves the image around. These settings help move it exactly sideways or up and down, which is easy to miss by dragging, especially when it's zoomed in a lot. See [Zoom and Pan](/user-guide#zoom-pan).
+No naka-zoom in ti maysa a ladawan, maiyakar ti ladawan no i-drag-mo ti thumbnail-na. Tulongannaka dagitoy a setting a mangiyakar iti dayta a husto nga agpaigid wenno agpangato ken agpababa, a narigat a maaramid a husto babaen ti panangi-drag, nangnangruna no naka-zoom in unay. Kitaem ti [Zoom ken Pan](/user-guide#zoom-pan).
 
-#### Show Arrows on Zoomed-In Images {#show-image-pan-buttons}
+#### Ipakita Dagiti Pana kadagiti Naka-zoom In a Ladawan {#show-image-pan-buttons}
 
 <!-- **Setting**: `showImagePanButtons` -->
 
-Show arrow buttons at the top right of a zoomed-in image's thumbnail, while you point at it, to move around in the image in a straight line: up, down, left or right. Click an arrow to move a little, or hold it down to keep moving. Dragging the thumbnail still works too.
+Ipakita dagiti button a pana iti ngato a kannawan ti thumbnail ti naka-zoom in a ladawan, bayat nga i-hover-mo dayta, tapno makaakar iti ladawan iti nalinteg a linia: agpangato, agpababa, agpakannigid, wenno agpakannawan. I-click ti pana tapno umakar iti bassit, wenno pagtalinaedem a napindut dayta tapno agtuloy ti panagakar. Mabalin latta met nga i-drag ti thumbnail. The arrows also show over a zoomed-in image in the [Prepare view](/user-guide#prepare-media).
 
 **Default**: `false`
 
-#### Hold Shift to Move Zoomed-In Images in a Straight Line {#enable-image-pan-axis-lock}
+#### Pindutem ti Shift tapno Iyakar Dagiti Naka-zoom In a Ladawan iti Nalinteg a Linia {#enable-image-pan-axis-lock}
 
 <!-- **Setting**: `enableImagePanAxisLock` -->
 
-While you drag the thumbnail of a zoomed-in image, hold Shift to move the image only sideways or only up and down, whichever way you're dragging it the most since you started dragging. Let go of Shift to move it freely again. Shift + click still selects a range of media items, and Shift + mouse wheel still zooms.
+Bayat nga i-drag-mo ti thumbnail ti naka-zoom in a ladawan, pindutem ti Shift tapno agpaigid laeng wenno agpangato ken agpababa laeng ti panagakar ti ladawan, sigun iti kangrunaan a direksion ti panangi-drag-mo iti dayta manipud idi inrugim ti panangi-drag. Ibbatam ti Shift tapno mabalinmo manen nga iyakar dayta a siwayawaya. Agpili latta ti Shift + click kadagiti agsasaruno a media, ken ag-zoom latta ti Shift + wheel ti mouse. This works the same way when you drag an image in the [Prepare view](/user-guide#prepare-media).
 
 **Default**: `false`
 
-### Undo {#undo}
+### Panangi-undo {#undo}
 
-#### Undo Changes to the Media List {#enable-media-list-undo}
+#### I-undo Dagiti Panagbaliw iti Listaan ti Media {#enable-media-list-undo}
 
 <!-- **Setting**: `enableMediaListUndo` -->
 
-After you hide, delete or move media items, M³ shows a notification with an **Undo** button for a few seconds. Moving includes dragging items into a new order or to another section, **Move to section**, **Move up**/**Move down**, and **Reset order**.
+Kalpasan nga ilemmengmo, i-delete-mo wenno iyakarmo dagiti media, ipakita ti M³ ti pakaammo nga addaan iti button nga **I-undo** iti sumagmamano a segundo. Mairaman iti panangiyakar ti panangi-drag kadagiti media iti baro nga urnos wenno iti sabali a seksion, ti **Iyakar iti seksion**, ti **Iyakar iti ngato**/**Iyakar iti baba**, ken ti **I-reset ti urnos**.
 
-You can also press Ctrl+Z (Cmd+Z on a Mac) in the media list to undo your recent changes one at a time, up to the last 20. Changes can be undone until you go to another day or switch profiles. In a text field, Ctrl+Z still undoes your typing, as usual. If you assigned Ctrl+Z to one of M³'s [keyboard shortcuts](#settings-guide-keyboard-shortcuts), that shortcut comes first: use the **Undo** button instead.
+Mabalinmo met a pinduten ti Ctrl+Z (Cmd+Z iti Mac) iti listaan ti media tapno i-undo dagiti kaudian a panagbaliwmo, maysa-maysa, agingga iti 20 a kaudian. Mabalin nga i-undo dagiti panagbaliw agingga a mapanka iti sabali nga aldaw wenno agsukatka iti profile. Iti text field, i-undo latta ti Ctrl+Z ti tinype-mo, kas iti kadawyan. No inusarmo ti Ctrl+Z para iti maysa kadagiti [keyboard shortcut](#settings-guide-keyboard-shortcuts) ti M³, dayta a shortcut ti umuna: usarem ketdi ti button nga **I-undo**.
 
-If the media list changed in the meantime, for example because a meeting's media was updated and an item it would bring back is gone, M³ says that the change can't be undone anymore and leaves the list as it is.
+No nagbaliw ti listaan ti media iti nagbaetanna, kas pagarigan gapu ta na-update ti media ti maysa a gimong ket awanen ti media nga isublina koma, ibaga ti M³ a saanen a ma-undo ti panagbaliw ken baybay-anna ti listaan a kas iti kasasaadna.
 
 **Default**: `false`
 
