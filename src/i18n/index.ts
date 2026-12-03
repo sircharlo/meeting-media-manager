@@ -11,6 +11,9 @@ export const localeOptions = locales.filter((locale) =>
 // 100.0% translated as of 2026-12-03
 import en from './en.json' with { type: 'json' };
 
+// 99.2% translated as of 2026-12-03
+import it from './it.json' with { type: 'json' };
+
 // 98.7% translated as of 2026-12-03
 import cmnHans from './cmn-hans.json' with { type: 'json' };
 
@@ -40,9 +43,6 @@ import ptPt from './pt-pt.json' with { type: 'json' };
 
 // 98.2% translated as of 2026-12-03
 import ty from './ty.json' with { type: 'json' };
-
-// 98.1% translated as of 2026-12-03
-import it from './it.json' with { type: 'json' };
 
 // 98.1% translated as of 2026-12-03
 import pt from './pt.json' with { type: 'json' };
