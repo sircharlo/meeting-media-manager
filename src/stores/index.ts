@@ -35,6 +35,9 @@ declare module 'pinia' {
 // MMM-V2-3JK, 3K0; in MMM-V2-3MF they made up 80 of the 100). The music
 // store's clock formatter runs every second while music plays (the "stops
 // at" summary follows the clock): in MMM-V2-3MW it made up 80 of the 100.
+// Every media item looks up its conversion state (problemFor, jobForItem)
+// each time it re-renders, several times a second during playback: they made
+// up 98 of the 100 in MMM-V2-3EY and 93 in MMM-V2-3P9.
 const QUIET_ACTIONS = new Set([
   'areDependenciesSatisfied',
   'beginRun',
@@ -45,6 +48,8 @@ const QUIET_ACTIONS = new Set([
   'invalidSettings',
   'isHiddenByUnless',
   'isSettingInvalid',
+  'jobForItem',
+  'problemFor',
   'sceneExists',
   'setMeeting',
   'setRaisedHands',
