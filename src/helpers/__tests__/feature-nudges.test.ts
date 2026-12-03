@@ -195,6 +195,7 @@ describe('FEATURE_NUDGES', () => {
       'auto-start',
       'obs',
       'settings-pin',
+      'media-undo',
     ]);
   });
 
@@ -395,6 +396,13 @@ describe('FEATURE_NUDGES', () => {
     expect(eligible('auto-start', { congregationCount: 2 })).toBe(false);
     expect(eligible('auto-start', {}, { autoStartMusic: false })).toBe(false);
     expect(eligible('auto-start', {}, { autoStartAtLogin: true })).toBe(false);
+  });
+
+  it('suggests undo for the media list until it is turned on', () => {
+    expect(eligible('media-undo')).toBe(true);
+    expect(eligible('media-undo', {}, { enableMediaListUndo: true })).toBe(
+      false,
+    );
   });
 
   it('suggests OBS Studio only when no Zoom integration is on', () => {

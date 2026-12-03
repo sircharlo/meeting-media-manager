@@ -197,6 +197,7 @@ import DOMPurify from 'dompurify';
 import { storeToRefs } from 'pinia';
 import { type QBtn, useQuasar } from 'quasar';
 import { useMediaDragAndDrop } from 'src/composables/useMediaDragAndDrop';
+import { MEDIA_LIST_RESTORED_EVENT } from 'src/helpers/media-undo';
 import { useCurrentStateStore } from 'stores/current-state';
 import { computed, ref, useTemplateRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -319,6 +320,11 @@ useEventListener(globalThis, 'reset-sort-order', () => {
   if (!sortableChildren.value?.length || !props.element.children?.length)
     return;
   sortableChildren.value = props.element.children;
+});
+
+// Same after an undo put the children back in their earlier order.
+useEventListener(globalThis, MEDIA_LIST_RESTORED_EVENT, () => {
+  if (props.element.children) sortableChildren.value = props.element.children;
 });
 
 // UX-6 follow-up (full-audit backlog): keyboard alternative to the

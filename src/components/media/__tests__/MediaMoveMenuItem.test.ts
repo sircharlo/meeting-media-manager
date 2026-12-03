@@ -3,12 +3,23 @@ import type { DateInfo, MediaItem } from 'src/types';
 import { mount } from '@vue/test-utils';
 import { installQuasarPlugin } from 'app/test/vitest/helpers/install-quasar-plugin';
 import { installPinia } from 'app/test/vitest/mocks/pinia';
+import { defaultSettings } from 'src/constants/settings';
+import {
+  clearMediaUndoHistory,
+  undoMediaListChange,
+} from 'src/helpers/media-undo';
+import { createTemporaryNotification } from 'src/helpers/notifications';
+import { useCongregationSettingsStore } from 'stores/congregation-settings';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useJwStore } from 'stores/jw';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
 
 import MediaMoveMenuItem from '../MediaMoveMenuItem.vue';
+
+vi.mock('src/helpers/notifications', () => ({
+  createTemporaryNotification: vi.fn(),
+}));
 
 installQuasarPlugin();
 installPinia();
@@ -78,6 +89,7 @@ describe('MediaMoveMenuItem', () => {
 
   afterEach(() => {
     document.body.innerHTML = '';
+    clearMediaUndoHistory();
   });
 
   it("offers Move up/Move down and the item's other sections in one Move submenu", async () => {
@@ -121,6 +133,29 @@ describe('MediaMoveMenuItem', () => {
     await nextTick();
 
     expect(sectionItemIds()).toEqual([['a2'], ['b1', 'a1'], []]);
+
+    wrapper.unmount();
+  });
+
+  it('can undo the move, when undo is turned on', async () => {
+    useCongregationSettingsStore().congregations = {
+      [CONGREGATION_ID]: { ...defaultSettings, enableMediaListUndo: true },
+    };
+    const wrapper = mount(MediaMoveMenuItem, {
+      attachTo: document.body,
+      props: { mediaIds: ['a1'], reorder: true },
+    });
+    await openSubmenu(wrapper);
+
+    findMenuItem('Section B')?.click();
+    await nextTick();
+    await nextTick();
+
+    expect(createTemporaryNotification).toHaveBeenCalledWith(
+      expect.objectContaining({ message: 'Media moved' }),
+    );
+    expect(undoMediaListChange()).toBe(true);
+    expect(sectionItemIds()).toEqual([['a1', 'a2'], ['b1'], []]);
 
     wrapper.unmount();
   });

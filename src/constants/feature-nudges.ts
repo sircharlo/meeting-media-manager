@@ -213,4 +213,13 @@ export const FEATURE_NUDGES: FeatureNudge[] = [
     isEligible: ({ settings }) => !settings.settingsPin,
     title: 'feature-nudge-settings-pin-title',
   },
+  {
+    acceptLabel: 'feature-nudge-show-me',
+    action: { setting: 'enableMediaListUndo', type: 'settings' },
+    getBody: () => 'feature-nudge-media-undo-body',
+    icon: 'mmm-reset',
+    id: 'media-undo',
+    isEligible: ({ settings }) => !settings.enableMediaListUndo,
+    title: 'feature-nudge-media-undo-title',
+  },
 ];

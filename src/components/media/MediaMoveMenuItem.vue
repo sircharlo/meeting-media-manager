@@ -94,6 +94,7 @@ import {
   moveMediaItemsToSection,
   saveWatchedMediaLayout,
 } from 'src/helpers/media-sections';
+import { trackMediaListChange } from 'src/helpers/media-undo';
 import { log } from 'src/shared/vanilla';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useDemoModeStore } from 'stores/demo-mode';
@@ -154,10 +155,8 @@ const moveToSection = (sectionId: MediaSectionIdentifier) => {
   const day = selectedDateObject.value;
   if (!day) return;
 
-  const movedItems = moveMediaItemsToSection(
-    displayedSections.value,
-    props.mediaIds,
-    sectionId,
+  const movedItems = trackMediaListChange('move', () =>
+    moveMediaItemsToSection(displayedSections.value, props.mediaIds, sectionId),
   );
   if (!movedItems.length) return;
 

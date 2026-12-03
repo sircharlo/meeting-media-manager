@@ -40,6 +40,7 @@ export interface FeatureNudgeContext {
 export type FeatureNudgeId =
   | 'auto-start'
   | 'media-notes'
+  | 'media-undo'
   | 'meeting-timer'
   | 'obs'
   | 'remote-view'

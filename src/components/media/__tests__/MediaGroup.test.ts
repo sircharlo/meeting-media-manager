@@ -2,6 +2,7 @@ import { enableAutoUnmount, mount } from '@vue/test-utils';
 import { installQuasarPlugin } from 'app/test/vitest/helpers/install-quasar-plugin';
 import { installPinia } from 'app/test/vitest/mocks/pinia';
 import { defaultSettings } from 'src/constants/settings';
+import { MEDIA_LIST_RESTORED_EVENT } from 'src/helpers/media-undo';
 import { useCongregationSettingsStore } from 'stores/congregation-settings';
 import { useCurrentStateStore } from 'stores/current-state';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -165,6 +166,36 @@ describe('MediaGroup header actions', () => {
 
     const header = wrapper.get('.q-expansion-item__container > .q-item');
     expect(header.classes()).toContain('section-drag-handle');
+  });
+});
+
+describe('MediaGroup, after an undo', () => {
+  it("takes its children's order from the store again", async () => {
+    const element = reactive({
+      ...mockElement,
+      children: ['child-1', 'child-2', 'child-3'].map((uniqueId) => ({
+        title: uniqueId,
+        type: 'media' as const,
+        uniqueId,
+      })),
+    });
+    const wrapper = mount(MediaGroup, {
+      props: { element, expanded: true },
+    });
+
+    // As an undo does: the store's children, in their earlier order.
+    element.children = [...element.children].reverse();
+    globalThis.dispatchEvent(new CustomEvent(MEDIA_LIST_RESTORED_EVENT));
+    await nextTick();
+    await nextTick();
+
+    const reported = wrapper.emitted('update:children-order')?.at(-1)?.[0] as
+      typeof element.children | undefined;
+    expect(reported?.map((child) => child.uniqueId)).toEqual([
+      'child-3',
+      'child-2',
+      'child-1',
+    ]);
   });
 });
 
