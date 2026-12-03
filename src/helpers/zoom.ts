@@ -24,7 +24,7 @@ import {
 } from 'src/constants/zoom';
 import { getMeetingStartToday, isMemorialDay } from 'src/helpers/date';
 import { MEETING_SCHEDULED_DURATION_MINUTES } from 'src/helpers/meeting-parts';
-import { log } from 'src/shared/vanilla';
+import { describeForReport, log } from 'src/shared/vanilla';
 import {
   areZoomButtonsLearned,
   isOlderZoomVersion,
@@ -1267,7 +1267,11 @@ const reportedHostMicFailures = new Set<string>();
  * showed then (the helper's snapshot: its version, windows and button
  * names, nothing personal), once per way and error per session.
  */
-const reportHostMicFailure = async (on: boolean, result: ZoomCommandResult) => {
+const reportHostMicFailure = async (
+  on: boolean,
+  result: ZoomCommandResult,
+  titles: ZoomTitles,
+) => {
   const error = result.error ?? 'unknown';
   const key = `${on}:${error}`;
   if (reportedHostMicFailures.has(key)) return;
@@ -1280,6 +1284,16 @@ const reportHostMicFailure = async (on: boolean, result: ZoomCommandResult) => {
         ...result.snapshot,
         detail: result.detail ?? null,
         error,
+        // Escaped: what M³ looked for can differ from the names Zoom showed
+        // by a character that doesn't show.
+        expectedTitle: describeForReport(
+          on ? titles.micOnTitle : titles.micOffTitle,
+        ),
+        otherTitle: describeForReport(
+          on ? titles.micOffTitle : titles.micOnTitle,
+        ),
+        shareToolbarTitles:
+          result.snapshot?.shareToolbar?.map(describeForReport) ?? null,
         wanted: on ? 'unmute' : 'mute',
       },
       fingerprint: ['zoom-host-mic-for-media', error],
@@ -1316,7 +1330,7 @@ const muteHostMicForMedia = async () => {
     result.error !== CANCELLED.error
   ) {
     notifyWarning('zoom-host', 'zoom-host-mic-mute-failed');
-    void reportHostMicFailure(false, result);
+    void reportHostMicFailure(false, result, getZoomTitlesFromSettings());
   }
 };
 
@@ -1329,7 +1343,7 @@ const unmuteHostMicAfterMedia = async () => {
   if (!result.ok) {
     notifyFailure('zoom-host', 'zoom-host-mic-unmute-failed');
     if (result.error !== CANCELLED.error) {
-      void reportHostMicFailure(true, result);
+      void reportHostMicFailure(true, result, getZoomTitlesFromSettings());
     }
   }
 };

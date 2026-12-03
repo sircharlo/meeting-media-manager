@@ -23,6 +23,8 @@ const world = {
   participants: [] as ZoomTestParticipant[],
   sharing: false,
   videoOn: true,
+  // What Zoom reads from its button, when it isn't the name expected.
+  videoTitleOverride: null as null | string,
 };
 
 const ok = (changed = true): ZoomCommandResult => ({ changed, ok: true });
@@ -55,7 +57,9 @@ vi.mock('src/helpers/zoom', () => ({
     micTitle: world.audioJoined ? (world.micOn ? 'Mute' : 'Unmute') : null,
     sharing: world.sharing,
     title: 'Zoom Meeting',
-    videoTitle: world.videoOn ? 'Stop Video' : 'Start Video',
+    videoTitle:
+      world.videoTitleOverride ??
+      (world.videoOn ? 'Stop Video' : 'Start Video'),
   })),
   joinZoomAudio: vi.fn(async () => {
     world.audioJoined = true;
@@ -144,6 +148,7 @@ beforeEach(() => {
     })),
     sharing: false,
     videoOn: true,
+    videoTitleOverride: null,
   });
 });
 
@@ -231,6 +236,24 @@ describe('runZoomSelfTest', () => {
       'share-start': 'skipped',
       'video-off': 'skipped',
     });
+  });
+
+  // MMM-V2-3PN: the report said the button read exactly the name expected,
+  // so the names must be reported escaped, to show what differs.
+  it('reports the name Zoom showed and the one expected, escaped', async () => {
+    // The same words, with a no-break space between them.
+    world.videoTitleOverride = 'Start\u00a0Video';
+
+    const steps = await runZoomSelfTest({
+      steps: ['video-off'],
+      timeouts: FAST,
+      titles: TITLES,
+    });
+
+    expect(steps[0]?.status).toBe('failed');
+    expect(steps[0]?.detail).toBe(
+      'Video button reads "Start\\u00a0Video", expected "Start Video"',
+    );
   });
 
   it('stops early when no Zoom meeting is open', async () => {

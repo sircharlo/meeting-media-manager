@@ -22,6 +22,7 @@ import {
 } from 'src/constants/media';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { noticeUnopenableMedia } from 'src/helpers/unopenable-media';
+import { getFilesystemErrorCode } from 'src/shared/filesystem-errors';
 import { log } from 'src/shared/vanilla';
 
 const {
@@ -903,6 +904,48 @@ const reportDurationLoadFailure = (
 };
 
 /**
+ * Answers a metadata read that failed: the failures that are expected (a file
+ * that can't be opened, a read the OS couldn't describe, a video that timed
+ * out, one the video element's own handler already reported) are dealt with
+ * here, and anything else is reported.
+ * @param error What the read threw
+ * @param mediaPath The media file being read
+ */
+const handleMetadataReadFailure = (error: unknown, mediaPath: string) => {
+  if (error instanceof Event || isTruncatedMediaError(error)) {
+    return;
+  }
+  // The video element's own onerror handler above already reported this
+  // failure with the MediaError attached (MMM-V2-3N6) - reporting the same
+  // error again here would only file a duplicate.
+  if (
+    error instanceof Error &&
+    error.message.startsWith('Failed to load video:')
+  ) {
+    return;
+  }
+  // Environmental (a file that never loads), not a bug: no report.
+  if (error instanceof MediaElementTimeoutError) {
+    log(error.message, 'mediaProcessing', 'warn');
+    return;
+  }
+  // A read the OS couldn't describe (MMM-V2-3PP): a cloud file that won't
+  // come down (OneDrive, iCloud Drive), or something on the computer
+  // refusing the file, rather than a bug in M³. The file can't be opened
+  // here, so the user is told, as for any media Chromium can't open.
+  if (getFilesystemErrorCode(error) === 'UNKNOWN') {
+    noticeUnopenableMedia(
+      mediaPath,
+      error instanceof Error ? error.message : undefined,
+    );
+    return;
+  }
+  errorCatcher(error, {
+    contexts: { fn: { mediaPath, name: 'getMetadataFromMediaPath' } },
+  });
+};
+
+/**
  * Gets the metadata of a media file.
  * @param mediaPath The path to the media file.
  * @returns The metadata of the media file.
@@ -978,26 +1021,7 @@ export const getMetadataFromMediaPath = async (
     }
     return metadata;
   } catch (error) {
-    if (error instanceof Event || isTruncatedMediaError(error)) {
-      return defaultMetadata;
-    }
-    // The video element's own onerror handler above already reported this
-    // failure with the MediaError attached (MMM-V2-3N6) - reporting the
-    // same error again here would only file a duplicate.
-    if (
-      error instanceof Error &&
-      error.message.startsWith('Failed to load video:')
-    ) {
-      return defaultMetadata;
-    }
-    // Environmental (a file that never loads), not a bug: no report.
-    if (error instanceof MediaElementTimeoutError) {
-      log(error.message, 'mediaProcessing', 'warn');
-      return defaultMetadata;
-    }
-    errorCatcher(error, {
-      contexts: { fn: { mediaPath, name: 'getMetadataFromMediaPath' } },
-    });
+    handleMetadataReadFailure(error, mediaPath);
     return defaultMetadata;
   }
 };

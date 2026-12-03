@@ -427,3 +427,20 @@ export const getYeartextFontUrlsFromCss = (
 
   return fontUrls;
 };
+
+/**
+ * A string for a report: quoted, with the characters that don't show escaped,
+ * so two strings that look alike can be told apart (MMM-V2-3PN, MMM-V2-3PQ).
+ * @param value The string to describe, or a non-string
+ * @returns It quoted and escaped, or "null"
+ */
+export const describeForReport = (value: unknown) =>
+  typeof value === 'string'
+    ? JSON.stringify(value).replace(
+        // No-break and other space- or direction-only characters, and the
+        // BOM: between two words they read as nothing.
+        /[\u00a0\u00ad\u200b-\u200f\u2028-\u202f\u2060\ufeff]/g,
+        (char) =>
+          String.raw`\u${(char.codePointAt(0) ?? 0).toString(16).padStart(4, '0')}`,
+      )
+    : 'null';

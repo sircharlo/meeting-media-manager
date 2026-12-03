@@ -19,6 +19,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 
 ### 🐞 Bug Fixes
 
+- 🐞 **Media**: A media file that can't be read because Windows gives an error it can't name, such as a OneDrive file that won't come down or one that security software blocks, now shows the notice that it can't be opened instead of being reported as a problem in M³.
 - 🐞 **Media Playback**: Each video or audio file played used to leave a loop running in the media window, which kept sending the playback position to the main window until M³ was closed. After a few files, the main window got several of these updates every second, and worked harder and harder as the meeting went on. Now only the file that's playing sends its position, and nothing does once it's stopped.
 - 🐞 **Media List**: While a video or audio file played, every item in the media list checked again whether it needed converting each time the playback position changed, several times a second, which kept the computer busy for nothing (more so with long media lists). They now only check again when something about the conversions changes.
 - 🐞 **Meeting Media**: The explanation of **Delete selected media elements**, and the question before deleting a media item, no longer say that its file is deleted from the computer. Deleting only takes media you added off the day's media list: your own files stay where they are, and M³ clears its copies by itself once the week is over.
