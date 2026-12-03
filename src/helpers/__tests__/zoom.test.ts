@@ -1740,6 +1740,9 @@ describe('the host microphone while media plays', () => {
         expect.objectContaining({
           extra: expect.objectContaining({
             error: 'share-toolbar-mic-button-not-found',
+            // MMM-V2-3PQ: the name M³ looked for, so it can be compared with
+            // the toolbar names reported alongside it.
+            expectedTitle: '"Mute"',
             wanted: 'unmute',
           }),
         }),

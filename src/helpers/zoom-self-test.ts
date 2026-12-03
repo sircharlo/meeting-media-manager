@@ -21,6 +21,7 @@ import {
   withZoomRun,
   type ZoomTitles,
 } from 'src/helpers/zoom';
+import { describeForReport } from 'src/shared/vanilla';
 
 // An end-to-end check of the Zoom Meeting Manager against a real Zoom
 // meeting: every step performs one action through the same code M³ uses,
@@ -252,7 +253,13 @@ const runSteps = async (
       meetingState,
       (state) => state.micTitle === title,
     );
-    if (!done) fail(`Microphone button reads "${value.micTitle}"`);
+    if (!done) {
+      // Escaped, with what was expected: a name that looks the same can
+      // differ by a character that doesn't show (MMM-V2-3PN).
+      fail(
+        `Microphone button reads ${describeForReport(value.micTitle)}, expected ${describeForReport(title)}`,
+      );
+    }
   };
 
   const expectHostVideo = async (title: null | string) => {
@@ -260,7 +267,11 @@ const runSteps = async (
       meetingState,
       (state) => state.videoTitle === title,
     );
-    if (!done) fail(`Video button reads "${value.videoTitle}"`);
+    if (!done) {
+      fail(
+        `Video button reads ${describeForReport(value.videoTitle)}, expected ${describeForReport(title)}`,
+      );
+    }
   };
 
   // Each step resolves to an optional detail line for the report.

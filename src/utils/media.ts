@@ -22,6 +22,7 @@ import {
 } from 'src/constants/media';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { noticeUnopenableMedia } from 'src/helpers/unopenable-media';
+import { getFilesystemErrorCode } from 'src/shared/filesystem-errors';
 import { log } from 'src/shared/vanilla';
 
 const {
@@ -993,6 +994,17 @@ export const getMetadataFromMediaPath = async (
     // Environmental (a file that never loads), not a bug: no report.
     if (error instanceof MediaElementTimeoutError) {
       log(error.message, 'mediaProcessing', 'warn');
+      return defaultMetadata;
+    }
+    // A read the OS couldn't describe (MMM-V2-3PP): a cloud file that won't
+    // come down (OneDrive, iCloud Drive), or something on the computer
+    // refusing the file, rather than a bug in M³. The file can't be opened
+    // here, so the user is told, as for any media Chromium can't open.
+    if (getFilesystemErrorCode(error) === 'UNKNOWN') {
+      noticeUnopenableMedia(
+        mediaPath,
+        error instanceof Error ? error.message : undefined,
+      );
       return defaultMetadata;
     }
     errorCatcher(error, {

@@ -141,6 +141,26 @@ describe('getMetadataFromMediaPath', () => {
     },
   );
 
+  // MMM-V2-3PP: Windows gave the read an error it couldn't name (a OneDrive
+  // file that wouldn't come down), so the user is told the file can't be
+  // opened, rather than M³ reporting an error of its own.
+  it('tells the user, not Sentry, about a media file the OS cannot read', async () => {
+    makeParseErrorMock(new Error('UNKNOWN: unknown error, read'));
+    vi.resetModules();
+    const { getMetadataFromMediaPath } = await import('../media');
+
+    const mediaPath =
+      'C:/Users/test/OneDrive/Meeting Media Manager/1 - Intro.mp4';
+    const metadata = await getMetadataFromMediaPath(mediaPath);
+
+    expect(metadata.format.duration).toBe(0);
+    expect(errorCatcher).not.toHaveBeenCalled();
+    expect(noticeUnopenableMedia).toHaveBeenCalledWith(
+      mediaPath,
+      'UNKNOWN: unknown error, read',
+    );
+  });
+
   it('still reports genuine metadata-parse failures', async () => {
     makeParseErrorMock(new Error('boom'));
     vi.resetModules();
