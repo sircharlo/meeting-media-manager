@@ -4,6 +4,13 @@
 
 For translations of the most important changes, see the [`./release-notes/`](./release-notes/) directory.
 
+## UPCOMING VERSION
+
+### 🐞 Bug Fixes
+
+- 🐞 **Media Playback**: Each video or audio file played used to leave a loop running in the media window, which kept sending the playback position to the main window until M³ was closed. After a few files, the main window got several of these updates every second, and worked harder and harder as the meeting went on. Now only the file that's playing sends its position, and nothing does once it's stopped.
+- 🐞 **Media List**: While a video or audio file played, every item in the media list checked again whether it needed converting each time the playback position changed, several times a second, which kept the computer busy for nothing (more so with long media lists). They now only check again when something about the conversions changes.
+
 ## v26.12.0
 
 ### ✨ New Features
