@@ -52,12 +52,13 @@ M³ автоматически распределяет медиа по типа
 - **Разделы встречи** — медиа сгруппированы по частям встречи («Публичная речь», «Сокровища из Слова Бога» и т. д.)
 - **Пользовательские разделы** — если в этот день встреча не запланирована, можно создать пользовательские разделы для дополнительных медиа
 - **Ручная сортировка** — перетаскивайте медиафайлы в нужном порядке или при необходимости сбрасывайте порядок
+- **Undo** - Turn on **Undo changes to the media list** in the settings to undo hiding, deleting or moving media, with the **Undo** button M³ shows for a few seconds or with Ctrl+Z (Cmd+Z on a Mac)
 - **Повторное воспроизведение** — зацикливайте отдельный медиафайл или повторяйте все элементы раздела, пока воспроизведение не будет остановлено вручную
-- **Notes for the Operator** - With **Notes on media items** turned on in Settings, add a short note to a media item from its menu, such as the word the speaker will say when it's time to show it. The note shows under the item's name, in M³ only: the audience never sees it
+- **Заметки для оператора** — если в настройках включен параметр **Заметки к медиафайлам**, к медиафайлу можно добавить через его меню короткую заметку, например слово, которое скажет докладчик, когда придет время показать этот медиафайл. Заметка показывается под названием медиафайла и только в M³: слушатели ее никогда не видят
 
 ### Скрытые и отсутствующие медиа {#hidden-and-missing-media}
 
-Медиа можно скрыть из списка встречи, не удаляя автоматически загруженные файлы. Если медиа были скрыты по ошибке, выберите **Показать скрытые медиа** для выбранного дня.
+Медиа можно скрыть из списка встречи, не удаляя автоматически загруженные файлы. If media is hidden by mistake, use **Show hidden media** for the selected day, or undo it right away if **Undo changes to the media list** is turned on.
 
 Если M³ сообщает об отсутствующих медиа, сначала проверьте, не должен ли этот материал стать доступным ближе к дате встречи. Недостающий материал также можно добавить вручную через меню **Добавить медиа** или перетащив его в список медиа.
 
@@ -84,7 +85,7 @@ M³ автоматически распределяет медиа по типа
 
 <!-- - **Fullscreen** - Toggle fullscreen mode -->
 
-- **Масштаб и панорамирование** — удерживая Ctrl или Shift, прокрутите колесико мыши или сведите либо разведите пальцы на сенсорной панели, чтобы изменить масштаб, а затем перетаскивайте изображение, чтобы сдвинуть его (для изображений)
+- **Zoom/Pan** - Hold Ctrl or Shift and use the mouse wheel, or pinch on a touchpad, to zoom, then drag to pan (for images; see [Zoom and Pan](#zoom-pan) for moving in a straight line)
 - **Предпросмотр в реальном времени** — если эта функция включена, в главном окне приложения показывается предпросмотр окна мультимедиа, которое видят зрители
 - **Скорость воспроизведения** — если эта функция включена в настройках, скорость аудио и видео можно менять в контекстном меню медиафайла
 
@@ -107,6 +108,9 @@ M³ автоматически распределяет медиа по типа
 
 - **Увеличение и уменьшение** — удерживая Ctrl или Shift, прокрутите колесико мыши, сведите или разведите пальцы на сенсорной панели либо используйте кнопки масштаба на миниатюре
 - **Панорамирование** — после увеличения нажмите на миниатюру и перетаскивайте ее, чтобы сдвинуть изображение (чтобы изменить порядок элемента, перетаскивайте остальную часть строки)
+- **Move in a Straight Line** - To move a zoomed-in image exactly sideways or up and down, turn on one or both of these settings, under Interface & Shortcuts:
+  - [**Hold Shift to move zoomed-in images in a straight line**](/settings-guide#enable-image-pan-axis-lock): hold Shift while you drag the thumbnail, and the image only moves the way you're dragging it the most
+  - [**Show arrows on zoomed-in images**](/settings-guide#show-image-pan-buttons): arrows show at the top right of the thumbnail when you point at it. Click one to move a little in that direction, or hold it down to keep moving
 - **Сбросить масштаб** — нажмите, чтобы вернуть исходный масштаб
 
 #### Горячие клавиши {#user-guide-keyboard-shortcuts}
