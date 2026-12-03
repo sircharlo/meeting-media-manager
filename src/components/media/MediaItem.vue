@@ -511,6 +511,10 @@
                 </div>
               </q-tooltip>
             </div>
+            <!-- No color of their own: the drag handle and "..." button take
+                 the title's, from the parent they share, so they read as
+                 well as it does on a selected or hovered row. The accent's
+                 shade (accent-400) nearly vanished into the selection. -->
             <div
               class="hover-actions-overlay hover-reveal absolute-right row items-center no-wrap q-mr-sm"
             >
@@ -521,7 +525,6 @@
                   child ? 'group-child-drag-handle' : 'section-drag-handle',
                   'q-mr-xs',
                 ]"
-                color="accent-400"
                 name="mmm-drag-n-drop"
                 size="sm"
               >
@@ -533,7 +536,6 @@
                 ref="moreButton"
                 :aria-label="t('more-options')"
                 class="q-mr-xs"
-                color="accent-400"
                 dense
                 flat
                 icon="mmm-dots"
