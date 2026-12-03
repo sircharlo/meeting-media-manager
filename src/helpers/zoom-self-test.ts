@@ -427,7 +427,11 @@ const runSteps = async (
       const prepare = prepareMediaWindow ?? skip('No media window to share');
       restoreMediaWindow = await prepare();
       if (!(await startSharingMediaInZoom(titles.shareButtonTitle))) {
-        fail('Sharing did not start');
+        // The Share entry M³ went by, escaped, so it can be compared with
+        // the names Zoom showed in the report (MMM-V2-3PQ).
+        fail(
+          `Sharing did not start (Share entry ${describeForReport(titles.shareButtonTitle)})`,
+        );
       }
       const { done } = await waitFor(meetingState, (state) => state.sharing);
       if (!done) fail('Zoom does not show a share in progress');

@@ -440,6 +440,24 @@ describe('Zoom media sharing', () => {
     );
   });
 
+  it('names the Share entry M³ looked for when sharing fails', async () => {
+    failing = { 'start-share': 'share-picker-not-found' };
+    const { startSharingMediaInZoom } = await import('../zoom');
+
+    expect(await startSharingMediaInZoom()).toBe(false);
+
+    // MMM-V2-3PQ: what M³ looked for, escaped, so it can be compared with
+    // the names Zoom showed, which every Zoom report now carries.
+    await vi.waitFor(() =>
+      expect(sentryMocks.addBreadcrumb).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({ expectedTitle: '"Share"' }),
+          message: 'Zoom action failed: start-share',
+        }),
+      ),
+    );
+  });
+
   it('does not report a cancelled share as failed', async () => {
     failing = { 'start-share': 'cancelled' };
     const { startSharingMediaInZoom } = await import('../zoom');
@@ -1145,6 +1163,59 @@ describe('Zoom setup assistant', () => {
     // Only the latest ones are kept.
     for (let i = 0; i < 25; i++) await getZoomMeetingState(); // NOSONAR: sequential - one failure each
     expect(takeZoomActionFailures()).toHaveLength(20);
+  });
+
+  it('leaves the names M³ looked for with a failed action, escaped', async () => {
+    zoomCommandMock.mockResolvedValue({
+      error: 'share-toolbar-mic-button-not-found',
+      ok: false,
+      snapshot: { shareToolbar: ['Mute\u00a0mic', 'Stop share'] },
+    });
+    const { setZoomHostMic, takeZoomActionFailures } = await import('../zoom');
+
+    await setZoomHostMic(true, { micOffTitle: 'Unmute', micOnTitle: 'Mute' });
+
+    // MMM-V2-3PQ: the name M³ expected, its other state's, and the names
+    // Zoom showed, all escaped: a lookalike character then shows up.
+    await vi.waitFor(() =>
+      expect(sentryMocks.addBreadcrumb).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({
+            expectedTitle: '"Mute"',
+            otherTitle: '"Unmute"',
+            shareToolbarTitles: ['"Mute\\u00a0mic"', '"Stop share"'],
+          }),
+          message: 'Zoom action failed: set-mic',
+        }),
+      ),
+    );
+    // Kept for the check's own report, with the same names.
+    expect(takeZoomActionFailures()).toContainEqual(
+      expect.objectContaining({
+        action: 'set-mic',
+        expectedTitle: '"Mute"',
+        otherTitle: '"Unmute"',
+      }),
+    );
+  });
+
+  it('keeps which state of a camera button it looked for, escaped', async () => {
+    failing = { 'set-video': 'video-not-changed' };
+    const { setZoomHostVideo, takeZoomActionFailures } =
+      await import('../zoom');
+
+    await setZoomHostVideo(true, {
+      videoOffTitle: 'Start Video',
+      videoOnTitle: 'Stop Video',
+    });
+
+    expect(takeZoomActionFailures()).toContainEqual(
+      expect.objectContaining({
+        action: 'set-video',
+        expectedTitle: '"Stop Video"',
+        otherTitle: '"Start Video"',
+      }),
+    );
   });
 
   it('joins computer audio for the microphone step without telling the checklist', async () => {
