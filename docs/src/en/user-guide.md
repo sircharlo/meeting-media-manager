@@ -81,7 +81,7 @@ The media player provides comprehensive controls:
 <!-- - **Previous/Next** - Navigate between media items
 - **Volume** - Adjust playback volume -->
 <!-- - **Fullscreen** - Toggle fullscreen mode -->
-- **Zoom/Pan** - Hold Ctrl or Shift and use the mouse wheel, or pinch on a touchpad, to zoom, then drag to pan (for images)
+- **Zoom/Pan** - Hold Ctrl or Shift and use the mouse wheel, or pinch on a touchpad, to zoom, then drag to pan (for images; see [Zoom and Pan](#zoom-pan) for moving in a straight line)
 - **Live Preview** - When enabled, show a preview of the audience media window in the main app
 - **Playback Speed** - When enabled in settings, adjust audio and video speed from the media item context menu
 
@@ -103,6 +103,9 @@ For images and videos:
 
 - **Zoom In/Out** - Hold Ctrl or Shift and use the mouse wheel, pinch on a touchpad, or use the zoom controls on the thumbnail
 - **Pan** - Once zoomed in, click and drag the thumbnail to move the image around (drag the rest of the row to reorder the item)
+- **Move in a Straight Line** - To move a zoomed-in image exactly sideways or up and down, turn on one or both of these settings, under Interface & Shortcuts:
+  - [**Hold Shift to move zoomed-in images in a straight line**](/settings-guide#enable-image-pan-axis-lock): hold Shift while you drag the thumbnail, and the image only moves the way you're dragging it the most
+  - [**Show arrows on zoomed-in images**](/settings-guide#show-image-pan-buttons): arrows show at the top right of the thumbnail when you point at it. Click one to move a little in that direction, or hold it down to keep moving
 - **Reset Zoom** - Click to return to original zoom
 
 #### Keyboard Shortcuts {#user-guide-keyboard-shortcuts}

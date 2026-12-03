@@ -145,6 +145,48 @@
               mode="out-in"
               name="fade"
             >
+              <!-- Hold-to-pan arrows (the showImagePanButtons setting), at
+                   the top, clear of the zoom controls at the bottom. No
+                   context menu from a long press on a touch screen. -->
+              <div
+                v-if="showPanArrows"
+                class="absolute-top-right q-mr-xs q-mt-xs row"
+                @contextmenu.prevent.stop
+                @pointerdown.stop
+              >
+                <div
+                  class="bg-semi-black row rounded-borders thumbnail-pan-arrows"
+                >
+                  <template
+                    v-for="(direction, index) in PAN_DIRECTIONS"
+                    :key="direction"
+                  >
+                    <q-separator
+                      v-if="index > 0"
+                      class="bg-grey-8 q-my-xs"
+                      vertical
+                    />
+                    <q-badge
+                      color="transparent"
+                      style="padding: 5px; cursor: pointer"
+                      @pointercancel="stopArrowPan"
+                      @pointerdown="startArrowPan($event, direction)"
+                      @pointerleave="stopArrowPan"
+                      @pointerup="stopArrowPan"
+                    >
+                      <q-icon color="white" :name="`mmm-${direction}`" />
+                    </q-badge>
+                  </template>
+                </div>
+              </div>
+            </transition>
+            <transition
+              appear
+              enter-active-class="animated fadeIn"
+              leave-active-class="animated fadeOut"
+              mode="out-in"
+              name="fade"
+            >
               <div
                 v-if="isThumbnailZoomed"
                 class="absolute-bottom-left q-ml-xs q-mb-xs row"
@@ -1544,6 +1586,10 @@ import { triggerMediaWindowAutoHide } from 'src/helpers/mediaWindowAutoHide';
 import { createTemporaryNotification } from 'src/helpers/notifications';
 import {
   getThumbnailZoomPan,
+  lockToDominantAxis,
+  PAN_DIRECTIONS,
+  panArrowOffset,
+  type PanDirection,
   saveThumbnailZoomPan,
 } from 'src/helpers/thumbnail-zoom-pan';
 import {
@@ -1574,7 +1620,15 @@ import {
   useMediaConversionStore,
 } from 'stores/media-conversion';
 import { useObsStateStore } from 'stores/obs-state';
-import { computed, nextTick, onMounted, ref, useTemplateRef, watch } from 'vue';
+import {
+  computed,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  useTemplateRef,
+  watch,
+} from 'vue';
 import { useI18n } from 'vue-i18n';
 import VueZoomable from 'vue-zoomable';
 
@@ -3219,7 +3273,15 @@ const moveThumbnailPan = (event: PointerEvent) => {
     return;
   }
   isPanningThumbnail.value = true;
-  setPan(drag.panAtStart.x + deltaX, drag.panAtStart.y + deltaY);
+  // With Shift held (the enableImagePanAxisLock setting), along one axis
+  // only. Read on every move, so pressing or letting go of Shift mid-drag
+  // takes effect at once. Shift + click (range selection), Shift + wheel and
+  // Shift + double-click (zoom) don't move the pointer, so they're unchanged.
+  const move =
+    event.shiftKey && currentSettings.value?.enableImagePanAxisLock
+      ? lockToDominantAxis(deltaX, deltaY)
+      : { x: deltaX, y: deltaY };
+  setPan(drag.panAtStart.x + move.x, drag.panAtStart.y + move.y);
 };
 
 const cancelThumbnailPan = (event: PointerEvent) => {
@@ -3244,6 +3306,60 @@ const swallowClickAfterThumbnailPan = (event: MouseEvent) => {
   swallowNextThumbnailClick = false;
   event.stopPropagation();
 };
+
+// Hold-to-pan arrows on a zoomed-in thumbnail, while it's pointed at (the
+// showImagePanButtons setting): for moving it in a straight line, which is
+// easy to miss by dragging. A press moves it 5px, then holding it down keeps
+// it going, 1.5px a frame, from half a second on.
+const PAN_ARROW_FIRST_STEP_PX = 5;
+const PAN_ARROW_STEP_PX = 1.5;
+const PAN_ARROW_HOLD_DELAY_MS = 500;
+
+const showPanArrows = computed(
+  () =>
+    !!currentSettings.value?.showImagePanButtons &&
+    isThumbnailZoomed.value &&
+    hoveringMediaItem.value,
+);
+
+let panArrowTimeout: null | ReturnType<typeof setTimeout> = null;
+let panArrowFrame: null | number = null;
+
+const panByArrow = (direction: PanDirection, step: number) => {
+  const offset = panArrowOffset(direction, step);
+  setPan(mediaPan.value.x + offset.x, mediaPan.value.y + offset.y);
+};
+
+const stopArrowPan = () => {
+  if (panArrowTimeout !== null) {
+    clearTimeout(panArrowTimeout);
+    panArrowTimeout = null;
+  }
+  if (panArrowFrame !== null) {
+    cancelAnimationFrame(panArrowFrame);
+    panArrowFrame = null;
+  }
+};
+
+// Pointer events rather than mouse ones, so an arrow can be held on a touch
+// screen too. preventDefault suppresses the compatibility mouse events, so
+// the row's mouseup-driven selection doesn't fire on release.
+const startArrowPan = (event: PointerEvent, direction: PanDirection) => {
+  if (event.button !== 0) return;
+  event.preventDefault();
+  stopArrowPan();
+  panByArrow(direction, PAN_ARROW_FIRST_STEP_PX);
+  panArrowTimeout = setTimeout(() => {
+    panArrowTimeout = null;
+    const step = () => {
+      panByArrow(direction, PAN_ARROW_STEP_PX);
+      panArrowFrame = requestAnimationFrame(step);
+    };
+    step();
+  }, PAN_ARROW_HOLD_DELAY_MS);
+};
+
+onBeforeUnmount(stopArrowPan);
 
 const MAX_WHEEL_ZOOM = 5;
 const MAX_WHEEL_ZOOM_STEP = 0.1;
@@ -3529,6 +3645,12 @@ watch(
   },
 );
 
+// The pan arrows can go away while one is held down (the zoom was reset, or
+// the setting turned off), and then never get its pointerup.
+watch(showPanArrows, (shown) => {
+  if (!shown) stopArrowPan();
+});
+
 watch(contextMenu, (val) => {
   if (!val) menuTarget.value = true;
 });
@@ -3741,10 +3863,11 @@ watch(
   cursor: grabbing;
 }
 
-// The zoom and reset buttons sit on the image itself, which can be anything
-// from white to black: a light halo stands them out from a dark image and a
-// dark one from a light image, so one of the two always shows.
-.thumbnail-zoom-control {
+// The zoom, reset and pan buttons sit on the image itself, which can be
+// anything from white to black: a light halo stands them out from a dark
+// image and a dark one from a light image, so one of the two always shows.
+.thumbnail-zoom-control,
+.thumbnail-pan-arrows {
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.55),
     0 0 6px 2px rgba(0, 0, 0, 0.65);
@@ -3752,6 +3875,13 @@ watch(
   :deep(.q-icon) {
     filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.9));
   }
+}
+
+// Held down with a finger, an arrow keeps panning instead of the touch
+// scrolling the list or selecting text.
+.thumbnail-pan-arrows {
+  touch-action: none;
+  user-select: none;
 }
 
 .media-item__time {

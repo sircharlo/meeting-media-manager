@@ -1146,6 +1146,18 @@ export const settingsDefinitions: SettingsItems = {
     subgroup: 'mediaItemNotes',
     type: 'toggle',
   },
+  // For moving a zoomed-in image in a straight line, which is easy to miss
+  // by dragging (see MediaItem.vue).
+  showImagePanButtons: {
+    group: 'interfaceShortcuts',
+    subgroup: 'imageZoomPan',
+    type: 'toggle',
+  },
+  enableImagePanAxisLock: {
+    group: 'interfaceShortcuts',
+    subgroup: 'imageZoomPan',
+    type: 'toggle',
+  },
   // The toggle and the checklist/category arrays are all rendered by
   // SettingsMeetingChecklists.vue (a hand-written editor, not BaseInput) so
   // they read as one consistently-styled settings card instead of the
@@ -1258,6 +1270,7 @@ export const defaultSettings: SettingsValues = {
   enableCustomEvents: false,
   enableExtraCache: false,
   enableFolderWatcher: false,
+  enableImagePanAxisLock: false,
   enableKeyboardShortcuts: false,
   enableMediaAutoExport: false,
   enableMediaDisplayButton: false,
@@ -1427,6 +1440,7 @@ export const defaultSettings: SettingsValues = {
   shortcutMediaStop: null,
   shortcutMediaWindow: null,
   shortcutMusic: null,
+  showImagePanButtons: false,
   showMediaDragHandle: true,
   suppressHardwareAccelerationReminder: false,
   timerAutoOpen: false,

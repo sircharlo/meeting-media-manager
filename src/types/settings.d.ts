@@ -194,6 +194,7 @@ export type SettingsItemSubgroup =
   | 'dragAndDrop'
   | 'featureSuggestions'
   | 'folderWatcher'
+  | 'imageZoomPan'
   | 'interfaceDisplay'
   | 'keyboardShortcuts'
   | 'language'
@@ -261,6 +262,8 @@ export interface SettingsValues {
   enableCustomEvents: boolean;
   enableExtraCache: boolean;
   enableFolderWatcher: boolean;
+  /** Shift + drag moves a zoomed-in image's thumbnail along one axis only. */
+  enableImagePanAxisLock: boolean;
   enableKeyboardShortcuts: boolean;
   enableMediaAutoExport: boolean;
   enableMediaDisplayButton: boolean;
@@ -356,6 +359,8 @@ export interface SettingsValues {
   shortcutMediaStop: null | string;
   shortcutMediaWindow: null | string;
   shortcutMusic: null | string;
+  /** Hold-to-pan arrows on a zoomed-in image's thumbnail. */
+  showImagePanButtons: boolean;
   showMediaDragHandle: boolean;
   suppressHardwareAccelerationReminder: boolean;
   timerAutoOpen: boolean;
