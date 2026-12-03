@@ -848,37 +848,37 @@ Magdagdag ng maikling note sa anumang media item gamit ang **Magdagdag ng note**
 
 **Default**: `false`
 
-### Zoomed-In Images {#image-zoom-pan}
+### Mga Naka-zoom In na Larawan {#image-zoom-pan}
 
-Once an image is zoomed in, dragging its thumbnail moves the image around. These settings help move it exactly sideways or up and down, which is easy to miss by dragging, especially when it's zoomed in a lot. See [Zoom and Pan](/user-guide#zoom-pan).
+Kapag naka-zoom in na ang isang larawan, maigagalaw ito sa pag-drag sa thumbnail nito. Nakakatulong ang mga setting na ito para maigalaw ito nang eksaktong pakaliwa't pakanan o pataas at pababa, na mahirap gawin nang tama sa pag-drag, lalo na kapag malaki ang pagka-zoom in nito. Tingnan ang [Zoom at Pan](/user-guide#zoom-pan).
 
-#### Show Arrows on Zoomed-In Images {#show-image-pan-buttons}
+#### Ipakita ang mga Arrow sa mga Naka-zoom In na Larawan {#show-image-pan-buttons}
 
 <!-- **Setting**: `showImagePanButtons` -->
 
-Show arrow buttons at the top right of a zoomed-in image's thumbnail, while you point at it, to move around in the image in a straight line: up, down, left or right. Click an arrow to move a little, or hold it down to keep moving. Dragging the thumbnail still works too.
+Magpakita ng mga arrow button sa kanang itaas ng thumbnail ng naka-zoom in na larawan, habang nakatapat dito ang mouse, para maigalaw nang diretso ang larawan: pataas, pababa, pakaliwa, o pakanan. I-click ang isang arrow para gumalaw nang kaunti, o pindutin ito nang matagal para tuloy-tuloy na gumalaw. Puwede pa ring i-drag ang thumbnail. The arrows also show over a zoomed-in image in the [Prepare view](/user-guide#prepare-media).
 
 **Default**: `false`
 
-#### Hold Shift to Move Zoomed-In Images in a Straight Line {#enable-image-pan-axis-lock}
+#### Pindutin nang Matagal ang Shift para Maigalaw nang Diretso ang mga Naka-zoom In na Larawan {#enable-image-pan-axis-lock}
 
 <!-- **Setting**: `enableImagePanAxisLock` -->
 
-While you drag the thumbnail of a zoomed-in image, hold Shift to move the image only sideways or only up and down, whichever way you're dragging it the most since you started dragging. Let go of Shift to move it freely again. Shift + click still selects a range of media items, and Shift + mouse wheel still zooms.
+Habang dina-drag mo ang thumbnail ng naka-zoom in na larawan, pindutin nang matagal ang Shift para maigalaw ang larawan nang pakaliwa't pakanan lang o pataas at pababa lang, depende kung saang direksiyon mo ito mas na-drag mula nang simulan mo ang pag-drag. Bitawan ang Shift para malaya uli itong maigalaw. Pumipili pa rin ang Shift + click ng range ng mga media item, at pang-zoom pa rin ang Shift + mouse wheel. This works the same way when you drag an image in the [Prepare view](/user-guide#prepare-media).
 
 **Default**: `false`
 
-### Undo {#undo}
+### Pag-undo {#undo}
 
-#### Undo Changes to the Media List {#enable-media-list-undo}
+#### I-undo ang mga Pagbabago sa Listahan ng Media {#enable-media-list-undo}
 
 <!-- **Setting**: `enableMediaListUndo` -->
 
-After you hide, delete or move media items, M³ shows a notification with an **Undo** button for a few seconds. Moving includes dragging items into a new order or to another section, **Move to section**, **Move up**/**Move down**, and **Reset order**.
+Pagkatapos mong magtago, mag-delete, o maglipat ng mga media item, magpapakita ang M³ ng notification na may button na **I-undo** sa loob ng ilang segundo. Kasama sa paglilipat ang pag-drag ng mga item sa bagong pagkakasunod-sunod o sa ibang seksiyon, ang **Ilipat sa seksiyon**, ang **Ilipat pataas**/**Ilipat pababa**, at ang **I-reset ang pagkakasunod-sunod**.
 
-You can also press Ctrl+Z (Cmd+Z on a Mac) in the media list to undo your recent changes one at a time, up to the last 20. Changes can be undone until you go to another day or switch profiles. In a text field, Ctrl+Z still undoes your typing, as usual. If you assigned Ctrl+Z to one of M³'s [keyboard shortcuts](#settings-guide-keyboard-shortcuts), that shortcut comes first: use the **Undo** button instead.
+Puwede mo ring pindutin ang Ctrl+Z (Cmd+Z sa Mac) sa listahan ng media para i-undo isa-isa ang mga kamakailang pagbabago mo, hanggang sa huling 20. Puwedeng i-undo ang mga pagbabago hanggang lumipat ka sa ibang araw o magpalit ng profile. Sa isang text field, ina-undo pa rin ng Ctrl+Z ang tina-type mo, gaya ng dati. Kung itinakda mo ang Ctrl+Z sa isa sa mga [keyboard shortcut](#settings-guide-keyboard-shortcuts) ng M³, mauuna ang shortcut na iyon: gamitin na lang ang button na **I-undo**.
 
-If the media list changed in the meantime, for example because a meeting's media was updated and an item it would bring back is gone, M³ says that the change can't be undone anymore and leaves the list as it is.
+Kung nagbago na ang listahan ng media mula noon, halimbawa dahil na-update ang media ng isang pulong at wala na ang item na ibabalik sana, sasabihin ng M³ na hindi na maa-undo ang pagbabago at hindi nito gagalawin ang listahan.
 
 **Default**: `false`
 
