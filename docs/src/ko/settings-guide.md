@@ -838,6 +838,16 @@ OBS 녹화 컨트롤이 활성화되어 있으면 이 옵션은 표시되지 않
 
 **기본값**: `true`
 
+### Media Notes {#media-notes}
+
+#### Notes on Media Items {#enable-media-item-notes}
+
+<!-- **Setting**: `enableMediaItemNotes` -->
+
+Add a short note to any media item, with **Add a note** in its menu: for example, the word or phrase the speaker will use as the cue to show a picture or a video during the public talk. The note shows under the item's name, in M³ only. It's never shown on the media display or the remote view, never used for the names of exported files, and never included in error reports. The item's own name stays the same. Turning this setting off hides the notes without deleting them.
+
+**기본값**: `false`
+
 ### 집회 전후 빠른 작업 {#before-after-meeting-quick-actions}
 
 #### 집회 빠른 작업 표시 {#enable-meeting-quick-actions}
