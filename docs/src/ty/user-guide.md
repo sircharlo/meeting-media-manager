@@ -53,6 +53,7 @@ Te vāhi matapihi mātāmua o te M³ e rave rahi ïa tu’u vāhi faufa’a rahi
 - **Te mau tu’u vāhi ta’a ’ē** — ’E nehenehe tā ’oe e hāmani i te mau tu’u vāhi ta’a ’ē nō te mau rorouira tāpiri, mai te peu ’aore e putuputura’a i taua mahana ra
 - **Fa’anahora’a na roto i te rima** - A huti i te mau rāve’a ha’ata’i i roto i te rēni ’oe e hina’aro, ’aore rā a fa’aho’i fa’ahou i te rēni i te tahi atu taime
 - **Fa’ata’i-fa’ahou-ra’a** - A fa’ata’i i te ho’e ana’e rāve’a ha’ata’i ma te fa’a’ohipa i te huru loop, ’aore rā a fa’ata’i fa’ahou i te mau mea ato’a i roto i te hō’ē tuha’a e tae roa atu i te taime e fa’aore-ā-hia ai e ’oe
+- **Notes for the Operator** - With **Notes on media items** turned on in Settings, add a short note to a media item from its menu, such as the word the speaker will say when it's time to show it. The note shows under the item's name, in M³ only: the audience never sees it
 
 ### Te mau rāve’a ha’ata’i hunahia ’e tei mo’ehia {#hidden-and-missing-media}
 
