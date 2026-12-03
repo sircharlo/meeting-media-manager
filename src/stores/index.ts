@@ -1,6 +1,6 @@
-import { createSentryPiniaPlugin } from '@sentry/vue';
 import { createPinia } from 'pinia';
 import piniaPluginPersistedstate from 'pinia-plugin-persistedstate';
+import { createSentryPiniaPlugin } from 'src/stores/sentry-pinia';
 import { redactStateForSentry } from 'src/stores/sentry-state';
 
 import { defineStore } from '#q-app';
@@ -72,9 +72,8 @@ export default defineStore(() => {
   pinia.use(
     createSentryPiniaPlugin({
       actionTransformer: piniaBreadcrumbActionTransformer,
-      // Only leaves out the state as an attachment: the plugin still adds it
-      // to every report, as its "state" context, hence the redaction.
-      attachPiniaState: false,
+      // Every report carries the state, as its "state" context, hence the
+      // redaction.
       stateTransformer: redactStateForSentry,
     }),
   );
