@@ -53,6 +53,7 @@ M³ organise automatiquement les médias par type de réunion et section :
 - **Sections personnalisées** - Vous pouvez créer des sections personnalisées pour des médias supplémentaires si aucune réunion n'est programmée ce jour-là
 - **Tri manuel** - Faites glisser les éléments multimédias pour les classer dans l'ordre souhaité, et réinitialisez l'ordre si nécessaire
 - **Lecture en boucle** - Lire un élément multimédia en boucle ou répéter tous les éléments d'une section jusqu'à ce que la lecture soit arrêtée manuellement
+- **Notes for the Operator** - With **Notes on media items** turned on in Settings, add a short note to a media item from its menu, such as the word the speaker will say when it's time to show it. The note shows under the item's name, in M³ only: the audience never sees it
 
 ### Médias cachés et manquants {#hidden-and-missing-media}
 

@@ -838,6 +838,16 @@ Mostra una piccola maniglia su ogni elemento multimediale per trascinarlo e rior
 
 **Predefinito**: `true`
 
+### Media Notes {#media-notes}
+
+#### Notes on Media Items {#enable-media-item-notes}
+
+<!-- **Setting**: `enableMediaItemNotes` -->
+
+Add a short note to any media item, with **Add a note** in its menu: for example, the word or phrase the speaker will use as the cue to show a picture or a video during the public talk. The note shows under the item's name, in M³ only. It's never shown on the media display or the remote view, never used for the names of exported files, and never included in error reports. The item's own name stays the same. Turning this setting off hides the notes without deleting them.
+
+**Predefinito**: `false`
+
 ### Azioni rapide prima/dopo l'adunanza {#before-after-meeting-quick-actions}
 
 #### Mostra le azioni rapide per l'adunanza {#enable-meeting-quick-actions}

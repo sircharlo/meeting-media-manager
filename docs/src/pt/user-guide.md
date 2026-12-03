@@ -53,6 +53,7 @@ O M³ organiza automaticamente a mídia por tipo de reunião e por seção:
 - **Seções personalizadas** - Você pode criar seções personalizadas para mídia adicional se não houver reunião programada nesse dia
 - **Classificação manual** - Arraste os itens de mídia para a ordem que você precisa, ou redefina a ordem quando necessário
 - **Reprodução repetida** - Repita um único item de mídia ou repita cada item em uma seção até que a reprodução seja parada manualmente
+- **Notes for the Operator** - With **Notes on media items** turned on in Settings, add a short note to a media item from its menu, such as the word the speaker will say when it's time to show it. The note shows under the item's name, in M³ only: the audience never sees it
 
 ### Mídia oculta e ausente {#hidden-and-missing-media}
 

@@ -53,6 +53,7 @@ Awtomatikong inaayos ng M³ ang media ayon sa klase ng pulong at seksiyon:
 - **Mga custom na seksiyon** - Puwede kang gumawa ng mga custom na seksiyon para sa karagdagang media kung walang nakaiskedyul na pulong sa araw na iyon
 - **Manu-manong pag-aayos** - I-drag ang mga media item sa pagkakasunod-sunod na kailangan mo, o i-reset ang pagkakasunod-sunod kapag kailangan
 - **Paulit-ulit na playback** - I-loop ang isang media item o ulitin ang lahat ng item sa isang seksiyon hanggang sa manu-manong ihinto ang playback
+- **Notes for the Operator** - With **Notes on media items** turned on in Settings, add a short note to a media item from its menu, such as the word the speaker will say when it's time to show it. The note shows under the item's name, in M³ only: the audience never sees it
 
 ### Nakatago at Nawawalang Media {#hidden-and-missing-media}
 

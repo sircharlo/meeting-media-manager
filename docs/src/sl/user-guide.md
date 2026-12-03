@@ -53,6 +53,7 @@ M³ samodejno organizira multimedijsko vsebino glede na vrsto shoda in razdelek:
 - **Deli po meri** - ustvarite lahko dele po meri za dodatne multimedijsko vsebino, če na določen dan ni načrtovan noben shod.
 - **Ročno razvrščanje** – Povleci multimedijske elemente v želeni vrstni red ali po potrebi ponastavi vrstni red
 - **Ponavljajoče predvajanje** – Ponavljaj posamezen multimedijski element v zanki ali ponavljaj vse elemente v razdelku, dokler predvajanje ni ročno ustavljeno
+- **Notes for the Operator** - With **Notes on media items** turned on in Settings, add a short note to a media item from its menu, such as the word the speaker will say when it's time to show it. The note shows under the item's name, in M³ only: the audience never sees it
 
 ### Skriti in manjkajoči multimedijski elementi {#hidden-and-missing-media}
 

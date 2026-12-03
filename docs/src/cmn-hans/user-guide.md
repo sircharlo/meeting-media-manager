@@ -53,6 +53,7 @@ M³ 会按聚会类型和节目部分自动整理媒体：
 - **自定义部分** —— 即使某个日期没有安排聚会，也可以建立自定义部分并添加媒体
 - **手动排序** —— 可以拖动媒体项目调整顺序，也可以根据需要重置排序
 - **循环播放** —— 可以循环播放单个媒体项目，也可以重复播放某个部分中的所有媒体，直到手动停止
+- **Notes for the Operator** - With **Notes on media items** turned on in Settings, add a short note to a media item from its menu, such as the word the speaker will say when it's time to show it. The note shows under the item's name, in M³ only: the audience never sees it
 
 ### 隐藏和缺失的媒体 {#hidden-and-missing-media}
 

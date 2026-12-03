@@ -53,6 +53,7 @@ M³ автоматически распределяет медиа по типа
 - **Пользовательские разделы** — если в этот день встреча не запланирована, можно создать пользовательские разделы для дополнительных медиа
 - **Ручная сортировка** — перетаскивайте медиафайлы в нужном порядке или при необходимости сбрасывайте порядок
 - **Повторное воспроизведение** — зацикливайте отдельный медиафайл или повторяйте все элементы раздела, пока воспроизведение не будет остановлено вручную
+- **Notes for the Operator** - With **Notes on media items** turned on in Settings, add a short note to a media item from its menu, such as the word the speaker will say when it's time to show it. The note shows under the item's name, in M³ only: the audience never sees it
 
 ### Скрытые и отсутствующие медиа {#hidden-and-missing-media}
 

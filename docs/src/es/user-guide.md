@@ -53,6 +53,7 @@ M³ organiza automáticamente los archivos multimedia por tipo de reunión y sec
 - **Secciones personalizadas** - Puedes crear secciones personalizadas para archivos multimedia adicionales si no hay una reunión programada ese día
 - **Orden manual** - Arrastra los archivos multimedia para ponerlos en el orden que necesites o restablece el orden cuando haga falta
 - **Reproducción repetida** - Repite un solo archivo multimedia o todos los elementos de una sección hasta que la reproducción se detenga manualmente
+- **Notes for the Operator** - With **Notes on media items** turned on in Settings, add a short note to a media item from its menu, such as the word the speaker will say when it's time to show it. The note shows under the item's name, in M³ only: the audience never sees it
 
 ### Archivos multimedia ocultos y faltantes {#hidden-and-missing-media}
 

@@ -53,6 +53,7 @@ M³ organizza automaticamente i media per tipo di adunanza e sezione:
 - **Sezioni personalizzate** - Se in un determinato giorno non è prevista alcuna adunanza, puoi creare sezioni personalizzate per media aggiuntivi
 - **Ordinamento manuale** - Trascina gli elementi multimediali nell'ordine che ti serve, oppure reimposta l'ordine quando necessario
 - **Riproduzione ripetuta** - Metti in loop un singolo elemento multimediale o ripeti ogni elemento di una sezione finché la riproduzione non viene interrotta manualmente
+- **Notes for the Operator** - With **Notes on media items** turned on in Settings, add a short note to a media item from its menu, such as the word the speaker will say when it's time to show it. The note shows under the item's name, in M³ only: the audience never sees it
 
 ### Media nascosti e mancanti {#hidden-and-missing-media}
 

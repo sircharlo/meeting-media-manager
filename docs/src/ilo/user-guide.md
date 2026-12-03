@@ -53,6 +53,7 @@ Automatiko nga urnosen ti M³ ti media babaen ti kita ti gimong ken seksion:
 - **Dagiti Custom a Seksion** - Mabalinmo ti mangaramid kadagiti custom a seksion para iti kanayonan a media no awan ti naiskediul a gimong iti dayta nga aldaw
 - **Manual a Panangurnos** - I-drag-mo dagiti media iti urnos a kasapulam, wenno i-reset ti urnos no kasapulan
 - **Ulit-ulit a Panangi-play** - Ulit-ulitan ti maysa a media wenno ulit-ulitan amin nga item iti maysa a seksion agingga nga isardengmo ti panangi-play
+- **Notes for the Operator** - With **Notes on media items** turned on in Settings, add a short note to a media item from its menu, such as the word the speaker will say when it's time to show it. The note shows under the item's name, in M³ only: the audience never sees it
 
 ### Nailemmeng ken Kurang a Media {#hidden-and-missing-media}
 
