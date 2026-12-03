@@ -367,7 +367,7 @@ describe('MediaItem image zoom and pan', () => {
 // The arrows, in their order on screen.
 const panArrowsOf = (item: VueWrapper) => {
   const [up, down, left, right] = item
-    .findAll('.thumbnail-pan-arrows .q-badge')
+    .findAll('.image-pan-arrows .q-badge')
     .map((badge) => badge.element);
   return { down, left, right, up };
 };
@@ -384,15 +384,15 @@ describe('MediaItem image pan arrows (showImagePanButtons)', () => {
     const item = mountImageItem();
     await zoomTo(item, 2);
     await pointAt(item);
-    expect(item.find('.thumbnail-pan-arrows').exists()).toBe(false);
+    expect(item.find('.image-pan-arrows').exists()).toBe(false);
 
     useSettings({ showImagePanButtons: true });
     await flushPromises();
-    expect(item.findAll('.thumbnail-pan-arrows .q-badge')).toHaveLength(4);
+    expect(item.findAll('.image-pan-arrows .q-badge')).toHaveLength(4);
 
     // Nothing to pan at zoom 1.
     await zoomTo(item, 1);
-    expect(item.find('.thumbnail-pan-arrows').exists()).toBe(false);
+    expect(item.find('.image-pan-arrows').exists()).toBe(false);
   });
 
   it('moves the view 5px on a press, then 1.5px a frame while held, within the edges', async () => {
