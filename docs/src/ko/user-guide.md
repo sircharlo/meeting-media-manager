@@ -53,6 +53,7 @@ M³는 집회 유형과 섹션에 따라 미디어를 자동으로 정리합니�
 - **사용자 지정 섹션** - 해당 날짜에 예정된 집회가 없으면 추가 미디어를 위한 사용자 지정 섹션을 만들 수 있습니다.
 - **수동 정렬** - 미디어 항목을 원하는 순서로 끌어다 놓거나, 필요할 때 순서를 초기화합니다.
 - **반복 재생** - 직접 재생을 중지할 때까지 미디어 항목 하나를 반복하거나 섹션의 모든 항목을 반복 재생합니다.
+- **Notes for the Operator** - With **Notes on media items** turned on in Settings, add a short note to a media item from its menu, such as the word the speaker will say when it's time to show it. The note shows under the item's name, in M³ only: the audience never sees it
 
 ### 숨긴 미디어 및 누락된 미디어 {#hidden-and-missing-media}
 
