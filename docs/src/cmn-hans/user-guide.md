@@ -52,12 +52,13 @@ M³ 会按聚会类型和节目部分自动整理媒体：
 - **聚会部分** —— 例如公众演讲、上帝话语的宝藏等
 - **自定义部分** —— 即使某个日期没有安排聚会，也可以建立自定义部分并添加媒体
 - **手动排序** —— 可以拖动媒体项目调整顺序，也可以根据需要重置排序
+- **Undo** - Turn on **Undo changes to the media list** in the settings to undo hiding, deleting or moving media, with the **Undo** button M³ shows for a few seconds or with Ctrl+Z (Cmd+Z on a Mac)
 - **循环播放** —— 可以循环播放单个媒体项目，也可以重复播放某个部分中的所有媒体，直到手动停止
-- **Notes for the Operator** - With **Notes on media items** turned on in Settings, add a short note to a media item from its menu, such as the word the speaker will say when it's time to show it. The note shows under the item's name, in M³ only: the audience never sees it
+- **给操作员的备注** —— 在设置中开启**媒体项目备注**后，可以通过媒体项目的菜单为其添加简短备注，例如讲者说到哪个词时就该显示它。备注显示在项目名称下方，只在 M³ 中显示：听众永远看不到
 
 ### 隐藏和缺失的媒体 {#hidden-and-missing-media}
 
-可以把媒体从聚会媒体列表中隐藏，而不会删除自动下载的文件。如果误将媒体隐藏，可以在所选日期使用**显示隐藏的媒体**功能恢复显示。
+可以把媒体从聚会媒体列表中隐藏，而不会删除自动下载的文件。 If media is hidden by mistake, use **Show hidden media** for the selected day, or undo it right away if **Undo changes to the media list** is turned on.
 
 如果 M³ 提示缺少媒体，请先确认该媒体是否预计会在临近聚会日期时提供。你也可以通过**添加媒体**菜单手动添加缺少的项目，或将其拖入媒体列表。
 
@@ -84,7 +85,7 @@ M³ 会按聚会类型和节目部分自动整理媒体：
 
 <!-- - **Fullscreen** - Toggle fullscreen mode -->
 
-- **缩放/平移** - 按住 Ctrl 或 Shift 并滚动鼠标滚轮，或在触控板上双指捏合来缩放，然后拖动来平移（适用于图片）
+- **Zoom/Pan** - Hold Ctrl or Shift and use the mouse wheel, or pinch on a touchpad, to zoom, then drag to pan (for images; see [Zoom and Pan](#zoom-pan) for moving in a straight line)
 - **实时预览** —— 启用后，可以在主应用程序中预览观众看到的媒体窗口
 - **播放速度** —— 在设置中启用后，可以从媒体项目菜单调整音频和视频的播放速度
 
@@ -107,6 +108,9 @@ M³ 会按聚会类型和节目部分自动整理媒体：
 
 - **放大/缩小** - 按住 Ctrl 或 Shift 并滚动鼠标滚轮、在触控板上双指捏合，或使用缩略图上的缩放控件
 - **平移** - 放大后，单击并拖动缩略图来移动图片（拖动该行的其他部分可调整项目顺序）
+- **Move in a Straight Line** - To move a zoomed-in image exactly sideways or up and down, turn on one or both of these settings, under Interface & Shortcuts:
+  - [**Hold Shift to move zoomed-in images in a straight line**](/settings-guide#enable-image-pan-axis-lock): hold Shift while you drag the thumbnail, and the image only moves the way you're dragging it the most
+  - [**Show arrows on zoomed-in images**](/settings-guide#show-image-pan-buttons): arrows show at the top right of the thumbnail when you point at it. Click one to move a little in that direction, or hold it down to keep moving
 - **重置** —— 一键恢复原始缩放比例
 
 #### 键盘快捷键 {#user-guide-keyboard-shortcuts}
