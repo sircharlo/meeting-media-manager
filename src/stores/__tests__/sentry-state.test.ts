@@ -168,6 +168,55 @@ describe('redactStateForSentry', () => {
     });
   });
 
+  // The days' media lists hold titles, files and the operator's notes on
+  // media items.
+  it("leaves out the days' media and the operator's notes", () => {
+    const note = 'When Brother A says “harvest”';
+    const state = {
+      ...makeState(),
+      'jw-store': {
+        ...makeState()['jw-store'],
+        lookupPeriod: {
+          'congregation-id': [
+            {
+              date: '2026-12-06',
+              mediaSections: [{ items: [{ note, title: 'A field' }] }],
+            },
+          ],
+          'other-id': [],
+        },
+      },
+      'media-conversion': {
+        ...makeState()['media-conversion'],
+        pendingConfirmation: [
+          { children: [{ note, uniqueId: 'c' }], note, uniqueId: 'a' },
+          { title: 'No note', uniqueId: 'b' },
+        ],
+      },
+    };
+
+    const redacted = redactStateForSentry(state);
+
+    expect(JSON.stringify(redacted)).not.toContain('harvest');
+    expect(
+      (redacted['jw-store'] as { lookupPeriod: unknown }).lookupPeriod,
+    ).toEqual({
+      'congregation-id': 'FILTERED (length: 1)',
+      'other-id': 'FILTERED (length: 0)',
+    });
+    expect(
+      (redacted['media-conversion'] as { pendingConfirmation: unknown })
+        .pendingConfirmation,
+    ).toEqual([
+      {
+        children: [{ note: '[redacted]', uniqueId: 'c' }],
+        note: '[redacted]',
+        uniqueId: 'a',
+      },
+      { title: 'No note', uniqueId: 'b' },
+    ]);
+  });
+
   it('leaves the stores it knows nothing about as they are', () => {
     expect(redactStateForSentry(makeState())['app-settings']).toEqual({
       migrations: ['firstRun'],

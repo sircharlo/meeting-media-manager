@@ -1,9 +1,10 @@
-import type { TimerData } from 'src/types';
+import type { MediaSectionWithConfig, TimerData } from 'src/types';
 
 import { describe, expect, it } from 'vitest';
 
 import {
   createRemoteViewGate,
+  findMediaItemTitle,
   isRemoteViewOn,
   toRemoteViewData,
   toRemoteViewMedia,
@@ -132,6 +133,71 @@ describe('toRemoteViewData', () => {
       remoteViewShowCountdown: false,
     });
     expect(data.countdownMinutes).toBe(0);
+  });
+});
+
+// The operator's notes are for the operator: the speaker at the lectern
+// sees the media's title, never its note.
+describe('findMediaItemTitle', () => {
+  const sections: MediaSectionWithConfig[] = [
+    {
+      config: { uniqueId: 'pt' },
+      items: [
+        {
+          note: 'Show when the speaker says “harvest”',
+          title: 'A field ready for harvest',
+          type: 'media',
+          uniqueId: 'picture-1',
+        },
+        {
+          children: [
+            {
+              note: 'Second scripture',
+              title: 'A map',
+              type: 'media',
+              uniqueId: 'child-1',
+            },
+          ],
+          title: 'Group',
+          type: 'media',
+          uniqueId: 'group-1',
+        },
+      ],
+    },
+  ];
+
+  it("gives the item's title, never its note, also in a group", () => {
+    expect(findMediaItemTitle(sections, 'picture-1')).toBe(
+      'A field ready for harvest',
+    );
+    expect(findMediaItemTitle(sections, 'child-1')).toBe('A map');
+    expect(findMediaItemTitle(sections, 'other')).toBeUndefined();
+    expect(findMediaItemTitle(sections, undefined)).toBeUndefined();
+  });
+
+  it("sends the page nothing of the playing item's note", () => {
+    const data = toRemoteViewData(
+      running,
+      { remoteViewEnable: true, remoteViewShowMedia: true },
+      toRemoteViewMedia(
+        {
+          action: 'play',
+          currentPosition: 0,
+          currentPositionUpdatedAt: 0,
+          duration: 0,
+          pan: { x: 0, y: 0 },
+          playbackConfirmedToken: 1,
+          playbackRate: 1,
+          playToken: 1,
+          url: 'file:///media/field.jpg',
+          zoom: 1,
+        },
+        findMediaItemTitle(sections, 'picture-1'),
+      ),
+    );
+
+    expect(data.media?.title).toBe('A field ready for harvest');
+    expect(JSON.stringify(data)).not.toContain('harvest”');
   });
 });
 

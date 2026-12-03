@@ -20,6 +20,10 @@ import { MAX_SONGS } from 'src/constants/jw';
 import { isMeetingDay } from 'src/helpers/date';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import {
+  restoreKeptMediaNotes,
+  withNoteOf,
+} from 'src/helpers/media-item-notes';
+import {
   findMediaSection,
   getOrCreateMediaSection,
 } from 'src/helpers/media-sections';
@@ -170,9 +174,11 @@ export function deduplicateById<T extends { uniqueId: string }>(
  * from the newMediaItems, if the existing item is a placeholder (has no fileUrl) or if the
  * incoming item's own content has changed (see hasDynamicMediaContentChanged) - preserving
  * the existing item's `hidden`/`sortOrderOriginal` state in the latter case, since those are
- * user customizations rather than JW.org-sourced content.
+ * user customizations rather than JW.org-sourced content. The operator's note on the item
+ * is kept in both cases.
  * If there is no match at all, the item from the source array will be added to
- * the appropriate section.
+ * the appropriate section, with the note kept for it if the day's media was refreshed
+ * (see keepMediaItemNotes).
  * @param targetDay The day object containing mediaSections to search and modify
  * @param newMediaItems Record of section identifiers to arrays of new media items
  */
@@ -241,7 +247,7 @@ export function replaceMissingMediaByPubMediaId(
 
       // Handle items without pubMediaId (use uniqueId matching)
       if (!item.pubMediaId) {
-        addOrDeduplicateByUniqueId(targetSection.items, item);
+        addOrDeduplicateByUniqueId(targetDay, targetSection.items, item);
         return;
       }
 
@@ -259,6 +265,7 @@ export function replaceMissingMediaByPubMediaId(
 
       if (index === -1) {
         // Add new item to the correct section if no match found
+        restoreKeptMediaNotes(targetDay, item);
         targetSection.items.push(item);
       } else {
         updateMatchedDynamicItem(targetSection.items, index, item);
@@ -315,13 +322,19 @@ export function replaceMissingMediaByPubMediaId(
 /**
  * Adds a fetched item without a pubMediaId to `items` when no item has its
  * uniqueId yet; otherwise drops the last duplicate of it, if any.
+ * @param day The day being filled, for the notes kept for its items
  * @param items The target section's items
  * @param item The fetched item
  */
-function addOrDeduplicateByUniqueId(items: MediaItem[], item: MediaItem) {
+function addOrDeduplicateByUniqueId(
+  day: DateInfo,
+  items: MediaItem[],
+  item: MediaItem,
+) {
   const fileUrlIndex = items.findIndex((t) => t.uniqueId === item.uniqueId);
   if (fileUrlIndex === -1) {
     // Add to the correct section if no match found
+    restoreKeptMediaNotes(day, item);
     items.push(item);
   } else {
     // check for duplicates
@@ -464,7 +477,8 @@ async function scanStylesheets(
 
 /**
  * Updates the item at `index` with the fetched item that matched it by
- * pubMediaId, when it's still a placeholder or its content has changed.
+ * pubMediaId, when it's still a placeholder or its content has changed. The
+ * operator's note on the item stays either way.
  * @param items The target section's items
  * @param index The index of the matching existing item
  * @param item The fetched item
@@ -480,16 +494,16 @@ function updateMatchedDynamicItem(
   // Replace unconditionally if it's still a placeholder (fileUrl is the
   // same as pubMediaId) and has no children.
   if (existing.fileUrl === existing.pubMediaId && !existing.children?.length) {
-    items[index] = item;
+    items[index] = withNoteOf(existing, item);
   } else if (hasDynamicMediaContentChanged(existing, item)) {
     // Already resolved (e.g. downloaded), but JW.org's own data for
     // this pubMediaId has genuinely changed - adopt the new content
-    // while keeping the user's hidden/sort-order state.
-    items[index] = {
+    // while keeping the user's hidden/sort-order state and note.
+    items[index] = withNoteOf(existing, {
       ...item,
       hidden: existing.hidden,
       sortOrderOriginal: existing.sortOrderOriginal,
-    };
+    });
   }
 }
 

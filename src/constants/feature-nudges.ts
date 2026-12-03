@@ -165,6 +165,18 @@ export const FEATURE_NUDGES: FeatureNudge[] = [
   },
   {
     acceptLabel: 'feature-nudge-show-me',
+    action: { setting: 'enableMediaItemNotes', type: 'settings' },
+    getBody: () => 'feature-nudge-media-notes-body',
+    icon: 'mmm-note',
+    id: 'media-notes',
+    // For every profile showing media: speakers often give the operator a
+    // cue for each picture or video of their talk.
+    isEligible: ({ settings }) =>
+      !settings.enableMediaItemNotes && settings.enableMediaDisplayButton,
+    title: 'feature-nudge-media-notes-title',
+  },
+  {
+    acceptLabel: 'feature-nudge-show-me',
     action: { setting: 'autoStartAtLogin', type: 'settings' },
     getBody: () => 'feature-nudge-auto-start-body',
     icon: 'mmm-play',

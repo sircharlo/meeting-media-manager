@@ -87,6 +87,47 @@ describe('updateLookupPeriod', () => {
     ).toEqual([waiting]);
   });
 
+  // Refreshing the meeting media takes its items off the list before
+  // fetching them again: their notes wait for them on the day.
+  it("keeps the notes of the meeting media it removes, and the user's own items", () => {
+    vi.setSystemTime(new Date(2026, 10, 24, 12));
+    const own = {
+      note: 'Own cue',
+      source: 'additional',
+      title: 'Own picture',
+      type: 'media',
+      uniqueId: 'own-1',
+    } as const;
+    const day: DateInfo = {
+      date: new Date(2026, 10, 29),
+      mediaSections: [
+        {
+          config: { uniqueId: 'pt' },
+          items: [
+            {
+              note: 'Meeting cue',
+              pubMediaId: 'w_202611_2',
+              source: 'dynamic',
+              title: 'Meeting picture',
+              type: 'media',
+              uniqueId: 'dynamic-1',
+            },
+            own,
+          ],
+        },
+      ],
+      status: 'complete',
+    };
+    jwStoreMock.lookupPeriod = { 'congregation-1': [day] };
+
+    updateLookupPeriod({ reset: true });
+
+    expect(day.mediaSections[0]?.items).toEqual([own]);
+    expect(day.keptMediaNotes).toEqual([
+      { mediaId: 'w_202611_2', note: 'Meeting cue' },
+    ]);
+  });
+
   it('holds just the current week on a metered connection', () => {
     vi.setSystemTime(new Date(2026, 10, 24, 12));
     currentStateMock.currentSettings = { meteredConnection: true };

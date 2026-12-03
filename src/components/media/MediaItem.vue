@@ -463,6 +463,27 @@
               </q-tooltip>
             </div>
             <div
+              v-if="shownNote"
+              class="media-item__note row items-start no-wrap text-caption fades-under-hover-actions"
+              @dblclick="openNoteDialog()"
+            >
+              <q-icon
+                class="media-item__note-icon q-mr-xs"
+                name="mmm-note"
+                size="14px"
+              />
+              <!-- eslint-disable vue/no-v-html -- escaped, see highlightMediaFilterTerms -->
+              <span
+                class="media-item__note-text"
+                :class="isTiny ? 'ellipsis' : 'ellipsis-2-lines'"
+                v-html="highlightedNote"
+              ></span>
+              <!-- eslint-enable vue/no-v-html -->
+              <q-tooltip :delay="500" max-width="360px">
+                {{ shownNote }}
+              </q-tooltip>
+            </div>
+            <div
               v-if="!fileIsAvailable && !streamIsAvailable"
               class="text-caption fades-under-hover-actions"
             >
@@ -1037,6 +1058,24 @@
               </q-item-section>
             </q-item>
             <q-item
+              v-if="notesEnabled"
+              v-close-popup
+              clickable
+              @click="openNoteDialog()"
+            >
+              <q-item-section avatar>
+                <q-icon name="mmm-note" />
+              </q-item-section>
+              <q-item-section>
+                <q-item-label>
+                  {{ media.note ? t('media-note-edit') : t('media-note-add') }}
+                </q-item-label>
+                <q-item-label caption>
+                  {{ t('media-note-explain') }}
+                </q-item-label>
+              </q-item-section>
+            </q-item>
+            <q-item
               v-if="canConvert"
               v-close-popup
               clickable
@@ -1373,6 +1412,14 @@
       </q-card-actions>
     </q-card>
   </BaseDialog>
+  <DialogMediaItemNote
+    v-if="notesEnabled"
+    v-model="noteDialogOpen"
+    :dialog-id="'media-note-' + props.media.uniqueId"
+    :media-title="displayMediaTitle"
+    :note="media.note"
+    @save="saveNote"
+  />
   <ConfirmDialog
     v-model="mediaStopPending"
     :confirm-label="t('stop')"
@@ -1464,6 +1511,7 @@ import {
 } from '@vueuse/core';
 import BaseDialog from 'components/dialog/BaseDialog.vue';
 import ConfirmDialog from 'components/dialog/ConfirmDialog.vue';
+import DialogMediaItemNote from 'components/dialog/DialogMediaItemNote.vue';
 import MediaItemDownloadOverlay from 'components/media/MediaItemDownloadOverlay.vue';
 import MediaMoveMenuItem from 'components/media/MediaMoveMenuItem.vue';
 import LiquidSpinner from 'components/ui/LiquidSpinner.vue';
@@ -1485,6 +1533,7 @@ import {
   checkMediaPlayback,
   requestMediaConversion,
 } from 'src/helpers/media-conversion';
+import { setMediaItemNote } from 'src/helpers/media-item-notes';
 import {
   getSectionAccentColor,
   mixWithWhite,
@@ -1837,6 +1886,24 @@ function textMatchesMediaFilter(value: string): boolean {
   return terms.every((term) => searchableText.includes(term));
 }
 
+// The operator's note on the item, shown under its title while notes are
+// on (turning them off only hides them).
+const notesEnabled = computed(
+  () => !!currentSettings.value?.enableMediaItemNotes,
+);
+const shownNote = computed(() =>
+  notesEnabled.value ? (props.media.note ?? '') : '',
+);
+const noteDialogOpen = ref(false);
+
+const openNoteDialog = () => {
+  noteDialogOpen.value = true;
+};
+
+const saveNote = (note: string) => {
+  setMediaItemNote(selectedDateObject.value, props.media.uniqueId, note);
+};
+
 const titleMatchesMediaFilter = computed(() =>
   textMatchesMediaFilter(displayMediaTitle.value),
 );
@@ -1845,33 +1912,48 @@ const filenameMatchesMediaFilter = computed(() =>
   textMatchesMediaFilter(displayMediaFilename.value),
 );
 
+const noteMatchesMediaFilter = computed(() =>
+  textMatchesMediaFilter(shownNote.value),
+);
+
 const matchesMediaFilter = computed(
   () =>
     hasMediaFilterTerms.value &&
-    (titleMatchesMediaFilter.value || filenameMatchesMediaFilter.value),
+    (titleMatchesMediaFilter.value ||
+      filenameMatchesMediaFilter.value ||
+      noteMatchesMediaFilter.value),
 );
 
+// The file name isn't shown, so a match there highlights the whole item.
 const filenameOnlyMatchesMediaFilter = computed(
-  () => filenameMatchesMediaFilter.value && !titleMatchesMediaFilter.value,
+  () =>
+    filenameMatchesMediaFilter.value &&
+    !titleMatchesMediaFilter.value &&
+    !noteMatchesMediaFilter.value,
 );
 
-const highlightedDisplayMediaTitle = computed(() => {
-  const title = displayMediaTitle.value;
+function highlightMediaFilterTerms(text: string): string {
   const terms = props.mediaFilterTerms ?? [];
-  if (!terms.length) return escapeHtml(title);
-
   const uniqueTerms = [...new Set(terms)]
     .filter(Boolean)
     .sort((a, b) => b.length - a.length);
-  if (!uniqueTerms.length) return escapeHtml(title);
+  if (!uniqueTerms.length) return escapeHtml(text);
 
   const termPattern = uniqueTerms.map((term) => escapeRegExp(term)).join('|');
   const matcher = new RegExp(`(${termPattern})`, 'gi');
-  return escapeHtml(title).replace(
+  return escapeHtml(text).replace(
     matcher,
     '<span class="media-filter__highlight">$1</span>',
   );
-});
+}
+
+const highlightedDisplayMediaTitle = computed(() =>
+  highlightMediaFilterTerms(displayMediaTitle.value),
+);
+
+const highlightedNote = computed(() =>
+  highlightMediaFilterTerms(shownNote.value),
+);
 
 const mediaEditTagDialog = ref(false);
 const { t } = useI18n();
@@ -3596,6 +3678,19 @@ watch(
 
 .media-filter-filename-match {
   background: rgba(255, 235, 112, 0.2);
+}
+
+// The operator's note: under the title, smaller and in italics, so it can't
+// be taken for part of the title.
+.media-item__note {
+  font-style: italic;
+  margin-top: 2px;
+  opacity: 0.75;
+  overflow-wrap: anywhere;
+}
+
+.media-item__note-icon {
+  margin-top: 2px;
 }
 
 .media-filter-current-match {

@@ -92,6 +92,13 @@ export interface MediaItem {
   isImage?: boolean;
   isVideo?: boolean;
   markers?: VideoMarker[];
+  /**
+   * The operator's own note on the item (e.g. the speaker's cue for showing
+   * it), shown under its title in M³ only, when the enableMediaItemNotes
+   * setting is on. Never part of the title, and never sent anywhere: not to
+   * the media window, the remote view, exported files or error reports.
+   */
+  note?: string;
   originalSection?: MediaSectionIdentifier;
   parentUniqueId?: string;
   pubMediaId?: string;
