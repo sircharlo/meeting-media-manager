@@ -4,6 +4,14 @@
 
 关于各版本之间完整的更改清单，请参阅 GitHub 上的 CHANGELOG.md 文件。
 
+## 即将发布的版本
+
+### ✨ 新功能
+
+- ✨ **媒体备注**：新设置 **媒体项目备注** 让你可以通过媒体项目的菜单为任何媒体项目添加简短备注，例如讲者在公众演讲中会说的某个词或短语，提示你何时显示图片或视频。备注会以较小的斜体字显示在项目名称下方，将鼠标指针移到备注上可以查看完整内容，媒体列表的搜索功能也能找到备注。备注只供你在 M³ 中使用：它绝不会出现在媒体窗口或远程显示中，绝不会用于导出文件的名称，也绝不会包含在错误报告中，而且项目会保留自己的名称。移动、排序或重新下载媒体项目时，备注都会跟随各自的项目；关闭此设置只会隐藏备注。此设置默认关闭，位于“设置”的“界面和快捷键”下。
+- ✨ **Zoom/Pan**: Two new settings help move a zoomed-in image exactly sideways or up and down, which is easy to miss when dragging its thumbnail, especially once it's zoomed in a lot. **Show arrows on zoomed-in images** brings back the arrows at the top of a zoomed-in image's thumbnail, alongside dragging: click one to move a little, or hold it down to keep moving, with the mouse or a finger. With **Hold Shift to move zoomed-in images in a straight line**, holding Shift while dragging the thumbnail moves the image only the way you're dragging it the most. Shift + click still selects a range of media items, and Shift + mouse wheel still zooms. Both are off by default, under Interface & Shortcuts in Settings.
+- ✨ **Undo in the Media List**: A new setting, **Undo changes to the media list**, makes hiding, deleting and moving media items easy to take back, for example after a wrong click during a meeting. After each of these changes, M³ shows an **Undo** button for a few seconds, and Ctrl+Z (Cmd+Z on a Mac) undoes the recent changes one at a time, up to the last 20, until another day or profile is shown. Moving includes a new order, by dragging or with **Move up**/**Move down**, **Move to section** and **Reset order**. In text fields, Ctrl+Z still undoes typing. 此设置默认关闭，位于“设置”的“界面和快捷键”下。
+
 ## v26.12.0
 
 ### ✨ 新功能
