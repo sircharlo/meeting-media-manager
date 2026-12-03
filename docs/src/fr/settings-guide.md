@@ -856,7 +856,7 @@ Une fois qu'une image est agrandie, faire glisser sa miniature déplace l'image.
 
 <!-- **Setting**: `showImagePanButtons` -->
 
-Afficher des boutons fléchés en haut à droite de la miniature d'une image agrandie, lorsque vous la survolez, pour vous déplacer dans l'image en ligne droite : vers le haut, le bas, la gauche ou la droite. Cliquez sur une flèche pour vous déplacer un peu, ou maintenez-la enfoncée pour continuer à vous déplacer. Vous pouvez aussi toujours faire glisser la miniature. The arrows also show over a zoomed-in image in the [Prepare view](/user-guide#prepare-media).
+Afficher des boutons fléchés en haut à droite de la miniature d'une image agrandie, lorsque vous la survolez, pour vous déplacer dans l'image en ligne droite : vers le haut, le bas, la gauche ou la droite. Cliquez sur une flèche pour vous déplacer un peu, ou maintenez-la enfoncée pour continuer à vous déplacer. Vous pouvez aussi toujours faire glisser la miniature. Les flèches apparaissent aussi sur une image agrandie dans la [vue Préparer](/user-guide#prepare-media).
 
 **Par défaut** : `faux`
 
@@ -864,7 +864,7 @@ Afficher des boutons fléchés en haut à droite de la miniature d'une image agr
 
 <!-- **Setting**: `enableImagePanAxisLock` -->
 
-Pendant que vous faites glisser la miniature d'une image agrandie, maintenez la touche Maj enfoncée pour déplacer l'image uniquement horizontalement ou uniquement verticalement, selon la direction dans laquelle vous l'avez le plus fait glisser depuis le début du glissement. Relâchez Maj pour la déplacer de nouveau librement. Maj + clic sélectionne toujours une plage d'éléments multimédias, et Maj + molette de la souris permet toujours de zoomer. This works the same way when you drag an image in the [Prepare view](/user-guide#prepare-media).
+Pendant que vous faites glisser la miniature d'une image agrandie, maintenez la touche Maj enfoncée pour déplacer l'image uniquement horizontalement ou uniquement verticalement, selon la direction dans laquelle vous l'avez le plus fait glisser depuis le début du glissement. Relâchez Maj pour la déplacer de nouveau librement. Maj + clic sélectionne toujours une plage d'éléments multimédias, et Maj + molette de la souris permet toujours de zoomer. Cela fonctionne de la même façon lorsque vous faites glisser une image dans la [vue Préparer](/user-guide#prepare-media).
 
 **Par défaut** : `faux`
 

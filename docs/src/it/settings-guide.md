@@ -856,7 +856,7 @@ Una volta ingrandita un'immagine, trascinandone la miniatura si sposta l'immagin
 
 <!-- **Setting**: `showImagePanButtons` -->
 
-Mostra i pulsanti freccia in alto a destra della miniatura di un'immagine ingrandita mentre la punti, per muoversi nell'immagine in linea retta: in alto, in basso, a sinistra o a destra. Fai clic su una freccia per spostarti di poco, oppure tienila premuta per continuare a spostarti. Anche il trascinamento della miniatura continua a funzionare. The arrows also show over a zoomed-in image in the [Prepare view](/user-guide#prepare-media).
+Mostra i pulsanti freccia in alto a destra della miniatura di un'immagine ingrandita mentre la punti, per muoversi nell'immagine in linea retta: in alto, in basso, a sinistra o a destra. Fai clic su una freccia per spostarti di poco, oppure tienila premuta per continuare a spostarti. Anche il trascinamento della miniatura continua a funzionare. Le frecce compaiono anche su un'immagine ingrandita nella [vista Prepara](/user-guide#prepare-media).
 
 **Predefinito**: `false`
 
@@ -864,7 +864,7 @@ Mostra i pulsanti freccia in alto a destra della miniatura di un'immagine ingran
 
 <!-- **Setting**: `enableImagePanAxisLock` -->
 
-Mentre trascini la miniatura di un'immagine ingrandita, tieni premuto Maiusc per spostare l'immagine solo in orizzontale o solo in verticale, a seconda della direzione in cui l'hai trascinata di più da quando hai iniziato a trascinarla. Rilascia Maiusc per spostarla di nuovo liberamente. Maiusc + clic seleziona ancora un intervallo di elementi multimediali, e Maiusc + rotellina del mouse continua a regolare lo zoom. This works the same way when you drag an image in the [Prepare view](/user-guide#prepare-media).
+Mentre trascini la miniatura di un'immagine ingrandita, tieni premuto Maiusc per spostare l'immagine solo in orizzontale o solo in verticale, a seconda della direzione in cui l'hai trascinata di più da quando hai iniziato a trascinarla. Rilascia Maiusc per spostarla di nuovo liberamente. Maiusc + clic seleziona ancora un intervallo di elementi multimediali, e Maiusc + rotellina del mouse continua a regolare lo zoom. Funziona allo stesso modo quando trascini un'immagine nella [vista Prepara](/user-guide#prepare-media).
 
 **Predefinito**: `false`
 

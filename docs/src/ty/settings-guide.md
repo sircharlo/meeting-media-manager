@@ -856,7 +856,7 @@ Nā roto i te **’A pāpa’i i te hō’ē nota** i roto i te tāpura o te med
 
 <!-- **Setting**: `showImagePanButtons` -->
 
-’A fa’a’ite i te mau pitopito te’a i te pae ’atau i ni’a o te hōho’a iti o te hō’ē hōho’a i fa’arahihia, ’ia tu’u ’oe i te ’iore i ni’a iho, nō te fa’ane’e i roto i te hōho’a i ni’a i te hō’ē rēni ’āfaro: i ni’a, i raro, i te pae ’aui ’aore rā i te pae ’atau. ’A pata i te hō’ē te’a nō te fa’ane’e iti noa, ’aore rā ’a tāpe’a i te reira nō te fa’ane’e tāmau noa. E nehenehe noa ato’a e tāhuti i te hōho’a iti. The arrows also show over a zoomed-in image in the [Prepare view](/user-guide#prepare-media).
+’A fa’a’ite i te mau pitopito te’a i te pae ’atau i ni’a o te hōho’a iti o te hō’ē hōho’a i fa’arahihia, ’ia tu’u ’oe i te ’iore i ni’a iho, nō te fa’ane’e i roto i te hōho’a i ni’a i te hō’ē rēni ’āfaro: i ni’a, i raro, i te pae ’aui ’aore rā i te pae ’atau. ’A pata i te hō’ē te’a nō te fa’ane’e iti noa, ’aore rā ’a tāpe’a i te reira nō te fa’ane’e tāmau noa. E nehenehe noa ato’a e tāhuti i te hōho’a iti. E fa’a’itehia ato’a te mau te’a i ni’a i te hō’ē hōho’a i fa’arahihia i roto i te [hi’ora’a fa’aineinera’a](/user-guide#prepare-media).
 
 **Fa’anahora’a tumu**: `false`
 
@@ -864,7 +864,7 @@ Nā roto i te **’A pāpa’i i te hō’ē nota** i roto i te tāpura o te med
 
 <!-- **Setting**: `enableImagePanAxisLock` -->
 
-I te taime e tāhuti ai ’oe i te hōho’a iti o te hō’ē hōho’a i fa’arahihia, ’a tāpe’a i te Shift nō te fa’ane’e i te hōho’a i te pae ana’e ’aore rā i ni’a ’e i raro ana’e, mai te pae tā ’oe i tāhuti rahi a’e i te reira mai te ha’amatara’a mai o te tāhutira’a. ’A vaiiho i te Shift nō te fa’ane’e ti’amā fa’ahou i te reira. E mā’iti noa ā te Shift + pata i te hō’ē pupu media, ’e e fa’arahi ’e e fa’aiti noa ā te Shift + huira o te ’iore i te hōho’a. This works the same way when you drag an image in the [Prepare view](/user-guide#prepare-media).
+I te taime e tāhuti ai ’oe i te hōho’a iti o te hō’ē hōho’a i fa’arahihia, ’a tāpe’a i te Shift nō te fa’ane’e i te hōho’a i te pae ana’e ’aore rā i ni’a ’e i raro ana’e, mai te pae tā ’oe i tāhuti rahi a’e i te reira mai te ha’amatara’a mai o te tāhutira’a. ’A vaiiho i te Shift nō te fa’ane’e ti’amā fa’ahou i te reira. E mā’iti noa ā te Shift + pata i te hō’ē pupu media, ’e e fa’arahi ’e e fa’aiti noa ā te Shift + huira o te ’iore i te hōho’a. Mai te reira ato’a te huru ’ia tāhuti ’oe i te hō’ē hōho’a i roto i te [hi’ora’a fa’aineinera’a](/user-guide#prepare-media).
 
 **Fa’anahora’a tumu**: `false`
 

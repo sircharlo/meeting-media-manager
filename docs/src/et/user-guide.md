@@ -93,17 +93,17 @@ Meediamängija pakub põhjalikke juhtnuppe:
 
 #### Kasutaja määratud ajastus {#custom-timing}
 
-Set custom start and end times for videos and audio files, so only part of them plays on screen. This happens in the Prepare view (see [Prepare Media Before Showing It](#prepare-media)):
+Määra videotele ja helifailidele kohandatud algus- ja lõpuajad, et ekraanil esitataks neist ainult osa. Seda tehakse ettevalmistusvaates (vt [Meedia ettevalmistamine enne näitamist](#prepare-media)):
 
-1. Click the duration on the top left of the item's thumbnail, or choose **Prepare** in its menu
-2. Set the start and end: drag the handles of the green bar, type the times, or go to the right frame and click **Start here** or **End here**
-3. Close the view. Changes apply as you make them: **Undo changes** puts back what the item had when the view opened, and **Reset** plays the whole file again
+1. Klõpsa kestusel, mis asub elemendi pisipildi vasakus ülanurgas, või vali selle menüüst **Valmista ette**
+2. Määra algus ja lõpp: lohista rohelise riba käepidemeid, sisesta ajad või mine õigele kaadrile ja klõpsa **Alusta siit** või **Lõpeta siin**
+3. Sulge vaade. Muudatused rakenduvad kohe: **Võta muudatused tagasi** taastab selle, mis elemendil oli vaate avamisel, ja **Lähtesta** esitab jälle kogu faili
 
-The duration on the thumbnail then shows the start and end times.
+Seejärel näitab pisipildil olev kestus algus- ja lõpuaega.
 
 #### Suurenda ja liiguta {#zoom-pan}
 
-For images:
+Piltide puhul:
 
 - **Suurenda/vähenda** - Hoia all Ctrl- või Shift-klahvi ja keera hiirerullikut, kasuta puuteplaadil näpistusžesti või pisipildi suuminuppe
 - **Nihuta** - Kui pilt on suurendatud, klõpsa ja lohista pisipilti, et pilti liigutada (üksuse ümberjärjestamiseks lohista rea ülejäänud osa)
@@ -112,25 +112,25 @@ For images:
   - [**Näita suurendatud piltidel nooli**](/settings-guide#show-image-pan-buttons): kui viid hiirekursori pisipildi kohale, ilmuvad selle paremasse ülanurka nooled. Klõpsa ühel neist, et selles suunas veidi liikuda, või hoia seda all, et liikumist jätkata
 - **Suurenduse lähtestamine** – Ühe klõpsuga algvaatele
 
-#### Prepare Media Before Showing It {#prepare-media}
+#### Meedia ettevalmistamine enne näitamist {#prepare-media}
 
-A video, audio file or image can be made ready in the main window before anyone sees it. Choose **Prepare** in its menu (its **…** button, or a right-click on it), or click the duration on its thumbnail. The view that opens is marked **Not live** with a dashed green frame: nothing in it reaches the media display, and videos play there without sound.
+Video, helifaili või pildi saab peaaknas valmis seada enne, kui keegi seda näeb. Vali selle menüüst (nupp **…** või paremklõps sellel) **Valmista ette** või klõpsa selle pisipildil olevale kestusele. Avanev vaade on tähistatud sildiga **Pole eetris** ja rohelise katkendjoonega raamiga: miski selles ei jõua meediaaknasse ja videod mängivad seal ilma helita.
 
-For videos and audio files:
+Videote ja helifailide puhul:
 
-- **Time bar** - Drag it to find a moment in the media
-- **Previous/Next Frame** - Go back or forward one frame at a time with the arrow buttons, or the **←** and **→** keys (hold **Shift** to move one second). Audio files move a little at a time instead
-- **Green bar** - The part that plays on screen. Drag its handles to move the start or the end, and the media shows where they are. A handle that has the focus moves one frame with **←** and **→** (one second with **Shift**)
-- **Start here / End here** - Make the current position where the media starts or stops on screen
-- **Start / End fields** - Type an exact time, such as `1:05.5` (or `65.5` seconds), then press **Enter**. A start after the end plays to the end of the file, and an end before the start plays from the beginning. A time the media can't have is put back
-- **Length** - How long the media plays on screen. **Reset** plays the whole file again
-- **Frame Rate** - Until a video has been played in this view for a moment, M³ assumes it has 24 frames per second. Play it briefly, and the frame buttons step exactly one of its own frames at a time
+- **Ajariba** – Lohista seda, et leida meediast soovitud koht
+- **Eelmine/järgmine kaader** – Liigu noolenuppudega või klahvidega **←** ja **→** ühe kaadri kaupa tagasi või edasi (hoia all **Shift**-klahvi, et liikuda ühe sekundi võrra). Helifailid liiguvad selle asemel vähehaaval
+- **Roheline riba** – Osa, mida ekraanil esitatakse. Lohista selle käepidemeid, et muuta algust või lõppu, ja meedia näitab, kus need asuvad. Fookuses olev käepide liigub klahvidega **←** ja **→** ühe kaadri võrra (**Shift**-klahviga ühe sekundi võrra)
+- **Alusta siit / Lõpeta siin** – Määra praegune asukoht kohaks, kus meedia ekraanil algab või lõpeb
+- **Algus- ja lõpuväljad** – Sisesta täpne aeg, näiteks `1:05.5` (või `65.5` sekundit), ja vajuta **Enter**-klahvi. Kui algus on pärast lõppu, esitatakse fail lõpuni, ja kui lõpp on enne algust, esitatakse see algusest. Aeg, mida meedias olla ei saa, taastatakse
+- **Kestus** – Kui kaua meediat ekraanil esitatakse. **Lähtesta** esitab jälle kogu faili
+- **Kaadrisagedus** – Kuni videot pole selles vaates hetke esitatud, eeldab M³, et sellel on 24 kaadrit sekundis. Esita seda korraks ja kaadrinupud liiguvad täpselt ühe selle enda kaadri kaupa
 
-Changes apply as you make them, and the duration on the thumbnail follows. **Undo changes** puts back the start, end, zoom and pan the item had when the view opened. If a file is missing, its start and end can still be set, by typing them or with the green bar.
+Muudatused rakenduvad kohe ja pisipildil olev kestus muutub kaasa. **Võta muudatused tagasi** taastab alguse, lõpu, suurenduse ja nihke, mis elemendil oli vaate avamisel. Kui fail puudub, saab selle algust ja lõppu siiski määrata, sisestades need või rohelise riba abil.
 
-For images, zoom with the mouse wheel, a touchpad pinch or the zoom buttons, and drag the image to move it. The image's thumbnail follows, and so does the media display once the image is shown. With the settings to move zoomed-in images in a straight line turned on (see [Zoom and Pan](#zoom-pan)), the arrows show at the top right of the zoomed-in image here too, and holding Shift while dragging keeps it moving sideways or up and down.
+Pilte saab suurendada hiirerulliku, puuteplaadi näpistusžesti või suuminuppudega ja pilti saab liigutada seda lohistades. Pildi pisipilt muutub kaasa ja pärast pildi näitamist ka meediaaken. Kui suurendatud piltide sirgjoonelise liigutamise seaded on sisse lülitatud (vt [Suurenda ja liiguta](#zoom-pan)), on nooled ka siin suurendatud pildi paremas ülanurgas ning Shift-klahvi all hoidmine lohistamise ajal hoiab pildi liikumas ainult külgsuunas või üles-alla.
 
-**Show on screen** closes the view and shows the item, just as its play button does. It isn't available while a video or audio file is playing: stop it first. The item that is currently on screen can't be prepared, since its changes would show right away.
+**Näita ekraanil** sulgeb vaate ja näitab elementi, täpselt nagu selle esitamisnupp. See pole saadaval, kui video või helifail mängib: peata see kõigepealt. Elementi, mis on parasjagu ekraanil, ei saa ette valmistada, sest selle muudatused oleksid kohe näha.
 
 #### Kiirklahvid {#user-guide-keyboard-shortcuts}
 

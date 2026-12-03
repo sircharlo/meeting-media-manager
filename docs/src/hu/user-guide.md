@@ -93,17 +93,17 @@ A médialejátszó többféle vezérlést biztosít:
 
 #### Egyéni időzítés {#custom-timing}
 
-Set custom start and end times for videos and audio files, so only part of them plays on screen. This happens in the Prepare view (see [Prepare Media Before Showing It](#prepare-media)):
+Állítson be egyéni kezdési és befejezési időpontot a videókhoz és hangfájlokhoz, hogy csak egy részük játszódjon le a képernyőn. Ez az előkészítő nézetben történik (lásd: [Média előkészítése a megjelenítés előtt](#prepare-media)):
 
-1. Click the duration on the top left of the item's thumbnail, or choose **Prepare** in its menu
-2. Set the start and end: drag the handles of the green bar, type the times, or go to the right frame and click **Start here** or **End here**
-3. Close the view. Changes apply as you make them: **Undo changes** puts back what the item had when the view opened, and **Reset** plays the whole file again
+1. Kattintson az elem időtartamára a miniatűr bal felső sarkában, vagy válassza a menüjében az **Előkészítés** lehetőséget
+2. Állítsa be a kezdést és a befejezést: húzza a zöld sáv fogantyúit, írja be az időpontokat, vagy lépjen a megfelelő képkockára, és kattintson a **Kezdés itt** vagy a **Befejezés itt** gombra
+3. Zárja be a nézetet. A módosítások azonnal érvénybe lépnek: a **Módosítások visszavonása** visszaállítja azt, ami az elemnek a nézet megnyitásakor volt, a **Visszaállítás** pedig ismét az egész fájlt lejátssza
 
-The duration on the thumbnail then shows the start and end times.
+A miniatűrön lévő időtartam ezután a kezdési és befejezési időpontot mutatja.
 
 #### Nagyítás és mozgatás {#zoom-pan}
 
-For images:
+Képek esetén:
 
 - **Nagyítás/kicsinyítés** - Tartsa lenyomva a Ctrl vagy a Shift billentyűt, és görgessen az egérrel, használjon csippentő mozdulatot az érintőpadon, vagy használja a miniatűrön lévő nagyítási vezérlőket
 - **Mozgatás** - Nagyítás után kattintson a miniatűrre, és húzással mozgassa a képet (az elem átrendezéséhez a sor többi részét húzza)
@@ -112,25 +112,25 @@ For images:
   - [**Nyilak megjelenítése a nagyított képeken**](/settings-guide#show-image-pan-buttons): a miniatűr jobb felső sarkában nyilak jelennek meg, amikor az egérmutató rajta van. Kattintson egy nyílra, hogy a kép egy kicsit elmozduljon abba az irányba, vagy tartsa lenyomva a folyamatos mozgatáshoz
 - **Nagyítás visszaállítása** - Kattintással visszatérhet az eredeti nagyításhoz
 
-#### Prepare Media Before Showing It {#prepare-media}
+#### Média előkészítése a megjelenítés előtt {#prepare-media}
 
-A video, audio file or image can be made ready in the main window before anyone sees it. Choose **Prepare** in its menu (its **…** button, or a right-click on it), or click the duration on its thumbnail. The view that opens is marked **Not live** with a dashed green frame: nothing in it reaches the media display, and videos play there without sound.
+Egy videó, hangfájl vagy kép a főablakban előkészíthető, mielőtt bárki látná. Válassza a menüjében az **Előkészítés** lehetőséget (a **…** gombbal vagy jobb kattintással), vagy kattintson a miniatűrjén lévő időtartamra. A megnyíló nézetet a **Nem élő** felirat és egy szaggatott zöld keret jelöli: semmi sem jut el belőle a médiamegjelenítésre, és a videók ott hang nélkül játszódnak le.
 
-For videos and audio files:
+Videók és hangfájlok esetén:
 
-- **Time bar** - Drag it to find a moment in the media
-- **Previous/Next Frame** - Go back or forward one frame at a time with the arrow buttons, or the **←** and **→** keys (hold **Shift** to move one second). Audio files move a little at a time instead
-- **Green bar** - The part that plays on screen. Drag its handles to move the start or the end, and the media shows where they are. A handle that has the focus moves one frame with **←** and **→** (one second with **Shift**)
-- **Start here / End here** - Make the current position where the media starts or stops on screen
-- **Start / End fields** - Type an exact time, such as `1:05.5` (or `65.5` seconds), then press **Enter**. A start after the end plays to the end of the file, and an end before the start plays from the beginning. A time the media can't have is put back
-- **Length** - How long the media plays on screen. **Reset** plays the whole file again
-- **Frame Rate** - Until a video has been played in this view for a moment, M³ assumes it has 24 frames per second. Play it briefly, and the frame buttons step exactly one of its own frames at a time
+- **Idősáv** - Húzza, hogy megtaláljon egy adott pillanatot a médiában
+- **Előző/következő képkocka** - Lépjen képkockánként hátra vagy előre a nyílgombokkal, vagy a **←** és a **→** billentyűvel (tartsa lenyomva a **Shift** billentyűt, hogy egy másodpercet lépjen). Hangfájloknál ehelyett kis lépésekben halad
+- **Zöld sáv** - Az a rész, amely a képernyőn lejátszódik. Húzza a fogantyúit a kezdés vagy a befejezés mozgatásához, és a média megmutatja, hol vannak. A fókuszban lévő fogantyú a **←** és a **→** billentyűvel egy képkockát mozdul (a **Shift** billentyűvel egy másodpercet)
+- **Kezdés itt / Befejezés itt** - Az aktuális pozíció lesz az a pont, ahol a média a képernyőn elindul vagy megáll
+- **Kezdés / Befejezés mezők** - Írjon be egy pontos időt, például `1:05.5` (vagy `65.5` másodperc), majd nyomja meg az **Enter** billentyűt. A befejezés utáni kezdés a fájl végéig játszik le, a kezdés előtti befejezés pedig az elejétől. Az olyan időpont, amely a médiában nem létezhet, visszaáll
+- **Időtartam** - Mennyi ideig játszódik le a média a képernyőn. A **Visszaállítás** ismét az egész fájlt lejátssza
+- **Képkockasebesség** - Amíg egy videó ebben a nézetben egy pillanatig le nem játszódott, az M³ másodpercenként 24 képkockát feltételez. Játssza le röviden, és a képkockagombok pontosan a videó saját képkockáinak megfelelően lépnek
 
-Changes apply as you make them, and the duration on the thumbnail follows. **Undo changes** puts back the start, end, zoom and pan the item had when the view opened. If a file is missing, its start and end can still be set, by typing them or with the green bar.
+A módosítások azonnal érvénybe lépnek, és a miniatűrön lévő időtartam is követi őket. A **Módosítások visszavonása** visszaállítja azt a kezdést, befejezést, nagyítást és pozíciót, amely az elemnek a nézet megnyitásakor volt. Ha egy fájl hiányzik, a kezdése és a befejezése akkor is beállítható, beírással vagy a zöld sávval.
 
-For images, zoom with the mouse wheel, a touchpad pinch or the zoom buttons, and drag the image to move it. The image's thumbnail follows, and so does the media display once the image is shown. With the settings to move zoomed-in images in a straight line turned on (see [Zoom and Pan](#zoom-pan)), the arrows show at the top right of the zoomed-in image here too, and holding Shift while dragging keeps it moving sideways or up and down.
+Képeknél az egérgörgővel, csippentéssel az érintőpadon vagy a nagyítási gombokkal nagyíthat, és a kép húzásával mozgathatja. A kép miniatűrje követi a változást, és a kép megjelenítése után a médiamegjelenítés is. Ha be vannak kapcsolva a nagyított képek egyenes vonalú mozgatásához tartozó beállítások (lásd: [Nagyítás és mozgatás](#zoom-pan)), a nyilak itt is megjelennek a nagyított kép jobb felső sarkában, és ha húzás közben lenyomva tartja a Shift billentyűt, a kép csak oldalirányban vagy fel-le mozog.
 
-**Show on screen** closes the view and shows the item, just as its play button does. It isn't available while a video or audio file is playing: stop it first. The item that is currently on screen can't be prepared, since its changes would show right away.
+A **Megjelenítés a képernyőn** bezárja a nézetet, és megjeleníti az elemet, ugyanúgy, mint a lejátszás gombja. Nem érhető el, amíg egy videó vagy hangfájl lejátszása folyik: előbb állítsa le. A képernyőn éppen látható elem nem készíthető elő, mivel a módosításai azonnal látszanának.
 
 #### Billentyűparancsok {#user-guide-keyboard-shortcuts}
 

@@ -93,17 +93,17 @@ M³ автоматично впорядковує медіа за типом з�
 
 #### Власний час відтворення {#custom-timing}
 
-Set custom start and end times for videos and audio files, so only part of them plays on screen. This happens in the Prepare view (see [Prepare Media Before Showing It](#prepare-media)):
+Задайте власний час початку й закінчення для відео та аудіофайлів, щоб на екрані відтворювалася лише їх частина. Це робиться в режимі підготовки (див. [Підготовка медіа перед показом](#prepare-media)):
 
-1. Click the duration on the top left of the item's thumbnail, or choose **Prepare** in its menu
-2. Set the start and end: drag the handles of the green bar, type the times, or go to the right frame and click **Start here** or **End here**
-3. Close the view. Changes apply as you make them: **Undo changes** puts back what the item had when the view opened, and **Reset** plays the whole file again
+1. Натисніть на тривалість у верхньому лівому куті мініатюри медіафайлу або виберіть **Підготувати** в його меню
+2. Задайте початок і кінець: перетягніть маркери зеленої смуги, введіть час або перейдіть до потрібного кадру й натисніть **Початок тут** чи **Кінець тут**
+3. Закрийте режим підготовки. Зміни застосовуються одразу: **Скасувати зміни** повертає те, що мав медіафайл під час відкриття режиму, а **Скинути** знову відтворює весь файл
 
-The duration on the thumbnail then shows the start and end times.
+Після цього тривалість на мініатюрі показує час початку й закінчення.
 
 #### Масштабування й панорамування {#zoom-pan}
 
-For images:
+Для зображень:
 
 - **Збільшення/зменшення** — утримуйте Ctrl або Shift і прокручуйте коліщатко миші, зводьте чи розводьте пальці на сенсорній панелі або скористайтеся кнопками масштабування на мініатюрі
 - **Панорамування** — після збільшення натисніть на мініатюру й перетягуйте її, щоб переміщати зображення (щоб змінити порядок елемента, перетягуйте решту рядка)
@@ -112,25 +112,25 @@ For images:
   - [**Показувати стрілки на збільшених зображеннях**](/settings-guide#show-image-pan-buttons): стрілки з’являються в правому верхньому куті мініатюри, коли ви наводите на неї вказівник. Натисніть одну з них, щоб трохи зсунутися в цьому напрямку, або утримуйте її, щоб рухатися безперервно
 - **Скидання масштабу** — натисніть, щоб повернути початковий масштаб
 
-#### Prepare Media Before Showing It {#prepare-media}
+#### Підготовка медіа перед показом {#prepare-media}
 
-A video, audio file or image can be made ready in the main window before anyone sees it. Choose **Prepare** in its menu (its **…** button, or a right-click on it), or click the duration on its thumbnail. The view that opens is marked **Not live** with a dashed green frame: nothing in it reaches the media display, and videos play there without sound.
+Відео, аудіофайл або зображення можна підготувати в головному вікні, перш ніж хтось їх побачить. Виберіть **Підготувати** в меню медіафайлу (кнопка **…** або клацання по ньому правою кнопкою миші) чи натисніть на тривалість на його мініатюрі. Відкритий режим позначено написом **Не в ефірі** й зеленою пунктирною рамкою: ніщо з нього не потрапляє у вікно медіа, а відео відтворюються в ньому без звуку.
 
-For videos and audio files:
+Для відео та аудіофайлів:
 
-- **Time bar** - Drag it to find a moment in the media
-- **Previous/Next Frame** - Go back or forward one frame at a time with the arrow buttons, or the **←** and **→** keys (hold **Shift** to move one second). Audio files move a little at a time instead
-- **Green bar** - The part that plays on screen. Drag its handles to move the start or the end, and the media shows where they are. A handle that has the focus moves one frame with **←** and **→** (one second with **Shift**)
-- **Start here / End here** - Make the current position where the media starts or stops on screen
-- **Start / End fields** - Type an exact time, such as `1:05.5` (or `65.5` seconds), then press **Enter**. A start after the end plays to the end of the file, and an end before the start plays from the beginning. A time the media can't have is put back
-- **Length** - How long the media plays on screen. **Reset** plays the whole file again
-- **Frame Rate** - Until a video has been played in this view for a moment, M³ assumes it has 24 frames per second. Play it briefly, and the frame buttons step exactly one of its own frames at a time
+- **Шкала часу** — перетягуйте її, щоб знайти потрібний момент
+- **Попередній/наступний кадр** — переходьте назад або вперед на один кадр кнопками зі стрілками чи клавішами **←** і **→** (утримуйте **Shift**, щоб переходити на одну секунду). Аудіофайли натомість переміщуються потроху
+- **Зелена смуга** — частина, яка відтворюється на екрані. Перетягуйте її маркери, щоб зсунути початок чи кінець, і медіа показує, де вони розташовані. Маркер у фокусі зсувається на один кадр клавішами **←** і **→** (на одну секунду з **Shift**)
+- **Початок тут / Кінець тут** — поточна позиція стає початком або кінцем показу на екрані
+- **Поля «Початок» і «Кінець»** — введіть точний час, наприклад `1:05.5` (або `65.5` секунди), а потім натисніть **Enter**. Якщо початок пізніше за кінець, відтворення триває до кінця файлу, а якщо кінець раніше за початок — від самого початку. Час, якого в медіа не може бути, повертається до попереднього значення
+- **Тривалість** — скільки медіа відтворюється на екрані. **Скинути** знову відтворює весь файл
+- **Частота кадрів** — доки відео не відтворювалося в цьому режимі хоча б кілька секунд, M³ вважає, що в ньому 24 кадри на секунду. Відтворіть його недовго, і кнопки кадрів переміщатимуть рівно на один його власний кадр
 
-Changes apply as you make them, and the duration on the thumbnail follows. **Undo changes** puts back the start, end, zoom and pan the item had when the view opened. If a file is missing, its start and end can still be set, by typing them or with the green bar.
+Зміни застосовуються одразу, і тривалість на мініатюрі оновлюється відповідно. **Скасувати зміни** повертає початок, кінець, масштаб і положення зображення, які мав медіафайл під час відкриття режиму. Якщо файл відсутній, його початок і кінець усе одно можна задати, ввівши час або за допомогою зеленої смуги.
 
-For images, zoom with the mouse wheel, a touchpad pinch or the zoom buttons, and drag the image to move it. The image's thumbnail follows, and so does the media display once the image is shown. With the settings to move zoomed-in images in a straight line turned on (see [Zoom and Pan](#zoom-pan)), the arrows show at the top right of the zoomed-in image here too, and holding Shift while dragging keeps it moving sideways or up and down.
+Зображення можна збільшувати коліщатком миші, зведенням і розведенням пальців на сенсорній панелі чи кнопками масштабування, а щоб перемістити його, перетягуйте його. Мініатюра зображення оновлюється відповідно, а коли зображення показано, — і вікно медіа. Якщо ввімкнено налаштування для переміщення збільшених зображень по прямій (див. [Масштабування й панорамування](#zoom-pan)), стрілки з’являються в правому верхньому куті збільшеного зображення й тут, а під час перетягування з натиснутою клавішею Shift воно рухається лише по горизонталі чи по вертикалі.
 
-**Show on screen** closes the view and shows the item, just as its play button does. It isn't available while a video or audio file is playing: stop it first. The item that is currently on screen can't be prepared, since its changes would show right away.
+**Показати на екрані** закриває режим підготовки й показує медіафайл так само, як його кнопка відтворення. Ця кнопка недоступна, поки відтворюється відео чи аудіофайл: спершу зупиніть його. Медіафайл, який зараз показано на екрані, підготувати не можна, бо зміни одразу стали б видимими.
 
 #### Комбінації клавіш {#user-guide-keyboard-shortcuts}
 

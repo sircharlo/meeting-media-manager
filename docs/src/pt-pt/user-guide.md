@@ -93,17 +93,17 @@ O leitor multimédia oferece controlos completos:
 
 #### Temporização Personalizada {#custom-timing}
 
-Set custom start and end times for videos and audio files, so only part of them plays on screen. This happens in the Prepare view (see [Prepare Media Before Showing It](#prepare-media)):
+Defina tempos de início e de fim personalizados para vídeos e ficheiros de áudio, para que só uma parte seja reproduzida no ecrã. Isto é feito na vista Preparar (consulte [Preparar a Multimédia Antes de a Mostrar](#prepare-media)):
 
-1. Click the duration on the top left of the item's thumbnail, or choose **Prepare** in its menu
-2. Set the start and end: drag the handles of the green bar, type the times, or go to the right frame and click **Start here** or **End here**
-3. Close the view. Changes apply as you make them: **Undo changes** puts back what the item had when the view opened, and **Reset** plays the whole file again
+1. Clique na duração, no canto superior esquerdo da miniatura do item, ou escolha **Preparar** no respetivo menu
+2. Defina o início e o fim: arraste as alças da barra verde, introduza os tempos ou vá até ao fotograma certo e clique em **Começar aqui** ou **Terminar aqui**
+3. Feche a vista. As alterações são aplicadas à medida que as faz: **Anular alterações** repõe o que o item tinha quando a vista foi aberta e **Repor** volta a reproduzir o ficheiro completo
 
-The duration on the thumbnail then shows the start and end times.
+A duração na miniatura passa então a mostrar os tempos de início e de fim.
 
 #### Zoom e Deslocamento {#zoom-pan}
 
-For images:
+Para imagens:
 
 - **Aproximar/Afastar** - Mantenha premida a tecla Ctrl ou Shift e use a roda do rato, faça o gesto de pinça no painel tátil ou use os controlos de zoom na miniatura
 - **Deslocar** - Depois de aproximar, clique na miniatura e arraste-a para mover a imagem (arraste o resto da linha para reordenar o item)
@@ -112,25 +112,25 @@ For images:
   - [**Mostrar setas nas imagens com zoom**](/settings-guide#show-image-pan-buttons): as setas aparecem no canto superior direito da miniatura quando passa o rato por cima dela. Clique numa delas para deslocar a imagem um pouco nessa direção ou mantenha-a premida para que continue a deslocar-se
 - **Repor o Zoom** - Clique para voltar ao zoom original
 
-#### Prepare Media Before Showing It {#prepare-media}
+#### Preparar a Multimédia Antes de a Mostrar {#prepare-media}
 
-A video, audio file or image can be made ready in the main window before anyone sees it. Choose **Prepare** in its menu (its **…** button, or a right-click on it), or click the duration on its thumbnail. The view that opens is marked **Not live** with a dashed green frame: nothing in it reaches the media display, and videos play there without sound.
+Um vídeo, ficheiro de áudio ou imagem pode ser preparado na janela principal antes de alguém o ver. Escolha **Preparar** no respetivo menu (o botão **…** ou um clique com o botão direito do rato sobre o item) ou clique na duração na respetiva miniatura. A vista que se abre tem a indicação **Não está em direto** e uma moldura verde tracejada: nada do que nela aparece chega à janela de multimédia, e os vídeos são reproduzidos sem som.
 
-For videos and audio files:
+Para vídeos e ficheiros de áudio:
 
-- **Time bar** - Drag it to find a moment in the media
-- **Previous/Next Frame** - Go back or forward one frame at a time with the arrow buttons, or the **←** and **→** keys (hold **Shift** to move one second). Audio files move a little at a time instead
-- **Green bar** - The part that plays on screen. Drag its handles to move the start or the end, and the media shows where they are. A handle that has the focus moves one frame with **←** and **→** (one second with **Shift**)
-- **Start here / End here** - Make the current position where the media starts or stops on screen
-- **Start / End fields** - Type an exact time, such as `1:05.5` (or `65.5` seconds), then press **Enter**. A start after the end plays to the end of the file, and an end before the start plays from the beginning. A time the media can't have is put back
-- **Length** - How long the media plays on screen. **Reset** plays the whole file again
-- **Frame Rate** - Until a video has been played in this view for a moment, M³ assumes it has 24 frames per second. Play it briefly, and the frame buttons step exactly one of its own frames at a time
+- **Barra de Tempo** - Arraste-a para encontrar um momento na multimédia
+- **Fotograma Anterior/Seguinte** - Recue ou avance um fotograma de cada vez com os botões de seta ou com as teclas **←** e **→** (mantenha premida a tecla **Shift** para recuar ou avançar um segundo). Nos ficheiros de áudio, recua-se ou avança-se um pouco de cada vez
+- **Barra Verde** - A parte que é reproduzida no ecrã. Arraste as respetivas alças para deslocar o início ou o fim, e a multimédia mostra o ponto em que se encontram. Uma alça em foco desloca-se um fotograma com **←** e **→** (um segundo com **Shift**)
+- **Começar Aqui / Terminar Aqui** - Defina a posição atual como o ponto em que a multimédia começa ou para no ecrã
+- **Campos Início / Fim** - Introduza um tempo exato, como `1:05.5` (ou `65.5` segundos), e prima **Enter**. Se o início ficar depois do fim, a reprodução vai até ao fim do ficheiro; se o fim ficar antes do início, a reprodução começa do princípio. Um tempo impossível para a multimédia volta ao valor anterior
+- **Duração** - Durante quanto tempo a multimédia é reproduzida no ecrã. **Repor** volta a reproduzir o ficheiro completo
+- **Taxa de Fotogramas** - Até um vídeo ser reproduzido nesta vista durante um momento, o M³ assume que tem 24 fotogramas por segundo. Reproduza-o brevemente e os botões de fotograma passam a recuar ou avançar exatamente um fotograma do próprio vídeo de cada vez
 
-Changes apply as you make them, and the duration on the thumbnail follows. **Undo changes** puts back the start, end, zoom and pan the item had when the view opened. If a file is missing, its start and end can still be set, by typing them or with the green bar.
+As alterações são aplicadas à medida que as faz, e a duração na miniatura acompanha-as. **Anular alterações** repõe o início, o fim, o zoom e o deslocamento que o item tinha quando a vista foi aberta. Se um ficheiro estiver em falta, ainda é possível definir o respetivo início e fim, ao introduzi-los ou com a barra verde.
 
-For images, zoom with the mouse wheel, a touchpad pinch or the zoom buttons, and drag the image to move it. The image's thumbnail follows, and so does the media display once the image is shown. With the settings to move zoomed-in images in a straight line turned on (see [Zoom and Pan](#zoom-pan)), the arrows show at the top right of the zoomed-in image here too, and holding Shift while dragging keeps it moving sideways or up and down.
+Nas imagens, faça zoom com a roda do rato, com o gesto de pinça no painel tátil ou com os botões de zoom, e arraste a imagem para a deslocar. A miniatura da imagem acompanha estas alterações, tal como a janela de multimédia depois de a imagem ser mostrada. Com as definições para deslocar imagens com zoom em linha reta ativadas (consulte [Zoom e Deslocamento](#zoom-pan)), as setas também aparecem aqui no canto superior direito da imagem com zoom, e manter a tecla Shift premida enquanto arrasta mantém a deslocação só na horizontal ou só na vertical.
 
-**Show on screen** closes the view and shows the item, just as its play button does. It isn't available while a video or audio file is playing: stop it first. The item that is currently on screen can't be prepared, since its changes would show right away.
+**Mostrar no ecrã** fecha a vista e mostra o item, tal como o respetivo botão de reprodução. Não está disponível enquanto estiver a ser reproduzido um vídeo ou ficheiro de áudio: pare-o primeiro. O item que está no ecrã nesse momento não pode ser preparado, porque as alterações apareceriam de imediato.
 
 #### Atalhos de Teclado {#user-guide-keyboard-shortcuts}
 
