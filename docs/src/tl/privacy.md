@@ -44,6 +44,7 @@ Bago ipadala ang diagnostic data nito, inaalis ng M³ ang anumang puwedeng magpa
 - ang pangalan ng kongregasyon, ang Zoom meeting ID nito, at ang mga pangalan ng mga participant sa Zoom;
 - ang PIN ng mga setting at ang password ng OBS Studio;
 - ang mga pangalan ng mga folder at file sa computer mo: ang drive o pinakamataas na folder lang ng isang folder, at ang uri ng isang file, ang natitira;
+- the notes you add to media items;
 - ang address sa setting na "Address ng website", kapag hindi ito ang default;
 - ang user name mo, sa mga folder path ng mga report nito.
 
