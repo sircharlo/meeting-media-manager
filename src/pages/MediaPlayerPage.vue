@@ -92,6 +92,7 @@
         @error="handleMediaError(1)"
         @loadedmetadata="playMedia()"
         @pause="handleVideoPause()"
+        @seeked="handleVideoSeeked()"
       >
         <track
           v-if="mediaPlayerSubtitlesUrl && subtitlesVisible"
@@ -144,6 +145,7 @@
         @error="handleMediaError(2)"
         @loadedmetadata="playMedia()"
         @pause="handleVideoPause()"
+        @seeked="handleVideoSeeked()"
       >
         <track
           v-if="mediaPlayerSubtitlesUrl && subtitlesVisible"
@@ -176,7 +178,7 @@
 </template>
 
 <script setup lang="ts">
-import type { SeekRequest } from 'src/types';
+import type { MediaPositionReport, SeekRequest } from 'src/types';
 
 import {
   useBroadcastChannel,
@@ -412,9 +414,17 @@ const { data: slideshowAudioUrl } = useBroadcastChannel<string, string>({
   name: 'slideshow-audio-url',
 });
 
-const { post: postCurrentTime } = useBroadcastChannel<number, number>({
+const { post: postPositionReport } = useBroadcastChannel<
+  MediaPositionReport,
+  MediaPositionReport
+>({
   name: 'current-time',
 });
+// The position goes with when it was read here: the main window gets it a
+// moment later, and the media preview and the remote view count from when it
+// was true (see readPositionReport).
+const postCurrentTime = (time: number) =>
+  postPositionReport({ at: Date.now(), time });
 
 const { post: postDuration } = useBroadcastChannel<number, number>({
   name: 'media-duration',
@@ -891,6 +901,19 @@ const handleVideoPause = () => {
     postCurrentTime(currentMediaElement.value?.currentTime ?? 0);
   } catch (e) {
     errorCatcher(e);
+  }
+};
+
+// Its seek done, a video plays on from where it was sought to: reported
+// again, from now. The seek's own report (see seekToLatest) goes before the
+// video has got there, and the remote view's devices, which carry a video
+// on from when its position was read, would otherwise run ahead of it by
+// however long the seek took.
+const handleVideoSeeked = () => {
+  try {
+    postCurrentTime(currentMediaElement.value?.currentTime ?? 0);
+  } catch (error) {
+    errorCatcher(error, { contexts: { fn: { name: 'handleVideoSeeked' } } });
   }
 };
 

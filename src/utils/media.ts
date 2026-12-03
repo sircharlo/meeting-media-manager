@@ -2,6 +2,7 @@ import type { IAudioMetadata } from 'music-metadata';
 import type {
   DateInfo,
   MediaItem,
+  MediaPositionReport,
   MultimediaItem,
   PlaybackProblem,
 } from 'src/types';
@@ -352,6 +353,27 @@ export const getCaptureFrameRate = (
     CAPTURE_MAX_FRAME_RATE,
     Math.max(1, Math.ceil(target - FRAME_RATE_ROUNDING_ALLOWANCE)),
   );
+};
+
+/**
+ * The position in a media window's report, and when it was true. The main
+ * window gets a report a moment after the media window read it (and applies
+ * it a task later still): counting from when it was read keeps that delay out
+ * of where the media preview and the remote view think the media is. Never
+ * later than now, though.
+ * @param report The media window's report
+ * @param now The current time (Date.now())
+ * @returns The position and its time, or null for anything else
+ */
+export const readPositionReport = (
+  report: unknown,
+  now = Date.now(),
+): MediaPositionReport | null => {
+  if (!report || typeof report !== 'object') return null;
+  const { at, time } = report as Partial<MediaPositionReport>;
+  if (typeof time !== 'number' || !Number.isFinite(time)) return null;
+  const readAt = typeof at === 'number' && Number.isFinite(at) ? at : now;
+  return { at: Math.min(readAt, now), time };
 };
 
 /**

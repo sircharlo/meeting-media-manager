@@ -44,6 +44,7 @@ const getPageText = (): Record<string, string> => ({
   raisedHands: t('raised-hands'),
   reconnecting: t('timer-remote-reconnecting'),
   remaining: t('remaining'),
+  tapToPlay: t('remote-view-tap-to-play'),
 });
 
 export const parseRemoteViewPort = (value: null | string | undefined) => {

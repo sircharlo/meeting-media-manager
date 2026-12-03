@@ -1,5 +1,5 @@
 import type {
-  MediaSectionWithConfig,
+  MediaItem,
   RemoteViewData,
   RemoteViewMedia,
   SettingsValues,
@@ -54,19 +54,25 @@ export const isRemoteViewOn = (settings?: null | RemoteViewSettings) =>
 export const remoteViewShowsMedia = (settings?: null | RemoteViewSettings) =>
   isRemoteViewOn(settings) && !!settings?.remoteViewShowMedia;
 
-type PlayingMedia = Pick<
-  MediaPlayingState,
-  | 'action'
-  | 'currentPosition'
-  | 'currentPositionUpdatedAt'
-  | 'duration'
-  | 'pan'
-  | 'playbackConfirmedToken'
-  | 'playbackRate'
-  | 'playToken'
-  | 'url'
-  | 'zoom'
+/** The media item playing: its title, trim and repeat. */
+type PlayingItem = Partial<
+  Pick<MediaItem, 'customDuration' | 'repeat' | 'title'>
 >;
+
+type PlayingMedia = Partial<Pick<MediaPlayingState, 'shouldLoop'>> &
+  Pick<
+    MediaPlayingState,
+    | 'action'
+    | 'currentPosition'
+    | 'currentPositionUpdatedAt'
+    | 'duration'
+    | 'pan'
+    | 'playbackConfirmedToken'
+    | 'playbackRate'
+    | 'playToken'
+    | 'url'
+    | 'zoom'
+  >;
 
 const kindOf = (url: string): null | RemoteViewMedia['kind'] => {
   if (isImage(url)) return 'image';
@@ -75,29 +81,36 @@ const kindOf = (url: string): null | RemoteViewMedia['kind'] => {
   return null;
 };
 
+const NO_TRIM = { end: undefined, start: undefined };
+
 /**
- * The title of a day's media item (or of a group's), for the page: its title
+ * A trimmed video's or song's start and end (seconds into its file), as the
+ * media window plays it; a trim's end of 0 is the file's own end.
+ */
+const trimOf = (item: PlayingItem | undefined, duration: number) => {
+  const min = item?.customDuration?.min ?? 0;
+  const max = item?.customDuration?.max ?? 0;
+  return {
+    end: max > 0 && (duration <= 0 || max < duration) ? max : undefined,
+    start: min > 0 ? min : undefined,
+  };
+};
+
+/**
+ * What the page gets of the media item playing: its title, trim and repeat
  * only, never the operator's note on it (MediaItem.note), which the speaker
  * and the audience don't see.
- * @param sections The day's media sections
- * @param uniqueId The item's uniqueId, e.g. the item playing
- * @returns The title, or undefined when there's no such item
+ * @param item The media item playing
+ * @returns Its title, trim and repeat, or undefined without an item
  */
-export const findMediaItemTitle = (
-  sections: MediaSectionWithConfig[] | undefined,
-  uniqueId: string | undefined,
-) => {
-  if (!uniqueId) return undefined;
-  for (const section of sections ?? []) {
-    for (const item of section.items ?? []) {
-      const found = [item, ...(item.children ?? [])].find(
-        (candidate) => candidate.uniqueId === uniqueId,
-      );
-      if (found) return found.title;
-    }
-  }
-  return undefined;
-};
+export const toPlayingItem = (
+  item: MediaItem | undefined,
+): PlayingItem | undefined =>
+  item && {
+    customDuration: item.customDuration,
+    repeat: item.repeat,
+    title: item.title,
+  };
 
 /**
  * What the media window shows, for the page: a picture or a video the device
@@ -106,7 +119,7 @@ export const findMediaItemTitle = (
  */
 export const toRemoteViewMedia = (
   playing: PlayingMedia,
-  title?: string,
+  item?: PlayingItem,
 ): null | RemoteViewMedia => {
   if (!playing.url) return null;
   const kind = kindOf(playing.url);
@@ -119,24 +132,31 @@ export const toRemoteViewMedia = (
   const started =
     playing.playToken > 0 &&
     playing.playbackConfirmedToken === playing.playToken;
-  const paused = playing.action !== 'play' || (timed && !started);
+  const starting = timed && playing.action === 'play' && !started;
+  const paused = playing.action !== 'play' || starting;
   const rate = playing.playbackRate || 1;
   const duration = timed ? playing.duration || 0 : 0;
   const position = timed ? playing.currentPosition || 0 : 0;
+  const { end, start } = timed ? trimOf(item, duration) : NO_TRIM;
   return {
     duration,
+    end,
     kind,
+    loop: (timed && (!!item?.repeat || !!playing.shouldLoop)) || undefined,
     paused,
     position: duration ? Math.min(position, duration) : position,
-    // The position is the media window's last report: the page carries it
-    // on from when it came, by M3's clock, whatever the delay since.
+    // The position is the media window's last report, with when it read it
+    // (see readPositionReport): the page carries a playing video on from
+    // then, by M3's clock, whatever the delay since.
     positionAt:
-      timed && !paused && playing.currentPositionUpdatedAt
+      timed && playing.currentPositionUpdatedAt
         ? playing.currentPositionUpdatedAt
         : Date.now(),
     rate,
     source: kind === 'audio' ? undefined : playing.url,
-    title: title || undefined,
+    start,
+    starting: starting || undefined,
+    title: item?.title || undefined,
     view:
       kind === 'image'
         ? {
@@ -148,9 +168,12 @@ export const toRemoteViewMedia = (
   };
 };
 
-// A video's position counts as moved on M3 (a seek) this far off from where
-// it should be by now.
-const REMOTE_VIEW_JUMP_S = 1;
+// A playing video's position goes to the page once it strays this far from
+// where the page has it (a seek on M3, the media window catching up after
+// one, a stall): the page brings its video back in step from 0.1 s off (see
+// remote-view-page.ts). The media window's reports are good to a frame or
+// so.
+const REMOTE_VIEW_DRIFT_S = 0.1;
 // How often a playing video's position is sent anyway, for the device to
 // check it's still in step.
 const REMOTE_VIEW_SYNC_MS = 5000;
@@ -174,33 +197,95 @@ const positionBy = (media: RemoteViewMedia, now: number) =>
     : media.position +
       (Math.max(0, now - media.positionAt) / 1000) * (media.rate || 1);
 
+const endOf = (media: RemoteViewMedia) => {
+  if (media.end) return media.end;
+  return media.duration > 0 ? media.duration : Number.POSITIVE_INFINITY;
+};
+
+const isNewPlayState = (
+  state: null | Pick<RemoteViewMedia, 'paused' | 'rate' | 'source'>,
+  media: RemoteViewMedia,
+) =>
+  !state ||
+  state.source !== media.source ||
+  state.paused !== media.paused ||
+  state.rate !== media.rate;
+
 /**
- * Whether the page needs this data, for a sender called whenever anything
- * might have changed: when what it shows changes (the time the timer shows,
- * at most once a second; the media played, paused, stopped, sped up, zoomed
- * or moved; a hand), when a video's position jumps (a seek on M3), and every
- * 5 seconds while a video plays. Otherwise the page carries on by itself.
+ * The media window reports a playing video's position every 300 ms or so,
+ * with when it read it. A pause or a new speed is made in M3 before the
+ * media window's next report: until then, the last report was read while
+ * the video still played as before. It's carried on to the change at the
+ * speed it played, rather than taking the device's video back by up to
+ * 300 ms (and forward again once the media window's next report comes).
+ * A start isn't: M3 only knows a video plays once its reports move.
+ */
+const createReportCarrier = () => {
+  let state: null | Pick<RemoteViewMedia, 'paused' | 'rate' | 'source'> = null;
+  // When the video was last paused or its speed changed, and how fast it
+  // played until then.
+  let change: null | { at: number; rate: number } = null;
+  return (media: null | RemoteViewMedia, now: number) => {
+    if (!media || media.kind === 'image') {
+      state = null;
+      change = null;
+      return media;
+    }
+    if (isNewPlayState(state, media)) {
+      change =
+        state && !state.paused && state.source === media.source
+          ? { at: now, rate: state.rate }
+          : null;
+      state = { paused: media.paused, rate: media.rate, source: media.source };
+    }
+    if (!change || media.positionAt >= change.at) return media;
+    const carried =
+      media.position + ((change.at - media.positionAt) / 1000) * change.rate;
+    return {
+      ...media,
+      position: Math.min(carried, endOf(media)),
+      positionAt: change.at,
+    };
+  };
+};
+
+/**
+ * What the page needs of this data, for a sender called whenever anything
+ * might have changed: the data to send, or null when the page carries on by
+ * itself. Sent when what it shows changes (the time the timer shows, at
+ * most once a second; the media played, paused, stopped, sped up, trimmed,
+ * zoomed or moved; a hand), when a playing video's position strays from
+ * where the page has it (a seek on M3), and every 5 seconds while a video
+ * plays. A position read before a pause or a change of speed is carried on
+ * to it (see createReportCarrier).
  */
 export const createRemoteViewGate = () => {
   let lastKey: null | string = null;
   let lastMedia: null | RemoteViewMedia = null;
   let lastSentAt = 0;
-  return (data: RemoteViewData, now = Date.now(), force = false) => {
-    const key = remoteViewKey(data);
-    const media = data.media ?? null;
+  const carry = createReportCarrier();
+  return (
+    data: RemoteViewData,
+    now = Date.now(),
+    force = false,
+  ): null | RemoteViewData => {
+    const reported = data.media ?? null;
+    const media = carry(reported, now);
+    const update = media === reported ? data : { ...data, media };
+    const key = remoteViewKey(update);
     const timed = !!media && media.kind !== 'image';
-    const jumped =
+    const strayed =
       timed &&
       !!lastMedia &&
       Math.abs(positionBy(media, now) - positionBy(lastMedia, now)) >
-        REMOTE_VIEW_JUMP_S;
+        REMOTE_VIEW_DRIFT_S;
     const due =
       timed && !media.paused && now - lastSentAt >= REMOTE_VIEW_SYNC_MS;
-    if (!force && key === lastKey && !jumped && !due) return false;
+    if (!force && key === lastKey && !strayed && !due) return null;
     lastKey = key;
     lastMedia = media;
     lastSentAt = now;
-    return true;
+    return update;
   };
 };
 

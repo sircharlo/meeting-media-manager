@@ -2,6 +2,7 @@ import type {
   CounselMeetingPart,
   CustomTimerPart,
   DateInfo,
+  MediaItem,
   MeetingPart,
   MeetingPartOption,
   MeetingPartTimings,
@@ -41,14 +42,15 @@ import {
 } from 'src/helpers/meeting-parts';
 import {
   createRemoteViewGate,
-  findMediaItemTitle,
   isRemoteViewOn,
   remoteViewShowsMedia,
+  toPlayingItem,
   toRemoteViewData,
   toRemoteViewMedia,
 } from 'src/helpers/remote-view-data';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useHandAlertStore } from 'stores/hand-alert';
+import { useJwStore } from 'stores/jw';
 import { computed, effectScope, ref, watch } from 'vue';
 
 // FE-8 (full-audit-2026-09-04.md): both wall-clock diffs below could
@@ -902,12 +904,20 @@ const createTimer = () => {
     }
   };
 
-  // The title of the media item playing, for the remote view's media mirror.
-  const playingMediaTitle = () =>
-    findMediaItemTitle(
-      selectedDateObject.value?.mediaSections,
-      currentState.mediaPlaying.uniqueId,
-    );
+  // The media item playing, whichever day it's on (as the media window gets
+  // its trim), for the remote view's media mirror: its title, trim and
+  // repeat, never its note (see toPlayingItem).
+  const playingMediaItem = (): MediaItem | undefined => {
+    const uniqueId = currentState.mediaPlaying.uniqueId;
+    if (!uniqueId) return undefined;
+    const days =
+      useJwStore().lookupPeriod[currentState.currentCongregation] ?? [];
+    return days
+      .flatMap((day) => day.mediaSections ?? [])
+      .flatMap((section) => section.items ?? [])
+      .flatMap((item) => [item, ...(item.children ?? [])])
+      .find((item) => item.uniqueId === uniqueId);
+  };
 
   // The remote view only gets what it needs (see createRemoteViewGate).
   const remoteViewGate = createRemoteViewGate();
@@ -964,11 +974,14 @@ const createTimer = () => {
         timerData,
         currentSettings.value,
         remoteViewShowsMedia(currentSettings.value)
-          ? toRemoteViewMedia(currentState.mediaPlaying, playingMediaTitle())
+          ? toRemoteViewMedia(
+              currentState.mediaPlaying,
+              toPlayingItem(playingMediaItem()),
+            )
           : null,
       );
-      if (!remoteViewGate(data, Date.now(), force)) return;
-      globalThis.electronApi.remoteViewUpdate(data);
+      const update = remoteViewGate(data, Date.now(), force);
+      if (update) globalThis.electronApi.remoteViewUpdate(update);
     } catch (error) {
       errorCatcher(error, {
         contexts: { fn: { name: 'remoteViewUpdate' } },

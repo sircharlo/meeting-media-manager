@@ -867,8 +867,15 @@ export type RemoteViewEvent =
 export interface RemoteViewMedia {
   /** Seconds; 0 for a picture. */
   duration: number;
+  /**
+   * Where a trimmed video or song stops (seconds into its file); absent:
+   * at its end.
+   */
+  end?: number;
   /** A song or other audio file has no picture: its title and time left. */
   kind: 'audio' | 'image' | 'video';
+  /** Whether it plays again from its start (or its trimmed start) at its end. */
+  loop?: boolean;
   paused: boolean;
   /** Seconds into it, as the media window last reported (see positionAt). */
   position: number;
@@ -886,6 +893,16 @@ export interface RemoteViewMedia {
    * that file at (see remote-view-media.ts), so no path reaches a device.
    */
   source?: string;
+  /**
+   * Where a trimmed video or song starts (seconds into its file); absent:
+   * at 0.
+   */
+  start?: number;
+  /**
+   * Asked to play, not playing in the media window yet (`paused` until it
+   * does): the page holds its frame without showing it as paused.
+   */
+  starting?: boolean;
   title?: string;
   /** How the media window shows a picture: zoomed, and moved (in its widths). */
   view?: { x: number; y: number; zoom: number };

@@ -281,6 +281,34 @@ describe('remote view', () => {
     expect(remoteView.getRemoteViewDevices()).toHaveLength(1);
   });
 
+  // A comment (what it was) never reaches the page: it couldn't tell a live
+  // stream from one that died without a word.
+  it("tells each open stream it's alive with an event the page sees", async () => {
+    const { port, remoteView, state } = await startPairing();
+    const { cookie } = await pair(port, { code: state.code });
+    const controller = new AbortController();
+    try {
+      const response = await fetch(`http://127.0.0.1:${port}/events`, {
+        headers: { Cookie: cookie },
+        signal: controller.signal,
+      });
+      const reader = response.body?.getReader();
+      if (!reader) throw new Error('No body');
+      await waitFor(() => remoteView.__testables.getClientCount() === 1);
+      remoteView.__testables.pingClients();
+      let buffer = '';
+      const decoder = new TextDecoder();
+      while (!buffer.includes('event: ping')) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+      }
+      expect(buffer).toContain('event: ping\ndata: {}\n\n');
+    } finally {
+      controller.abort();
+    }
+  });
+
   it('counts wrong codes, and takes the QR key only once', async () => {
     const { port, state } = await startPairing();
     const wrongCode = state.code === '111111' ? '222222' : '111111';
