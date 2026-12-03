@@ -52,13 +52,13 @@ M³ organiza automáticamente los archivos multimedia por tipo de reunión y sec
 - **Secciones de la reunión** - Los archivos multimedia se agrupan por partes de la reunión (Discurso público, Tesoros de la Biblia, etc.)
 - **Secciones personalizadas** - Puedes crear secciones personalizadas para archivos multimedia adicionales si no hay una reunión programada ese día
 - **Orden manual** - Arrastra los archivos multimedia para ponerlos en el orden que necesites o restablece el orden cuando haga falta
-- **Undo** - Turn on **Undo changes to the media list** in the settings to undo hiding, deleting or moving media, with the **Undo** button M³ shows for a few seconds or with Ctrl+Z (Cmd+Z on a Mac)
+- **Deshacer** - Activa **Permitir deshacer cambios en la lista de archivos multimedia** en la configuración para deshacer las acciones de ocultar, eliminar o mover archivos multimedia, con el botón **Deshacer** que M³ muestra durante unos segundos o con Ctrl+Z (Cmd+Z en Mac)
 - **Reproducción repetida** - Repite un solo archivo multimedia o todos los elementos de una sección hasta que la reproducción se detenga manualmente
 - **Notas para el operador** - Con la opción **Notas en los archivos multimedia** activada en Configuración, añade una nota breve a un archivo multimedia desde su menú, como la palabra que dirá el discursante cuando llegue el momento de mostrarlo. La nota aparece debajo del nombre del archivo, solo en M³: el auditorio nunca la ve
 
 ### Archivos multimedia ocultos y faltantes {#hidden-and-missing-media}
 
-Los archivos multimedia se pueden ocultar de la lista de la reunión sin eliminar los archivos descargados automáticamente. If media is hidden by mistake, use **Show hidden media** for the selected day, or undo it right away if **Undo changes to the media list** is turned on.
+Los archivos multimedia se pueden ocultar de la lista de la reunión sin eliminar los archivos descargados automáticamente. Si ocultas archivos multimedia por error, usa **Mostrar archivos multimedia ocultos** para el día seleccionado, o deshazlo de inmediato si la opción **Permitir deshacer cambios en la lista de archivos multimedia** está activada.
 
 Si M³ indica que faltan archivos multimedia, primero comprueba si se espera que estén disponibles cuando se acerque la fecha de la reunión. También puedes añadir manualmente el elemento que falta con el menú **Añadir archivos multimedia** o arrastrándolo a la lista.
 
@@ -85,7 +85,7 @@ El reproductor multimedia ofrece controles completos:
 
 <!-- - **Fullscreen** - Toggle fullscreen mode -->
 
-- **Zoom/Pan** - Hold Ctrl or Shift and use the mouse wheel, or pinch on a touchpad, to zoom, then drag to pan (for images; see [Zoom and Pan](#zoom-pan) for moving in a straight line)
+- **Zoom/Desplazar** - Mantén pulsada la tecla Ctrl o Mayús y usa la rueda del ratón, o pellizca en el panel táctil, para hacer zoom, luego arrastra para desplazarte (para imágenes; consulta [Zoom y desplazamiento](#zoom-pan) para moverte en línea recta)
 - **Vista previa en vivo** - Cuando está activada, muestra en la aplicación principal una vista previa de la ventana de archivos multimedia que ve el auditorio
 - **Velocidad de reproducción** - Cuando está activada en la configuración, ajusta la velocidad del audio y video desde el menú contextual del archivo multimedia
 
@@ -93,25 +93,44 @@ El reproductor multimedia ofrece controles completos:
 
 #### Tiempos personalizados {#custom-timing}
 
-Establece horas personalizadas de inicio y finalización para los archivos multimedia:
+Set custom start and end times for videos and audio files, so only part of them plays on screen. This happens in the Prepare view (see [Prepare Media Before Showing It](#prepare-media)):
 
-<!-- 1. Right-click on a media item
-2. Select "Edit Timing" -->
+1. Click the duration on the top left of the item's thumbnail, or choose **Prepare** in its menu
+2. Set the start and end: drag the handles of the green bar, type the times, or go to the right frame and click **Start here** or **End here**
+3. Close the view. Changes apply as you make them: **Undo changes** puts back what the item had when the view opened, and **Reset** plays the whole file again
 
-1. Haz clic en la duración de un video en la esquina superior izquierda de su miniatura
-2. Establece las horas de inicio y finalización
-3. Guarda los cambios
+The duration on the thumbnail then shows the start and end times.
 
 #### Zoom y desplazamiento {#zoom-pan}
 
-Para imágenes y videos:
+For images:
 
 - **Acercar/Alejar** - Mantén pulsada la tecla Ctrl o Mayús y usa la rueda del ratón, pellizca en el panel táctil o usa los controles de zoom en la miniatura
 - **Desplazar** - Una vez ampliado, haz clic y arrastra la miniatura para mover la imagen (arrastra el resto de la fila para cambiar el orden del elemento)
-- **Move in a Straight Line** - To move a zoomed-in image exactly sideways or up and down, turn on one or both of these settings, under Interface & Shortcuts:
-  - [**Hold Shift to move zoomed-in images in a straight line**](/settings-guide#enable-image-pan-axis-lock): hold Shift while you drag the thumbnail, and the image only moves the way you're dragging it the most
-  - [**Show arrows on zoomed-in images**](/settings-guide#show-image-pan-buttons): arrows show at the top right of the thumbnail when you point at it. Click one to move a little in that direction, or hold it down to keep moving
+- **Mover en línea recta** - Para mover una imagen ampliada exactamente en horizontal o en vertical, activa una de estas opciones o ambas, dentro de Interfaz y atajos:
+  - [**Mantener pulsada Mayús para mover las imágenes ampliadas en línea recta**](/settings-guide#enable-image-pan-axis-lock): mantén pulsada la tecla Mayús mientras arrastras la miniatura, y la imagen solo se moverá en la dirección en la que más la estés arrastrando
+  - [**Mostrar flechas en las imágenes ampliadas**](/settings-guide#show-image-pan-buttons): aparecen flechas en la esquina superior derecha de la miniatura cuando pasas el cursor sobre ella. Haz clic en una para moverte un poco en esa dirección o mantenla pulsada para seguir moviéndote
 - **Restablecer zoom** - Haz clic para volver al zoom original
+
+#### Prepare Media Before Showing It {#prepare-media}
+
+A video, audio file or image can be made ready in the main window before anyone sees it. Choose **Prepare** in its menu (its **…** button, or a right-click on it), or click the duration on its thumbnail. The view that opens is marked **Not live** with a dashed green frame: nothing in it reaches the media display, and videos play there without sound.
+
+For videos and audio files:
+
+- **Time bar** - Drag it to find a moment in the media
+- **Previous/Next Frame** - Go back or forward one frame at a time with the arrow buttons, or the **←** and **→** keys (hold **Shift** to move one second). Audio files move a little at a time instead
+- **Green bar** - The part that plays on screen. Drag its handles to move the start or the end, and the media shows where they are. A handle that has the focus moves one frame with **←** and **→** (one second with **Shift**)
+- **Start here / End here** - Make the current position where the media starts or stops on screen
+- **Start / End fields** - Type an exact time, such as `1:05.5` (or `65.5` seconds), then press **Enter**. A start after the end plays to the end of the file, and an end before the start plays from the beginning. A time the media can't have is put back
+- **Length** - How long the media plays on screen. **Reset** plays the whole file again
+- **Frame Rate** - Until a video has been played in this view for a moment, M³ assumes it has 24 frames per second. Play it briefly, and the frame buttons step exactly one of its own frames at a time
+
+Changes apply as you make them, and the duration on the thumbnail follows. **Undo changes** puts back the start, end, zoom and pan the item had when the view opened. If a file is missing, its start and end can still be set, by typing them or with the green bar.
+
+For images, zoom with the mouse wheel, a touchpad pinch or the zoom buttons, and drag the image to move it. The image's thumbnail follows, and so does the media display once the image is shown. With the settings to move zoomed-in images in a straight line turned on (see [Zoom and Pan](#zoom-pan)), the arrows show at the top right of the zoomed-in image here too, and holding Shift while dragging keeps it moving sideways or up and down.
+
+**Show on screen** closes the view and shows the item, just as its play button does. It isn't available while a video or audio file is playing: stop it first. The item that is currently on screen can't be prepared, since its changes would show right away.
 
 #### Atajos de teclado {#user-guide-keyboard-shortcuts}
 

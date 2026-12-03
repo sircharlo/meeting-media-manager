@@ -848,37 +848,37 @@ M³ может поставить окно конференции Zoom и сво
 
 **По умолчанию**: `false`
 
-### Zoomed-In Images {#image-zoom-pan}
+### Увеличенные изображения {#image-zoom-pan}
 
-Once an image is zoomed in, dragging its thumbnail moves the image around. These settings help move it exactly sideways or up and down, which is easy to miss by dragging, especially when it's zoomed in a lot. See [Zoom and Pan](/user-guide#zoom-pan).
+Когда изображение увеличено, его можно перемещать, перетаскивая миниатюру. Эти настройки помогают перемещать его строго по горизонтали или по вертикали, чего трудно добиться перетаскиванием, особенно при сильном увеличении. Подробнее см. в разделе [Масштабирование и панорамирование](/user-guide#zoom-pan).
 
-#### Show Arrows on Zoomed-In Images {#show-image-pan-buttons}
+#### Показывать стрелки на увеличенных изображениях {#show-image-pan-buttons}
 
 <!-- **Setting**: `showImagePanButtons` -->
 
-Show arrow buttons at the top right of a zoomed-in image's thumbnail, while you point at it, to move around in the image in a straight line: up, down, left or right. Click an arrow to move a little, or hold it down to keep moving. Dragging the thumbnail still works too.
+Показывать кнопки со стрелками в правом верхнем углу миниатюры увеличенного изображения, когда на нее наведен указатель, чтобы перемещаться по изображению по прямой: вверх, вниз, влево или вправо. Нажмите на стрелку, чтобы немного сдвинуться, или удерживайте ее, чтобы двигаться непрерывно. Перетаскивать миниатюру тоже по-прежнему можно. The arrows also show over a zoomed-in image in the [Prepare view](/user-guide#prepare-media).
 
 **По умолчанию**: `false`
 
-#### Hold Shift to Move Zoomed-In Images in a Straight Line {#enable-image-pan-axis-lock}
+#### Перемещать увеличенные изображения по прямой, удерживая Shift {#enable-image-pan-axis-lock}
 
 <!-- **Setting**: `enableImagePanAxisLock` -->
 
-While you drag the thumbnail of a zoomed-in image, hold Shift to move the image only sideways or only up and down, whichever way you're dragging it the most since you started dragging. Let go of Shift to move it freely again. Shift + click still selects a range of media items, and Shift + mouse wheel still zooms.
+Когда вы перетаскиваете миниатюру увеличенного изображения, удерживайте Shift, чтобы перемещать изображение только по горизонтали или только по вертикали — в том направлении, в котором оно сдвинулось больше всего с начала перетаскивания. Отпустите Shift, чтобы снова перемещать его свободно. Shift + щелчок по-прежнему выделяет несколько медиафайлов подряд, а Shift + колесико мыши по-прежнему меняет масштаб. This works the same way when you drag an image in the [Prepare view](/user-guide#prepare-media).
 
 **По умолчанию**: `false`
 
-### Undo {#undo}
+### Отмена изменений {#undo}
 
-#### Undo Changes to the Media List {#enable-media-list-undo}
+#### Отмена изменений в списке медиа {#enable-media-list-undo}
 
 <!-- **Setting**: `enableMediaListUndo` -->
 
-After you hide, delete or move media items, M³ shows a notification with an **Undo** button for a few seconds. Moving includes dragging items into a new order or to another section, **Move to section**, **Move up**/**Move down**, and **Reset order**.
+После того как вы скроете, удалите или переместите медиафайлы, M³ на несколько секунд показывает уведомление с кнопкой **Отменить**. К перемещению относятся перетаскивание медиафайлов, чтобы изменить порядок или перенести их в другой раздел, а также пункты **Переместить в раздел**, **Переместить вверх**/**Переместить вниз** и **Сбросить порядок**.
 
-You can also press Ctrl+Z (Cmd+Z on a Mac) in the media list to undo your recent changes one at a time, up to the last 20. Changes can be undone until you go to another day or switch profiles. In a text field, Ctrl+Z still undoes your typing, as usual. If you assigned Ctrl+Z to one of M³'s [keyboard shortcuts](#settings-guide-keyboard-shortcuts), that shortcut comes first: use the **Undo** button instead.
+Также в списке медиа можно нажимать Ctrl+Z (Cmd+Z на Mac), чтобы отменять последние изменения по одному, до 20 последних. Изменения можно отменить, пока вы не перейдете к другому дню или не смените профиль. В текстовом поле Ctrl+Z, как обычно, отменяет ввод текста. Если вы назначили Ctrl+Z одной из [горячих клавиш](#settings-guide-keyboard-shortcuts) M³, приоритет у нее: в этом случае используйте кнопку **Отменить**.
 
-If the media list changed in the meantime, for example because a meeting's media was updated and an item it would bring back is gone, M³ says that the change can't be undone anymore and leaves the list as it is.
+Если список медиа за это время изменился, например потому, что медиа встречи обновились и элемента, который нужно вернуть, больше нет, M³ сообщает, что изменение больше нельзя отменить, и оставляет список как есть.
 
 **По умолчанию**: `false`
 

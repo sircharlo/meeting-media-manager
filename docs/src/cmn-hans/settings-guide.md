@@ -848,37 +848,37 @@ OBS Studio WebSocket 连接所使用的密码。
 
 **默认**：`false`
 
-### Zoomed-In Images {#image-zoom-pan}
+### 放大后的图片 {#image-zoom-pan}
 
-Once an image is zoomed in, dragging its thumbnail moves the image around. These settings help move it exactly sideways or up and down, which is easy to miss by dragging, especially when it's zoomed in a lot. See [Zoom and Pan](/user-guide#zoom-pan).
+图片放大后，拖动它的缩略图就可以移动图片。这些设置可以帮助你让图片精确地左右或上下移动；单靠拖动很难做到这一点，尤其是在图片放大很多时。请参阅[缩放与平移](/user-guide#zoom-pan)。
 
-#### Show Arrows on Zoomed-In Images {#show-image-pan-buttons}
+#### 在放大后的图片上显示箭头 {#show-image-pan-buttons}
 
 <!-- **Setting**: `showImagePanButtons` -->
 
-Show arrow buttons at the top right of a zoomed-in image's thumbnail, while you point at it, to move around in the image in a straight line: up, down, left or right. Click an arrow to move a little, or hold it down to keep moving. Dragging the thumbnail still works too.
+将鼠标指针移到放大后图片的缩略图上时，在缩略图右上角显示箭头按钮，以便沿直线在图片中移动：向上、向下、向左或向右。点击箭头可稍微移动，按住箭头可持续移动。拖动缩略图也仍然可以移动图片。 The arrows also show over a zoomed-in image in the [Prepare view](/user-guide#prepare-media).
 
 **默认**：`false`
 
-#### Hold Shift to Move Zoomed-In Images in a Straight Line {#enable-image-pan-axis-lock}
+#### 按住 Shift 可沿直线移动放大后的图片 {#enable-image-pan-axis-lock}
 
 <!-- **Setting**: `enableImagePanAxisLock` -->
 
-While you drag the thumbnail of a zoomed-in image, hold Shift to move the image only sideways or only up and down, whichever way you're dragging it the most since you started dragging. Let go of Shift to move it freely again. Shift + click still selects a range of media items, and Shift + mouse wheel still zooms.
+拖动放大后图片的缩略图时，按住 Shift，图片就只会左右移动或只会上下移动，具体取决于你从开始拖动以来主要往哪个方向拖动。松开 Shift 后，就可以再次自由移动图片。 Shift + 点击仍然可以连续选择多个媒体项目，Shift + 鼠标滚轮仍然可以缩放。 This works the same way when you drag an image in the [Prepare view](/user-guide#prepare-media).
 
 **默认**：`false`
 
-### Undo {#undo}
+### 撤销 {#undo}
 
-#### Undo Changes to the Media List {#enable-media-list-undo}
+#### 撤销媒体列表的更改 {#enable-media-list-undo}
 
 <!-- **Setting**: `enableMediaListUndo` -->
 
-After you hide, delete or move media items, M³ shows a notification with an **Undo** button for a few seconds. Moving includes dragging items into a new order or to another section, **Move to section**, **Move up**/**Move down**, and **Reset order**.
+隐藏、删除或移动媒体项目后，M³ 会显示带有**撤销**按钮的通知几秒钟。移动包括把项目拖动到新的顺序或其他部分，以及使用**移动到部分**、**上移**/**下移**和**重置顺序**。
 
-You can also press Ctrl+Z (Cmd+Z on a Mac) in the media list to undo your recent changes one at a time, up to the last 20. Changes can be undone until you go to another day or switch profiles. In a text field, Ctrl+Z still undoes your typing, as usual. If you assigned Ctrl+Z to one of M³'s [keyboard shortcuts](#settings-guide-keyboard-shortcuts), that shortcut comes first: use the **Undo** button instead.
+你也可以在媒体列表中按 Ctrl+Z（Mac 上为 Cmd+Z），逐一撤销最近的更改，最多可撤销最近 20 次更改。在你转到其他日期或切换配置之前，都可以撤销更改。在文本框中，Ctrl+Z 仍然像平常一样撤销你输入的内容。如果你已将 Ctrl+Z 分配给 M³ 的某个[键盘快捷键](#settings-guide-keyboard-shortcuts)，该快捷键会优先生效：请改用**撤销**按钮。
 
-If the media list changed in the meantime, for example because a meeting's media was updated and an item it would bring back is gone, M³ says that the change can't be undone anymore and leaves the list as it is.
+如果媒体列表在此期间发生了变化，例如某个聚会的媒体已更新，而撤销后要恢复的项目已不存在，M³ 会提示此更改已无法撤销，并保持列表不变。
 
 **默认**：`false`
 

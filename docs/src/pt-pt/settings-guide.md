@@ -848,37 +848,37 @@ Adicione uma nota curta a qualquer item multimédia, com **Adicionar uma nota** 
 
 **Predefinição**: `false`
 
-### Zoomed-In Images {#image-zoom-pan}
+### Imagens com Zoom {#image-zoom-pan}
 
-Once an image is zoomed in, dragging its thumbnail moves the image around. These settings help move it exactly sideways or up and down, which is easy to miss by dragging, especially when it's zoomed in a lot. See [Zoom and Pan](/user-guide#zoom-pan).
+Depois de fazer zoom numa imagem, arrastar a respetiva miniatura desloca a imagem. Estas definições ajudam a deslocá-la exatamente na horizontal ou na vertical, o que é difícil de acertar ao arrastar, sobretudo quando o zoom é grande. Consulte [Zoom e Deslocamento](/user-guide#zoom-pan).
 
-#### Show Arrows on Zoomed-In Images {#show-image-pan-buttons}
+#### Mostrar Setas nas Imagens com Zoom {#show-image-pan-buttons}
 
 <!-- **Setting**: `showImagePanButtons` -->
 
-Show arrow buttons at the top right of a zoomed-in image's thumbnail, while you point at it, to move around in the image in a straight line: up, down, left or right. Click an arrow to move a little, or hold it down to keep moving. Dragging the thumbnail still works too.
+Mostrar botões de seta no canto superior direito da miniatura de uma imagem com zoom, enquanto passa o rato por cima dela, para deslocar a imagem em linha reta: para cima, para baixo, para a esquerda ou para a direita. Clique numa seta para deslocar a imagem um pouco ou mantenha-a premida para que continue a deslocar-se. Também continua a ser possível arrastar a miniatura. The arrows also show over a zoomed-in image in the [Prepare view](/user-guide#prepare-media).
 
 **Predefinição**: `false`
 
-#### Hold Shift to Move Zoomed-In Images in a Straight Line {#enable-image-pan-axis-lock}
+#### Manter a Tecla Shift Premida para Deslocar Imagens com Zoom em Linha Reta {#enable-image-pan-axis-lock}
 
 <!-- **Setting**: `enableImagePanAxisLock` -->
 
-While you drag the thumbnail of a zoomed-in image, hold Shift to move the image only sideways or only up and down, whichever way you're dragging it the most since you started dragging. Let go of Shift to move it freely again. Shift + click still selects a range of media items, and Shift + mouse wheel still zooms.
+Enquanto arrasta a miniatura de uma imagem com zoom, mantenha a tecla Shift premida para deslocar a imagem só na horizontal ou só na vertical, consoante a direção em que mais a arrastou desde que começou a arrastar. Solte a tecla Shift para voltar a deslocá-la livremente. Shift + clique continua a selecionar um intervalo de itens multimédia, e Shift + roda do rato continua a fazer zoom. This works the same way when you drag an image in the [Prepare view](/user-guide#prepare-media).
 
 **Predefinição**: `false`
 
-### Undo {#undo}
+### Anular {#undo}
 
-#### Undo Changes to the Media List {#enable-media-list-undo}
+#### Anular Alterações na Lista de Multimédia {#enable-media-list-undo}
 
 <!-- **Setting**: `enableMediaListUndo` -->
 
-After you hide, delete or move media items, M³ shows a notification with an **Undo** button for a few seconds. Moving includes dragging items into a new order or to another section, **Move to section**, **Move up**/**Move down**, and **Reset order**.
+Depois de ocultar, eliminar ou mover itens multimédia, o M³ mostra durante alguns segundos uma notificação com um botão **Anular**. Mover inclui arrastar itens para uma nova ordem ou para outra secção, **Mover para a secção**, **Mover para cima**/**Mover para baixo** e **Repor a ordem**.
 
-You can also press Ctrl+Z (Cmd+Z on a Mac) in the media list to undo your recent changes one at a time, up to the last 20. Changes can be undone until you go to another day or switch profiles. In a text field, Ctrl+Z still undoes your typing, as usual. If you assigned Ctrl+Z to one of M³'s [keyboard shortcuts](#settings-guide-keyboard-shortcuts), that shortcut comes first: use the **Undo** button instead.
+Também pode premir Ctrl+Z (Cmd+Z num Mac) na lista de multimédia para anular as suas alterações recentes, uma de cada vez, até às últimas 20. As alterações podem ser anuladas até passar para outro dia ou mudar de perfil. Num campo de texto, Ctrl+Z continua a anular o que escreveu, como habitualmente. Se atribuiu Ctrl+Z a um dos [atalhos de teclado](#settings-guide-keyboard-shortcuts) do M³, esse atalho tem prioridade: use antes o botão **Anular**.
 
-If the media list changed in the meantime, for example because a meeting's media was updated and an item it would bring back is gone, M³ says that the change can't be undone anymore and leaves the list as it is.
+Se a lista de multimédia tiver mudado entretanto, por exemplo porque a multimédia de uma reunião foi atualizada e um item que seria reposto já não existe, o M³ indica que a alteração já não pode ser anulada e deixa a lista como está.
 
 **Predefinição**: `false`
 

@@ -52,13 +52,13 @@ M³ organiseert media automatisch per vergadertype en sectie:
 - **Vergadersecties** - Media is gegroepeerd per vergaderonderdeel (Openbare lezing, Schatten uit Gods Woord, enz.)
 - **Aangepaste secties** - Je kunt aangepaste secties maken voor extra media als er op die specifieke dag geen vergadering gepland is
 - **Handmatig sorteren** - Sleep media-items in de gewenste volgorde, of reset de volgorde als dat nodig is
-- **Undo** - Turn on **Undo changes to the media list** in the settings to undo hiding, deleting or moving media, with the **Undo** button M³ shows for a few seconds or with Ctrl+Z (Cmd+Z on a Mac)
+- **Ongedaan maken** - Schakel **Wijzigingen in de medialijst ongedaan maken** in de instellingen in om het verbergen, verwijderen of verplaatsen van media ongedaan te maken, met de knop **Ongedaan maken** die M³ een paar seconden toont, of met Ctrl+Z (Cmd+Z op een Mac)
 - **Herhaald afspelen** - Herhaal één media-item of herhaal elk item in een sectie totdat het afspelen handmatig wordt gestopt
 - **Notities voor de mediabediener** - Als **Notities bij media-items** is ingeschakeld in de instellingen, voeg je via het menu van een media-item een korte notitie toe, zoals het woord dat de spreker zegt wanneer het tijd is om het item te tonen. De notitie staat onder de naam van het item, alleen in M³: de toehoorders zien haar nooit
 
 ### Verborgen en ontbrekende media {#hidden-and-missing-media}
 
-Je kunt media in de medialijst van de vergadering verbergen zonder de automatisch gedownloade bestanden te verwijderen. If media is hidden by mistake, use **Show hidden media** for the selected day, or undo it right away if **Undo changes to the media list** is turned on.
+Je kunt media in de medialijst van de vergadering verbergen zonder de automatisch gedownloade bestanden te verwijderen. Is media per ongeluk verborgen, gebruik dan **Verborgen media tonen** voor de geselecteerde dag, of maak het meteen ongedaan als **Wijzigingen in de medialijst ongedaan maken** is ingeschakeld.
 
 Als M³ meldt dat er media ontbreekt, controleer dan eerst of het item naar verwachting dichter bij de vergaderdatum beschikbaar komt. Je kunt het ontbrekende item ook zelf toevoegen via het menu **Media toevoegen** of door het naar de medialijst te slepen.
 
@@ -85,7 +85,7 @@ De mediaspeler biedt uitgebreide bedieningselementen:
 
 <!-- - **Fullscreen** - Toggle fullscreen mode -->
 
-- **Zoom/Pan** - Hold Ctrl or Shift and use the mouse wheel, or pinch on a touchpad, to zoom, then drag to pan (for images; see [Zoom and Pan](#zoom-pan) for moving in a straight line)
+- **Zoomen/verschuiven** - Houd Ctrl of Shift ingedrukt en gebruik het muiswiel, of knijp op een touchpad, om te zoomen, en sleep dan om te verschuiven (bij afbeeldingen; zie [Zoomen en verschuiven](#zoom-pan) om in een rechte lijn te verschuiven)
 - **Livevoorbeeld** - Als dit is ingeschakeld, toont de app een voorbeeld van het mediavenster dat het publiek ziet
 - **Afspeelsnelheid** - Als dit in de instellingen is ingeschakeld, pas je de snelheid van audio en video aan via het contextmenu van het media-item
 
@@ -93,25 +93,44 @@ De mediaspeler biedt uitgebreide bedieningselementen:
 
 #### Aangepaste timing {#custom-timing}
 
-Stel aangepaste start- en eindtijden in voor media:
+Set custom start and end times for videos and audio files, so only part of them plays on screen. This happens in the Prepare view (see [Prepare Media Before Showing It](#prepare-media)):
 
-<!-- 1. Right-click on a media item
-2. Select "Edit Timing" -->
+1. Click the duration on the top left of the item's thumbnail, or choose **Prepare** in its menu
+2. Set the start and end: drag the handles of the green bar, type the times, or go to the right frame and click **Start here** or **End here**
+3. Close the view. Changes apply as you make them: **Undo changes** puts back what the item had when the view opened, and **Reset** plays the whole file again
 
-1. Klik op de tijdsduur van een video linksboven op de miniatuur
-2. Stel start- en eindtijden in
-3. Sla je wijzigingen op
+The duration on the thumbnail then shows the start and end times.
 
 #### Zoomen en verschuiven {#zoom-pan}
 
-Voor afbeeldingen en video's:
+For images:
 
 - **In-/uitzoomen** - Houd Ctrl of Shift ingedrukt en gebruik het muiswiel, knijp op een touchpad of gebruik de zoomknoppen op de miniatuur
 - **Verschuiven** - Klik na het inzoomen op de miniatuur en sleep om de afbeelding te verplaatsen (sleep aan de rest van de rij om de volgorde van het item te wijzigen)
-- **Move in a Straight Line** - To move a zoomed-in image exactly sideways or up and down, turn on one or both of these settings, under Interface & Shortcuts:
-  - [**Hold Shift to move zoomed-in images in a straight line**](/settings-guide#enable-image-pan-axis-lock): hold Shift while you drag the thumbnail, and the image only moves the way you're dragging it the most
-  - [**Show arrows on zoomed-in images**](/settings-guide#show-image-pan-buttons): arrows show at the top right of the thumbnail when you point at it. Click one to move a little in that direction, or hold it down to keep moving
+- **In een rechte lijn verschuiven** - Om een ingezoomde afbeelding precies opzij of omhoog en omlaag te verschuiven, schakel je een of beide van deze instellingen in, onder Interface en sneltoetsen:
+  - [**Shift ingedrukt houden om ingezoomde afbeeldingen in een rechte lijn te verschuiven**](/settings-guide#enable-image-pan-axis-lock): houd Shift ingedrukt terwijl je de miniatuur sleept, en de afbeelding beweegt alleen in de richting waarin je het meest sleept
+  - [**Pijlen tonen op ingezoomde afbeeldingen**](/settings-guide#show-image-pan-buttons): rechtsboven op de miniatuur verschijnen pijlen als je de muisaanwijzer erop houdt. Klik op een pijl om een stukje in die richting te verschuiven, of houd hem ingedrukt om te blijven verschuiven
 - **Zoomniveau herstellen** - Klik om terug te gaan naar het oorspronkelijke zoomniveau
+
+#### Prepare Media Before Showing It {#prepare-media}
+
+A video, audio file or image can be made ready in the main window before anyone sees it. Choose **Prepare** in its menu (its **…** button, or a right-click on it), or click the duration on its thumbnail. The view that opens is marked **Not live** with a dashed green frame: nothing in it reaches the media display, and videos play there without sound.
+
+For videos and audio files:
+
+- **Time bar** - Drag it to find a moment in the media
+- **Previous/Next Frame** - Go back or forward one frame at a time with the arrow buttons, or the **←** and **→** keys (hold **Shift** to move one second). Audio files move a little at a time instead
+- **Green bar** - The part that plays on screen. Drag its handles to move the start or the end, and the media shows where they are. A handle that has the focus moves one frame with **←** and **→** (one second with **Shift**)
+- **Start here / End here** - Make the current position where the media starts or stops on screen
+- **Start / End fields** - Type an exact time, such as `1:05.5` (or `65.5` seconds), then press **Enter**. A start after the end plays to the end of the file, and an end before the start plays from the beginning. A time the media can't have is put back
+- **Length** - How long the media plays on screen. **Reset** plays the whole file again
+- **Frame Rate** - Until a video has been played in this view for a moment, M³ assumes it has 24 frames per second. Play it briefly, and the frame buttons step exactly one of its own frames at a time
+
+Changes apply as you make them, and the duration on the thumbnail follows. **Undo changes** puts back the start, end, zoom and pan the item had when the view opened. If a file is missing, its start and end can still be set, by typing them or with the green bar.
+
+For images, zoom with the mouse wheel, a touchpad pinch or the zoom buttons, and drag the image to move it. The image's thumbnail follows, and so does the media display once the image is shown. With the settings to move zoomed-in images in a straight line turned on (see [Zoom and Pan](#zoom-pan)), the arrows show at the top right of the zoomed-in image here too, and holding Shift while dragging keeps it moving sideways or up and down.
+
+**Show on screen** closes the view and shows the item, just as its play button does. It isn't available while a video or audio file is playing: stop it first. The item that is currently on screen can't be prepared, since its changes would show right away.
 
 #### Sneltoetsen {#user-guide-keyboard-shortcuts}
 

@@ -848,37 +848,37 @@ Nā roto i te **’A pāpa’i i te hō’ē nota** i roto i te tāpura o te med
 
 **Fa’anahora’a tumu**: `false`
 
-### Zoomed-In Images {#image-zoom-pan}
+### Te mau hōho’a i fa’arahihia {#image-zoom-pan}
 
-Once an image is zoomed in, dragging its thumbnail moves the image around. These settings help move it exactly sideways or up and down, which is easy to miss by dragging, especially when it's zoomed in a lot. See [Zoom and Pan](/user-guide#zoom-pan).
+’Ia fa’arahihia te hō’ē hōho’a, e fa’ane’e te hōho’a ’ia tāhuti ’oe i tōna hōho’a iti. E tauturu teie mau fa’anahora’a nō te fa’ane’e ti’a maita’i i te reira i te pae ’aore rā i ni’a ’e i raro, e mea fifi ho’i ’ia rave ti’a maita’i i te reira nā roto i te tāhutira’a, iho ā rā ’ia fa’arahi-roa-hia te reira. ’A hi’o i te [Fa’a’ahi e te Fa’a’ati](/user-guide#zoom-pan).
 
-#### Show Arrows on Zoomed-In Images {#show-image-pan-buttons}
+#### ’A fa’a’ite i te mau te’a i ni’a i te mau hōho’a i fa’arahihia {#show-image-pan-buttons}
 
 <!-- **Setting**: `showImagePanButtons` -->
 
-Show arrow buttons at the top right of a zoomed-in image's thumbnail, while you point at it, to move around in the image in a straight line: up, down, left or right. Click an arrow to move a little, or hold it down to keep moving. Dragging the thumbnail still works too.
+’A fa’a’ite i te mau pitopito te’a i te pae ’atau i ni’a o te hōho’a iti o te hō’ē hōho’a i fa’arahihia, ’ia tu’u ’oe i te ’iore i ni’a iho, nō te fa’ane’e i roto i te hōho’a i ni’a i te hō’ē rēni ’āfaro: i ni’a, i raro, i te pae ’aui ’aore rā i te pae ’atau. ’A pata i te hō’ē te’a nō te fa’ane’e iti noa, ’aore rā ’a tāpe’a i te reira nō te fa’ane’e tāmau noa. E nehenehe noa ato’a e tāhuti i te hōho’a iti. The arrows also show over a zoomed-in image in the [Prepare view](/user-guide#prepare-media).
 
 **Fa’anahora’a tumu**: `false`
 
-#### Hold Shift to Move Zoomed-In Images in a Straight Line {#enable-image-pan-axis-lock}
+#### ’A tāpe’a i te Shift nō te fa’ane’e i te mau hōho’a i fa’arahihia i ni’a i te hō’ē rēni ’āfaro {#enable-image-pan-axis-lock}
 
 <!-- **Setting**: `enableImagePanAxisLock` -->
 
-While you drag the thumbnail of a zoomed-in image, hold Shift to move the image only sideways or only up and down, whichever way you're dragging it the most since you started dragging. Let go of Shift to move it freely again. Shift + click still selects a range of media items, and Shift + mouse wheel still zooms.
+I te taime e tāhuti ai ’oe i te hōho’a iti o te hō’ē hōho’a i fa’arahihia, ’a tāpe’a i te Shift nō te fa’ane’e i te hōho’a i te pae ana’e ’aore rā i ni’a ’e i raro ana’e, mai te pae tā ’oe i tāhuti rahi a’e i te reira mai te ha’amatara’a mai o te tāhutira’a. ’A vaiiho i te Shift nō te fa’ane’e ti’amā fa’ahou i te reira. E mā’iti noa ā te Shift + pata i te hō’ē pupu media, ’e e fa’arahi ’e e fa’aiti noa ā te Shift + huira o te ’iore i te hōho’a. This works the same way when you drag an image in the [Prepare view](/user-guide#prepare-media).
 
 **Fa’anahora’a tumu**: `false`
 
-### Undo {#undo}
+### Fa’aho’ira’a i te mau tauira’a {#undo}
 
-#### Undo Changes to the Media List {#enable-media-list-undo}
+#### ’A fa’aho’i mai i te mau tauira’a o te tāpura media {#enable-media-list-undo}
 
 <!-- **Setting**: `enableMediaListUndo` -->
 
-After you hide, delete or move media items, M³ shows a notification with an **Undo** button for a few seconds. Moving includes dragging items into a new order or to another section, **Move to section**, **Move up**/**Move down**, and **Reset order**.
+I muri a’e i te hunara’a, te tū’inora’a ’aore rā te fa’anu’ura’a i te mau media, e fa’a’ite M³ i te hō’ē fa’aarara’a ’e te pitopito **’A fa’aho’i mai** nō te tahi mau tētoni. Tei roto i te fa’anu’ura’a te tāhutira’a i te mau media i roto i te hō’ē nānāra’a ’āpī ’aore rā i te tahi atu tuha’a, **Fa’anu’u i roto i te tuha’a**, **Fa’anu’u i ni’a**/**Fa’anu’u i raro**, ’e **’A fa’aho’i i te nānāra’a**.
 
-You can also press Ctrl+Z (Cmd+Z on a Mac) in the media list to undo your recent changes one at a time, up to the last 20. Changes can be undone until you go to another day or switch profiles. In a text field, Ctrl+Z still undoes your typing, as usual. If you assigned Ctrl+Z to one of M³'s [keyboard shortcuts](#settings-guide-keyboard-shortcuts), that shortcut comes first: use the **Undo** button instead.
+E nehenehe ato’a ’oe e pata i te Ctrl+Z (Cmd+Z i ni’a i te Mac) i roto i te tāpura media nō te fa’aho’i mai i tā ’oe mau tauira’a ’āpī nei, tāta’itahi, e tae noa atu i nā tauira’a hope’a e 20. E nehenehe e fa’aho’i mai i te mau tauira’a e tae roa ’ia haere ’oe i te tahi atu mahana ’aore rā ’ia taui ’oe i te tōfati. I roto i te hō’ē vāhi pāpa’ira’a, e fa’aho’i noa ā te Ctrl+Z i tā ’oe i pāpa’i, mai te mātau. Mai te peu ’ua tu’u ’oe i te Ctrl+Z nō te hō’ē o te [mau rāve’a ha’apotora’a i ni’a i te tāhitō pereo](#settings-guide-keyboard-shortcuts) a M³, nā taua rāve’a ha’apotora’a ra e rave nā mua: ’a fa’a’ohipa rā i te pitopito **’A fa’aho’i mai**.
 
-If the media list changed in the meantime, for example because a meeting's media was updated and an item it would bring back is gone, M³ says that the change can't be undone anymore and leaves the list as it is.
+Mai te peu ’ua taui te tāpura media i taua roara’a ra, ’ei hi’ora’a nō te mea ’ua fa’a’āpīhia te mau media o te hō’ē putuputura’a ’e ’ua mo’e te hō’ē media tā te reira e fa’aho’i mai, e parau M³ ē e’ita e nehenehe fa’ahou e fa’aho’i mai i te tauira’a, ’e e vaiiho ’oia i te tāpura mai tōna huru.
 
 **Fa’anahora’a tumu**: `false`
 

@@ -848,37 +848,37 @@ Voeg met **Notitie toevoegen** in het menu van een media-item een korte notitie 
 
 **Standaard**: `false`
 
-### Zoomed-In Images {#image-zoom-pan}
+### Ingezoomde afbeeldingen {#image-zoom-pan}
 
-Once an image is zoomed in, dragging its thumbnail moves the image around. These settings help move it exactly sideways or up and down, which is easy to miss by dragging, especially when it's zoomed in a lot. See [Zoom and Pan](/user-guide#zoom-pan).
+Is een afbeelding ingezoomd, dan verschuif je die door de miniatuur te slepen. Deze instellingen helpen om de afbeelding precies opzij of precies omhoog en omlaag te verschuiven, wat met slepen lastig precies lukt, vooral als je ver hebt ingezoomd. Zie [Zoomen en verschuiven](/user-guide#zoom-pan).
 
-#### Show Arrows on Zoomed-In Images {#show-image-pan-buttons}
+#### Pijlen tonen op ingezoomde afbeeldingen {#show-image-pan-buttons}
 
 <!-- **Setting**: `showImagePanButtons` -->
 
-Show arrow buttons at the top right of a zoomed-in image's thumbnail, while you point at it, to move around in the image in a straight line: up, down, left or right. Click an arrow to move a little, or hold it down to keep moving. Dragging the thumbnail still works too.
+Toon rechtsboven op de miniatuur van een ingezoomde afbeelding pijlknoppen zolang je de muisaanwijzer erop houdt, om de afbeelding in een rechte lijn te verschuiven: omhoog, omlaag, naar links of naar rechts. Klik op een pijl om een stukje te verschuiven, of houd hem ingedrukt om te blijven verschuiven. De miniatuur slepen werkt ook nog steeds. The arrows also show over a zoomed-in image in the [Prepare view](/user-guide#prepare-media).
 
 **Standaard**: `false`
 
-#### Hold Shift to Move Zoomed-In Images in a Straight Line {#enable-image-pan-axis-lock}
+#### Shift ingedrukt houden om ingezoomde afbeeldingen in een rechte lijn te verschuiven {#enable-image-pan-axis-lock}
 
 <!-- **Setting**: `enableImagePanAxisLock` -->
 
-While you drag the thumbnail of a zoomed-in image, hold Shift to move the image only sideways or only up and down, whichever way you're dragging it the most since you started dragging. Let go of Shift to move it freely again. Shift + click still selects a range of media items, and Shift + mouse wheel still zooms.
+Houd tijdens het slepen van de miniatuur van een ingezoomde afbeelding Shift ingedrukt om de afbeelding alleen opzij of alleen omhoog en omlaag te verschuiven, afhankelijk van de richting waarin je sinds het begin van het slepen het meest hebt gesleept. Laat Shift los om de afbeelding weer vrij te verschuiven. Shift + klik selecteert nog steeds een reeks media-items, en Shift + muiswiel zoomt nog steeds. This works the same way when you drag an image in the [Prepare view](/user-guide#prepare-media).
 
 **Standaard**: `false`
 
-### Undo {#undo}
+### Ongedaan maken {#undo}
 
-#### Undo Changes to the Media List {#enable-media-list-undo}
+#### Wijzigingen in de medialijst ongedaan maken {#enable-media-list-undo}
 
 <!-- **Setting**: `enableMediaListUndo` -->
 
-After you hide, delete or move media items, M³ shows a notification with an **Undo** button for a few seconds. Moving includes dragging items into a new order or to another section, **Move to section**, **Move up**/**Move down**, and **Reset order**.
+Nadat je media-items hebt verborgen, verwijderd of verplaatst, toont M³ een paar seconden een melding met de knop **Ongedaan maken**. Onder verplaatsen valt ook het slepen van items naar een nieuwe volgorde of naar een andere sectie, **Naar sectie verplaatsen**, **Naar boven verplaatsen**/**Naar beneden verplaatsen** en **Reset volgorde**.
 
-You can also press Ctrl+Z (Cmd+Z on a Mac) in the media list to undo your recent changes one at a time, up to the last 20. Changes can be undone until you go to another day or switch profiles. In a text field, Ctrl+Z still undoes your typing, as usual. If you assigned Ctrl+Z to one of M³'s [keyboard shortcuts](#settings-guide-keyboard-shortcuts), that shortcut comes first: use the **Undo** button instead.
+Je kunt in de medialijst ook op Ctrl+Z (Cmd+Z op een Mac) drukken om je recente wijzigingen één voor één ongedaan te maken, tot de laatste 20. Wijzigingen kunnen ongedaan worden gemaakt totdat je naar een andere dag gaat of van profiel wisselt. In een tekstveld maakt Ctrl+Z zoals gewoonlijk je typwerk ongedaan. Als je Ctrl+Z aan een van de [sneltoetsen](#settings-guide-keyboard-shortcuts) van M³ hebt toegewezen, gaat die sneltoets voor: gebruik dan de knop **Ongedaan maken**.
 
-If the media list changed in the meantime, for example because a meeting's media was updated and an item it would bring back is gone, M³ says that the change can't be undone anymore and leaves the list as it is.
+Als de medialijst intussen is veranderd, bijvoorbeeld omdat de media van een vergadering zijn bijgewerkt en een item dat zou terugkomen er niet meer is, meldt M³ dat de wijziging niet meer ongedaan kan worden gemaakt en laat het de lijst ongewijzigd.
 
 **Standaard**: `false`
 

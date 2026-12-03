@@ -848,37 +848,37 @@ Zeigt an jedem Medienelement einen kleinen Griff an, mit dem es sich durch Ziehe
 
 **Standard**: `false`
 
-### Zoomed-In Images {#image-zoom-pan}
+### Hineingezoomte Bilder {#image-zoom-pan}
 
-Once an image is zoomed in, dragging its thumbnail moves the image around. These settings help move it exactly sideways or up and down, which is easy to miss by dragging, especially when it's zoomed in a lot. See [Zoom and Pan](/user-guide#zoom-pan).
+Sobald ein Bild hineingezoomt ist, verschieben Sie den Bildausschnitt durch Ziehen des Vorschaubilds. Diese Einstellungen helfen, das Bild genau seitlich oder genau nach oben und unten zu verschieben, was beim Ziehen von Hand schwer exakt gelingt, besonders wenn stark hineingezoomt ist. Siehe [Zoomen und Schwenken](/user-guide#zoom-pan).
 
-#### Show Arrows on Zoomed-In Images {#show-image-pan-buttons}
+#### Pfeile auf hineingezoomten Bildern anzeigen {#show-image-pan-buttons}
 
 <!-- **Setting**: `showImagePanButtons` -->
 
-Show arrow buttons at the top right of a zoomed-in image's thumbnail, while you point at it, to move around in the image in a straight line: up, down, left or right. Click an arrow to move a little, or hold it down to keep moving. Dragging the thumbnail still works too.
+Zeigt oben rechts auf dem Vorschaubild eines hineingezoomten Bildes Pfeilschaltflächen an, solange Sie mit der Maus darauf zeigen, um den Bildausschnitt geradlinig zu verschieben: nach oben, unten, links oder rechts. Klicken Sie auf einen Pfeil, um ein kleines Stück zu verschieben, oder halten Sie ihn gedrückt, um fortlaufend zu verschieben. Das Ziehen des Vorschaubilds funktioniert weiterhin. The arrows also show over a zoomed-in image in the [Prepare view](/user-guide#prepare-media).
 
 **Standard**: `false`
 
-#### Hold Shift to Move Zoomed-In Images in a Straight Line {#enable-image-pan-axis-lock}
+#### Umschalt gedrückt halten, um hineingezoomte Bilder geradlinig zu verschieben {#enable-image-pan-axis-lock}
 
 <!-- **Setting**: `enableImagePanAxisLock` -->
 
-While you drag the thumbnail of a zoomed-in image, hold Shift to move the image only sideways or only up and down, whichever way you're dragging it the most since you started dragging. Let go of Shift to move it freely again. Shift + click still selects a range of media items, and Shift + mouse wheel still zooms.
+Halten Sie beim Ziehen des Vorschaubilds eines hineingezoomten Bildes Umschalt gedrückt, um das Bild nur seitlich oder nur nach oben und unten zu verschieben, je nachdem, in welche Richtung Sie es seit Beginn des Ziehens am meisten gezogen haben. Lassen Sie Umschalt los, um das Bild wieder frei zu verschieben. Umschalt + Klick wählt weiterhin einen Bereich von Medienelementen aus, und Umschalt + Mausrad zoomt weiterhin. This works the same way when you drag an image in the [Prepare view](/user-guide#prepare-media).
 
 **Standard**: `false`
 
-### Undo {#undo}
+### Rückgängig machen {#undo}
 
-#### Undo Changes to the Media List {#enable-media-list-undo}
+#### Änderungen an der Medienliste rückgängig machen {#enable-media-list-undo}
 
 <!-- **Setting**: `enableMediaListUndo` -->
 
-After you hide, delete or move media items, M³ shows a notification with an **Undo** button for a few seconds. Moving includes dragging items into a new order or to another section, **Move to section**, **Move up**/**Move down**, and **Reset order**.
+Nachdem Sie Medienelemente ausgeblendet, gelöscht oder verschoben haben, zeigt M³ einige Sekunden lang eine Benachrichtigung mit der Schaltfläche **Rückgängig** an. Zum Verschieben zählen das Ziehen von Elementen in eine neue Reihenfolge oder in einen anderen Abschnitt, **In Abschnitt verschieben**, **Nach oben**/**Nach unten** und **Reihenfolge zurücksetzen**.
 
-You can also press Ctrl+Z (Cmd+Z on a Mac) in the media list to undo your recent changes one at a time, up to the last 20. Changes can be undone until you go to another day or switch profiles. In a text field, Ctrl+Z still undoes your typing, as usual. If you assigned Ctrl+Z to one of M³'s [keyboard shortcuts](#settings-guide-keyboard-shortcuts), that shortcut comes first: use the **Undo** button instead.
+Sie können in der Medienliste auch Strg+Z (Cmd+Z auf dem Mac) drücken, um Ihre letzten Änderungen nacheinander rückgängig zu machen, bis zu den letzten 20. Änderungen können rückgängig gemacht werden, bis Sie einen anderen Tag öffnen oder das Profil wechseln. In einem Textfeld macht Strg+Z wie gewohnt Ihre Eingabe rückgängig. Wenn Sie Strg+Z einem der [Tastenkürzel](#settings-guide-keyboard-shortcuts) von M³ zugewiesen haben, hat dieses Tastenkürzel Vorrang: Verwenden Sie stattdessen die Schaltfläche **Rückgängig**.
 
-If the media list changed in the meantime, for example because a meeting's media was updated and an item it would bring back is gone, M³ says that the change can't be undone anymore and leaves the list as it is.
+Wenn sich die Medienliste inzwischen geändert hat, etwa weil die Medien einer Zusammenkunft aktualisiert wurden und ein Element, das wiederhergestellt würde, nicht mehr vorhanden ist, meldet M³, dass die Änderung nicht mehr rückgängig gemacht werden kann, und lässt die Liste unverändert.
 
 **Standard**: `false`
 

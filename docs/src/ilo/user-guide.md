@@ -52,13 +52,13 @@ Automatiko nga urnosen ti M³ ti media babaen ti kita ti gimong ken seksion:
 - **Dagiti Seksion ti Gimong** - Naurnos ti media sigun kadagiti paset ti gimong (Palawag publiko, Gameng Manipud iti Sao ti Dios, ken dadduma pay)
 - **Dagiti Custom a Seksion** - Mabalinmo ti mangaramid kadagiti custom a seksion para iti kanayonan a media no awan ti naiskediul a gimong iti dayta nga aldaw
 - **Manual a Panangurnos** - I-drag-mo dagiti media iti urnos a kasapulam, wenno i-reset ti urnos no kasapulan
-- **Undo** - Turn on **Undo changes to the media list** in the settings to undo hiding, deleting or moving media, with the **Undo** button M³ shows for a few seconds or with Ctrl+Z (Cmd+Z on a Mac)
+- **Panangi-undo** - I-on ti **I-undo dagiti panagbaliw iti listaan ti media** kadagiti setting tapno i-undo ti panangilemmeng, panangi-delete, wenno panangiyakar iti media, babaen ti button nga **I-undo** nga ipakita ti M³ iti sumagmamano a segundo wenno babaen ti Ctrl+Z (Cmd+Z iti Mac)
 - **Ulit-ulit a Panangi-play** - Ulit-ulitan ti maysa a media wenno ulit-ulitan amin nga item iti maysa a seksion agingga nga isardengmo ti panangi-play
 - **Dagiti Nota para iti Operator** - No naka-on ti **Dagiti nota kadagiti media** iti Dagiti Setting, inayon ti ababa a nota iti maysa a media manipud iti menu-na, kas iti sao a kunaen ti ispiker no oras ti panangipakita iti dayta. Agparang ti nota iti baba ti nagan ti media, iti M³ laeng: saan a pulos a makita dayta dagiti dumdumngeg
 
 ### Nailemmeng ken Kurang a Media {#hidden-and-missing-media}
 
-Mabalin nga ilemmeng ti media iti listaan ti gimong a saan a mai-delete dagiti file nga automatiko a nai-download. If media is hidden by mistake, use **Show hidden media** for the selected day, or undo it right away if **Undo changes to the media list** is turned on.
+Mabalin nga ilemmeng ti media iti listaan ti gimong a saan a mai-delete dagiti file nga automatiko a nai-download. No nailemmeng ti media gapu iti biddut, usarem ti **Ipakita dagiti nailemmeng a media** para iti napili nga aldaw, wenno i-undo dayta a dagus no naka-on ti **I-undo dagiti panagbaliw iti listaan ti media**.
 
 No ipakaammo ti M³ nga adda kurang a media, sukimatem nga umuna no ninamnama a magun-od ti item inton umasidegen ti petsa ti gimong. Mabalinmo met nga inayon a mismo ti kurang nga item babaen ti menu nga **Inayon ti media** wenno babaen ti panangi-drag iti dayta iti listaan ti media.
 
@@ -85,7 +85,7 @@ Addaan ti media player iti naan-anay a kontrol:
 
 <!-- - **Fullscreen** - Toggle fullscreen mode -->
 
-- **Zoom/Pan** - Hold Ctrl or Shift and use the mouse wheel, or pinch on a touchpad, to zoom, then drag to pan (for images; see [Zoom and Pan](#zoom-pan) for moving in a straight line)
+- **Zoom/pan** - Tapno ag-zoom, usarem ti wheel ti mouse bayat a pindutem ti Ctrl wenno Shift, wenno i-pinch-mo iti touchpad; sa i-drag-mo tapno ag-pan (para kadagiti ladawan; kitaem ti [Zoom ken Pan](#zoom-pan) tapno umakar iti nalinteg a linia)
 - **Live a Preview** - No naka-enable, ipakitana ti preview ti window ti media a makita dagiti dumdumngeg iti kangrunaan a window ti app
 - **Kapartak ti panangi-play** - No naka-enable kadagiti setting, baliwan ti kapartak ti audio ken video manipud iti context menu ti media
 
@@ -93,25 +93,44 @@ Addaan ti media player iti naan-anay a kontrol:
 
 #### Custom nga Oras {#custom-timing}
 
-I-set ti custom nga oras ti panangrugi ken panaggibus ti media:
+Set custom start and end times for videos and audio files, so only part of them plays on screen. This happens in the Prepare view (see [Prepare Media Before Showing It](#prepare-media)):
 
-<!-- 1. Right-click on a media item
-2. Select "Edit Timing" -->
+1. Click the duration on the top left of the item's thumbnail, or choose **Prepare** in its menu
+2. Set the start and end: drag the handles of the green bar, type the times, or go to the right frame and click **Start here** or **End here**
+3. Close the view. Changes apply as you make them: **Undo changes** puts back what the item had when the view opened, and **Reset** plays the whole file again
 
-1. I-click-mo ti kabayag ti video iti ngato a kannigid ti thumbnail-na
-2. I-set-mo ti oras ti panangrugi ken panaggibus
-3. I-save-mo dagiti binaliwmo
+The duration on the thumbnail then shows the start and end times.
 
 #### Zoom ken Pan {#zoom-pan}
 
-Para kadagiti ladawan ken video:
+For images:
 
 - **I-zoom in/out** - Usarem ti wheel ti mouse bayat a pindutem ti Ctrl wenno Shift, i-pinch-mo iti touchpad, wenno usarem dagiti kontrol ti zoom iti thumbnail
 - **Pan** - No naka-zoom in, i-click ken i-drag-mo ti thumbnail tapno iyakar ti ladawan (i-drag-mo ti dadduma a paset ti intar tapno baliwan ti urnos ti media)
-- **Move in a Straight Line** - To move a zoomed-in image exactly sideways or up and down, turn on one or both of these settings, under Interface & Shortcuts:
-  - [**Hold Shift to move zoomed-in images in a straight line**](/settings-guide#enable-image-pan-axis-lock): hold Shift while you drag the thumbnail, and the image only moves the way you're dragging it the most
-  - [**Show arrows on zoomed-in images**](/settings-guide#show-image-pan-buttons): arrows show at the top right of the thumbnail when you point at it. Click one to move a little in that direction, or hold it down to keep moving
+- **Umakar iti nalinteg a linia** - Tapno iyakar a husto ti naka-zoom in a ladawan nga agpaigid wenno agpangato ken agpababa, i-on ti maysa wenno dagiti dua kadagitoy a setting, iti baba ti Interface ken Dagiti Shortcut:
+  - [**Pindutem ti Shift tapno iyakar dagiti naka-zoom in a ladawan iti nalinteg a linia**](/settings-guide#enable-image-pan-axis-lock): pindutem ti Shift bayat nga i-drag-mo ti thumbnail, ket umakar laeng ti ladawan iti kangrunaan a direksion ti panangi-drag-mo
+  - [**Ipakita dagiti pana kadagiti naka-zoom in a ladawan**](/settings-guide#show-image-pan-buttons): agparang dagiti pana iti ngato a kannawan ti thumbnail no i-hover-mo dayta. I-click ti maysa tapno umakar iti bassit iti dayta a direksion, wenno pagtalinaedem a napindut dayta tapno agtuloy ti panagakar
 - **I-reset ti zoom** - I-click tapno agsubli iti orihinal a zoom
+
+#### Prepare Media Before Showing It {#prepare-media}
+
+A video, audio file or image can be made ready in the main window before anyone sees it. Choose **Prepare** in its menu (its **…** button, or a right-click on it), or click the duration on its thumbnail. The view that opens is marked **Not live** with a dashed green frame: nothing in it reaches the media display, and videos play there without sound.
+
+For videos and audio files:
+
+- **Time bar** - Drag it to find a moment in the media
+- **Previous/Next Frame** - Go back or forward one frame at a time with the arrow buttons, or the **←** and **→** keys (hold **Shift** to move one second). Audio files move a little at a time instead
+- **Green bar** - The part that plays on screen. Drag its handles to move the start or the end, and the media shows where they are. A handle that has the focus moves one frame with **←** and **→** (one second with **Shift**)
+- **Start here / End here** - Make the current position where the media starts or stops on screen
+- **Start / End fields** - Type an exact time, such as `1:05.5` (or `65.5` seconds), then press **Enter**. A start after the end plays to the end of the file, and an end before the start plays from the beginning. A time the media can't have is put back
+- **Length** - How long the media plays on screen. **Reset** plays the whole file again
+- **Frame Rate** - Until a video has been played in this view for a moment, M³ assumes it has 24 frames per second. Play it briefly, and the frame buttons step exactly one of its own frames at a time
+
+Changes apply as you make them, and the duration on the thumbnail follows. **Undo changes** puts back the start, end, zoom and pan the item had when the view opened. If a file is missing, its start and end can still be set, by typing them or with the green bar.
+
+For images, zoom with the mouse wheel, a touchpad pinch or the zoom buttons, and drag the image to move it. The image's thumbnail follows, and so does the media display once the image is shown. With the settings to move zoomed-in images in a straight line turned on (see [Zoom and Pan](#zoom-pan)), the arrows show at the top right of the zoomed-in image here too, and holding Shift while dragging keeps it moving sideways or up and down.
+
+**Show on screen** closes the view and shows the item, just as its play button does. It isn't available while a video or audio file is playing: stop it first. The item that is currently on screen can't be prepared, since its changes would show right away.
 
 #### Dagiti Keyboard Shortcut {#user-guide-keyboard-shortcuts}
 
