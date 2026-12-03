@@ -202,9 +202,9 @@ const list = async ({ flags }) => {
   );
   for (const issue of issues) {
     // Date and time to the minute: the microseconds push the title out.
-    const lastSeen = String(issue.lastSeen ?? '')
-      .slice(0, 16)
-      .replace('T', ' ');
+    const lastSeen = onOneLine(
+      String(issue.lastSeen ?? '').slice(0, 16),
+    ).replace('T', ' ');
     console.log(
       `${pad(onOneLine(issue.shortId), 14)}${pad(onOneLine(issue.count), 8)}${pad(Number(issue.userCount ?? 0), 7)}${pad(lastSeen, 18)}${onOneLine(issue.title)}`,
     );
