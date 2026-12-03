@@ -93,17 +93,17 @@ May kumpletong mga kontrol ang media player:
 
 #### Custom na Timing {#custom-timing}
 
-Set custom start and end times for videos and audio files, so only part of them plays on screen. This happens in the Prepare view (see [Prepare Media Before Showing It](#prepare-media)):
+Mag-set ng custom na oras ng simula at katapusan para sa mga video at audio file, para bahagi lang ng mga ito ang ma-play sa screen. Ginagawa ito sa view na Ihanda (tingnan ang [Ihanda ang Media Bago Ito Ipakita](#prepare-media)):
 
-1. Click the duration on the top left of the item's thumbnail, or choose **Prepare** in its menu
-2. Set the start and end: drag the handles of the green bar, type the times, or go to the right frame and click **Start here** or **End here**
-3. Close the view. Changes apply as you make them: **Undo changes** puts back what the item had when the view opened, and **Reset** plays the whole file again
+1. I-click ang haba sa kaliwang itaas ng thumbnail ng item, o piliin ang **Ihanda** sa menu nito
+2. Itakda ang simula at katapusan: i-drag ang mga handle ng berdeng bar, i-type ang mga oras, o pumunta sa tamang frame at i-click ang **Simulan dito** o **Tapusin dito**
+3. Isara ang view. Nagkakabisa agad ang mga pagbabago habang ginagawa mo ang mga ito: ibinabalik ng **I-undo ang mga pagbabago** ang dating nasa item nang buksan ang view, at ipe-play uli ng **I-reset** ang buong file
 
-The duration on the thumbnail then shows the start and end times.
+Ipapakita na ng haba sa thumbnail ang oras ng simula at katapusan.
 
 #### Zoom at Pan {#zoom-pan}
 
-For images:
+Para sa mga larawan:
 
 - **I-zoom in/out** - Pindutin nang matagal ang Ctrl o Shift at gamitin ang mouse wheel, mag-pinch sa touchpad, o gamitin ang mga kontrol sa zoom sa thumbnail
 - **Pan** - Kapag naka-zoom in na, i-click at i-drag ang thumbnail para igalaw ang larawan (i-drag ang ibang bahagi ng row para baguhin ang puwesto ng item)
@@ -112,25 +112,25 @@ For images:
   - [**Ipakita ang mga arrow sa mga naka-zoom in na larawan**](/settings-guide#show-image-pan-buttons): lumalabas ang mga arrow sa kanang itaas ng thumbnail kapag itinapat mo rito ang mouse. I-click ang isa para gumalaw nang kaunti sa direksiyong iyon, o pindutin ito nang matagal para tuloy-tuloy na gumalaw
 - **I-reset ang zoom** - I-click para bumalik sa orihinal na zoom
 
-#### Prepare Media Before Showing It {#prepare-media}
+#### Ihanda ang Media Bago Ito Ipakita {#prepare-media}
 
-A video, audio file or image can be made ready in the main window before anyone sees it. Choose **Prepare** in its menu (its **…** button, or a right-click on it), or click the duration on its thumbnail. The view that opens is marked **Not live** with a dashed green frame: nothing in it reaches the media display, and videos play there without sound.
+Puwedeng ihanda ang isang video, audio file, o larawan sa pangunahing window bago pa ito makita ng sinuman. Piliin ang **Ihanda** sa menu nito (ang button na **…** nito, o i-right-click ito), o i-click ang haba sa thumbnail nito. May markang **Hindi live** at may berdeng putol-putol na border ang view na bubukas: walang anumang nasa loob nito ang umaabot sa media display, at walang tunog ang mga video na nagpe-play dito.
 
-For videos and audio files:
+Para sa mga video at audio file:
 
-- **Time bar** - Drag it to find a moment in the media
-- **Previous/Next Frame** - Go back or forward one frame at a time with the arrow buttons, or the **←** and **→** keys (hold **Shift** to move one second). Audio files move a little at a time instead
-- **Green bar** - The part that plays on screen. Drag its handles to move the start or the end, and the media shows where they are. A handle that has the focus moves one frame with **←** and **→** (one second with **Shift**)
-- **Start here / End here** - Make the current position where the media starts or stops on screen
-- **Start / End fields** - Type an exact time, such as `1:05.5` (or `65.5` seconds), then press **Enter**. A start after the end plays to the end of the file, and an end before the start plays from the beginning. A time the media can't have is put back
-- **Length** - How long the media plays on screen. **Reset** plays the whole file again
-- **Frame Rate** - Until a video has been played in this view for a moment, M³ assumes it has 24 frames per second. Play it briefly, and the frame buttons step exactly one of its own frames at a time
+- **Time bar** - I-drag ito para mahanap ang isang partikular na sandali sa media
+- **Naunang/susunod na frame** - Umatras o umabante nang isang frame sa bawat pagkakataon gamit ang mga arrow button, o ang mga key na **←** at **→** (pindutin nang matagal ang **Shift** para gumalaw nang isang segundo). Sa mga audio file, kaunti-kaunti ang galaw sa halip na isang frame
+- **Berdeng bar** - Ang bahaging ipe-play sa screen. I-drag ang mga handle nito para ilipat ang simula o katapusan, at ipapakita ng media kung nasaan ang mga ito. Gumagalaw nang isang frame ang naka-focus na handle gamit ang **←** at **→** (isang segundo kapag may **Shift**)
+- **Simulan dito / Tapusin dito** - Gawing simula o hinto ng media sa screen ang kasalukuyang posisyon
+- **Mga field na Simula / Katapusan** - Mag-type ng eksaktong oras, gaya ng `1:05.5` (o `65.5` segundo), at saka pindutin ang **Enter**. Kapag lampas sa katapusan ang simula, ipe-play ito hanggang sa dulo ng file, at kapag mas maaga sa simula ang katapusan, ipe-play ito mula sa umpisa. Ibinabalik sa dati ang oras na hindi puwede sa media
+- **Haba** - Kung gaano katagal ipe-play sa screen ang media. Ipe-play uli ng **I-reset** ang buong file
+- **Frame rate** - Hangga't hindi pa naipe-play nang sandali ang isang video sa view na ito, ipinapalagay ng M³ na 24 frame per second ito. I-play ito sandali, at eksaktong isang frame na mismo nito ang galaw ng mga frame button sa bawat pindot
 
-Changes apply as you make them, and the duration on the thumbnail follows. **Undo changes** puts back the start, end, zoom and pan the item had when the view opened. If a file is missing, its start and end can still be set, by typing them or with the green bar.
+Nagkakabisa agad ang mga pagbabago habang ginagawa mo ang mga ito, at sumusunod ang haba sa thumbnail. Ibinabalik ng **I-undo ang mga pagbabago** ang simula, katapusan, zoom, at pan ng item noong buksan ang view. Kung nawawala ang isang file, puwede pa ring itakda ang simula at katapusan nito, sa pag-type o gamit ang berdeng bar.
 
-For images, zoom with the mouse wheel, a touchpad pinch or the zoom buttons, and drag the image to move it. The image's thumbnail follows, and so does the media display once the image is shown. With the settings to move zoomed-in images in a straight line turned on (see [Zoom and Pan](#zoom-pan)), the arrows show at the top right of the zoomed-in image here too, and holding Shift while dragging keeps it moving sideways or up and down.
+Para sa mga larawan, mag-zoom gamit ang mouse wheel, pag-pinch sa touchpad, o ang mga zoom button, at i-drag ang larawan para igalaw ito. Sumusunod ang thumbnail ng larawan, pati na ang media display kapag ipinakita na ang larawan. Kapag naka-on ang mga setting para maigalaw nang diretso ang mga naka-zoom in na larawan (tingnan ang [Zoom at Pan](#zoom-pan)), lumalabas din dito ang mga arrow sa kanang itaas ng naka-zoom in na larawan, at kapag pinindot nang matagal ang Shift habang nagda-drag, pakaliwa't pakanan lang o pataas at pababa lang ang galaw nito.
 
-**Show on screen** closes the view and shows the item, just as its play button does. It isn't available while a video or audio file is playing: stop it first. The item that is currently on screen can't be prepared, since its changes would show right away.
+Isinasara ng **Ipakita sa screen** ang view at ipinapakita ang item, gaya ng ginagawa ng play button nito. Hindi ito available habang may nagpe-play na video o audio file: ihinto muna ito. Hindi puwedeng ihanda ang item na kasalukuyang nasa screen, dahil makikita agad ang mga pagbabago rito.
 
 #### Mga Keyboard Shortcut {#user-guide-keyboard-shortcuts}
 
