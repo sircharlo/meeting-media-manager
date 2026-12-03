@@ -205,9 +205,10 @@ const list = async ({ flags }) => {
     const lastSeen = onOneLine(
       String(issue.lastSeen ?? '').slice(0, 16),
     ).replace('T', ' ');
-    console.log(
-      `${pad(onOneLine(issue.shortId), 14)}${pad(onOneLine(issue.count), 8)}${pad(Number(issue.userCount ?? 0), 7)}${pad(lastSeen, 18)}${onOneLine(issue.title)}`,
-    );
+    // Built first, then stripped of control characters as a whole: whatever
+    // the API's text holds, one row is one line in the terminal.
+    const row = `${pad(onOneLine(issue.shortId), 14)}${pad(onOneLine(issue.count), 8)}${pad(Number(issue.userCount ?? 0), 7)}${pad(lastSeen, 18)}${onOneLine(issue.title)}`;
+    console.log(row.replace(/\p{Cc}/gu, '?'));
   }
   console.log(
     `\n${issues.length} issue(s). Tally one with: node scripts/sentry-triage.mjs tally <issue>`,
