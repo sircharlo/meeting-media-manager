@@ -191,6 +191,7 @@ describe('FEATURE_NUDGES', () => {
       'remote-view',
       'remote-view-hands',
       'songbook-videos',
+      'media-notes',
       'auto-start',
       'obs',
       'settings-pin',
@@ -371,6 +372,20 @@ describe('FEATURE_NUDGES', () => {
     expect(eligible('songbook-videos', {}, { enableExtraCache: true })).toBe(
       false,
     );
+  });
+
+  it('suggests media notes to profiles showing media, until turned on', () => {
+    expect(eligible('media-notes')).toBe(true);
+    expect(eligible('media-notes', {}, { enableMediaItemNotes: true })).toBe(
+      false,
+    );
+    expect(
+      eligible('media-notes', {}, { enableMediaDisplayButton: false }),
+    ).toBe(false);
+    expect(nudge('media-notes').action).toEqual({
+      setting: 'enableMediaItemNotes',
+      type: 'settings',
+    });
   });
 
   it('suggests starting at login where it works, for a single profile with music at launch', () => {

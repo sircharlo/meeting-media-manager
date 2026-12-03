@@ -4,6 +4,7 @@ import { i18n } from 'boot/i18n';
 import { WEEKS_TO_FETCH } from 'src/constants/date';
 import { getDevMeetingOn } from 'src/helpers/dev-state';
 import { errorCatcher } from 'src/helpers/error-catcher';
+import { keepMediaItemNotes } from 'src/helpers/media-item-notes';
 import { log } from 'src/shared/vanilla';
 import {
   addToDate,
@@ -413,6 +414,11 @@ function resetDay(day: DateInfo) {
 
     if (day.mediaSections) {
       day.mediaSections.forEach((s) => {
+        // The refetched items get their notes back (restoreKeptMediaNotes).
+        keepMediaItemNotes(
+          day,
+          (s.items || []).filter((i) => i.source === 'dynamic'),
+        );
         s.items = (s.items || []).filter((i) => i.source !== 'dynamic');
       });
       day.mediaSections = day.mediaSections.filter((s) => s.items?.length);

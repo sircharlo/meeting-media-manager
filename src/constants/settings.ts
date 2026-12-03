@@ -1141,6 +1141,11 @@ export const settingsDefinitions: SettingsItems = {
     subgroup: 'dragAndDrop',
     type: 'toggle',
   },
+  enableMediaItemNotes: {
+    group: 'interfaceShortcuts',
+    subgroup: 'mediaItemNotes',
+    type: 'toggle',
+  },
   // The toggle and the checklist/category arrays are all rendered by
   // SettingsMeetingChecklists.vue (a hand-written editor, not BaseInput) so
   // they read as one consistently-styled settings card instead of the
@@ -1256,6 +1261,7 @@ export const defaultSettings: SettingsValues = {
   enableKeyboardShortcuts: false,
   enableMediaAutoExport: false,
   enableMediaDisplayButton: false,
+  enableMediaItemNotes: false,
   enableMediaPreview: true,
   enableMediaWindowFadeTransitions: true,
   enableMeetingQuickActions: true,

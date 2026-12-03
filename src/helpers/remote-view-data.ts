@@ -1,4 +1,5 @@
 import type {
+  MediaSectionWithConfig,
   RemoteViewData,
   RemoteViewMedia,
   SettingsValues,
@@ -72,6 +73,30 @@ const kindOf = (url: string): null | RemoteViewMedia['kind'] => {
   if (isVideo(url)) return 'video';
   if (isAudio(url)) return 'audio';
   return null;
+};
+
+/**
+ * The title of a day's media item (or of a group's), for the page: its title
+ * only, never the operator's note on it (MediaItem.note), which the speaker
+ * and the audience don't see.
+ * @param sections The day's media sections
+ * @param uniqueId The item's uniqueId, e.g. the item playing
+ * @returns The title, or undefined when there's no such item
+ */
+export const findMediaItemTitle = (
+  sections: MediaSectionWithConfig[] | undefined,
+  uniqueId: string | undefined,
+) => {
+  if (!uniqueId) return undefined;
+  for (const section of sections ?? []) {
+    for (const item of section.items ?? []) {
+      const found = [item, ...(item.children ?? [])].find(
+        (candidate) => candidate.uniqueId === uniqueId,
+      );
+      if (found) return found.title;
+    }
+  }
+  return undefined;
 };
 
 /**

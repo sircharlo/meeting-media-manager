@@ -1,4 +1,4 @@
-import type { DateInfo } from 'src/types';
+import type { DateInfo, MediaItem } from 'src/types';
 
 import { rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -57,7 +57,10 @@ const waitForExportToSettle = async (dateStr: string, maxAttempts = 100) => {
   throw new Error('waitForExportToSettle: export never finished');
 };
 
-const setupCongregationDay = (targetDate: Date) => {
+const setupCongregationDay = (
+  targetDate: Date,
+  item: Partial<MediaItem> = {},
+) => {
   const currentState = useCurrentStateStore();
   currentState.currentCongregation = CONGREGATION_ID;
   // The default electronApi mock's createVideoFromNonVideo always throws
@@ -79,6 +82,7 @@ const setupCongregationDay = (targetDate: Date) => {
               title: 'Test Item',
               type: 'media',
               uniqueId: 'item-1',
+              ...item,
             },
           ],
         },
@@ -88,8 +92,12 @@ const setupCongregationDay = (targetDate: Date) => {
   ];
 };
 
-const exportDayTo = async (targetDate: Date, folder: string) => {
-  setupCongregationDay(targetDate);
+const exportDayTo = async (
+  targetDate: Date,
+  folder: string,
+  item: Partial<MediaItem> = {},
+) => {
+  setupCongregationDay(targetDate, item);
   const congregationSettings = useCongregationSettingsStore();
   congregationSettings.congregations[CONGREGATION_ID] = {
     ...defaultSettings,
@@ -200,6 +208,33 @@ describe('export-media copy failures', () => {
         },
       },
     );
+  });
+});
+
+// The operator's note on a media item is for the operator only: an exported
+// file is named after the item's title.
+describe('export-media file names', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia());
+  });
+
+  afterEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it("names the file after the item's title, never its note", async () => {
+    copySpy.mockResolvedValueOnce(undefined);
+
+    await exportDayTo(
+      new Date('2026-08-27T00:00:00'),
+      join(tmpdir(), 'm3-export-notes'),
+      { note: 'Show when the speaker says “harvest”' },
+    );
+
+    expect(copySpy).toHaveBeenCalledTimes(1);
+    const destination = String(copySpy.mock.calls[0]?.[1]);
+    expect(destination).toContain('Test Item');
+    expect(destination).not.toContain('harvest');
   });
 });
 

@@ -53,6 +53,7 @@ M³ automatically organizes media by meeting type and section:
 - **Custom Sections** - You can create custom sections for additional media if no meeting is scheduled on that particular day
 - **Manual Sorting** - Drag media items into the order you need, or reset the order when needed
 - **Repeated Playback** - Loop a single media item or repeat every item in a section until playback is stopped manually
+- **Notes for the Operator** - With **Notes on media items** turned on in Settings, add a short note to a media item from its menu, such as the word the speaker will say when it's time to show it. The note shows under the item's name, in M³ only: the audience never sees it
 
 ### Hidden and Missing Media {#hidden-and-missing-media}
 

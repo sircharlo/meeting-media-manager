@@ -199,6 +199,7 @@ export type SettingsItemSubgroup =
   | 'language'
   | 'media-display'
   | 'mediaExport'
+  | 'mediaItemNotes'
   | 'meetingRecording'
   | 'meetingSchedule'
   | 'meetingScheduleChange'
@@ -263,6 +264,8 @@ export interface SettingsValues {
   enableKeyboardShortcuts: boolean;
   enableMediaAutoExport: boolean;
   enableMediaDisplayButton: boolean;
+  /** Notes on media items, for the operator only (MediaItem.note). */
+  enableMediaItemNotes: boolean;
   enableMediaPreview: boolean;
   enableMediaWindowFadeTransitions: boolean;
   enableMeetingQuickActions: boolean;

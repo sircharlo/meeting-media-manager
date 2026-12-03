@@ -124,17 +124,24 @@ export const scrubUserPaths = (value: string): string =>
 // future password/secret/token-shaped field without needing this list kept
 // in sync.
 const SENSITIVE_KEY_PATTERN = /api[-_]?key|password|secret|token/i;
+// What the user writes for themselves only: the notes on media items
+// (MediaItem.note), which can quote a talk or name a person. By exact name,
+// unlike the pattern above: `footnote` and `excludeFootnotes` aren't notes.
+const PRIVATE_TEXT_KEYS = new Set(['note']);
 const REDACTED_VALUE = '<redacted>';
+
+const isRedactedKey = (key: string) =>
+  SENSITIVE_KEY_PATTERN.test(key) || PRIVATE_TEXT_KEYS.has(key);
 
 /**
  * Recursively applies {@link scrubUserPaths} to every string value (and
  * object key) in an object/array tree, e.g. a Sentry event (exception messages, stack frame
  * paths, breadcrumbs, extra/context data, etc). Any object key matching
- * {@link SENSITIVE_KEY_PATTERN} (e.g. `obsPassword`) has its value replaced
- * outright instead of being recursed into.
+ * {@link SENSITIVE_KEY_PATTERN} (e.g. `obsPassword`), or a media item's
+ * `note`, has its value replaced outright instead of being recursed into.
  * @param value The value to scrub
  * @returns A deep copy of `value` with home-directory usernames and
- * secret-bearing fields redacted
+ * secret-bearing fields and notes redacted
  */
 export const scrubUserPathsDeep = <T>(value: T): T => {
   if (typeof value === 'string') return scrubUserPaths(value) as T;
@@ -148,9 +155,7 @@ export const scrubUserPathsDeep = <T>(value: T): T => {
         // is keyed by url + save directory, which leaked home-directory
         // usernames in the Pinia state attached to events.
         scrubUserPaths(key),
-        SENSITIVE_KEY_PATTERN.test(key)
-          ? REDACTED_VALUE
-          : scrubUserPathsDeep(val),
+        isRedactedKey(key) ? REDACTED_VALUE : scrubUserPathsDeep(val),
       ]),
     ) as T;
   }

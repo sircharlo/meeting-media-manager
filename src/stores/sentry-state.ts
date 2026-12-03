@@ -155,12 +155,42 @@ const redactCurrentState = (store: unknown) => {
   return redacted;
 };
 
+/**
+ * Media items without the notes the operator wrote on them, which can quote
+ * a talk or name a person.
+ * @param items The items, with their children.
+ * @returns The same items, each note "[redacted]".
+ */
+const redactMediaItemNotes = (items: unknown): unknown => {
+  if (!Array.isArray(items)) return items;
+  return items.map((item: unknown) => {
+    if (!isRecord(item)) return item;
+    const redacted: State = { ...item };
+    if ('note' in redacted) redacted.note = redactValue(redacted.note);
+    if ('children' in redacted) {
+      redacted.children = redactMediaItemNotes(redacted.children);
+    }
+    return redacted;
+  });
+};
+
 const redactJwStore = (store: unknown) => {
   if (!isRecord(store)) return store;
   const redacted: State = { ...store };
   // Long lists that only fill the report.
   for (const key of ['jwBibleFiles', 'jwSongs', 'yeartexts']) {
     if (key in redacted) redacted[key] = countEntries(redacted[key]);
+  }
+  // Each profile's days, with their media: titles, files and the operator's
+  // notes. Only how many days each profile has (all a report showed of them
+  // anyway, this deep in the state).
+  if (isRecord(redacted.lookupPeriod)) {
+    redacted.lookupPeriod = Object.fromEntries(
+      Object.entries(redacted.lookupPeriod).map(([id, days]) => [
+        id,
+        countEntries(days),
+      ]),
+    );
   }
   for (const key of ['jwLanguages', 'jwMepsLanguages']) {
     const list = isRecord(redacted[key]) ? redacted[key].list : undefined;
@@ -203,6 +233,10 @@ export const redactStateForSentry = (state: State): State => {
         ...store,
         // Keyed by the files' paths, whose names can be a talk's title.
         checks: countEntries(store.checks),
+        // The media items waiting for the user to confirm their conversion.
+        ...('pendingConfirmation' in store && {
+          pendingConfirmation: redactMediaItemNotes(store.pendingConfirmation),
+        }),
       })),
       'zoom-state': redactStore(state['zoom-state'], (store) => ({
         ...store,

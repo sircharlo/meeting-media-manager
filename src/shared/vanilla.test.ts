@@ -165,6 +165,54 @@ describe('scrubUserPathsDeep', () => {
     });
   });
 
+  // A media item's note is the operator's own (MediaItem.note): it can be
+  // in an error's context (e.g. the media list) or in a kept note of a day.
+  it("redacts media items' notes, but not footnotes", () => {
+    expect(
+      scrubUserPathsDeep({
+        contexts: {
+          fn: {
+            selectedDateObject: {
+              keptMediaNotes: [{ mediaId: 'w_1', note: 'Brother A’s cue' }],
+              mediaSections: [
+                {
+                  items: [
+                    {
+                      children: [{ footnote: true, note: 'Child cue' }],
+                      note: 'When he says “harvest”',
+                      title: 'A field',
+                    },
+                  ],
+                },
+              ],
+            },
+            settings: { excludeFootnotes: true },
+          },
+        },
+      }),
+    ).toEqual({
+      contexts: {
+        fn: {
+          selectedDateObject: {
+            keptMediaNotes: [{ mediaId: 'w_1', note: '<redacted>' }],
+            mediaSections: [
+              {
+                items: [
+                  {
+                    children: [{ footnote: true, note: '<redacted>' }],
+                    note: '<redacted>',
+                    title: 'A field',
+                  },
+                ],
+              },
+            ],
+          },
+          settings: { excludeFootnotes: true },
+        },
+      },
+    });
+  });
+
   it('scrubs home-directory usernames out of object keys too', () => {
     expect(
       scrubUserPathsDeep({

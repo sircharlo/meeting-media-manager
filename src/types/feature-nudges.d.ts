@@ -39,6 +39,7 @@ export interface FeatureNudgeContext {
 /** A feature the "Did you know?" dialog can suggest (see constants/feature-nudges). */
 export type FeatureNudgeId =
   | 'auto-start'
+  | 'media-notes'
   | 'meeting-timer'
   | 'obs'
   | 'remote-view'

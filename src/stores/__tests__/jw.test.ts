@@ -543,6 +543,91 @@ describe('JW Store', () => {
         expect(ids(day, 0)).toEqual(['none', 'a', 'b', 'c']);
       });
     });
+
+    // The operator's note (MediaItem.note) is theirs, not the website's: it
+    // stays whatever the refetch does with the item.
+    describe("keeping the operator's notes", () => {
+      const fetched = (overrides: Partial<MediaItem> = {}) =>
+        ({
+          duration: 120,
+          fileUrl: 'file:///cache/new.mp4',
+          pubMediaId: 'pub-media-1',
+          source: 'dynamic',
+          title: 'Fetched title',
+          type: 'media',
+          uniqueId: 'existing-1',
+          ...overrides,
+        }) as MediaItem;
+
+      it('keeps the note of a placeholder replaced by its downloaded item', () => {
+        const day = buildDay({
+          fileUrl: 'pub-media-1',
+          note: 'When he says “harvest”',
+          pubMediaId: 'pub-media-1',
+        });
+
+        replaceMissingMediaByPubMediaId(day, { tgw: [fetched()] });
+
+        expect(day.mediaSections[0]?.items?.[0]).toMatchObject({
+          fileUrl: 'file:///cache/new.mp4',
+          note: 'When he says “harvest”',
+          title: 'Fetched title',
+        });
+      });
+
+      it('keeps the note of an item whose title differs, e.g. renamed', () => {
+        const day = buildDay({
+          duration: 120,
+          fileUrl: 'file:///cache/existing.mp4',
+          note: 'Second picture',
+          pubMediaId: 'pub-media-1',
+          title: 'Renamed by the operator',
+        });
+
+        replaceMissingMediaByPubMediaId(day, { tgw: [fetched()] });
+
+        const stored = day.mediaSections[0]?.items?.[0];
+        expect(stored?.title).toBe('Fetched title');
+        expect(stored?.note).toBe('Second picture');
+      });
+
+      it('gives items fetched again after a refresh the notes kept for them', () => {
+        const day: DateInfo = {
+          date: new Date(),
+          keptMediaNotes: [
+            { mediaId: 'pub-media-1', note: 'Cue 1' },
+            { mediaId: 'pub-media-2', note: 'Cue 2' },
+          ],
+          mediaSections: [{ config: { uniqueId: 'tgw' }, items: [] }],
+          status: null,
+        };
+
+        replaceMissingMediaByPubMediaId(day, {
+          tgw: [
+            fetched({ originalSection: 'tgw' }),
+            // A group has no pubMediaId: its children's notes come back too.
+            {
+              children: [
+                fetched({
+                  originalSection: 'tgw',
+                  pubMediaId: 'pub-media-2',
+                  uniqueId: 'child-2',
+                }),
+              ],
+              source: 'dynamic',
+              title: 'Group',
+              type: 'media',
+              uniqueId: 'group-1',
+            },
+          ],
+        });
+
+        const [item, group] = day.mediaSections[0]?.items ?? [];
+        expect(item?.note).toBe('Cue 1');
+        expect(group?.children?.[0]?.note).toBe('Cue 2');
+        expect(day).not.toHaveProperty('keptMediaNotes');
+      });
+    });
   });
 
   describe('updateMemorials', () => {

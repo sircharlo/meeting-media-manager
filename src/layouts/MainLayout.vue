@@ -175,6 +175,10 @@ import {
   removeOrphanedConversions,
 } from 'src/helpers/media-conversion';
 import {
+  keepMediaItemNotes,
+  restoreKeptMediaNotes,
+} from 'src/helpers/media-item-notes';
+import {
   getOrCreateMediaSection,
   removeWatchedMediaSectionInfo,
 } from 'src/helpers/media-sections';
@@ -667,6 +671,9 @@ async function handleAddWatchFolderEvent(
     targetSection.items ??= [];
 
     if (!existingItem || !existingSection) {
+      // The note of the file's item taken off the list before, if any (see
+      // removeWatchedItems).
+      restoreKeptMediaNotes(dayObj, itemWithSavedPlacement);
       targetSection.items.push(itemWithSavedPlacement);
       continue;
     }
@@ -711,25 +718,31 @@ async function handleUnlinkWatchFolderEvent(
   if (!changedPath) return;
   // Also the item playing its converted copy, and then that copy.
   const removed = removeWatchedItems(
-    dayObj.mediaSections,
+    dayObj,
     (item) => !!item && isWatchedItemOfFile(item, day, changedPath),
   );
   removeOrphanedConversions(removed.map((item) => item.fileUrl));
   await handleUnlinkCleanup(changedPath);
 }
 
-/** Takes the items `predicate` picks off the list. @returns Those items. */
+/**
+ * Takes the items `predicate` picks off the day's list, keeping their notes
+ * for when the same files are read again: the folder is read again from
+ * scratch each time M³ starts watching it, and a cloud drive can briefly
+ * remove a file it updates. @returns Those items.
+ */
 function removeWatchedItems(
-  sections: MediaSectionWithConfig[],
+  dayObj: DateInfo,
   predicate: (item: MediaItem) => boolean,
 ) {
   const removed: MediaItem[] = [];
-  for (const section of sections) {
+  for (const section of dayObj.mediaSections) {
     if (!section.items) continue;
     removed.push(...section.items.filter(predicate));
     // reassign instead of splicing to reduce reactive churn
     section.items = section.items.filter((item) => !predicate(item));
   }
+  keepMediaItemNotes(dayObj, removed);
   return removed;
 }
 
@@ -793,10 +806,7 @@ const updateWatchFolderRef = async ({
       /* falls through */
 
       case 'unlinkDir':
-        removeWatchedItems(
-          dayObj.mediaSections,
-          (item) => item?.source === 'watched',
-        );
+        removeWatchedItems(dayObj, (item) => item?.source === 'watched');
         break;
 
       case 'unlink':

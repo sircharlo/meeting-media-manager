@@ -41,6 +41,7 @@ import {
 } from 'src/helpers/meeting-parts';
 import {
   createRemoteViewGate,
+  findMediaItemTitle,
   isRemoteViewOn,
   remoteViewShowsMedia,
   toRemoteViewData,
@@ -902,21 +903,11 @@ const createTimer = () => {
   };
 
   // The title of the media item playing, for the remote view's media mirror.
-  const playingMediaTitle = () => {
-    const uniqueId = currentState.mediaPlaying.uniqueId;
-    if (!uniqueId) return undefined;
-    for (const section of Object.values(
-      selectedDateObject.value?.mediaSections ?? {},
-    )) {
-      for (const item of section.items ?? []) {
-        const found = [item, ...(item.children ?? [])].find(
-          (candidate) => candidate.uniqueId === uniqueId,
-        );
-        if (found) return found.title;
-      }
-    }
-    return undefined;
-  };
+  const playingMediaTitle = () =>
+    findMediaItemTitle(
+      selectedDateObject.value?.mediaSections,
+      currentState.mediaPlaying.uniqueId,
+    );
 
   // The remote view only gets what it needs (see createRemoteViewGate).
   const remoteViewGate = createRemoteViewGate();

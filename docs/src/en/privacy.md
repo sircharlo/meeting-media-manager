@@ -44,6 +44,7 @@ Before sending its diagnostic data, M³ removes what could identify you or your 
 - the congregation's name, its Zoom meeting ID, and the names of Zoom participants;
 - the settings PIN and the OBS Studio password;
 - the names of the folders and files on your computer: only a folder's drive or top folder, and a file's type, remain;
+- the notes you add to media items;
 - the address in the Website setting, when it isn't the default one;
 - your user name, in the folder paths of its reports.
 
