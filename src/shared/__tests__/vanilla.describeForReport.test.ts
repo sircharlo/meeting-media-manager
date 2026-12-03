@@ -17,6 +17,9 @@ describe('describeForReport', () => {
     ['Start\u2060Video', '"Start\\u2060Video"'],
     ['Start\u2028Video', '"Start\\u2028Video"'],
     ['\ufeffStart Video', '"\\ufeffStart Video"'],
+    // A tag character past the basic plane: the braced escape, never a
+    // truncated one that reads as a different character.
+    ['\u{e0001}Start', '"\\u{e0001}Start"'],
     // Spaces that aren't U+0020: narrow no-break, em space, ideographic.
     ['Start\u202fVideo', '"Start\\u202fVideo"'],
     ['Start\u2003Video', '"Start\\u2003Video"'],

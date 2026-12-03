@@ -446,9 +446,12 @@ const INVISIBLE_REPORT_CHARS = /(?!\u0020)[\p{Cc}\p{Cf}\p{Zl}\p{Zp}\p{Zs}]/gu;
  */
 export const describeForReport = (value: unknown) =>
   typeof value === 'string'
-    ? JSON.stringify(value).replace(
-        INVISIBLE_REPORT_CHARS,
-        (char) =>
-          String.raw`\u${(char.codePointAt(0) ?? 0).toString(16).padStart(4, '0')}`,
-      )
+    ? JSON.stringify(value).replace(INVISIBLE_REPORT_CHARS, (char) => {
+        const code = char.codePointAt(0) ?? 0;
+        // Past the basic plane a \uXXXX escape can't hold the code point, so
+        // the braced form is used rather than a truncated (ambiguous) one.
+        return code > 0xff_ff
+          ? String.raw`\u{${code.toString(16)}}`
+          : String.raw`\u${code.toString(16).padStart(4, '0')}`;
+      })
     : 'null';

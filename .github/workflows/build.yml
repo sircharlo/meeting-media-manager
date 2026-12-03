@@ -116,6 +116,9 @@ jobs:
       - name: Check SonarCloud issues on the pull request
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
+          # The commit SonarCloud records for the PR: its head, not the merge
+          # commit `pull_request` runs on.
+          PR_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
           PROJECT=sircharlo_meeting-media-manager
@@ -138,27 +141,26 @@ jobs:
           # The scan above uploads at the end of its step; SonarCloud then
           # needs a moment to process it. The issue search answers 0 for a PR
           # it has never seen as well as for a clean one, and a PR pushed again
-          # is already listed from its previous analysis, so wait for an
-          # analysis of THIS commit (its revision) before reading the issues:
-          # otherwise the clean analysis of the previous commit would let the
-          # new one's findings through.
+          # keeps its previous commit's analysis, so wait for the analysis of
+          # THIS commit before reading the issues - otherwise the previous,
+          # possibly clean, commit's findings are what gets read.
+          # (project_analyses/search ignores its pullRequest parameter and only
+          # lists master's analyses, so the PR's own record is the place to
+          # look: it carries .commit.sha, the head commit.)
           analyzed=false
           for attempt in $(seq 1 12); do
-            status=$(curl -sS --max-time 30 -o analyses.json -w '%{http_code}' \
-              "$API/project_analyses/search?project=$PROJECT&pullRequest=$PR&ps=10") || status=000
+            status=$(curl -sS --max-time 30 -o prs.json -w '%{http_code}' \
+              "$API/project_pull_requests/list?project=$PROJECT") || status=000
             case "$status" in
               200)
-                if [ "$(jq -r --arg sha "$GITHUB_SHA" '[.analyses[] | select(.revision == $sha)] | length' analyses.json)" -gt 0 ]; then
-                  analyzed=true
-                  break
+                if [ -n "$PR_SHA" ]; then
+                  analyzed=$(jq -r --arg pr "$PR" --arg sha "$PR_SHA" \
+                    '[.pullRequests[] | select(.key == $pr and .commit.sha == $sha)] | length > 0' prs.json)
+                else
+                  analyzed=$(jq -r --arg pr "$PR" \
+                    '[.pullRequests[] | select(.key == $pr)] | length > 0' prs.json)
                 fi
-                # Revisions come from the SCM integration; without them the
-                # latest analysis is the best this can do.
-                if [ "$(jq -r '[.analyses[] | select(.revision)] | length' analyses.json)" -eq 0 ] &&
-                  [ "$(jq -r '.analyses | length' analyses.json)" -gt 0 ]; then
-                  analyzed=true
-                  break
-                fi
+                if [ "$analyzed" = true ]; then break; fi
                 ;;
               # Not analysed yet, or the call didn't get through: keep waiting.
               000 | 404) ;;
@@ -167,11 +169,11 @@ jobs:
                 exit 1
                 ;;
             esac
-            echo "Waiting for SonarCloud's analysis of $GITHUB_SHA on PR #$PR ($attempt/12)..."
+            echo "Waiting for SonarCloud's analysis of ${PR_SHA:-PR #$PR} ($attempt/12)..."
             sleep 15
           done
           if [ "$analyzed" != true ]; then
-            echo "::error::SonarCloud has no analysis of $GITHUB_SHA (PR #$PR) after three minutes. The scan above didn't upload (see its log) or the API couldn't be read; fix that rather than merging code nobody checked."
+            echo "::error::SonarCloud has no analysis of ${PR_SHA:-PR #$PR} after three minutes. The scan above didn't upload (see its log) or the API couldn't be read; fix that rather than merging code nobody checked."
             exit 1
           fi
 

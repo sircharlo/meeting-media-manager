@@ -57,6 +57,15 @@ Usage:
 Auth: SENTRY_AUTH_TOKEN, or .env.sentry (a token: never commit or print it).
 `;
 
+/**
+ * A value for a line of output, with no line break of its own: a title or an
+ * ID from the API can't forge an extra line in the log.
+ * @param value The value to print
+ * @returns It on one line
+ */
+const onOneLine = (value) =>
+  String(value ?? '').replaceAll(/[\r\n\u2028\u2029]/g, ' ');
+
 const die = (message) => {
   console.error(`sentry-triage: ${message}`);
   process.exitCode = 1;
@@ -74,8 +83,13 @@ const getToken = async () => {
       'no SENTRY_AUTH_TOKEN in the environment and no .env.sentry to read it from',
     );
   }
-  const match = /^SENTRY_AUTH_TOKEN\s*=\s*(.+)$/m.exec(contents);
-  const token = match?.[1]?.trim().replace(/^["']|["']$/g, '');
+  const line = contents
+    .split('\n')
+    .find((entry) => entry.startsWith('SENTRY_AUTH_TOKEN='));
+  const token = line
+    ?.slice('SENTRY_AUTH_TOKEN='.length)
+    .trim()
+    .replace(/^["']+|["']+$/g, '');
   if (!token) throw new Error('SENTRY_AUTH_TOKEN is missing from .env.sentry');
   return token;
 };
@@ -119,7 +133,10 @@ const nextPage = (link) => {
     if (!part.includes('rel="next"') || part.includes('results="false"')) {
       continue;
     }
-    const url = /<([^>]+)>/.exec(part)?.[1];
+    const start = part.indexOf('<');
+    const end = part.indexOf('>', start + 1);
+    if (start === -1 || end === -1) continue;
+    const url = part.slice(start + 1, end);
     if (url) return url.slice(url.indexOf(API) + API.length);
   }
   return undefined;
@@ -187,7 +204,7 @@ const list = async ({ flags }) => {
       .slice(0, 16)
       .replace('T', ' ');
     console.log(
-      `${pad(issue.shortId, 14)}${pad(issue.count, 8)}${pad(issue.userCount ?? 0, 7)}${pad(lastSeen, 18)}${issue.title}`,
+      `${pad(issue.shortId, 14)}${pad(issue.count, 8)}${pad(issue.userCount ?? 0, 7)}${pad(lastSeen, 18)}${onOneLine(issue.title)}`,
     );
   }
   console.log(
@@ -254,14 +271,16 @@ const comment = async ({ flags, positional }) => {
   const [issue] = positional;
   if (!issue) throw new Error('comment needs an issue (short or numeric ID)');
   if (typeof flags.text !== 'string') {
-    throw new Error('comment needs --text "..."');
+    throw new TypeError('comment needs --text "..."');
   }
   const id = await resolveIssueId(issue);
   const posted = await request(`/issues/${id}/comments/`, {
     body: { text: flags.text },
     method: 'POST',
   });
-  console.log(`Commented on ${issue} (comment ${posted?.id ?? '?'}).`);
+  console.log(
+    `Commented on ${onOneLine(issue)} (comment ${posted?.id ?? '?'}).`,
+  );
 };
 
 const resolveCommit = async ({ flags, positional }) => {
@@ -293,7 +312,7 @@ const resolveCommit = async ({ flags, positional }) => {
   const details = resolved?.statusDetails ?? {};
   const commit = details.inCommit ?? {};
   console.log(
-    `${resolved?.shortId ?? issue}: ${resolved?.status ?? '?'} in commit ${commit.id ?? commit.commit ?? '(none)'} of ${commit.repository?.name ?? commit.repository ?? repository}`,
+    `${onOneLine(resolved?.shortId ?? issue)}: ${onOneLine(resolved?.status ?? '?')} in commit ${commit.id ?? commit.commit ?? '(none)'} of ${commit.repository?.name ?? commit.repository ?? repository}`,
   );
   console.log(
     `  inRelease: ${details.inRelease ?? '(none)'}, inNextRelease: ${details.inNextRelease ?? '(none)'}`,

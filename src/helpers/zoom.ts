@@ -272,6 +272,15 @@ const describedTitle = (title: null | string | undefined) =>
  */
 const describeCommandTitles = (command: ZoomCommand) => {
   switch (command.type) {
+    case 'learn-hand-raised': {
+      return {
+        expectedTitle: describedTitle(command.handRaiseTitle),
+        otherTitle: describedTitle(command.reactButtonTitle),
+      };
+    }
+    case 'lower-participant-hand': {
+      return { expectedTitle: describedTitle(command.lowerHandTitle) };
+    }
     case 'set-mic':
     case 'set-video': {
       return {

@@ -955,9 +955,15 @@ const handleMetadataReadFailure = (error: unknown, mediaPath: string) => {
 // file that is genuinely unreadable still reaches the user at once, and no
 // other read is slowed down.
 const CLOUD_READ_RETRY_MS = 750;
+// Once a second read has failed too, the provider isn't answering: the files
+// found after it wait for no second read, so an offline folder doesn't add the
+// delay once per item to a media list that is built one item at a time.
+const CLOUD_RETRY_BACKOFF_MS = 60_000;
+let lastCloudRetryFailureAt = 0;
 
 const isHydratingCloudMedia = (error: unknown, mediaPath: string) =>
   isUndescribedReadError(error) &&
+  Date.now() - lastCloudRetryFailureAt > CLOUD_RETRY_BACKOFF_MS &&
   (isCloudStoragePath(mediaPath) || isPhoneStoragePath(mediaPath));
 
 /**
@@ -1052,6 +1058,7 @@ export const getMetadataFromMediaPath = async (
       try {
         return await readMediaMetadata(mediaPath, defaultMetadata);
       } catch (retryError) {
+        lastCloudRetryFailureAt = Date.now();
         handleMetadataReadFailure(retryError, mediaPath);
         return defaultMetadata;
       }
