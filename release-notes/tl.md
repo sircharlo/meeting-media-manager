@@ -4,6 +4,14 @@
 
 Para makita ang buong listahan ng mga pagbabago sa pagitan ng mga bersiyon, tingnan ang CHANGELOG.md file namin sa GitHub.
 
+## SUSUNOD NA BERSYON
+
+### ✨ Mga Bagong Feature
+
+- ✨ **Mga Note sa Media**: Sa bagong setting na **Mga note sa mga media item**, puwede kang magdagdag ng maikling note sa anumang media item mula sa menu nito, gaya ng salita o pariralang gagamitin ng tagapagsalita bilang hudyat para magpakita ng larawan o video sa pahayag pangmadla. Lumalabas ang note sa ilalim ng pangalan ng item, sa mas maliit at naka-italic na text, makikita ang buong note kapag itinapat mo rito ang mouse, at nahahanap din ito kapag naghanap ka sa listahan ng media. Para sa iyo lang ito, sa M³: hindi ito kailanman ipinapakita sa media display o sa remote view, hindi kailanman ginagamit sa pangalan ng mga na-export na file, at hindi kailanman isinasama sa mga error report; hindi rin nagbabago ang sariling pangalan ng item. Nananatili ang mga note sa kani-kanilang item kapag inilipat, inayos ang pagkakasunod-sunod, o na-download uli ang mga item, at itinatago lang ang mga note kapag in-off ang setting. Naka-off ito bilang default, sa ilalim ng Interface at mga Shortcut sa Mga Setting.
+- ✨ **Zoom/Pan**: Two new settings help move a zoomed-in image exactly sideways or up and down, which is easy to miss when dragging its thumbnail, especially once it's zoomed in a lot. **Show arrows on zoomed-in images** brings back the arrows at the top of a zoomed-in image's thumbnail, alongside dragging: click one to move a little, or hold it down to keep moving, with the mouse or a finger. With **Hold Shift to move zoomed-in images in a straight line**, holding Shift while dragging the thumbnail moves the image only the way you're dragging it the most. Shift + click still selects a range of media items, and Shift + mouse wheel still zooms. Both are off by default, under Interface & Shortcuts in Settings.
+- ✨ **Undo in the Media List**: A new setting, **Undo changes to the media list**, makes hiding, deleting and moving media items easy to take back, for example after a wrong click during a meeting. After each of these changes, M³ shows an **Undo** button for a few seconds, and Ctrl+Z (Cmd+Z on a Mac) undoes the recent changes one at a time, up to the last 20, until another day or profile is shown. Moving includes a new order, by dragging or with **Move up**/**Move down**, **Move to section** and **Reset order**. In text fields, Ctrl+Z still undoes typing. Naka-off ito bilang default, sa ilalim ng Interface at mga Shortcut sa Mga Setting.
+
 ## v26.12.0
 
 ### ✨ Mga Bagong Feature
