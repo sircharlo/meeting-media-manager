@@ -4,7 +4,7 @@
 
 Para makita ang buong listahan ng mga pagbabago sa pagitan ng mga bersiyon, tingnan ang CHANGELOG.md file namin sa GitHub.
 
-## SUSUNOD NA BERSYON
+## v26.12.0
 
 ### ✨ Mga Bagong Feature
 
