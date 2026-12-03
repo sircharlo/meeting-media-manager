@@ -93,17 +93,17 @@ El reproductor multimedia ofrece controles completos:
 
 #### Tiempos personalizados {#custom-timing}
 
-Set custom start and end times for videos and audio files, so only part of them plays on screen. This happens in the Prepare view (see [Prepare Media Before Showing It](#prepare-media)):
+Establece horas personalizadas de inicio y finalización para los videos y archivos de audio, para que solo se reproduzca una parte en pantalla. Esto se hace en la vista Preparar (consulta [Preparar archivos multimedia antes de mostrarlos](#prepare-media)):
 
-1. Click the duration on the top left of the item's thumbnail, or choose **Prepare** in its menu
-2. Set the start and end: drag the handles of the green bar, type the times, or go to the right frame and click **Start here** or **End here**
-3. Close the view. Changes apply as you make them: **Undo changes** puts back what the item had when the view opened, and **Reset** plays the whole file again
+1. Haz clic en la duración, en la esquina superior izquierda de la miniatura del archivo, o elige **Preparar** en su menú
+2. Establece el inicio y el fin: arrastra los controles de la barra verde, escribe los tiempos o ve al fotograma correcto y haz clic en **Empezar aquí** o **Terminar aquí**
+3. Cierra la vista. Los cambios se aplican a medida que los haces: **Deshacer cambios** restaura lo que tenía el archivo cuando se abrió la vista, y **Restablecer** vuelve a reproducir el archivo completo
 
-The duration on the thumbnail then shows the start and end times.
+La duración en la miniatura muestra entonces las horas de inicio y finalización.
 
 #### Zoom y desplazamiento {#zoom-pan}
 
-For images:
+Para imágenes:
 
 - **Acercar/Alejar** - Mantén pulsada la tecla Ctrl o Mayús y usa la rueda del ratón, pellizca en el panel táctil o usa los controles de zoom en la miniatura
 - **Desplazar** - Una vez ampliado, haz clic y arrastra la miniatura para mover la imagen (arrastra el resto de la fila para cambiar el orden del elemento)
@@ -112,25 +112,25 @@ For images:
   - [**Mostrar flechas en las imágenes ampliadas**](/settings-guide#show-image-pan-buttons): aparecen flechas en la esquina superior derecha de la miniatura cuando pasas el cursor sobre ella. Haz clic en una para moverte un poco en esa dirección o mantenla pulsada para seguir moviéndote
 - **Restablecer zoom** - Haz clic para volver al zoom original
 
-#### Prepare Media Before Showing It {#prepare-media}
+#### Preparar archivos multimedia antes de mostrarlos {#prepare-media}
 
-A video, audio file or image can be made ready in the main window before anyone sees it. Choose **Prepare** in its menu (its **…** button, or a right-click on it), or click the duration on its thumbnail. The view that opens is marked **Not live** with a dashed green frame: nothing in it reaches the media display, and videos play there without sound.
+Puedes preparar un video, un archivo de audio o una imagen en la ventana principal antes de que nadie lo vea. Elige **Preparar** en su menú (su botón **…** o un clic derecho sobre él), o haz clic en la duración de su miniatura. La vista que se abre está marcada como **Fuera del aire** con un marco verde discontinuo: nada de lo que hay en ella llega a la ventana de archivos multimedia, y los videos se reproducen ahí sin sonido.
 
-For videos and audio files:
+Para videos y archivos de audio:
 
-- **Time bar** - Drag it to find a moment in the media
-- **Previous/Next Frame** - Go back or forward one frame at a time with the arrow buttons, or the **←** and **→** keys (hold **Shift** to move one second). Audio files move a little at a time instead
-- **Green bar** - The part that plays on screen. Drag its handles to move the start or the end, and the media shows where they are. A handle that has the focus moves one frame with **←** and **→** (one second with **Shift**)
-- **Start here / End here** - Make the current position where the media starts or stops on screen
-- **Start / End fields** - Type an exact time, such as `1:05.5` (or `65.5` seconds), then press **Enter**. A start after the end plays to the end of the file, and an end before the start plays from the beginning. A time the media can't have is put back
-- **Length** - How long the media plays on screen. **Reset** plays the whole file again
-- **Frame Rate** - Until a video has been played in this view for a moment, M³ assumes it has 24 frames per second. Play it briefly, and the frame buttons step exactly one of its own frames at a time
+- **Barra de tiempo** - Arrástrala para encontrar un momento del archivo
+- **Fotograma anterior/siguiente** - Retrocede o avanza un fotograma cada vez con los botones de flecha o con las teclas **←** y **→** (mantén pulsada **Mayús** para moverte un segundo). Los archivos de audio, en cambio, se mueven poco a poco
+- **Barra verde** - La parte que se reproduce en pantalla. Arrastra sus controles para mover el inicio o el fin, y el archivo muestra dónde están. Un control que tiene el foco se mueve un fotograma con **←** y **→** (un segundo con **Mayús**)
+- **Empezar aquí / Terminar aquí** - Convierte la posición actual en el punto donde el archivo empieza o se detiene en pantalla
+- **Campos Inicio / Fin** - Escribe un tiempo exacto, como `1:05.5` (o `65.5` segundos), y luego pulsa **Enter**. Un inicio posterior al fin reproduce hasta el final del archivo, y un fin anterior al inicio reproduce desde el principio. Un tiempo que el archivo no puede tener se revierte
+- **Duración** - Cuánto tiempo se reproduce el archivo en pantalla. **Restablecer** vuelve a reproducir el archivo completo
+- **Velocidad de fotogramas** - Hasta que un video se reproduce un momento en esta vista, M³ supone que tiene 24 fotogramas por segundo. Reprodúcelo brevemente y los botones de fotograma avanzarán o retrocederán exactamente uno de sus propios fotogramas cada vez
 
-Changes apply as you make them, and the duration on the thumbnail follows. **Undo changes** puts back the start, end, zoom and pan the item had when the view opened. If a file is missing, its start and end can still be set, by typing them or with the green bar.
+Los cambios se aplican a medida que los haces, y la duración en la miniatura se actualiza. **Deshacer cambios** restaura el inicio, el fin, el zoom y el desplazamiento que tenía el archivo cuando se abrió la vista. Si falta un archivo, aún se pueden establecer su inicio y su fin, escribiéndolos o con la barra verde.
 
-For images, zoom with the mouse wheel, a touchpad pinch or the zoom buttons, and drag the image to move it. The image's thumbnail follows, and so does the media display once the image is shown. With the settings to move zoomed-in images in a straight line turned on (see [Zoom and Pan](#zoom-pan)), the arrows show at the top right of the zoomed-in image here too, and holding Shift while dragging keeps it moving sideways or up and down.
+Para las imágenes, haz zoom con la rueda del ratón, pellizcando en el panel táctil o con los botones de zoom, y arrastra la imagen para moverla. La miniatura de la imagen se actualiza, y también la ventana de archivos multimedia cuando se muestra la imagen. Con las opciones para mover imágenes ampliadas en línea recta activadas (consulta [Zoom y desplazamiento](#zoom-pan)), las flechas también aparecen aquí en la esquina superior derecha de la imagen ampliada, y al mantener pulsada Mayús mientras arrastras, la imagen se mueve solo en horizontal o en vertical.
 
-**Show on screen** closes the view and shows the item, just as its play button does. It isn't available while a video or audio file is playing: stop it first. The item that is currently on screen can't be prepared, since its changes would show right away.
+**Mostrar en pantalla** cierra la vista y muestra el archivo, igual que su botón de reproducir. No está disponible mientras se reproduce un video o un archivo de audio: detenlo primero. El archivo que se está mostrando en pantalla no se puede preparar, ya que sus cambios se verían de inmediato.
 
 #### Atajos de teclado {#user-guide-keyboard-shortcuts}
 
