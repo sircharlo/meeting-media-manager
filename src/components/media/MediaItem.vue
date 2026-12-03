@@ -106,7 +106,7 @@
                     v-if="media.duration"
                     class="q-mt-sm q-ml-sm cursor-pointer rounded-borders-sm bg-semi-black"
                     style="padding: 5px"
-                    @click="showMediaDurationPopup()"
+                    @click="openPrepare()"
                   >
                     <q-icon
                       class="q-mr-xs"
@@ -146,39 +146,12 @@
               name="fade"
             >
               <!-- Hold-to-pan arrows (the showImagePanButtons setting), at
-                   the top, clear of the zoom controls at the bottom. No
-                   context menu from a long press on a touch screen. -->
-              <div
+                   the top, clear of the zoom controls at the bottom. -->
+              <ImagePanArrows
                 v-if="showPanArrows"
-                class="absolute-top-right q-mr-xs q-mt-xs row"
-                @contextmenu.prevent.stop
-                @pointerdown.stop
-              >
-                <div
-                  class="bg-semi-black row rounded-borders thumbnail-pan-arrows"
-                >
-                  <template
-                    v-for="(direction, index) in PAN_DIRECTIONS"
-                    :key="direction"
-                  >
-                    <q-separator
-                      v-if="index > 0"
-                      class="bg-grey-8 q-my-xs"
-                      vertical
-                    />
-                    <q-badge
-                      color="transparent"
-                      style="padding: 5px; cursor: pointer"
-                      @pointercancel="stopArrowPan"
-                      @pointerdown="startArrowPan($event, direction)"
-                      @pointerleave="stopArrowPan"
-                      @pointerup="stopArrowPan"
-                    >
-                      <q-icon color="white" :name="`mmm-${direction}`" />
-                    </q-badge>
-                  </template>
-                </div>
-              </div>
+                class="absolute-top-right q-mr-xs q-mt-xs"
+                @pan="panByArrow"
+              />
             </transition>
             <transition
               appear
@@ -275,7 +248,7 @@
               v-if="media.duration"
               class="absolute-top-left q-mt-sm q-ml-sm cursor-pointer rounded-borders-sm bg-semi-black"
               style="padding: 5px"
-              @click="showMediaDurationPopup()"
+              @click="openPrepare()"
             >
               <q-icon
                 class="q-mr-xs"
@@ -298,112 +271,6 @@
                 {{ t('set-custom-durations') }}
               </q-tooltip>
             </q-badge>
-            <BaseDialog
-              v-model="mediaDurationPopup"
-              :dialog-id="'media-duration-popup-' + props.media.uniqueId"
-              persistent
-            >
-              <q-card class="round-card">
-                <q-card-section
-                  class="row items-center no-wrap text-bigger text-semibold text-primary q-pb-none"
-                >
-                  <div class="icon-chip q-mr-sm">
-                    <q-icon name="mmm-time" size="xs" />
-                  </div>
-                  {{ t('set-custom-durations') }}
-                </q-card-section>
-                <q-card-section>
-                  {{
-                    t(
-                      'use-the-slider-below-to-adjust-the-start-and-end-time-of-this-media-item',
-                    )
-                  }}
-                </q-card-section>
-                <q-card-section>
-                  <div class="text-subtitle1 q-pb-sm">
-                    {{ displayMediaTitle }}
-                  </div>
-                  <div class="row items-center q-mt-lg">
-                    <div class="col-shrink q-pr-md time-duration">
-                      <q-input
-                        v-model="customDurationMinUserInput"
-                        class="bg-accent-100 text-center"
-                        dense
-                        outlined
-                        style="width: 4.5em"
-                        @update:model-value="
-                          if ($event && media.duration) {
-                            let val = Math.max(
-                              Math.min(
-                                timeToSeconds($event.toString()),
-                                media.duration,
-                              ),
-                              0,
-                            );
-                            if (val >= media.duration) val = 0;
-                            customDurationMinUserInput = formatTime(val);
-                            draftCustomDuration.min = val;
-                          }
-                        "
-                      />
-                    </div>
-                    <div class="col flex">
-                      <q-range
-                        v-model="draftCustomDuration"
-                        :max="media.duration"
-                        :min="0"
-                        :step="0.1"
-                        @update:model-value="
-                          customDurationMinUserInput = formatTime($event.min);
-                          customDurationMaxUserInput = formatTime($event.max);
-                        "
-                      />
-                    </div>
-                    <div class="col-shrink q-pl-md time-duration">
-                      <q-input
-                        v-model="customDurationMaxUserInput"
-                        class="bg-accent-100 text-center"
-                        dense
-                        outlined
-                        style="width: 4.5em"
-                        @update:model-value="
-                          if ($event && media.duration) {
-                            let val = Math.max(
-                              Math.min(
-                                timeToSeconds($event.toString()),
-                                media.duration,
-                              ),
-                              0,
-                            );
-                            customDurationMaxUserInput = formatTime(val);
-                            draftCustomDuration.max = val;
-                          }
-                        "
-                      />
-                    </div>
-                  </div>
-                </q-card-section>
-                <q-card-actions align="right">
-                  <q-btn
-                    color="negative"
-                    flat
-                    :label="t('reset')"
-                    @click="resetMediaDuration()"
-                  />
-                  <q-btn
-                    flat
-                    :label="t('cancel')"
-                    @click="cancelMediaDuration()"
-                  />
-                  <q-btn
-                    color="primary"
-                    flat
-                    :label="t('save')"
-                    @click="saveMediaDuration()"
-                  />
-                </q-card-actions>
-              </q-card>
-            </BaseDialog>
           </div>
         </div>
       </div>
@@ -840,11 +707,7 @@
                 :color="
                   fileIsAvailable || streamIsAvailable ? 'primary' : 'grey'
                 "
-                :disable="
-                  (mediaPlaying.url !== '' &&
-                    (isVideo(mediaPlaying.url) || isAudio(mediaPlaying.url))) ||
-                  (!fileIsAvailable && !streamIsAvailable)
-                "
+                :disable="playButtonDisabled"
                 :icon="playButtonIcon"
                 rounded
                 :unelevated="!fileIsAvailable && !streamIsAvailable"
@@ -860,11 +723,7 @@
             <q-btn
               ref="playButton"
               :color="fileIsAvailable || streamIsAvailable ? 'primary' : 'grey'"
-              :disable="
-                (mediaPlaying.url !== '' &&
-                  (isVideo(mediaPlaying.url) || isAudio(mediaPlaying.url))) ||
-                (!fileIsAvailable && !streamIsAvailable)
-              "
+              :disable="playButtonDisabled"
               icon="mmm-play-sign-language"
               :outline="markersPanelOpen"
               push
@@ -1041,6 +900,25 @@
             <q-item-label class="media-item__menu-title ellipsis" header>
               {{ displayMediaTitle }}
             </q-item-label>
+            <!-- Also its duration badge's. Not for the item on screen: its
+                 zoom and its time bar are already live on the item itself. -->
+            <q-item
+              v-if="canPrepare"
+              v-close-popup
+              clickable
+              :disable="isCurrentlyPlaying"
+              @click="openPrepare()"
+            >
+              <q-item-section avatar>
+                <q-icon name="mmm-tune" />
+              </q-item-section>
+              <q-item-section>
+                <q-item-label>{{ t('media-prepare') }}</q-item-label>
+                <q-item-label caption>
+                  {{ t('media-prepare-explain') }}
+                </q-item-label>
+              </q-item-section>
+            </q-item>
             <!--
               UX-6 (full-audit-2026-09-04.md / full-audit backlog): Move up/
               Move down are the keyboard/screen-reader equivalent to the
@@ -1523,12 +1401,30 @@
     @cancel="deleteSelectedMediaConfirmPending = false"
     @confirm="doDeleteSelectedMedia"
   />
+  <MediaPrepareDialog
+    v-if="prepareMounted && prepareKind"
+    v-model="prepareOpen"
+    :kind="prepareKind"
+    :media="media"
+    :pan-arrows="!!currentSettings?.showImagePanButtons"
+    :pan-axis-lock="!!currentSettings?.enableImagePanAxisLock"
+    :play-state="preparePlayState"
+    :src="prepareSrc"
+    :thumbnail-url="mediaThumbnailUrl"
+    :title="displayMediaTitle"
+    :zoom-pan="prepareZoomPan"
+    @play="playPrepared"
+    @update:custom-duration="updateMediaCustomDuration"
+    @update:zoom-pan="applyPreparedZoomPan"
+  />
 </template>
 
 <script setup lang="ts">
 import type {
   DownloadProgressItem,
   MediaItem,
+  MediaPrepareKind,
+  RelativeZoomPan,
   SeekRequest,
   Tag,
   VideoMarker,
@@ -1548,8 +1444,10 @@ import {
 import BaseDialog from 'components/dialog/BaseDialog.vue';
 import ConfirmDialog from 'components/dialog/ConfirmDialog.vue';
 import DialogMediaItemNote from 'components/dialog/DialogMediaItemNote.vue';
+import ImagePanArrows from 'components/media/ImagePanArrows.vue';
 import MediaItemDownloadOverlay from 'components/media/MediaItemDownloadOverlay.vue';
 import MediaMoveMenuItem from 'components/media/MediaMoveMenuItem.vue';
+import MediaPrepareDialog from 'components/media/MediaPrepareDialog.vue';
 import LiquidSpinner from 'components/ui/LiquidSpinner.vue';
 import { storeToRefs } from 'pinia';
 import { type QBtn, type QImg, type QInput, QItem, useQuasar } from 'quasar';
@@ -1582,7 +1480,6 @@ import { createTemporaryNotification } from 'src/helpers/notifications';
 import {
   getThumbnailZoomPan,
   lockToDominantAxis,
-  PAN_DIRECTIONS,
   panArrowOffset,
   type PanDirection,
   saveThumbnailZoomPan,
@@ -1606,7 +1503,7 @@ import {
   isVideo,
 } from 'src/utils/media';
 import { sendObsSceneEvent } from 'src/utils/obs';
-import { formatTime, timeToSeconds } from 'src/utils/time';
+import { formatTime } from 'src/utils/time';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useDemoModeStore } from 'stores/demo-mode';
 import { useJwStore } from 'stores/jw';
@@ -1615,15 +1512,7 @@ import {
   useMediaConversionStore,
 } from 'stores/media-conversion';
 import { useObsStateStore } from 'stores/obs-state';
-import {
-  computed,
-  nextTick,
-  onBeforeUnmount,
-  onMounted,
-  ref,
-  useTemplateRef,
-  watch,
-} from 'vue';
+import { computed, nextTick, onMounted, ref, useTemplateRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import VueZoomable from 'vue-zoomable';
 
@@ -1740,7 +1629,6 @@ const { deleteMediaItems, hideMediaItems, removeFromAdditionMediaMap } =
 const obsState = useObsStateStore();
 const { currentSceneType, obsConnectionState } = storeToRefs(obsState);
 
-const mediaDurationPopup = ref(false);
 const mediaToStop = ref('');
 const mediaStopPending = computed({
   get: () => !!mediaToStop.value,
@@ -2267,16 +2155,9 @@ const updateMediaCustomDuration = (customDuration?: {
   min: number;
 }) => {
   emit('update:customDuration', JSON.stringify(customDuration || ''));
-  draftCustomDuration.value = {
-    max: getTrimEnd(customDuration?.max),
-    min: customDuration?.min ?? 0,
-  };
 };
 
-// The actually-applied trim range (badge text, live playback slider) -
-// sourced from the persisted prop, not the popup's in-progress draft below,
-// so editing (typing or dragging) doesn't visibly "live apply" anywhere
-// outside the popup before Save is clicked.
+// The applied trim range (badge text, live playback slider).
 const appliedCustomDuration = computed(() => ({
   max: getTrimEnd(props.media.customDuration?.max),
   min: props.media.customDuration?.min ?? 0,
@@ -2290,26 +2171,6 @@ const customDurationIsSet = computed(() => {
       (appliedCustomDuration.value.max ?? 0) < props.media.duration)
   );
 });
-
-// The duration popup's own working copy while it's open - only persisted
-// (via updateMediaCustomDuration, which emits update:customDuration) when
-// Save is clicked. Cancel just discards whatever's in here.
-const draftCustomDuration = ref({
-  max: props.media.duration
-    ? getTrimEnd(props.media.customDuration?.max)
-    : undefined,
-  min: props.media.duration
-    ? (props.media.customDuration?.min ?? 0)
-    : undefined,
-});
-
-const customDurationMinUserInput = ref(
-  formatTime(draftCustomDuration.value.min),
-);
-
-const customDurationMaxUserInput = ref(
-  formatTime(draftCustomDuration.value.max),
-);
 
 const getBasename = (fileUrl: string) => {
   if (!fileUrl) return '';
@@ -2905,64 +2766,6 @@ async function findThumbnailUrl() {
   await runThumbnailCheck();
 }
 
-const showMediaDurationPopup = () => {
-  try {
-    draftCustomDuration.value = {
-      max: getTrimEnd(props.media.customDuration?.max),
-      min: props.media.customDuration?.min ?? 0,
-    };
-    customDurationMinUserInput.value = formatTime(
-      draftCustomDuration.value.min,
-    );
-    customDurationMaxUserInput.value = formatTime(
-      draftCustomDuration.value.max,
-    );
-    mediaDurationPopup.value = true;
-  } catch (error) {
-    errorCatcher(error);
-  }
-};
-
-const resetMediaDuration = () => {
-  try {
-    mediaDurationPopup.value = false;
-    updateMediaCustomDuration();
-    customDurationMinUserInput.value = formatTime(
-      draftCustomDuration.value.min,
-    );
-    customDurationMaxUserInput.value = formatTime(
-      draftCustomDuration.value.max,
-    );
-  } catch (error) {
-    errorCatcher(error);
-  }
-};
-
-const saveMediaDuration = () => {
-  try {
-    // Neither dragging the range slider nor typing into the min/max fields
-    // persists on its own anymore (draftCustomDuration is popup-local) -
-    // Save is the only thing that actually applies whatever the draft
-    // currently holds, regardless of how it got there.
-    if (
-      draftCustomDuration.value.min !== undefined &&
-      draftCustomDuration.value.max !== undefined
-    ) {
-      updateMediaCustomDuration({
-        max: draftCustomDuration.value.max,
-        min: draftCustomDuration.value.min,
-      });
-    }
-    mediaDurationPopup.value = false;
-  } catch (error) {
-    errorCatcher(error);
-  }
-};
-
-const cancelMediaDuration = () => {
-  mediaDurationPopup.value = false;
-};
-
 const { post } = useBroadcastChannel<SeekRequest, SeekRequest>({
   name: 'seek-to',
 });
@@ -3303,13 +3106,7 @@ const swallowClickAfterThumbnailPan = (event: MouseEvent) => {
 };
 
 // Hold-to-pan arrows on a zoomed-in thumbnail, while it's pointed at (the
-// showImagePanButtons setting): for moving it in a straight line, which is
-// easy to miss by dragging. A press moves it 5px, then holding it down keeps
-// it going, 1.5px a frame, from half a second on.
-const PAN_ARROW_FIRST_STEP_PX = 5;
-const PAN_ARROW_STEP_PX = 1.5;
-const PAN_ARROW_HOLD_DELAY_MS = 500;
-
+// showImagePanButtons setting; see ImagePanArrows).
 const showPanArrows = computed(
   () =>
     !!currentSettings.value?.showImagePanButtons &&
@@ -3317,44 +3114,10 @@ const showPanArrows = computed(
     hoveringMediaItem.value,
 );
 
-let panArrowTimeout: null | ReturnType<typeof setTimeout> = null;
-let panArrowFrame: null | number = null;
-
 const panByArrow = (direction: PanDirection, step: number) => {
   const offset = panArrowOffset(direction, step);
   setPan(mediaPan.value.x + offset.x, mediaPan.value.y + offset.y);
 };
-
-const stopArrowPan = () => {
-  if (panArrowTimeout !== null) {
-    clearTimeout(panArrowTimeout);
-    panArrowTimeout = null;
-  }
-  if (panArrowFrame !== null) {
-    cancelAnimationFrame(panArrowFrame);
-    panArrowFrame = null;
-  }
-};
-
-// Pointer events rather than mouse ones, so an arrow can be held on a touch
-// screen too. preventDefault suppresses the compatibility mouse events, so
-// the row's mouseup-driven selection doesn't fire on release.
-const startArrowPan = (event: PointerEvent, direction: PanDirection) => {
-  if (event.button !== 0) return;
-  event.preventDefault();
-  stopArrowPan();
-  panByArrow(direction, PAN_ARROW_FIRST_STEP_PX);
-  panArrowTimeout = setTimeout(() => {
-    panArrowTimeout = null;
-    const step = () => {
-      panByArrow(direction, PAN_ARROW_STEP_PX);
-      panArrowFrame = requestAnimationFrame(step);
-    };
-    step();
-  }, PAN_ARROW_HOLD_DELAY_MS);
-};
-
-onBeforeUnmount(stopArrowPan);
 
 const MAX_WHEEL_ZOOM = 5;
 const MAX_WHEEL_ZOOM_STEP = 0.1;
@@ -3603,6 +3366,93 @@ const streamIsAvailable = computed(() => {
   return !!props.media.streamUrl;
 });
 
+// Its play button can't start it: a video or audio file is playing (one
+// stops before another starts), or it has nothing to play.
+const playButtonDisabled = computed(
+  () =>
+    (mediaPlaying.value.url !== '' &&
+      (isVideo(mediaPlaying.value.url) || isAudio(mediaPlaying.value.url))) ||
+    (!fileIsAvailable.value && !streamIsAvailable.value),
+);
+
+// The Prepare view (MediaPrepareDialog): the item shown in the main window
+// only, to set its start and end or its zoom before it's shown on screen.
+// Media with a duration is at least something to set a start and end for.
+const prepareKind = computed((): MediaPrepareKind | undefined => {
+  const url = props.media.fileUrl || props.media.streamUrl || ''; // NOSONAR: '' means none
+  if (props.media.isImage || isImage(url)) return 'image';
+  if (mediaIsAudio.value || isAudio(url)) return 'audio';
+  if (props.media.isVideo || isVideo(url) || props.media.duration) {
+    return 'video';
+  }
+  return undefined;
+});
+
+// In its menu, like its play button: there's media display, and something
+// that plays here.
+const canPrepare = computed(
+  () =>
+    shouldShowPlayButton.value &&
+    !!prepareKind.value &&
+    (fileIsAvailable.value || streamIsAvailable.value) &&
+    !needsConversionToPlay.value,
+);
+
+// Whether its "Show on screen" can start it, as its play button would.
+const preparePlayState = computed(() => {
+  if (!canPrepare.value) return 'unavailable';
+  return playButtonDisabled.value ? 'blocked' : 'ready';
+});
+
+const prepareOpen = ref(false);
+// Mounted once first opened, not for every item in the list.
+const prepareMounted = ref(false);
+// What its play button would show ('' with nothing to show), kept while the
+// view is open: a download finishing meanwhile doesn't reload it and lose
+// its place.
+const prepareSrc = ref('');
+
+// From its menu, or its duration badge. Not for the item on screen, whose
+// zoom and time bar are already live on the item itself.
+const openPrepare = () => {
+  if (!prepareKind.value || isCurrentlyPlaying.value) return;
+  const available = fileIsAvailable.value || streamIsAvailable.value;
+  prepareSrc.value = available ? getPlaybackUrl(props.media) : '';
+  prepareMounted.value = true;
+  prepareOpen.value = true;
+};
+
+// Through the same path as its play button.
+const playPrepared = () => {
+  void setMediaPlaying(props.media);
+};
+
+const thumbnailImageSize = () => ({
+  height: mediaImage.value?.$el?.clientHeight ?? 0,
+  width: mediaImage.value?.$el?.clientWidth ?? 0,
+});
+
+// The thumbnail's zoom and pan, with its pan as a fraction of the thumbnail
+// (the media window gets it the same way, see calculatedPan).
+const prepareZoomPan = computed((): RelativeZoomPan => {
+  const { height, width } = thumbnailImageSize();
+  return {
+    pan: {
+      x: width ? mediaPan.value.x / width : 0,
+      y: height ? mediaPan.value.y / height : 0,
+    },
+    zoom: mediaZoom.value,
+  };
+});
+
+// Into the thumbnail's own zoom and pan, so the thumbnail shows it and
+// playing the item takes it to the media window.
+const applyPreparedZoomPan = ({ pan, zoom }: RelativeZoomPan) => {
+  const { height, width } = thumbnailImageSize();
+  mediaZoom.value = zoom;
+  setPan(pan.x * width, pan.y * height);
+};
+
 // Image duration control functions
 // const formatImageDuration = (seconds: number): string => {
 //   if (seconds < 60) {
@@ -3654,12 +3504,6 @@ watch(
     updateZoomPan();
   },
 );
-
-// The pan arrows can go away while one is held down (the zoom was reset, or
-// the setting turned off), and then never get its pointerup.
-watch(showPanArrows, (shown) => {
-  if (!shown) stopArrowPan();
-});
 
 watch(contextMenu, (val) => {
   if (!val) menuTarget.value = true;
@@ -3746,6 +3590,16 @@ watch(isCurrentlyPlaying, (playing) => {
     updatePlaybackRate(1);
   }
 });
+
+// The Prepare view is never live: it closes once the item is on screen
+// (started from elsewhere, a shortcut say, where a zoom changed in the view
+// would show live).
+whenever(
+  () => prepareOpen.value && isCurrentlyPlaying.value,
+  () => {
+    prepareOpen.value = false;
+  },
+);
 
 // The poll above pauses itself once a local file is confirmed present (see
 // the `whenever` below), so it won't notice a file that's deleted later
@@ -3873,11 +3727,11 @@ watch(
   cursor: grabbing;
 }
 
-// The zoom, reset and pan buttons sit on the image itself, which can be
-// anything from white to black: a light halo stands them out from a dark
-// image and a dark one from a light image, so one of the two always shows.
-.thumbnail-zoom-control,
-.thumbnail-pan-arrows {
+// The zoom and reset buttons sit on the image itself, which can be anything
+// from white to black: a light halo stands them out from a dark image and a
+// dark one from a light image, so one of the two always shows (the pan
+// arrows have their own, see ImagePanArrows).
+.thumbnail-zoom-control {
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.55),
     0 0 6px 2px rgba(0, 0, 0, 0.65);
@@ -3885,13 +3739,6 @@ watch(
   :deep(.q-icon) {
     filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.9));
   }
-}
-
-// Held down with a finger, an arrow keeps panning instead of the touch
-// scrolling the list or selecting text.
-.thumbnail-pan-arrows {
-  touch-action: none;
-  user-select: none;
 }
 
 .media-item__time {

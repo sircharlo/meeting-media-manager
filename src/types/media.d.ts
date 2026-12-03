@@ -125,6 +125,9 @@ export interface MediaPositionReport {
   time: number;
 }
 
+/** What the Prepare view (MediaPrepareDialog) shows a media item as. */
+export type MediaPrepareKind = 'audio' | 'image' | 'video';
+
 export interface MediaSection {
   bgColor?: string;
   documentTitle?: string;
@@ -151,6 +154,16 @@ export type MediaSectionIdentifier =
 export type MeetingCheckStatus = 'checking' | 'complete' | 'error';
 
 export type MeetingCheckStatuses = Record<string, MeetingCheckStatus>;
+
+/**
+ * An image's zoom, and its pan as a fraction of the width and height of the
+ * frame it's shown in, which holds at any size (the thumbnail's own pan is
+ * in its pixels).
+ */
+export interface RelativeZoomPan {
+  pan: { x: number; y: number };
+  zoom: number;
+}
 
 /**
  * The main window asking the media window to move the media to `position`

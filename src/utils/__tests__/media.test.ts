@@ -18,6 +18,7 @@ import {
   isSvg,
   isVideo,
   readPositionReport,
+  snapToStandardFrameRate,
   watchVideoFrameRate,
 } from '../media';
 
@@ -455,6 +456,25 @@ describe('Media Utilities', () => {
     it('is 0 without a usable step', () => {
       expect(getFrameRateFromFrameSteps([])).toBe(0);
       expect(getFrameRateFromFrameSteps([0, -1, 5])).toBe(0);
+    });
+  });
+
+  describe('snapToStandardFrameRate', () => {
+    it.each([
+      // One over a median step in whole microseconds
+      [1 / 0.041708, 24000 / 1001],
+      [1 / 0.041709, 24000 / 1001],
+      [1 / 0.033367, 30000 / 1001],
+      [24.001, 24],
+      [25, 25],
+      [59.94, 60000 / 1001],
+    ])('takes %f fps for the standard %f', (measured, standard) => {
+      expect(snapToStandardFrameRate(measured)).toBe(standard);
+    });
+
+    it('keeps a rate that is no standard one as measured', () => {
+      expect(snapToStandardFrameRate(23.9)).toBe(23.9);
+      expect(snapToStandardFrameRate(15)).toBe(15);
     });
   });
 

@@ -389,6 +389,33 @@ export const getFrameRateFromFrameSteps = (steps: number[]) => {
   return median ? 1 / median : 0;
 };
 
+// The rates videos are made at. One over a median step of whole microseconds
+// is a hair off (23.97621 for 23.976): stepping by it, an hour into a video,
+// would be most of a frame away from where the frames really are.
+const STANDARD_FRAME_RATES = [
+  24000 / 1001,
+  24,
+  25,
+  30000 / 1001,
+  30,
+  48,
+  50,
+  60000 / 1001,
+  60,
+];
+// Well under the 0.1% between 23.976 and 24 fps.
+const STANDARD_FRAME_RATE_TOLERANCE = 0.0002;
+
+/**
+ * A measured frame rate, as the standard rate it is a hair off from (see
+ * STANDARD_FRAME_RATES), or as measured when it isn't one.
+ */
+export const snapToStandardFrameRate = (frameRate: number) =>
+  STANDARD_FRAME_RATES.find(
+    (standard) =>
+      Math.abs(frameRate - standard) / standard < STANDARD_FRAME_RATE_TOLERANCE,
+  ) ?? frameRate;
+
 // How many frame-to-frame steps watchVideoFrameRate measures (a second of a
 // 24 fps video), and how many frames it waits through for them at most.
 const FRAME_RATE_SAMPLE_STEPS = 24;
