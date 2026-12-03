@@ -848,6 +848,26 @@ Add a short note to any media item, with **Add a note** in its menu: for example
 
 **Default**: `false`
 
+### Zoomed-In Images {#image-zoom-pan}
+
+Once an image is zoomed in, dragging its thumbnail moves the image around. These settings help move it exactly sideways or up and down, which is easy to miss by dragging, especially when it's zoomed in a lot. See [Zoom and Pan](/user-guide#zoom-pan).
+
+#### Show Arrows on Zoomed-In Images {#show-image-pan-buttons}
+
+<!-- **Setting**: `showImagePanButtons` -->
+
+Show arrow buttons at the top right of a zoomed-in image's thumbnail, while you point at it, to move around in the image in a straight line: up, down, left or right. Click an arrow to move a little, or hold it down to keep moving. Dragging the thumbnail still works too.
+
+**Default**: `false`
+
+#### Hold Shift to Move Zoomed-In Images in a Straight Line {#enable-image-pan-axis-lock}
+
+<!-- **Setting**: `enableImagePanAxisLock` -->
+
+While you drag the thumbnail of a zoomed-in image, hold Shift to move the image only sideways or only up and down, whichever way you're dragging it the most since you started dragging. Let go of Shift to move it freely again. Shift + click still selects a range of media items, and Shift + mouse wheel still zooms.
+
+**Default**: `false`
+
 ### Before/After Meeting Quick Actions {#before-after-meeting-quick-actions}
 
 #### Show Meeting Quick Actions {#enable-meeting-quick-actions}

@@ -1,6 +1,10 @@
+import type { SettingsValues } from 'src/types';
+
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils';
 import { installQuasarPlugin } from 'app/test/vitest/helpers/install-quasar-plugin';
 import { installPinia } from 'app/test/vitest/mocks/pinia';
+import { defaultSettings } from 'src/constants/settings';
+import { useCongregationSettingsStore } from 'stores/congregation-settings';
 import { useCurrentStateStore } from 'stores/current-state';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import VueZoomable from 'vue-zoomable';
@@ -44,9 +48,21 @@ beforeEach(() => {
 afterEach(() => {
   for (const item of mountedItems) item.unmount();
   mountedItems = [];
+  vi.useRealTimers();
   vi.restoreAllMocks();
+  useCurrentStateStore().currentCongregation = '';
+  useCongregationSettingsStore().congregations = {};
   document.body.innerHTML = '';
 });
+
+const CONG_ID = '00000000-0000-4000-8000-000000000001';
+
+const useSettings = (settings: Partial<SettingsValues>) => {
+  useCongregationSettingsStore().congregations = {
+    [CONG_ID]: { ...defaultSettings, ...settings },
+  };
+  useCurrentStateStore().currentCongregation = CONG_ID;
+};
 
 const mountImageItem = () => {
   const item = mount(MediaItem, {
@@ -94,22 +110,24 @@ const zoomPanOf = (item: VueWrapper) => {
 
 const dispatchPointer = async (
   target: Element,
-  type: 'pointerdown' | 'pointermove' | 'pointerup',
+  type: 'pointerdown' | 'pointerleave' | 'pointermove' | 'pointerup',
   clientX: number,
   clientY: number,
+  init: PointerEventInit = {},
 ) => {
-  target.dispatchEvent(
-    new PointerEvent(type, {
-      bubbles: true,
-      button: 0,
-      cancelable: true,
-      clientX,
-      clientY,
-      isPrimary: true,
-      pointerId: 1,
-    }),
-  );
+  const event = new PointerEvent(type, {
+    bubbles: true,
+    button: 0,
+    cancelable: true,
+    clientX,
+    clientY,
+    isPrimary: true,
+    pointerId: 1,
+    ...init,
+  });
+  target.dispatchEvent(event);
   await flushPromises();
+  return event;
 };
 
 const dragViewport = async (
@@ -343,5 +361,203 @@ describe('MediaItem image zoom and pan', () => {
     expect(currentState.mediaPlaying.pan).toEqual({ x: 0.1, y: 0.1 });
 
     currentState.$reset();
+  });
+});
+
+// The arrows, in their order on screen.
+const panArrowsOf = (item: VueWrapper) => {
+  const [up, down, left, right] = item
+    .findAll('.thumbnail-pan-arrows .q-badge')
+    .map((badge) => badge.element);
+  return { down, left, right, up };
+};
+
+const pointAt = async (item: VueWrapper) => {
+  rowOf(item).dispatchEvent(new MouseEvent('mouseenter'));
+  await vi.waitFor(() => {
+    expect(item.findAll('.thumbnail-zoom-control .q-badge')).toHaveLength(2);
+  });
+};
+
+describe('MediaItem image pan arrows (showImagePanButtons)', () => {
+  it('shows them on a zoomed-in image being pointed at, only with the setting on', async () => {
+    const item = mountImageItem();
+    await zoomTo(item, 2);
+    await pointAt(item);
+    expect(item.find('.thumbnail-pan-arrows').exists()).toBe(false);
+
+    useSettings({ showImagePanButtons: true });
+    await flushPromises();
+    expect(item.findAll('.thumbnail-pan-arrows .q-badge')).toHaveLength(4);
+
+    // Nothing to pan at zoom 1.
+    await zoomTo(item, 1);
+    expect(item.find('.thumbnail-pan-arrows').exists()).toBe(false);
+  });
+
+  it('moves the view 5px on a press, then 1.5px a frame while held, within the edges', async () => {
+    useSettings({ showImagePanButtons: true });
+    const item = mountImageItem();
+    await zoomTo(item, 2);
+    await pointAt(item);
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const frames = new Map<number, FrameRequestCallback>();
+    let lastFrameId = 0;
+    vi.spyOn(globalThis, 'requestAnimationFrame').mockImplementation(
+      (callback) => {
+        frames.set(++lastFrameId, callback);
+        return lastFrameId;
+      },
+    );
+    vi.spyOn(globalThis, 'cancelAnimationFrame').mockImplementation((id) => {
+      frames.delete(id);
+    });
+    const runFrame = async () => {
+      const due = [...frames.values()];
+      frames.clear();
+      for (const callback of due) callback(performance.now());
+      await flushPromises();
+    };
+    const { left, right, up } = panArrowsOf(item);
+    if (!left || !right || !up) throw new Error('No pan arrows');
+
+    // "Up" brings more of the image's top into view: the image moves down.
+    await dispatchPointer(up, 'pointerdown', 0, 0);
+    expect(imageTransformOf(item)).toBe('translate(0px, 5px) scale(2)');
+    await vi.advanceTimersByTimeAsync(499);
+    await runFrame();
+    expect(imageTransformOf(item)).toBe('translate(0px, 5px) scale(2)');
+    await vi.advanceTimersByTimeAsync(1);
+    expect(imageTransformOf(item)).toBe('translate(0px, 6.5px) scale(2)');
+    await runFrame();
+    await runFrame();
+    expect(imageTransformOf(item)).toBe('translate(0px, 9.5px) scale(2)');
+
+    // Released: it stops there.
+    await dispatchPointer(up, 'pointerup', 0, 0);
+    await runFrame();
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(imageTransformOf(item)).toBe('translate(0px, 9.5px) scale(2)');
+
+    // Held to the edge: at zoom 2, the image can move half its size.
+    await dispatchPointer(right, 'pointerdown', 0, 0);
+    await vi.advanceTimersByTimeAsync(500);
+    for (let i = 0; i < 100; i++) await runFrame();
+    expect(imageTransformOf(item)).toBe(
+      `translate(${-THUMBNAIL_WIDTH / 2}px, 9.5px) scale(2)`,
+    );
+    await dispatchPointer(right, 'pointerup', 0, 0);
+
+    // Leaving the arrow with the button still down stops it too.
+    await dispatchPointer(left, 'pointerdown', 0, 0);
+    await vi.advanceTimersByTimeAsync(500);
+    await runFrame();
+    expect(imageTransformOf(item)).toBe('translate(-72px, 9.5px) scale(2)');
+    await dispatchPointer(left, 'pointerleave', 0, 0);
+    await runFrame();
+    await runFrame();
+    expect(imageTransformOf(item)).toBe('translate(-72px, 9.5px) scale(2)');
+  });
+
+  it("keeps a press on an arrow from starting a reorder drag or changing the row's selection", async () => {
+    useSettings({ showImagePanButtons: true });
+    const item = mountImageItem();
+    await zoomTo(item, 2);
+    await pointAt(item);
+    const rowPointerdown = vi.fn();
+    rowOf(item).addEventListener('pointerdown', rowPointerdown);
+    const { left } = panArrowsOf(item);
+    if (!left) throw new Error('No pan arrows');
+
+    const press = await dispatchPointer(left, 'pointerdown', 0, 0);
+    await dispatchPointer(left, 'pointerup', 0, 0);
+
+    expect(rowPointerdown).not.toHaveBeenCalled();
+    // What keeps the browser from following up with the mousedown/mouseup
+    // that select the row.
+    expect(press.defaultPrevented).toBe(true);
+    expect(imageTransformOf(item)).toBe('translate(5px, 0px) scale(2)');
+  });
+
+  it('stops panning when the arrows go away while one is held', async () => {
+    useSettings({ showImagePanButtons: true });
+    const item = mountImageItem();
+    await zoomTo(item, 2);
+    await pointAt(item);
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const { down } = panArrowsOf(item);
+    if (!down) throw new Error('No pan arrows');
+
+    await dispatchPointer(down, 'pointerdown', 0, 0);
+    expect(imageTransformOf(item)).toBe('translate(0px, -5px) scale(2)');
+    // The zoom is reset (its button, a shortcut...) before the release.
+    await zoomTo(item, 1);
+    await zoomTo(item, 2);
+    await vi.advanceTimersByTimeAsync(1000);
+
+    expect(imageTransformOf(item)).toBe('translate(0px, 0px) scale(2)');
+  });
+});
+
+describe('MediaItem image pan with Shift (enableImagePanAxisLock)', () => {
+  const shiftDrag = async (
+    item: VueWrapper,
+    moves: [number, number, boolean][],
+  ) => {
+    const viewport = viewportOf(item);
+    await dispatchPointer(viewport, 'pointerdown', 100, 100, {
+      shiftKey: true,
+    });
+    for (const [x, y, shiftKey] of moves) {
+      await dispatchPointer(viewport, 'pointermove', x, y, { shiftKey });
+    }
+    const [lastX = 100, lastY = 100] = moves.at(-1) ?? [];
+    await dispatchPointer(viewport, 'pointerup', lastX, lastY);
+  };
+
+  it('follows only the axis dragged along the most while Shift is held', async () => {
+    useSettings({ enableImagePanAxisLock: true });
+    const item = mountImageItem();
+    await zoomTo(item, 2);
+
+    await shiftDrag(item, [[130, 110, true]]);
+    expect(imageTransformOf(item)).toBe('translate(30px, 0px) scale(2)');
+
+    // Measured from where the drag started, so it switches once the other
+    // axis takes over.
+    await shiftDrag(item, [[110, 140, true]]);
+    expect(imageTransformOf(item)).toBe('translate(30px, 40px) scale(2)');
+
+    // Letting go of Shift mid-drag moves it freely again.
+    await shiftDrag(item, [
+      [120, 105, true],
+      [120, 105, false],
+    ]);
+    expect(imageTransformOf(item)).toBe('translate(50px, 45px) scale(2)');
+  });
+
+  it('pans freely with Shift held when the setting is off', async () => {
+    const item = mountImageItem();
+    await zoomTo(item, 2);
+
+    await shiftDrag(item, [[130, 110, true]]);
+
+    expect(imageTransformOf(item)).toBe('translate(30px, 10px) scale(2)');
+  });
+
+  it('leaves Shift + click to select a range of items, and Shift + wheel to zoom', async () => {
+    useSettings({ enableImagePanAxisLock: true });
+    const item = mountImageItem();
+    await zoomTo(item, 2);
+
+    const viewport = viewportOf(item);
+    await dispatchPointer(viewport, 'pointerdown', 50, 50, { shiftKey: true });
+    await dispatchPointer(viewport, 'pointerup', 50, 50, { shiftKey: true });
+    const clicks = item.emitted<[PointerEvent]>('click');
+    expect(clicks).toHaveLength(1);
+    expect(clicks?.[0]?.[0].shiftKey).toBe(true);
+
+    await dispatchWheel(item, { deltaY: -100, shiftKey: true });
+    expect(zoomPanOf(item).zoom).toBeCloseTo(2 * Math.exp(0.1));
   });
 });
