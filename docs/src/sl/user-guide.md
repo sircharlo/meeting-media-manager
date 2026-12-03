@@ -52,12 +52,13 @@ M³ samodejno organizira multimedijsko vsebino glede na vrsto shoda in razdelek:
 - **Deli shodov** - multimedijska vsebina je razvrščena po delih shoda (javni govor, Zakladi iz Božje Besede itd.).
 - **Deli po meri** - ustvarite lahko dele po meri za dodatne multimedijsko vsebino, če na določen dan ni načrtovan noben shod.
 - **Ročno razvrščanje** – Povleci multimedijske elemente v želeni vrstni red ali po potrebi ponastavi vrstni red
+- **Undo** - Turn on **Undo changes to the media list** in the settings to undo hiding, deleting or moving media, with the **Undo** button M³ shows for a few seconds or with Ctrl+Z (Cmd+Z on a Mac)
 - **Ponavljajoče predvajanje** – Ponavljaj posamezen multimedijski element v zanki ali ponavljaj vse elemente v razdelku, dokler predvajanje ni ročno ustavljeno
-- **Notes for the Operator** - With **Notes on media items** turned on in Settings, add a short note to a media item from its menu, such as the word the speaker will say when it's time to show it. The note shows under the item's name, in M³ only: the audience never sees it
+- **Opombe za upravljavca** – Ko je v nastavitvah vklopljena možnost **Opombe k multimedijskim datotekam**, lahko multimedijski datoteki iz njenega menija dodaš kratko opombo, na primer besedo, ki jo bo govornik izrekel, ko bo čas, da datoteko prikažeš. Opomba je prikazana pod imenom datoteke, samo v M³: poslušalci je nikoli ne vidijo
 
 ### Skriti in manjkajoči multimedijski elementi {#hidden-and-missing-media}
 
-Multimedijski elementi so lahko skriti s seznama shoda, ne da bi se izbrisale samodejno prenesene datoteke. Če so bili elementi pomotoma skriti, uporabi možnost **Prikaži skrito multimedijsko vsebino** za izbrani dan.
+Multimedijski elementi so lahko skriti s seznama shoda, ne da bi se izbrisale samodejno prenesene datoteke. If media is hidden by mistake, use **Show hidden media** for the selected day, or undo it right away if **Undo changes to the media list** is turned on.
 
 Če M³ poroča o manjkajočih multimedijskih elementih, najprej preveri, ali naj bi element postal na voljo, ko se bo približal datum shoda. Manjkajoči element lahko dodaš tudi ročno z menijem **Dodaj multimedijo** ali tako, da ga povlečeš v seznam multimedijskih elementov.
 
@@ -84,7 +85,7 @@ Multimedijski predvajalnik omogoča celovito upravljanje:
 
 <!-- - **Fullscreen** - Toggle fullscreen mode -->
 
-- **Povečava/Premik pogleda** – Drži Ctrl ali Shift in uporabi kolešček miške ali pa na sledilni ploščici približaj/prilagodi s kretnjo, da povečaš pogled, nato pa za premik pogleda (pri slikah) povleci z miško.
+- **Zoom/Pan** - Hold Ctrl or Shift and use the mouse wheel, or pinch on a touchpad, to zoom, then drag to pan (for images; see [Zoom and Pan](#zoom-pan) for moving in a straight line)
 - **Predogled v živo** – Ko je to omogočeno, se v glavnem oknu aplikacije prikaže predogled občinskega multimedijskega okna
 - **Hitrost predvajanja** – Ko je v nastavitvah to omogočeno, lahko iz kontekstnega menija multimedijskega elementa prilagodiš hitrost predvajanja zvoka in videa
 
@@ -107,6 +108,9 @@ Za slike in videoposnetke:
 
 - **Povečaj/Pomanjšaj** – Drži Ctrl ali Shift in uporabi kolešček miške, približaj/prilagodi na sledilni ploščici ali uporabi kontrolnike za povečavo na sličici.
 - **Premik pogleda** – Ko je slika povečana, klikni in povleci sličico, da premakneš sliko po prostoru (preostanek vrstice povleci, če želiš spremeniti vrstni red elementa)
+- **Move in a Straight Line** - To move a zoomed-in image exactly sideways or up and down, turn on one or both of these settings, under Interface & Shortcuts:
+  - [**Hold Shift to move zoomed-in images in a straight line**](/settings-guide#enable-image-pan-axis-lock): hold Shift while you drag the thumbnail, and the image only moves the way you're dragging it the most
+  - [**Show arrows on zoomed-in images**](/settings-guide#show-image-pan-buttons): arrows show at the top right of the thumbnail when you point at it. Click one to move a little in that direction, or hold it down to keep moving
 - **Ponastavi povečavo** - Klikni, da se vrneš na prvotno povečavo
 
 #### Bližnjice na tipkovnici {#user-guide-keyboard-shortcuts}
