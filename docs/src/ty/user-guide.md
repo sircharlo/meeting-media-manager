@@ -52,13 +52,13 @@ Te vāhi matapihi mātāmua o te M³ e rave rahi ïa tu’u vāhi faufa’a rahi
 - **Te mau tu’u vāhi o te putuputura’a** — ’A pū’ohu-pū-hia te mau rorouira ia au i te mau tu’u vāhi o te putuputura’a (A’ora’a no te Ta’ata Teie, Te mau tao’a faufa’a no roto mai i te Parau a te Atua, e te tahi atu)
 - **Te mau tu’u vāhi ta’a ’ē** — ’E nehenehe tā ’oe e hāmani i te mau tu’u vāhi ta’a ’ē nō te mau rorouira tāpiri, mai te peu ’aore e putuputura’a i taua mahana ra
 - **Fa’anahora’a na roto i te rima** - A huti i te mau rāve’a ha’ata’i i roto i te rēni ’oe e hina’aro, ’aore rā a fa’aho’i fa’ahou i te rēni i te tahi atu taime
-- **Undo** - Turn on **Undo changes to the media list** in the settings to undo hiding, deleting or moving media, with the **Undo** button M³ shows for a few seconds or with Ctrl+Z (Cmd+Z on a Mac)
+- **Fa’aho’ira’a i te mau tauira’a** - ’A fa’atupu i **’A fa’aho’i mai i te mau tauira’a o te tāpura media** i roto i te mau fa’anahora’a nō te fa’aho’i mai i te hunara’a, te tū’inora’a ’aore rā te fa’anu’ura’a i te mau media, nā roto i te pitopito **’A fa’aho’i mai** e fa’a’ite M³ nō te tahi mau tētoni ’aore rā nā roto i te Ctrl+Z (Cmd+Z i ni’a i te Mac)
 - **Fa’ata’i-fa’ahou-ra’a** - A fa’ata’i i te ho’e ana’e rāve’a ha’ata’i ma te fa’a’ohipa i te huru loop, ’aore rā a fa’ata’i fa’ahou i te mau mea ato’a i roto i te hō’ē tuha’a e tae roa atu i te taime e fa’aore-ā-hia ai e ’oe
 - **Te mau nota nō te ta’ata fa’atere** - ’Ia fa’atupuhia **Te mau nota nō te mau media** i roto i te mau fa’anahora’a, ’a pāpa’i i te hō’ē nota poto nō te hō’ē media nā roto i tōna tāpura, mai te ta’o tā te ’ōrero e fa’ahiti ’ia tae i te taime nō te fa’a’ite i te reira. E fa’a’itehia te nota i raro a’e i te i’oa o te media, i roto ana’e iā M³: e’ita roa te feiā i putuputu mai e ’ite i te reira
 
 ### Te mau rāve’a ha’ata’i hunahia ’e tei mo’ehia {#hidden-and-missing-media}
 
-E nehenehe te mau rāve’a ha’ata’i e hunahia i roto i te tāpura putuputura’a, ma te ’ore e ha’amou i te mau rēni i uta-’o’e-hia mai. If media is hidden by mistake, use **Show hidden media** for the selected day, or undo it right away if **Undo changes to the media list** is turned on.
+E nehenehe te mau rāve’a ha’ata’i e hunahia i roto i te tāpura putuputura’a, ma te ’ore e ha’amou i te mau rēni i uta-’o’e-hia mai. Mai te peu e hunahia te media mā te hape, ’a fa’a’ohipa i te **’A hō’iho’i mai i te mau media i hunahia** nō te mahana i mā’itihia, ’aore rā ’a fa’aho’i mai i te reira i taua taime iho mai te peu ’ua fa’atupuhia **’A fa’aho’i mai i te mau tauira’a o te tāpura media**.
 
 Mai te mea e fa’aite te M³ i te mau rāve’a ha’ata’i i mo’e, a hi’o na i te mātāmua e mea tītauhia ānei te reira rāve’a ha’ata’i ia matara mai i te rā o te putuputura’a. E nehenehe ato’a ’oe e ’āmui mā te rima i te mea e ere ra nā roto i te tāpura **’A fa’ahou mai i te media** ’aore rā mā te tāhuti i te reira i roto i te tāpura media.
 
@@ -85,7 +85,7 @@ E hōro’a te ta’o’o rorouira i te mau taviri fa’atere ato’a:
 
 <!-- - **Fullscreen** - Toggle fullscreen mode -->
 
-- **Zoom/Pan** - Hold Ctrl or Shift and use the mouse wheel, or pinch on a touchpad, to zoom, then drag to pan (for images; see [Zoom and Pan](#zoom-pan) for moving in a straight line)
+- **Fa’arahi/Fa’ane’e** - ’A tāpe’a i te Ctrl ’aore rā te Shift ’e ’a fa’ati’a i te huira o te ’iore, ’aore rā ’a ’ōmi i ni’a i te touchpad, nō te fa’arahi, ’e i muri iho ’a tāhuti nō te fa’ane’e (nō te mau hōho’a; ’a hi’o i te [Fa’a’ahi e te Fa’a’ati](#zoom-pan) nō te fa’ane’e i ni’a i te hō’ē rēni ’āfaro)
 - **Fa’a’ite-ātea i te ha’amata-ra’a** - Ia fa’a’ohipahia, a fa’a’ite i te hō’ē fa’a’ite-ātea o te ha’amāramarama o te rāve’a ha’ata’i nō te feiā mata’ita’i i roto i te tauihaa matamua
 - **Tere o te fa’ata’i-ra’a** - Ia fa’a’ohipahia i roto i te mau fa’anahora’a, a fa’atano i te tere o te haruharu ’e te hōho’a mai roto mai i te tāpura fa’anahora’a o te rāve’a ha’ata’i
 
@@ -93,25 +93,44 @@ E hōro’a te ta’o’o rorouira i te mau taviri fa’atere ato’a:
 
 #### Te mau taime fa’ata’a-’ē-hia {#custom-timing}
 
-’A ha’amau i te taime ha’amatara’a e te taime fa’a’otira’a nō te rorouira:
+Set custom start and end times for videos and audio files, so only part of them plays on screen. This happens in the Prepare view (see [Prepare Media Before Showing It](#prepare-media)):
 
-<!-- 1. Right-click on a media item
-2. Select "Edit Timing" -->
+1. Click the duration on the top left of the item's thumbnail, or choose **Prepare** in its menu
+2. Set the start and end: drag the handles of the green bar, type the times, or go to the right frame and click **Start here** or **End here**
+3. Close the view. Changes apply as you make them: **Undo changes** puts back what the item had when the view opened, and **Reset** plays the whole file again
 
-1. ’A pata i ni’a i te maoro o te hō’ē video i ni’a i te pa’e aui i ni’a i tōna hoho’a ri’i
-2. ’A ha’amau i te taime ha’amatara’a e te taime fa’a’otira’a
-3. ’A ha’aputu i te mau taui-ra’a
+The duration on the thumbnail then shows the start and end times.
 
 #### Fa’a’ahi e te Fa’a’ati {#zoom-pan}
 
-Nō te mau hoho’a e te mau video:
+For images:
 
 - **Fa’arahi/Fa’ana’ina’i** - ’A tāpe’a i te Ctrl ’aore rā te Shift ’e ’a fa’ati’a i te huira o te ’iore, ’a ’ōmi i ni’a i te touchpad, ’aore rā ’a fa’a’ohipa i te mau pitopito fa’arahi i ni’a i te hōho’a iti
 - **Fa’ane’e** - ’Ia fa’arahihia, ’a pata ’e ’a tāhuti i te hōho’a iti nō te fa’ane’e i te hōho’a (’a tāhuti i te toe’a o te reni nō te taui i te vaira’a o te tuha’a)
-- **Move in a Straight Line** - To move a zoomed-in image exactly sideways or up and down, turn on one or both of these settings, under Interface & Shortcuts:
-  - [**Hold Shift to move zoomed-in images in a straight line**](/settings-guide#enable-image-pan-axis-lock): hold Shift while you drag the thumbnail, and the image only moves the way you're dragging it the most
-  - [**Show arrows on zoomed-in images**](/settings-guide#show-image-pan-buttons): arrows show at the top right of the thumbnail when you point at it. Click one to move a little in that direction, or hold it down to keep moving
+- **Fa’ane’e i ni’a i te hō’ē rēni ’āfaro** - Nō te fa’ane’e ti’a maita’i i te hō’ē hōho’a i fa’arahihia i te pae ’aore rā i ni’a ’e i raro, ’a fa’atupu i te hō’ē ’aore rā nā fa’anahora’a e piti i raro nei, i raro a’e i Te mau nota mata'ita'i e te mau ara i mua:
+  - [**’A tāpe’a i te Shift nō te fa’ane’e i te mau hōho’a i fa’arahihia i ni’a i te hō’ē rēni ’āfaro**](/settings-guide#enable-image-pan-axis-lock): ’a tāpe’a i te Shift i te taime e tāhuti ai ’oe i te hōho’a iti, ’e e ne’e noa te hōho’a mai te pae tā ’oe e tāhuti rahi a’e ra
+  - [**’A fa’a’ite i te mau te’a i ni’a i te mau hōho’a i fa’arahihia**](/settings-guide#show-image-pan-buttons): e fa’a’itehia te mau te’a i te pae ’atau i ni’a o te hōho’a iti ’ia tu’u ’oe i te ’iore i ni’a iho. ’A pata i te hō’ē nō te fa’ane’e iti noa i taua pae ra, ’aore rā ’a tāpe’a i te reira nō te fa’ane’e tāmau noa
 - **Fa’aho’i i te rahira’a tumu** - ’Ia tu’i i te reira nō te fa’aho’i i te rahira’a hōho’a i tō na huru mātāmua
+
+#### Prepare Media Before Showing It {#prepare-media}
+
+A video, audio file or image can be made ready in the main window before anyone sees it. Choose **Prepare** in its menu (its **…** button, or a right-click on it), or click the duration on its thumbnail. The view that opens is marked **Not live** with a dashed green frame: nothing in it reaches the media display, and videos play there without sound.
+
+For videos and audio files:
+
+- **Time bar** - Drag it to find a moment in the media
+- **Previous/Next Frame** - Go back or forward one frame at a time with the arrow buttons, or the **←** and **→** keys (hold **Shift** to move one second). Audio files move a little at a time instead
+- **Green bar** - The part that plays on screen. Drag its handles to move the start or the end, and the media shows where they are. A handle that has the focus moves one frame with **←** and **→** (one second with **Shift**)
+- **Start here / End here** - Make the current position where the media starts or stops on screen
+- **Start / End fields** - Type an exact time, such as `1:05.5` (or `65.5` seconds), then press **Enter**. A start after the end plays to the end of the file, and an end before the start plays from the beginning. A time the media can't have is put back
+- **Length** - How long the media plays on screen. **Reset** plays the whole file again
+- **Frame Rate** - Until a video has been played in this view for a moment, M³ assumes it has 24 frames per second. Play it briefly, and the frame buttons step exactly one of its own frames at a time
+
+Changes apply as you make them, and the duration on the thumbnail follows. **Undo changes** puts back the start, end, zoom and pan the item had when the view opened. If a file is missing, its start and end can still be set, by typing them or with the green bar.
+
+For images, zoom with the mouse wheel, a touchpad pinch or the zoom buttons, and drag the image to move it. The image's thumbnail follows, and so does the media display once the image is shown. With the settings to move zoomed-in images in a straight line turned on (see [Zoom and Pan](#zoom-pan)), the arrows show at the top right of the zoomed-in image here too, and holding Shift while dragging keeps it moving sideways or up and down.
+
+**Show on screen** closes the view and shows the item, just as its play button does. It isn't available while a video or audio file is playing: stop it first. The item that is currently on screen can't be prepared, since its changes would show right away.
 
 #### Mau rāve’a poto nō te tāpapa-matini {#user-guide-keyboard-shortcuts}
 
