@@ -856,7 +856,7 @@ Is een afbeelding ingezoomd, dan verschuif je die door de miniatuur te slepen. D
 
 <!-- **Setting**: `showImagePanButtons` -->
 
-Toon rechtsboven op de miniatuur van een ingezoomde afbeelding pijlknoppen zolang je de muisaanwijzer erop houdt, om de afbeelding in een rechte lijn te verschuiven: omhoog, omlaag, naar links of naar rechts. Klik op een pijl om een stukje te verschuiven, of houd hem ingedrukt om te blijven verschuiven. De miniatuur slepen werkt ook nog steeds. The arrows also show over a zoomed-in image in the [Prepare view](/user-guide#prepare-media).
+Toon rechtsboven op de miniatuur van een ingezoomde afbeelding pijlknoppen zolang je de muisaanwijzer erop houdt, om de afbeelding in een rechte lijn te verschuiven: omhoog, omlaag, naar links of naar rechts. Klik op een pijl om een stukje te verschuiven, of houd hem ingedrukt om te blijven verschuiven. De miniatuur slepen werkt ook nog steeds. De pijlen verschijnen ook boven een ingezoomde afbeelding in de [voorbereidingsweergave](/user-guide#prepare-media).
 
 **Standaard**: `false`
 
@@ -864,7 +864,7 @@ Toon rechtsboven op de miniatuur van een ingezoomde afbeelding pijlknoppen zolan
 
 <!-- **Setting**: `enableImagePanAxisLock` -->
 
-Houd tijdens het slepen van de miniatuur van een ingezoomde afbeelding Shift ingedrukt om de afbeelding alleen opzij of alleen omhoog en omlaag te verschuiven, afhankelijk van de richting waarin je sinds het begin van het slepen het meest hebt gesleept. Laat Shift los om de afbeelding weer vrij te verschuiven. Shift + klik selecteert nog steeds een reeks media-items, en Shift + muiswiel zoomt nog steeds. This works the same way when you drag an image in the [Prepare view](/user-guide#prepare-media).
+Houd tijdens het slepen van de miniatuur van een ingezoomde afbeelding Shift ingedrukt om de afbeelding alleen opzij of alleen omhoog en omlaag te verschuiven, afhankelijk van de richting waarin je sinds het begin van het slepen het meest hebt gesleept. Laat Shift los om de afbeelding weer vrij te verschuiven. Shift + klik selecteert nog steeds een reeks media-items, en Shift + muiswiel zoomt nog steeds. Dit werkt hetzelfde als je een afbeelding sleept in de [voorbereidingsweergave](/user-guide#prepare-media).
 
 **Standaard**: `false`
 

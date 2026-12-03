@@ -93,17 +93,17 @@ Der Medienplayer bietet umfassende Steuerelemente:
 
 #### Benutzerdefinierte Zeitsteuerung {#custom-timing}
 
-Set custom start and end times for videos and audio files, so only part of them plays on screen. This happens in the Prepare view (see [Prepare Media Before Showing It](#prepare-media)):
+Legen Sie benutzerdefinierte Start- und Endzeiten für Videos und Audiodateien fest, damit nur ein Teil davon auf dem Bildschirm abgespielt wird. Das geschieht in der Vorbereitungsansicht (siehe [Medien vor dem Zeigen vorbereiten](#prepare-media)):
 
-1. Click the duration on the top left of the item's thumbnail, or choose **Prepare** in its menu
-2. Set the start and end: drag the handles of the green bar, type the times, or go to the right frame and click **Start here** or **End here**
-3. Close the view. Changes apply as you make them: **Undo changes** puts back what the item had when the view opened, and **Reset** plays the whole file again
+1. Klicken Sie oben links im Vorschaubild des Elements auf dessen Dauer, oder wählen Sie **Vorbereiten** in seinem Menü
+2. Legen Sie Start und Ende fest: Ziehen Sie die Griffe des grünen Balkens, geben Sie die Zeiten ein, oder gehen Sie zum richtigen Einzelbild und klicken Sie auf **Hier beginnen** oder **Hier enden**
+3. Schließen Sie die Ansicht. Änderungen gelten sofort: **Änderungen rückgängig machen** stellt wieder her, was das Element beim Öffnen der Ansicht hatte, und **Zurücksetzen** spielt wieder die ganze Datei ab
 
-The duration on the thumbnail then shows the start and end times.
+Die Dauer auf dem Vorschaubild zeigt dann die Start- und Endzeit an.
 
 #### Zoomen und Schwenken {#zoom-pan}
 
-For images:
+Für Bilder:
 
 - **Hinein-/Herauszoomen** - Halten Sie Strg oder Umschalt gedrückt und verwenden Sie das Mausrad, nutzen Sie die Zoom-Geste auf einem Touchpad oder verwenden Sie die Zoom-Steuerelemente auf dem Vorschaubild
 - **Verschieben** - Klicken und ziehen Sie nach dem Hineinzoomen das Vorschaubild, um den Bildausschnitt zu verschieben (ziehen Sie den Rest der Zeile, um die Reihenfolge des Elements zu ändern)
@@ -112,25 +112,25 @@ For images:
   - [**Pfeile auf hineingezoomten Bildern anzeigen**](/settings-guide#show-image-pan-buttons): Oben rechts auf dem Vorschaubild erscheinen Pfeile, wenn Sie mit der Maus darauf zeigen. Klicken Sie auf einen Pfeil, um ein kleines Stück in diese Richtung zu verschieben, oder halten Sie ihn gedrückt, um fortlaufend zu verschieben
 - **Zoom zurücksetzen** - Klicken Sie, um zur ursprünglichen Zoomstufe zurückzukehren
 
-#### Prepare Media Before Showing It {#prepare-media}
+#### Medien vor dem Zeigen vorbereiten {#prepare-media}
 
-A video, audio file or image can be made ready in the main window before anyone sees it. Choose **Prepare** in its menu (its **…** button, or a right-click on it), or click the duration on its thumbnail. The view that opens is marked **Not live** with a dashed green frame: nothing in it reaches the media display, and videos play there without sound.
+Ein Video, eine Audiodatei oder ein Bild kann im Hauptfenster vorbereitet werden, bevor es jemand sieht. Wählen Sie **Vorbereiten** in seinem Menü (über die Schaltfläche **…** oder per Rechtsklick darauf), oder klicken Sie auf die Dauer auf seinem Vorschaubild. Die Ansicht, die sich öffnet, ist mit **Nicht live** und einem gestrichelten grünen Rahmen gekennzeichnet: Nichts darin erreicht die Medienanzeige, und Videos werden dort ohne Ton abgespielt.
 
-For videos and audio files:
+Für Videos und Audiodateien:
 
-- **Time bar** - Drag it to find a moment in the media
-- **Previous/Next Frame** - Go back or forward one frame at a time with the arrow buttons, or the **←** and **→** keys (hold **Shift** to move one second). Audio files move a little at a time instead
-- **Green bar** - The part that plays on screen. Drag its handles to move the start or the end, and the media shows where they are. A handle that has the focus moves one frame with **←** and **→** (one second with **Shift**)
-- **Start here / End here** - Make the current position where the media starts or stops on screen
-- **Start / End fields** - Type an exact time, such as `1:05.5` (or `65.5` seconds), then press **Enter**. A start after the end plays to the end of the file, and an end before the start plays from the beginning. A time the media can't have is put back
-- **Length** - How long the media plays on screen. **Reset** plays the whole file again
-- **Frame Rate** - Until a video has been played in this view for a moment, M³ assumes it has 24 frames per second. Play it briefly, and the frame buttons step exactly one of its own frames at a time
+- **Zeitleiste** - Ziehen Sie daran, um eine Stelle im Medium zu finden
+- **Vorheriges/Nächstes Einzelbild** - Gehen Sie mit den Pfeilschaltflächen oder den Tasten **←** und **→** jeweils ein Einzelbild zurück oder vor (halten Sie **Umschalt** gedrückt, um eine Sekunde zu springen). Bei Audiodateien geht es stattdessen jeweils ein kleines Stück weiter
+- **Grüner Balken** - Der Teil, der auf dem Bildschirm abgespielt wird. Ziehen Sie seine Griffe, um den Start oder das Ende zu verschieben, und das Medium zeigt die jeweilige Stelle an. Ein Griff, der den Fokus hat, bewegt sich mit **←** und **→** um ein Einzelbild (mit **Umschalt** um eine Sekunde)
+- **Hier beginnen / Hier enden** - Macht die aktuelle Position zu der Stelle, an der das Medium auf dem Bildschirm beginnt oder endet
+- **Felder Start / Ende** - Geben Sie eine genaue Zeit ein, etwa `1:05.5` (oder `65.5` Sekunden), und drücken Sie dann die **Eingabetaste**. Ein Start nach dem Ende spielt bis zum Ende der Datei, und ein Ende vor dem Start spielt ab dem Anfang. Eine Zeit, die es im Medium nicht geben kann, wird zurückgenommen
+- **Länge** - Wie lange das Medium auf dem Bildschirm abgespielt wird. **Zurücksetzen** spielt wieder die ganze Datei ab
+- **Bildrate** - Bis ein Video in dieser Ansicht einen Moment lang abgespielt wurde, geht M³ von 24 Bildern pro Sekunde aus. Spielen Sie es kurz ab, dann springen die Einzelbild-Schaltflächen genau um je eines seiner eigenen Einzelbilder
 
-Changes apply as you make them, and the duration on the thumbnail follows. **Undo changes** puts back the start, end, zoom and pan the item had when the view opened. If a file is missing, its start and end can still be set, by typing them or with the green bar.
+Änderungen gelten sofort, und die Dauer auf dem Vorschaubild passt sich an. **Änderungen rückgängig machen** stellt Start, Ende, Zoom und Bildausschnitt wieder her, die das Element beim Öffnen der Ansicht hatte. Fehlt eine Datei, lassen sich ihr Start und Ende trotzdem festlegen, durch Eingabe oder mit dem grünen Balken.
 
-For images, zoom with the mouse wheel, a touchpad pinch or the zoom buttons, and drag the image to move it. The image's thumbnail follows, and so does the media display once the image is shown. With the settings to move zoomed-in images in a straight line turned on (see [Zoom and Pan](#zoom-pan)), the arrows show at the top right of the zoomed-in image here too, and holding Shift while dragging keeps it moving sideways or up and down.
+Bilder zoomen Sie mit dem Mausrad, der Zoom-Geste auf einem Touchpad oder den Zoom-Schaltflächen, und Sie verschieben ein Bild, indem Sie es ziehen. Das Vorschaubild des Bildes passt sich an, ebenso die Medienanzeige, sobald das Bild gezeigt wird. Sind die Einstellungen zum geradlinigen Verschieben hineingezoomter Bilder eingeschaltet (siehe [Zoomen und Schwenken](#zoom-pan)), erscheinen die Pfeile auch hier oben rechts auf dem hineingezoomten Bild, und wenn Sie beim Ziehen Umschalt gedrückt halten, bewegt es sich nur seitlich oder nach oben und unten.
 
-**Show on screen** closes the view and shows the item, just as its play button does. It isn't available while a video or audio file is playing: stop it first. The item that is currently on screen can't be prepared, since its changes would show right away.
+**Auf dem Bildschirm zeigen** schließt die Ansicht und zeigt das Element, genau wie seine Wiedergabeschaltfläche. Die Schaltfläche ist nicht verfügbar, während ein Video oder eine Audiodatei abgespielt wird: Stoppen Sie die Wiedergabe zuerst. Das Element, das gerade auf dem Bildschirm ist, kann nicht vorbereitet werden, da seine Änderungen sofort sichtbar wären.
 
 #### Tastenkürzel {#user-guide-keyboard-shortcuts}
 

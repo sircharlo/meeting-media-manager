@@ -93,17 +93,17 @@ De mediaspeler biedt uitgebreide bedieningselementen:
 
 #### Aangepaste timing {#custom-timing}
 
-Set custom start and end times for videos and audio files, so only part of them plays on screen. This happens in the Prepare view (see [Prepare Media Before Showing It](#prepare-media)):
+Stel aangepaste start- en eindtijden in voor video's en audiobestanden, zodat maar een deel ervan op het scherm wordt afgespeeld. Dit gebeurt in de voorbereidingsweergave (zie [Media voorbereiden voordat je ze toont](#prepare-media)):
 
-1. Click the duration on the top left of the item's thumbnail, or choose **Prepare** in its menu
-2. Set the start and end: drag the handles of the green bar, type the times, or go to the right frame and click **Start here** or **End here**
-3. Close the view. Changes apply as you make them: **Undo changes** puts back what the item had when the view opened, and **Reset** plays the whole file again
+1. Klik op de tijdsduur linksboven op de miniatuur van het item, of kies **Voorbereiden** in het menu ervan
+2. Stel de start en het einde in: sleep de grepen van de groene balk, typ de tijden, of ga naar het juiste frame en klik op **Start hier** of **Einde hier**
+3. Sluit de weergave. Wijzigingen worden meteen toegepast: **Wijzigingen ongedaan maken** zet terug wat het item had toen de weergave openging, en **Reset** speelt weer het hele bestand af
 
-The duration on the thumbnail then shows the start and end times.
+De tijdsduur op de miniatuur toont dan de start- en eindtijd.
 
 #### Zoomen en verschuiven {#zoom-pan}
 
-For images:
+Voor afbeeldingen:
 
 - **In-/uitzoomen** - Houd Ctrl of Shift ingedrukt en gebruik het muiswiel, knijp op een touchpad of gebruik de zoomknoppen op de miniatuur
 - **Verschuiven** - Klik na het inzoomen op de miniatuur en sleep om de afbeelding te verplaatsen (sleep aan de rest van de rij om de volgorde van het item te wijzigen)
@@ -112,25 +112,25 @@ For images:
   - [**Pijlen tonen op ingezoomde afbeeldingen**](/settings-guide#show-image-pan-buttons): rechtsboven op de miniatuur verschijnen pijlen als je de muisaanwijzer erop houdt. Klik op een pijl om een stukje in die richting te verschuiven, of houd hem ingedrukt om te blijven verschuiven
 - **Zoomniveau herstellen** - Klik om terug te gaan naar het oorspronkelijke zoomniveau
 
-#### Prepare Media Before Showing It {#prepare-media}
+#### Media voorbereiden voordat je ze toont {#prepare-media}
 
-A video, audio file or image can be made ready in the main window before anyone sees it. Choose **Prepare** in its menu (its **…** button, or a right-click on it), or click the duration on its thumbnail. The view that opens is marked **Not live** with a dashed green frame: nothing in it reaches the media display, and videos play there without sound.
+Een video, audiobestand of afbeelding kan in het hoofdvenster klaargezet worden voordat iemand het ziet. Kies **Voorbereiden** in het menu ervan (via de knop **…** of met een klik met de rechtermuisknop erop), of klik op de tijdsduur op de miniatuur. De weergave die opent is gemarkeerd met **Niet live** en een gestreepte groene rand: niets daarin bereikt het mediavenster, en video's worden daar zonder geluid afgespeeld.
 
-For videos and audio files:
+Voor video's en audiobestanden:
 
-- **Time bar** - Drag it to find a moment in the media
-- **Previous/Next Frame** - Go back or forward one frame at a time with the arrow buttons, or the **←** and **→** keys (hold **Shift** to move one second). Audio files move a little at a time instead
-- **Green bar** - The part that plays on screen. Drag its handles to move the start or the end, and the media shows where they are. A handle that has the focus moves one frame with **←** and **→** (one second with **Shift**)
-- **Start here / End here** - Make the current position where the media starts or stops on screen
-- **Start / End fields** - Type an exact time, such as `1:05.5` (or `65.5` seconds), then press **Enter**. A start after the end plays to the end of the file, and an end before the start plays from the beginning. A time the media can't have is put back
-- **Length** - How long the media plays on screen. **Reset** plays the whole file again
-- **Frame Rate** - Until a video has been played in this view for a moment, M³ assumes it has 24 frames per second. Play it briefly, and the frame buttons step exactly one of its own frames at a time
+- **Tijdbalk** - Sleep eraan om een moment in de media te vinden
+- **Vorig/volgend frame** - Ga één frame per keer terug of vooruit met de pijlknoppen, of met de toetsen **←** en **→** (houd **Shift** ingedrukt om één seconde te verspringen). Audiobestanden verspringen in plaats daarvan telkens een klein stukje
+- **Groene balk** - Het deel dat op het scherm wordt afgespeeld. Sleep de grepen om de start of het einde te verschuiven, en de media toont waar ze staan. Een greep met de focus verschuift één frame met **←** en **→** (één seconde met **Shift**)
+- **Start hier / Einde hier** - Maak van de huidige positie het punt waar de media op het scherm begint of stopt
+- **Velden Start / Einde** - Typ een exacte tijd, zoals `1:05.5` (of `65.5` seconden), en druk dan op **Enter**. Een start na het einde speelt tot het einde van het bestand, en een einde vóór de start speelt vanaf het begin. Een tijd die de media niet kan hebben, wordt teruggezet
+- **Duur** - Hoe lang de media op het scherm wordt afgespeeld. **Reset** speelt weer het hele bestand af
+- **Framesnelheid** - Totdat een video even in deze weergave is afgespeeld, gaat M³ uit van 24 frames per seconde. Speel hem kort af, dan verspringen de frameknoppen precies één eigen frame per keer
 
-Changes apply as you make them, and the duration on the thumbnail follows. **Undo changes** puts back the start, end, zoom and pan the item had when the view opened. If a file is missing, its start and end can still be set, by typing them or with the green bar.
+Wijzigingen worden meteen toegepast, en de tijdsduur op de miniatuur past zich aan. **Wijzigingen ongedaan maken** zet de start, het einde, de zoom en de verschuiving terug die het item had toen de weergave openging. Als een bestand ontbreekt, kun je de start en het einde toch instellen, door ze te typen of met de groene balk.
 
-For images, zoom with the mouse wheel, a touchpad pinch or the zoom buttons, and drag the image to move it. The image's thumbnail follows, and so does the media display once the image is shown. With the settings to move zoomed-in images in a straight line turned on (see [Zoom and Pan](#zoom-pan)), the arrows show at the top right of the zoomed-in image here too, and holding Shift while dragging keeps it moving sideways or up and down.
+Bij afbeeldingen zoom je met het muiswiel, door op een touchpad te knijpen of met de zoomknoppen, en sleep je de afbeelding om haar te verschuiven. De miniatuur van de afbeelding past zich aan, en het mediavenster ook zodra de afbeelding getoond wordt. Als de instellingen om ingezoomde afbeeldingen in een rechte lijn te verschuiven zijn ingeschakeld (zie [Zoomen en verschuiven](#zoom-pan)), verschijnen de pijlen ook hier rechtsboven op de ingezoomde afbeelding, en als je Shift ingedrukt houdt tijdens het slepen, beweegt ze alleen opzij of omhoog en omlaag.
 
-**Show on screen** closes the view and shows the item, just as its play button does. It isn't available while a video or audio file is playing: stop it first. The item that is currently on screen can't be prepared, since its changes would show right away.
+**Op het scherm tonen** sluit de weergave en toont het item, net als de afspeelknop ervan. Dit is niet beschikbaar terwijl een video of audiobestand wordt afgespeeld: stop dat eerst. Het item dat nu op het scherm staat, kan niet worden voorbereid, omdat de wijzigingen meteen zichtbaar zouden zijn.
 
 #### Sneltoetsen {#user-guide-keyboard-shortcuts}
 

@@ -93,17 +93,17 @@ M³에 누락된 미디어가 있다고 표시되면 먼저 해당 항목이 집
 
 #### 재생 구간 지정 {#custom-timing}
 
-Set custom start and end times for videos and audio files, so only part of them plays on screen. This happens in the Prepare view (see [Prepare Media Before Showing It](#prepare-media)):
+동영상과 오디오 파일의 시작 시간과 종료 시간을 직접 지정하여 일부만 화면에 재생되게 할 수 있습니다. 이 작업은 미리 준비 화면에서 합니다([표시하기 전에 미디어 미리 준비하기](#prepare-media) 참조).
 
-1. Click the duration on the top left of the item's thumbnail, or choose **Prepare** in its menu
-2. Set the start and end: drag the handles of the green bar, type the times, or go to the right frame and click **Start here** or **End here**
-3. Close the view. Changes apply as you make them: **Undo changes** puts back what the item had when the view opened, and **Reset** plays the whole file again
+1. 항목 썸네일 왼쪽 위에 표시된 재생 시간을 클릭하거나 메뉴에서 **미리 준비**를 선택합니다.
+2. 시작과 종료를 설정합니다. 녹색 막대의 핸들을 드래그하거나, 시간을 입력하거나, 원하는 프레임으로 이동한 다음 **여기서 시작** 또는 **여기서 종료**를 클릭합니다.
+3. 화면을 닫습니다. 변경 사항은 바로 적용됩니다. **변경 사항 실행 취소**를 누르면 화면을 열었을 때 항목의 상태로 되돌아가고, **초기화**를 누르면 파일 전체가 다시 재생됩니다.
 
-The duration on the thumbnail then shows the start and end times.
+그러면 썸네일의 재생 시간에 시작 시간과 종료 시간이 표시됩니다.
 
 #### 확대/축소 및 이동 {#zoom-pan}
 
-For images:
+이미지의 경우:
 
 - **확대/축소** - Ctrl 또는 Shift 키를 누른 채 마우스 휠을 사용하거나, 터치패드에서 두 손가락을 오므리거나 벌리거나, 썸네일의 확대/축소 컨트롤을 사용합니다.
 - **이동** - 확대한 상태에서 썸네일을 클릭하고 드래그하면 이미지를 이동할 수 있습니다(항목의 순서를 바꾸려면 행의 나머지 부분을 드래그합니다).
@@ -112,25 +112,25 @@ For images:
   - [**확대한 이미지에 화살표 표시**](/settings-guide#show-image-pan-buttons): 썸네일 위에 마우스를 올리면 오른쪽 위에 화살표가 표시됩니다. 화살표를 클릭하면 그 방향으로 조금 이동하고, 누르고 있으면 계속 이동합니다.
 - **확대/축소 초기화** - 클릭하면 원래 크기로 돌아갑니다.
 
-#### Prepare Media Before Showing It {#prepare-media}
+#### 표시하기 전에 미디어 미리 준비하기 {#prepare-media}
 
-A video, audio file or image can be made ready in the main window before anyone sees it. Choose **Prepare** in its menu (its **…** button, or a right-click on it), or click the duration on its thumbnail. The view that opens is marked **Not live** with a dashed green frame: nothing in it reaches the media display, and videos play there without sound.
+동영상, 오디오 파일, 이미지를 다른 사람이 보기 전에 메인 창에서 미리 준비할 수 있습니다. 메뉴(**…** 버튼 또는 마우스 오른쪽 버튼 클릭)에서 **미리 준비**를 선택하거나 썸네일의 재생 시간을 클릭하십시오. 열리는 화면에는 **청중 화면에 표시되지 않음**이라는 표시와 녹색 점선 테두리가 있습니다. 이 화면의 내용은 미디어 화면에 전혀 표시되지 않으며, 동영상은 소리 없이 재생됩니다.
 
-For videos and audio files:
+동영상 및 오디오 파일의 경우:
 
-- **Time bar** - Drag it to find a moment in the media
-- **Previous/Next Frame** - Go back or forward one frame at a time with the arrow buttons, or the **←** and **→** keys (hold **Shift** to move one second). Audio files move a little at a time instead
-- **Green bar** - The part that plays on screen. Drag its handles to move the start or the end, and the media shows where they are. A handle that has the focus moves one frame with **←** and **→** (one second with **Shift**)
-- **Start here / End here** - Make the current position where the media starts or stops on screen
-- **Start / End fields** - Type an exact time, such as `1:05.5` (or `65.5` seconds), then press **Enter**. A start after the end plays to the end of the file, and an end before the start plays from the beginning. A time the media can't have is put back
-- **Length** - How long the media plays on screen. **Reset** plays the whole file again
-- **Frame Rate** - Until a video has been played in this view for a moment, M³ assumes it has 24 frames per second. Play it briefly, and the frame buttons step exactly one of its own frames at a time
+- **시간 막대** - 드래그하여 미디어에서 원하는 지점을 찾습니다.
+- **이전/다음 프레임** - 화살표 버튼이나 **←** 및 **→** 키로 한 프레임씩 뒤로 또는 앞으로 이동합니다(**Shift** 키를 누르고 있으면 1초씩 이동). 오디오 파일은 대신 조금씩 이동합니다.
+- **녹색 막대** - 화면에 재생되는 부분입니다. 핸들을 드래그하여 시작이나 종료 지점을 옮기면 미디어에 해당 위치가 표시됩니다. 포커스가 있는 핸들은 **←** 및 **→** 키로 한 프레임씩 이동합니다(**Shift** 키를 누르면 1초씩).
+- **여기서 시작/여기서 종료** - 현재 위치를 미디어가 화면에서 시작하거나 멈추는 지점으로 지정합니다.
+- **시작/종료 필드** - `1:05.5`(또는 `65.5`초)처럼 정확한 시간을 입력한 다음 **Enter** 키를 누릅니다. 시작이 종료보다 뒤에 있으면 파일 끝까지 재생되고, 종료가 시작보다 앞에 있으면 처음부터 재생됩니다. 미디어에 없는 시간을 입력하면 원래대로 되돌아갑니다.
+- **길이** - 미디어가 화면에서 재생되는 시간입니다. **초기화**를 누르면 파일 전체가 다시 재생됩니다.
+- **프레임 속도** - 이 화면에서 동영상을 잠시 재생하기 전까지 M³는 동영상이 초당 24프레임이라고 가정합니다. 잠깐 재생하면 프레임 버튼이 그 동영상의 실제 프레임 단위로 정확히 한 프레임씩 이동합니다.
 
-Changes apply as you make them, and the duration on the thumbnail follows. **Undo changes** puts back the start, end, zoom and pan the item had when the view opened. If a file is missing, its start and end can still be set, by typing them or with the green bar.
+변경 사항은 바로 적용되며, 썸네일의 재생 시간도 그에 맞게 바뀝니다. **변경 사항 실행 취소**를 누르면 화면을 열었을 때 항목에 설정되어 있던 시작, 종료, 확대/축소, 이동 상태로 되돌아갑니다. 파일이 없는 경우에도 시간을 입력하거나 녹색 막대를 사용하여 시작과 종료를 설정할 수 있습니다.
 
-For images, zoom with the mouse wheel, a touchpad pinch or the zoom buttons, and drag the image to move it. The image's thumbnail follows, and so does the media display once the image is shown. With the settings to move zoomed-in images in a straight line turned on (see [Zoom and Pan](#zoom-pan)), the arrows show at the top right of the zoomed-in image here too, and holding Shift while dragging keeps it moving sideways or up and down.
+이미지는 마우스 휠, 터치패드에서 두 손가락을 오므리거나 벌리는 동작 또는 확대/축소 버튼으로 확대/축소하고, 드래그하여 이동합니다. 이미지의 썸네일도 그에 맞게 바뀌며, 이미지를 표시하면 미디어 화면도 그에 맞게 바뀝니다. 확대한 이미지를 직선으로 이동하는 설정이 켜져 있으면([확대/축소 및 이동](#zoom-pan) 참조), 여기서도 확대한 이미지의 오른쪽 위에 화살표가 표시되고, 드래그하는 동안 Shift 키를 누르고 있으면 이미지가 좌우 또는 상하로만 이동합니다.
 
-**Show on screen** closes the view and shows the item, just as its play button does. It isn't available while a video or audio file is playing: stop it first. The item that is currently on screen can't be prepared, since its changes would show right away.
+**화면에 표시**를 누르면 재생 버튼을 누를 때처럼 화면이 닫히고 항목이 표시됩니다. 동영상이나 오디오 파일이 재생 중일 때는 사용할 수 없으므로 먼저 재생을 중지하십시오. 현재 화면에 표시된 항목은 변경 사항이 바로 보이게 되므로 미리 준비할 수 없습니다.
 
 #### 키보드 단축키 {#user-guide-keyboard-shortcuts}
 

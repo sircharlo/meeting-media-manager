@@ -856,7 +856,7 @@ Una vez ampliada una imagen, al arrastrar su miniatura se desplaza la imagen. Es
 
 <!-- **Setting**: `showImagePanButtons` -->
 
-Muestra botones de flecha en la esquina superior derecha de la miniatura de una imagen ampliada, mientras pasas el cursor sobre ella, para desplazarte por la imagen en línea recta: hacia arriba, hacia abajo, a la izquierda o a la derecha. Haz clic en una flecha para moverte un poco o mantenla pulsada para seguir moviéndote. Arrastrar la miniatura también sigue funcionando. The arrows also show over a zoomed-in image in the [Prepare view](/user-guide#prepare-media).
+Muestra botones de flecha en la esquina superior derecha de la miniatura de una imagen ampliada, mientras pasas el cursor sobre ella, para desplazarte por la imagen en línea recta: hacia arriba, hacia abajo, a la izquierda o a la derecha. Haz clic en una flecha para moverte un poco o mantenla pulsada para seguir moviéndote. Arrastrar la miniatura también sigue funcionando. Las flechas también aparecen sobre una imagen ampliada en la [vista Preparar](/user-guide#prepare-media).
 
 **Predeterminado**: `false`
 
@@ -864,7 +864,7 @@ Muestra botones de flecha en la esquina superior derecha de la miniatura de una 
 
 <!-- **Setting**: `enableImagePanAxisLock` -->
 
-Mientras arrastras la miniatura de una imagen ampliada, mantén pulsada la tecla Mayús para mover la imagen solo en horizontal o solo en vertical, según la dirección en la que más la hayas arrastrado desde que empezaste a arrastrarla. Suelta Mayús para volver a moverla libremente. Mayús + clic sigue seleccionando un rango de archivos multimedia, y Mayús + rueda del ratón sigue haciendo zoom. This works the same way when you drag an image in the [Prepare view](/user-guide#prepare-media).
+Mientras arrastras la miniatura de una imagen ampliada, mantén pulsada la tecla Mayús para mover la imagen solo en horizontal o solo en vertical, según la dirección en la que más la hayas arrastrado desde que empezaste a arrastrarla. Suelta Mayús para volver a moverla libremente. Mayús + clic sigue seleccionando un rango de archivos multimedia, y Mayús + rueda del ratón sigue haciendo zoom. Funciona igual cuando arrastras una imagen en la [vista Preparar](/user-guide#prepare-media).
 
 **Predeterminado**: `false`
 

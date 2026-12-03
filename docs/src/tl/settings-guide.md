@@ -856,7 +856,7 @@ Kapag naka-zoom in na ang isang larawan, maigagalaw ito sa pag-drag sa thumbnail
 
 <!-- **Setting**: `showImagePanButtons` -->
 
-Magpakita ng mga arrow button sa kanang itaas ng thumbnail ng naka-zoom in na larawan, habang nakatapat dito ang mouse, para maigalaw nang diretso ang larawan: pataas, pababa, pakaliwa, o pakanan. I-click ang isang arrow para gumalaw nang kaunti, o pindutin ito nang matagal para tuloy-tuloy na gumalaw. Puwede pa ring i-drag ang thumbnail. The arrows also show over a zoomed-in image in the [Prepare view](/user-guide#prepare-media).
+Magpakita ng mga arrow button sa kanang itaas ng thumbnail ng naka-zoom in na larawan, habang nakatapat dito ang mouse, para maigalaw nang diretso ang larawan: pataas, pababa, pakaliwa, o pakanan. I-click ang isang arrow para gumalaw nang kaunti, o pindutin ito nang matagal para tuloy-tuloy na gumalaw. Puwede pa ring i-drag ang thumbnail. Lumalabas din ang mga arrow sa ibabaw ng naka-zoom in na larawan sa [view na Ihanda](/user-guide#prepare-media).
 
 **Default**: `false`
 
@@ -864,7 +864,7 @@ Magpakita ng mga arrow button sa kanang itaas ng thumbnail ng naka-zoom in na la
 
 <!-- **Setting**: `enableImagePanAxisLock` -->
 
-Habang dina-drag mo ang thumbnail ng naka-zoom in na larawan, pindutin nang matagal ang Shift para maigalaw ang larawan nang pakaliwa't pakanan lang o pataas at pababa lang, depende kung saang direksiyon mo ito mas na-drag mula nang simulan mo ang pag-drag. Bitawan ang Shift para malaya uli itong maigalaw. Pumipili pa rin ang Shift + click ng range ng mga media item, at pang-zoom pa rin ang Shift + mouse wheel. This works the same way when you drag an image in the [Prepare view](/user-guide#prepare-media).
+Habang dina-drag mo ang thumbnail ng naka-zoom in na larawan, pindutin nang matagal ang Shift para maigalaw ang larawan nang pakaliwa't pakanan lang o pataas at pababa lang, depende kung saang direksiyon mo ito mas na-drag mula nang simulan mo ang pag-drag. Bitawan ang Shift para malaya uli itong maigalaw. Pumipili pa rin ang Shift + click ng range ng mga media item, at pang-zoom pa rin ang Shift + mouse wheel. Ganito rin ito gumagana kapag nagda-drag ka ng larawan sa [view na Ihanda](/user-guide#prepare-media).
 
 **Default**: `false`
 
