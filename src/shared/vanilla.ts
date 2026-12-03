@@ -441,6 +441,6 @@ export const describeForReport = (value: unknown) =>
         // BOM: between two words they read as nothing.
         /[\u00a0\u00ad\u200b-\u200f\u2028-\u202f\u2060\ufeff]/g,
         (char) =>
-          String.raw`\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`,
+          String.raw`\u${(char.codePointAt(0) ?? 0).toString(16).padStart(4, '0')}`,
       )
     : 'null';
