@@ -91,19 +91,19 @@ Multimedijski predvajalnik omogoča celovito upravljanje:
 
 ### Napredne možnosti predvajanja multimedijske vsebine {#advanced-presentation}
 
-#### Povečevanje in premikanje {#custom-timing}
+#### Čas predvajanja po meri {#custom-timing}
 
-Set custom start and end times for videos and audio files, so only part of them plays on screen. This happens in the Prepare view (see [Prepare Media Before Showing It](#prepare-media)):
+Nastavi začetni in končni čas predvajanja videoposnetkov in zvočnih datotek, da se na zaslonu predvaja samo njihov del. To narediš v pogledu za pripravo (glej [Priprava multimedijske vsebine pred prikazom](#prepare-media)):
 
-1. Click the duration on the top left of the item's thumbnail, or choose **Prepare** in its menu
-2. Set the start and end: drag the handles of the green bar, type the times, or go to the right frame and click **Start here** or **End here**
-3. Close the view. Changes apply as you make them: **Undo changes** puts back what the item had when the view opened, and **Reset** plays the whole file again
+1. Klikni na trajanje v zgornjem levem kotu sličice elementa ali v njegovem meniju izberi **Pripravi**
+2. Nastavi začetek in konec: povleci ročici zelenega traku, vnesi čas ali pojdi na pravo sličico in klikni **Začetek tukaj** ali **Konec tukaj**
+3. Zapri pogled. Spremembe veljajo takoj: **Razveljavi spremembe** vrne, kar je imel element ob odprtju pogleda, **Ponastavi** pa znova predvaja celotno datoteko
 
-The duration on the thumbnail then shows the start and end times.
+Trajanje na sličici nato prikazuje začetni in končni čas.
 
 #### Povečevanje in premikanje {#zoom-pan}
 
-For images:
+Za slike:
 
 - **Povečaj/Pomanjšaj** – Drži Ctrl ali Shift in uporabi kolešček miške, približaj/prilagodi na sledilni ploščici ali uporabi kontrolnike za povečavo na sličici.
 - **Premik pogleda** – Ko je slika povečana, klikni in povleci sličico, da premakneš sliko po prostoru (preostanek vrstice povleci, če želiš spremeniti vrstni red elementa)
@@ -112,25 +112,25 @@ For images:
   - [**Prikaži puščice na povečanih slikah**](/settings-guide#show-image-pan-buttons): ko s kazalcem pokažeš na sličico, se v njenem zgornjem desnem kotu prikažejo puščice. Klikni eno od njih, da se malo premakneš v tisto smer, ali jo pridrži, da se premikaš neprekinjeno
 - **Ponastavi povečavo** - Klikni, da se vrneš na prvotno povečavo
 
-#### Prepare Media Before Showing It {#prepare-media}
+#### Priprava multimedijske vsebine pred prikazom {#prepare-media}
 
-A video, audio file or image can be made ready in the main window before anyone sees it. Choose **Prepare** in its menu (its **…** button, or a right-click on it), or click the duration on its thumbnail. The view that opens is marked **Not live** with a dashed green frame: nothing in it reaches the media display, and videos play there without sound.
+Videoposnetek, zvočno datoteko ali sliko lahko pripraviš v glavnem oknu, preden jo kdo vidi. V meniju elementa (gumb **…** ali desni klik nanj) izberi **Pripravi** ali klikni na trajanje na njegovi sličici. Pogled, ki se odpre, je označen z napisom **Ni v živo** in zelenim črtkanim okvirjem: nič iz njega ne pride na multimedijski zaslon, videoposnetki pa se v njem predvajajo brez zvoka.
 
-For videos and audio files:
+Za videoposnetke in zvočne datoteke:
 
-- **Time bar** - Drag it to find a moment in the media
-- **Previous/Next Frame** - Go back or forward one frame at a time with the arrow buttons, or the **←** and **→** keys (hold **Shift** to move one second). Audio files move a little at a time instead
-- **Green bar** - The part that plays on screen. Drag its handles to move the start or the end, and the media shows where they are. A handle that has the focus moves one frame with **←** and **→** (one second with **Shift**)
-- **Start here / End here** - Make the current position where the media starts or stops on screen
-- **Start / End fields** - Type an exact time, such as `1:05.5` (or `65.5` seconds), then press **Enter**. A start after the end plays to the end of the file, and an end before the start plays from the beginning. A time the media can't have is put back
-- **Length** - How long the media plays on screen. **Reset** plays the whole file again
-- **Frame Rate** - Until a video has been played in this view for a moment, M³ assumes it has 24 frames per second. Play it briefly, and the frame buttons step exactly one of its own frames at a time
+- **Časovni trak** – Povleci ga, da najdeš določen trenutek
+- **Prejšnja/naslednja sličica** – S puščičnima gumboma ali tipkama **←** in **→** se premikaj za eno sličico nazaj ali naprej (drži **Shift**, da se premakneš za eno sekundo). Pri zvočnih datotekah se namesto tega premikaš po malem
+- **Zeleni trak** – Del, ki se predvaja na zaslonu. Povleci njegovi ročici, da premakneš začetek ali konec, posnetek pa pokaže, kje sta. Ročica, ki je v fokusu, se s **←** in **→** premakne za eno sličico (s **Shift** za eno sekundo)
+- **Začetek tukaj / Konec tukaj** – Trenutni položaj postane mesto, kjer se predvajanje na zaslonu začne ali konča
+- **Polji Začetek in Konec** – Vnesi natančen čas, na primer `1:05.5` (ali `65.5` sekunde), nato pritisni **Enter**. Če je začetek za koncem, se predvaja do konca datoteke, če je konec pred začetkom, pa od začetka. Čas, ki ga posnetek ne more imeti, se vrne na prejšnjo vrednost
+- **Trajanje** – Kako dolgo se posnetek predvaja na zaslonu. **Ponastavi** znova predvaja celotno datoteko
+- **Hitrost sličic** – Dokler se videoposnetek v tem pogledu ne predvaja vsaj nekaj trenutkov, M³ privzame, da ima 24 sličic na sekundo. Če ga na kratko predvajaš, se gumba za sličice premikata natanko za eno njegovo sličico
 
-Changes apply as you make them, and the duration on the thumbnail follows. **Undo changes** puts back the start, end, zoom and pan the item had when the view opened. If a file is missing, its start and end can still be set, by typing them or with the green bar.
+Spremembe veljajo takoj, trajanje na sličici pa se sproti posodablja. **Razveljavi spremembe** vrne začetek, konec, povečavo in premik pogleda, ki jih je imel element ob odprtju pogleda. Če datoteka manjka, lahko njen začetek in konec še vedno nastaviš, tako da ju vneseš ali uporabiš zeleni trak.
 
-For images, zoom with the mouse wheel, a touchpad pinch or the zoom buttons, and drag the image to move it. The image's thumbnail follows, and so does the media display once the image is shown. With the settings to move zoomed-in images in a straight line turned on (see [Zoom and Pan](#zoom-pan)), the arrows show at the top right of the zoomed-in image here too, and holding Shift while dragging keeps it moving sideways or up and down.
+Sliko povečaj s koleščkom miške, s kretnjo na sledilni ploščici ali z gumboma za povečavo, za premik pa jo povleci. Sličica slike se sproti posodablja, ko je slika prikazana, pa tudi multimedijski zaslon. Če so vklopljene nastavitve za premikanje povečanih slik v ravni črti (glej [Povečevanje in premikanje](#zoom-pan)), se puščice tudi tukaj prikažejo v zgornjem desnem kotu povečane slike, če pa med vlečenjem držiš Shift, se slika premika samo vodoravno ali navpično.
 
-**Show on screen** closes the view and shows the item, just as its play button does. It isn't available while a video or audio file is playing: stop it first. The item that is currently on screen can't be prepared, since its changes would show right away.
+**Prikaži na zaslonu** zapre pogled in prikaže element, tako kot njegov gumb za predvajanje. Ta gumb ni na voljo, medtem ko se predvaja videoposnetek ali zvočna datoteka: najprej ga ustavi. Elementa, ki je trenutno na zaslonu, ni mogoče pripraviti, ker bi bile njegove spremembe takoj vidne.
 
 #### Bližnjice na tipkovnici {#user-guide-keyboard-shortcuts}
 
