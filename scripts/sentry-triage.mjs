@@ -89,7 +89,9 @@ const getToken = async () => {
   const token = line
     ?.slice('SENTRY_AUTH_TOKEN='.length)
     .trim()
-    .replace(/^["']+|["']+$/g, '');
+    // A token has no quotes of its own, so any found here are the wrapper's.
+    .replaceAll('"', '')
+    .replaceAll("'", '');
   if (!token) throw new Error('SENTRY_AUTH_TOKEN is missing from .env.sentry');
   return token;
 };
@@ -204,7 +206,7 @@ const list = async ({ flags }) => {
       .slice(0, 16)
       .replace('T', ' ');
     console.log(
-      `${pad(issue.shortId, 14)}${pad(issue.count, 8)}${pad(issue.userCount ?? 0, 7)}${pad(lastSeen, 18)}${onOneLine(issue.title)}`,
+      `${pad(onOneLine(issue.shortId), 14)}${pad(onOneLine(issue.count), 8)}${pad(Number(issue.userCount ?? 0), 7)}${pad(lastSeen, 18)}${onOneLine(issue.title)}`,
     );
   }
   console.log(
@@ -279,7 +281,7 @@ const comment = async ({ flags, positional }) => {
     method: 'POST',
   });
   console.log(
-    `Commented on ${onOneLine(issue)} (comment ${posted?.id ?? '?'}).`,
+    `Commented on issue ${Number(id)} (comment ${Number(posted?.id) || '?'}).`,
   );
 };
 
