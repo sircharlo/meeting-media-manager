@@ -856,7 +856,7 @@ Sobald ein Bild hineingezoomt ist, verschieben Sie den Bildausschnitt durch Zieh
 
 <!-- **Setting**: `showImagePanButtons` -->
 
-Zeigt oben rechts auf dem Vorschaubild eines hineingezoomten Bildes Pfeilschaltflächen an, solange Sie mit der Maus darauf zeigen, um den Bildausschnitt geradlinig zu verschieben: nach oben, unten, links oder rechts. Klicken Sie auf einen Pfeil, um ein kleines Stück zu verschieben, oder halten Sie ihn gedrückt, um fortlaufend zu verschieben. Das Ziehen des Vorschaubilds funktioniert weiterhin. The arrows also show over a zoomed-in image in the [Prepare view](/user-guide#prepare-media).
+Zeigt oben rechts auf dem Vorschaubild eines hineingezoomten Bildes Pfeilschaltflächen an, solange Sie mit der Maus darauf zeigen, um den Bildausschnitt geradlinig zu verschieben: nach oben, unten, links oder rechts. Klicken Sie auf einen Pfeil, um ein kleines Stück zu verschieben, oder halten Sie ihn gedrückt, um fortlaufend zu verschieben. Das Ziehen des Vorschaubilds funktioniert weiterhin. Die Pfeile erscheinen auch über einem hineingezoomten Bild in der [Vorbereitungsansicht](/user-guide#prepare-media).
 
 **Standard**: `false`
 
@@ -864,7 +864,7 @@ Zeigt oben rechts auf dem Vorschaubild eines hineingezoomten Bildes Pfeilschaltf
 
 <!-- **Setting**: `enableImagePanAxisLock` -->
 
-Halten Sie beim Ziehen des Vorschaubilds eines hineingezoomten Bildes Umschalt gedrückt, um das Bild nur seitlich oder nur nach oben und unten zu verschieben, je nachdem, in welche Richtung Sie es seit Beginn des Ziehens am meisten gezogen haben. Lassen Sie Umschalt los, um das Bild wieder frei zu verschieben. Umschalt + Klick wählt weiterhin einen Bereich von Medienelementen aus, und Umschalt + Mausrad zoomt weiterhin. This works the same way when you drag an image in the [Prepare view](/user-guide#prepare-media).
+Halten Sie beim Ziehen des Vorschaubilds eines hineingezoomten Bildes Umschalt gedrückt, um das Bild nur seitlich oder nur nach oben und unten zu verschieben, je nachdem, in welche Richtung Sie es seit Beginn des Ziehens am meisten gezogen haben. Lassen Sie Umschalt los, um das Bild wieder frei zu verschieben. Umschalt + Klick wählt weiterhin einen Bereich von Medienelementen aus, und Umschalt + Mausrad zoomt weiterhin. Das funktioniert genauso, wenn Sie ein Bild in der [Vorbereitungsansicht](/user-guide#prepare-media) ziehen.
 
 **Standard**: `false`
 
