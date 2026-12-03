@@ -4,6 +4,14 @@
 
 A verziók közötti változások teljes listáját megtalálja a GitHubon található CHANGELOG.md fájlban.
 
+## KÖVETKEZŐ VERZIÓ
+
+### ✨ Új funkciók
+
+- ✨ **Médiajegyzetek**: Egy új beállítással (**Jegyzetek a médiaelemekhez**) bármelyik médiaelemhez rövid jegyzetet adhat annak menüjéből, például azt a szót vagy kifejezést, amellyel az előadó a nyilvános előadás alatt jelzi, hogy meg kell jeleníteni egy képet vagy videót. A jegyzet kisebb, dőlt betűkkel jelenik meg az elem neve alatt; ha fölé viszi az egeret, a teljes jegyzet látható, és a médialista keresése is megtalálja. Csak Ön látja, az M³-ban: soha nem jelenik meg a médiamegjelenítésen vagy a távoli nézetben, soha nem kerül bele az exportált fájlok nevébe, és soha nem szerepel a hibajelentésekben, az elem pedig megtartja a saját nevét. A jegyzetek az elemükkel maradnak, ha azokat áthelyezik, rendezik vagy újra letöltik, a beállítás kikapcsolása pedig csak elrejti őket. Alapértelmezés szerint ki van kapcsolva; a Beállításokban, a Felület és billentyűparancsok alatt található.
+- ✨ **Zoom/Pan**: Two new settings help move a zoomed-in image exactly sideways or up and down, which is easy to miss when dragging its thumbnail, especially once it's zoomed in a lot. **Show arrows on zoomed-in images** brings back the arrows at the top of a zoomed-in image's thumbnail, alongside dragging: click one to move a little, or hold it down to keep moving, with the mouse or a finger. With **Hold Shift to move zoomed-in images in a straight line**, holding Shift while dragging the thumbnail moves the image only the way you're dragging it the most. Shift + click still selects a range of media items, and Shift + mouse wheel still zooms. Both are off by default, under Interface & Shortcuts in Settings.
+- ✨ **Undo in the Media List**: A new setting, **Undo changes to the media list**, makes hiding, deleting and moving media items easy to take back, for example after a wrong click during a meeting. After each of these changes, M³ shows an **Undo** button for a few seconds, and Ctrl+Z (Cmd+Z on a Mac) undoes the recent changes one at a time, up to the last 20, until another day or profile is shown. Moving includes a new order, by dragging or with **Move up**/**Move down**, **Move to section** and **Reset order**. In text fields, Ctrl+Z still undoes typing. Alapértelmezés szerint ki van kapcsolva; a Beállításokban, a Felület és billentyűparancsok alatt található.
+
 ## v26.12.0
 
 ### ✨ Új funkciók

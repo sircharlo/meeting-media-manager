@@ -44,7 +44,7 @@ A diagnosztikai adatai elküldése előtt az M³ eltávolítja belőlük mindazt
 - a gyülekezet neve, a Zoom-értekezletazonosítója és a Zoom-résztvevők nevei;
 - a beállítások PIN-kódja és az OBS Studio jelszava;
 - a számítógépén lévő mappák és fájlok neve: egy mappából csak a meghajtó vagy a legfelső szintű mappa, egy fájlból pedig csak a típusa marad meg;
-- the notes you add to media items;
+- a médiaelemekhez hozzáadott jegyzetei;
 - a „Weboldal címe” beállításban megadott cím, ha az nem az alapértelmezett;
 - a felhasználóneve a jelentésekben szereplő mappaútvonalakban.
 

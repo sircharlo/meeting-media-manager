@@ -52,12 +52,13 @@ Awtomatikong inaayos ng M³ ang media ayon sa klase ng pulong at seksiyon:
 - **Mga seksiyon ng pulong** - Nakagrupo ang media ayon sa mga bahagi ng pulong (Pahayag Pangmadla, Kayamanan Mula sa Salita ng Diyos, atbp.)
 - **Mga custom na seksiyon** - Puwede kang gumawa ng mga custom na seksiyon para sa karagdagang media kung walang nakaiskedyul na pulong sa araw na iyon
 - **Manu-manong pag-aayos** - I-drag ang mga media item sa pagkakasunod-sunod na kailangan mo, o i-reset ang pagkakasunod-sunod kapag kailangan
+- **Undo** - Turn on **Undo changes to the media list** in the settings to undo hiding, deleting or moving media, with the **Undo** button M³ shows for a few seconds or with Ctrl+Z (Cmd+Z on a Mac)
 - **Paulit-ulit na playback** - I-loop ang isang media item o ulitin ang lahat ng item sa isang seksiyon hanggang sa manu-manong ihinto ang playback
-- **Notes for the Operator** - With **Notes on media items** turned on in Settings, add a short note to a media item from its menu, such as the word the speaker will say when it's time to show it. The note shows under the item's name, in M³ only: the audience never sees it
+- **Mga note para sa operator** - Kapag naka-on ang **Mga note sa mga media item** sa Mga Setting, magdagdag ng maikling note sa isang media item mula sa menu nito, gaya ng salitang sasabihin ng tagapagsalita kapag oras nang ipakita ito. Lumalabas ang note sa ilalim ng pangalan ng item, sa M³ lang: hindi ito kailanman makikita ng mga tagapakinig
 
 ### Nakatago at Nawawalang Media {#hidden-and-missing-media}
 
-Puwedeng itago ang media sa listahan ng media ng pulong nang hindi dine-delete ang mga file na awtomatikong na-download. Kung naitago ang media nang hindi sinasadya, gamitin ang **Ipakita ang nakatagong media** para sa napiling araw.
+Puwedeng itago ang media sa listahan ng media ng pulong nang hindi dine-delete ang mga file na awtomatikong na-download. If media is hidden by mistake, use **Show hidden media** for the selected day, or undo it right away if **Undo changes to the media list** is turned on.
 
 Kung sinasabi ng M³ na may nawawalang media, suriin muna kung inaasahang magiging available ang item habang papalapit ang petsa ng pulong. Puwede mo ring manu-manong idagdag ang nawawalang item gamit ang menu na **Magdagdag ng media** o sa pag-drag nito sa listahan ng media.
 
@@ -84,7 +85,7 @@ May kumpletong mga kontrol ang media player:
 
 <!-- - **Fullscreen** - Toggle fullscreen mode -->
 
-- **Zoom/pan** - Pindutin nang matagal ang Ctrl o Shift at gamitin ang mouse wheel, o mag-pinch sa touchpad, para mag-zoom, at saka mag-drag para mag-pan (para sa mga larawan)
+- **Zoom/Pan** - Hold Ctrl or Shift and use the mouse wheel, or pinch on a touchpad, to zoom, then drag to pan (for images; see [Zoom and Pan](#zoom-pan) for moving in a straight line)
 - **Live preview** - Kapag naka-enable, makikita sa pangunahing window ng app ang preview ng media window ng mga tagapakinig
 - **Bilis ng playback** - Kapag naka-enable sa mga setting, i-adjust ang bilis ng audio at video mula sa context menu ng media item
 
@@ -107,6 +108,9 @@ Para sa mga larawan at video:
 
 - **I-zoom in/out** - Pindutin nang matagal ang Ctrl o Shift at gamitin ang mouse wheel, mag-pinch sa touchpad, o gamitin ang mga kontrol sa zoom sa thumbnail
 - **Pan** - Kapag naka-zoom in na, i-click at i-drag ang thumbnail para igalaw ang larawan (i-drag ang ibang bahagi ng row para baguhin ang puwesto ng item)
+- **Move in a Straight Line** - To move a zoomed-in image exactly sideways or up and down, turn on one or both of these settings, under Interface & Shortcuts:
+  - [**Hold Shift to move zoomed-in images in a straight line**](/settings-guide#enable-image-pan-axis-lock): hold Shift while you drag the thumbnail, and the image only moves the way you're dragging it the most
+  - [**Show arrows on zoomed-in images**](/settings-guide#show-image-pan-buttons): arrows show at the top right of the thumbnail when you point at it. Click one to move a little in that direction, or hold it down to keep moving
 - **I-reset ang zoom** - I-click para bumalik sa orihinal na zoom
 
 #### Mga Keyboard Shortcut {#user-guide-keyboard-shortcuts}

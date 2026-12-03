@@ -52,12 +52,13 @@ Az M³ automatikusan rendezi a médiát az összejövetel típusa és részei sz
 - **Összejöveteli szakaszok** - A média az összejövetel programrészei szerint van csoportosítva (Nyilvános előadás, Gyöngyszemek Isten Szavából stb.)
 - **Egyéni szakaszok** – Ha az adott napon nincs tervezett összejövetel, egyéni szakaszokat hozhat létre további médiaelemek számára
 - **Kézi sorrend** - Húzza a médiaelemeket a kívánt sorrendbe, vagy szükség esetén állítsa vissza az eredeti sorrendet
+- **Undo** - Turn on **Undo changes to the media list** in the settings to undo hiding, deleting or moving media, with the **Undo** button M³ shows for a few seconds or with Ctrl+Z (Cmd+Z on a Mac)
 - **Ismételt lejátszás** - Ismételtessen egyetlen médiaelemet vagy egy szakasz összes elemét, amíg kézzel le nem állítja a lejátszást
-- **Notes for the Operator** - With **Notes on media items** turned on in Settings, add a short note to a media item from its menu, such as the word the speaker will say when it's time to show it. The note shows under the item's name, in M³ only: the audience never sees it
+- **Jegyzetek a médiakezelő számára** - Ha a beállításokban be van kapcsolva a **Jegyzetek a médiaelemekhez** beállítás, egy médiaelem menüjéből rövid jegyzetet adhat hozzá, például azt a szót, amelyet az előadó akkor mond ki, amikor meg kell jeleníteni az elemet. A jegyzet az elem neve alatt jelenik meg, csak az M³-ban: a hallgatóság soha nem látja
 
 ### Rejtett és hiányzó média {#hidden-and-missing-media}
 
-A média elrejthető az összejövetel médialistájáról anélkül, hogy az automatikusan letöltött fájlok törlődnének. Ha véletlenül rejtett el valamit, használja a kiválasztott napnál a **Rejtett média megjelenítése** lehetőséget.
+A média elrejthető az összejövetel médialistájáról anélkül, hogy az automatikusan letöltött fájlok törlődnének. If media is hidden by mistake, use **Show hidden media** for the selected day, or undo it right away if **Undo changes to the media list** is turned on.
 
 Ha az M³ hiányzó médiát jelez, először ellenőrizze, hogy az elem várhatóan elérhetővé válik-e az összejövetel időpontjának közeledtével. A hiányzó elemet kézzel is hozzáadhatja a **Média hozzáadása** menüvel, vagy úgy, hogy behúzza a médialistába.
 
@@ -84,7 +85,7 @@ A médialejátszó többféle vezérlést biztosít:
 
 <!-- - **Fullscreen** - Toggle fullscreen mode -->
 
-- **Nagyítás/mozgatás** - Nagyításhoz tartsa lenyomva a Ctrl vagy a Shift billentyűt, és görgessen az egérrel, vagy használjon csippentő mozdulatot az érintőpadon, majd húzással mozgassa a képet (képeknél)
+- **Zoom/Pan** - Hold Ctrl or Shift and use the mouse wheel, or pinch on a touchpad, to zoom, then drag to pan (for images; see [Zoom and Pan](#zoom-pan) for moving in a straight line)
 - **Élő előnézet** - Ha engedélyezve van, a főablakban megjelenik a hallgatóság felé mutatott médiaablak előnézete
 - **Lejátszási sebesség** - Ha a beállításokban engedélyezve van, a médiaelem helyi menüjéből módosíthatja a hang- és videofájlok lejátszási sebességét
 
@@ -107,6 +108,9 @@ Képek és videók esetén:
 
 - **Nagyítás/kicsinyítés** - Tartsa lenyomva a Ctrl vagy a Shift billentyűt, és görgessen az egérrel, használjon csippentő mozdulatot az érintőpadon, vagy használja a miniatűrön lévő nagyítási vezérlőket
 - **Mozgatás** - Nagyítás után kattintson a miniatűrre, és húzással mozgassa a képet (az elem átrendezéséhez a sor többi részét húzza)
+- **Move in a Straight Line** - To move a zoomed-in image exactly sideways or up and down, turn on one or both of these settings, under Interface & Shortcuts:
+  - [**Hold Shift to move zoomed-in images in a straight line**](/settings-guide#enable-image-pan-axis-lock): hold Shift while you drag the thumbnail, and the image only moves the way you're dragging it the most
+  - [**Show arrows on zoomed-in images**](/settings-guide#show-image-pan-buttons): arrows show at the top right of the thumbnail when you point at it. Click one to move a little in that direction, or hold it down to keep moving
 - **Nagyítás visszaállítása** - Kattintással visszatérhet az eredeti nagyításhoz
 
 #### Billentyűparancsok {#user-guide-keyboard-shortcuts}

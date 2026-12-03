@@ -52,12 +52,13 @@ M³ organizza automaticamente i media per tipo di adunanza e sezione:
 - **Sezioni dell'adunanza** - I media sono raggruppati per parti dell'adunanza (Discorso pubblico, Tesori della Parola di Dio, ecc.)
 - **Sezioni personalizzate** - Se in un determinato giorno non è prevista alcuna adunanza, puoi creare sezioni personalizzate per media aggiuntivi
 - **Ordinamento manuale** - Trascina gli elementi multimediali nell'ordine che ti serve, oppure reimposta l'ordine quando necessario
+- **Undo** - Turn on **Undo changes to the media list** in the settings to undo hiding, deleting or moving media, with the **Undo** button M³ shows for a few seconds or with Ctrl+Z (Cmd+Z on a Mac)
 - **Riproduzione ripetuta** - Metti in loop un singolo elemento multimediale o ripeti ogni elemento di una sezione finché la riproduzione non viene interrotta manualmente
-- **Notes for the Operator** - With **Notes on media items** turned on in Settings, add a short note to a media item from its menu, such as the word the speaker will say when it's time to show it. The note shows under the item's name, in M³ only: the audience never sees it
+- **Note per l'operatore** - Con l'opzione **Note sugli elementi multimediali** attivata nelle Impostazioni, aggiungi una breve nota a un elemento multimediale dal suo menu, come la parola che l'oratore dirà quando è il momento di mostrarlo. La nota compare sotto il nome dell'elemento, solo in M³: l'uditorio non la vede mai
 
 ### Media nascosti e mancanti {#hidden-and-missing-media}
 
-I media possono essere nascosti dall'elenco dell'adunanza senza eliminare i file scaricati automaticamente. Se un media viene nascosto per errore, usa **Mostra media nascosti** per il giorno selezionato.
+I media possono essere nascosti dall'elenco dell'adunanza senza eliminare i file scaricati automaticamente. If media is hidden by mistake, use **Show hidden media** for the selected day, or undo it right away if **Undo changes to the media list** is turned on.
 
 Se M³ segnala media mancanti, controlla prima se è previsto che l'elemento diventi disponibile più vicino alla data dell'adunanza. Puoi anche aggiungere manualmente l'elemento mancante con il menu **Aggiungi media** o trascinandolo nell'elenco dei media.
 
@@ -84,7 +85,7 @@ Il lettore multimediale offre comandi completi:
 
 <!-- - **Fullscreen** - Toggle fullscreen mode -->
 
-- **Zoom/Pan** - Tenere premuto Ctrl o Maiusc e utilizzare la rotellina del mouse, o pizzicare su un touchpad, per ingrandire, quindi trascinare sul pannello (per le immagini)
+- **Zoom/Pan** - Hold Ctrl or Shift and use the mouse wheel, or pinch on a touchpad, to zoom, then drag to pan (for images; see [Zoom and Pan](#zoom-pan) for moving in a straight line)
 - **Anteprima dal vivo** - Quando abilitata, mostra un'anteprima della finestra multimediale destinata al pubblico nell'app principale
 - **Velocità di riproduzione** - Quando abilitata nelle impostazioni, regola la velocità di audio e video dal menu contestuale dell'elemento multimediale
 
@@ -107,6 +108,9 @@ Per immagini e video:
 
 - **Zoom In/Out** - Tenere premuto Ctrl o Maiusc e utilizzare la rotellina del mouse, pizzicare su un touchpad, o utilizzare i controlli di zoom sulla miniatura
 - **Pan** - Una volta ingrandito, clicca e trascina la miniatura per spostare l'immagine (trascina il resto della riga per riordinare l'elemento)
+- **Move in a Straight Line** - To move a zoomed-in image exactly sideways or up and down, turn on one or both of these settings, under Interface & Shortcuts:
+  - [**Hold Shift to move zoomed-in images in a straight line**](/settings-guide#enable-image-pan-axis-lock): hold Shift while you drag the thumbnail, and the image only moves the way you're dragging it the most
+  - [**Show arrows on zoomed-in images**](/settings-guide#show-image-pan-buttons): arrows show at the top right of the thumbnail when you point at it. Click one to move a little in that direction, or hold it down to keep moving
 - **Ripristina zoom** - Fai clic per tornare allo zoom originale
 
 #### Scorciatoie da tastiera {#user-guide-keyboard-shortcuts}

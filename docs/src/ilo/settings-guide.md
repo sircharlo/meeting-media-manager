@@ -838,13 +838,47 @@ Ipakita ti bassit a handle iti tunggal media a mausar iti panangi-drag tapno mab
 
 **Default**: `true`
 
-### Media Notes {#media-notes}
+### Dagiti Nota ti Media {#media-notes}
 
-#### Notes on Media Items {#enable-media-item-notes}
+#### Dagiti Nota kadagiti Media {#enable-media-item-notes}
 
 <!-- **Setting**: `enableMediaItemNotes` -->
 
-Add a short note to any media item, with **Add a note** in its menu: for example, the word or phrase the speaker will use as the cue to show a picture or a video during the public talk. The note shows under the item's name, in M³ only. It's never shown on the media display or the remote view, never used for the names of exported files, and never included in error reports. The item's own name stays the same. Turning this setting off hides the notes without deleting them.
+Inayon ti ababa a nota iti aniaman a media, babaen ti **Inayon ti nota** iti menu-na: kas pagarigan, ti sao wenno pagsasao nga usaren ti ispiker kas pagilasinan tapno ipakita ti ladawan wenno video bayat ti palawag publiko. Agparang ti nota iti baba ti nagan ti media, iti M³ laeng. Saan a pulos a maipakita dayta iti iskrin ti media wenno iti remote view, saan a pulos a mausar kadagiti nagan dagiti nai-export a file, ken saan a pulos a mairaman kadagiti report ti error. Saan a mabaliwan ti bukod a nagan ti media. No i-off-mo daytoy a setting, mailemmeng dagiti nota ngem saan a mai-delete dagitoy.
+
+**Default**: `false`
+
+### Zoomed-In Images {#image-zoom-pan}
+
+Once an image is zoomed in, dragging its thumbnail moves the image around. These settings help move it exactly sideways or up and down, which is easy to miss by dragging, especially when it's zoomed in a lot. See [Zoom and Pan](/user-guide#zoom-pan).
+
+#### Show Arrows on Zoomed-In Images {#show-image-pan-buttons}
+
+<!-- **Setting**: `showImagePanButtons` -->
+
+Show arrow buttons at the top right of a zoomed-in image's thumbnail, while you point at it, to move around in the image in a straight line: up, down, left or right. Click an arrow to move a little, or hold it down to keep moving. Dragging the thumbnail still works too.
+
+**Default**: `false`
+
+#### Hold Shift to Move Zoomed-In Images in a Straight Line {#enable-image-pan-axis-lock}
+
+<!-- **Setting**: `enableImagePanAxisLock` -->
+
+While you drag the thumbnail of a zoomed-in image, hold Shift to move the image only sideways or only up and down, whichever way you're dragging it the most since you started dragging. Let go of Shift to move it freely again. Shift + click still selects a range of media items, and Shift + mouse wheel still zooms.
+
+**Default**: `false`
+
+### Undo {#undo}
+
+#### Undo Changes to the Media List {#enable-media-list-undo}
+
+<!-- **Setting**: `enableMediaListUndo` -->
+
+After you hide, delete or move media items, M³ shows a notification with an **Undo** button for a few seconds. Moving includes dragging items into a new order or to another section, **Move to section**, **Move up**/**Move down**, and **Reset order**.
+
+You can also press Ctrl+Z (Cmd+Z on a Mac) in the media list to undo your recent changes one at a time, up to the last 20. Changes can be undone until you go to another day or switch profiles. In a text field, Ctrl+Z still undoes your typing, as usual. If you assigned Ctrl+Z to one of M³'s [keyboard shortcuts](#settings-guide-keyboard-shortcuts), that shortcut comes first: use the **Undo** button instead.
+
+If the media list changed in the meantime, for example because a meeting's media was updated and an item it would bring back is gone, M³ says that the change can't be undone anymore and leaves the list as it is.
 
 **Default**: `false`
 

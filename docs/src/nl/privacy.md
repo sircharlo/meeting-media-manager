@@ -44,7 +44,7 @@ Voordat M³ zijn diagnostische gegevens verstuurt, verwijdert het daaruit wat jo
 - de naam en de Zoom-vergadering-ID van de gemeente, en de namen van Zoom-deelnemers;
 - de pincode van de instellingen en het wachtwoord voor OBS Studio;
 - de namen van de mappen en bestanden op je computer: alleen het station of de bovenste map van een map, en het type van een bestand, blijven over;
-- the notes you add to media items;
+- de notities die je aan media-items toevoegt;
 - het adres in de instelling "Website domein", als het niet het standaardadres is;
 - je gebruikersnaam, in de mappaden van zijn rapporten.
 

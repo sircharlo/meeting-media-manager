@@ -52,12 +52,13 @@ M³ organisiert Medien automatisch nach Zusammenkunftstyp und Abschnitt:
 - **Zusammenkunftsabschnitte** - Medien werden nach Zusammenkunftsteilen gruppiert (Öffentlicher Vortrag, Schätze aus Gottes Wort usw.)
 - **Benutzerdefinierte Abschnitte** - Sie können benutzerdefinierte Abschnitte für zusätzliche Medien erstellen, wenn an diesem bestimmten Tag keine Zusammenkunft geplant ist
 - **Manuelle Sortierung** - Ziehen Sie Medienelemente in die gewünschte Reihenfolge oder setzen Sie die Reihenfolge bei Bedarf zurück
+- **Undo** - Turn on **Undo changes to the media list** in the settings to undo hiding, deleting or moving media, with the **Undo** button M³ shows for a few seconds or with Ctrl+Z (Cmd+Z on a Mac)
 - **Wiederholte Wiedergabe** - Spielen Sie ein einzelnes Medienelement in einer Schleife ab oder wiederholen Sie alle Elemente eines Abschnitts, bis die Wiedergabe manuell gestoppt wird
-- **Notes for the Operator** - With **Notes on media items** turned on in Settings, add a short note to a media item from its menu, such as the word the speaker will say when it's time to show it. The note shows under the item's name, in M³ only: the audience never sees it
+- **Notizen für den Bediener** - Wenn **Notizen zu Medienelementen** in den Einstellungen aktiviert ist, können Sie einem Medienelement über sein Menü eine kurze Notiz hinzufügen, etwa das Wort, das der Redner sagt, wenn das Element gezeigt werden soll. Die Notiz erscheint unter dem Namen des Elements, nur in M³: Die Zuhörer sehen sie nie
 
 ### Verborgene und fehlende Medien {#hidden-and-missing-media}
 
-Medien können aus der Medienliste der Zusammenkunft ausgeblendet werden, ohne dass die automatisch heruntergeladenen Dateien gelöscht werden. Wenn Medien versehentlich ausgeblendet wurden, verwenden Sie **Verborgene Medien anzeigen** für den ausgewählten Tag.
+Medien können aus der Medienliste der Zusammenkunft ausgeblendet werden, ohne dass die automatisch heruntergeladenen Dateien gelöscht werden. If media is hidden by mistake, use **Show hidden media** for the selected day, or undo it right away if **Undo changes to the media list** is turned on.
 
 Wenn M³ fehlende Medien meldet, prüfen Sie zuerst, ob das Element voraussichtlich erst näher am Datum der Zusammenkunft verfügbar sein wird. Sie können das fehlende Element auch manuell über das Menü **Medien hinzufügen** ergänzen oder es in die Medienliste ziehen.
 
@@ -84,7 +85,7 @@ Der Medienplayer bietet umfassende Steuerelemente:
 
 <!-- - **Fullscreen** - Toggle fullscreen mode -->
 
-- **Zoomen/Verschieben** - Halten Sie Strg oder Umschalt gedrückt und verwenden Sie das Mausrad oder die Zoom-Geste auf einem Touchpad, um zu zoomen, und ziehen Sie dann, um den Ausschnitt zu verschieben (bei Bildern)
+- **Zoom/Pan** - Hold Ctrl or Shift and use the mouse wheel, or pinch on a touchpad, to zoom, then drag to pan (for images; see [Zoom and Pan](#zoom-pan) for moving in a straight line)
 - **Live-Vorschau** - Wenn aktiviert, wird in der Hauptanwendung eine Vorschau des Medienfensters für das Publikum angezeigt
 - **Wiedergabegeschwindigkeit** - Wenn diese Funktion in den Einstellungen aktiviert ist, können Sie die Geschwindigkeit von Audio und Video über das Kontextmenü des Medienelements anpassen
 
@@ -107,6 +108,9 @@ Für Bilder und Videos:
 
 - **Hinein-/Herauszoomen** - Halten Sie Strg oder Umschalt gedrückt und verwenden Sie das Mausrad, nutzen Sie die Zoom-Geste auf einem Touchpad oder verwenden Sie die Zoom-Steuerelemente auf dem Vorschaubild
 - **Verschieben** - Klicken und ziehen Sie nach dem Hineinzoomen das Vorschaubild, um den Bildausschnitt zu verschieben (ziehen Sie den Rest der Zeile, um die Reihenfolge des Elements zu ändern)
+- **Move in a Straight Line** - To move a zoomed-in image exactly sideways or up and down, turn on one or both of these settings, under Interface & Shortcuts:
+  - [**Hold Shift to move zoomed-in images in a straight line**](/settings-guide#enable-image-pan-axis-lock): hold Shift while you drag the thumbnail, and the image only moves the way you're dragging it the most
+  - [**Show arrows on zoomed-in images**](/settings-guide#show-image-pan-buttons): arrows show at the top right of the thumbnail when you point at it. Click one to move a little in that direction, or hold it down to keep moving
 - **Zoom zurücksetzen** - Klicken Sie, um zur ursprünglichen Zoomstufe zurückzukehren
 
 #### Tastenkürzel {#user-guide-keyboard-shortcuts}

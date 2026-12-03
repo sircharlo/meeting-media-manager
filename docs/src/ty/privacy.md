@@ -44,7 +44,7 @@ Hou M³ e hāpono ai i tāna mau ha’amāramaramara’a hi’opo’ara’a, e t
 - te i’oa o te amuira’a, tōna numera o te putuputura’a Zoom, ’e te mau i’oa o te mau ta’ata i roto i te putuputura’a Zoom;
 - te PIN o te mau fa’anahora’a ’e te parau huna nō OBS Studio;
 - te mau i’oa o te mau fā’ari parau ’e o te mau dosie i ni’a i tō ’oe roro uira: e toe noa te matini ta’i’i ’aore rā te fā’ari parau i ni’a roa o te hō’ē fā’ari parau, ’e te huru o te hō’ē dosie;
-- the notes you add to media items;
+- te mau nota tā ’oe e pāpa’i nō te mau media;
 - te vāhi noho i roto i te fa’anahora’a "Vāhi noho tahua natirara", ’ia ’ere te reira i te vāhi noho tumu;
 - tō ’oe i’oa ta’ata fa’a’ohipa, i roto i te mau ’ē’a fā’ari parau o tāna mau parau.
 

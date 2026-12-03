@@ -44,7 +44,7 @@ Avant d'envoyer ses données de diagnostic, M³ en retire ce qui pourrait vous i
 - le nom de l'assemblée, son identifiant de réunion Zoom, et les noms des participants Zoom ;
 - le code PIN des paramètres et le mot de passe d'OBS Studio ;
 - les noms des dossiers et des fichiers de votre ordinateur : seuls subsistent le lecteur ou le dossier de premier niveau d'un dossier, et le type d'un fichier ;
-- the notes you add to media items;
+- les notes que vous ajoutez aux éléments multimédias ;
 - l'adresse indiquée dans le paramètre « Adresse du site web », lorsqu'il ne s'agit pas de l'adresse par défaut ;
 - votre nom d'utilisateur, dans les chemins de dossiers de ses rapports.
 

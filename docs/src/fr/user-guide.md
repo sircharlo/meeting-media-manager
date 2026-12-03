@@ -52,12 +52,13 @@ M³ organise automatiquement les médias par type de réunion et section :
 - **Sections de réunion** - Les médias sont regroupés par parties de réunion (Discours public, Joyaux de la Parole de Dieu, etc.)
 - **Sections personnalisées** - Vous pouvez créer des sections personnalisées pour des médias supplémentaires si aucune réunion n'est programmée ce jour-là
 - **Tri manuel** - Faites glisser les éléments multimédias pour les classer dans l'ordre souhaité, et réinitialisez l'ordre si nécessaire
+- **Undo** - Turn on **Undo changes to the media list** in the settings to undo hiding, deleting or moving media, with the **Undo** button M³ shows for a few seconds or with Ctrl+Z (Cmd+Z on a Mac)
 - **Lecture en boucle** - Lire un élément multimédia en boucle ou répéter tous les éléments d'une section jusqu'à ce que la lecture soit arrêtée manuellement
-- **Notes for the Operator** - With **Notes on media items** turned on in Settings, add a short note to a media item from its menu, such as the word the speaker will say when it's time to show it. The note shows under the item's name, in M³ only: the audience never sees it
+- **Notes pour l'opérateur** - Lorsque l'option **Notes sur les éléments multimédias** est activée dans les Paramètres, ajoutez une courte note à un élément multimédia depuis son menu, comme le mot que l'orateur dira quand il faudra l'afficher. La note s'affiche sous le nom de l'élément, uniquement dans M³ : l'auditoire ne la voit jamais
 
 ### Médias cachés et manquants {#hidden-and-missing-media}
 
-Il est possible de masquer les fichiers multimédias dans la liste sans supprimer les fichiers téléchargés automatiquement. Si des fichiers multimédias ont été masqués par erreur, utilisez l'option **Afficher les médias masqués** pour le jour sélectionné.
+Il est possible de masquer les fichiers multimédias dans la liste sans supprimer les fichiers téléchargés automatiquement. If media is hidden by mistake, use **Show hidden media** for the selected day, or undo it right away if **Undo changes to the media list** is turned on.
 
 Si M³ signale des médias manquants, vérifiez d'abord si le contenu devrait devenir disponible à l'approche de la date de la réunion. Vous pouvez également ajouter manuellement l'élément manquant via le menu **Ajouter des médias** ou en le faisant glisser dans la liste des médias.
 
@@ -84,7 +85,7 @@ Le lecteur multimédia fournit des contrôles complets :
 
 <!-- - **Fullscreen** - Toggle fullscreen mode -->
 
-- **Zoom/panoramique** - Maintenez la touche Ctrl ou Maj enfoncée et utilisez la molette de la souris, ou pincez avec deux doigts sur le pavé tactile, pour zoomer, puis faites glisser pour faire un panoramique (pour les images)
+- **Zoom/Pan** - Hold Ctrl or Shift and use the mouse wheel, or pinch on a touchpad, to zoom, then drag to pan (for images; see [Zoom and Pan](#zoom-pan) for moving in a straight line)
 - **Aperçu en direct** - Lorsque cette option est activée, affiche, dans la fenêtre principale, un aperçu de la fenêtre multimédia que voit l'auditoire
 - **Vitesse de lecture** - Lorsque cette option est activée dans les paramètres, vous pouvez régler la vitesse de lecture audio et vidéo à partir du menu contextuel d'un élément multimédia
 
@@ -107,6 +108,9 @@ Pour les images et vidéos :
 
 - **Zoom avant/arrière** - Maintenez la touche Ctrl ou Maj enfoncée et utilisez la molette de la souris, pincez avec deux doigts sur le pavé tactile ou utilisez les contrôles de zoom sur la miniature
 - **Panoramique** - Une fois l'image agrandie, cliquez sur la miniature et faites-la glisser pour déplacer l'image (faites glisser le reste de la ligne pour réorganiser l'élément)
+- **Move in a Straight Line** - To move a zoomed-in image exactly sideways or up and down, turn on one or both of these settings, under Interface & Shortcuts:
+  - [**Hold Shift to move zoomed-in images in a straight line**](/settings-guide#enable-image-pan-axis-lock): hold Shift while you drag the thumbnail, and the image only moves the way you're dragging it the most
+  - [**Show arrows on zoomed-in images**](/settings-guide#show-image-pan-buttons): arrows show at the top right of the thumbnail when you point at it. Click one to move a little in that direction, or hold it down to keep moving
 - **Réinitialiser le zoom** - Cliquez pour revenir au zoom original
 
 #### Raccourcis clavier {#user-guide-keyboard-shortcuts}

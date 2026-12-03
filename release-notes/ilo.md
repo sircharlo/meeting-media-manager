@@ -4,6 +4,14 @@
 
 Para iti kompleto a listaan dagiti nabaliwan iti nagbaetan dagiti bersion, kitaem ti CHANGELOG.md a file-mi iti GitHub.
 
+## SUMARUNO A BERSION
+
+### ✨ Dagiti Baro a Feature
+
+- ✨ **Dagiti Nota ti Media**: Babaen ti baro a setting, **Dagiti nota kadagiti media**, mabalinmo ti mangnayon iti ababa a nota iti aniaman a media manipud iti menu-na, kas iti sao wenno pagsasao nga usaren ti ispiker kas pagilasinan tapno ipakita ti ladawan wenno video bayat ti palawag publiko. Agparang ti nota iti baba ti nagan ti media iti basbassit nga italic a letra, maipakita ti intero a nota no i-hover-mo dayta, ken masarakan met dayta ti panagbiruk iti listaan ti media. Para kenka laeng daytoy, iti M³: saan a pulos a maipakita dayta iti iskrin ti media wenno iti remote view, saan a pulos a mausar kadagiti nagan dagiti nai-export a file, ken saan a pulos a mairaman kadagiti report ti error, ket agtalinaed ti bukod a nagan ti media. Agtalinaed dagiti nota kadagiti media-da no maiyakar, maurnos, wenno mai-download manen dagitoy, ken no i-off-mo ti setting, mailemmeng laeng dagitoy. Naka-off daytoy a kas default, iti Dagiti Setting, iti baba ti Interface ken Dagiti Shortcut.
+- ✨ **Zoom/Pan**: Two new settings help move a zoomed-in image exactly sideways or up and down, which is easy to miss when dragging its thumbnail, especially once it's zoomed in a lot. **Show arrows on zoomed-in images** brings back the arrows at the top of a zoomed-in image's thumbnail, alongside dragging: click one to move a little, or hold it down to keep moving, with the mouse or a finger. With **Hold Shift to move zoomed-in images in a straight line**, holding Shift while dragging the thumbnail moves the image only the way you're dragging it the most. Shift + click still selects a range of media items, and Shift + mouse wheel still zooms. Both are off by default, under Interface & Shortcuts in Settings.
+- ✨ **Undo in the Media List**: A new setting, **Undo changes to the media list**, makes hiding, deleting and moving media items easy to take back, for example after a wrong click during a meeting. After each of these changes, M³ shows an **Undo** button for a few seconds, and Ctrl+Z (Cmd+Z on a Mac) undoes the recent changes one at a time, up to the last 20, until another day or profile is shown. Moving includes a new order, by dragging or with **Move up**/**Move down**, **Move to section** and **Reset order**. In text fields, Ctrl+Z still undoes typing. Naka-off daytoy a kas default, iti Dagiti Setting, iti baba ti Interface ken Dagiti Shortcut.
+
 ## v26.12.0
 
 ### ✨ Dagiti Baro a Feature
