@@ -848,37 +848,37 @@ Aggiungi una breve nota a qualsiasi elemento multimediale con **Aggiungi una not
 
 **Predefinito**: `false`
 
-### Zoomed-In Images {#image-zoom-pan}
+### Immagini Ingrandite {#image-zoom-pan}
 
-Once an image is zoomed in, dragging its thumbnail moves the image around. These settings help move it exactly sideways or up and down, which is easy to miss by dragging, especially when it's zoomed in a lot. See [Zoom and Pan](/user-guide#zoom-pan).
+Una volta che un'immagine viene ingrandita, trascinando la sua miniatura sposta l'immagine in giro. Queste impostazioni aiutano a spostarlo esattamente lateralmente o su e giù, che è facile da perdere trascinando, soprattutto quando è ingrandito in un sacco. Vedi [Zoom e Pan](/user-guide#zoom-pan).
 
-#### Show Arrows on Zoomed-In Images {#show-image-pan-buttons}
+#### Mostra le frecce sulle immagini Zoomed-In {#show-image-pan-buttons}
 
 <!-- **Setting**: `showImagePanButtons` -->
 
-Show arrow buttons at the top right of a zoomed-in image's thumbnail, while you point at it, to move around in the image in a straight line: up, down, left or right. Click an arrow to move a little, or hold it down to keep moving. Dragging the thumbnail still works too.
+Mostra i pulsanti freccia in alto a destra della miniatura di un'immagine ingrandita mentre la punti, per muoversi nell'immagine in linea retta: in alto, in basso, a sinistra o a destra. Fare clic su una freccia per spostare un po 'o tenerla giù per continuare a muoversi. Trascinare la miniatura funziona ancora troppo.
 
 **Predefinito**: `false`
 
-#### Hold Shift to Move Zoomed-In Images in a Straight Line {#enable-image-pan-axis-lock}
+#### Tieni premuto Maiusc per spostare le immagini ingrandite in una linea dritta {#enable-image-pan-axis-lock}
 
 <!-- **Setting**: `enableImagePanAxisLock` -->
 
-While you drag the thumbnail of a zoomed-in image, hold Shift to move the image only sideways or only up and down, whichever way you're dragging it the most since you started dragging. Let go of Shift to move it freely again. Shift + click still selects a range of media items, and Shift + mouse wheel still zooms.
+Mentre si trascina la miniatura di un'immagine ingrandita, tenere premuto Maiusc per spostare l'immagine solo di lato o solo su e giù, qualunque sia il modo in cui lo stai trascinando più da quando hai iniziato a trascinare. Lasciate andare di Shift per spostarlo liberamente di nuovo. Maiusc + clic seleziona ancora una gamma di elementi multimediali, e Maiusc + rotellina del mouse rimpicciolisce.
 
 **Predefinito**: `false`
 
-### Undo {#undo}
+### Ripristina {#undo}
 
-#### Undo Changes to the Media List {#enable-media-list-undo}
+#### Annulla le modifiche alla Media List {#enable-media-list-undo}
 
 <!-- **Setting**: `enableMediaListUndo` -->
 
-After you hide, delete or move media items, M³ shows a notification with an **Undo** button for a few seconds. Moving includes dragging items into a new order or to another section, **Move to section**, **Move up**/**Move down**, and **Reset order**.
+Dopo aver nascosto, cancellato o spostato gli elementi multimediali, M3 mostra una notifica con un pulsante **Annulla** per alcuni secondi. Lo spostamento include il trascinamento degli elementi in un nuovo ordine o in un'altra sezione, **Sposta nella sezione**, **Sposta su**/**Sposta in giù**, e **Resetta l'ordine**.
 
-You can also press Ctrl+Z (Cmd+Z on a Mac) in the media list to undo your recent changes one at a time, up to the last 20. Changes can be undone until you go to another day or switch profiles. In a text field, Ctrl+Z still undoes your typing, as usual. If you assigned Ctrl+Z to one of M³'s [keyboard shortcuts](#settings-guide-keyboard-shortcuts), that shortcut comes first: use the **Undo** button instead.
+Puoi anche premere Ctrl+Z (Cmd+Z su un Mac) nell'elenco multimediale per annullare le modifiche recenti una alla volta, fino alle ultime 20. Le modifiche possono essere annullate fino a quando si va in un altro giorno o cambiare profilo. In un campo di testo, Ctrl+Z annulla la digitazione, come al solito. Se hai assegnato Ctrl+Z a una delle [scorciatoie da tastiera](#settings-guide-keyboard-shortcuts), questa scorciatoia viene per prima: usa invece il pulsante **Annulla**.
 
-If the media list changed in the meantime, for example because a meeting's media was updated and an item it would bring back is gone, M³ says that the change can't be undone anymore and leaves the list as it is.
+Se la lista dei media fosse cambiata nel frattempo, ad esempio perché i media di una riunione sono stati aggiornati e un elemento che riporterebbe è scomparso, M3 dice che il cambiamento non può più essere annullato e lascia la lista così com'è.
 
 **Predefinito**: `false`
 
