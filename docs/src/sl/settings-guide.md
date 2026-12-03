@@ -848,37 +848,37 @@ Kateri koli multimedijski datoteki dodaj kratko opombo z možnostjo **Dodaj opom
 
 **Privzeto**: `false`
 
-### Zoomed-In Images {#image-zoom-pan}
+### Povečane slike {#image-zoom-pan}
 
-Once an image is zoomed in, dragging its thumbnail moves the image around. These settings help move it exactly sideways or up and down, which is easy to miss by dragging, especially when it's zoomed in a lot. See [Zoom and Pan](/user-guide#zoom-pan).
+Ko je slika povečana, jo premikaš tako, da vlečeš njeno sličico. Te nastavitve ti pomagajo, da jo premakneš točno vodoravno ali navpično, kar je z vlečenjem težko zadeti, zlasti ko je slika zelo povečana. Glej [Povečevanje in premikanje](/user-guide#zoom-pan).
 
-#### Show Arrows on Zoomed-In Images {#show-image-pan-buttons}
+#### Prikaži puščice na povečanih slikah {#show-image-pan-buttons}
 
 <!-- **Setting**: `showImagePanButtons` -->
 
-Show arrow buttons at the top right of a zoomed-in image's thumbnail, while you point at it, to move around in the image in a straight line: up, down, left or right. Click an arrow to move a little, or hold it down to keep moving. Dragging the thumbnail still works too.
+Prikaži gumbe s puščicami v zgornjem desnem kotu sličice povečane slike, ko s kazalcem pokažeš nanjo, da se po sliki premikaš v ravni črti: gor, dol, levo ali desno. Klikni puščico, da se malo premakneš, ali jo pridrži, da se premikaš neprekinjeno. Vlečenje sličice še vedno deluje. The arrows also show over a zoomed-in image in the [Prepare view](/user-guide#prepare-media).
 
 **Privzeto**: `false`
 
-#### Hold Shift to Move Zoomed-In Images in a Straight Line {#enable-image-pan-axis-lock}
+#### Drži Shift, da povečane slike premikaš v ravni črti {#enable-image-pan-axis-lock}
 
 <!-- **Setting**: `enableImagePanAxisLock` -->
 
-While you drag the thumbnail of a zoomed-in image, hold Shift to move the image only sideways or only up and down, whichever way you're dragging it the most since you started dragging. Let go of Shift to move it freely again. Shift + click still selects a range of media items, and Shift + mouse wheel still zooms.
+Ko vlečeš sličico povečane slike, drži Shift, da sliko premikaš samo vodoravno ali samo navpično, v smeri, v kateri se je od začetka vlečenja najbolj premaknila. Ko spustiš Shift, jo spet premikaš prosto. Shift + klik še vedno izbere več zaporednih multimedijskih datotek, Shift + kolešček miške pa še vedno spreminja povečavo. This works the same way when you drag an image in the [Prepare view](/user-guide#prepare-media).
 
 **Privzeto**: `false`
 
-### Undo {#undo}
+### Razveljavljanje sprememb {#undo}
 
-#### Undo Changes to the Media List {#enable-media-list-undo}
+#### Razveljavi spremembe na seznamu multimedijske vsebine {#enable-media-list-undo}
 
 <!-- **Setting**: `enableMediaListUndo` -->
 
-After you hide, delete or move media items, M³ shows a notification with an **Undo** button for a few seconds. Moving includes dragging items into a new order or to another section, **Move to section**, **Move up**/**Move down**, and **Reset order**.
+Ko skriješ, izbrišeš ali premakneš multimedijske datoteke, M³ za nekaj sekund prikaže obvestilo z gumbom **Razveljavi**. Med premike spadajo vlečenje datotek v nov vrstni red ali v drug razdelek, **Premakni v razdelek**, **Premakni gor**/**Premakni dol** in **Ponastavi vrstni red**.
 
-You can also press Ctrl+Z (Cmd+Z on a Mac) in the media list to undo your recent changes one at a time, up to the last 20. Changes can be undone until you go to another day or switch profiles. In a text field, Ctrl+Z still undoes your typing, as usual. If you assigned Ctrl+Z to one of M³'s [keyboard shortcuts](#settings-guide-keyboard-shortcuts), that shortcut comes first: use the **Undo** button instead.
+Na seznamu multimedijske vsebine lahko pritisneš tudi Ctrl+Z (Cmd+Z na Macu), da nedavne spremembe razveljaviš eno za drugo, do zadnjih 20. Spremembe lahko razveljaviš, dokler ne preklopiš na drug dan ali profil. V besedilnem polju Ctrl+Z kot običajno še vedno razveljavi tipkanje. Če je Ctrl+Z dodeljen eni od [bližnjic na tipkovnici](#settings-guide-keyboard-shortcuts) v M³, ima ta bližnjica prednost: namesto tega uporabi gumb **Razveljavi**.
 
-If the media list changed in the meantime, for example because a meeting's media was updated and an item it would bring back is gone, M³ says that the change can't be undone anymore and leaves the list as it is.
+Če se je seznam multimedijske vsebine medtem spremenil, na primer ker je bila multimedijska vsebina shoda posodobljena in elementa, ki bi ga razveljavitev vrnila, ni več, M³ sporoči, da spremembe ni več mogoče razveljaviti, in pusti seznam takšen, kot je.
 
 **Privzeto**: `false`
 
