@@ -951,6 +951,18 @@ const watchFrameRate = (element: HTMLAudioElement | HTMLVideoElement) => {
   });
 };
 
+// The playing file's position goes to the main window from one
+// requestAnimationFrame loop at a time. playMedia runs for every file (on its
+// loadedmetadata), and each run used to start a loop of its own that only a
+// trimmed file's end ever stopped: after a few files, several loops posted
+// the position every 300 ms, each post updating the main window's media list.
+let timeUpdateFrame = 0;
+
+const stopTimeUpdates = () => {
+  if (timeUpdateFrame) cancelAnimationFrame(timeUpdateFrame);
+  timeUpdateFrame = 0;
+};
+
 const playMedia = () => {
   log(
     '🔄 [playMedia] Playing media',
@@ -960,7 +972,8 @@ const playMedia = () => {
     currentMediaElement.value?.paused,
   );
   try {
-    if (!currentMediaElement.value) {
+    const element = currentMediaElement.value;
+    if (!element) {
       return;
     }
 
@@ -968,21 +981,28 @@ const playMedia = () => {
     // Guard against Infinity/NaN (e.g. a live/streaming source, or a file
     // that fails to report a real duration) - consumers (the media preview's
     // progress bar) treat 0 as "unknown" already.
-    const { duration } = currentMediaElement.value;
+    const { duration } = element;
     postDuration(Number.isFinite(duration) ? duration : 0);
-    watchFrameRate(currentMediaElement.value);
+    watchFrameRate(element);
 
+    stopTimeUpdates();
     let lastUpdate = 0;
     const updateInterval = fadeOutDurationInMilliseconds;
-    let rafId = 0;
 
     const updateTime = () => {
-      // Don't continue if we're in the process of ending
-      if (isEnding.value) {
+      // Ending, stopped, or another file took over (its own playMedia runs
+      // the loop now): stop. If this element plays on, its next timeupdate
+      // starts the loop again.
+      if (
+        isEnding.value ||
+        !mediaPlayingUrl.value ||
+        currentMediaElement.value !== element
+      ) {
+        timeUpdateFrame = 0;
         return;
       }
 
-      const currentTime = currentMediaElement.value?.currentTime ?? 0;
+      const { currentTime } = element;
 
       if (Date.now() - lastUpdate > updateInterval) {
         // Throttle time updates
@@ -1008,23 +1028,21 @@ const playMedia = () => {
       ) {
         isEnding.value = true;
         endOrLoop();
-        cancelAnimationFrame(rafId);
         // Reset so the ontimeupdate handler below is able to restart this
         // loop on the next native timeupdate event - needed for looped
         // (repeat) playback, where endOrLoop seeks back and keeps playing
-        // instead of ending for good. cancelAnimationFrame() alone doesn't
-        // clear this, so it would otherwise stay a stale truthy id forever.
-        rafId = 0;
+        // instead of ending for good.
+        timeUpdateFrame = 0;
         return;
       }
 
-      rafId = requestAnimationFrame(updateTime);
+      timeUpdateFrame = requestAnimationFrame(updateTime);
     };
 
-    currentMediaElement.value.ontimeupdate = () => {
+    element.ontimeupdate = () => {
       try {
-        if (!rafId) {
-          rafId = requestAnimationFrame(updateTime);
+        if (!timeUpdateFrame) {
+          timeUpdateFrame = requestAnimationFrame(updateTime);
         }
       } catch (e) {
         errorCatcher(e);
@@ -1033,12 +1051,10 @@ const playMedia = () => {
 
     // Loaded again after its audio output failed: where it was, not from
     // the start.
-    const resumeAt = audioOutputRecovery.takeResumeTime(
-      currentMediaElement.value,
-    );
-    currentMediaElement.value.currentTime = resumeAt ?? customMin.value;
+    const resumeAt = audioOutputRecovery.takeResumeTime(element);
+    element.currentTime = resumeAt ?? customMin.value;
     if (playbackRateData.value) {
-      currentMediaElement.value.playbackRate = playbackRateData.value;
+      element.playbackRate = playbackRateData.value;
     }
     if (slideshowAudioElement.value && resumeAt === null) {
       slideshowAudioElement.value.currentTime = 0;
@@ -1779,6 +1795,7 @@ onBeforeUnmount(() => {
   cleanupMediaElement(cameraElement.value);
   stopZoomPanAnimation();
   stopFrameRateWatch?.();
+  stopTimeUpdates();
 });
 </script>
 
