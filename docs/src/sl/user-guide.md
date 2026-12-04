@@ -440,7 +440,7 @@ Nastavi lastne bližnjice na tipkovnici za učinkovitejše upravljanje:
 - Zmanjšaj največjo ločljivost
 - Počisti stare predpomnjene datoteke
 - Preveri razpoložljiv prostor na disku
-- If the app shows graphical glitches or crashes, choose another mode under [**Graphics acceleration**](/settings-guide#disable-hardware-acceleration) and restart M³
+- Če aplikacija kaže grafične napake ali se sesuva, izberi drug način v [**Grafično pospeševanje**](/settings-guide#disable-hardware-acceleration) in znova zaženi M³
 
 #### Težave z jezikom {#user-guide-language-issues}
 
