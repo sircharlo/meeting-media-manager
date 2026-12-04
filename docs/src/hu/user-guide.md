@@ -439,7 +439,7 @@ Konfiguráljon egyéni billentyűparancsokat a hatékony működés érdekében:
 - Csökkentse a maximális felbontást
 - Törölje a régi gyorsítótár-fájlokat
 - Ellenőrizze a rendelkezésre álló lemezterületet
-- Ha az alkalmazásban grafikai hibák jelentkeznek, vagy összeomlik, próbálja meg kikapcsolni a hardveres gyorsítást, és indítsa újra az M³-at
+- If the app shows graphical glitches or crashes, choose another mode under [**Graphics acceleration**](/settings-guide#disable-hardware-acceleration) and restart M³
 
 #### Nyelvi problémák {#user-guide-language-issues}
 
