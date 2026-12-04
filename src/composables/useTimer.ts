@@ -338,6 +338,14 @@ const createTimer = () => {
   // --- Durations (per day) ----------------------------------------------------
 
   /**
+   * The part whose length a listed part has: in the circuit overseer's
+   * week, the Watchtower Study listed is the shortened one (see
+   * getMeetingPartSequence), 30 minutes rather than an hour.
+   */
+  const getDurationPart = (part: MeetingPart): MeetingPart =>
+    part === 'wt' && isCoWeek(selectedDate.value) ? 'abbreviated-wt' : part;
+
+  /**
    * Every part's planned length in minutes: the defaults, the day's own
    * changes over them, and the custom parts' lengths. 0 means the part is
    * skipped (no planned length).
@@ -354,6 +362,7 @@ const createTimer = () => {
     for (const part of customTimerParts.value) {
       durations[part.id] = normalizePartDuration(part.duration);
     }
+    durations.wt = durations[getDurationPart('wt')] ?? durations.wt;
     return durations;
   });
 
@@ -367,7 +376,7 @@ const createTimer = () => {
     }
     dayState.value.timerPartDurations = {
       ...dayState.value.timerPartDurations,
-      [part]: minutes,
+      [getDurationPart(part)]: minutes,
     };
     refreshCountdownTarget();
   };

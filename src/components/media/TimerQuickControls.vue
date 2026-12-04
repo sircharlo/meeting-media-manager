@@ -173,6 +173,17 @@ const startCurrentPart = () => {
   flex: 0 0 auto;
 }
 
+/* A narrow button puts its label under its icon. The icon's margin, there
+   to keep a label beside it at a distance, then pushed it off center: the
+   distance is a gap instead, which only counts on the same line. */
+.timer-quick-controls__buttons :deep(.q-btn__content) {
+  column-gap: 12px;
+}
+
+.timer-quick-controls__buttons :deep(.q-btn__content > .on-left) {
+  margin-right: 0;
+}
+
 .blink {
   animation: timer-quick-blink 2s infinite;
 }

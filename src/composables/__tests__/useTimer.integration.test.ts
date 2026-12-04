@@ -341,9 +341,7 @@ describe('useTimer separate counsel', () => {
       'concluding-comments',
     ]);
     expect(
-      timer.meetingPartsOptions.value.find(
-        (o) => o.value === 'counsel-ayfm-1',
-      ),
+      timer.meetingPartsOptions.value.find((o) => o.value === 'counsel-ayfm-1'),
     ).toEqual({ label: 'counsel', section: 'ayfm', value: 'counsel-ayfm-1' });
     expect(timer.partDurations.value['counsel-ayfm-1']).toBe(1);
   });
@@ -356,9 +354,7 @@ describe('useTimer separate counsel', () => {
 
     // 19:00 song, 19:05 introduction, 19:06 Treasures, 19:16 gems, 19:26
     // Bible reading (4 min.), then counsel, then the first Apply Yourself part.
-    expect(timer.getPlannedStartTime('counsel-bible-reading')).toBe(
-      at(19, 30),
-    );
+    expect(timer.getPlannedStartTime('counsel-bible-reading')).toBe(at(19, 30));
     expect(timer.getPlannedStartTime('ayfm-1')).toBe(at(19, 31));
     expect(plannedWithout).toBe(at(19, 31));
     expect(timer.getPlannedStartTime('counsel-ayfm-1')).toBe(at(19, 35));
@@ -525,5 +521,56 @@ describe('useTimer part counts question', () => {
     await selectDay(NO_MEETING);
     timer.selectPart(timer.customTimerParts.value[0]?.id ?? 'custom-x');
     expect(timer.timerRunning.value).toBe(true);
+  });
+});
+
+describe("useTimer in the circuit overseer's week", () => {
+  const setSettings = (changes: { coWeek?: string; timerMode?: 'countdown' }) =>
+    Object.assign(
+      useCongregationSettingsStore().congregations['cong'] ?? {},
+      changes,
+    );
+
+  // The week of 2026-10-11 (WEEKEND), from its Tuesday.
+  const coWeek = async () => {
+    setSettings({ coWeek: '2026/10/06' });
+    await selectDay(WEEKEND);
+  };
+
+  it('plans the shortened Watchtower Study, 30 minutes', async () => {
+    await coWeek();
+    expect(useTimer().partDurations.value.wt).toBe(30);
+  });
+
+  it('counts the shortened study down from 30 minutes', async () => {
+    setSettings({ timerMode: 'countdown' });
+    await coWeek();
+    const timer = useTimer();
+    timer.selectPart('wt');
+    expect(timer.formattedTime.value).toBe('30:00');
+  });
+
+  it('counts the shortened study up into overtime after 30 minutes', async () => {
+    await coWeek();
+    const timer = useTimer();
+    timer.selectPart('wt');
+    await vi.advanceTimersByTimeAsync(29 * 60_000);
+    expect(timer.formattedTime.value).toBe('29:00');
+    await vi.advanceTimersByTimeAsync(2 * 60_000);
+    // A minute over the 30 (only the overtime shows, by default).
+    expect(timer.formattedTime.value).toBe('-01:00');
+  });
+
+  it('changes the shortened study when its length is changed', async () => {
+    await coWeek();
+    const timer = useTimer();
+    timer.adjustPartDuration('wt', -5);
+    expect(timer.partDurations.value.wt).toBe(25);
+    expect(day(WEEKEND)?.timerPartDurations).toEqual({ 'abbreviated-wt': 25 });
+  });
+
+  it('keeps the hour-long study in other weeks', async () => {
+    await selectDay(WEEKEND);
+    expect(useTimer().partDurations.value.wt).toBe(60);
   });
 });
