@@ -908,6 +908,9 @@ OBS Studio WebSocket 连接所使用的密码。
 
 :::
 
+The graphics acceleration setting below is machine-wide and reversible; it is
+in this section only because it affects how the whole window is rendered.
+
 #### 网站地址 {#base-url}
 
 <!-- **Setting**: `baseUrl` -->
@@ -916,19 +919,25 @@ OBS Studio WebSocket 连接所使用的密码。
 
 **默认**：`jw.org`
 
-#### 禁用硬件加速 {#disable-hardware-acceleration}
+#### Graphics Acceleration {#disable-hardware-acceleration}
 
-<!-- **Setting**: `disableHardwareAcceleration` -->
+<!-- **Setting**: `graphicsMode` -->
 
-重新启动 M³ 后禁用硬件加速。这可能有助于解决某些系统上的图形异常或崩溃问题，但通常不建议禁用。
+Choose how M³ uses the GPU on this computer. This is a machine-wide setting, not a per-profile one, and changing it requires a restart. It is safe to change: pick the mode that works best on this computer.
 
-**默认**：`false`
+**选项**：
+
+- **Full acceleration**: everything is drawn and decoded by the GPU. Best performance; use this unless you see graphical problems.
+- **Software UI, hardware video**: the interface is drawn on the CPU while video decoding and presentation stay on the GPU. Keeps video smooth, but scrolling and moving windows can be slower. This is the recommended workaround for graphical glitches, flickering or black screens.
+- **All software**: no GPU use at all. The slowest option for video; use it only if the other modes still show problems.
+
+**Default**: Full acceleration
 
 #### 关闭硬件加速提醒 {#suppress-hardware-acceleration-reminder}
 
 <!-- **Setting**: `suppressHardwareAccelerationReminder` -->
 
-如果手动禁用了硬件加速，此选项会关闭重新启用硬件加速的提醒。
+Hide the reminder that a software graphics mode is active. The reminder points back to the graphics setting, where acceleration can be turned back on.
 
 **默认**：`false`
 
