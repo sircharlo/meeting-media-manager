@@ -461,8 +461,10 @@ export const PAGE_JS = String.raw`(function () {
     var nameEls = el.handList.querySelectorAll('.hands__name');
     for (var j = 0; j < nameEls.length; j++) nameEls[j].textContent = visible[j];
   }
-  function renderHands(now, names, handsOn) {
-    if (!(data && data.focusLayout)) {
+  // In the layout shown (focus): media is always shown the focus layout's
+  // way, and the classic layout's big hand would cover it.
+  function renderHands(now, names, handsOn, focus) {
+    if (!focus) {
       el.hands.hidden = true;
       el.hand.hidden = !handsOn;
       el.handNames.textContent = handsOn && names.length ? names.join(' ' + String.fromCharCode(183) + ' ') : '';
@@ -966,7 +968,7 @@ export const PAGE_JS = String.raw`(function () {
     el.ring.style.opacity = ringTotal > 0 || overtime ? '1' : '0';
     el.ring.style.strokeDasharray = (progress * 100) + ' 100';
 
-    renderHands(now, names, handsOn);
+    renderHands(now, names, handsOn, focus);
     renderMedia(mediaItem);
 
     el.status.hidden = connected;

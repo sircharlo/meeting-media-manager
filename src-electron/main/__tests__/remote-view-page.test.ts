@@ -792,3 +792,46 @@ describe('remote view page: starting a video on a phone or tablet', () => {
     expect(Math.abs(page.video.at - m3.position)).toBeLessThan(0.06);
   });
 });
+
+describe('remote view page: raised hands', () => {
+  const hands = { handAlertActive: true, handAlertNames: ['Ann', 'Bob'] };
+  const picture = {
+    kind: 'image',
+    source: SOURCE,
+    title: 'Picture',
+    view: { x: 0, y: 0, zoom: 1 },
+  };
+  const listedNames = (page: Page) =>
+    [...page.document.querySelectorAll('.hands__name')].map(
+      (name) => name.textContent,
+    );
+
+  it('shows the big hand over the classic layout', async () => {
+    const page = await openPage();
+    page.stream?.send({ focusLayout: false, ...hands });
+    await run(500);
+    expect(page.byId('hand').hidden).toBe(false);
+    expect(page.byId('handNames').textContent).toBe('Ann · Bob');
+    expect(page.byId('hands').hidden).toBe(true);
+  });
+
+  it('lists the hands beside a picture, not over it, in the classic layout too', async () => {
+    const page = await openPage();
+    page.stream?.send({ focusLayout: false, media: picture, ...hands });
+    await run(500);
+    expect(page.byId('display').className).toContain('has-hands');
+    expect(page.byId('hand').hidden).toBe(true);
+    expect(page.byId('hands').hidden).toBe(false);
+    expect(listedNames(page)).toEqual(['Ann', 'Bob']);
+  });
+
+  it('goes back to the big hand once the picture is gone', async () => {
+    const page = await openPage();
+    page.stream?.send({ focusLayout: false, media: picture, ...hands });
+    await run(500);
+    page.stream?.send({ focusLayout: false, ...hands });
+    await run(500);
+    expect(page.byId('hand').hidden).toBe(false);
+    expect(page.byId('hands').hidden).toBe(true);
+  });
+});
