@@ -908,6 +908,9 @@ OBS 녹화 컨트롤이 활성화되어 있으면 이 옵션은 표시되지 않
 
 :::
 
+The graphics acceleration setting below is machine-wide and reversible; it is
+in this section only because it affects how the whole window is rendered.
+
 #### 기본 URL {#base-url}
 
 <!-- **Setting**: `baseUrl` -->
@@ -916,19 +919,25 @@ OBS 녹화 컨트롤이 활성화되어 있으면 이 옵션은 표시되지 않
 
 **기본값**: `jw.org`
 
-#### 하드웨어 가속 비활성화 {#disable-hardware-acceleration}
+#### Graphics Acceleration {#disable-hardware-acceleration}
 
-<!-- **Setting**: `disableHardwareAcceleration` -->
+<!-- **Setting**: `graphicsMode` -->
 
-M³를 다시 시작한 후 하드웨어 가속을 비활성화합니다. 일부 시스템에서 발생하는 그래픽 문제나 강제 종료를 해결하는 데 도움이 될 수 있지만, 그 외의 경우에는 권장되지 않습니다.
+Choose how M³ uses the GPU on this computer. This is a machine-wide setting, not a per-profile one, and changing it requires a restart. It is safe to change: pick the mode that works best on this computer.
 
-**기본값**: `false`
+**옵션**:
+
+- **Full acceleration**: everything is drawn and decoded by the GPU. Best performance; use this unless you see graphical problems.
+- **Software UI, hardware video**: the interface is drawn on the CPU while video decoding and presentation stay on the GPU. Keeps video smooth, but scrolling and moving windows can be slower. This is the recommended workaround for graphical glitches, flickering or black screens.
+- **All software**: no GPU use at all. The slowest option for video; use it only if the other modes still show problems.
+
+**Default**: Full acceleration
 
 #### 하드웨어 가속 알림 표시 안 함 {#suppress-hardware-acceleration-reminder}
 
 <!-- **Setting**: `suppressHardwareAccelerationReminder` -->
 
-하드웨어 가속을 직접 비활성화한 후 다시 활성화하라는 알림을 표시하지 않습니다.
+Hide the reminder that a software graphics mode is active. The reminder points back to the graphics setting, where acceleration can be turned back on.
 
 **기본값**: `false`
 
