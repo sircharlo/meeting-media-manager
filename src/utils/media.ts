@@ -1,6 +1,7 @@
 import type { IAudioMetadata } from 'music-metadata';
 import type {
   DateInfo,
+  GraphicsStatus,
   MediaItem,
   MediaPositionReport,
   MultimediaItem,
@@ -342,22 +343,111 @@ const FRAME_RATE_ROUNDING_ALLOWANCE = 0.01;
  *
  * `highQuality` (the full-size preview's "High quality", see MediaPreview)
  * keeps every frame, up to 30, and 30 for a video not measured yet.
+ *
+ * `ceiling` lowers the 30 (see getMediaPreviewPlan). A rate over the ceiling
+ * keeps every nth frame, the fewest that fit under it, so the frames that
+ * get through stay evenly spaced (a 60 fps video under 15: every fourth).
  */
 export const getCaptureFrameRate = (
   videoFrameRate?: number,
   highQuality = false,
+  ceiling = CAPTURE_MAX_FRAME_RATE,
 ) => {
   if (!videoFrameRate || !Number.isFinite(videoFrameRate)) {
-    return highQuality ? CAPTURE_MAX_FRAME_RATE : CAPTURE_DEFAULT_FRAME_RATE;
+    return Math.min(
+      ceiling,
+      highQuality ? CAPTURE_MAX_FRAME_RATE : CAPTURE_DEFAULT_FRAME_RATE,
+    );
   }
 
   const half = videoFrameRate / 2;
-  const target =
+  let target =
     !highQuality && half >= CAPTURE_MIN_HALF_FRAME_RATE ? half : videoFrameRate;
+  if (target - FRAME_RATE_ROUNDING_ALLOWANCE > ceiling) {
+    const step = Math.ceil(
+      (videoFrameRate - FRAME_RATE_ROUNDING_ALLOWANCE) / ceiling,
+    );
+    target = videoFrameRate / step;
+  }
   return Math.min(
-    CAPTURE_MAX_FRAME_RATE,
+    ceiling,
     Math.max(1, Math.ceil(target - FRAME_RATE_ROUNDING_ALLOWANCE)),
   );
+};
+
+/**
+ * The media preview's limits while the compositor draws everything on the
+ * CPU (all software): at most 15 frames a second, and at most 720 device px
+ * wide. The compositor then draws the media window and the preview on one
+ * CPU thread, and its cost grows with the pixels the preview shows times its
+ * frame rate. Measured with a 1080p60 video in a large media window, a
+ * 1440x810 preview at 30 fps dropped up to 78 of the media window's frames
+ * in 8.5 s; 1280x720 and 960x540 at 15 fps still dropped frames in some
+ * runs; 720x405 at 15 fps dropped none in any of three. Capturing small and
+ * showing it
+ * big doesn't help: scaling the frames up costs the compositor as much.
+ */
+export const SOFTWARE_PREVIEW_MAX_FRAME_RATE = 15;
+export const SOFTWARE_PREVIEW_MAX_DEVICE_WIDTH = 720;
+
+export interface MediaPreviewPlan {
+  /**
+   * Whether to mirror the media window (capture mode) when it can. If not,
+   * or until it does, the preview uses `fallback`.
+   */
+  capture: boolean;
+  /** The mode that decodes the file a second time in the preview itself. */
+  fallback: 'canvas' | 'video';
+  /**
+   * Everything is drawn on the CPU: the preview keeps to
+   * SOFTWARE_PREVIEW_MAX_FRAME_RATE and SOFTWARE_PREVIEW_MAX_DEVICE_WIDTH.
+   */
+  softwareCompositing: boolean;
+}
+
+/**
+ * How the media preview shows the media window, by the graphics mode this
+ * launch runs in. Measured with a 1080p60 video and a large preview (CPU, in
+ * % of one core, over no preview):
+ *
+ * - Full acceleration, or the status unknown: mirror it, and if that's not
+ *   possible, draw the file's frames on a canvas.
+ * - Software UI with video decoding on the GPU: a second video element,
+ *   decoded on the GPU too (+31), costs less than mirroring (+45), which
+ *   reads every frame back from the GPU and takes the media window off its
+ *   hardware video path. Without GPU video decoding, the second decoder runs
+ *   on the CPU, so mirror then.
+ * - All software: mirror it (+55); a second video element decodes on the
+ *   CPU (+136).
+ *
+ * In both software modes, the canvas costs the most (+138 and +223): every
+ * frame it draws is read back first. So their fallback is the video element.
+ *
+ * A status read before the GPU process first reports (the first moments of a
+ * launch) says video decoding is in software: software UI then mirrors, as
+ * it did before this plan existed.
+ * @param status This launch's graphics status, if loaded.
+ * @returns The plan.
+ */
+export const getMediaPreviewPlan = (
+  status?: Pick<GraphicsStatus, 'applied' | 'featureStatus'>,
+): MediaPreviewPlan => {
+  if (status?.applied === 'all-software') {
+    return { capture: true, fallback: 'video', softwareCompositing: true };
+  }
+
+  if (status?.applied === 'software-ui') {
+    const featureStatus = status.featureStatus;
+    const videoDecode =
+      'error' in featureStatus ? undefined : featureStatus.video_decode;
+    return {
+      capture: !videoDecode?.startsWith('enabled'),
+      fallback: 'video',
+      softwareCompositing: false,
+    };
+  }
+
+  return { capture: true, fallback: 'canvas', softwareCompositing: false };
 };
 
 /**

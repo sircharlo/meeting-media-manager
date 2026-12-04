@@ -1,4 +1,5 @@
 import type * as VueUse from '@vueuse/core';
+import type { GraphicsMode } from 'src/types';
 
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils';
 import { installQuasarPlugin } from 'app/test/vitest/helpers/install-quasar-plugin';
@@ -36,6 +37,21 @@ installPinia();
 const CONG_ID = '00000000-0000-4000-8000-000000000001';
 const VIDEO_URL = 'file:///tmp/preview-test.mp4';
 const IMAGE_URL = 'file:///tmp/preview-test.jpg';
+
+// This launch's graphics mode, as the main process reports it (the preview
+// reads it on mount; the default mock says full acceleration).
+const mockGraphicsMode = (
+  applied: GraphicsMode,
+  featureStatus: Record<string, string> = {},
+) =>
+  vi.spyOn(globalThis.electronApi, 'getGraphicsStatus').mockResolvedValue({
+    applied,
+    featureStatus,
+    forcedThisLaunch: false,
+    hardwareAccelerationEnabled: applied !== 'all-software',
+    nextLaunch: applied,
+    requested: applied,
+  });
 
 // Every instance registers window-level listeners (resize, pointer, keydown)
 // and may hold a live capture stream; left mounted, instances from earlier
@@ -289,12 +305,12 @@ describe('MediaPreview drift handling', () => {
   });
 });
 
-// The dev/test build always runs with import.meta.env.DEV === true, where
-// capture mode is manual-only (via the on-screen toggle) - the production
-// auto-attempt/auto-fallback-to-canvas path (maybeAttemptCapture) is gated
-// behind !isDev and isn't reachable from this harness. These tests cover the
-// underlying capture-acquisition mechanics (acquireCaptureStream) through
-// that manual toggle, which is the same code the automatic path calls.
+// The dev/test build runs with import.meta.env.DEV === true, where capture
+// mode is manual-only (via the on-screen toggle); the production auto-attempt
+// and fallback (maybeAttemptCapture) have their own block below, with DEV
+// stubbed off. These tests cover the underlying capture-acquisition
+// mechanics (acquireCaptureStream) through that manual toggle, which is the
+// same code the automatic path calls.
 describe('MediaPreview capture mode (dev toggle)', () => {
   // happy-dom's HTMLMediaElement.srcObject setter throws unless the value is
   // a real `instanceof MediaStream` - a plain fake object won't do. Canvas
@@ -542,6 +558,35 @@ describe('MediaPreview capture mode (dev toggle)', () => {
     await flushPromises();
     expect(label()).toBe('Preview: Low quality');
     expect(getMandatory(getUserMedia)?.maxFrameRate).toBe(12);
+  });
+
+  it('keeps the preview to 15 frames a second and 720 device px wide when everything is drawn on the CPU, with no quality switch', async () => {
+    localStorage.setItem('mediaPreviewRenderMode', 'video');
+    mockGraphicsMode('all-software');
+    const { getUserMedia } = mockCaptureSuccess();
+    seedStores();
+    channel('media-frame-rate').value = { frameRate: 60, url: VIDEO_URL };
+
+    const wrapper = await startCapture();
+    // Every fourth frame of a 60 fps video, where half would be 30.
+    expect(getMandatory(getUserMedia)?.maxFrameRate).toBe(15);
+
+    await wrapper.get('.media-preview').trigger('click');
+    await flushPromises();
+    expect(wrapper.find('.media-preview--fullscreen').exists()).toBe(true);
+    // The full-size preview would be wider than that (devicePixelRatio is 1
+    // here), so both its capture and its CSS box stop at 720.
+    expect(getZoomedInBounds().maxWidth).toBeGreaterThan(720);
+    expect(getMandatory(getUserMedia)).toMatchObject({
+      ...getCaptureSizeBounds(720, 405),
+      maxFrameRate: 15,
+    });
+    expect(
+      (
+        wrapper.get('.media-preview').element as HTMLElement
+      ).style.getPropertyValue('--media-preview-max-width'),
+    ).toBe('720px');
+    expect(wrapper.find('.media-preview-quality').exists()).toBe(false);
   });
 
   it('has no quality switch for a video whose low quality already shows every frame', async () => {
@@ -849,6 +894,68 @@ describe('MediaPreview capture mode (dev toggle)', () => {
       setViewport(original.width, original.height);
       vi.useRealTimers();
     }
+  });
+});
+
+// Production builds pick the mode themselves (maybeAttemptCapture), from the
+// graphics mode: import.meta.env.DEV is stubbed off here.
+describe('MediaPreview mode by graphics mode (production)', () => {
+  // The re-decoding <video> has the file as its src; the capture's has none.
+  const previewVideoSrc = (wrapper: VueWrapper) =>
+    wrapper.find('video').attributes('src');
+
+  beforeEach(() => {
+    vi.restoreAllMocks();
+    vi.stubEnv('DEV', false);
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it('decodes the video a second time instead of capturing in software UI, when the GPU decodes video', async () => {
+    mockGraphicsMode('software-ui', { video_decode: 'enabled' });
+    const getSourceId = vi.spyOn(
+      globalThis.electronApi,
+      'getMediaWindowCaptureSourceId',
+    );
+    seedStores();
+
+    const wrapper = mountPreview();
+    await flushPromises();
+
+    expect(getSourceId).not.toHaveBeenCalled();
+    expect(wrapper.find('canvas').exists()).toBe(false);
+    expect(previewVideoSrc(wrapper)).toBe(VIDEO_URL);
+  });
+
+  it('falls back to the video element, not the canvas, when a software mode cannot capture', async () => {
+    mockGraphicsMode('all-software');
+    const getSourceId = vi
+      .spyOn(globalThis.electronApi, 'getMediaWindowCaptureSourceId')
+      .mockResolvedValue(null);
+    seedStores();
+
+    const wrapper = mountPreview();
+    await flushPromises();
+
+    expect(getSourceId).toHaveBeenCalledTimes(1);
+    expect(wrapper.find('canvas').exists()).toBe(false);
+    expect(previewVideoSrc(wrapper)).toBe(VIDEO_URL);
+  });
+
+  it('still falls back to the canvas with full acceleration', async () => {
+    mockGraphicsMode('full', { video_decode: 'enabled' });
+    vi.spyOn(
+      globalThis.electronApi,
+      'getMediaWindowCaptureSourceId',
+    ).mockResolvedValue(null);
+    seedStores();
+
+    const wrapper = mountPreview();
+    await flushPromises();
+
+    expect(wrapper.find('canvas').exists()).toBe(true);
   });
 });
 
