@@ -236,6 +236,7 @@ const LEARNED_TITLE_SETTINGS: Partial<
   joinAudio: 'zoomJoinAudioTitle',
   muteAll: 'zoomMuteAllTitle',
   participants: 'zoomParticipantsButtonTitle',
+  participantsPanel: 'zoomParticipantsPanelTitle',
   stopShare: 'zoomStopShareTitle',
 };
 
@@ -248,6 +249,7 @@ const knownZoomTitles = (): ZoomKnownTitles => {
     micOn: settings?.zoomMicOnTitle ?? null,
     muteAll: settings?.zoomMuteAllTitle ?? null,
     participants: settings?.zoomParticipantsButtonTitle ?? null,
+    participantsPanel: settings?.zoomParticipantsPanelTitle ?? null,
     stopShare: settings?.zoomStopShareTitle ?? null,
   };
 };
@@ -1948,6 +1950,15 @@ const learnButtonTitles = async (
   }
   const back = await runCommand(toggle);
   if (!back.ok || back.after !== switched.before) {
+    if (back.ok) {
+      // Switched back, but not to the name it had: what Zoom showed.
+      log(`Zoom ${what} button not switched back as it was`, 'zoom', 'warn', {
+        backAfter: back.after,
+        backBefore: back.before,
+        switchedAfter: switched.after,
+        switchedBefore: switched.before,
+      });
+    }
     return { error: back.error ?? `${what}-not-restored`, ok: false };
   }
   saveSetting(settingKeys.on, isOn ? switched.before : switched.after);

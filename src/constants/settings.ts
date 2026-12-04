@@ -903,6 +903,16 @@ export const settingsDefinitions: SettingsItems = {
     subgroup: 'zoomMeetingManager',
     type: 'text',
   },
+  // The participants panel's title, which is also its entry's in Zoom's
+  // "More" menu: the toolbar's button can read otherwise.
+  zoomParticipantsPanelTitle: {
+    depends: 'zoomMeetingManagerEnable',
+    group: 'integrations',
+    hidden: true,
+    platforms: ['win32'],
+    subgroup: 'zoomMeetingManager',
+    type: 'text',
+  },
   zoomMuteAllTitle: {
     depends: 'zoomMeetingManagerEnable',
     group: 'integrations',
@@ -1493,6 +1503,7 @@ export const defaultSettings: SettingsValues = {
   zoomMicOnTitle: null,
   zoomMuteAllTitle: null,
   zoomParticipantsButtonTitle: null,
+  zoomParticipantsPanelTitle: null,
   zoomReactButtonTitle: null,
   zoomScreenShareShortcut: null,
   zoomShareButtonTitle: null,

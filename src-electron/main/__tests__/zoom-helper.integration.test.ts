@@ -57,17 +57,51 @@ const ZOOM_SHORTCUTS_TOOLBAR = [
   'Fin, Alt+Q',
 ];
 const PANEL_HEADING = 'Participants (5)';
+// French Zoom 7.2.5 moves its Participants button between the toolbar and
+// "More" as it's used. Opened from "More" (where it's named after the panel),
+// the panel leaves a button in the toolbar that reads otherwise...
+const PANEL_OPEN_7_2_5_TOOLBAR = [
+  'Couper le son, son actuellement rétabli, Alt+A, La suppression du bruit est activée. Couper mon audio (Alt+A)',
+  'Arrêter ma vidéo, Alt+V',
+  'Chat, ouvrir le panneau, Alt+H',
+  'Lever la main',
+  'Partager, Ctrl+Alt+Shift+A',
+  'Participant·es, fermer le panneau, 1 participant·es, Alt+U',
+  'Fin, Alt+Q',
+];
+// ...which Zoom drops again once the panel closed through it.
+const MORE_ONLY_7_2_5_TOOLBAR = PANEL_OPEN_7_2_5_TOOLBAR.filter(
+  (name) => !name.startsWith('Participant·es'),
+);
+// "More"'s entries then (see GridEntries).
+const MORE_7_2_5_ENTRIES = [
+  'Participants',
+  'Enregistrer',
+  'Afficher les sous-titres',
+  'Salles de répartition',
+  'Docs',
+  'Tableaux blancs',
+  'Applis',
+  'Assistance',
+  'Informations sur la réunion',
+  'Outils de l’hôte',
+  'Paramètres',
+];
 
 /**
  * What came of a request (see ParticipantsRequest): the button's place in
  * the toolbar (-1: not found), and in the toolbar to open the panel again
- * with (`reopened`), the name the helper learned, and the one M³ keeps.
+ * with (`reopened`), its entry's place in "More" (`inMore`), the name the
+ * helper learned for the button, and the names M³ keeps: the button's and
+ * the panel's title.
  */
 interface ParticipantsReply {
   found: null | number;
+  inMore?: number;
   learned: null | string;
   reopened?: null | number;
   saved: null | string;
+  savedPanel: null | string;
 }
 
 /**
@@ -76,18 +110,20 @@ interface ParticipantsReply {
  * open, it reads its heading (`heading`). For the setup assistant, which
  * has an open panel closed through that button and opened again through it
  * (see CloseParticipantsPanelFirst), `toolbar` is the toolbar with the
- * panel open, and `reopenToolbar` the toolbar once it closed. `entry` is
- * the one the user picked in the setup assistant.
+ * panel open, and `reopenToolbar` the toolbar once it closed; `more`, the
+ * entries of "More" to open it from then. `entry` is the one the user
+ * picked in the setup assistant.
  */
 interface ParticipantsRequest {
   entry?: string;
   heading?: string;
+  more?: string[];
   reopenToolbar?: string[];
   toolbar?: string[];
 }
 
 // Sends each request as M³ does (see sendCommand and
-// tryZoomParticipantsEntry in src/helpers/zoom.ts): with the name kept, or
+// tryZoomParticipantsEntry in src/helpers/zoom.ts): with the names kept, or
 // the picked entry instead, then keeps what the helper learned, then the
 // picked entry once it found the button (to close and reopen the panel).
 // Then looks for the Share button in each toolbar of $ShareIn.
@@ -102,12 +138,13 @@ $scenarios = $json.DeserializeObject([IO.File]::ReadAllText($In, [Text.Encoding]
 $replies = New-Object System.Collections.ArrayList
 foreach ($scenario in $scenarios) {
   $saved = $scenario['saved']
+  $savedPanel = $scenario['savedPanel']
   $scenarioReplies = New-Object System.Collections.ArrayList
   foreach ($request in $scenario['requests']) {
     $sent = if ($request.ContainsKey('entry')) { $request['entry'] } else { $saved }
     # Deserialized like the helper's own requests: PowerShell would wrap a
     # dictionary built here, which the helper then wouldn't read.
-    [M3.ZoomHelper.Known]::Load($json.DeserializeObject($json.Serialize(@{ titles = @{ participants = $sent } })))
+    [M3.ZoomHelper.Known]::Load($json.DeserializeObject($json.Serialize(@{ titles = @{ participants = $sent; participantsPanel = $savedPanel } })))
     $found = $null
     if ($request.ContainsKey('toolbar')) { $found = [M3.ZoomHelper.Helper]::FindParticipantsButton([string[]]$request['toolbar']) }
     $opened = $found -ge 0
@@ -118,10 +155,13 @@ foreach ($scenario in $scenarios) {
       $opened = $opened -and $reopened -ge 0
     }
     if ($request.ContainsKey('heading')) { [M3.ZoomHelper.Helper]::LearnPanelHeading([string]$request['heading']) }
+    if ($request.ContainsKey('more')) { $reply['inMore'] = [M3.ZoomHelper.Helper]::FindParticipantsEntry([string[]]$request['more']) }
     $learned = $null
     if ([M3.ZoomHelper.Known]::Learned.ContainsKey('participants')) { $learned = [M3.ZoomHelper.Known]::Learned['participants'] }
     if ($learned) { $saved = $learned }
     if ($request.ContainsKey('entry') -and $opened) { $saved = $request['entry'] }
+    if ([M3.ZoomHelper.Known]::Learned.ContainsKey('participantsPanel')) { $savedPanel = [M3.ZoomHelper.Known]::Learned['participantsPanel'] }
+    $reply['savedPanel'] = $savedPanel
     $reply['found'] = $found
     $reply['learned'] = $learned
     $reply['saved'] = $saved
@@ -142,13 +182,29 @@ const PARTICIPANTS_SCENARIOS: {
   name: string;
   requests: ParticipantsRequest[];
   saved: null | string;
+  savedPanel?: string;
 }[] = [
   {
     expected: [
-      { found: -1, learned: null, saved: 'Participants' },
-      { found: 4, learned: null, saved: 'participant·es' },
-      { found: null, learned: null, saved: 'participant·es' },
-      { found: 4, learned: null, saved: 'participant·es' },
+      { found: -1, learned: null, saved: 'Participants', savedPanel: null },
+      {
+        found: 4,
+        learned: null,
+        saved: 'participant·es',
+        savedPanel: 'Participants',
+      },
+      {
+        found: null,
+        learned: null,
+        saved: 'participant·es',
+        savedPanel: 'Participants',
+      },
+      {
+        found: 4,
+        learned: null,
+        saved: 'participant·es',
+        savedPanel: 'Participants',
+      },
     ],
     name: 'opens the panel by the button the setup assistant was shown, for the startup check and the assistant run again, though the panel heading reads otherwise (MMM-V2-3MJ)',
     requests: [
@@ -171,10 +227,20 @@ const PARTICIPANTS_SCENARIOS: {
   },
   {
     expected: [
-      { found: 2, learned: 'participant·es', saved: 'participant·es' },
-      { found: null, learned: null, saved: 'participant·es' },
+      {
+        found: 2,
+        learned: 'participant·es',
+        saved: 'participant·es',
+        savedPanel: 'Participants',
+      },
+      {
+        found: null,
+        learned: null,
+        saved: 'participant·es',
+        savedPanel: 'Participants',
+      },
     ],
-    name: "goes by Zoom's own shortcut first, keeping the button's own name over the heading's",
+    name: "goes by Zoom's own shortcut first, keeping the button's own name apart from the heading's",
     requests: [
       { heading: PANEL_HEADING, toolbar: ZOOM_SHORTCUTS_TOOLBAR },
       { heading: PANEL_HEADING },
@@ -182,27 +248,36 @@ const PARTICIPANTS_SCENARIOS: {
     saved: 'Participants',
   },
   {
-    expected: [{ found: null, learned: 'Participants', saved: 'Participants' }],
-    name: "learns the heading's title while no name is known for the button (the panel opened by hand)",
+    expected: [
+      { found: null, learned: null, saved: null, savedPanel: 'Participants' },
+    ],
+    name: "learns the panel's title from its heading, apart from the button's name (the panel opened by hand)",
     requests: [{ heading: PANEL_HEADING }],
     saved: null,
   },
   {
     expected: [
-      { found: -1, learned: null, saved: 'Participants' },
+      { found: -1, learned: null, saved: 'Participants', savedPanel: null },
       {
         found: 4,
         learned: null,
         reopened: 4,
         saved: 'Participant·es',
+        savedPanel: 'Participants',
       },
       {
         found: 4,
         learned: null,
         reopened: 4,
         saved: 'Participant·es',
+        savedPanel: 'Participants',
       },
-      { found: 4, learned: null, saved: 'Participant·es' },
+      {
+        found: 4,
+        learned: null,
+        saved: 'Participant·es',
+        savedPanel: 'Participants',
+      },
     ],
     name: 'with the panel open, the name lost and the shortcut moved, finds no button to close it, then closes and reopens it through the one the user picks (MMM-V2-3MJ)',
     requests: [
@@ -229,7 +304,13 @@ const PARTICIPANTS_SCENARIOS: {
   },
   {
     expected: [
-      { found: 4, learned: null, reopened: 4, saved: 'participant·es' },
+      {
+        found: 4,
+        learned: null,
+        reopened: 4,
+        saved: 'participant·es',
+        savedPanel: 'Participants',
+      },
     ],
     name: 'with the panel open, closes and reopens it through a button the user picked with the panel closed',
     requests: [
@@ -240,6 +321,38 @@ const PARTICIPANTS_SCENARIOS: {
       },
     ],
     saved: 'participant·es',
+  },
+  {
+    expected: [
+      {
+        found: 5,
+        inMore: 0,
+        learned: 'Participant·es',
+        saved: 'Participant·es',
+        savedPanel: 'Participants',
+      },
+      {
+        found: -1,
+        inMore: 0,
+        learned: null,
+        saved: 'Participant·es',
+        savedPanel: 'Participants',
+      },
+    ],
+    name: 'reopens the panel from "More" by its title once the toolbar\'s button taught another name (Zoom 7.2.5, whose toolbar changes as it\'s used)',
+    requests: [
+      // The setup assistant's checks, with the panel open from "More", where
+      // the user picked it: closed through the toolbar's button, then
+      // reopened from "More", Zoom having dropped that button again.
+      {
+        heading: 'Participants (1)',
+        more: MORE_7_2_5_ENTRIES,
+        toolbar: PANEL_OPEN_7_2_5_TOOLBAR,
+      },
+      // The next startup check, with the panel closed.
+      { more: MORE_7_2_5_ENTRIES, toolbar: MORE_ONLY_7_2_5_TOOLBAR },
+    ],
+    saved: 'Participants',
   },
 ];
 
@@ -545,9 +658,10 @@ describe.runIf(process.platform === 'win32')(
           writeFileSync(
             input,
             JSON.stringify(
-              PARTICIPANTS_SCENARIOS.map(({ requests, saved }) => ({
+              PARTICIPANTS_SCENARIOS.map(({ requests, saved, savedPanel }) => ({
                 requests,
                 saved,
+                savedPanel: savedPanel ?? null,
               })),
             ),
             'utf8',

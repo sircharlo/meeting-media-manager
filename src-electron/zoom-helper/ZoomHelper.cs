@@ -326,7 +326,14 @@ namespace M3.ZoomHelper
         public static string MicOn;
         public static string MicOff;
         public static string JoinAudio;
+        /// <summary>The Participants button's own name, as last found in the
+        /// toolbar or picked by the user.</summary>
         public static string Participants;
+        /// <summary>The participants panel's title ("Participants" in
+        /// "Participants (5)"), which is also what Zoom calls its entry in
+        /// "More", where the toolbar's button can read otherwise (see
+        /// Helper.IsParticipantsName).</summary>
+        public static string ParticipantsPanel;
         public static string MuteAll;
         public static string StopShare;
         public static readonly Dictionary<string, object> Learned = new Dictionary<string, object>();
@@ -340,6 +347,7 @@ namespace M3.ZoomHelper
             MicOff = Get(titles, "micOff");
             JoinAudio = Get(titles, "joinAudio");
             Participants = Get(titles, "participants");
+            ParticipantsPanel = Get(titles, "participantsPanel");
             MuteAll = Get(titles, "muteAll");
             StopShare = Get(titles, "stopShare");
         }
@@ -357,7 +365,8 @@ namespace M3.ZoomHelper
             return new Dictionary<string, object>
             {
                 { "joinAudio", JoinAudio }, { "micOff", MicOff }, { "micOn", MicOn },
-                { "muteAll", MuteAll }, { "participants", Participants }, { "stopShare", StopShare },
+                { "muteAll", MuteAll }, { "participants", Participants },
+                { "participantsPanel", ParticipantsPanel }, { "stopShare", StopShare },
             };
         }
 
@@ -369,6 +378,7 @@ namespace M3.ZoomHelper
             {
                 case "joinAudio": if (JoinAudio == title) return; JoinAudio = title; break;
                 case "participants": if (Participants == title) return; Participants = title; break;
+                case "participantsPanel": if (ParticipantsPanel == title) return; ParticipantsPanel = title; break;
                 case "muteAll": if (MuteAll == title) return; MuteAll = title; break;
                 case "stopShare": if (StopShare == title) return; StopShare = title; break;
                 default: return;
@@ -1947,8 +1957,10 @@ namespace M3.ZoomHelper
         /// <summary>Presses the toolbar's Participants button: known by its
         /// learned name or Zoom's Alt+U shortcut, in the toolbar or in "More"
         /// (which opens the panel straight away). False if it's nowhere to
-        /// be found.</summary>
-        static bool PressParticipantsButton(El window)
+        /// be found. `quiet` (M3's every-second reading of raised hands)
+        /// doesn't open "More" again for a while once it had no entry by the
+        /// names known: it would flash over the meeting every second.</summary>
+        static bool PressParticipantsButton(El window, bool quiet = false)
         {
             var buttons = ToolbarButtons(window);
             var names = new List<string>();
@@ -1959,45 +1971,80 @@ namespace M3.ZoomHelper
                 Press(buttons[index]);
                 return true;
             }
-            if (string.IsNullOrEmpty(Known.Participants)) return false;
+            if (string.IsNullOrEmpty(Known.Participants) && string.IsNullOrEmpty(Known.ParticipantsPanel)) return false;
+            var known = Known.Participants + "\n" + Known.ParticipantsPanel;
+            if (quiet && known == moreMissedFor && DateTime.UtcNow < moreMissedUntil) return false;
             var grid = OpenMoreGrid(window);
             if (grid == null) return false;
-            foreach (var entry in GridEntries(grid))
+            var entries = GridEntries(grid);
+            var titles = new List<string>(entries.Keys);
+            var entry = FindParticipantsEntry(titles);
+            if (entry < 0)
             {
-                if (!IsParticipantsName(entry.Key, Known.Participants)) continue;
-                Press(entry.Value);
-                return true;
+                CloseAll(MoreGridClass);
+                moreMissedFor = known;
+                moreMissedUntil = DateTime.UtcNow.AddMinutes(MoreMissQuietMinutes);
+                return false;
             }
-            CloseAll(MoreGridClass);
-            return false;
+            moreMissedFor = null;
+            Press(entries[titles[entry]]);
+            return true;
         }
 
-        /// <summary>Whether a control's name is the Participants button's,
-        /// whatever its case: French Zoom 7.2 starts it with a capital only
-        /// while the panel is open ("Participant·es, fermer le panneau, …"
-        /// then, "participant·es, ouvrir le panneau, …" once
-        /// closed).</summary>
-        static bool IsParticipantsName(string name, string title)
+        // The names "More" last had no Participants entry by, and until when
+        // the quiet reading of raised hands leaves it shut for them (see
+        // PressParticipantsButton). The helper runs for as long as M3 does.
+        static string moreMissedFor;
+        static DateTime moreMissedUntil;
+        const int MoreMissQuietMinutes = 5;
+
+        /// <summary>Whether a control's name is Participants: the toolbar
+        /// button's as learned, or the panel's title, whatever its case.
+        /// Zoom 7.2 doesn't name them alike: in French, "Participants" (the
+        /// panel's title, and its entry in "More") once Zoom moved the
+        /// button there, but "Participant·es, fermer le panneau, …" in the
+        /// toolbar, which starts with a capital only while the panel is open
+        /// ("participant·es, ouvrir le panneau, …" once closed). Zoom moves
+        /// the button between the toolbar and "More" as it's used, so
+        /// learning one name must never lose the other: the setup
+        /// assistant's checks found the toolbar's, then couldn't reopen the
+        /// panel from "More" by it, and asked the user which entry it was,
+        /// over and over.</summary>
+        static bool IsParticipantsName(string name)
+        {
+            return SameTitle(name, Known.Participants) || SameTitle(name, Known.ParticipantsPanel);
+        }
+
+        static bool SameTitle(string name, string title)
         {
             return !string.IsNullOrEmpty(title) && string.Equals(name, title, StringComparison.OrdinalIgnoreCase);
         }
 
         /// <summary>Which of the toolbar's buttons (their names, left to
-        /// right) is Participants: the one with Zoom's Alt+U, else the one
-        /// named as learned (whatever its case, see IsParticipantsName); its
-        /// name is learned when new. -1 if none is.</summary>
+        /// right) is Participants: the one with Zoom's Alt+U, else one named
+        /// as learned (see IsParticipantsName); its name is learned when new.
+        /// -1 if none is.</summary>
         public static int FindParticipantsButton(IList<string> names)
         {
             var index = -1;
             for (var i = 0; i < names.Count; i++)
                 if (HasHotkey(names[i], HotkeyParticipants)) index = i;
-            var known = Known.Participants;
             for (var i = 0; index < 0 && i < names.Count; i++)
-                if (IsParticipantsName(FirstSegment(names[i]), known)) index = i;
+                if (IsParticipantsName(FirstSegment(names[i]))) index = i;
             if (index < 0) return index;
             var name = FirstSegment(names[index]);
-            if (!IsParticipantsName(name, known)) Known.Learn("participants", name);
+            if (!SameTitle(name, Known.Participants)) Known.Learn("participants", name);
             return index;
+        }
+
+        /// <summary>Which of the "More" grid's entries (their titles, see
+        /// GridEntries) is Participants, by either name it's known by (see
+        /// IsParticipantsName). -1 if none is.</summary>
+        public static int FindParticipantsEntry(IList<string> titles)
+        {
+            for (var i = 0; i < titles.Count; i++)
+                if (IsParticipantsName(titles[i])) return i;
+            return -1;
         }
 
         /// <summary>For the setup assistant's check (`reopen`): closes the
@@ -2015,26 +2062,36 @@ namespace M3.ZoomHelper
         static void CloseParticipantsPanelFirst(El window)
         {
             if (!ParticipantsPanelOpen(window) || PoppedOutPanel() != null) return;
+            // Its title, to find it in "More" by, should Zoom move its button
+            // there on closing.
+            LearnParticipantsNames(window);
             var before = ZoomWindows();
             if (!PressParticipantsButton(window)) throw new ZoomActionError("participants-button-not-found");
-            if (WaitUntil(() => !ParticipantsPanelOpen(window), 5000)) return;
+            if (WaitUntil(() => !ParticipantsPanelOpen(window), 5000))
+            {
+                // The meeting window narrows as the panel closes, and Zoom
+                // closes the menus open while it does: "More" would close
+                // under the press that reopens the panel.
+                Thread.Sleep(PanelSettleMs);
+                return;
+            }
             DismissNewWindows(before);
             throw new ZoomActionError("participants-panel-not-closed");
         }
 
+        const int PanelSettleMs = 500;
+
         /// <summary>Remembers the open participants panel's title
-        /// ("Participants" in "Participants (5)") as the Participants button's
-        /// name, only while none is known: the panel may have been opened by
-        /// hand. The button isn't always named like the panel (in French
-        /// Zoom 7.2, "participant·es, ouvrir le panneau, …" above a
-        /// "Participants (5)" heading), so the name it was found by, or the
-        /// one the user picked in the setup assistant, stays: replaced by the
-        /// heading's, the button was found only by Zoom's Alt+U from then on,
-        /// and not at all once that shortcut was changed (MMM-V2-3MJ).</summary>
+        /// ("Participants" in "Participants (5)"), which is also its entry's
+        /// in "More" (see IsParticipantsName): the panel may have been opened
+        /// by hand. It's kept apart from the button's name, which can read
+        /// otherwise (in French Zoom 7.2, "participant·es, ouvrir le panneau,
+        /// …" above a "Participants (5)" heading): replaced by the heading's,
+        /// the button was found only by Zoom's Alt+U from then on, and not at
+        /// all once that shortcut was changed (MMM-V2-3MJ).</summary>
         public static void LearnPanelHeading(string heading)
         {
-            if (!string.IsNullOrEmpty(Known.Participants)) return;
-            Known.Learn("participants", CountedTitle.Match(heading ?? "").Groups[1].Value.Trim());
+            Known.Learn("participantsPanel", CountedTitle.Match(heading ?? "").Groups[1].Value.Trim());
         }
 
         /// <summary>Remembers what the open participants panel shows: its
@@ -2042,30 +2099,44 @@ namespace M3.ZoomHelper
         /// name.</summary>
         static void LearnParticipantsNames(El window)
         {
-            var heading = ParticipantsHeading(window);
-            if (heading != null) LearnPanelHeading(heading.Name);
+            LearnPanelTitle(window);
             MuteAllButton(window);
         }
 
+        static void LearnPanelTitle(El window)
+        {
+            var heading = ParticipantsHeading(window);
+            if (heading != null) LearnPanelHeading(heading.Name);
+        }
+
         /// <summary>Opens the participants panel, through its button (see
-        /// PressParticipantsButton) or else Zoom's Alt+U. When neither works,
-        /// M3 asks the user which entry it is (participants-button-not-found),
-        /// as it does for Share; a button that was found but opened no panel
-        /// is participants-panel-not-opened.</summary>
-        static void OpenParticipantsPanel(El window)
+        /// PressParticipantsButton) or else Zoom's Alt+U (`typeKeys`), typed
+        /// only once the meeting window is really in front: it would go to
+        /// whatever else is. When neither works, M3 asks the user which entry
+        /// it is (participants-button-not-found), as it does for Share; a
+        /// button that was found but opened no panel is
+        /// participants-panel-not-opened.</summary>
+        static void OpenParticipantsPanel(El window, bool typeKeys = true)
         {
             if (!ParticipantsPanelOpen(window))
             {
-                var pressed = PressParticipantsButton(window);
-                if (!pressed)
-                {
-                    Focus(window);
-                    AltKey('U');
-                }
+                var pressed = PressParticipantsButton(window, !typeKeys);
+                if (!pressed && !(typeKeys && TypeParticipantsShortcut(window)))
+                    throw new ZoomActionError("participants-button-not-found");
                 if (!WaitUntil(() => ParticipantsPanelOpen(window), 5000))
                     throw new ZoomActionError(pressed ? "participants-panel-not-opened" : "participants-button-not-found");
             }
             LearnParticipantsNames(window);
+        }
+
+        /// <summary>Types Zoom's Alt+U into the meeting window, once it's in
+        /// front and no key is held. False, typing nothing, if it isn't.</summary>
+        static bool TypeParticipantsShortcut(El window)
+        {
+            Focus(window);
+            if (Native.GetForegroundWindow() != HandleOf(window) || ModifierHeld()) return false;
+            AltKey('U');
+            return true;
         }
 
         public static Dictionary<string, object> MuteAll(bool allowSelfUnmute)
@@ -3005,9 +3076,14 @@ namespace M3.ZoomHelper
             }
             handsList = null;
             var window = HandsWindow();
-            // An open panel is read as it is: its buttons' names were learned
-            // when it was opened.
-            if (!ParticipantsPanelOpen(window)) OpenParticipantsPanel(window);
+            // M3 reads hands every second, while the user works in other
+            // windows: it opens the panel only by a button it knows, never by
+            // typing Zoom's Alt+U into whatever is in front. An open panel is
+            // read as it is, its title learned (to find it in "More" by,
+            // should the user open it by hand): its buttons' names were
+            // learned when it was opened.
+            if (!ParticipantsPanelOpen(window)) OpenParticipantsPanel(window, false);
+            else LearnPanelTitle(window);
             var list = ParticipantsList(window);
             if (list == null) return new List<El>();
             handsList = list;
@@ -3760,22 +3836,27 @@ namespace M3.ZoomHelper
         /// <summary>Switches a two-state toolbar button (the microphone or the
         /// camera) once and reports its name before and after, so the setup
         /// assistant can learn both names (they're only shown in the user's
-        /// Zoom language).</summary>
+        /// Zoom language). The new name counts once read twice in a row: one
+        /// Zoom shows only while it switches, kept as the button's, would
+        /// leave its state unreadable from then on.</summary>
         static Dictionary<string, object> ToggleButton(Func<El> find, string what)
         {
             var button = find();
             if (button == null) throw new ZoomActionError(what + "-button-not-found");
             var before = FirstSegment(button.Name);
             Press(button);
-            string after = null;
+            string read = null;
+            string previous = null;
             var changed = WaitUntil(() =>
             {
+                previous = read;
                 var latest = find();
-                after = latest == null ? null : FirstSegment(latest.Name);
-                return after != null && after != before;
+                read = latest == null ? null : FirstSegment(latest.Name);
+                return read != null && read != before && read == previous;
             }, WaitTimeoutMs);
-            if (!changed) throw new ZoomActionError(what + "-not-changed");
-            return new Dictionary<string, object> { { "after", after }, { "before", before } };
+            // What was read, for the report: the same name, or no button.
+            if (!changed) throw new ZoomActionError(what + "-not-changed:" + before + " -> " + (read ?? "no button"));
+            return new Dictionary<string, object> { { "after", read }, { "before", before } };
         }
 
         public static Dictionary<string, object> ToggleVideo()
@@ -4326,9 +4407,9 @@ namespace M3.ZoomHelper
         /// <summary>While sharing, Zoom hides its meeting window, participants
         /// list included (and showing it again by hand only shows it blank):
         /// this opens the list in a window of its own instead, through the
-        /// share toolbar's Participants button, known by Zoom's Alt+U or the
-        /// name learned for the toolbar's. Zoom closes that window once
-        /// sharing stops. Replies whether it was opened (false: already open).</summary>
+        /// share toolbar's Participants button, known by Zoom's Alt+U or a
+        /// name learned for it (see IsParticipantsName). Zoom closes that
+        /// window once sharing stops. Replies whether it was opened (false: already open).</summary>
         public static Dictionary<string, object> ShareParticipants()
         {
             if (TopWindows(PoppedOutPanelClass, true).Count > 0) return Changed(false);
@@ -4336,7 +4417,8 @@ namespace M3.ZoomHelper
             El button = null;
             foreach (var candidate in buttons)
                 if (HasHotkey(candidate.Name, HotkeyParticipants)) button = candidate;
-            if (button == null) button = ByName(buttons, Known.Participants);
+            foreach (var candidate in buttons)
+                if (button == null && IsParticipantsName(FirstSegment(candidate.Name))) button = candidate;
             if (button == null) throw new ZoomActionError("participants-button-not-found");
             Press(button);
             if (WaitForWindow(PoppedOutPanelClass, 4000) == null) throw new ZoomActionError("participants-panel-not-opened");
