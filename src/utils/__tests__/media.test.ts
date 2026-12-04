@@ -6,6 +6,7 @@ import {
   getContainFitRect,
   getFileNameMaskFromPubMediaId,
   getFrameRateFromFrameSteps,
+  getMediaPreviewPlan,
   isAudio,
   isExpectedMediaAccessError,
   isGpuDecodeError,
@@ -410,6 +411,86 @@ describe('Media Utilities', () => {
         expect(getCaptureFrameRate(videoFrameRate, true)).toBe(cap);
       },
     );
+
+    // Under a lower ceiling (all software): every nth frame, evenly.
+    it.each([
+      [24000 / 1001, 12],
+      [30000 / 1001, 15],
+      [30, 15],
+      [60000 / 1001, 15],
+      [60, 15],
+      [120, 15],
+      [25, 13],
+      [10, 10],
+      [undefined, 12],
+    ])('caps a %s fps video at %i under a ceiling of 15', (rate, cap) => {
+      expect(getCaptureFrameRate(rate, false, 15)).toBe(cap);
+    });
+
+    it('keeps every nth frame in high quality too, under the ceiling', () => {
+      expect(getCaptureFrameRate(60, true, 15)).toBe(15);
+      expect(getCaptureFrameRate(50, true)).toBe(25);
+      expect(getCaptureFrameRate(undefined, true, 15)).toBe(15);
+    });
+  });
+
+  describe('getMediaPreviewPlan', () => {
+    const status = (
+      applied: 'all-software' | 'full' | 'software-ui',
+      featureStatus: Record<string, string> | { error: string } = {},
+    ) => ({ applied, featureStatus });
+
+    it('mirrors, then falls back to the canvas, with full acceleration or no status', () => {
+      const plan = {
+        capture: true,
+        fallback: 'canvas',
+        softwareCompositing: false,
+      };
+      expect(getMediaPreviewPlan()).toEqual(plan);
+      expect(getMediaPreviewPlan(status('full'))).toEqual(plan);
+    });
+
+    it('decodes a second time on the GPU in software UI when the GPU decodes video', () => {
+      expect(
+        getMediaPreviewPlan(
+          status('software-ui', { video_decode: 'enabled_on' }),
+        ),
+      ).toEqual({
+        capture: false,
+        fallback: 'video',
+        softwareCompositing: false,
+      });
+    });
+
+    it.each<Record<string, string>>([
+      { video_decode: 'disabled_software' },
+      { video_decode: 'unavailable_software' },
+      {},
+      { error: 'GPU process not ready' },
+    ])(
+      'mirrors in software UI when video decoding is not on the GPU (%o)',
+      (featureStatus) => {
+        expect(
+          getMediaPreviewPlan(status('software-ui', featureStatus)),
+        ).toEqual({
+          capture: true,
+          fallback: 'video',
+          softwareCompositing: false,
+        });
+      },
+    );
+
+    it('mirrors within the CPU limits in all software, falling back to the video element', () => {
+      expect(
+        getMediaPreviewPlan(
+          status('all-software', { video_decode: 'enabled_on' }),
+        ),
+      ).toEqual({
+        capture: true,
+        fallback: 'video',
+        softwareCompositing: true,
+      });
+    });
   });
 
   describe('readPositionReport', () => {
@@ -432,9 +513,10 @@ describe('Media Utilities', () => {
         at: 1500,
         time: 3,
       });
-      expect(
-        readPositionReport({ at: Number.NaN, time: 3 }, 1500),
-      ).toEqual({ at: 1500, time: 3 });
+      expect(readPositionReport({ at: Number.NaN, time: 3 }, 1500)).toEqual({
+        at: 1500,
+        time: 3,
+      });
     });
 
     it.each([undefined, null, 4, 'x', {}, { at: 1, time: Number.NaN }])(

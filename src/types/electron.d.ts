@@ -14,6 +14,7 @@ import type {
   PlaybackConversionRequest,
   PlaybackConversionResult,
 } from 'src/types/media-conversion';
+import type { GraphicsMode, GraphicsStatus } from 'src/types/settings';
 import type {
   ZoomCommand,
   ZoomCommandResult,
@@ -248,6 +249,7 @@ export interface ElectronApi {
   getBetaUpdatesPath: () => Promise<string>;
   /** The FFmpeg that ships with M³, if any (see src-electron/main/ffmpeg.ts). */
   getBundledFfmpegPath: () => Promise<null | string>;
+  getGraphicsStatus: () => Promise<GraphicsStatus>;
   /**
    * The installed Zoom's version, from its files (Windows and macOS); null
    * where it can't be told.
@@ -535,7 +537,7 @@ export interface ElectronApi {
    *   Windows, which has no such bit.
    */
   setExecutable: (path: string) => Promise<boolean>;
-  setHardwareAcceleration: (disabled: boolean) => void;
+  setGraphicsMode: (mode: GraphicsMode) => void;
   setPathProbeNotificationPaths: (paths: string[]) => void;
   showFileOnWindows: (filePath: string) => Promise<void>;
   /** Serves the remote view (a read-only page) on the local network. */
@@ -650,6 +652,7 @@ export type ElectronIpcInvokeKey =
   | 'exportHtmlToPdf'
   | 'extractNestedZipEntry'
   | 'forgetRemoteViewDevice'
+  | 'get-graphics-status'
   | 'getAllScreens'
   | 'getAppDataPath'
   | 'getBetaUpdatesPath'
@@ -683,7 +686,7 @@ export type ElectronIpcInvokeKey =
   | 'renameRemoteViewDevice'
   | 'restartZoomHelper'
   | 'saveFileDialog'
-  | 'set-hardware-acceleration'
+  | 'set-graphics-mode'
   | 'setExecutable'
   | 'startRemoteView'
   | 'startSecurityScopedAccess'

@@ -91,6 +91,15 @@ export const electronApi: ElectronApi = {
   getAppDataPath: async () => fakePath('app'),
   getBetaUpdatesPath: async () => fakePath('app/beta-updates', false),
   getBundledFfmpegPath: async () => null,
+  getGraphicsStatus: async () => ({
+    applied: 'full',
+    featureStatus: {},
+    forcedThisLaunch: false,
+    hardwareAccelerationEnabled: true,
+    legacyAccelerationDisabled: false,
+    nextLaunch: 'full',
+    requested: 'full',
+  }),
   getInstalledZoomVersion: async () => null,
   getLocales: async () => [],
   getLocalPathFromFileObject: function (fileObject) {
@@ -299,7 +308,7 @@ export const electronApi: ElectronApi = {
   setExecutable: function (path) {
     throw new Error('Function not implemented.');
   },
-  setHardwareAcceleration: function (disabled) {
+  setGraphicsMode: function (mode) {
     throw new Error('Function not implemented.');
   },
   setPathProbeNotificationPaths: function (paths) {

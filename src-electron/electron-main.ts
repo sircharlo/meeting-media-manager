@@ -1,3 +1,5 @@
+import type { GraphicsMode, GraphicsStatus } from 'src/types/settings';
+
 import { captureException, init as initSentry } from '@sentry/electron/main';
 import { bugs, homepage, name, repository, version } from 'app/package.json';
 import {
@@ -64,6 +66,7 @@ import {
 } from 'src-electron/main/window/window-main';
 import 'src-electron/main/ipc';
 import 'src-electron/main/security';
+import { GRAPHICS_MODES } from 'src/constants/graphics';
 import { log, scrubUserPathsDeep } from 'src/shared/vanilla';
 import { join } from 'upath';
 
@@ -71,6 +74,28 @@ import { registerQuasarRuntime } from '#q-app/electron/main';
 
 const GPU_DIAGNOSTICS_FILE = 'gpu-diagnostics.json';
 const HW_ACCEL_FILE = 'hw-accel-disabled.json';
+
+// What this launch runs, what the user asked for, and what the next launch
+// will run. Kept in memory so the renderer can show the difference without
+// reading the file, and so the crash handler does not need to parse it again.
+let appliedGraphicsMode: GraphicsMode = 'full';
+let requestedGraphicsMode: GraphicsMode = 'full';
+let nextLaunchGraphicsMode: GraphicsMode = 'full';
+let forcedThisLaunch = false;
+// This launch started from a file an older build wrote with acceleration
+// turned off by the user (see readStoredGraphicsMode).
+let legacyAccelerationDisabled = false;
+
+// Keep the interface (canvas, raster) on the CPU while the display compositor
+// - and therefore video presentation and hardware decoding - stay on the GPU.
+const SOFTWARE_UI_SWITCHES = [
+  'disable-accelerated-2d-canvas',
+  'disable-gpu-rasterization',
+  'disable-oop-rasterization',
+];
+
+const isGraphicsMode = (value: unknown): value is GraphicsMode =>
+  GRAPHICS_MODES.includes(value as GraphicsMode);
 
 protocol.registerSchemesAsPrivileged([
   {
@@ -204,7 +229,11 @@ async function captureGpuCrash(
       gpuDiagnostic: snapshot,
     },
     extra: { ...details, gpuInfo: basicGpuInfo },
-    tags: { reason: details.reason, type },
+    tags: {
+      graphicsMode: appliedGraphicsMode,
+      reason: details.reason,
+      type,
+    },
   });
 }
 
@@ -322,6 +351,12 @@ function getGpuDiagnosticSnapshot(reason: string, details?: unknown) {
       xdgSessionType: process.env.XDG_SESSION_TYPE,
     },
     gpuFeatureStatus: getGpuFeatureStatus(),
+    graphicsMode: {
+      applied: appliedGraphicsMode,
+      forcedThisLaunch,
+      nextLaunch: nextLaunchGraphicsMode,
+      requested: requestedGraphicsMode,
+    },
     platform: {
       arch: process.arch,
       platform: process.platform,
@@ -387,6 +422,35 @@ function isTruthyEnvironmentValue(value: string | undefined) {
   return value === '1' || value?.toLowerCase() === 'true';
 }
 
+function logGpuFeatureStatus() {
+  try {
+    const featureStatus = getGpuFeatureStatus();
+    log(
+      `GPU feature status: ${JSON.stringify(featureStatus)}`,
+      'electron',
+      'log',
+    );
+
+    const videoDecode =
+      'error' in featureStatus ? undefined : featureStatus.video_decode;
+    if (
+      appliedGraphicsMode === 'software-ui' &&
+      videoDecode &&
+      !videoDecode.startsWith('enabled')
+    ) {
+      log(
+        `Video decode is not hardware accelerated in software UI mode: ${videoDecode}`,
+        'electron',
+        'warn',
+      );
+    }
+  } catch (error) {
+    captureElectronError(error, {
+      contexts: { fn: { name: 'logGpuFeatureStatus' } },
+    });
+  }
+}
+
 async function readGpuDiagnosticSnapshots() {
   try {
     const data = await readJsonResilient(
@@ -423,35 +487,49 @@ if (gotTheLock) {
   const crashCount = recordStartupCrashCount();
   log(`Startup crash count: ${crashCount}`, 'electron', 'log');
 
-  if (crashCount >= 3) {
-    if (!isHwAccelDisabled()) {
-      log(
-        'Detected crash loop (3+ crashes). Disabling hardware acceleration.',
-        'electron',
-        'warn',
-      );
-      setHwAccelDisabled(true, true);
-    }
+  const storedGraphicsMode = readStoredGraphicsMode();
+  requestedGraphicsMode = storedGraphicsMode.requested;
+  legacyAccelerationDisabled = storedGraphicsMode.legacyDisabled === true;
+  let graphicsMode = storedGraphicsMode.forced ?? storedGraphicsMode.requested;
+  const crashLoopForcedGraphics =
+    crashCount >= 3 && graphicsMode !== 'all-software';
+
+  if (crashLoopForcedGraphics) {
+    log(
+      'Detected crash loop (3+ crashes). Switching graphics to all software.',
+      'electron',
+      'warn',
+    );
+    graphicsMode = 'all-software';
   }
 
-  // Check if hardware acceleration should be disabled
-  if (isHwAccelDisabled()) {
-    app.disableHardwareAcceleration();
-    log('Hardware acceleration disabled', 'electron', 'log');
+  forcedThisLaunch =
+    storedGraphicsMode.forced !== undefined || crashLoopForcedGraphics;
+  appliedGraphicsMode = graphicsMode;
+  nextLaunchGraphicsMode = requestedGraphicsMode;
+  applyGraphicsMode(graphicsMode);
 
-    if (PLATFORM === 'linux') {
-      app.commandLine.appendSwitch('disable-gpu-sandbox');
-      log(
-        'GPU sandbox disabled while using hardware-acceleration crash fallback',
-        'electron',
-        'log',
-      );
-    }
-  } else {
-    log('Hardware acceleration enabled', 'electron', 'log');
+  // A crash forced software rendering for this launch only. Clear the forced
+  // mode now so the next launch uses the user's own choice again, and tell
+  // the renderer what happened.
+  if (forcedThisLaunch) {
+    persistGraphicsMode(requestedGraphicsMode);
+    app.on('browser-window-created', (_, window) => {
+      window.webContents.on('did-finish-load', () => {
+        window.webContents.send('hardware-acceleration-temporary-disabled');
+      });
+    });
   }
 
   configureChromiumGpuDiagnostics();
+
+  // One line per launch so a report can show whether video decode really
+  // stayed on the GPU in the chosen mode (the point of "software UI").
+  // Only once the GPU process has reported: until its first gpu-info-update
+  // (still the case at `ready`, and after getGPUInfo('basic')) every feature
+  // reads "disabled_software", even with full acceleration, which would log
+  // a false video-decode warning on every software UI launch (Electron 45).
+  app.once('gpu-info-update', logGpuFeatureStatus);
 
   app.on('second-instance', () => {
     // Someone tried to run a second instance, we should focus our globalThis.
@@ -510,14 +588,32 @@ if (gotTheLock) {
       // Send to telemetry and save local diagnostics before Chromium can abort.
       void captureGpuCrash(type, details);
 
-      if (!isHwAccelDisabled()) {
+      // Step down from whichever of "running now" and "queued for next
+      // launch" is already the safer one, so a crash during a forced launch
+      // can never move the next launch back up in acceleration.
+      const fallbackGraphicsMode = getNextGraphicsFallback(
+        getMoreSevereGraphicsMode(appliedGraphicsMode, nextLaunchGraphicsMode),
+      );
+
+      if (fallbackGraphicsMode) {
         log(
-          `Detected ${type} crash (${details.reason}). Disabling hardware acceleration for next run.`,
+          `Detected ${type} crash (${details.reason}). Switching graphics to ${fallbackGraphicsMode} for next run.`,
           'electron',
           'log',
         );
-        // Persist to user prefs for next run and notify user
-        setHwAccelDisabled(true, true);
+        forceGraphicsModeForNextLaunch(fallbackGraphicsMode);
+      } else if (
+        appliedGraphicsMode === 'all-software' &&
+        requestedGraphicsMode !== 'all-software'
+      ) {
+        // Already at the safest mode and it still crashed: keep it for the
+        // next launch rather than stepping back up to the requested mode.
+        log(
+          `Detected ${type} crash (${details.reason}). Keeping all software graphics for the next run.`,
+          'electron',
+          'log',
+        );
+        forceGraphicsModeForNextLaunch('all-software');
       }
     }
 
@@ -544,7 +640,7 @@ if (gotTheLock) {
     if (gpuCrashCount >= 2 && !hasRelaunchedForGpuCrash) {
       hasRelaunchedForGpuCrash = true;
       log(
-        'Repeated GPU crashes this session. Relaunching with hardware acceleration disabled.',
+        'Repeated GPU crashes this session. Relaunching with all software graphics.',
         'electron',
         'warn',
       );
@@ -674,6 +770,27 @@ process.stderr.on('error', (err: NodeJS.ErrnoException) => {
   });
 });
 
+function applyGraphicsMode(mode: GraphicsMode) {
+  if (mode === 'software-ui') {
+    for (const graphicsSwitch of SOFTWARE_UI_SWITCHES) {
+      app.commandLine.appendSwitch(graphicsSwitch);
+    }
+    log('Graphics mode: software UI, hardware video', 'electron', 'log');
+    return;
+  }
+
+  if (mode === 'all-software') {
+    app.disableHardwareAcceleration();
+    if (PLATFORM === 'linux') {
+      app.commandLine.appendSwitch('disable-gpu-sandbox');
+    }
+    log('Graphics mode: all software', 'electron', 'log');
+    return;
+  }
+
+  log('Graphics mode: full hardware acceleration', 'electron', 'log');
+}
+
 function createWindowAndCaptureErrors() {
   app
     .whenReady()
@@ -690,17 +807,43 @@ function createWindowAndCaptureErrors() {
     );
 }
 
-function isHwAccelDisabled() {
-  try {
-    const data = readJsonResilientSync(
-      app.getPath('userData'),
-      HW_ACCEL_FILE,
-    ) as null | { disabled?: boolean };
-    return data?.disabled === true;
-  } catch (error) {
-    log('Failed to read hw accel setting:', 'electron', 'warn', error);
+function forceGraphicsModeForNextLaunch(mode: GraphicsMode) {
+  nextLaunchGraphicsMode = mode;
+  persistGraphicsMode(requestedGraphicsMode, mode);
+
+  // Only notify about a crash when the mode was changed because of an actual
+  // crash, not when the user picked it in settings.
+  if (mainWindowInfo.mainWindow && !mainWindowInfo.mainWindow.isDestroyed()) {
+    mainWindowInfo.mainWindow.webContents.send('gpu-crash-detected');
   }
-  return false;
+}
+
+function getGraphicsStatus(): GraphicsStatus {
+  return {
+    applied: appliedGraphicsMode,
+    featureStatus: getGpuFeatureStatus() as GraphicsStatus['featureStatus'],
+    forcedThisLaunch,
+    hardwareAccelerationEnabled: getHardwareAccelerationEnabled(),
+    legacyAccelerationDisabled,
+    nextLaunch: nextLaunchGraphicsMode,
+    requested: requestedGraphicsMode,
+  };
+}
+
+function getMoreSevereGraphicsMode(
+  first: GraphicsMode,
+  second: GraphicsMode,
+): GraphicsMode {
+  return GRAPHICS_MODES.indexOf(first) >= GRAPHICS_MODES.indexOf(second)
+    ? first
+    : second;
+}
+
+/** The next less-accelerated mode, or undefined at the bottom of the ladder. */
+function getNextGraphicsFallback(mode: GraphicsMode): GraphicsMode | undefined {
+  if (mode === 'full') return 'software-ui';
+  if (mode === 'software-ui') return 'all-software';
+  return undefined;
 }
 
 function openExternalAndCaptureErrors(url: string) {
@@ -711,58 +854,110 @@ function openExternalAndCaptureErrors(url: string) {
   );
 }
 
-function setHwAccelDisabled(disabled: boolean, temporary = false) {
+function persistGraphicsMode(requested: GraphicsMode, forced?: GraphicsMode) {
   try {
-    writeJsonResilientSync(app.getPath('userData'), HW_ACCEL_FILE, {
-      disabled,
-      temporary,
-    });
-    if (disabled && temporary) {
-      // Only notify about a crash when hardware acceleration was disabled
-      // because of an actual crash, not when the user disabled it manually
-      // via settings.
-      if (
-        mainWindowInfo.mainWindow &&
-        !mainWindowInfo.mainWindow.isDestroyed()
-      ) {
-        mainWindowInfo.mainWindow.webContents.send('gpu-crash-detected');
-      }
-    }
+    const data: {
+      disabled: boolean;
+      forced?: GraphicsMode;
+      mode: GraphicsMode;
+      temporary: boolean;
+    } = {
+      // Kept for older builds that only understand the boolean.
+      disabled: requested === 'all-software',
+      mode: requested,
+      temporary: forced !== undefined,
+    };
+    if (forced) data.forced = forced;
+    writeJsonResilientSync(app.getPath('userData'), HW_ACCEL_FILE, data);
   } catch (error) {
-    log('Failed to write hw accel setting:', 'electron', 'warn', error);
+    log('Failed to write graphics mode:', 'electron', 'warn', error);
   }
 }
 
-// IPC handler to update hardware acceleration setting from renderer
-ipcMain.handle('set-hardware-acceleration', (e, disabled: boolean) => {
-  if (!isSelf(e.senderFrame?.url)) {
-    log(`Blocked IPC invoke from ${e.senderFrame?.url}`, 'electron', 'warn', {
-      channel: 'set-hardware-acceleration',
-    });
-    return;
-  }
-  setHwAccelDisabled(disabled, false);
-});
-
-// Check if hardware acceleration was temporarily disabled due to a crash
-function wasHwAccelTemporarilyDisabled() {
+/**
+ * Reads the user's chosen mode and any mode forced by a previous crash.
+ * Older versions stored only a boolean `disabled` flag; it still maps to all
+ * software so an upgrade never turns acceleration back on behind a user's
+ * back. A legacy `disabled` + `temporary` pair was a one-launch fallback, so
+ * it keeps its "back to the user's choice afterwards" meaning.
+ *
+ * `legacyDisabled`: a legacy file with acceleration turned off by the user,
+ * not by a crash. The renderer's migration moves such a machine to software
+ * UI even when no profile still has the old switch on (the profile that had
+ * it may have been deleted): the old build applied this file, whatever the
+ * profiles said.
+ */
+function readStoredGraphicsMode(): {
+  forced?: GraphicsMode;
+  legacyDisabled?: boolean;
+  requested: GraphicsMode;
+} {
   try {
     const data = readJsonResilientSync(
       app.getPath('userData'),
       HW_ACCEL_FILE,
-    ) as null | { disabled?: boolean; temporary?: boolean };
-    return data?.disabled === true && data?.temporary === true;
+    ) as null | {
+      disabled?: boolean;
+      forced?: unknown;
+      mode?: unknown;
+      temporary?: boolean;
+    };
+
+    let requested: GraphicsMode = 'full';
+    if (isGraphicsMode(data?.mode)) {
+      requested = data.mode;
+    } else if (data?.disabled === true) {
+      requested = 'all-software';
+    }
+
+    if (isGraphicsMode(data?.forced)) {
+      return { forced: data.forced, requested };
+    }
+
+    if (data?.temporary === true && data?.disabled === true) {
+      return { forced: 'all-software', requested: 'full' };
+    }
+
+    if (!isGraphicsMode(data?.mode) && data?.disabled === true) {
+      return { legacyDisabled: true, requested };
+    }
+
+    return { requested };
   } catch (error) {
-    log('Failed to read hw accel setting:', 'electron', 'warn', error);
+    log('Failed to read graphics mode:', 'electron', 'warn', error);
   }
-  return false;
+  return { requested: 'full' };
 }
 
-if (wasHwAccelTemporarilyDisabled()) {
-  setHwAccelDisabled(false);
-  app.on('browser-window-created', (_, window) => {
-    window.webContents.on('did-finish-load', () => {
-      window.webContents.send('hardware-acceleration-temporary-disabled');
-    });
-  });
+function setRequestedGraphicsMode(mode: GraphicsMode) {
+  requestedGraphicsMode = mode;
+  nextLaunchGraphicsMode = mode;
+  persistGraphicsMode(mode);
 }
+
+ipcMain.handle('get-graphics-status', (e) => {
+  if (!isSelf(e.senderFrame?.url)) {
+    log(`Blocked IPC invoke from ${e.senderFrame?.url}`, 'electron', 'warn', {
+      channel: 'get-graphics-status',
+    });
+    return undefined;
+  }
+  return getGraphicsStatus();
+});
+
+// IPC handler to update the graphics mode from the renderer
+ipcMain.handle('set-graphics-mode', (e, mode: unknown) => {
+  if (!isSelf(e.senderFrame?.url)) {
+    log(`Blocked IPC invoke from ${e.senderFrame?.url}`, 'electron', 'warn', {
+      channel: 'set-graphics-mode',
+    });
+    return;
+  }
+  if (!isGraphicsMode(mode)) {
+    log('Ignored invalid graphics mode from renderer', 'electron', 'warn', {
+      mode: String(mode),
+    });
+    return;
+  }
+  setRequestedGraphicsMode(mode);
+});

@@ -1231,14 +1231,8 @@ export const settingsDefinitions: SettingsItems = {
     subgroup: 'dangerZone',
     type: 'toggle',
   },
-  disableHardwareAcceleration: {
-    group: 'advanced',
-    subgroup: 'dangerZone',
-    type: 'toggle',
-  },
   suppressHardwareAccelerationReminder: {
     group: 'advanced',
-    depends: 'disableHardwareAcceleration',
     subgroup: 'dangerZone',
     type: 'toggle',
   },
@@ -1268,7 +1262,6 @@ export const defaultSettings: SettingsValues = {
   customEventMediaStopShortcut: null,
   darkMode: 'auto',
   deletePastWatchedFolders: true,
-  disableHardwareAcceleration: false,
   disableMediaFetching: false,
   enableAutomaticMeetingScheduleUpdates: true,
   enableCacheAutoClear: true,

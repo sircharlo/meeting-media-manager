@@ -122,6 +122,7 @@ const electronApi: ElectronApi = {
   getAppDataPath: () => invoke('getAppDataPath'),
   getBetaUpdatesPath: () => invoke('getBetaUpdatesPath'),
   getBundledFfmpegPath: () => invoke('getBundledFfmpegPath'),
+  getGraphicsStatus: () => invoke('get-graphics-status'),
   getInstalledZoomVersion: () => invoke('getInstalledZoomVersion'),
   getLocales: () => invoke('getLocales'),
   getLocalPathFromFileObject: (fo) => getPathFromFileObject(fo),
@@ -220,12 +221,8 @@ const electronApi: ElectronApi = {
   setDevFault: (fault, on) => send('dev-set-fault', fault, on),
   setElectronUrlVariables: (v) => send('setElectronUrlVariables', v),
   setExecutable: (p) => invoke('setExecutable', p),
-  setHardwareAcceleration: (v) =>
-    invokeWithoutResult(
-      'setHardwareAcceleration',
-      'set-hardware-acceleration',
-      v,
-    ),
+  setGraphicsMode: (mode) =>
+    invokeWithoutResult('setGraphicsMode', 'set-graphics-mode', mode),
   setPathProbeNotificationPaths: (paths) =>
     send('setPathProbeNotificationPaths', paths),
   showFileOnWindows,

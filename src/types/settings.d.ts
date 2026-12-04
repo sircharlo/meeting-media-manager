@@ -10,6 +10,31 @@ import type {
 } from './meeting-quick-actions';
 import type { TimerCountdownDisplay, TimerTimeOfDayDisplay } from './timer';
 
+/**
+ * How M³ uses the GPU: everything accelerated, interface rasterised on the
+ * CPU while video decoding/presentation stay on the GPU, or no GPU at all.
+ */
+export type GraphicsMode = 'all-software' | 'full' | 'software-ui';
+
+/**
+ * What the main process is running and what it will run next. `requested` is
+ * the setting; `applied` is what this launch actually uses; `nextLaunch` is
+ * what a restart would apply (a crash fallback can make it differ).
+ */
+export interface GraphicsStatus {
+  applied: GraphicsMode;
+  featureStatus: Record<string, string> | { error: string };
+  forcedThisLaunch: boolean;
+  hardwareAccelerationEnabled: boolean | null;
+  /**
+   * This launch started from a file written by a build before graphics
+   * modes, with acceleration turned off by the user (not by a crash).
+   */
+  legacyAccelerationDisabled: boolean;
+  nextLaunch: GraphicsMode;
+  requested: GraphicsMode;
+}
+
 export type MaxRes = (typeof RESOLUTIONS)[number];
 
 export interface OldAppConfig {
@@ -256,7 +281,6 @@ export interface SettingsValues {
   customEventMediaStopShortcut: null | string;
   darkMode: 'auto' | boolean;
   deletePastWatchedFolders: boolean;
-  disableHardwareAcceleration: boolean;
   disableMediaFetching: boolean;
   enableAutomaticMeetingScheduleUpdates: boolean;
   enableCacheAutoClear: boolean;
@@ -365,6 +389,10 @@ export interface SettingsValues {
   /** Hold-to-pan arrows on a zoomed-in image's thumbnail. */
   showImagePanButtons: boolean;
   showMediaDragHandle: boolean;
+  /**
+   * Hides the reminder to re-enable hardware acceleration while a software
+   * graphics mode is selected.
+   */
   suppressHardwareAccelerationReminder: boolean;
   timerAutoOpen: boolean;
   timerBackgroundColor: string;

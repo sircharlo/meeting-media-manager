@@ -175,6 +175,7 @@ import {
   useThrottleFn,
 } from '@vueuse/core';
 import { storeToRefs } from 'pinia';
+import { useGraphicsStatus } from 'src/composables/useGraphicsStatus';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { createTemporaryNotification } from 'src/helpers/notifications';
 import { log } from 'src/shared/vanilla';
@@ -183,9 +184,12 @@ import {
   getCaptureFrameRate,
   getCaptureSizeBounds,
   getContainFitRect,
+  getMediaPreviewPlan,
   isExpectedMediaAccessError,
   isImage,
   isVideo,
+  SOFTWARE_PREVIEW_MAX_DEVICE_WIDTH,
+  SOFTWARE_PREVIEW_MAX_FRAME_RATE,
   stopMediaStreamTracks,
 } from 'src/utils/media';
 import { useCurrentStateStore } from 'stores/current-state';
@@ -220,14 +224,15 @@ const isValidPreviewMode = (value: null | string): value is PreviewMode =>
 // Capture mode mirrors the media window's actual composited output (via
 // Electron's getMediaSourceId + getUserMedia) instead of re-decoding the
 // same file a second time - since it mirrors whatever's on screen, it
-// applies to images as well as video (see the template). It's attempted
-// automatically in production builds, falling back to canvas (the default
-// fallback) then video (the cheaper second fallback) if it's unavailable -
-// those two fallbacks remain video-only (re-decoding the file, so they need
-// to know its type), same as before. Dev builds are manual-only (no
-// auto-attempt) so the on-screen toggle below can force-compare all three:
-// default to video like before, or whatever was last explicitly picked via
-// the toggle, persisted in localStorage.
+// applies to images as well as video (see the template). Production builds
+// pick the mode from this launch's graphics mode (see previewPlan): usually
+// capture, falling back to canvas if it's unavailable, or to video in the
+// software graphics modes; then video if canvas can't keep up (see
+// fallBackPreviewToVideoMode). The canvas and video modes re-decode the
+// file, so they need to know its type: an image shows as a plain <img>.
+// Dev builds are manual-only (no auto-attempt) so the on-screen toggle below
+// can force-compare all three: default to video like before, or whatever
+// was last explicitly picked via the toggle, persisted in localStorage.
 const storedPreviewMode =
   isDev && typeof localStorage !== 'undefined'
     ? localStorage.getItem('mediaPreviewRenderMode')
@@ -241,6 +246,27 @@ if (isDev) {
 const previewMode = ref<PreviewMode>(initialPreviewMode);
 const isCaptureMode = computed(() => previewMode.value === 'capture');
 const isCanvasMode = computed(() => previewMode.value === 'canvas');
+
+// Which modes this launch's graphics mode calls for, and whether the preview
+// must keep its frame rate and size down (see getMediaPreviewPlan). Until
+// the graphics status is in (or if it can't be read): capture, then canvas.
+const { loadStatus: loadGraphicsStatus, status: graphicsStatus } =
+  useGraphicsStatus();
+const graphicsStatusLoaded = loadGraphicsStatus();
+const previewPlan = computed(() => getMediaPreviewPlan(graphicsStatus.value));
+const captureFrameRateCeiling = computed(() =>
+  previewPlan.value.softwareCompositing
+    ? SOFTWARE_PREVIEW_MAX_FRAME_RATE
+    : undefined,
+);
+const pixelRatio = ref(globalThis.devicePixelRatio || 1);
+// The widest the preview may be, in CSS px, when the compositor runs on the
+// CPU: a fixed number of device px, so fewer CSS px on a HiDPI screen.
+const previewMaxWidth = computed(() =>
+  previewPlan.value.softwareCompositing
+    ? SOFTWARE_PREVIEW_MAX_DEVICE_WIDTH / pixelRatio.value
+    : undefined,
+);
 const collapsedBottom = ref<number | undefined>();
 const collapsedRight = ref<number | undefined>();
 const collapsedWidth = ref<number | undefined>();
@@ -297,15 +323,24 @@ const videoFrameRate = computed(() => {
 // the video's frames, see getCaptureFrameRate) unless the user asks for
 // high, and low again for every video and every time the preview opens.
 const highQuality = ref(false);
+// The capture's frame rate cap in that quality, within the plan's ceiling.
+const getPreviewCaptureFrameRate = (quality: boolean) =>
+  getCaptureFrameRate(
+    videoFrameRate.value,
+    quality,
+    captureFrameRateCeiling.value,
+  );
 // Only where high quality shows more: a video mirrored from the media
-// window (capture mode), whose low quality leaves frames out.
+// window (capture mode), whose low quality leaves frames out. Never while
+// the compositor runs on the CPU: more frames there cost the media window
+// its own (see getMediaPreviewPlan).
 const showQualitySwitch = computed(
   () =>
     modalOpen.value &&
     isCaptureMode.value &&
     videoPreview.value &&
-    getCaptureFrameRate(videoFrameRate.value) !==
-      getCaptureFrameRate(videoFrameRate.value, true),
+    !previewPlan.value.softwareCompositing &&
+    getPreviewCaptureFrameRate(false) !== getPreviewCaptureFrameRate(true),
 );
 const previewEnabled = computed(
   () =>
@@ -384,7 +419,11 @@ const getPreviewBoxSize = () => {
   const { innerHeight, innerWidth } = globalThis;
   let width: number;
   if (modalOpen.value) {
-    width = Math.min(innerWidth * 0.9, innerHeight * 0.9 * (16 / 9));
+    width = Math.min(
+      innerWidth * 0.9,
+      innerHeight * 0.9 * (16 / 9),
+      previewMaxWidth.value ?? Number.POSITIVE_INFINITY,
+    );
   } else {
     const cssDefaultWidth =
       innerWidth < 600
@@ -449,7 +488,7 @@ const startCaptureStream = async (request: number): Promise<boolean> => {
     // Before the source id, so its 10 seconds go to the capture alone.
     const bounds = await getCaptureBounds();
     const quality = highQuality.value;
-    const frameRate = getCaptureFrameRate(videoFrameRate.value, quality);
+    const frameRate = getPreviewCaptureFrameRate(quality);
     const sourceId =
       await globalThis.electronApi.getMediaWindowCaptureSourceId();
     if (!sourceId) return false;
@@ -472,8 +511,9 @@ const startCaptureStream = async (request: number): Promise<boolean> => {
           // window letterboxed inside it, black bars and all. Both are
           // explained on getCaptureSizeBounds.
           ...bounds,
-          // Half the video's frame rate, or all of it in high quality: see
-          // getCaptureFrameRate.
+          // Half the video's frame rate, or all of it in high quality, at
+          // most 15 when everything's drawn on the CPU: see
+          // getCaptureFrameRate and getMediaPreviewPlan.
           maxFrameRate: frameRate,
         },
       },
@@ -505,10 +545,10 @@ const startCaptureStream = async (request: number): Promise<boolean> => {
         );
         stopCaptureStream();
         if (previewMode.value === 'capture' && !isDev) {
-          previewMode.value = 'canvas';
+          previewMode.value = previewPlan.value.fallback;
         }
         captureAttempted = false;
-        if (!isDev) maybeAttemptCapture();
+        if (!isDev) void maybeAttemptCapture();
       };
     }
 
@@ -532,12 +572,14 @@ const startCaptureStream = async (request: number): Promise<boolean> => {
   }
 };
 
-// Automatic (production-only) check that capture works. Runs once per
-// session unless the capture stream later ends and needs retrying (see
-// acquireCaptureStream's track.onended above). From then on, the showPreview
-// watcher stops the capture whenever the preview goes out of view and starts
-// it again when it comes back (see resumeCapture).
-const maybeAttemptCapture = () => {
+// Automatic (production-only) choice of mode, from the plan once the
+// graphics status is in: its fallback, then capture if the plan calls for it
+// and it works. Runs once per session unless the capture stream later ends
+// and needs retrying (see acquireCaptureStream's track.onended above). From
+// then on, the showPreview watcher stops the capture whenever the preview
+// goes out of view and starts it again when it comes back (see
+// resumeCapture).
+const maybeAttemptCapture = async () => {
   if (
     isDev ||
     captureAttempted ||
@@ -547,24 +589,27 @@ const maybeAttemptCapture = () => {
     return;
   }
   captureAttempted = true;
-  void acquireCaptureStream().then((ok) => {
-    if (ok) {
-      previewMode.value = 'capture';
-    } else {
-      captureUnavailable = true;
-    }
-  });
+  await graphicsStatusLoaded;
+  const { capture, fallback } = previewPlan.value;
+  previewMode.value = fallback;
+  if (!capture) return;
+
+  if (await acquireCaptureStream()) {
+    previewMode.value = 'capture';
+  } else {
+    captureUnavailable = true;
+  }
 };
 
 // Restarts the capture when the preview comes back into view. In production,
-// a capture that won't start again drops back to canvas mode for the rest of
-// the session, rather than leaving the preview black.
+// a capture that won't start again drops back to the plan's fallback for the
+// rest of the session, rather than leaving the preview black.
 const resumeCapture = () => {
   void acquireCaptureStream().then((ok) => {
     if (ok || isDev || !isCaptureMode.value) return;
     stopCaptureStream();
     captureUnavailable = true;
-    previewMode.value = 'canvas';
+    previewMode.value = previewPlan.value.fallback;
   });
 };
 
@@ -1045,6 +1090,11 @@ const previewPositionStyle = computed(() => {
       `${clampCollapsedWidth(collapsedWidth.value)}px`;
   }
 
+  // For the default and full-size widths, which only the CSS sets.
+  if (previewMaxWidth.value !== undefined) {
+    style['--media-preview-max-width'] = `${previewMaxWidth.value}px`;
+  }
+
   return style;
 });
 
@@ -1105,10 +1155,12 @@ const clampCollapsedWidth = (
     1,
     (globalThis.innerHeight - viewportMargin * 2) * (16 / 9),
   );
+  const planMaxWidth = previewMaxWidth.value ?? Number.POSITIVE_INFINITY;
   const minWidth = Math.min(
     minimumPreferredWidth,
     viewportMaxWidth,
     viewportMaxHeightWidth,
+    planMaxWidth,
   );
   const currentPosition = getCurrentCollapsedPosition();
   const { bottom, right } = currentPosition;
@@ -1119,6 +1171,7 @@ const clampCollapsedWidth = (
     520,
     viewportMaxWidth,
     viewportMaxHeightWidth,
+    planMaxWidth,
   );
 
   if (handle && anchorX !== undefined && anchorY !== undefined) {
@@ -1373,13 +1426,12 @@ const refreshCapture = () =>
     const resized =
       ratio(next.maxWidth, current.maxWidth) >= CAPTURE_REACQUIRE_RATIO ||
       ratio(next.maxHeight, current.maxHeight) >= CAPTURE_REACQUIRE_RATIO;
-    const frameRate = videoFrameRate.value;
     // The user switching quality always takes a new stream, rate known or
     // not (see highQuality).
     const retimed =
       activeCaptureHighQuality !== highQuality.value ||
-      (frameRate !== undefined &&
-        getCaptureFrameRate(frameRate, highQuality.value) !==
+      (videoFrameRate.value !== undefined &&
+        getPreviewCaptureFrameRate(highQuality.value) !==
           activeCaptureFrameRate);
     if (!resized && !retimed) return true;
 
@@ -1388,6 +1440,8 @@ const refreshCapture = () =>
 const debouncedRefreshCapture = useDebounceFn(refreshCapture, 500);
 
 useEventListener(globalThis, 'resize', () => {
+  // Moving to a screen with another scale resizes the window too.
+  pixelRatio.value = globalThis.devicePixelRatio || 1;
   void debouncedNormalizeCollapsedPreviewAfterResize();
   void debouncedRefreshCapture();
 });
@@ -1536,7 +1590,7 @@ watch(captureVideo, (element) => {
 watch(
   () => previewEnabled.value,
   (enabled) => {
-    if (enabled) maybeAttemptCapture();
+    if (enabled) void maybeAttemptCapture();
   },
   { immediate: true },
 );
@@ -1544,15 +1598,32 @@ watch(
 
 <style scoped>
 .media-preview {
-  --media-preview-full-height: min(90dvh, calc(90dvw * 9 / 16));
-  --media-preview-full-width: min(90dvw, calc(90dvh * 16 / 9));
+  /* --media-preview-max-width: set while everything's drawn on the CPU (see
+     previewMaxWidth); 100vw never limits anything. */
+  --media-preview-full-height: min(
+    90dvh,
+    calc(90dvw * 9 / 16),
+    calc(var(--media-preview-max-width, 100vw) * 9 / 16)
+  );
+  --media-preview-full-width: min(
+    90dvw,
+    calc(90dvh * 16 / 9),
+    var(--media-preview-max-width, 100vw)
+  );
 
   position: fixed;
   right: var(--media-preview-right, 16px);
   bottom: var(--media-preview-bottom, 72px);
   z-index: 3000;
-  width: var(--media-preview-width, min(28vw, 320px));
-  min-width: min(180px, calc(100dvw - 16px));
+  width: min(
+    var(--media-preview-width, min(28vw, 320px)),
+    var(--media-preview-max-width, 100vw)
+  );
+  min-width: min(
+    180px,
+    calc(100dvw - 16px),
+    var(--media-preview-max-width, 100vw)
+  );
   aspect-ratio: 16 / 9;
   padding: 0;
   overflow: hidden;
@@ -1598,17 +1669,18 @@ watch(
 
 .media-preview-backdrop-enter-active,
 .media-preview-backdrop-leave-active {
-  transition:
-    opacity 0.25s ease,
-    backdrop-filter 0.25s ease;
+  transition: opacity 0.25s ease;
 }
 
 .media-preview-backdrop-enter-from,
 .media-preview-backdrop-leave-to {
   opacity: 0;
-  backdrop-filter: blur(0);
 }
 
+/* Dimmed, not blurred: a backdrop-filter blur under the playing preview is
+   redrawn over the whole window for every frame of it, and that slowed the
+   media window down too, to as little as 9 fps in all software (measured
+   with a 1080p60 video, 2026-12-04). */
 .media-preview-backdrop {
   position: fixed;
   inset: 0;
@@ -1620,8 +1692,7 @@ watch(
   border: 0;
   margin: 0;
   padding: 0;
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(10px);
+  background: rgba(0, 0, 0, 0.6);
 }
 
 .media-preview-surface {

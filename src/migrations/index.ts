@@ -1,3 +1,5 @@
+import { GRAPHICS_MODE_MIGRATION } from 'src/constants/graphics';
+
 import type { MigrationFunction } from './types';
 
 import { addBaseUrlToAllCongregations } from './add-base-url';
@@ -5,6 +7,7 @@ import { autoEnrollMeetingSync } from './auto-enroll-meeting-sync';
 import { backfillLastUsed } from './backfill-last-used';
 import { emptyFontsFolder } from './empty-fonts-folder';
 import { firstRun } from './first-run';
+import { graphicsModeFromHardwareAcceleration } from './graphics-mode';
 import { localStorageToPiniaPersist } from './local-storage-to-pinia';
 import { moveAdditionalMediaMaps } from './move-additional-media';
 import { moveCacheToMachineWide } from './move-cache-to-machine-wide';
@@ -35,6 +38,7 @@ export const MIGRATION_REGISTRY: Record<string, MigrationFunction> = {
   '26.11.6 timerRemoteToRemoteView': timerRemoteToRemoteView,
   addBaseUrlToAllCongregations,
   firstRun,
+  [GRAPHICS_MODE_MIGRATION]: graphicsModeFromHardwareAcceleration,
   localStorageToPiniaPersist,
   moveAdditionalMediaMaps,
 };
