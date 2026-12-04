@@ -439,7 +439,7 @@ Mag-configure ng sarili mong mga keyboard shortcut para mas mabilis at maayos an
 - Babaan ang maximum resolution
 - I-clear ang mga lumang naka-cache na file
 - Suriin ang available na disk space
-- If the app shows graphical glitches or crashes, choose another mode under [**Graphics acceleration**](/settings-guide#disable-hardware-acceleration) and restart M³
+- Kung may glitch sa graphics o nagka-crash ang app, pumili ng ibang mode sa ilalim ng [**Acceleration ng graphics**](/settings-guide#disable-hardware-acceleration) at i-restart ang M³
 
 #### Mga Problema sa Wika {#user-guide-language-issues}
 
