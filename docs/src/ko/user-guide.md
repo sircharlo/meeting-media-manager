@@ -439,7 +439,7 @@ M³는 집회 녹화를 제어하는 데 도움을 줄 수 있지만 자체 녹�
 - 최대 해상도를 낮춥니다.
 - 오래된 캐시 파일을 삭제합니다.
 - 디스크 여유 공간을 확인합니다.
-- 앱에 그래픽 문제가 생기거나 앱이 강제 종료되면 하드웨어 가속을 비활성화하고 M³를 다시 시작해 봅니다.
+- If the app shows graphical glitches or crashes, choose another mode under [**Graphics acceleration**](/settings-guide#disable-hardware-acceleration) and restart M³
 
 #### 언어 문제 {#user-guide-language-issues}
 
