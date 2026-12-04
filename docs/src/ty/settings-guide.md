@@ -908,6 +908,9 @@ A hōro’a i te mau fa’anahora’a o te hōho’a ta’ata i teie nei i roto 
 
 :::
 
+The graphics acceleration setting below is machine-wide and reversible; it is
+in this section only because it affects how the whole window is rendered.
+
 #### Vāhi ha’amatara’a o te upe’a rāve’a {#base-url}
 
 <!-- **Setting**: `baseUrl` -->
@@ -916,19 +919,25 @@ Te vāhi ha’amatara’a o te upe’a rāve’a tei fa’a’ohipahia nō te �
 
 **Fa'anahora'a tumu**: `jw.org`
 
-#### Fa’aore i te fa’anahora’a fa’a’ohie i te ’ohipa o te mātini {#disable-hardware-acceleration}
+#### Graphics Acceleration {#disable-hardware-acceleration}
 
-<!-- **Setting**: `disableHardwareAcceleration` -->
+<!-- **Setting**: `graphicsMode` -->
 
-A fa’aore i te fa’anahora’a fa’a’ohie i te ’ohipa o te mātini i muri iho i te ha’amata-fa’ahou-ra’a i te M³. E nehenehe teie e tauturu i te fa’aore i te mau hape o te hōho’a aore rā te mātini, ’aita rā i tū’utu’uhia i te tahi atu mau taime.
+Choose how M³ uses the GPU on this computer. This is a machine-wide setting, not a per-profile one, and changing it requires a restart. It is safe to change: pick the mode that works best on this computer.
 
-**Fa’anahora’a tumu**: `false`
+**Mau mā’itira’a**:
+
+- **Full acceleration**: everything is drawn and decoded by the GPU. Best performance; use this unless you see graphical problems.
+- **Software UI, hardware video**: the interface is drawn on the CPU while video decoding and presentation stay on the GPU. Keeps video smooth, but scrolling and moving windows can be slower. This is the recommended workaround for graphical glitches, flickering or black screens.
+- **All software**: no GPU use at all. The slowest option for video; use it only if the other modes still show problems.
+
+**Default**: Full acceleration
 
 #### Fa’aore i te fa’aara nō ni’a i te fa’anahora’a fa’a’ohie i te ’ohipa o te mātini {#suppress-hardware-acceleration-reminder}
 
 <!-- **Setting**: `suppressHardwareAccelerationReminder` -->
 
-A huna i te fa’aara nō te ha’amata-fa’ahou-ra’a i te fa’anahora’a fa’a’ohie i te ’ohipa o te mātini, i muri iho i tōna fa’aore-ra’a-hia e ’oe.
+Hide the reminder that a software graphics mode is active. The reminder points back to the graphics setting, where acceleration can be turned back on.
 
 **Fa’anahora’a tumu**: `false`
 
