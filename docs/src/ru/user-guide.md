@@ -439,7 +439,7 @@ M³ может помочь управлять записью встреч, но
 - Уменьшите максимальное разрешение
 - Очистите старые файлы кэша
 - Проверьте доступное место на диске
-- Если в приложении появляются графические сбои или оно аварийно завершает работу, попробуйте отключить аппаратное ускорение и перезапустить M³
+- If the app shows graphical glitches or crashes, choose another mode under [**Graphics acceleration**](/settings-guide#disable-hardware-acceleration) and restart M³
 
 #### Проблемы с языком {#user-guide-language-issues}
 
