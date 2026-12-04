@@ -104,11 +104,6 @@ const buildDarkModes = () => [
   { label: t('dark'), value: true },
   { label: t('light'), value: false },
 ];
-const buildGraphicsModes = () => [
-  { label: t('graphicsMode-full'), value: 'full' },
-  { label: t('graphicsMode-software-ui'), value: 'software-ui' },
-  { label: t('graphicsMode-all-software'), value: 'all-software' },
-];
 const buildTimerModes = () => [
   { label: t('count-up'), value: 'countup' },
   { label: t('count-down'), value: 'countdown' },
@@ -133,7 +128,6 @@ const filteredResolutions = ref<string[]>([...RESOLUTIONS]);
 const filteredDays = ref(buildDays());
 const filteredDarkModes = ref(buildDarkModes());
 const filteredObsScenes = ref<JsonObject[]>([...scenes.value]);
-const filteredGraphicsModes = ref(buildGraphicsModes());
 const filteredTimerModes = ref(buildTimerModes());
 const filteredTimerDisplayFormats = ref(buildTimerDisplayFormats());
 const filteredTimerCountdownDisplayFormats = ref(
@@ -158,7 +152,6 @@ const filterFn = (val: string, update: (fn: () => void) => void) => {
       filteredDays.value = buildDays();
       filteredDarkModes.value = buildDarkModes();
       filteredObsScenes.value = scenes.value ?? [];
-      filteredGraphicsModes.value = buildGraphicsModes();
       filteredTimerModes.value = buildTimerModes();
       filteredTimerDisplayFormats.value = buildTimerDisplayFormats();
       filteredTimerCountdownDisplayFormats.value =
@@ -202,10 +195,6 @@ const filterFn = (val: string, update: (fn: () => void) => void) => {
               ?.toLowerCase()
               .includes(needle),
           ) ?? [];
-        filteredGraphicsModes.value = buildGraphicsModes().filter((mode) =>
-          mode.label.toLowerCase().includes(needle),
-        );
-
         filteredTimerModes.value = buildTimerModes().filter((mode) =>
           mode.label.toLowerCase().includes(needle),
         );
@@ -281,8 +270,6 @@ const listOptions = computed(
           { label: t('extra-large'), value: '12.5vw' },
           { label: t('huge'), value: '20vw' },
         ];
-      } else if (props.list === 'graphicsModes') {
-        return filteredGraphicsModes.value;
       } else if (props.list === 'timerModes') {
         return filteredTimerModes.value;
       } else if (props.list === 'timerDisplayFormats') {
@@ -309,7 +296,6 @@ const listOptions = computed(
 watch(localeObject, () => {
   filteredDays.value = buildDays();
   filteredDarkModes.value = buildDarkModes();
-  filteredGraphicsModes.value = buildGraphicsModes();
   filteredTimerModes.value = buildTimerModes();
   filteredTimerDisplayFormats.value = buildTimerDisplayFormats();
   filteredTimerHourFormats.value = buildTimerHourFormats();

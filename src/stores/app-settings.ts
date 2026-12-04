@@ -1,4 +1,5 @@
 import type {
+  GraphicsMode,
   ScreenPreferences,
   SnapInterface,
   ZoomLayoutPreferences,
@@ -11,6 +12,11 @@ import { DEFAULT_ZOOM_LAYOUT } from 'src/shared/zoom-layout';
 
 interface Store {
   displayCameraId: null | string;
+  /**
+   * How M³ uses the GPU on this computer. Machine-wide, not per profile: the
+   * main process applies it before any window exists.
+   */
+  graphicsMode: GraphicsMode;
   /** Set by the graphicsMode migration; MainLayout shows a notice, then clears it. */
   graphicsModeMigrationNotice: boolean;
   migrations: string[];
@@ -71,6 +77,7 @@ export const useAppSettingsStore = defineStore('app-settings', {
   persist: true,
   state: (): Store => ({
     displayCameraId: null,
+    graphicsMode: 'full',
     graphicsModeMigrationNotice: false,
     migrations: [],
     screenPreferences: { preferredScreenNumber: 0, preferWindowed: false },

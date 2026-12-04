@@ -53,7 +53,9 @@ const mocks = vi.hoisted(() => ({
   handlers: new Map<string, Handler>(),
   // The hw-accel-disabled.json file.
   hwAccelFile: { value: null as unknown },
+  ipcHandle: vi.fn(),
   log: vi.fn(),
+  startupCrashCount: { value: 0 },
   window: { mainWindow: null as FakeWindow | null },
   writeJsonResilientSync: vi.fn(),
 }));
@@ -65,7 +67,7 @@ vi.mock('@sentry/electron/main', () => ({
 
 vi.mock('electron', () => ({
   app: mocks.app,
-  ipcMain: { handle: vi.fn() },
+  ipcMain: { handle: mocks.ipcHandle },
   Menu: { buildFromTemplate: vi.fn(), setApplicationMenu: vi.fn() },
   powerMonitor: { on: vi.fn() },
   protocol: { registerSchemesAsPrivileged: vi.fn() },
@@ -87,7 +89,7 @@ vi.mock('src-electron/constants', () => ({
 
 vi.mock('src-electron/main/crash-loop', () => ({
   markCleanExit: vi.fn(),
-  recordStartupCrashCount: vi.fn(() => 0),
+  recordStartupCrashCount: vi.fn(() => mocks.startupCrashCount.value),
 }));
 vi.mock('src-electron/main/dev-menu', () => ({ createDevMenu: vi.fn() }));
 vi.mock('src-electron/main/downloads', () => ({
@@ -193,12 +195,16 @@ const crashCountsLogged = () =>
       ),
   );
 
-const hwAccelDisabledForCrash = () =>
+const graphicsFallbackForCrash = (forced: string) =>
   expect(mocks.writeJsonResilientSync).toHaveBeenCalledWith(
     '/user-data',
     'hw-accel-disabled.json',
-    { disabled: true, mode: 'all-software', temporary: true },
+    { disabled: false, forced, mode: 'full', temporary: true },
   );
+
+const ipcHandler = (channel: string) =>
+  mocks.ipcHandle.mock.calls.find(([name]) => name === channel)?.[1] as
+    ((event: unknown, ...args: unknown[]) => unknown) | undefined;
 
 describe('electron-main process crash handling', () => {
   const originalGetSystemVersion = (
@@ -230,6 +236,7 @@ describe('electron-main process crash handling', () => {
       mocks.handlers.set(event, handler);
     });
     mocks.hwAccelFile.value = null;
+    mocks.startupCrashCount.value = 0;
     mocks.writeJsonResilientSync.mockImplementation(
       (_dir: string, _file: string, data: unknown) => {
         mocks.hwAccelFile.value = data;
@@ -248,12 +255,12 @@ describe('electron-main process crash handling', () => {
 
       childProcessGone('GPU', reason);
 
-      hwAccelDisabledForCrash();
+      graphicsFallbackForCrash('software-ui');
       expect(mocks.window.mainWindow?.webContents.send).toHaveBeenCalledWith(
         'gpu-crash-detected',
       );
       expect(mocks.log).toHaveBeenCalledWith(
-        `Detected GPU crash (${reason}). Switching graphics to all software for next run.`,
+        `Detected GPU crash (${reason}). Switching graphics to software-ui for next run.`,
         'electron',
         'log',
       );
@@ -267,7 +274,13 @@ describe('electron-main process crash handling', () => {
           expect.objectContaining({
             message: `GPU process crashed: ${reason}`,
           }),
-          expect.objectContaining({ tags: { reason, type: 'GPU' } }),
+          expect.objectContaining({
+            tags: expect.objectContaining({
+              graphicsMode: 'full',
+              reason,
+              type: 'GPU',
+            }),
+          }),
         );
       });
       expect(mocks.app.relaunch).not.toHaveBeenCalled();
@@ -275,7 +288,7 @@ describe('electron-main process crash handling', () => {
     },
   );
 
-  it('relaunches once, on the second GPU crash in a session', async () => {
+  it('escalates the fallback and relaunches on the second GPU crash in a session', async () => {
     await loadMain();
 
     childProcessGone('GPU', 'crashed');
@@ -283,14 +296,25 @@ describe('electron-main process crash handling', () => {
 
     childProcessGone('GPU', 'crashed');
     expect(mocks.log).toHaveBeenCalledWith(
-      'Repeated GPU crashes this session. Relaunching with hardware acceleration disabled.',
+      'Repeated GPU crashes this session. Relaunching with all software graphics.',
       'electron',
       'warn',
     );
     expect(mocks.app.relaunch).toHaveBeenCalledTimes(1);
     expect(mocks.app.exit).toHaveBeenCalledWith(0);
-    // Already disabled by the first crash.
-    expect(mocks.writeJsonResilientSync).toHaveBeenCalledTimes(1);
+    // The first crash asked for software UI; the second steps down to all
+    // software.
+    expect(mocks.writeJsonResilientSync).toHaveBeenCalledTimes(2);
+    expect(mocks.writeJsonResilientSync).toHaveBeenLastCalledWith(
+      '/user-data',
+      'hw-accel-disabled.json',
+      {
+        disabled: false,
+        forced: 'all-software',
+        mode: 'full',
+        temporary: true,
+      },
+    );
 
     childProcessGone('GPU', 'crashed');
     expect(mocks.log).toHaveBeenCalledWith(
@@ -345,9 +369,9 @@ describe('electron-main process crash handling', () => {
     await loadMain();
 
     rendererGone('crashed');
-    hwAccelDisabledForCrash();
+    graphicsFallbackForCrash('software-ui');
     expect(mocks.log).toHaveBeenCalledWith(
-      'Detected Renderer crash (crashed). Switching graphics to all software for next run.',
+      'Detected Renderer crash (crashed). Switching graphics to software-ui for next run.',
       'electron',
       'log',
     );
@@ -359,7 +383,11 @@ describe('electron-main process crash handling', () => {
     expect(mocks.captureException).toHaveBeenCalledWith(
       expect.objectContaining({ message: 'Renderer process crashed: crashed' }),
       expect.objectContaining({
-        tags: { reason: 'crashed', type: 'Renderer' },
+        tags: expect.objectContaining({
+          graphicsMode: 'full',
+          reason: 'crashed',
+          type: 'Renderer',
+        }),
       }),
     );
     expect(mocks.app.relaunch).not.toHaveBeenCalled();
@@ -457,5 +485,121 @@ describe('electron-main process crash handling', () => {
     expect(mocks.writeJsonResilientSync).not.toHaveBeenCalled();
     expect(mocks.window.mainWindow?.webContents.send).not.toHaveBeenCalled();
     expect(crashCountsLogged()).toEqual([]);
+  });
+
+  it('applies the stored software UI mode at startup', async () => {
+    mocks.hwAccelFile.value = {
+      disabled: false,
+      mode: 'software-ui',
+      temporary: false,
+    };
+    await loadMain();
+
+    expect(mocks.app.disableHardwareAcceleration).not.toHaveBeenCalled();
+    for (const graphicsSwitch of [
+      'disable-accelerated-2d-canvas',
+      'disable-gpu-rasterization',
+      'disable-oop-rasterization',
+    ]) {
+      expect(mocks.app.commandLine.appendSwitch).toHaveBeenCalledWith(
+        graphicsSwitch,
+      );
+    }
+  });
+
+  it('maps a legacy disabled file to all software', async () => {
+    mocks.hwAccelFile.value = { disabled: true, temporary: false };
+    await loadMain();
+
+    expect(mocks.app.disableHardwareAcceleration).toHaveBeenCalledTimes(1);
+  });
+
+  it('applies a crash-forced mode for one launch, then restores the requested mode', async () => {
+    mocks.hwAccelFile.value = {
+      forced: 'all-software',
+      mode: 'software-ui',
+      temporary: true,
+    };
+    await loadMain();
+
+    expect(mocks.app.disableHardwareAcceleration).toHaveBeenCalledTimes(1);
+    expect(mocks.writeJsonResilientSync).toHaveBeenCalledWith(
+      '/user-data',
+      'hw-accel-disabled.json',
+      { disabled: false, mode: 'software-ui', temporary: false },
+    );
+  });
+
+  it('keeps all software after a crash during a forced all-software launch', async () => {
+    mocks.hwAccelFile.value = {
+      forced: 'all-software',
+      mode: 'full',
+      temporary: true,
+    };
+    await loadMain();
+    mocks.writeJsonResilientSync.mockClear();
+
+    childProcessGone('GPU', 'crashed');
+
+    // The requested mode is "full", but the launch that crashed was the
+    // safest one, so the next launch must not go back up to "full".
+    expect(mocks.writeJsonResilientSync).toHaveBeenCalledWith(
+      '/user-data',
+      'hw-accel-disabled.json',
+      {
+        disabled: false,
+        forced: 'all-software',
+        mode: 'full',
+        temporary: true,
+      },
+    );
+  });
+
+  it('forces all software for a launch after a crash loop', async () => {
+    mocks.startupCrashCount.value = 3;
+    mocks.hwAccelFile.value = { mode: 'software-ui' };
+    await loadMain();
+
+    expect(mocks.app.disableHardwareAcceleration).toHaveBeenCalledTimes(1);
+    expect(mocks.writeJsonResilientSync).toHaveBeenCalledWith(
+      '/user-data',
+      'hw-accel-disabled.json',
+      { disabled: false, mode: 'software-ui', temporary: false },
+    );
+  });
+
+  it('rejects an invalid graphics mode from the renderer', async () => {
+    await loadMain();
+
+    ipcHandler('set-graphics-mode')?.(
+      { senderFrame: { url: 'app://test' } },
+      'bogus',
+    );
+
+    expect(mocks.writeJsonResilientSync).not.toHaveBeenCalled();
+  });
+
+  it('stores a valid graphics mode and reports it as the next launch', async () => {
+    await loadMain();
+
+    ipcHandler('set-graphics-mode')?.(
+      { senderFrame: { url: 'app://test' } },
+      'software-ui',
+    );
+
+    expect(mocks.writeJsonResilientSync).toHaveBeenCalledWith(
+      '/user-data',
+      'hw-accel-disabled.json',
+      { disabled: false, mode: 'software-ui', temporary: false },
+    );
+    expect(
+      ipcHandler('get-graphics-status')?.({
+        senderFrame: { url: 'app://test' },
+      }),
+    ).toMatchObject({
+      applied: 'full',
+      nextLaunch: 'software-ui',
+      requested: 'software-ui',
+    });
   });
 });

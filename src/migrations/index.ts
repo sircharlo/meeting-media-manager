@@ -1,3 +1,5 @@
+import { GRAPHICS_MODE_MIGRATION } from 'src/constants/graphics';
+
 import type { MigrationFunction } from './types';
 
 import { addBaseUrlToAllCongregations } from './add-base-url';
@@ -34,9 +36,9 @@ export const MIGRATION_REGISTRY: Record<string, MigrationFunction> = {
   '26.7.5 refreshDynamicMedia': refreshDynamicMedia,
   '26.7.9 refreshDynamicMediaSignLanguage': refreshDynamicMediaSignLanguage,
   '26.11.6 timerRemoteToRemoteView': timerRemoteToRemoteView,
-  '26.12.1 graphicsMode': graphicsModeFromHardwareAcceleration,
   addBaseUrlToAllCongregations,
   firstRun,
+  [GRAPHICS_MODE_MIGRATION]: graphicsModeFromHardwareAcceleration,
   localStorageToPiniaPersist,
   moveAdditionalMediaMaps,
 };

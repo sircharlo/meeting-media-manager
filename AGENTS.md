@@ -24,6 +24,10 @@ that match the task.
   checklist for adding or changing an Electron API, main-process validation,
   Sentry PII scrubbing and grouping, and Electron runtime dependencies. Read it
   before changing `src-electron/` or `window.electronApi`.
+- [`agent-docs/graphics-modes.md`](agent-docs/graphics-modes.md): the three
+  graphics modes, the requested/forced state file, the crash-fallback ladder,
+  diagnostics and the manual QA matrix. Read it before changing graphics
+  startup, crash handling or the graphics setting.
 - [`agent-docs/tooling.md`](agent-docs/tooling.md): every `yarn` command and
   env flag, generated assets and their generators, enabling a language, the
   release workflow, and test-setup details.

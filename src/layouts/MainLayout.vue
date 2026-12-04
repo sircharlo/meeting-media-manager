@@ -138,8 +138,14 @@ import PageView from 'components/ui/PageView.vue';
 import ZoomDisplaySetupTour from 'components/ui/ZoomDisplaySetupTour.vue';
 import { storeToRefs } from 'pinia';
 import { useMeta, useQuasar } from 'quasar';
+import { refreshGraphicsStatus } from 'src/composables/useGraphicsStatus';
 import useTimer from 'src/composables/useTimer';
 import { SORTER } from 'src/constants/general';
+import {
+  GRAPHICS_MODE_LABEL_KEYS,
+  GRAPHICS_MODE_MIGRATION,
+  GRAPHICS_SETTINGS_ROUTE,
+} from 'src/constants/graphics';
 import {
   cleanCache,
   cleanPersistedStores,
@@ -261,7 +267,7 @@ const { locale, t } = useI18n({ useScope: 'global' });
 const congregationSettings = useCongregationSettingsStore();
 
 const appSettings = useAppSettingsStore();
-const { displayCameraId, graphicsModeMigrationNotice } =
+const { displayCameraId, graphicsMode, graphicsModeMigrationNotice } =
   storeToRefs(appSettings);
 
 const currentState = useCurrentStateStore();
@@ -302,6 +308,7 @@ const {
   basename,
   dirname,
   ensureMacosFolderPermission,
+  getGraphicsStatus,
   onDownloadCancelled,
   onDownloadCompleted,
   onDownloadError,
@@ -960,10 +967,11 @@ const initListeners = () => {
   });
 
   const goToGraphicsModeSetting = () => {
-    void router.push('/settings/graphicsMode');
+    void router.push(GRAPHICS_SETTINGS_ROUTE);
   };
 
   onGpuCrashDetected(() => {
+    refreshGraphicsStatus();
     createTemporaryNotification({
       actions: [
         {
@@ -972,6 +980,16 @@ const initListeners = () => {
             relaunchApp();
           },
           label: t('restart-app'),
+        },
+        {
+          color: 'white',
+          handler: () => {
+            // Opening the setting alone would leave the radio on the mode
+            // that just crashed, so choose the first fallback as well.
+            appSettings.graphicsMode = 'software-ui';
+            goToGraphicsModeSetting();
+          },
+          label: t('graphics-safe-mode-try-software-ui'),
         },
         {
           color: 'white',
@@ -996,37 +1014,65 @@ const initListeners = () => {
     });
   });
 
+  // A crash forced a less-accelerated mode for this launch. Let the user keep
+  // it, step back up to software UI, or go look at the setting themselves.
   onHardwareAccelerationTemporaryDisabled(() => {
-    createTemporaryNotification({
-      actions: [
-        {
-          color: 'white',
-          handler: goToGraphicsModeSetting,
-          label: t('go-to-settings'),
-        },
-        {
-          color: 'white',
-          icon: 'close',
-          round: true,
-        },
-      ],
-      caption: t('gpu-crash-detected-explain'),
-      group: 'gpu-crash',
-      message: t('gpu-crash-detected'),
-      timeout: 10_000,
-      type: 'warning',
-    });
+    refreshGraphicsStatus();
+    getGraphicsStatus()
+      .then((status) => {
+        if (!status.forcedThisLaunch) return;
+
+        const forcedModeLabel = t(GRAPHICS_MODE_LABEL_KEYS[status.applied]);
+        dismissGraphicsSafeModeNotification?.();
+        dismissGraphicsSafeModeNotification = createTemporaryNotification({
+          actions: [
+            {
+              color: 'white',
+              handler: () => {
+                dismissGraphicsSafeModeNotification?.();
+                appSettings.graphicsMode = status.applied;
+              },
+              label: t('graphics-safe-mode-keep', { mode: forcedModeLabel }),
+            },
+            ...(status.applied === 'all-software'
+              ? [
+                  {
+                    color: 'white',
+                    handler: () => {
+                      dismissGraphicsSafeModeNotification?.();
+                      appSettings.graphicsMode = 'software-ui';
+                    },
+                    label: t('graphics-safe-mode-try-software-ui'),
+                  },
+                ]
+              : []),
+            {
+              color: 'white',
+              handler: goToGraphicsModeSetting,
+              label: t('go-to-settings'),
+            },
+            {
+              color: 'white',
+              icon: 'close',
+              round: true,
+            },
+          ],
+          caption: t('graphics-safe-mode-explain', { mode: forcedModeLabel }),
+          group: 'graphics-safe-mode',
+          message: t('graphics-safe-mode'),
+          timeout: 0,
+          type: 'warning',
+        });
+      })
+      .catch((error: unknown) => errorCatcher(error));
   });
 
   // A video the media window couldn't decode (MMM-V2-3MH): the file played
   // fine up to that point, so this points at the device's decoder, not the
-  // file. Suggest what actually helps, once per session and never when
-  // hardware acceleration is already off.
+  // file. Suggest what actually helps, once per session and never when M³ is
+  // already running fully in software.
   whenever(gpuDecodeFailed, () => {
-    if (
-      gpuDecodeNoticeShown ||
-      currentSettings.value?.graphicsMode !== 'full'
-    ) {
+    if (gpuDecodeNoticeShown || appSettings.graphicsMode === 'all-software') {
       return;
     }
     gpuDecodeNoticeShown = true;
@@ -2159,6 +2205,30 @@ watch(
 );
 
 let dismissHardwareAccelerationDisabledNotification: (() => void) | undefined;
+let dismissGraphicsSafeModeNotification: (() => void) | undefined;
+
+function showGraphicsRestartNotification() {
+  createTemporaryNotification({
+    actions: [
+      {
+        color: 'white',
+        handler: () => {
+          relaunchApp();
+        },
+        label: t('restart-app'),
+      },
+      {
+        color: 'white',
+        icon: 'close',
+        round: true,
+      },
+    ],
+    group: 'graphics-restart',
+    message: t('graphics-restart-required'),
+    timeout: 0,
+    type: 'info',
+  });
+}
 
 // A software graphics mode is a workaround the user should not forget about;
 // the reminder points back to the setting unless they turned it off.
@@ -2179,7 +2249,7 @@ function updateHardwareAccelerationReminder(graphicsMode: GraphicsMode) {
         {
           color: 'white',
           handler: () => {
-            void router.push('/settings/graphicsMode');
+            void router.push(GRAPHICS_SETTINGS_ROUTE);
           },
           label: t('go-to-settings'),
         },
@@ -2192,38 +2262,41 @@ function updateHardwareAccelerationReminder(graphicsMode: GraphicsMode) {
   );
 }
 
-// Persist the chosen mode and ask for the restart that applies it. The first
-// run (old value undefined) is hydration, not a change the user just made.
+// Persist the chosen mode and ask for a restart only when the running process
+// is not already using it. Hydration must not write before migrations have
+// run, or it would overwrite the legacy acceleration choice with the default
+// before the migration can read it.
 watch(
-  () => currentSettings.value?.graphicsMode,
+  graphicsMode,
   (newGraphicsMode, oldGraphicsMode) => {
-    if (!newGraphicsMode) return;
+    const isMigrationChange = appSettings.graphicsModeMigrationNotice;
+    const migrationHasRun = appSettings.migrations.includes(
+      GRAPHICS_MODE_MIGRATION,
+    );
 
-    setGraphicsMode(newGraphicsMode);
-    updateHardwareAccelerationReminder(newGraphicsMode);
+    if (oldGraphicsMode !== undefined || migrationHasRun) {
+      setGraphicsMode(newGraphicsMode);
+    }
 
-    if (oldGraphicsMode === undefined) return;
+    // The migration notice already offers a restart; showing the generic
+    // restart prompt next to it as well is noise.
+    if (!isMigrationChange) updateHardwareAccelerationReminder(newGraphicsMode);
 
-    createTemporaryNotification({
-      actions: [
-        {
-          color: 'white',
-          handler: () => {
-            relaunchApp();
-          },
-          label: t('restart-app'),
-        },
-        {
-          color: 'white',
-          icon: 'close',
-          round: true,
-        },
-      ],
-      group: 'graphics-restart',
-      message: t('graphics-restart-required'),
-      timeout: 0,
-      type: 'info',
-    });
+    // On hydration this is only a real change when the main-process file was
+    // missing or stale; in that case the running launch still needs the
+    // restart prompt, unless the crash fallback deliberately chose this
+    // launch's safer mode (the safe-mode notice already offers a restart).
+    if (oldGraphicsMode === undefined && !migrationHasRun) return;
+
+    getGraphicsStatus()
+      .then((status) => {
+        if (isMigrationChange) return;
+        if (oldGraphicsMode === undefined && status.forcedThisLaunch) return;
+        if (status.applied !== newGraphicsMode) {
+          showGraphicsRestartNotification();
+        }
+      })
+      .catch((error: unknown) => errorCatcher(error));
   },
   { immediate: true },
 );
@@ -2244,7 +2317,7 @@ watchImmediate(graphicsModeMigrationNotice, (showNotice) => {
       {
         color: 'white',
         handler: () => {
-          void router.push('/settings/graphicsMode');
+          void router.push(GRAPHICS_SETTINGS_ROUTE);
         },
         label: t('go-to-settings'),
       },

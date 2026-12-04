@@ -91,6 +91,14 @@ export const electronApi: ElectronApi = {
   getAppDataPath: async () => fakePath('app'),
   getBetaUpdatesPath: async () => fakePath('app/beta-updates', false),
   getBundledFfmpegPath: async () => null,
+  getGraphicsStatus: async () => ({
+    applied: 'full',
+    featureStatus: {},
+    forcedThisLaunch: false,
+    hardwareAccelerationEnabled: true,
+    nextLaunch: 'full',
+    requested: 'full',
+  }),
   getInstalledZoomVersion: async () => null,
   getLocales: async () => [],
   getLocalPathFromFileObject: function (fileObject) {

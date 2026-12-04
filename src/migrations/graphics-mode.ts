@@ -10,10 +10,12 @@ type LegacySettings = Partial<SettingsValues> & {
 };
 
 /**
- * The old "disable hardware acceleration" toggle switched video decoding to
- * software as well. Users who needed it now move to "Software UI, hardware
- * video", which keeps video decoding on the GPU; a one-time notice tells them
- * to pick "All software" if their original problem comes back.
+ * Before graphicsMode existed, the only graphics setting was the per-profile
+ * boolean "disable hardware acceleration", which switched everything
+ * (including video decoding) to software. It is now one machine-wide mode:
+ * a profile that had it on moves this computer to "Software UI, hardware
+ * video", which keeps video decoding on the GPU. A one-time notice tells the
+ * user to restart and to pick "All software" if the problem comes back.
  */
 export const graphicsModeFromHardwareAcceleration: MigrationFunction = (
   appSettings,
@@ -28,17 +30,14 @@ export const graphicsModeFromHardwareAcceleration: MigrationFunction = (
       const legacy = congregation as LegacySettings;
       if (legacy.disableHardwareAcceleration === undefined) continue;
 
-      if (legacy.disableHardwareAcceleration) {
-        legacy.graphicsMode = 'software-ui';
-        movedToSoftwareUi = true;
-      } else {
-        legacy.graphicsMode = 'full';
-      }
-
+      if (legacy.disableHardwareAcceleration) movedToSoftwareUi = true;
       delete legacy.disableHardwareAcceleration;
     }
 
-    if (movedToSoftwareUi) appSettings.graphicsModeMigrationNotice = true;
+    if (movedToSoftwareUi) {
+      appSettings.graphicsMode = 'software-ui';
+      appSettings.graphicsModeMigrationNotice = true;
+    }
 
     return true;
   } catch (error) {

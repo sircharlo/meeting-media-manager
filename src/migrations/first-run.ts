@@ -14,7 +14,7 @@ import type { MigrationFunction } from './types';
 const { fs, getAppDataPath, join } = globalThis.electronApi;
 const { pathExists } = fs;
 
-export const firstRun: MigrationFunction = async () => {
+export const firstRun: MigrationFunction = async (appSettings) => {
   try {
     let successfulMigration = true;
     const congregationStore = useCongregationSettingsStore();
@@ -88,6 +88,15 @@ export const firstRun: MigrationFunction = async () => {
             let newPrefsObject;
             try {
               newPrefsObject = buildNewPrefsObject(oldPrefs);
+              // The old app's acceleration toggle was per profile, but the
+              // graphics mode is machine-wide now.
+              if (
+                oldPrefs.app?.disableHardwareAcceleration === true &&
+                appSettings.graphicsMode === 'full'
+              ) {
+                appSettings.graphicsMode = 'software-ui';
+                appSettings.graphicsModeMigrationNotice = true;
+              }
             } catch (buildError) {
               errorCatcher(buildError, {
                 contexts: {

@@ -7,7 +7,10 @@ import type { MigrationFunction } from '../types';
 
 import { graphicsModeFromHardwareAcceleration } from '../graphics-mode';
 
-const appSettings = reactive({ graphicsModeMigrationNotice: false });
+const appSettings = reactive({
+  graphicsMode: 'full',
+  graphicsModeMigrationNotice: false,
+});
 const congregations = ref<Partial<Record<string, SettingsValues>>>({});
 
 vi.mock('stores/congregation-settings', () => ({
@@ -30,38 +33,43 @@ const runMigration = () =>
 
 describe('graphicsModeFromHardwareAcceleration', () => {
   beforeEach(() => {
+    appSettings.graphicsMode = 'full';
     appSettings.graphicsModeMigrationNotice = false;
     congregations.value = {};
   });
 
-  it('moves profiles that had acceleration disabled to software UI, and notifies once', async () => {
+  it('moves the machine to software UI when a profile had acceleration disabled, and notifies once', async () => {
     congregations.value = { 'cong-1': legacyProfile(true) };
 
     expect(await runMigration()).toBe(true);
-    expect(profile().graphicsMode).toBe('software-ui');
-    expect(profile()).not.toHaveProperty('disableHardwareAcceleration');
+    expect(appSettings.graphicsMode).toBe('software-ui');
     expect(appSettings.graphicsModeMigrationNotice).toBe(true);
-  });
-
-  it('keeps full acceleration for profiles that had it enabled', async () => {
-    congregations.value = { 'cong-1': legacyProfile(false) };
-
-    expect(await runMigration()).toBe(true);
-    expect(profile().graphicsMode).toBe('full');
     expect(profile()).not.toHaveProperty('disableHardwareAcceleration');
-    expect(appSettings.graphicsModeMigrationNotice).toBe(false);
   });
 
-  it('leaves profiles without the old toggle alone', async () => {
+  it('keeps full acceleration when every profile had it enabled', async () => {
     congregations.value = {
-      'cong-1': {
-        congregationName: 'Springfield North',
-        graphicsMode: 'all-software',
-      } as SettingsValues,
+      'cong-1': legacyProfile(false),
+      'cong-2': legacyProfile(false),
     };
 
     expect(await runMigration()).toBe(true);
-    expect(profile().graphicsMode).toBe('all-software');
+    expect(appSettings.graphicsMode).toBe('full');
+    expect(appSettings.graphicsModeMigrationNotice).toBe(false);
+    expect(profile('cong-1')).not.toHaveProperty('disableHardwareAcceleration');
+    expect(profile('cong-2')).not.toHaveProperty('disableHardwareAcceleration');
+  });
+
+  it('leaves the mode alone for profiles without the old toggle', async () => {
+    congregations.value = {
+      'cong-1': {
+        congregationName: 'Springfield North',
+      } as SettingsValues,
+    };
+    appSettings.graphicsMode = 'all-software';
+
+    expect(await runMigration()).toBe(true);
+    expect(appSettings.graphicsMode).toBe('all-software');
     expect(appSettings.graphicsModeMigrationNotice).toBe(false);
   });
 });

@@ -16,6 +16,20 @@ import type { TimerCountdownDisplay, TimerTimeOfDayDisplay } from './timer';
  */
 export type GraphicsMode = 'all-software' | 'full' | 'software-ui';
 
+/**
+ * What the main process is running and what it will run next. `requested` is
+ * the setting; `applied` is what this launch actually uses; `nextLaunch` is
+ * what a restart would apply (a crash fallback can make it differ).
+ */
+export interface GraphicsStatus {
+  applied: GraphicsMode;
+  featureStatus: Record<string, string> | { error: string };
+  forcedThisLaunch: boolean;
+  hardwareAccelerationEnabled: boolean | null;
+  nextLaunch: GraphicsMode;
+  requested: GraphicsMode;
+}
+
 export type MaxRes = (typeof RESOLUTIONS)[number];
 
 export interface OldAppConfig {
@@ -176,7 +190,6 @@ export type SettingsItemListKey =
   | 'darkModes'
   | 'days'
   | 'fontSizes'
-  | 'graphicsModes'
   | 'jwLanguages'
   | 'obsAllScenes'
   | 'obsScenes'
@@ -292,7 +305,6 @@ export interface SettingsValues {
   excludeWtParagraphVideos: boolean;
   firstDayOfWeek: number;
   folderToWatch: string;
-  graphicsMode: GraphicsMode;
   hideMediaLogo: boolean;
   includePrinted: boolean;
   lang: JwLangCode;

@@ -94,9 +94,6 @@ export const buildNewPrefsObject = (oldPrefs: OldAppConfig) => {
       excludeTh: true,
       firstDayOfWeek: 0,
       folderToWatch: '',
-      graphicsMode: oldPrefs.app?.disableHardwareAcceleration
-        ? 'software-ui'
-        : 'full',
       hideMediaLogo: oldPrefs.media?.hideMediaLogo || false,
       includePrinted: true,
       lang: oldPrefs.media?.lang || '',

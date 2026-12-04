@@ -1231,13 +1231,6 @@ export const settingsDefinitions: SettingsItems = {
     subgroup: 'dangerZone',
     type: 'toggle',
   },
-  graphicsMode: {
-    group: 'advanced',
-    list: 'graphicsModes',
-    rules: ['notEmpty'],
-    subgroup: 'dangerZone',
-    type: 'list',
-  },
   suppressHardwareAccelerationReminder: {
     group: 'advanced',
     subgroup: 'dangerZone',
@@ -1295,7 +1288,6 @@ export const defaultSettings: SettingsValues = {
   excludeWtParagraphVideos: false,
   firstDayOfWeek: 0,
   folderToWatch: '',
-  graphicsMode: 'full',
   hideMediaLogo: false,
   includePrinted: true,
   lang: 'E',

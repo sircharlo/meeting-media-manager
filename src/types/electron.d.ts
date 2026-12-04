@@ -14,7 +14,7 @@ import type {
   PlaybackConversionRequest,
   PlaybackConversionResult,
 } from 'src/types/media-conversion';
-import type { GraphicsMode } from 'src/types/settings';
+import type { GraphicsMode, GraphicsStatus } from 'src/types/settings';
 import type {
   ZoomCommand,
   ZoomCommandResult,
@@ -249,6 +249,7 @@ export interface ElectronApi {
   getBetaUpdatesPath: () => Promise<string>;
   /** The FFmpeg that ships with M³, if any (see src-electron/main/ffmpeg.ts). */
   getBundledFfmpegPath: () => Promise<null | string>;
+  getGraphicsStatus: () => Promise<GraphicsStatus>;
   /**
    * The installed Zoom's version, from its files (Windows and macOS); null
    * where it can't be told.
@@ -651,6 +652,7 @@ export type ElectronIpcInvokeKey =
   | 'exportHtmlToPdf'
   | 'extractNestedZipEntry'
   | 'forgetRemoteViewDevice'
+  | 'get-graphics-status'
   | 'getAllScreens'
   | 'getAppDataPath'
   | 'getBetaUpdatesPath'

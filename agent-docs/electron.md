@@ -10,10 +10,10 @@ Detail file for [`AGENTS.md`](../AGENTS.md). Read it before changing
   `window.electronApi` object (interface `ElectronApi` in
   `src/types/electron.d.ts`), exposed by `src-electron/electron-preload.ts`.
 - Nearly all `ipcMain` handlers are registered in `src-electron/main/ipc.ts` —
-  the one exception is `set-graphics-mode`, registered directly in
-  `electron-main.ts` because it's tied to that file's own pre-`app.whenReady()`
-  hardware-acceleration/crash-loop state, which can't be delegated without
-  restructuring startup. Channels are typed as unions: `ElectronIpcInvokeKey`
+  the exceptions are `set-graphics-mode` and `get-graphics-status`, registered
+  directly in `electron-main.ts` because they are tied to that file's own
+  pre-`app.whenReady()` hardware-acceleration/crash-loop state, which can't be
+  delegated without restructuring startup. Channels are typed as unions: `ElectronIpcInvokeKey`
   (invoke/handle), `ElectronIpcSendKey` (send/on), `ElectronIpcSendSyncKey`
   (sendSync), `ElectronIpcListenKey` (webContents.send → renderer `on*`
   listeners).

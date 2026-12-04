@@ -122,6 +122,7 @@ const electronApi: ElectronApi = {
   getAppDataPath: () => invoke('getAppDataPath'),
   getBetaUpdatesPath: () => invoke('getBetaUpdatesPath'),
   getBundledFfmpegPath: () => invoke('getBundledFfmpegPath'),
+  getGraphicsStatus: () => invoke('get-graphics-status'),
   getInstalledZoomVersion: () => invoke('getInstalledZoomVersion'),
   getLocales: () => invoke('getLocales'),
   getLocalPathFromFileObject: (fo) => getPathFromFileObject(fo),
