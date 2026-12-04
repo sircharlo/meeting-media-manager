@@ -2549,11 +2549,24 @@ namespace M3.ZoomHelper
                 : ChangedGridEntry(window, entriesBefore);
         }
 
-        static El ToolbarButtonAt(El window, El before)
+        /// <summary>The toolbar button where `before` was. Not at the very same
+        /// pixel: Zoom sizes a button to its label, so a renamed one ("Lever
+        /// la main" to "Baisser la main" in 7.2.5) moves its neighbours and
+        /// itself by a few pixels. The one whose middle is nearest, within
+        /// half of `before`'s width; null if none is.</summary>
+        static El ToolbarButtonNear(El window, El before)
         {
+            El nearest = null;
+            var best = (before.Rect.right - before.Rect.left) / 2;
             foreach (var button in ToolbarButtons(window))
-                if (button.Rect.left == before.Rect.left && button.Rect.top == before.Rect.top) return button;
-            return null;
+            {
+                if (Math.Abs(button.Rect.top - before.Rect.top) > RowTolerance) continue;
+                var distance = Math.Abs(button.CenterX - before.CenterX);
+                if (distance > best) continue;
+                best = distance;
+                nearest = button;
+            }
+            return nearest;
         }
 
         static string ChangedToolbarTitle(El window, El pressed)
@@ -2562,7 +2575,7 @@ namespace M3.ZoomHelper
             string title = null;
             WaitUntil(() =>
             {
-                var button = ToolbarButtonAt(window, pressed);
+                var button = ToolbarButtonNear(window, pressed);
                 title = button == null ? null : FirstSegment(button.Name);
                 return !string.IsNullOrEmpty(title) && title != was;
             }, 3000);
@@ -4519,13 +4532,15 @@ namespace M3.ZoomHelper
         // notices (the "talking while muted" prompt, and the "note taking is
         // now available" notice that closes itself after 30 seconds) and its
         // meeting notices (the "your volume is low" strip, with its "Increase
-        // volume" and "Close" buttons), none of which blocks anything.
+        // volume" and "Close" buttons) and the "Lower hand" pill it floats
+        // above its toolbar while the host's hand is up (7.2.5), none of which
+        // blocks anything.
         static readonly string[] ZoomMainWindowClasses =
         {
             MeetingWindowClass, FloatVideoClass, PoppedOutPanelClass, ShareToolbarClass, AnnotationLayerClass,
             AnnotateButtonClass, "ZPPTMainFrmWndClassEx", "ZPToolBarParentWndClass",
             "ZoomShadowFrameClass", "VideoFrameWndClass", "DsToast", "CVoiceActivityDetectedDlgCls",
-            "zMeetingNotificationWndClass",
+            "zMeetingNotificationWndClass", "ZPReactionAwarenessWndClass",
         };
 
         /// <summary>Whether a window is one of Zoom's own rather than a dialog
