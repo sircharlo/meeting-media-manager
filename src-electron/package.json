@@ -11,7 +11,7 @@
   "dependencies": {
     "@carboneio/image-size": "3.0.1",
     "@numairawan/video-duration": "^1.0.0",
-    "@sentry/electron": "^8.4.0",
+    "@sentry/electron": "^8.5.0",
     "check-disk-space": "^4.0.0",
     "chokidar": "^6.0.0",
     "countries-and-timezones": "^3.11.0",
