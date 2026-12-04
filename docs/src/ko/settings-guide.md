@@ -908,8 +908,7 @@ OBS 녹화 컨트롤이 활성화되어 있으면 이 옵션은 표시되지 않
 
 :::
 
-The graphics acceleration setting below is machine-wide and reversible; it is
-in this section only because it affects how the whole window is rendered.
+아래의 그래픽 가속 설정은 컴퓨터 전체에 적용되며 언제든지 되돌릴 수 있습니다. 이 설정이 이 섹션에 있는 이유는 창 전체의 렌더링 방식에 영향을 주기 때문입니다.
 
 #### 기본 URL {#base-url}
 
@@ -919,25 +918,25 @@ in this section only because it affects how the whole window is rendered.
 
 **기본값**: `jw.org`
 
-#### Graphics Acceleration {#disable-hardware-acceleration}
+#### 그래픽 가속 {#disable-hardware-acceleration}
 
 <!-- **Setting**: `graphicsMode` -->
 
-Choose how M³ uses the GPU on this computer. This is a machine-wide setting, not a per-profile one, and changing it requires a restart. It is safe to change: pick the mode that works best on this computer.
+이 컴퓨터에서 M³가 GPU를 어떻게 사용할지 선택합니다. 이 설정은 프로필별이 아니라 컴퓨터 전체에 적용되며, 변경하려면 다시 시작해야 합니다. 변경해도 안전합니다. 이 컴퓨터에서 가장 잘 작동하는 모드를 선택하십시오.
 
 **옵션**:
 
-- **Full acceleration**: everything is drawn and decoded by the GPU. Best performance; use this unless you see graphical problems.
-- **Software UI, hardware video**: the interface is drawn on the CPU while video decoding and presentation stay on the GPU. Keeps video smooth, but scrolling and moving windows can be slower. This is the recommended workaround for graphical glitches, flickering or black screens.
-- **All software**: no GPU use at all. The slowest option for video; use it only if the other modes still show problems.
+- **전체 가속**: 모든 것이 GPU로 그려지고 디코딩됩니다. 최고의 성능을 제공하므로, 그래픽 문제가 없다면 이 모드를 사용하십시오.
+- **소프트웨어 인터페이스, 하드웨어 동영상**: 인터페이스는 CPU가 그리고 동영상 디코딩과 표시는 GPU가 계속 담당합니다. 동영상은 부드럽게 유지되지만 스크롤과 창 이동이 느려질 수 있습니다. 그래픽 문제나 깜박임, 검은 화면이 나타날 때 권장되는 해결 방법입니다.
+- **모두 소프트웨어**: GPU를 전혀 사용하지 않습니다. 동영상에 가장 느린 옵션이므로, 다른 모드에서도 문제가 계속 나타날 때만 사용하십시오.
 
-**Default**: Full acceleration
+**기본값**: 전체 가속
 
 #### 하드웨어 가속 알림 표시 안 함 {#suppress-hardware-acceleration-reminder}
 
 <!-- **Setting**: `suppressHardwareAccelerationReminder` -->
 
-Hide the reminder that a software graphics mode is active. The reminder points back to the graphics setting, where acceleration can be turned back on.
+소프트웨어 그래픽 모드가 활성화되어 있다는 알림을 숨깁니다. 이 알림은 가속을 다시 켤 수 있는 그래픽 설정을 가리킵니다.
 
 **기본값**: `false`
 
