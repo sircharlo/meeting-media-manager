@@ -521,13 +521,11 @@ if (gotTheLock) {
 
   // One line per launch so a report can show whether video decode really
   // stayed on the GPU in the chosen mode (the point of "software UI").
-  // Deliberately an event handler, not a promise chain: Sonar's S7785 asks
-  // for top-level await, which would block the rest of this startup block.
-  if (app.isReady()) {
-    logGpuFeatureStatus();
-  } else {
-    app.on('ready', logGpuFeatureStatus);
-  }
+  // Only once the GPU process has reported: until its first gpu-info-update
+  // (still the case at `ready`, and after getGPUInfo('basic')) every feature
+  // reads "disabled_software", even with full acceleration, which would log
+  // a false video-decode warning on every software UI launch (Electron 45).
+  app.once('gpu-info-update', logGpuFeatureStatus);
 
   app.on('second-instance', () => {
     // Someone tried to run a second instance, we should focus our globalThis.

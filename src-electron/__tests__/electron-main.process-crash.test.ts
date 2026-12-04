@@ -35,6 +35,7 @@ const mocks = vi.hoisted(() => ({
     isHardwareAccelerationEnabled: vi.fn(() => true),
     isReady: vi.fn(() => false),
     on: vi.fn(),
+    once: vi.fn(),
     quit: vi.fn(),
     relaunch: vi.fn(),
     requestSingleInstanceLock: vi.fn(() => true),
@@ -55,6 +56,7 @@ const mocks = vi.hoisted(() => ({
   hwAccelFile: { value: null as unknown },
   ipcHandle: vi.fn(),
   log: vi.fn(),
+  onceHandlers: new Map<string, Handler>(),
   startupCrashCount: { value: 0 },
   window: { mainWindow: null as FakeWindow | null },
   writeJsonResilientSync: vi.fn(),
@@ -232,9 +234,14 @@ describe('electron-main process crash handling', () => {
     vi.resetModules();
     vi.clearAllMocks();
     mocks.handlers.clear();
+    mocks.onceHandlers.clear();
     mocks.app.on.mockImplementation((event: string, handler: Handler) => {
       mocks.handlers.set(event, handler);
     });
+    mocks.app.once.mockImplementation((event: string, handler: Handler) => {
+      mocks.onceHandlers.set(event, handler);
+    });
+    mocks.app.getGPUFeatureStatus.mockImplementation(() => ({}));
     mocks.hwAccelFile.value = null;
     mocks.startupCrashCount.value = 0;
     mocks.writeJsonResilientSync.mockImplementation(
@@ -505,6 +512,51 @@ describe('electron-main process crash handling', () => {
         graphicsSwitch,
       );
     }
+  });
+
+  it('logs the GPU feature status only once the GPU process has reported', async () => {
+    mocks.hwAccelFile.value = { disabled: false, mode: 'software-ui' };
+    // What Electron 45 reports before the GPU process's first update, even
+    // with full acceleration: it must not trigger the video-decode warning.
+    mocks.app.getGPUFeatureStatus.mockImplementation(() => ({
+      video_decode: 'disabled_software',
+    }));
+    await loadMain();
+
+    const featureStatusLogs = () =>
+      loggedMessages().filter(
+        (message) =>
+          typeof message === 'string' &&
+          /^(GPU feature status|Video decode is not hardware accelerated)/.test(
+            message,
+          ),
+      );
+    expect(featureStatusLogs()).toEqual([]);
+
+    mocks.app.getGPUFeatureStatus.mockImplementation(() => ({
+      video_decode: 'enabled',
+    }));
+    mocks.onceHandlers.get('gpu-info-update')?.();
+
+    expect(featureStatusLogs()).toEqual([
+      'GPU feature status: {"video_decode":"enabled"}',
+    ]);
+  });
+
+  it('warns when video decode really is in software in software UI mode', async () => {
+    mocks.hwAccelFile.value = { disabled: false, mode: 'software-ui' };
+    await loadMain();
+
+    mocks.app.getGPUFeatureStatus.mockImplementation(() => ({
+      video_decode: 'disabled_software',
+    }));
+    mocks.onceHandlers.get('gpu-info-update')?.();
+
+    expect(mocks.log).toHaveBeenCalledWith(
+      'Video decode is not hardware accelerated in software UI mode: disabled_software',
+      'electron',
+      'warn',
+    );
   });
 
   it('maps a legacy disabled file to all software', async () => {

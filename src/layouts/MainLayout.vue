@@ -138,7 +138,10 @@ import PageView from 'components/ui/PageView.vue';
 import ZoomDisplaySetupTour from 'components/ui/ZoomDisplaySetupTour.vue';
 import { storeToRefs } from 'pinia';
 import { useMeta, useQuasar } from 'quasar';
-import { refreshGraphicsStatus } from 'src/composables/useGraphicsStatus';
+import {
+  chooseGraphicsMode,
+  refreshGraphicsStatus,
+} from 'src/composables/useGraphicsStatus';
 import useTimer from 'src/composables/useTimer';
 import { SORTER } from 'src/constants/general';
 import {
@@ -994,7 +997,7 @@ const initListeners = () => {
               {
                 color: 'white',
                 handler: () => {
-                  appSettings.graphicsMode = 'software-ui';
+                  chooseCrashNoticeGraphicsMode('software-ui', crashedMode);
                   goToGraphicsModeSetting();
                 },
                 label: t('graphics-safe-mode-try-software-ui'),
@@ -1045,7 +1048,7 @@ const initListeners = () => {
               color: 'white',
               handler: () => {
                 dismissGraphicsSafeModeNotification?.();
-                appSettings.graphicsMode = status.applied;
+                chooseCrashNoticeGraphicsMode(status.applied, status.applied);
               },
               label: t('graphics-safe-mode-keep', { mode: forcedModeLabel }),
             },
@@ -1055,7 +1058,10 @@ const initListeners = () => {
                     color: 'white',
                     handler: () => {
                       dismissGraphicsSafeModeNotification?.();
-                      appSettings.graphicsMode = 'software-ui';
+                      chooseCrashNoticeGraphicsMode(
+                        'software-ui',
+                        status.applied,
+                      );
                     },
                     label: t('graphics-safe-mode-try-software-ui'),
                   },
@@ -2221,6 +2227,14 @@ watch(
 
 let dismissHardwareAccelerationDisabledNotification: (() => void) | undefined;
 let dismissGraphicsSafeModeNotification: (() => void) | undefined;
+
+// The crash notices' mode buttons (see chooseGraphicsMode).
+function chooseCrashNoticeGraphicsMode(
+  mode: GraphicsMode,
+  runningMode: GraphicsMode,
+) {
+  chooseGraphicsMode(mode, runningMode, showGraphicsRestartNotification);
+}
 
 function showGraphicsRestartNotification() {
   createTemporaryNotification({
