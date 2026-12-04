@@ -908,8 +908,7 @@ Neid seadeid tuleks muuta ainult juhul, kui mõistad nende mõju.
 
 :::
 
-The graphics acceleration setting below is machine-wide and reversible; it is
-in this section only because it affects how the whole window is rendered.
+Allpool olev graafilise kiirenduse seade kehtib kogu arvuti kohta ja on tagasipööratav; see asub selles jaotises ainult seetõttu, et mõjutab kogu akna kuvamist.
 
 #### Baas-URL {#base-url}
 
@@ -919,25 +918,25 @@ Põhidomeen, mida kasutatakse väljaannete ja meedia allalaadimiseks.
 
 **Vaikimisi**: `jw.org`
 
-#### Graphics Acceleration {#disable-hardware-acceleration}
+#### Graafiline kiirendus {#disable-hardware-acceleration}
 
 <!-- **Setting**: `graphicsMode` -->
 
-Choose how M³ uses the GPU on this computer. This is a machine-wide setting, not a per-profile one, and changing it requires a restart. It is safe to change: pick the mode that works best on this computer.
+Vali, kuidas M³ selles arvutis GPU-d kasutab. See on kogu arvutit hõlmav seade, mitte profiilipõhine, ja selle muutmiseks tuleb rakendus uuesti käivitada. Seda on turvaline muuta: vali režiim, mis selles arvutis kõige paremini töötab.
 
 **Valikud**:
 
-- **Full acceleration**: everything is drawn and decoded by the GPU. Best performance; use this unless you see graphical problems.
-- **Software UI, hardware video**: the interface is drawn on the CPU while video decoding and presentation stay on the GPU. Keeps video smooth, but scrolling and moving windows can be slower. This is the recommended workaround for graphical glitches, flickering or black screens.
-- **All software**: no GPU use at all. The slowest option for video; use it only if the other modes still show problems.
+- **Täiskiirendus**: kõik joonistatakse ja dekodeeritakse GPU-ga. Parim jõudlus; kasuta seda, kui sa ei näe graafilisi probleeme.
+- **Tarkvaraliides, riistvaraline video**: liidese joonistab CPU, samal ajal kui video dekodeerimine ja kuvamine jäävad GPU-le. Video püsib sujuv, kuid kerimine ja akende liigutamine võib olla aeglasem. See on soovitatav lahendus graafiliste häirete, vilkumise või mustade ekraanide korral.
+- **Kõik tarkvaras**: GPU-d ei kasutata üldse. Video jaoks kõige aeglasem valik; kasuta seda ainult siis, kui teised režiimid näitavad endiselt probleeme.
 
-**Default**: Full acceleration
+**Vaikimisi**: Täiskiirendus
 
 #### Riistvarakiirenduse meeldetuletuse väljalülitamine {#suppress-hardware-acceleration-reminder}
 
 <!-- **Setting**: `suppressHardwareAccelerationReminder` -->
 
-Hide the reminder that a software graphics mode is active. The reminder points back to the graphics setting, where acceleration can be turned back on.
+Peida meeldetuletus, et tarkvaraline graafikarežiim on aktiivne. Meeldetuletus viitab graafikaseadele, kus kiirenduse saab uuesti sisse lülitada.
 
 **Vaikimisi**: `väljas`
 

@@ -439,7 +439,7 @@ Configura scorciatoie da tastiera personalizzate per lavorare in modo efficiente
 - Riduci la risoluzione massima
 - Elimina i vecchi file nella cache
 - Controlla lo spazio disponibile su disco
-- If the app shows graphical glitches or crashes, choose another mode under [**Graphics acceleration**](/settings-guide#disable-hardware-acceleration) and restart M³
+- Se l'app mostra problemi grafici o si arresta in modo anomalo, scegli un altro modo in [**Accelerazione grafica**](/settings-guide#disable-hardware-acceleration) e riavvia M³
 
 #### Problemi di lingua {#user-guide-language-issues}
 

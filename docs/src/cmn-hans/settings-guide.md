@@ -908,8 +908,7 @@ OBS Studio WebSocket 连接所使用的密码。
 
 :::
 
-The graphics acceleration setting below is machine-wide and reversible; it is
-in this section only because it affects how the whole window is rendered.
+下方的图形加速设置适用于整台计算机，并且可以随时撤销；它之所以出现在本节，只是因为它会影响整个窗口的渲染方式。
 
 #### 网站地址 {#base-url}
 
@@ -919,25 +918,25 @@ in this section only because it affects how the whole window is rendered.
 
 **默认**：`jw.org`
 
-#### Graphics Acceleration {#disable-hardware-acceleration}
+#### 图形加速 {#disable-hardware-acceleration}
 
 <!-- **Setting**: `graphicsMode` -->
 
-Choose how M³ uses the GPU on this computer. This is a machine-wide setting, not a per-profile one, and changing it requires a restart. It is safe to change: pick the mode that works best on this computer.
+选择 M³ 在这台计算机上如何使用 GPU。这是针对整台计算机的设置，而不是针对单个配置；更改后需要重新启动。可以放心更改：请选择在这台计算机上效果最好的模式。
 
 **选项**：
 
-- **Full acceleration**: everything is drawn and decoded by the GPU. Best performance; use this unless you see graphical problems.
-- **Software UI, hardware video**: the interface is drawn on the CPU while video decoding and presentation stay on the GPU. Keeps video smooth, but scrolling and moving windows can be slower. This is the recommended workaround for graphical glitches, flickering or black screens.
-- **All software**: no GPU use at all. The slowest option for video; use it only if the other modes still show problems.
+- **完全加速**：所有内容都由 GPU 绘制和解码。性能最佳；除非出现图形问题，否则请使用此模式。
+- **软件界面，硬件视频**：界面由 CPU 绘制，而视频解码和显示仍由 GPU 负责。视频保持流畅，但滚动和移动窗口可能会变慢。这是解决图形异常、闪烁或黑屏的推荐方法。
+- **全部软件**：完全不使用 GPU。这是视频最慢的选项；仅当其他模式仍出现问题时才使用。
 
-**Default**: Full acceleration
+**默认**：完全加速
 
 #### 关闭硬件加速提醒 {#suppress-hardware-acceleration-reminder}
 
 <!-- **Setting**: `suppressHardwareAccelerationReminder` -->
 
-Hide the reminder that a software graphics mode is active. The reminder points back to the graphics setting, where acceleration can be turned back on.
+隐藏“软件图形模式已启用”的提醒。该提醒会指向图形设置，可在其中重新开启加速。
 
 **默认**：`false`
 

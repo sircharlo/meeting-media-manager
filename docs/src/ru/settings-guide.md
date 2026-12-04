@@ -908,8 +908,7 @@ M³ может поставить окно конференции Zoom и сво
 
 :::
 
-The graphics acceleration setting below is machine-wide and reversible; it is
-in this section only because it affects how the whole window is rendered.
+Параметр графического ускорения ниже действует для всего компьютера и обратим; он находится в этом разделе только потому, что влияет на отрисовку всего окна.
 
 #### Базовый URL {#base-url}
 
@@ -919,25 +918,25 @@ in this section only because it affects how the whole window is rendered.
 
 **По умолчанию**: `jw.org`
 
-#### Graphics Acceleration {#disable-hardware-acceleration}
+#### Графическое ускорение {#disable-hardware-acceleration}
 
 <!-- **Setting**: `graphicsMode` -->
 
-Choose how M³ uses the GPU on this computer. This is a machine-wide setting, not a per-profile one, and changing it requires a restart. It is safe to change: pick the mode that works best on this computer.
+Выберите, как M³ использует GPU на этом компьютере. Это параметр для всего компьютера, а не для отдельного профиля, и для его изменения требуется перезапуск. Его можно безопасно изменить: выберите режим, который лучше всего работает на этом компьютере.
 
 **Варианты**:
 
-- **Full acceleration**: everything is drawn and decoded by the GPU. Best performance; use this unless you see graphical problems.
-- **Software UI, hardware video**: the interface is drawn on the CPU while video decoding and presentation stay on the GPU. Keeps video smooth, but scrolling and moving windows can be slower. This is the recommended workaround for graphical glitches, flickering or black screens.
-- **All software**: no GPU use at all. The slowest option for video; use it only if the other modes still show problems.
+- **Полное ускорение**: все отрисовывается и декодируется на GPU. Лучшая производительность; используйте этот режим, если не видите графических проблем.
+- **Интерфейс на CPU, видео на GPU**: интерфейс отрисовывается на CPU, а декодирование и показ видео остаются на GPU. Видео остается плавным, но прокрутка и перемещение окон могут замедлиться. Это рекомендуемое решение при графических сбоях, мерцании или черных экранах.
+- **Все в программном режиме**: GPU вообще не используется. Самый медленный вариант для видео; используйте его, только если другие режимы все еще показывают проблемы.
 
-**Default**: Full acceleration
+**По умолчанию**: Полное ускорение
 
 #### Скрыть напоминание об аппаратном ускорении {#suppress-hardware-acceleration-reminder}
 
 <!-- **Setting**: `suppressHardwareAccelerationReminder` -->
 
-Hide the reminder that a software graphics mode is active. The reminder points back to the graphics setting, where acceleration can be turned back on.
+Скрыть напоминание о том, что активен программный графический режим. Напоминание указывает на графический параметр, где ускорение можно снова включить.
 
 **По умолчанию**: `false`
 

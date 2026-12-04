@@ -908,8 +908,7 @@ Ezeket a beállításokat csak akkor módosítsa, ha tisztában van azok követk
 
 :::
 
-The graphics acceleration setting below is machine-wide and reversible; it is
-in this section only because it affects how the whole window is rendered.
+Az alábbi grafikus gyorsítás beállítás az egész számítógépre vonatkozik, és visszafordítható; csak azért szerepel ebben a szakaszban, mert hatással van az egész ablak megjelenítésére.
 
 #### Alap-URL {#base-url}
 
@@ -919,25 +918,25 @@ A kiadványok és média letöltésére használt fő domain.
 
 **Alapértelmezett**: `jw.org`
 
-#### Graphics Acceleration {#disable-hardware-acceleration}
+#### Grafikus gyorsítás {#disable-hardware-acceleration}
 
 <!-- **Setting**: `graphicsMode` -->
 
-Choose how M³ uses the GPU on this computer. This is a machine-wide setting, not a per-profile one, and changing it requires a restart. It is safe to change: pick the mode that works best on this computer.
+Válassza ki, hogyan használja az M³ a GPU-t ezen a számítógépen. Ez egy számítógépszintű beállítás, nem profilonkénti, és a módosítása újraindítást igényel. Biztonságos módosítani: válassza azt a módot, amelyik a legjobban működik ezen a számítógépen.
 
 **Opciók**:
 
-- **Full acceleration**: everything is drawn and decoded by the GPU. Best performance; use this unless you see graphical problems.
-- **Software UI, hardware video**: the interface is drawn on the CPU while video decoding and presentation stay on the GPU. Keeps video smooth, but scrolling and moving windows can be slower. This is the recommended workaround for graphical glitches, flickering or black screens.
-- **All software**: no GPU use at all. The slowest option for video; use it only if the other modes still show problems.
+- **Teljes gyorsítás**: mindent a GPU rajzol és dekódol. Ez nyújtja a legjobb teljesítményt; akkor használja, ha nem tapasztal grafikai problémákat.
+- **Szoftveres felület, hardveres videó**: a felületet a CPU rajzolja, míg a videó dekódolása és megjelenítése a GPU-n marad. A videó folyamatos marad, de a görgetés és az ablakok mozgatása lassabb lehet. Ez a javasolt megoldás grafikai hibák, villogás vagy fekete képernyők esetén.
+- **Teljesen szoftveres**: egyáltalán nem használ GPU-t. A leglassabb lehetőség videóhoz; csak akkor használja, ha a többi mód továbbra is problémákat mutat.
 
-**Default**: Full acceleration
+**Alapértelmezett**: Teljes gyorsítás
 
 #### Hardveres gyorsítás emlékeztető elrejtése {#suppress-hardware-acceleration-reminder}
 
 <!-- **Setting**: `suppressHardwareAccelerationReminder` -->
 
-Hide the reminder that a software graphics mode is active. The reminder points back to the graphics setting, where acceleration can be turned back on.
+Elrejti az emlékeztetőt, hogy szoftveres grafikus mód aktív. Az emlékeztető a grafikai beállításra mutat, ahol a gyorsítás újra bekapcsolható.
 
 **Alapértelmezett**: `false`
 

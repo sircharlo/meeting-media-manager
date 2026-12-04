@@ -439,7 +439,7 @@ Te fa’anahora’a i te mau rāve’a pāpa’i-’āpee ta’a ’ē nō te �
 - ’A fa’aiti i te faito teitei o te hōho’a
 - ’A tāmā i te mau cache tahito
 - ’A hi’o i te vāhi tei toe i roto i te disk
-- If the app shows graphical glitches or crashes, choose another mode under [**Graphics acceleration**](/settings-guide#disable-hardware-acceleration) and restart M³
+- Mai te peu e ’ite-hia te mau ha’ape’ape’ara’a hōho’a aore rā e topa te porotarama, ’a mā’iti i te hō’ē atu huru i roto i te [**Fa’atere-vave-ra’a hōho’a**](/settings-guide#disable-hardware-acceleration) e ’a ha’amata fa’ahou i te M³
 
 #### Te mau fifi nō te reo {#user-guide-language-issues}
 

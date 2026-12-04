@@ -908,8 +908,7 @@ M³ може поставити вікно конференції Zoom і сво
 
 :::
 
-The graphics acceleration setting below is machine-wide and reversible; it is
-in this section only because it affects how the whole window is rendered.
+Параметр графічного прискорення нижче діє для всього комп’ютера й є оборотним; він у цьому розділі лише тому, що впливає на відображення всього вікна.
 
 #### Базова URL-адреса {#base-url}
 
@@ -919,25 +918,25 @@ in this section only because it affects how the whole window is rendered.
 
 **За замовчуванням**: `jw.org`
 
-#### Graphics Acceleration {#disable-hardware-acceleration}
+#### Графічне прискорення {#disable-hardware-acceleration}
 
 <!-- **Setting**: `graphicsMode` -->
 
-Choose how M³ uses the GPU on this computer. This is a machine-wide setting, not a per-profile one, and changing it requires a restart. It is safe to change: pick the mode that works best on this computer.
+Виберіть, як M³ використовує GPU на цьому комп’ютері. Це параметр для всього комп’ютера, а не для окремого профілю, і для його зміни потрібен перезапуск. Його безпечно змінювати: виберіть режим, який найкраще працює на цьому комп’ютері.
 
 **Варіанти**:
 
-- **Full acceleration**: everything is drawn and decoded by the GPU. Best performance; use this unless you see graphical problems.
-- **Software UI, hardware video**: the interface is drawn on the CPU while video decoding and presentation stay on the GPU. Keeps video smooth, but scrolling and moving windows can be slower. This is the recommended workaround for graphical glitches, flickering or black screens.
-- **All software**: no GPU use at all. The slowest option for video; use it only if the other modes still show problems.
+- **Повне прискорення**: усе малюється й декодується на GPU. Найкраща продуктивність; використовуйте цей режим, якщо не бачите графічних проблем.
+- **Інтерфейс на CPU, відео на GPU**: інтерфейс малюється на CPU, а декодування й показ відео залишаються на GPU. Відео залишається плавним, але прокручування й переміщення вікон можуть сповільнитися. Це рекомендоване рішення для графічних збоїв, мерехтіння або чорних екранів.
+- **Усе в програмному режимі**: GPU не використовується взагалі. Найповільніший варіант для відео; використовуйте його, лише якщо інші режими все ще показують проблеми.
 
-**Default**: Full acceleration
+**За замовчуванням**: Повне прискорення
 
 #### Не нагадувати про апаратне прискорення {#suppress-hardware-acceleration-reminder}
 
 <!-- **Setting**: `suppressHardwareAccelerationReminder` -->
 
-Hide the reminder that a software graphics mode is active. The reminder points back to the graphics setting, where acceleration can be turned back on.
+Приховати нагадування про те, що активний програмний графічний режим. Нагадування вказує на графічний параметр, де прискорення можна знову ввімкнути.
 
 **За замовчуванням**: `false`
 

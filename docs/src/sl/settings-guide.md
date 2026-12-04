@@ -908,8 +908,7 @@ Te nastavitve spreminjajte le, če razumete njihove posledice.
 
 :::
 
-The graphics acceleration setting below is machine-wide and reversible; it is
-in this section only because it affects how the whole window is rendered.
+Spodnja nastavitev grafičnega pospeševanja velja za celoten računalnik in je reverzibilna; v tem razdelku je le zato, ker vpliva na upodabljanje celotnega okna.
 
 #### Osnovni URL {#base-url}
 
@@ -919,25 +918,25 @@ Osnovna domena, ki se uporablja za prenos publikacij in multimedijske vsebine.
 
 **Privzeto**: `jw.org`
 
-#### Graphics Acceleration {#disable-hardware-acceleration}
+#### Grafično pospeševanje {#disable-hardware-acceleration}
 
 <!-- **Setting**: `graphicsMode` -->
 
-Choose how M³ uses the GPU on this computer. This is a machine-wide setting, not a per-profile one, and changing it requires a restart. It is safe to change: pick the mode that works best on this computer.
+Izberi, kako M³ uporablja GPU na tem računalniku. To je nastavitev za celoten računalnik, ne za posamezen profil, in za spremembo je potreben ponovni zagon. Varno jo je spremeniti: izberi način, ki na tem računalniku deluje najbolje.
 
 **Možnosti**:
 
-- **Full acceleration**: everything is drawn and decoded by the GPU. Best performance; use this unless you see graphical problems.
-- **Software UI, hardware video**: the interface is drawn on the CPU while video decoding and presentation stay on the GPU. Keeps video smooth, but scrolling and moving windows can be slower. This is the recommended workaround for graphical glitches, flickering or black screens.
-- **All software**: no GPU use at all. The slowest option for video; use it only if the other modes still show problems.
+- **Polno pospeševanje**: vse nariše in dekodira GPU. Najboljše delovanje; uporabi to možnost, razen če opaziš grafične težave.
+- **Programski vmesnik, video na GPU**: vmesnik nariše CPU, medtem ko dekodiranje in prikaz videa ostaneta na GPU. Video ostane gladek, vendar sta lahko drsenje in premikanje oken počasnejša. To je priporočena rešitev za grafične napake, utripanje ali črne zaslone.
+- **Vse programsko**: GPU se sploh ne uporablja. Najpočasnejša možnost za video; uporabi jo le, če tudi drugi načini kažejo težave.
 
-**Default**: Full acceleration
+**Privzeto**: Polno pospeševanje
 
 #### Skrij opomnik za strojno pospeševanje {#suppress-hardware-acceleration-reminder}
 
 <!-- **Setting**: `suppressHardwareAccelerationReminder` -->
 
-Hide the reminder that a software graphics mode is active. The reminder points back to the graphics setting, where acceleration can be turned back on.
+Skrij opomnik, da je aktiven programski grafični način. Opomnik vodi nazaj do grafične nastavitve, kjer je mogoče pospeševanje znova vklopiti.
 
 **Privzeto**: `false`
 
