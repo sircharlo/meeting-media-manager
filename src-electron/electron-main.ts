@@ -82,6 +82,9 @@ let appliedGraphicsMode: GraphicsMode = 'full';
 let requestedGraphicsMode: GraphicsMode = 'full';
 let nextLaunchGraphicsMode: GraphicsMode = 'full';
 let forcedThisLaunch = false;
+// This launch started from a file an older build wrote with acceleration
+// turned off by the user (see readStoredGraphicsMode).
+let legacyAccelerationDisabled = false;
 
 // Keep the interface (canvas, raster) on the CPU while the display compositor
 // - and therefore video presentation and hardware decoding - stay on the GPU.
@@ -486,6 +489,7 @@ if (gotTheLock) {
 
   const storedGraphicsMode = readStoredGraphicsMode();
   requestedGraphicsMode = storedGraphicsMode.requested;
+  legacyAccelerationDisabled = storedGraphicsMode.legacyDisabled === true;
   let graphicsMode = storedGraphicsMode.forced ?? storedGraphicsMode.requested;
   const crashLoopForcedGraphics =
     crashCount >= 3 && graphicsMode !== 'all-software';
@@ -820,6 +824,7 @@ function getGraphicsStatus(): GraphicsStatus {
     featureStatus: getGpuFeatureStatus() as GraphicsStatus['featureStatus'],
     forcedThisLaunch,
     hardwareAccelerationEnabled: getHardwareAccelerationEnabled(),
+    legacyAccelerationDisabled,
     nextLaunch: nextLaunchGraphicsMode,
     requested: requestedGraphicsMode,
   };
@@ -875,9 +880,16 @@ function persistGraphicsMode(requested: GraphicsMode, forced?: GraphicsMode) {
  * software so an upgrade never turns acceleration back on behind a user's
  * back. A legacy `disabled` + `temporary` pair was a one-launch fallback, so
  * it keeps its "back to the user's choice afterwards" meaning.
+ *
+ * `legacyDisabled`: a legacy file with acceleration turned off by the user,
+ * not by a crash. The renderer's migration moves such a machine to software
+ * UI even when no profile still has the old switch on (the profile that had
+ * it may have been deleted): the old build applied this file, whatever the
+ * profiles said.
  */
 function readStoredGraphicsMode(): {
   forced?: GraphicsMode;
+  legacyDisabled?: boolean;
   requested: GraphicsMode;
 } {
   try {
@@ -904,6 +916,10 @@ function readStoredGraphicsMode(): {
 
     if (data?.temporary === true && data?.disabled === true) {
       return { forced: 'all-software', requested: 'full' };
+    }
+
+    if (!isGraphicsMode(data?.mode) && data?.disabled === true) {
+      return { legacyDisabled: true, requested };
     }
 
     return { requested };

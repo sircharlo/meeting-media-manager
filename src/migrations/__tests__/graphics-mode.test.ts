@@ -34,6 +34,7 @@ const runMigration = () =>
 
 describe('graphicsModeFromHardwareAcceleration', () => {
   beforeEach(() => {
+    vi.restoreAllMocks();
     appSettings.graphicsMode = 'full';
     appSettings.graphicsModeMigrationNotice = false;
     appSettings.graphicsModeUserChosen = false;
@@ -77,6 +78,56 @@ describe('graphicsModeFromHardwareAcceleration', () => {
     congregations.value = { 'cong-1': legacyProfile(true) };
     appSettings.graphicsMode = 'full';
     appSettings.graphicsModeUserChosen = true;
+
+    expect(await runMigration()).toBe(true);
+    expect(appSettings.graphicsMode).toBe('full');
+    expect(appSettings.graphicsModeMigrationNotice).toBe(false);
+  });
+
+  // The old build applied the file it wrote, whatever the profiles say now
+  // (the profile that had the switch on may be gone).
+  const mockLegacyFile = (legacyAccelerationDisabled: boolean) =>
+    vi.spyOn(globalThis.electronApi, 'getGraphicsStatus').mockResolvedValue({
+      applied: legacyAccelerationDisabled ? 'all-software' : 'full',
+      featureStatus: {},
+      forcedThisLaunch: false,
+      hardwareAccelerationEnabled: !legacyAccelerationDisabled,
+      legacyAccelerationDisabled,
+      nextLaunch: legacyAccelerationDisabled ? 'all-software' : 'full',
+      requested: legacyAccelerationDisabled ? 'all-software' : 'full',
+    });
+
+  it('moves the machine to software UI when the old file had acceleration off and no profile does', async () => {
+    mockLegacyFile(true);
+    congregations.value = { 'cong-1': legacyProfile(false) };
+
+    expect(await runMigration()).toBe(true);
+    expect(appSettings.graphicsMode).toBe('software-ui');
+    expect(appSettings.graphicsModeMigrationNotice).toBe(true);
+  });
+
+  it('keeps full acceleration when neither a profile nor the old file had it off', async () => {
+    mockLegacyFile(false);
+    congregations.value = { 'cong-1': legacyProfile(false) };
+
+    expect(await runMigration()).toBe(true);
+    expect(appSettings.graphicsMode).toBe('full');
+    expect(appSettings.graphicsModeMigrationNotice).toBe(false);
+  });
+
+  it('does not let the old file override a mode the user already chose', async () => {
+    const getStatus = mockLegacyFile(true);
+    appSettings.graphicsModeUserChosen = true;
+
+    expect(await runMigration()).toBe(true);
+    expect(appSettings.graphicsMode).toBe('full');
+    expect(getStatus).not.toHaveBeenCalled();
+  });
+
+  it('keeps full acceleration, and still completes, when the graphics status cannot be read', async () => {
+    vi.spyOn(globalThis.electronApi, 'getGraphicsStatus').mockRejectedValue(
+      new Error('no main process'),
+    );
 
     expect(await runMigration()).toBe(true);
     expect(appSettings.graphicsMode).toBe('full');

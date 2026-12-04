@@ -16,6 +16,7 @@ const status: GraphicsStatus = {
   featureStatus: {},
   forcedThisLaunch: false,
   hardwareAccelerationEnabled: true,
+  legacyAccelerationDisabled: false,
   nextLaunch: 'all-software',
   requested: 'all-software',
 };

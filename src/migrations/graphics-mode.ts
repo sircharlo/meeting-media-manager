@@ -10,14 +10,33 @@ type LegacySettings = Partial<SettingsValues> & {
 };
 
 /**
+ * Whether this launch started from the file an older build wrote with
+ * acceleration turned off. Older builds wrote the open profile's switch to
+ * that file and applied it at launch, so it can say "off" when no profile
+ * does any more (the profile that had it on was deleted, for instance).
+ */
+const legacyFileHadAccelerationOff = async () => {
+  try {
+    const status = await globalThis.electronApi.getGraphicsStatus();
+    return status?.legacyAccelerationDisabled === true;
+  } catch (error) {
+    errorCatcher(error, {
+      contexts: { fn: { name: 'legacyFileHadAccelerationOff' } },
+    });
+    return false;
+  }
+};
+
+/**
  * Before graphicsMode existed, the only graphics setting was the per-profile
  * boolean "disable hardware acceleration", which switched everything
  * (including video decoding) to software. It is now one machine-wide mode:
- * a profile that had it on moves this computer to "Software UI, hardware
- * video", which keeps video decoding on the GPU. A one-time notice tells the
- * user to restart and to pick "All software" if the problem comes back.
+ * a machine that had it on (in any profile, or in the file the old build
+ * applied at launch) moves to "Software UI, hardware video", which keeps
+ * video decoding on the GPU. A one-time notice tells the user to restart and
+ * to pick "All software" if the problem comes back.
  */
-export const graphicsModeFromHardwareAcceleration: MigrationFunction = (
+export const graphicsModeFromHardwareAcceleration: MigrationFunction = async (
   appSettings,
 ) => {
   try {
@@ -37,10 +56,13 @@ export const graphicsModeFromHardwareAcceleration: MigrationFunction = (
     // Respect a machine-wide mode the user already picked before this
     // migration ran; only the untouched default needs migrating.
     if (
-      movedToSoftwareUi &&
-      !appSettings.graphicsModeUserChosen &&
-      appSettings.graphicsMode === 'full'
+      appSettings.graphicsModeUserChosen ||
+      appSettings.graphicsMode !== 'full'
     ) {
+      return true;
+    }
+
+    if (movedToSoftwareUi || (await legacyFileHadAccelerationOff())) {
       appSettings.graphicsMode = 'software-ui';
       appSettings.graphicsModeMigrationNotice = true;
     }

@@ -26,6 +26,11 @@ export interface GraphicsStatus {
   featureStatus: Record<string, string> | { error: string };
   forcedThisLaunch: boolean;
   hardwareAccelerationEnabled: boolean | null;
+  /**
+   * This launch started from a file written by a build before graphics
+   * modes, with acceleration turned off by the user (not by a crash).
+   */
+  legacyAccelerationDisabled: boolean;
   nextLaunch: GraphicsMode;
   requested: GraphicsMode;
 }

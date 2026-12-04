@@ -559,11 +559,34 @@ describe('electron-main process crash handling', () => {
     );
   });
 
-  it('maps a legacy disabled file to all software', async () => {
+  it('maps a legacy disabled file to all software, and reports it to the migration', async () => {
     mocks.hwAccelFile.value = { disabled: true, temporary: false };
     await loadMain();
 
     expect(mocks.app.disableHardwareAcceleration).toHaveBeenCalledTimes(1);
+    expect(
+      ipcHandler('get-graphics-status')?.({
+        senderFrame: { url: 'app://test' },
+      }),
+    ).toMatchObject({ legacyAccelerationDisabled: true });
+  });
+
+  it.each([
+    // The old one-launch crash fallback: not the user's choice.
+    { disabled: true, temporary: true },
+    { disabled: false, temporary: false },
+    // Written by this build.
+    { disabled: true, mode: 'all-software', temporary: false },
+    null,
+  ])('does not report a legacy acceleration choice for %o', async (file) => {
+    mocks.hwAccelFile.value = file;
+    await loadMain();
+
+    expect(
+      ipcHandler('get-graphics-status')?.({
+        senderFrame: { url: 'app://test' },
+      }),
+    ).toMatchObject({ legacyAccelerationDisabled: false });
   });
 
   it('applies a crash-forced mode for one launch, then restores the requested mode', async () => {

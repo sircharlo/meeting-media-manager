@@ -49,6 +49,7 @@ const mockGraphicsMode = (
     featureStatus,
     forcedThisLaunch: false,
     hardwareAccelerationEnabled: applied !== 'all-software',
+    legacyAccelerationDisabled: false,
     nextLaunch: applied,
     requested: applied,
   });

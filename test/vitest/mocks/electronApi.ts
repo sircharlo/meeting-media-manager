@@ -96,6 +96,7 @@ export const electronApi: ElectronApi = {
     featureStatus: {},
     forcedThisLaunch: false,
     hardwareAccelerationEnabled: true,
+    legacyAccelerationDisabled: false,
     nextLaunch: 'full',
     requested: 'full',
   }),

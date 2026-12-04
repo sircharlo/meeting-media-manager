@@ -19,6 +19,7 @@ describe('chooseGraphicsMode', () => {
       featureStatus: {},
       forcedThisLaunch: true,
       hardwareAccelerationEnabled: false,
+      legacyAccelerationDisabled: false,
       nextLaunch: 'software-ui',
       requested: 'software-ui',
     });
