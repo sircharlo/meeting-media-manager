@@ -92,6 +92,7 @@ export const firstRun: MigrationFunction = async (appSettings) => {
               // graphics mode is machine-wide now.
               if (
                 oldPrefs.app?.disableHardwareAcceleration === true &&
+                !appSettings.graphicsModeUserChosen &&
                 appSettings.graphicsMode === 'full'
               ) {
                 appSettings.graphicsMode = 'software-ui';

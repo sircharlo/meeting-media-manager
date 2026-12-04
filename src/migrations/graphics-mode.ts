@@ -36,7 +36,11 @@ export const graphicsModeFromHardwareAcceleration: MigrationFunction = (
 
     // Respect a machine-wide mode the user already picked before this
     // migration ran; only the untouched default needs migrating.
-    if (movedToSoftwareUi && appSettings.graphicsMode === 'full') {
+    if (
+      movedToSoftwareUi &&
+      !appSettings.graphicsModeUserChosen &&
+      appSettings.graphicsMode === 'full'
+    ) {
       appSettings.graphicsMode = 'software-ui';
       appSettings.graphicsModeMigrationNotice = true;
     }

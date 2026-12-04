@@ -96,6 +96,7 @@ const selectMode = (mode: GraphicsMode | null) => {
     // Before migrations the radio can show the main-process mode, which may
     // differ from the persisted app-settings default; make the click explicit
     // instead of silently doing nothing.
+    appSettings.graphicsModeUserChosen = true;
     globalThis.electronApi.setGraphicsMode(mode);
     void loadStatus();
     return;

@@ -419,6 +419,37 @@ function isTruthyEnvironmentValue(value: string | undefined) {
   return value === '1' || value?.toLowerCase() === 'true';
 }
 
+async function logGpuFeatureStatus() {
+  try {
+    await app.whenReady();
+
+    const featureStatus = getGpuFeatureStatus();
+    log(
+      `GPU feature status: ${JSON.stringify(featureStatus)}`,
+      'electron',
+      'log',
+    );
+
+    const videoDecode =
+      'error' in featureStatus ? undefined : featureStatus.video_decode;
+    if (
+      appliedGraphicsMode === 'software-ui' &&
+      videoDecode &&
+      !videoDecode.startsWith('enabled')
+    ) {
+      log(
+        `Video decode is not hardware accelerated in software UI mode: ${videoDecode}`,
+        'electron',
+        'warn',
+      );
+    }
+  } catch (error) {
+    captureElectronError(error, {
+      contexts: { fn: { name: 'logGpuFeatureStatus' } },
+    });
+  }
+}
+
 async function readGpuDiagnosticSnapshots() {
   try {
     const data = await readJsonResilient(
@@ -492,36 +523,7 @@ if (gotTheLock) {
 
   // One line per launch so a report can show whether video decode really
   // stayed on the GPU in the chosen mode (the point of "software UI").
-  void (async () => {
-    try {
-      await app.whenReady();
-
-      const featureStatus = getGpuFeatureStatus();
-      log(
-        `GPU feature status: ${JSON.stringify(featureStatus)}`,
-        'electron',
-        'log',
-      );
-
-      const videoDecode =
-        'error' in featureStatus ? undefined : featureStatus.video_decode;
-      if (
-        appliedGraphicsMode === 'software-ui' &&
-        videoDecode &&
-        !videoDecode.startsWith('enabled')
-      ) {
-        log(
-          `Video decode is not hardware accelerated in software UI mode: ${videoDecode}`,
-          'electron',
-          'warn',
-        );
-      }
-    } catch (error) {
-      captureElectronError(error, {
-        contexts: { fn: { name: 'logGpuFeatureStatus' } },
-      });
-    }
-  })();
+  void logGpuFeatureStatus();
 
   app.on('second-instance', () => {
     // Someone tried to run a second instance, we should focus our globalThis.

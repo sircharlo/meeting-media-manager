@@ -970,8 +970,14 @@ const initListeners = () => {
     void router.push(GRAPHICS_SETTINGS_ROUTE);
   };
 
-  onGpuCrashDetected(() => {
-    refreshGraphicsStatus();
+  const showGpuCrashNotification = async () => {
+    let crashedMode: GraphicsMode = 'full';
+    try {
+      crashedMode = (await getGraphicsStatus()).applied;
+    } catch (error) {
+      errorCatcher(error);
+    }
+
     createTemporaryNotification({
       actions: [
         {
@@ -981,27 +987,20 @@ const initListeners = () => {
           },
           label: t('restart-app'),
         },
-        {
-          color: 'white',
-          handler: () => {
-            // Opening the setting alone would leave the radio on the mode
-            // that just crashed, so choose the first fallback as well. Never
-            // do that from all-software: that would step acceleration back up
-            // after the safest mode crashed.
-            void (async () => {
-              try {
-                const status = await getGraphicsStatus();
-                if (status.applied === 'full') {
+        // Only offer this when it is actually a step down from the crashed
+        // mode; from software UI or all software it would do nothing useful.
+        ...(crashedMode === 'full'
+          ? [
+              {
+                color: 'white',
+                handler: () => {
                   appSettings.graphicsMode = 'software-ui';
-                }
-              } catch (error) {
-                errorCatcher(error);
-              }
-              goToGraphicsModeSetting();
-            })();
-          },
-          label: t('graphics-safe-mode-try-software-ui'),
-        },
+                  goToGraphicsModeSetting();
+                },
+                label: t('graphics-safe-mode-try-software-ui'),
+              },
+            ]
+          : []),
         {
           color: 'white',
           handler: goToGraphicsModeSetting,
@@ -1014,6 +1013,11 @@ const initListeners = () => {
       timeout: 0,
       type: 'warning',
     });
+  };
+
+  onGpuCrashDetected(() => {
+    refreshGraphicsStatus();
+    void showGpuCrashNotification();
   });
 
   onVideoCaptureCrashDetected(() => {
@@ -2286,10 +2290,12 @@ watch(
     );
     const isHydration = oldGraphicsMode === undefined;
 
-    // A real change is written at once. On hydration the file is only written
-    // when it actually differs from the store, so a crash fallback queued
-    // while the renderer was loading is never cleared behind the user's back.
+    // A real change is written at once; remember that the migration must not
+    // replace it later. On hydration the file is only written when it actually
+    // differs from the store, so a crash fallback queued while the renderer
+    // was loading is never cleared behind the user's back.
     if (!isHydration) {
+      if (!isMigrationChange) appSettings.graphicsModeUserChosen = true;
       setGraphicsMode(newGraphicsMode);
     }
 
@@ -2319,6 +2325,15 @@ watch(
   },
   { immediate: true },
 );
+
+// The profile switcher is the usual migration trigger, but a single-profile
+// user may never open it. Run this one at startup so the machine-wide mode and
+// its notice do not stay pending; slower migrations keep their usual trigger.
+onMounted(() => {
+  if (!appSettings.migrations.includes(GRAPHICS_MODE_MIGRATION)) {
+    void appSettings.runMigration(GRAPHICS_MODE_MIGRATION);
+  }
+});
 
 // One-time notice for profiles migrated from the old
 // "disable hardware acceleration" toggle to the new graphics modes.

@@ -19,6 +19,12 @@ interface Store {
   graphicsMode: GraphicsMode;
   /** Set by the graphicsMode migration; MainLayout shows a notice, then clears it. */
   graphicsModeMigrationNotice: boolean;
+  /**
+   * Whether the user picked a graphics mode themselves. The legacy migration
+   * must not replace an explicit choice (including explicitly choosing the
+   * default "full").
+   */
+  graphicsModeUserChosen: boolean;
   migrations: string[];
   screenPreferences: ScreenPreferences;
   /**
@@ -79,6 +85,7 @@ export const useAppSettingsStore = defineStore('app-settings', {
     displayCameraId: null,
     graphicsMode: 'full',
     graphicsModeMigrationNotice: false,
+    graphicsModeUserChosen: false,
     migrations: [],
     screenPreferences: { preferredScreenNumber: 0, preferWindowed: false },
     snapConnectReminderDismissed: {},

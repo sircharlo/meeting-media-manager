@@ -10,6 +10,7 @@ import { graphicsModeFromHardwareAcceleration } from '../graphics-mode';
 const appSettings = reactive({
   graphicsMode: 'full',
   graphicsModeMigrationNotice: false,
+  graphicsModeUserChosen: false,
 });
 const congregations = ref<Partial<Record<string, SettingsValues>>>({});
 
@@ -35,6 +36,7 @@ describe('graphicsModeFromHardwareAcceleration', () => {
   beforeEach(() => {
     appSettings.graphicsMode = 'full';
     appSettings.graphicsModeMigrationNotice = false;
+    appSettings.graphicsModeUserChosen = false;
     congregations.value = {};
   });
 
@@ -63,11 +65,22 @@ describe('graphicsModeFromHardwareAcceleration', () => {
   it('does not override a mode the user already chose', async () => {
     congregations.value = { 'cong-1': legacyProfile(true) };
     appSettings.graphicsMode = 'all-software';
+    appSettings.graphicsModeUserChosen = true;
 
     expect(await runMigration()).toBe(true);
     expect(appSettings.graphicsMode).toBe('all-software');
     expect(appSettings.graphicsModeMigrationNotice).toBe(false);
     expect(profile()).not.toHaveProperty('disableHardwareAcceleration');
+  });
+
+  it('does not override an explicit choice of full acceleration', async () => {
+    congregations.value = { 'cong-1': legacyProfile(true) };
+    appSettings.graphicsMode = 'full';
+    appSettings.graphicsModeUserChosen = true;
+
+    expect(await runMigration()).toBe(true);
+    expect(appSettings.graphicsMode).toBe('full');
+    expect(appSettings.graphicsModeMigrationNotice).toBe(false);
   });
 
   it('leaves the mode alone for profiles without the old toggle', async () => {
