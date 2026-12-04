@@ -38,6 +38,8 @@ interface Store {
   zoomLayout: ZoomLayoutPreferences;
 }
 
+const runningMigrations = new Set<string>();
+
 export const useAppSettingsStore = defineStore('app-settings', {
   actions: {
     async ensureMigrations() {
@@ -55,6 +57,13 @@ export const useAppSettingsStore = defineStore('app-settings', {
 
     async runMigration(type: string) {
       const migrationFn = MIGRATION_REGISTRY[type];
+
+      // The startup graphics migration and ensureMigrations() can race; only
+      // one run may record the key or write the mode.
+      if (this.migrations.includes(type) || runningMigrations.has(type)) {
+        return false;
+      }
+
       if (!migrationFn) {
         errorCatcher(new Error(`Unknown migration type: ${type}`), {
           contexts: {
@@ -66,6 +75,7 @@ export const useAppSettingsStore = defineStore('app-settings', {
         return false;
       }
 
+      runningMigrations.add(type);
       try {
         const success = await migrationFn(this);
         if (success !== false) {
@@ -76,6 +86,8 @@ export const useAppSettingsStore = defineStore('app-settings', {
       } catch (error) {
         errorCatcher(error);
         return false;
+      } finally {
+        runningMigrations.delete(type);
       }
     },
   },

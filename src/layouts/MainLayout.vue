@@ -2362,6 +2362,7 @@ watchImmediate(graphicsModeMigrationNotice, (showNotice) => {
       },
     ],
     caption: t('graphics-mode-migrated-explain'),
+    deferWhileDialogOpen: true,
     group: 'graphics-mode-migrated',
     message: t('graphics-mode-migrated'),
     timeout: 0,

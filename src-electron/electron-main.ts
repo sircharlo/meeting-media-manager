@@ -419,10 +419,8 @@ function isTruthyEnvironmentValue(value: string | undefined) {
   return value === '1' || value?.toLowerCase() === 'true';
 }
 
-async function logGpuFeatureStatus() {
+function logGpuFeatureStatus() {
   try {
-    await app.whenReady();
-
     const featureStatus = getGpuFeatureStatus();
     log(
       `GPU feature status: ${JSON.stringify(featureStatus)}`,
@@ -523,7 +521,13 @@ if (gotTheLock) {
 
   // One line per launch so a report can show whether video decode really
   // stayed on the GPU in the chosen mode (the point of "software UI").
-  void logGpuFeatureStatus();
+  // Deliberately an event handler, not a promise chain: Sonar's S7785 asks
+  // for top-level await, which would block the rest of this startup block.
+  if (app.isReady()) {
+    logGpuFeatureStatus();
+  } else {
+    app.on('ready', logGpuFeatureStatus);
+  }
 
   app.on('second-instance', () => {
     // Someone tried to run a second instance, we should focus our globalThis.
