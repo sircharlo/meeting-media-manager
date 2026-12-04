@@ -438,7 +438,7 @@ Loo endale sobivad kiirklahvid sujuvaks kasutuseks:
 - Vähenda maksimaalset eraldusvõimet
 - Puhasta vanad vahemälufailid
 - Veendu kettaruumi olemasolus
-- If the app shows graphical glitches or crashes, choose another mode under [**Graphics acceleration**](/settings-guide#disable-hardware-acceleration) and restart M³
+- Kui rakenduses esineb graafilisi häireid või see jookseb kokku, vali jaotises [**Graafiline kiirendus**](/settings-guide#disable-hardware-acceleration) mõni teine režiim ja käivita M³ uuesti
 
 #### Keeleprobleemid {#user-guide-language-issues}
 
