@@ -439,7 +439,7 @@ M³ може допомогти керувати записом зібрань, 
 - Зменште максимальну роздільну здатність
 - Видаліть старі файли з кешу
 - Перевірте, скільки вільного місця на диску
-- Якщо в програмі з’являються графічні збої або вона аварійно завершує роботу, спробуйте вимкнути апаратне прискорення й перезапустити M³
+- If the app shows graphical glitches or crashes, choose another mode under [**Graphics acceleration**](/settings-guide#disable-hardware-acceleration) and restart M³
 
 #### Проблеми з мовою {#user-guide-language-issues}
 

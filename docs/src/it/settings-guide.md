@@ -908,6 +908,9 @@ Queste impostazioni dovrebbero essere modificate solo se ne comprendi le implica
 
 :::
 
+The graphics acceleration setting below is machine-wide and reversible; it is
+in this section only because it affects how the whole window is rendered.
+
 #### URL di base {#base-url}
 
 <!-- **Setting**: `baseUrl` -->
@@ -916,19 +919,25 @@ Dominio di base usato per scaricare pubblicazioni e media.
 
 **Predefinito**: `jw.org`
 
-#### Disabilita l'accelerazione hardware {#disable-hardware-acceleration}
+#### Graphics Acceleration {#disable-hardware-acceleration}
 
-<!-- **Setting**: `disableHardwareAcceleration` -->
+<!-- **Setting**: `graphicsMode` -->
 
-Disabilita l'accelerazione hardware dopo aver riavviato M³. Può aiutare a risolvere problemi grafici o arresti anomali su alcuni sistemi, ma per il resto è sconsigliato.
+Choose how M³ uses the GPU on this computer. This is a machine-wide setting, not a per-profile one, and changing it requires a restart. It is safe to change: pick the mode that works best on this computer.
 
-**Predefinito**: `false`
+**Opzioni**:
+
+- **Full acceleration**: everything is drawn and decoded by the GPU. Best performance; use this unless you see graphical problems.
+- **Software UI, hardware video**: the interface is drawn on the CPU while video decoding and presentation stay on the GPU. Keeps video smooth, but scrolling and moving windows can be slower. This is the recommended workaround for graphical glitches, flickering or black screens.
+- **All software**: no GPU use at all. The slowest option for video; use it only if the other modes still show problems.
+
+**Default**: Full acceleration
 
 #### Nascondi il promemoria dell'accelerazione hardware {#suppress-hardware-acceleration-reminder}
 
 <!-- **Setting**: `suppressHardwareAccelerationReminder` -->
 
-Nascondi il promemoria per riattivare l'accelerazione hardware dopo che è stata disabilitata manualmente.
+Hide the reminder that a software graphics mode is active. The reminder points back to the graphics setting, where acceleration can be turned back on.
 
 **Predefinito**: `false`
 

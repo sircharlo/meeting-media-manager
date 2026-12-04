@@ -439,7 +439,7 @@ Konfigurieren Sie benutzerdefinierte Tastenkürzel für einen effizienten Betrie
 - Maximale Auflösung reduzieren
 - Alte zwischengespeicherte Dateien löschen
 - Verfügbaren Speicherplatz prüfen
-- Wenn die App Grafikfehler zeigt oder abstürzt, versuchen Sie, die Hardwarebeschleunigung zu deaktivieren und M³ neu zu starten
+- If the app shows graphical glitches or crashes, choose another mode under [**Graphics acceleration**](/settings-guide#disable-hardware-acceleration) and restart M³
 
 #### Sprachprobleme {#user-guide-language-issues}
 
