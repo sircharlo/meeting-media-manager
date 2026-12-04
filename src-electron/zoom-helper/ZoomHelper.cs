@@ -231,6 +231,7 @@ namespace M3.ZoomHelper
         public const int BoundingRectangleProperty = 30001;
         public const int ButtonType = 50000;
         public const int CheckBoxType = 50002;
+        public const int EditType = 50004;
         public const int ListItemType = 50007;
         public const int ListType = 50008;
         public const int MenuItemType = 50011;
@@ -915,6 +916,21 @@ namespace M3.ZoomHelper
             }
         }
 
+        /// <summary>Whether a tab (or a list entry) is the selected one. False
+        /// if it can't say.</summary>
+        static bool IsSelected(El element)
+        {
+            try
+            {
+                var pattern = element.Raw.GetCurrentPattern(Uia.SelectionItemPattern) as IUIAutomationSelectionItemPattern;
+                return pattern != null && pattern.CurrentIsSelected != 0;
+            }
+            catch (Exception)
+            {
+                return false; // the element went away
+            }
+        }
+
         /// <summary>Brings a control into view without the mouse wheel, when it
         /// supports it.</summary>
         static bool TryScrollIntoView(El element)
@@ -1052,24 +1068,67 @@ namespace M3.ZoomHelper
         // --- Dialogs and menus -------------------------------------------------
 
         /// <summary>A dialog's main action button: the tallest below the
-        /// title bar, the widest among equals. Not the largest by area: the
-        /// join-audio dialog's "Test speaker and microphone" link is a wide,
-        /// flat button that outgrows "Join with computer audio" in some
-        /// languages (Korean).</summary>
+        /// title bar, the rightmost among those about as tall. Not the largest
+        /// by area: the join-audio dialog's "Test speaker and microphone" link
+        /// is a wide, flat button that outgrows "Join with computer audio" in
+        /// some languages (Korean). Nor the widest: while someone is in by
+        /// phone, that dialog has "Already joined by phone" to the left of
+        /// "Join with computer audio", as big and as long in some languages.</summary>
         static El MainActionButton(El dialog)
         {
             var top = dialog.Raw.CurrentBoundingRectangle.top;
-            El best = null;
+            var buttons = new List<El>();
+            var tallest = 0;
             foreach (var button in Uia.Descendants(dialog, Uia.ButtonType))
             {
                 if (button.Rect.top < top + 48) continue; // title bar: Close
-                var height = button.Rect.bottom - button.Rect.top;
-                var width = button.Rect.right - button.Rect.left;
-                var bestHeight = best == null ? -1 : best.Rect.bottom - best.Rect.top;
-                var bestWidth = best == null ? -1 : best.Rect.right - best.Rect.left;
-                if (height > bestHeight || (height == bestHeight && width > bestWidth)) best = button;
+                buttons.Add(button);
+                tallest = Math.Max(tallest, button.Rect.bottom - button.Rect.top);
+            }
+            El best = null;
+            foreach (var button in buttons)
+            {
+                // About as tall: at least three quarters of the tallest, at any
+                // display scale (the links are half as tall).
+                if ((button.Rect.bottom - button.Rect.top) * 4 < tallest * 3) continue;
+                if (best == null || button.Rect.left > best.Rect.left) best = button;
             }
             return best;
+        }
+
+        /// <summary>The join-audio dialog's "Join with computer audio" button,
+        /// on its own tab when the meeting can also be joined by phone ("Phone
+        /// call", "Computer audio"). Zoom opens the dialog on "Phone call"
+        /// while someone who dialed in isn't matched with a participant yet,
+        /// and that tab only has the dial-in details (#11181). Zoom puts
+        /// "Computer audio" last, so the tabs are tried from there, up to one
+        /// that shows a new main button and no input field: a "Call me" tab,
+        /// which would have Zoom phone someone, has one for the number. Null
+        /// if no tab has that button.</summary>
+        static El ComputerAudioButton(El dialog)
+        {
+            var tabs = Uia.Descendants(dialog, Uia.TabItemType);
+            if (tabs.Count == 0) return MainActionButton(dialog);
+            tabs.Sort((a, b) => b.Rect.left.CompareTo(a.Rect.left));
+            foreach (var tab in tabs)
+            {
+                // Zoom swaps a tab's content in a moment after selecting it: a
+                // main button the previous tab had doesn't count.
+                string previousName = null;
+                if (!IsSelected(tab))
+                {
+                    var previous = MainActionButton(dialog);
+                    if (previous != null) previousName = previous.Name;
+                    if (!TrySelect(tab)) Press(tab);
+                }
+                El button = null;
+                if (WaitUntil(() =>
+                {
+                    button = MainActionButton(dialog);
+                    return button != null && button.Name != previousName && Uia.Descendants(dialog, Uia.EditType).Count == 0;
+                }, 2000)) return button;
+            }
+            return null;
         }
 
         /// <summary>A dialog's action buttons (e.g. Yes, No), left to right: the
@@ -1470,7 +1529,7 @@ namespace M3.ZoomHelper
             }, 5000);
             if (dialog != null)
             {
-                var button = MainActionButton(dialog);
+                var button = ComputerAudioButton(dialog);
                 if (button == null) throw new ZoomActionError("join-audio-button-not-found");
                 Press(button);
                 Known.Learn("joinAudio", nameBefore);
