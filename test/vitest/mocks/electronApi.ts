@@ -299,7 +299,7 @@ export const electronApi: ElectronApi = {
   setExecutable: function (path) {
     throw new Error('Function not implemented.');
   },
-  setHardwareAcceleration: function (disabled) {
+  setGraphicsMode: function (mode) {
     throw new Error('Function not implemented.');
   },
   setPathProbeNotificationPaths: function (paths) {

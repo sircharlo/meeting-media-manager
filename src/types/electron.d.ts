@@ -14,6 +14,7 @@ import type {
   PlaybackConversionRequest,
   PlaybackConversionResult,
 } from 'src/types/media-conversion';
+import type { GraphicsMode } from 'src/types/settings';
 import type {
   ZoomCommand,
   ZoomCommandResult,
@@ -535,7 +536,7 @@ export interface ElectronApi {
    *   Windows, which has no such bit.
    */
   setExecutable: (path: string) => Promise<boolean>;
-  setHardwareAcceleration: (disabled: boolean) => void;
+  setGraphicsMode: (mode: GraphicsMode) => void;
   setPathProbeNotificationPaths: (paths: string[]) => void;
   showFileOnWindows: (filePath: string) => Promise<void>;
   /** Serves the remote view (a read-only page) on the local network. */
@@ -683,7 +684,7 @@ export type ElectronIpcInvokeKey =
   | 'renameRemoteViewDevice'
   | 'restartZoomHelper'
   | 'saveFileDialog'
-  | 'set-hardware-acceleration'
+  | 'set-graphics-mode'
   | 'setExecutable'
   | 'startRemoteView'
   | 'startSecurityScopedAccess'

@@ -5,6 +5,7 @@ import { autoEnrollMeetingSync } from './auto-enroll-meeting-sync';
 import { backfillLastUsed } from './backfill-last-used';
 import { emptyFontsFolder } from './empty-fonts-folder';
 import { firstRun } from './first-run';
+import { graphicsModeFromHardwareAcceleration } from './graphics-mode';
 import { localStorageToPiniaPersist } from './local-storage-to-pinia';
 import { moveAdditionalMediaMaps } from './move-additional-media';
 import { moveCacheToMachineWide } from './move-cache-to-machine-wide';
@@ -33,6 +34,7 @@ export const MIGRATION_REGISTRY: Record<string, MigrationFunction> = {
   '26.7.5 refreshDynamicMedia': refreshDynamicMedia,
   '26.7.9 refreshDynamicMediaSignLanguage': refreshDynamicMediaSignLanguage,
   '26.11.6 timerRemoteToRemoteView': timerRemoteToRemoteView,
+  '26.12.1 graphicsMode': graphicsModeFromHardwareAcceleration,
   addBaseUrlToAllCongregations,
   firstRun,
   localStorageToPiniaPersist,

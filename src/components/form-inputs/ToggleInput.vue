@@ -40,7 +40,6 @@ const customDisabled = computed(() => {
 // Danger Zone toggles whose ON state is the risky one - shown in red to
 // match, unlike a normal toggle where "on" has no inherent risk connotation.
 const dangerousToggleIds = new Set<keyof SettingsValues>([
-  'disableHardwareAcceleration',
   'disableMediaFetching',
   'suppressHardwareAccelerationReminder',
 ]);

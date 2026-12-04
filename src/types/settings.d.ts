@@ -10,6 +10,12 @@ import type {
 } from './meeting-quick-actions';
 import type { TimerCountdownDisplay, TimerTimeOfDayDisplay } from './timer';
 
+/**
+ * How M³ uses the GPU: everything accelerated, interface rasterised on the
+ * CPU while video decoding/presentation stay on the GPU, or no GPU at all.
+ */
+export type GraphicsMode = 'all-software' | 'full' | 'software-ui';
+
 export type MaxRes = (typeof RESOLUTIONS)[number];
 
 export interface OldAppConfig {
@@ -170,6 +176,7 @@ export type SettingsItemListKey =
   | 'darkModes'
   | 'days'
   | 'fontSizes'
+  | 'graphicsModes'
   | 'jwLanguages'
   | 'obsAllScenes'
   | 'obsScenes'
@@ -256,7 +263,6 @@ export interface SettingsValues {
   customEventMediaStopShortcut: null | string;
   darkMode: 'auto' | boolean;
   deletePastWatchedFolders: boolean;
-  disableHardwareAcceleration: boolean;
   disableMediaFetching: boolean;
   enableAutomaticMeetingScheduleUpdates: boolean;
   enableCacheAutoClear: boolean;
@@ -286,6 +292,7 @@ export interface SettingsValues {
   excludeWtParagraphVideos: boolean;
   firstDayOfWeek: number;
   folderToWatch: string;
+  graphicsMode: GraphicsMode;
   hideMediaLogo: boolean;
   includePrinted: boolean;
   lang: JwLangCode;
@@ -365,6 +372,10 @@ export interface SettingsValues {
   /** Hold-to-pan arrows on a zoomed-in image's thumbnail. */
   showImagePanButtons: boolean;
   showMediaDragHandle: boolean;
+  /**
+   * Hides the reminder to re-enable hardware acceleration while a software
+   * graphics mode is selected.
+   */
   suppressHardwareAccelerationReminder: boolean;
   timerAutoOpen: boolean;
   timerBackgroundColor: string;

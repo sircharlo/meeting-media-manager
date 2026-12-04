@@ -11,6 +11,8 @@ import { DEFAULT_ZOOM_LAYOUT } from 'src/shared/zoom-layout';
 
 interface Store {
   displayCameraId: null | string;
+  /** Set by the graphicsMode migration; MainLayout shows a notice, then clears it. */
+  graphicsModeMigrationNotice: boolean;
   migrations: string[];
   screenPreferences: ScreenPreferences;
   /**
@@ -69,6 +71,7 @@ export const useAppSettingsStore = defineStore('app-settings', {
   persist: true,
   state: (): Store => ({
     displayCameraId: null,
+    graphicsModeMigrationNotice: false,
     migrations: [],
     screenPreferences: { preferredScreenNumber: 0, preferWindowed: false },
     snapConnectReminderDismissed: {},

@@ -197,7 +197,7 @@ const hwAccelDisabledForCrash = () =>
   expect(mocks.writeJsonResilientSync).toHaveBeenCalledWith(
     '/user-data',
     'hw-accel-disabled.json',
-    { disabled: true, temporary: true },
+    { disabled: true, mode: 'all-software', temporary: true },
   );
 
 describe('electron-main process crash handling', () => {
@@ -253,7 +253,7 @@ describe('electron-main process crash handling', () => {
         'gpu-crash-detected',
       );
       expect(mocks.log).toHaveBeenCalledWith(
-        `Detected GPU crash (${reason}). Disabling hardware acceleration for next run.`,
+        `Detected GPU crash (${reason}). Switching graphics to all software for next run.`,
         'electron',
         'log',
       );
@@ -347,7 +347,7 @@ describe('electron-main process crash handling', () => {
     rendererGone('crashed');
     hwAccelDisabledForCrash();
     expect(mocks.log).toHaveBeenCalledWith(
-      'Detected Renderer crash (crashed). Disabling hardware acceleration for next run.',
+      'Detected Renderer crash (crashed). Switching graphics to all software for next run.',
       'electron',
       'log',
     );

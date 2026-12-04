@@ -851,6 +851,14 @@ const listOptionLabels = (item: SettingsItem): string[] => {
 
   if (item.list === 'days') return t('days-long').split('_');
 
+  if (item.list === 'graphicsModes') {
+    return [
+      t('graphicsMode-full'),
+      t('graphicsMode-software-ui'),
+      t('graphicsMode-all-software'),
+    ];
+  }
+
   if (item.list === 'fontSizes') {
     return [t('small'), t('medium'), t('large'), t('extra-large'), t('huge')];
   }

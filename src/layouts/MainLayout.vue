@@ -98,6 +98,7 @@ import type { LanguageValue } from 'src/constants/locales';
 import type {
   DateInfo,
   ElectronIpcListenKey,
+  GraphicsMode,
   MediaItem,
   MediaSectionWithConfig,
   SettingsValues,
@@ -260,7 +261,8 @@ const { locale, t } = useI18n({ useScope: 'global' });
 const congregationSettings = useCongregationSettingsStore();
 
 const appSettings = useAppSettingsStore();
-const { displayCameraId } = storeToRefs(appSettings);
+const { displayCameraId, graphicsModeMigrationNotice } =
+  storeToRefs(appSettings);
 
 const currentState = useCurrentStateStore();
 const {
@@ -321,7 +323,7 @@ const {
   resolve,
   setAutoStartAtLogin,
   setElectronUrlVariables,
-  setHardwareAcceleration,
+  setGraphicsMode,
   setPathProbeNotificationPaths,
   toggleTimerWindow,
 } = globalThis.electronApi;
@@ -957,8 +959,8 @@ const initListeners = () => {
     if (existing) existing.loaded = args.bytesReceived;
   });
 
-  const goToHardwareAccelerationSetting = () => {
-    void router.push('/settings/disableHardwareAcceleration');
+  const goToGraphicsModeSetting = () => {
+    void router.push('/settings/graphicsMode');
   };
 
   onGpuCrashDetected(() => {
@@ -973,7 +975,7 @@ const initListeners = () => {
         },
         {
           color: 'white',
-          handler: goToHardwareAccelerationSetting,
+          handler: goToGraphicsModeSetting,
           label: t('go-to-settings'),
         },
       ],
@@ -999,7 +1001,7 @@ const initListeners = () => {
       actions: [
         {
           color: 'white',
-          handler: goToHardwareAccelerationSetting,
+          handler: goToGraphicsModeSetting,
           label: t('go-to-settings'),
         },
         {
@@ -1023,7 +1025,7 @@ const initListeners = () => {
   whenever(gpuDecodeFailed, () => {
     if (
       gpuDecodeNoticeShown ||
-      currentSettings.value?.disableHardwareAcceleration
+      currentSettings.value?.graphicsMode !== 'full'
     ) {
       return;
     }
@@ -1032,7 +1034,7 @@ const initListeners = () => {
       actions: [
         {
           color: 'white',
-          handler: goToHardwareAccelerationSetting,
+          handler: goToGraphicsModeSetting,
           label: t('go-to-settings'),
         },
         {
@@ -1090,7 +1092,7 @@ const initListeners = () => {
           },
           {
             color: 'white',
-            handler: goToHardwareAccelerationSetting,
+            handler: goToGraphicsModeSetting,
             label: t('go-to-settings'),
           },
         ],
@@ -2158,41 +2160,108 @@ watch(
 
 let dismissHardwareAccelerationDisabledNotification: (() => void) | undefined;
 
-watchImmediate(
-  () => currentSettings.value?.disableHardwareAcceleration,
-  (newDisableHardwareAcceleration) => {
-    if (newDisableHardwareAcceleration !== undefined) {
-      setHardwareAcceleration(newDisableHardwareAcceleration);
-      // Check if hardware acceleration is disabled via settings on startup
-      if (
-        newDisableHardwareAcceleration &&
-        !currentSettings.value?.suppressHardwareAccelerationReminder
-      ) {
-        dismissHardwareAccelerationDisabledNotification =
-          createTemporaryNotification({
-            actions: [
-              {
-                color: 'white',
-                handler: () => {
-                  void router.push('/settings/disableHardwareAcceleration');
-                },
-                label: t('go-to-settings'),
-              },
-            ],
-            caption: t('hardwareAccelerationDisabledExplain'),
-            message: t('hardwareAccelerationDisabled'),
-            timeout: 10_000,
-            type: 'info',
-          });
-      } else {
-        // The user re-enabled hardware acceleration; the reminder no longer
-        // applies, so dismiss it instead of leaving it to expire on its own.
-        dismissHardwareAccelerationDisabledNotification?.();
-        dismissHardwareAccelerationDisabledNotification = undefined;
-      }
-    }
+// A software graphics mode is a workaround the user should not forget about;
+// the reminder points back to the setting unless they turned it off.
+function updateHardwareAccelerationReminder(graphicsMode: GraphicsMode) {
+  dismissHardwareAccelerationDisabledNotification?.();
+  dismissHardwareAccelerationDisabledNotification = undefined;
+
+  if (
+    graphicsMode === 'full' ||
+    currentSettings.value?.suppressHardwareAccelerationReminder
+  ) {
+    return;
+  }
+
+  dismissHardwareAccelerationDisabledNotification = createTemporaryNotification(
+    {
+      actions: [
+        {
+          color: 'white',
+          handler: () => {
+            void router.push('/settings/graphicsMode');
+          },
+          label: t('go-to-settings'),
+        },
+      ],
+      caption: t('hardwareAccelerationDisabledExplain'),
+      message: t('hardwareAccelerationDisabled'),
+      timeout: 10_000,
+      type: 'info',
+    },
+  );
+}
+
+// Persist the chosen mode and ask for the restart that applies it. The first
+// run (old value undefined) is hydration, not a change the user just made.
+watch(
+  () => currentSettings.value?.graphicsMode,
+  (newGraphicsMode, oldGraphicsMode) => {
+    if (!newGraphicsMode) return;
+
+    setGraphicsMode(newGraphicsMode);
+    updateHardwareAccelerationReminder(newGraphicsMode);
+
+    if (oldGraphicsMode === undefined) return;
+
+    createTemporaryNotification({
+      actions: [
+        {
+          color: 'white',
+          handler: () => {
+            relaunchApp();
+          },
+          label: t('restart-app'),
+        },
+        {
+          color: 'white',
+          icon: 'close',
+          round: true,
+        },
+      ],
+      group: 'graphics-restart',
+      message: t('graphics-restart-required'),
+      timeout: 0,
+      type: 'info',
+    });
   },
+  { immediate: true },
 );
+
+// One-time notice for profiles migrated from the old
+// "disable hardware acceleration" toggle to the new graphics modes.
+watchImmediate(graphicsModeMigrationNotice, (showNotice) => {
+  if (!showNotice) return;
+  createTemporaryNotification({
+    actions: [
+      {
+        color: 'white',
+        handler: () => {
+          relaunchApp();
+        },
+        label: t('restart-app'),
+      },
+      {
+        color: 'white',
+        handler: () => {
+          void router.push('/settings/graphicsMode');
+        },
+        label: t('go-to-settings'),
+      },
+      {
+        color: 'white',
+        icon: 'close',
+        round: true,
+      },
+    ],
+    caption: t('graphics-mode-migrated-explain'),
+    group: 'graphics-mode-migrated',
+    message: t('graphics-mode-migrated'),
+    timeout: 0,
+    type: 'info',
+  });
+  graphicsModeMigrationNotice.value = false;
+});
 
 watchImmediate(
   () => [
