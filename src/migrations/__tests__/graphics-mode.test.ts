@@ -60,6 +60,16 @@ describe('graphicsModeFromHardwareAcceleration', () => {
     expect(profile('cong-2')).not.toHaveProperty('disableHardwareAcceleration');
   });
 
+  it('does not override a mode the user already chose', async () => {
+    congregations.value = { 'cong-1': legacyProfile(true) };
+    appSettings.graphicsMode = 'all-software';
+
+    expect(await runMigration()).toBe(true);
+    expect(appSettings.graphicsMode).toBe('all-software');
+    expect(appSettings.graphicsModeMigrationNotice).toBe(false);
+    expect(profile()).not.toHaveProperty('disableHardwareAcceleration');
+  });
+
   it('leaves the mode alone for profiles without the old toggle', async () => {
     congregations.value = {
       'cong-1': {

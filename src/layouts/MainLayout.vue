@@ -985,9 +985,20 @@ const initListeners = () => {
           color: 'white',
           handler: () => {
             // Opening the setting alone would leave the radio on the mode
-            // that just crashed, so choose the first fallback as well.
-            appSettings.graphicsMode = 'software-ui';
-            goToGraphicsModeSetting();
+            // that just crashed, so choose the first fallback as well. Never
+            // do that from all-software: that would step acceleration back up
+            // after the safest mode crashed.
+            void (async () => {
+              try {
+                const status = await getGraphicsStatus();
+                if (status.applied === 'full') {
+                  appSettings.graphicsMode = 'software-ui';
+                }
+              } catch (error) {
+                errorCatcher(error);
+              }
+              goToGraphicsModeSetting();
+            })();
           },
           label: t('graphics-safe-mode-try-software-ui'),
         },
@@ -2273,8 +2284,12 @@ watch(
     const migrationHasRun = appSettings.migrations.includes(
       GRAPHICS_MODE_MIGRATION,
     );
+    const isHydration = oldGraphicsMode === undefined;
 
-    if (oldGraphicsMode !== undefined || migrationHasRun) {
+    // A real change is written at once. On hydration the file is only written
+    // when it actually differs from the store, so a crash fallback queued
+    // while the renderer was loading is never cleared behind the user's back.
+    if (!isHydration) {
       setGraphicsMode(newGraphicsMode);
     }
 
@@ -2282,16 +2297,20 @@ watch(
     // restart prompt next to it as well is noise.
     if (!isMigrationChange) updateHardwareAccelerationReminder(newGraphicsMode);
 
-    // On hydration this is only a real change when the main-process file was
-    // missing or stale; in that case the running launch still needs the
-    // restart prompt, unless the crash fallback deliberately chose this
-    // launch's safer mode (the safe-mode notice already offers a restart).
-    if (oldGraphicsMode === undefined && !migrationHasRun) return;
+    if (isHydration && !migrationHasRun) return;
 
     getGraphicsStatus()
       .then((status) => {
+        if (
+          isHydration &&
+          !status.forcedThisLaunch &&
+          status.requested !== newGraphicsMode
+        ) {
+          setGraphicsMode(newGraphicsMode);
+        }
+
         if (isMigrationChange) return;
-        if (oldGraphicsMode === undefined && status.forcedThisLaunch) return;
+        if (isHydration && status.forcedThisLaunch) return;
         if (status.applied !== newGraphicsMode) {
           showGraphicsRestartNotification();
         }

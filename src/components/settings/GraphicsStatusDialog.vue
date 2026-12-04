@@ -49,6 +49,7 @@
         <q-btn
           class="btn-tonal"
           color="primary"
+          :disable="!status"
           flat
           :label="t('graphicsMode-status-copy')"
           @click="copyStatus"

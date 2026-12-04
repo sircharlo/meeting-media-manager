@@ -458,18 +458,20 @@ if (gotTheLock) {
   const storedGraphicsMode = readStoredGraphicsMode();
   requestedGraphicsMode = storedGraphicsMode.requested;
   let graphicsMode = storedGraphicsMode.forced ?? storedGraphicsMode.requested;
+  const crashLoopForcedGraphics =
+    crashCount >= 3 && graphicsMode !== 'all-software';
 
-  if (crashCount >= 3 && graphicsMode !== 'all-software') {
+  if (crashLoopForcedGraphics) {
     log(
       'Detected crash loop (3+ crashes). Switching graphics to all software.',
       'electron',
       'warn',
     );
     graphicsMode = 'all-software';
-    storedGraphicsMode.forced = 'all-software';
   }
 
-  forcedThisLaunch = storedGraphicsMode.forced !== undefined;
+  forcedThisLaunch =
+    storedGraphicsMode.forced !== undefined || crashLoopForcedGraphics;
   appliedGraphicsMode = graphicsMode;
   nextLaunchGraphicsMode = requestedGraphicsMode;
   applyGraphicsMode(graphicsMode);
@@ -490,9 +492,10 @@ if (gotTheLock) {
 
   // One line per launch so a report can show whether video decode really
   // stayed on the GPU in the chosen mode (the point of "software UI").
-  app
-    .whenReady()
-    .then(() => {
+  void (async () => {
+    try {
+      await app.whenReady();
+
       const featureStatus = getGpuFeatureStatus();
       log(
         `GPU feature status: ${JSON.stringify(featureStatus)}`,
@@ -513,12 +516,12 @@ if (gotTheLock) {
           'warn',
         );
       }
-    })
-    .catch((error: unknown) =>
+    } catch (error) {
       captureElectronError(error, {
         contexts: { fn: { name: 'logGpuFeatureStatus' } },
-      }),
-    );
+      });
+    }
+  })();
 
   app.on('second-instance', () => {
     // Someone tried to run a second instance, we should focus our globalThis.

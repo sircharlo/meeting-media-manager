@@ -90,7 +90,18 @@ const selectedMode = computed<GraphicsMode>(() =>
 );
 
 const selectMode = (mode: GraphicsMode | null) => {
-  if (mode) graphicsMode.value = mode;
+  if (!mode) return;
+
+  if (graphicsMode.value === mode) {
+    // Before migrations the radio can show the main-process mode, which may
+    // differ from the persisted app-settings default; make the click explicit
+    // instead of silently doing nothing.
+    globalThis.electronApi.setGraphicsMode(mode);
+    void loadStatus();
+    return;
+  }
+
+  graphicsMode.value = mode;
 };
 
 // The settings page keeps its mobile layout, so the button sits under the

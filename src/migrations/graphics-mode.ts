@@ -34,7 +34,9 @@ export const graphicsModeFromHardwareAcceleration: MigrationFunction = (
       delete legacy.disableHardwareAcceleration;
     }
 
-    if (movedToSoftwareUi) {
+    // Respect a machine-wide mode the user already picked before this
+    // migration ran; only the untouched default needs migrating.
+    if (movedToSoftwareUi && appSettings.graphicsMode === 'full') {
       appSettings.graphicsMode = 'software-ui';
       appSettings.graphicsModeMigrationNotice = true;
     }
