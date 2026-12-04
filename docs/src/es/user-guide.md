@@ -439,7 +439,7 @@ Configura atajos de teclado personalizados para trabajar con eficiencia:
 - Reduce la resolución máxima
 - Borra archivos antiguos de la caché
 - Comprueba el espacio disponible en disco
-- If the app shows graphical glitches or crashes, choose another mode under [**Graphics acceleration**](/settings-guide#disable-hardware-acceleration) and restart M³
+- Si la aplicación muestra fallos gráficos o se bloquea, elige otro modo en [**Aceleración gráfica**](/settings-guide#disable-hardware-acceleration) y reinicia M³
 
 #### Problemas de idioma {#user-guide-language-issues}
 

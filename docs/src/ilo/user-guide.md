@@ -439,7 +439,7 @@ I-set up dagiti custom a keyboard shortcut para iti epektibo a panagusar:
 - Ibaba ti kangatuan a resolution
 - I-clear dagiti daan a file iti cache
 - Sukimatem ti nabati nga espasio iti disk
-- If the app shows graphical glitches or crashes, choose another mode under [**Graphics acceleration**](/settings-guide#disable-hardware-acceleration) and restart M³
+- No agipakpakita ti app kadagiti glitch ti graphics wenno ag-crash, pilien ti sabali a mode iti [**Acceleration ti graphics**](/settings-guide#disable-hardware-acceleration) ken i-restart ti M³
 
 #### Dagiti Problema iti Lengguahe {#user-guide-language-issues}
 

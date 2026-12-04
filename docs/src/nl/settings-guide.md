@@ -908,8 +908,7 @@ Wijzig deze instellingen alleen als je de gevolgen ervan begrijpt.
 
 :::
 
-The graphics acceleration setting below is machine-wide and reversible; it is
-in this section only because it affects how the whole window is rendered.
+De instelling voor grafische versnelling hieronder geldt voor de hele computer en is omkeerbaar; ze staat alleen in deze sectie omdat ze invloed heeft op hoe het hele venster wordt weergegeven.
 
 #### Basis-URL {#base-url}
 
@@ -919,25 +918,25 @@ Basisdomein dat wordt gebruikt om publicaties en media te downloaden.
 
 **Standaard**: `jw.org`
 
-#### Graphics Acceleration {#disable-hardware-acceleration}
+#### Grafische versnelling {#disable-hardware-acceleration}
 
 <!-- **Setting**: `graphicsMode` -->
 
-Choose how M³ uses the GPU on this computer. This is a machine-wide setting, not a per-profile one, and changing it requires a restart. It is safe to change: pick the mode that works best on this computer.
+Kies hoe M³ de GPU op deze computer gebruikt. Dit is een instelling voor de hele computer, niet per profiel, en als je die wijzigt, moet M³ opnieuw worden gestart. Je kunt dit veilig wijzigen: kies de modus die op deze computer het beste werkt.
 
 **Opties**:
 
-- **Full acceleration**: everything is drawn and decoded by the GPU. Best performance; use this unless you see graphical problems.
-- **Software UI, hardware video**: the interface is drawn on the CPU while video decoding and presentation stay on the GPU. Keeps video smooth, but scrolling and moving windows can be slower. This is the recommended workaround for graphical glitches, flickering or black screens.
-- **All software**: no GPU use at all. The slowest option for video; use it only if the other modes still show problems.
+- **Volledige versnelling**: alles wordt door de GPU getekend en gedecodeerd. De beste prestaties; gebruik dit tenzij je grafische problemen ziet.
+- **Software-interface, hardwarevideo**: de interface wordt door de CPU getekend, terwijl het decoderen en weergeven van video op de GPU blijft. Houdt video soepel, maar scrollen en vensters verplaatsen kunnen langzamer zijn. Dit is de aanbevolen oplossing voor grafische problemen, knipperen of zwarte schermen.
+- **Alles in software**: helemaal geen GPU-gebruik. De langzaamste optie voor video; gebruik dit alleen als de andere modi nog steeds problemen laten zien.
 
-**Default**: Full acceleration
+**Standaard**: Volledige versnelling
 
 #### Herinnering voor hardwareversnelling onderdrukken {#suppress-hardware-acceleration-reminder}
 
 <!-- **Setting**: `suppressHardwareAccelerationReminder` -->
 
-Hide the reminder that a software graphics mode is active. The reminder points back to the graphics setting, where acceleration can be turned back on.
+Verbergt de herinnering dat een softwarematige grafische modus actief is. De herinnering verwijst naar de grafische instelling, waar de versnelling weer kan worden ingeschakeld.
 
 **Standaard**: `false`
 

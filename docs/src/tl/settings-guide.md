@@ -908,8 +908,7 @@ Baguhin lang ang mga setting na ito kung nauunawaan mo ang magiging epekto nito.
 
 :::
 
-The graphics acceleration setting below is machine-wide and reversible; it is
-in this section only because it affects how the whole window is rendered.
+Ang graphics acceleration setting sa ibaba ay para sa buong computer at maibabalik; nasa seksyong ito lang ito dahil naaapektuhan nito kung paano nire-render ang buong window.
 
 #### Address ng Website {#base-url}
 
@@ -919,25 +918,25 @@ Ang base domain na ginagamit sa pag-download ng mga publikasyon at media.
 
 **Default**: `jw.org`
 
-#### Graphics Acceleration {#disable-hardware-acceleration}
+#### Acceleration ng Graphics {#disable-hardware-acceleration}
 
 <!-- **Setting**: `graphicsMode` -->
 
-Choose how M³ uses the GPU on this computer. This is a machine-wide setting, not a per-profile one, and changing it requires a restart. It is safe to change: pick the mode that works best on this computer.
+Piliin kung paano ginagamit ng M³ ang GPU sa computer na ito. Ito ay setting para sa buong computer, hindi per profile, at kailangang i-restart para magbago. Ligtas itong baguhin: piliin ang mode na pinakamahusay na gumagana sa computer na ito.
 
 **Mga opsiyon**:
 
-- **Full acceleration**: everything is drawn and decoded by the GPU. Best performance; use this unless you see graphical problems.
-- **Software UI, hardware video**: the interface is drawn on the CPU while video decoding and presentation stay on the GPU. Keeps video smooth, but scrolling and moving windows can be slower. This is the recommended workaround for graphical glitches, flickering or black screens.
-- **All software**: no GPU use at all. The slowest option for video; use it only if the other modes still show problems.
+- **Buong acceleration**: ang GPU ang gumuguhit at nagde-decode ng lahat. Pinakamabilis; gamitin ito maliban kung may nakikita kang problema sa graphics.
+- **Software interface, hardware video**: ang interface ay iginuguhit ng CPU habang ang pag-decode at pagpapakita ng video ay nananatili sa GPU. Nananatiling smooth ang video, pero puwedeng mabagal ang pag-scroll at paglipat ng mga window. Ito ang inirerekomendang solusyon para sa glitch sa graphics, flicker, o black screen.
+- **Lahat sa software**: walang paggamit ng GPU. Ang pinakamabagal na opsyon para sa video; gamitin lang ito kung may problema pa rin sa ibang mode.
 
-**Default**: Full acceleration
+**Default**: Buong acceleration
 
 #### Huwag Nang Ipaalala ang Hardware Acceleration {#suppress-hardware-acceleration-reminder}
 
 <!-- **Setting**: `suppressHardwareAccelerationReminder` -->
 
-Hide the reminder that a software graphics mode is active. The reminder points back to the graphics setting, where acceleration can be turned back on.
+Itago ang paalala na aktibo ang software graphics mode. Ang paalala ay tumuturo pabalik sa graphics setting, kung saan mai-on uli ang acceleration.
 
 **Default**: `false`
 

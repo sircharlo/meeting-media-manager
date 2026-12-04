@@ -439,7 +439,7 @@ Konfigurieren Sie benutzerdefinierte Tastenkürzel für einen effizienten Betrie
 - Maximale Auflösung reduzieren
 - Alte zwischengespeicherte Dateien löschen
 - Verfügbaren Speicherplatz prüfen
-- If the app shows graphical glitches or crashes, choose another mode under [**Graphics acceleration**](/settings-guide#disable-hardware-acceleration) and restart M³
+- Wenn die App Grafikfehler zeigt oder abstürzt, wählen Sie einen anderen Modus unter [**Grafikbeschleunigung**](/settings-guide#disable-hardware-acceleration) und starten Sie M³ neu
 
 #### Sprachprobleme {#user-guide-language-issues}
 

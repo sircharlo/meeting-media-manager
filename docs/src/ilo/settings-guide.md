@@ -908,8 +908,7 @@ Sukatam laeng dagitoy a setting no maawatam ti mabalin nga ibunga dagitoy.
 
 :::
 
-The graphics acceleration setting below is machine-wide and reversible; it is
-in this section only because it affects how the whole window is rendered.
+Ti setting ti acceleration ti graphics iti baba ket para iti intero a kompiuter ken mabalin a maisubli; adda laeng daytoy iti daytoy a seksion gapu ta apektaranna ti panagdrowing ti intero a window.
 
 #### Address ti Website {#base-url}
 
@@ -919,25 +918,25 @@ Ti kangrunaan a domain a mausar iti panangi-download kadagiti publikasion ken me
 
 **Default**: `jw.org`
 
-#### Graphics Acceleration {#disable-hardware-acceleration}
+#### Acceleration ti Graphics {#disable-hardware-acceleration}
 
 <!-- **Setting**: `graphicsMode` -->
 
-Choose how M³ uses the GPU on this computer. This is a machine-wide setting, not a per-profile one, and changing it requires a restart. It is safe to change: pick the mode that works best on this computer.
+Pilien no kasano a usaren ti M³ ti GPU iti daytoy a kompiuter. Daytoy ket setting para iti intero a kompiuter, saan a para iti tunggal profile, ken masapul nga i-restart tapno agepekto. Natalged a sukatan daytoy: pilien ti mode a kaimbagan nga agandar iti daytoy a kompiuter.
 
 **Dagiti opsion**:
 
-- **Full acceleration**: everything is drawn and decoded by the GPU. Best performance; use this unless you see graphical problems.
-- **Software UI, hardware video**: the interface is drawn on the CPU while video decoding and presentation stay on the GPU. Keeps video smooth, but scrolling and moving windows can be slower. This is the recommended workaround for graphical glitches, flickering or black screens.
-- **All software**: no GPU use at all. The slowest option for video; use it only if the other modes still show problems.
+- **Naan-anay a acceleration**: dagiti amin ket idrowing ken ma-decode ti GPU. Daytoy ti kapartakan; usaren daytoy no awan dagiti problema iti graphics.
+- **Software interface, hardware a video**: ti interface ket idrowing ti CPU bayat a ti panag-decode ken panagiparang ti video ket agtalinaed iti GPU. Saanto a nabuntog ti video, ngem ti panag-scroll ken panagiyakar kadagiti window ket mabalin a nabuntog. Daytoy ti mairekomenda a solusion para kadagiti glitch ti graphics, flicker, wenno nangisit nga iskrin.
+- **Amin a software**: awan a pulos ti panagusar iti GPU. Daytoy ti kabumbuntugan a pagpilian para iti video; usaren laeng daytoy no dagiti dadduma a mode ket agipakpakita pay kadagiti problema.
 
-**Default**: Full acceleration
+**Default**: Naan-anay a acceleration
 
 #### Ilemmeng ti Palagip Maipapan iti Hardware Acceleration {#suppress-hardware-acceleration-reminder}
 
 <!-- **Setting**: `suppressHardwareAccelerationReminder` -->
 
-Hide the reminder that a software graphics mode is active. The reminder points back to the graphics setting, where acceleration can be turned back on.
+Ilemmeng ti palagip nga aktibo ti software graphics mode. Ti palagip ket mangitudo manen iti setting ti graphics, a sadiay mabalin nga i-on manen ti acceleration.
 
 **Default**: `false`
 
