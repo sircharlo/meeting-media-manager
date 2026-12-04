@@ -249,7 +249,7 @@ describe('electron-main process crash handling', () => {
   });
 
   it.each(['crashed', 'oom', 'abnormal-exit', 'launch-failed'])(
-    'disables hardware acceleration for the next run after a GPU crash (%s), and reports it',
+    'steps graphics down for the next run after a GPU crash (%s), and reports it',
     async (reason) => {
       await loadMain();
 
@@ -329,7 +329,7 @@ describe('electron-main process crash handling', () => {
     });
   });
 
-  it('leaves hardware acceleration settings alone when it is already disabled', async () => {
+  it('leaves the graphics mode alone when it is already all software', async () => {
     mocks.hwAccelFile.value = { disabled: true, temporary: false };
     await loadMain();
 

@@ -2297,6 +2297,7 @@ watch(
     if (!isHydration) {
       if (!isMigrationChange) appSettings.graphicsModeUserChosen = true;
       setGraphicsMode(newGraphicsMode);
+      refreshGraphicsStatus();
     }
 
     // The migration notice already offers a restart; showing the generic
@@ -2313,6 +2314,7 @@ watch(
           status.requested !== newGraphicsMode
         ) {
           setGraphicsMode(newGraphicsMode);
+          refreshGraphicsStatus();
         }
 
         if (isMigrationChange) return;
