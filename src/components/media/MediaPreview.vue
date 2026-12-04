@@ -1669,17 +1669,18 @@ watch(
 
 .media-preview-backdrop-enter-active,
 .media-preview-backdrop-leave-active {
-  transition:
-    opacity 0.25s ease,
-    backdrop-filter 0.25s ease;
+  transition: opacity 0.25s ease;
 }
 
 .media-preview-backdrop-enter-from,
 .media-preview-backdrop-leave-to {
   opacity: 0;
-  backdrop-filter: blur(0);
 }
 
+/* Dimmed, not blurred: a backdrop-filter blur under the playing preview is
+   redrawn over the whole window for every frame of it, and that slowed the
+   media window down too, to as little as 9 fps in all software (measured
+   with a 1080p60 video, 2026-12-04). */
 .media-preview-backdrop {
   position: fixed;
   inset: 0;
@@ -1691,8 +1692,7 @@ watch(
   border: 0;
   margin: 0;
   padding: 0;
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(10px);
+  background: rgba(0, 0, 0, 0.6);
 }
 
 .media-preview-surface {

@@ -727,13 +727,8 @@ describe('MediaPreview capture mode (dev toggle)', () => {
   it('drops a capture that finishes starting after the preview has gone', async () => {
     localStorage.setItem('mediaPreviewRenderMode', 'video');
     const { getUserMedia } = mockCaptureSuccess();
-    let finishStarting: (stream: MediaStream) => void = () => undefined;
-    getUserMedia.mockImplementationOnce(
-      () =>
-        new Promise<MediaStream>((resolve) => {
-          finishStarting = resolve;
-        }),
-    );
+    const starting = Promise.withResolvers<MediaStream>();
+    getUserMedia.mockImplementationOnce(() => starting.promise);
     const currentState = seedStores();
 
     await startCapture();
@@ -741,7 +736,7 @@ describe('MediaPreview capture mode (dev toggle)', () => {
     await flushPromises();
 
     const lateStream = createCaptureStream();
-    finishStarting(lateStream);
+    starting.resolve(lateStream);
     await flushPromises();
     expect(lateStream.getVideoTracks()[0]?.readyState).toBe('ended');
 

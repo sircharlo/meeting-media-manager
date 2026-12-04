@@ -384,8 +384,11 @@ export const getCaptureFrameRate = (
  * 1440x810 preview at 30 fps dropped up to 78 of the media window's frames
  * in 8.5 s; 1280x720 and 960x540 at 15 fps still dropped frames in some
  * runs; 720x405 at 15 fps dropped none in any of three. Capturing small and
- * showing it
- * big doesn't help: scaling the frames up costs the compositor as much.
+ * showing it big doesn't help: scaling the frames up costs the compositor as
+ * much. Sizing it to the box alone (never more than the media window) isn't
+ * enough either: on two screens (media window full screen on one, M³ on the
+ * other, 2026-12-04), a full-size 1558x877 preview held the media window at
+ * 29-39 fps where 720x405 held it at 46-50.
  */
 export const SOFTWARE_PREVIEW_MAX_FRAME_RATE = 15;
 export const SOFTWARE_PREVIEW_MAX_DEVICE_WIDTH = 720;
