@@ -908,8 +908,7 @@ Queste impostazioni dovrebbero essere modificate solo se ne comprendi le implica
 
 :::
 
-The graphics acceleration setting below is machine-wide and reversible; it is
-in this section only because it affects how the whole window is rendered.
+L'impostazione di accelerazione grafica qui sotto vale per l'intero computer ed è reversibile; si trova in questa sezione solo perché influisce su come viene disegnata l'intera finestra.
 
 #### URL di base {#base-url}
 
@@ -919,25 +918,25 @@ Dominio di base usato per scaricare pubblicazioni e media.
 
 **Predefinito**: `jw.org`
 
-#### Graphics Acceleration {#disable-hardware-acceleration}
+#### Accelerazione grafica {#disable-hardware-acceleration}
 
 <!-- **Setting**: `graphicsMode` -->
 
-Choose how M³ uses the GPU on this computer. This is a machine-wide setting, not a per-profile one, and changing it requires a restart. It is safe to change: pick the mode that works best on this computer.
+Scegli come M³ usa la GPU su questo computer. È un'impostazione valida per l'intero computer, non per singolo profilo, e modificarla richiede un riavvio. È sicuro modificarla: scegli il modo che funziona meglio su questo computer.
 
 **Opzioni**:
 
-- **Full acceleration**: everything is drawn and decoded by the GPU. Best performance; use this unless you see graphical problems.
-- **Software UI, hardware video**: the interface is drawn on the CPU while video decoding and presentation stay on the GPU. Keeps video smooth, but scrolling and moving windows can be slower. This is the recommended workaround for graphical glitches, flickering or black screens.
-- **All software**: no GPU use at all. The slowest option for video; use it only if the other modes still show problems.
+- **Accelerazione completa**: tutto viene disegnato e decodificato dalla GPU. Prestazioni ottimali; usala a meno che tu non veda problemi grafici.
+- **Interfaccia software, video hardware**: l'interfaccia viene disegnata dalla CPU mentre la decodifica e la presentazione dei video restano sulla GPU. Mantiene il video fluido, ma lo scorrimento e lo spostamento delle finestre possono essere più lenti. È la soluzione consigliata per problemi grafici, sfarfallii o schermate nere.
+- **Tutto software**: nessun uso della GPU. È l'opzione più lenta per il video; usala solo se gli altri modi mostrano ancora problemi.
 
-**Default**: Full acceleration
+**Predefinito**: Accelerazione completa
 
 #### Nascondi il promemoria dell'accelerazione hardware {#suppress-hardware-acceleration-reminder}
 
 <!-- **Setting**: `suppressHardwareAccelerationReminder` -->
 
-Hide the reminder that a software graphics mode is active. The reminder points back to the graphics setting, where acceleration can be turned back on.
+Nasconde il promemoria che un modo grafico software è attivo. Il promemoria riporta all'impostazione grafica, dove l'accelerazione può essere riattivata.
 
 **Predefinito**: `false`
 
