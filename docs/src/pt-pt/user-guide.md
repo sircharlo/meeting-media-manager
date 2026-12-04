@@ -439,7 +439,7 @@ Configure atalhos de teclado personalizados para trabalhar de forma mais eficien
 - Reduza a resolução máxima
 - Limpe os ficheiros antigos da cache
 - Verifique o espaço disponível em disco
-- Se a aplicação apresentar falhas gráficas ou fechar inesperadamente, experimente desativar a aceleração de hardware e reiniciar o M³
+- If the app shows graphical glitches or crashes, choose another mode under [**Graphics acceleration**](/settings-guide#disable-hardware-acceleration) and restart M³
 
 #### Problemas com a Língua {#user-guide-language-issues}
 

@@ -439,7 +439,7 @@ Configureer aangepaste sneltoetsen voor een efficiënte werking:
 - Verlaag de maximale resolutie
 - Wis oude bestanden uit de cache
 - Controleer de beschikbare schijfruimte
-- Als de app grafische fouten vertoont of crasht, probeer dan hardwareversnelling uit te schakelen en start M³ opnieuw
+- If the app shows graphical glitches or crashes, choose another mode under [**Graphics acceleration**](/settings-guide#disable-hardware-acceleration) and restart M³
 
 #### Taalproblemen {#user-guide-language-issues}
 

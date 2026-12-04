@@ -439,7 +439,7 @@ Configurez des raccourcis clavier personnalisés pour une utilisation efficace :
 - Réduisez la résolution maximale
 - Effacez les anciens fichiers mis en cache
 - Vérifiez l'espace disque disponible
-- Si l'application présente des anomalies graphiques ou plante, essayez de désactiver l'accélération matérielle et redémarrez M³
+- If the app shows graphical glitches or crashes, choose another mode under [**Graphics acceleration**](/settings-guide#disable-hardware-acceleration) and restart M³
 
 #### Problèmes de langue {#user-guide-language-issues}
 

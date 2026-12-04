@@ -908,6 +908,9 @@ Te nastavitve spreminjajte le, če razumete njihove posledice.
 
 :::
 
+The graphics acceleration setting below is machine-wide and reversible; it is
+in this section only because it affects how the whole window is rendered.
+
 #### Osnovni URL {#base-url}
 
 <!-- **Setting**: `baseUrl` -->
@@ -916,19 +919,25 @@ Osnovna domena, ki se uporablja za prenos publikacij in multimedijske vsebine.
 
 **Privzeto**: `jw.org`
 
-#### Onemogoči strojno pospeševanje {#disable-hardware-acceleration}
+#### Graphics Acceleration {#disable-hardware-acceleration}
 
-<!-- **Setting**: `disableHardwareAcceleration` -->
+<!-- **Setting**: `graphicsMode` -->
 
-Onemogoči strojno pospeševanje po ponovnem zagonu M³. To lahko pomaga pri grafičnih napakah ali sesutjih na nekaterih sistemih, sicer pa ni priporočeno.
+Choose how M³ uses the GPU on this computer. This is a machine-wide setting, not a per-profile one, and changing it requires a restart. It is safe to change: pick the mode that works best on this computer.
 
-**Privzeto**: `false`
+**Možnosti**:
+
+- **Full acceleration**: everything is drawn and decoded by the GPU. Best performance; use this unless you see graphical problems.
+- **Software UI, hardware video**: the interface is drawn on the CPU while video decoding and presentation stay on the GPU. Keeps video smooth, but scrolling and moving windows can be slower. This is the recommended workaround for graphical glitches, flickering or black screens.
+- **All software**: no GPU use at all. The slowest option for video; use it only if the other modes still show problems.
+
+**Default**: Full acceleration
 
 #### Skrij opomnik za strojno pospeševanje {#suppress-hardware-acceleration-reminder}
 
 <!-- **Setting**: `suppressHardwareAccelerationReminder` -->
 
-Skrij opomnik za ponovno omogočanje strojnega pospeševanja, potem ko je bilo ročno onemogočeno.
+Hide the reminder that a software graphics mode is active. The reminder points back to the graphics setting, where acceleration can be turned back on.
 
 **Privzeto**: `false`
 

@@ -439,7 +439,7 @@ M³ 可以帮助控制聚会录制，但本身没有内置录制功能。
 - 降低最高视频分辨率
 - 清理旧缓存文件
 - 检查可用磁盘空间
-- 如果出现图形异常或崩溃，可以尝试禁用硬件加速，然后重新启动 M³
+- If the app shows graphical glitches or crashes, choose another mode under [**Graphics acceleration**](/settings-guide#disable-hardware-acceleration) and restart M³
 
 #### 语言问题 {#user-guide-language-issues}
 
