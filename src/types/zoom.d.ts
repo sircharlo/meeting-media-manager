@@ -185,6 +185,11 @@ export interface ZoomKnownTitles {
   muteAll?: null | string;
   /** The Participants button, in the toolbar or Zoom's "More" menu. */
   participants?: null | string;
+  /**
+   * The participants panel's title, which is also its entry's in Zoom's
+   * "More" menu, where the toolbar's button can read otherwise.
+   */
+  participantsPanel?: null | string;
   /** The share toolbar's "Stop share" button. */
   stopShare?: null | string;
 }

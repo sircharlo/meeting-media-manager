@@ -28,6 +28,7 @@ const currentSettings = {
   zoomMicOnTitle: 'Mute' as null | string,
   zoomMuteAllTitle: null as null | string,
   zoomParticipantsButtonTitle: null as null | string,
+  zoomParticipantsPanelTitle: null as null | string,
   zoomReactButtonTitle: null as null | string,
   zoomShareButtonTitle: 'Share' as null | string,
   zoomStopShareTitle: null as null | string,
@@ -1010,11 +1011,16 @@ describe('Zoom setup assistant', () => {
       zoomJoinAudioTitle: null,
       zoomMuteAllTitle: null,
       zoomParticipantsButtonTitle: 'Participants',
+      zoomParticipantsPanelTitle: null,
       zoomStopShareTitle: null,
     });
     zoomCommandMock.mockResolvedValue({
       diagnosis: { meeting: true },
-      learned: { joinAudio: 'Join audio', muteAll: 'Mute all' },
+      learned: {
+        joinAudio: 'Join audio',
+        muteAll: 'Mute all',
+        participantsPanel: 'Participants',
+      },
       ok: true,
     });
     const { diagnoseZoom } = await import('../zoom');
@@ -1028,6 +1034,7 @@ describe('Zoom setup assistant', () => {
         micOn: 'Mute',
         muteAll: null,
         participants: 'Participants',
+        participantsPanel: null,
         stopShare: null,
       },
       type: 'diagnose',
@@ -1036,6 +1043,33 @@ describe('Zoom setup assistant', () => {
       zoomJoinAudioTitle: 'Join audio',
       zoomMuteAllTitle: 'Mute all',
       zoomParticipantsButtonTitle: 'Participants',
+      zoomParticipantsPanelTitle: 'Participants',
+    });
+  });
+
+  it("keeps the participants panel's title apart from the Participants button's name", async () => {
+    // French Zoom 7.2: "Participants" in "More", "Participant·es" in the
+    // toolbar. Learning the toolbar's must not lose the one "More" goes by.
+    Object.assign(currentSettings, {
+      zoomParticipantsButtonTitle: 'Participants',
+      zoomParticipantsPanelTitle: 'Participants',
+    });
+    zoomCommandMock.mockResolvedValue({
+      diagnosis: { meeting: true },
+      learned: { participants: 'Participant·es' },
+      ok: true,
+    });
+    const { diagnoseZoom } = await import('../zoom');
+
+    await diagnoseZoom();
+    await diagnoseZoom();
+
+    expect(zoomCommandMock).toHaveBeenLastCalledWith({
+      titles: expect.objectContaining({
+        participants: 'Participant·es',
+        participantsPanel: 'Participants',
+      }),
+      type: 'diagnose',
     });
   });
 

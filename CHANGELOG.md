@@ -4,6 +4,13 @@
 
 For translations of the most important changes, see the [`./release-notes/`](./release-notes/) directory.
 
+## UPCOMING VERSION
+
+### 🐞 Bug Fixes
+
+- 🐞 **Zoom Meeting Manager**: With Zoom 7.2, the setup assistant's checks could keep asking to open the participants panel, even with it open, and asking which button opens it after you'd already picked one. Zoom moves its **Participants** button between its toolbar and its **More** menu as it's used, and the two don't have the same name in every language: in French, **Participant·es** in the toolbar, **Participants** in **More**. M³ learned one name in place of the other, then couldn't find the button where Zoom had moved it. It now remembers both, and finds the button wherever Zoom puts it.
+- 🐞 **Zoom Meeting Manager**: With the raised-hand alert on, M³ could open Zoom's **More** menu over and over while it couldn't find the participants panel's button there, or type Zoom's Alt+U shortcut into whatever window was in front. It now only opens the panel with a button it knows, never types into another window, and leaves **More** alone for a while once the button isn't in it.
+
 ## v26.12.1
 
 ### ✨ New Features
