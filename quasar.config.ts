@@ -225,6 +225,18 @@ export default defineConfig((ctx) => {
         generateUpdatesFilesForAllChannels: true,
         linux: {
           category: 'Utility',
+          // robotjs ships Node-API prebuilds for linux-x64 and linux-arm64,
+          // built for any CPU of their architecture and glibc 2.29 or newer.
+          // The build/Release/robotjs.node that @electron/rebuild compiles
+          // on the build machine isn't that portable. Built on Ubuntu 26.04,
+          // it used AVX, AVX2, BMI2 and FMA instructions, so M³ crashed as it
+          // started on processors without them (an Intel Pentium 987,
+          // MMM-V2-3PW; also older Intel CPUs and many Celeron, Pentium and
+          // Atom ones), and it needed glibc 2.38, which older Linux
+          // distributions such as Ubuntu 22.04 and Debian 12 don't have.
+          // Leave it out, as on macOS;
+          // node-gyp-build then falls back to prebuilds/.
+          files: ['!**/node_modules/robotjs/build/**'],
           icon: getIconPath('png'),
           target: getLinuxTarget(),
         },
