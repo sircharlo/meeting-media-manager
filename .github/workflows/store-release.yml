@@ -369,7 +369,9 @@ jobs:
             "Removing the older packages: $($older -join ', ')"
             Invoke-RestMethod -Method Put -Uri "$api/submissions/$id" -Headers $headers -ContentType 'application/json; charset=utf-8' -Body $submission.ToJsonString() | Out-Null
           }
-          $status = Invoke-RestMethod -Method Post -Uri "$api/submissions/$id/commit" -Headers $headers
+          # A POST without a body would go as form data, which Partner Center
+          # refuses ("Only JSON content is accepted").
+          $status = Invoke-RestMethod -Method Post -Uri "$api/submissions/$id/commit" -Headers $headers -ContentType 'application/json'
           $deadline = (Get-Date).AddMinutes(20)
           while ($status.status -in 'PendingCommit', 'CommitStarted' -and (Get-Date) -lt $deadline) {
             "Draft $id is $($status.status)"
