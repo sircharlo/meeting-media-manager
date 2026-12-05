@@ -1464,6 +1464,8 @@
   "zoom-layout-screen-missing": "A Zoomnak kiválasztott képernyő nem érhető el, ezért a Zoom egyelőre az M³ képernyőjén osztozik.",
   "zoom-layout-turn-off": "Kikapcsolás",
   "zoom-layout-turned-off": "Az ablakelrendezés ki van kapcsolva. A Beállításokban, a Zoom-értekezletkezelő alatt kapcsolhatja vissza.",
+  "zoom-meeting-lost": "A Zoom-értekezlet bezárult, miközben az M³ médiát osztott meg",
+  "zoom-meeting-lost-caption": "Ha nem kellett volna véget érnie, csatlakozzon újra az értekezlethez a Zoomban, hogy a Zoom-résztvevők újra hallják a termet.",
   "zoom-meeting-manager-meeting-id-missing": "Adjon meg egy Zoom-értekezletazonosítót a beállításokban, hogy innen indíthassa az értekezletet.",
   "zoom-meeting-settings": "Összejöveteli beállítások",
   "zoom-meeting-window-found": "Zoom-értekezletablak észlelve",
