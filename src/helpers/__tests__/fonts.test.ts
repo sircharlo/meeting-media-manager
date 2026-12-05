@@ -348,7 +348,7 @@ describe('loadUiLocaleFont', () => {
     expect(addedFonts).toEqual(['NotoSansKR']);
   });
 
-  it('reports a font the CDN fails to serve while online', async () => {
+  it("doesn't report a font CDN the network can't reach while online (MMM-V2-3PR)", async () => {
     useCurrentStateStore().online = true;
     failFontLoads = true;
     const { fetchRaw } = await import('src/utils/api');
@@ -359,7 +359,25 @@ describe('loadUiLocaleFont', () => {
 
     await expect(loadUiLocaleFont('ko')).resolves.toBe(false);
 
-    expect(errorCatcher).toHaveBeenCalledTimes(1);
+    expect(fetchRaw).toHaveBeenLastCalledWith(
+      useJwStore().fontUrls.NotoSansKR,
+      expect.objectContaining({ method: 'HEAD' }),
+    );
+    expect(errorCatcher).not.toHaveBeenCalled();
+    expect(addedFonts).toEqual([]);
+  });
+
+  it('reports a font the CDN answers with an error for while online, with its status', async () => {
+    useCurrentStateStore().online = true;
+    failFontLoads = true;
+    const { fetchRaw } = await import('src/utils/api');
+    vi.mocked(fetchRaw).mockImplementation(() =>
+      Promise.resolve(new Response(null, { status: 404 })),
+    );
+    const { loadUiLocaleFont } = await import('../fonts');
+
+    await expect(loadUiLocaleFont('ko')).resolves.toBe(false);
+
     expect(errorCatcher).toHaveBeenCalledWith(
       expect.any(DOMException),
       expect.objectContaining({
@@ -367,6 +385,8 @@ describe('loadUiLocaleFont', () => {
           fn: expect.objectContaining({
             fontName: 'NotoSansKR',
             name: 'setFallbackFont',
+            status: 404,
+            statusError: null,
           }),
         },
       }),
