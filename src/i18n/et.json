@@ -1464,6 +1464,8 @@
   "zoom-layout-screen-missing": "Zoomi jaoks valitud ekraan pole saadaval, seega jagab Zoom praegu ekraani M³-ga.",
   "zoom-layout-turn-off": "Lülita välja",
   "zoom-layout-turned-off": "Akende paigutus on välja lülitatud. Saad selle uuesti sisse lülitada seadetes jaotises Zoomi koosolekuhaldur.",
+  "zoom-meeting-lost": "Zoomi koosolek sulgus, kui M³ meediat jagas",
+  "zoom-meeting-lost-caption": "Kui see ei pidanud lõppema, liitu Zoomis uuesti koosolekuga, et Zoomi osalejad kuuleksid jälle saali.",
   "zoom-meeting-manager-meeting-id-missing": "Koosoleku siit käivitamiseks määra seadetes Zoomi koosoleku ID.",
   "zoom-meeting-settings": "Koosoleku seaded",
   "zoom-meeting-window-found": "Zoomi koosoleku aken leitud",
