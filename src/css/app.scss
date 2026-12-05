@@ -73,22 +73,28 @@ body.body--dark .feature-carousel__scroll {
   }
 }
 
+// The yeartext and its logo match JW Library's media window pixel for pixel.
+// There the yeartext is a web view filling the middle column of a grid with
+// columns 0.15* 1* 0.15*, set at 5vw of that view and centered vertically.
+// XAML sizes such columns and rows in whole pixels, largest share first, each
+// rounded from what the ones before it left.
 #yeartext {
+  --yeartext-width: round(100vw * 10 / 13, 1px);
+  position: absolute;
+  top: 50%;
+  left: round((100vw - var(--yeartext-width)) / 2, 1px);
+  transform: translateY(-50%);
+  width: var(--yeartext-width);
   font-family: 'Wt-ClearText-Bold', 'Noto Serif Variable', serif;
-  align-content: center;
   text-align: center;
-  color: white;
-  font-size: 4vw;
-  line-height: 2vw;
+  color: #f7f7f5;
+  font-size: calc(var(--yeartext-width) / 20);
+  line-height: 1.5;
   font-weight: 400;
-  margin: auto;
-  bottom: 0;
-  right: 0;
-  letter-spacing: 0.05rem;
-}
 
-.themeScrp {
-  margin: 1em;
+  p {
+    margin: 0;
+  }
 }
 
 .themeScrp a {
@@ -98,22 +104,38 @@ body.body--dark .feature-carousel__scroll {
   pointer-events: none;
 }
 
+// JW Library draws its logo in a grid with columns 1* 0.16* 0.1* and rows
+// 1* 0.21* 0.17*, as a square scaled to fit the middle cell, against its
+// bottom-right corner.
 #yeartextLogoContainer {
-  font-size: 20vh;
+  --logo-left: round(100vw * 100 / 126, 1px);
+  --logo-top: round(100vh * 100 / 138, 1px);
+  --logo-cell-width: round((100vw - var(--logo-left)) * 16 / 26, 1px);
+  --logo-cell-height: round((100vh - var(--logo-top)) * 21 / 38, 1px);
+  --logo-size: min(var(--logo-cell-width), var(--logo-cell-height));
   position: absolute;
-  bottom: 13vh;
-  right: 13vh;
-  color: black;
-  line-height: normal;
-  box-sizing: unset;
+  right: calc(100vw - var(--logo-left) - var(--logo-cell-width));
+  bottom: calc(100vh - var(--logo-top) - var(--logo-cell-height));
+  width: var(--logo-size);
+  height: var(--logo-size);
   background: rgba(255, 255, 255, 0.2);
-  border: rgba(255, 255, 255, 0) 1.5vh solid;
-  height: 12vh;
-  width: 12vh;
-  overflow: hidden;
+  color: black;
+  // The jw-square glyph is the J and W inside a 0.75em square outline, so
+  // this makes that square the size of the box.
+  font-size: calc(var(--logo-size) * 4 / 3);
+  line-height: 1;
 
   #yeartextLogo {
-    margin: -5vh -4vh;
+    position: absolute;
+    // The square's corner is 0.125em into the glyph; the extra 0.0091em up
+    // puts the letters where JW Library's logo has them.
+    top: -0.1341em;
+    left: -0.125em;
+    width: 1em;
+    height: 1em;
+    margin: 0;
+    // Keep only the letters: the outline would draw a frame inside the box.
+    clip-path: inset(0.19em);
   }
 }
 
