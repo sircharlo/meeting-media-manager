@@ -1464,6 +1464,8 @@
   "zoom-layout-screen-missing": "L'écran choisi pour Zoom n'est pas disponible, alors Zoom partage l'écran de M³ pour le moment.",
   "zoom-layout-turn-off": "Désactiver",
   "zoom-layout-turned-off": "Disposition des fenêtres désactivée. Vous pouvez la réactiver dans les Paramètres, sous Gestionnaire de réunions Zoom.",
+  "zoom-meeting-lost": "La réunion Zoom s'est fermée pendant que M³ partageait la fenêtre multimédia",
+  "zoom-meeting-lost-caption": "Si elle ne devait pas se terminer, rejoignez-la dans Zoom pour que les participants Zoom puissent de nouveau entendre la salle.",
   "zoom-meeting-manager-meeting-id-missing": "Définissez un identifiant de réunion Zoom dans les paramètres pour démarrer la réunion à partir d'ici.",
   "zoom-meeting-settings": "Paramètres des réunions",
   "zoom-meeting-window-found": "Fenêtre de réunion de Zoom détectée",

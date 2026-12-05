@@ -1464,6 +1464,8 @@
   "zoom-layout-screen-missing": "为 Zoom 选择的屏幕不可用，因此 Zoom 暂时与 M³ 共用屏幕。",
   "zoom-layout-turn-off": "关闭",
   "zoom-layout-turned-off": "窗口布局已关闭。你可以在设置的“Zoom 会议管理器”下重新开启。",
+  "zoom-meeting-lost": "M³ 共享媒体时，Zoom 会议已关闭",
+  "zoom-meeting-lost-caption": "如果会议不应结束，请在 Zoom 中重新加入会议，让 Zoom 参加者能再次听到礼堂的声音。",
   "zoom-meeting-manager-meeting-id-missing": "在设置中填写 Zoom 会议 ID，即可从这里启动会议。",
   "zoom-meeting-settings": "聚会设置",
   "zoom-meeting-window-found": "已检测到 Zoom 会议窗口",

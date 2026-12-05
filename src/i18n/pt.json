@@ -1464,6 +1464,8 @@
   "zoom-layout-screen-missing": "A tela escolhida para o Zoom não está disponível, então, por enquanto, o Zoom divide a tela do M³.",
   "zoom-layout-turn-off": "Desativar",
   "zoom-layout-turned-off": "Layout das janelas desativado. Você pode ativá-lo de novo nas Configurações, em Gerenciador de Reuniões do Zoom.",
+  "zoom-meeting-lost": "A reunião do Zoom fechou enquanto o M³ compartilhava mídia",
+  "zoom-meeting-lost-caption": "Se não era para ela terminar, entre de novo na reunião no Zoom para que os participantes do Zoom voltem a ouvir o salão.",
   "zoom-meeting-manager-meeting-id-missing": "Defina um ID de reunião do Zoom nas configurações para iniciar a reunião daqui.",
   "zoom-meeting-settings": "Configurações da reunião",
   "zoom-meeting-window-found": "Janela de reunião do Zoom detectada",

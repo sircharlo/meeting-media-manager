@@ -1464,6 +1464,8 @@
   "zoom-layout-screen-missing": "Saan a magun-od ti iskrin a napili para iti Zoom, isu nga iti agdama, makibingay ti Zoom iti iskrin ti M³.",
   "zoom-layout-turn-off": "I-off",
   "zoom-layout-turned-off": "Nai-off ti layout dagiti window. Mabalinmo nga i-on manen dayta iti Dagiti Setting, iti paset ti Zoom Meeting Manager.",
+  "zoom-meeting-lost": "Nairikep ti gimong iti Zoom bayat nga agi-share ti M³ iti media",
+  "zoom-meeting-lost-caption": "No saan a nairanta a malpas, sumrekka manen iti gimong iti Zoom tapno mangngeg manen dagiti participant iti Zoom ti hall.",
   "zoom-meeting-manager-meeting-id-missing": "Ikabil ti meeting ID ti Zoom kadagiti setting tapno maluktam ti gimong manipud ditoy.",
   "zoom-meeting-settings": "Dagiti setting ti gimong",
   "zoom-meeting-window-found": "Nasarakan ti window ti gimong iti Zoom",
