@@ -1464,6 +1464,8 @@
   "zoom-layout-screen-missing": "Lo schermo scelto per Zoom non è disponibile, quindi per ora Zoom condivide lo schermo di M³.",
   "zoom-layout-turn-off": "Disattiva",
   "zoom-layout-turned-off": "Disposizione delle finestre disattivata. Puoi riattivarla nelle Impostazioni, sotto Zoom Meeting Manager.",
+  "zoom-meeting-lost": "L'adunanza Zoom si è chiusa mentre M³ condivideva i media",
+  "zoom-meeting-lost-caption": "Se non doveva terminare, rientra nell'adunanza in Zoom così i partecipanti Zoom potranno di nuovo sentire la sala.",
   "zoom-meeting-manager-meeting-id-missing": "Imposta un ID adunanza Zoom nelle impostazioni per avviare l'adunanza da qui.",
   "zoom-meeting-settings": "Impostazioni dell'adunanza",
   "zoom-meeting-window-found": "Finestra dell'adunanza Zoom rilevata",
