@@ -166,7 +166,7 @@ import { useDevBus } from 'src/helpers/dev-bus';
 import { DISK_FULL_ERROR_EVENT, errorCatcher } from 'src/helpers/error-catcher';
 import { exportAllDays } from 'src/helpers/export-media';
 import { loadUiLocaleFont, setElementFont } from 'src/helpers/fonts';
-import { watchExternalFolder } from 'src/helpers/fs';
+import { getRendererPlatform, watchExternalFolder } from 'src/helpers/fs';
 import {
   clearMeetingCheckStatusPruneTimers,
   downloadSongbookVideos,
@@ -214,6 +214,7 @@ import { createWatchFolderEventQueue } from 'src/helpers/watch-folder-event-queu
 import { takeYeartextPreviewOffer } from 'src/helpers/yeartext-preview';
 import {
   cancelZoomRun,
+  openZoomSetupIfNotDone,
   startZoomHostMicMediaSync,
   stopZoomSharingAfterMedia,
   warnIfInstalledZoomOutdated,
@@ -2101,6 +2102,15 @@ watchImmediate(
     syncZoomHandAlertWatcher();
   },
 );
+
+// A profile loaded with the Zoom Meeting Manager on but never set up opens
+// the setup assistant (see openZoomSetupIfNotDone), on Windows, where Zoom
+// is operated; not over the first-run setup, which offers it itself.
+watchImmediate(currentCongregation, (congregationId) => {
+  if (!congregationId || getRendererPlatform() !== 'win32') return;
+  if (router.currentRoute.value.path === '/setup-wizard') return;
+  openZoomSetupIfNotDone(congregationId);
+});
 
 // While M³ shares media in Zoom, mute the host microphone for most of a
 // video or an audio file, and unmute it after (see

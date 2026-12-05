@@ -6,6 +6,10 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 
 ## UPCOMING VERSION
 
+### 🛠️ Improvements and Tweaks
+
+- 🛠️ **Zoom Meeting Manager**: When a profile with the Zoom Meeting Manager turned on opens without M³ knowing Zoom's microphone and camera buttons, such as settings brought over from another computer or a setup assistant left halfway, the setup assistant now opens by itself. Until then, M³ couldn't switch your microphone or camera, nor test Zoom before the meeting, and only the Zoom popup said so. If you close the assistant, it doesn't open again for that profile until M³ restarts.
+
 ### 🐞 Bug Fixes
 
 - 🐞 **Zoom Meeting Manager**: With Zoom 7.2, the setup assistant's checks could keep asking to open the participants panel, even with it open, and asking which button opens it after you'd already picked one. Zoom moves its **Participants** button between its toolbar and its **More** menu as it's used, and the two don't have the same name in every language: in French, **Participant·es** in the toolbar, **Participants** in **More**. M³ learned one name in place of the other, then couldn't find the button where Zoom had moved it. It now remembers both, and finds the button wherever Zoom puts it.
