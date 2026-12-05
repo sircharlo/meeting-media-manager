@@ -183,9 +183,15 @@ const getProgramSceneFromType = (sceneType: ObsSceneType) => {
 const getSetSceneArguments = (newProgramScene: string) => {
   const hasSceneUuid = scenes.value?.every((scene) => 'sceneUuid' in scene);
   const useUuid = hasSceneUuid && configuredScenesAreAllUUIDs.value;
+  // The key must follow the value itself, as sceneExists does: a remembered
+  // scene (previousScene) or a desired scene can be in a different format
+  // than the configured scenes, e.g. a scene name saved before the settings
+  // switched to UUIDs. Sending that name as sceneUuid made OBS answer
+  // "No source was found by the UUID of `Stage`" (MMM-V2-3HB).
+  const sendAsUuid = isUUID(newProgramScene);
 
-  if (isUUID(newProgramScene) && !useUuid) {
-    log('OBS scene UUID would be sent as sceneName', 'obs', 'warn', {
+  if (sendAsUuid !== useUuid) {
+    log('OBS scene format differs from the configured scenes', 'obs', 'warn', {
       configuredScenesAreAllUUIDs: configuredScenesAreAllUUIDs.value,
       hasSceneUuid,
       newProgramScene,
@@ -194,15 +200,14 @@ const getSetSceneArguments = (newProgramScene: string) => {
       obsMediaScene: currentSettings.value?.obsMediaScene,
       sampleScenes: scenes.value?.slice(0, 3),
       scenesCount: scenes.value?.length,
+      sendAsUuid,
       useUuid,
     });
   }
 
-  return {
-    ...(useUuid
-      ? { sceneUuid: newProgramScene }
-      : { sceneName: newProgramScene }),
-  };
+  return sendAsUuid
+    ? { sceneUuid: newProgramScene }
+    : { sceneName: newProgramScene };
 };
 
 const setObsScene = async (sceneType?: ObsSceneType, desiredScene?: string) => {
@@ -225,23 +230,10 @@ const setObsScene = async (sceneType?: ObsSceneType, desiredScene?: string) => {
     if (!newProgramScene) return;
 
     if (sceneExists(newProgramScene)) {
-      const args = getSetSceneArguments(newProgramScene);
-
-      // A UUID value must always be sent as sceneUuid, never sceneName.
-      // If configuredScenesAreAllUUIDs was momentarily false (e.g. during
-      // store rehydration, congregation switch, or settings save),
-      // getSetSceneArguments could incorrectly return { sceneName: uuid }.
-      // Force the correct key when the value is unmistakably a UUID.
-      if (isUUID(newProgramScene) && 'sceneName' in args) {
-        await obsWebSocketInfo.obsWebSocket?.call('SetCurrentProgramScene', {
-          sceneUuid: newProgramScene,
-        });
-      } else {
-        await obsWebSocketInfo.obsWebSocket?.call(
-          'SetCurrentProgramScene',
-          args,
-        );
-      }
+      await obsWebSocketInfo.obsWebSocket?.call(
+        'SetCurrentProgramScene',
+        getSetSceneArguments(newProgramScene),
+      );
     } else {
       notifyObsSceneNotFound();
     }
