@@ -1464,6 +1464,8 @@
   "zoom-layout-screen-missing": "Hindi available ang screen na pinili para sa Zoom, kaya makikihati muna ang Zoom sa screen ng M³.",
   "zoom-layout-turn-off": "I-off",
   "zoom-layout-turned-off": "Na-off ang layout ng window. Puwede mo itong i-on uli sa Mga Setting, sa ilalim ng Zoom Meeting Manager.",
+  "zoom-meeting-lost": "Nagsara ang Zoom meeting habang nagse-share ng media ang M³",
+  "zoom-meeting-lost-caption": "Kung hindi pa ito dapat natapos, muling sumali sa meeting sa Zoom para marinig uli ng mga participant sa Zoom ang audio ng Kingdom Hall.",
   "zoom-meeting-manager-meeting-id-missing": "Maglagay ng meeting ID ng Zoom sa mga setting para mabuksan ang meeting mula rito.",
   "zoom-meeting-settings": "Mga setting para sa pulong",
   "zoom-meeting-window-found": "Na-detect ang meeting window ng Zoom",

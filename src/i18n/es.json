@@ -1464,6 +1464,8 @@
   "zoom-layout-screen-missing": "La pantalla elegida para Zoom no está disponible, así que, por ahora, Zoom comparte la pantalla de M³.",
   "zoom-layout-turn-off": "Desactivar",
   "zoom-layout-turned-off": "Disposición de ventanas desactivada. Puedes volver a activarla en Configuración, en Administrador de reuniones de Zoom.",
+  "zoom-meeting-lost": "La reunión de Zoom se cerró mientras M³ compartía la ventana multimedia",
+  "zoom-meeting-lost-caption": "Si no tenía que terminar, vuelve a unirte a la reunión en Zoom para que los participantes de Zoom vuelvan a oír el salón.",
   "zoom-meeting-manager-meeting-id-missing": "Configura un ID de reunión de Zoom en la configuración para iniciar la reunión desde aquí.",
   "zoom-meeting-settings": "Configuración de la reunión",
   "zoom-meeting-window-found": "Ventana de reunión de Zoom detectada",

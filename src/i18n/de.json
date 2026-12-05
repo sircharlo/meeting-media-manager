@@ -1464,6 +1464,8 @@
   "zoom-layout-screen-missing": "Der für Zoom gewählte Bildschirm ist nicht verfügbar, daher teilt sich Zoom vorerst den Bildschirm von M³.",
   "zoom-layout-turn-off": "Ausschalten",
   "zoom-layout-turned-off": "Fensteranordnung ausgeschaltet. Sie können sie in den Einstellungen unter Zoom Meeting Manager wieder einschalten.",
+  "zoom-meeting-lost": "Das Zoom-Meeting wurde geschlossen, während M³ Medien freigab",
+  "zoom-meeting-lost-caption": "Falls es nicht enden sollte, treten Sie dem Meeting in Zoom erneut bei, damit die Zoom-Teilnehmer den Saal wieder hören.",
   "zoom-meeting-manager-meeting-id-missing": "Legen Sie in den Einstellungen eine Zoom-Meeting-ID fest, um das Meeting von hier aus zu starten.",
   "zoom-meeting-settings": "Einstellungen für die Zusammenkunft",
   "zoom-meeting-window-found": "Zoom-Meeting-Fenster erkannt",
