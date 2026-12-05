@@ -1861,6 +1861,33 @@ export const isZoomSetupNeeded = () => {
   );
 };
 
+// The profiles the setup assistant was opened for as they loaded (see
+// openZoomSetupIfNotDone): once each, until M³ restarts.
+const setupOpenedFor = new Set<string>();
+
+/**
+ * Opens the setup assistant as a profile loads with the Zoom Meeting Manager
+ * on but its microphone and camera buttons never learned: turned on before
+ * the assistant existed, in settings brought over from another computer, or
+ * with the assistant left halfway. Until they are, the automations can't
+ * switch them and the daily check doesn't run, with nothing to say so but
+ * the Zoom popup. Once per profile until M³ restarts, so that closing the
+ * assistant isn't overruled on every switch back to it.
+ * @returns Whether the assistant was opened.
+ */
+export const openZoomSetupIfNotDone = (congregationId: string) => {
+  if (!congregationId || setupOpenedFor.has(congregationId)) return false;
+  if (!isZoomSetupNeeded()) return false;
+  setupOpenedFor.add(congregationId);
+  log(
+    'Zoom Meeting Manager on, but Zoom not set up: opening the setup assistant',
+    'zoom',
+    'info',
+  );
+  globalThis.dispatchEvent(new CustomEvent('openZoomSetupAssistant'));
+  return true;
+};
+
 /**
  * Everything the Zoom Meeting Manager relies on, as found in Zoom now. With
  * `reopenParticipants` (the setup assistant's checks), Zoom's participants

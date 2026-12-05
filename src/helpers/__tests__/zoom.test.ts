@@ -900,6 +900,42 @@ describe('Zoom setup assistant', () => {
     currentSettings.zoomMeetingManagerEnable = true;
   });
 
+  it('opens itself once per profile loaded with the Manager on but never set up', async () => {
+    const { openZoomSetupIfNotDone } = await import('../zoom');
+    const opened = vi.fn();
+    globalThis.addEventListener('openZoomSetupAssistant', opened);
+    try {
+      Object.assign(currentSettings, {
+        zoomMeetingManagerEnable: true,
+        zoomMicOffTitle: 'Unmute',
+        zoomMicOnTitle: null,
+        zoomVideoOffTitle: 'Start Video',
+        zoomVideoOnTitle: 'Stop Video',
+      });
+      expect(openZoomSetupIfNotDone('profile-1')).toBe(true);
+      // Closed without finishing it: not again for that profile until M³
+      // restarts, but for another profile, yes.
+      expect(openZoomSetupIfNotDone('profile-1')).toBe(false);
+      expect(openZoomSetupIfNotDone('profile-2')).toBe(true);
+      expect(opened).toHaveBeenCalledTimes(2);
+
+      // Set up, or turned off: nothing to open.
+      currentSettings.zoomMicOnTitle = 'Mute';
+      expect(openZoomSetupIfNotDone('profile-3')).toBe(false);
+      currentSettings.zoomMicOnTitle = null;
+      currentSettings.zoomMeetingManagerEnable = false;
+      expect(openZoomSetupIfNotDone('profile-4')).toBe(false);
+      expect(openZoomSetupIfNotDone('')).toBe(false);
+      expect(opened).toHaveBeenCalledTimes(2);
+    } finally {
+      globalThis.removeEventListener('openZoomSetupAssistant', opened);
+      Object.assign(currentSettings, {
+        zoomMeetingManagerEnable: true,
+        zoomMicOnTitle: 'Mute',
+      });
+    }
+  });
+
   it('learns the microphone button by switching it once and back', async () => {
     currentSettings.zoomMicOnTitle = null;
     currentSettings.zoomMicOffTitle = null;
