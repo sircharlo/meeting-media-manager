@@ -1111,7 +1111,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@intlify/shared@npm:11.4.16, @intlify/shared@npm:~11.4.15":
+"@intlify/shared@npm:11.4.16":
   version: 11.4.16
   resolution: "@intlify/shared@npm:11.4.16"
   checksum: 10c0/3bb4ef833b92806024b8677a5b6a70a29bcc1ddd332148e6a32a92db89e05887a45245436b90f6fdb86fd3f13f4bf35ce381a9396a8462d314eb2beeea0993fb
@@ -1122,6 +1122,13 @@ __metadata:
   version: 11.4.24
   resolution: "@intlify/shared@npm:11.4.24"
   checksum: 10c0/13d535f8d4d0f8433b66bb9a2b1e5319d97ef7e72f3f0477850d11986e46eee4f222e588561ee2f06ec1b2f4a70c339934f8025f515450ff168615c4a46e2d9c
+  languageName: node
+  linkType: hard
+
+"@intlify/shared@npm:~11.4.15":
+  version: 11.4.25
+  resolution: "@intlify/shared@npm:11.4.25"
+  checksum: 10c0/a19b03d821fb07d656b84097bc2bca649162da3c48e4677d8c5f32d85323e744df9a72e8fbd9585c07fa026f4288da42c7ee96ce65e6628ce3334ea0d519daba
   languageName: node
   linkType: hard
 
