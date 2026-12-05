@@ -1464,6 +1464,8 @@
   "zoom-layout-screen-missing": "Zaslon, izbran za Zoom, ni na voljo, zato si Zoom za zdaj deli zaslon z M³.",
   "zoom-layout-turn-off": "Izklopi",
   "zoom-layout-turned-off": "Postavitev oken je izklopljena. Znova jo lahko vklopiš v Nastavitvah, pod Upravitelj Zoom shoda.",
+  "zoom-meeting-lost": "Zoom shod se je zaprl, medtem ko je M³ delil multimedijsko vsebino",
+  "zoom-meeting-lost-caption": "Če se ni smel končati, se shodu v Zoomu znova pridruži, da bodo udeleženci v Zoomu spet slišali dvorano.",
   "zoom-meeting-manager-meeting-id-missing": "V nastavitvah nastavi ID Zoom shoda, da ga lahko zaženeš od tukaj.",
   "zoom-meeting-settings": "Nastavitve shoda",
   "zoom-meeting-window-found": "Zaznano je okno Zoom shoda",
