@@ -8,6 +8,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 
 ### 🛠️ Improvements and Tweaks
 
+- 🛠️ **Yeartext**: The yeartext and the logo on the media display now look exactly like JW Library's: the same text size, line spacing, color and width, and the logo the same size and in the same place. The text was a little bigger and the logo a little smaller and closer to the corner. A line of the yeartext too long to fit across the screen also no longer overlaps the next one when it wraps.
 - 🛠️ **Zoom Meeting Manager**: If the Zoom meeting closes while M³ is sharing media in it (Zoom closed, its connection dropped, or the meeting was ended), M³ now says so, so that it can be rejoined in Zoom. It used to say instead that it couldn't unmute the host microphone after the media, with no meeting left to unmute it in.
 
 ### 🐞 Bug Fixes
