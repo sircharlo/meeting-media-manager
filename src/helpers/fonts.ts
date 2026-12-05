@@ -437,6 +437,28 @@ export const loadUiLocaleFont = async (locale: string) => {
   return setElementFont(fontName);
 };
 
+/**
+ * What answers at the URL of a font that wouldn't load from it: FontFace
+ * says only "NetworkError", both when its server can't be reached and when
+ * it answers with an error (a 404). Not worth reporting if it can't be
+ * reached for want of a network: a CDN that the user's network blocks or
+ * can't get to (MMM-V2-3PR).
+ */
+const checkFontUrl = async (url: string) => {
+  try {
+    const response = await withTimeout(5000, (signal) =>
+      fetchRaw(url, { method: 'HEAD', signal }),
+    );
+    return { report: true, status: response.status, statusError: null };
+  } catch (error) {
+    return {
+      report: await shouldReportCaughtError(error, true),
+      status: null,
+      statusError: error instanceof Error ? error.message : String(error),
+    };
+  }
+};
+
 const setFallbackFont = async (
   fontName: FontName,
   url: string,
@@ -457,9 +479,13 @@ const setFallbackFont = async (
   } catch (e) {
     // Offline, the CDN can't be reached either: nothing to report, the font
     // is downloaded and cached once back online (as in getLocalFontPath()).
-    if (useCurrentStateStore().online) {
+    if (!useCurrentStateStore().online) return false;
+    const { report, status, statusError } = await checkFontUrl(url);
+    if (report) {
       errorCatcher(e, {
-        contexts: { fn: { fontName, name: 'setFallbackFont', url } },
+        contexts: {
+          fn: { fontName, name: 'setFallbackFont', status, statusError, url },
+        },
       });
     }
     return false;

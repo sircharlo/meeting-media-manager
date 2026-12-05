@@ -1031,6 +1031,7 @@ export interface ZoomSequenceResult {
 // the whole sequence as failed.
 const NOT_LEARNED_ERRORS = new Set([
   'mic-titles-not-captured',
+  'share-toolbar-mic-titles-not-captured',
   'video-titles-not-captured',
 ]);
 
@@ -1300,6 +1301,26 @@ export const isAroundMeetingTime = (now = new Date()) => {
 let mediaShareStartedByM3 = false;
 let mediaShareStarting: null | Promise<boolean> = null;
 
+// Whether M³ has said that the Zoom meeting closed during its share.
+let meetingLossNotified = false;
+
+/**
+ * Says that the Zoom meeting closed while M³'s share showed media (Zoom
+ * closed, its connection dropped, or the meeting was ended), as M³ finds it
+ * gone when switching the host microphone or stopping the share for the
+ * media (MMM-V2-3PS). Once per share.
+ */
+const notifyZoomMeetingLost = () => {
+  if (meetingLossNotified) return;
+  meetingLossNotified = true;
+  log('Zoom meeting closed while M³ was sharing media', 'zoom', 'warn');
+  notifyFailure(
+    'zoom-meeting-lost',
+    'zoom-meeting-lost',
+    'zoom-meeting-lost-caption',
+  );
+};
+
 // --- Host microphone during media -------------------------------------------
 //
 // While M³'s share carries a video's or an audio file's sound to Zoom, the
@@ -1315,6 +1336,11 @@ let mediaShareStarting: null | Promise<boolean> = null;
 
 // Whether M³ muted the host microphone for media, and so unmutes it after.
 let hostMicMutedForMedia = false;
+// Whether unmuting it after media failed while M³'s share was on: Zoom now
+// and then ignores even a second press of the share toolbar's microphone
+// button (MMM-V2-3PT), so it's tried once more as the share ends (see
+// retryHostMicUnmute).
+let hostMicUnmuteRetryWanted = false;
 // Whether the media wants the host microphone muted, as last asked: the
 // microphone is muted or unmuted only as that changes.
 let hostMicMuteWanted = false;
@@ -1417,11 +1443,20 @@ const reportHostMicFailure = async (
   }
 };
 
+// Failures to mute the host microphone for media that leave nothing to say:
+// the host isn't joined to computer audio (the microphone then sends Zoom
+// nothing), the user stopped it, or its names aren't learned (see
+// muteHostMicForMedia).
+const QUIET_MUTE_FAILURES = new Set([
+  'audio-not-joined',
+  CANCELLED.error,
+  ...NOT_LEARNED_ERRORS,
+]);
+
 /**
  * Mutes the host microphone for media with sound (see above), unless the
- * Zoom automations are paused. Says so if that failed, unless the host isn't
- * joined to computer audio (the microphone then sends Zoom nothing) or the
- * user stopped it, and tells Sentry too.
+ * Zoom automations are paused or its names were never learned. Says so if
+ * that failed (see QUIET_MUTE_FAILURES), and tells Sentry too.
  */
 const muteHostMicForMedia = async () => {
   if (
@@ -1431,16 +1466,32 @@ const muteHostMicForMedia = async () => {
   ) {
     return;
   }
-  const result = await setHostMicForMedia(false);
-  hostMicMutedForMedia = result.ok && !!result.changed;
-  if (
-    !result.ok &&
-    result.error !== 'audio-not-joined' &&
-    result.error !== CANCELLED.error
-  ) {
-    notifyWarning('zoom-host', 'zoom-host-mic-mute-failed');
-    void reportHostMicFailure(false, result, getZoomTitlesFromSettings());
+  // Without the names the setup assistant learns, M³ can't tell the
+  // microphone's states apart, nor find it on the share toolbar
+  // (MMM-V2-3PQ): it's left as it is, as the meeting sequences leave it.
+  // The setup assistant and the Zoom popup say that Zoom needs setting up.
+  const titles = getZoomTitlesFromSettings();
+  if (!titles.micOnTitle || !titles.micOffTitle) {
+    log(
+      'Zoom host microphone: not muted for media, its names are not learned',
+      'zoom',
+      'info',
+    );
+    return;
   }
+  const result = await setHostMicForMedia(false);
+  // Still muted after media that M³ couldn't unmute it after: M³'s to
+  // unmute, after this media.
+  hostMicMutedForMedia =
+    result.ok && (!!result.changed || hostMicUnmuteRetryWanted);
+  if (result.ok) hostMicUnmuteRetryWanted = false;
+  if (result.ok || QUIET_MUTE_FAILURES.has(result.error ?? '')) return;
+  if (result.error === 'meeting-not-found') {
+    notifyZoomMeetingLost();
+    return;
+  }
+  notifyWarning('zoom-host', 'zoom-host-mic-mute-failed');
+  void reportHostMicFailure(false, result, titles);
 };
 
 /** Unmutes the host microphone M³ muted for media, once that's finished. */
@@ -1448,13 +1499,17 @@ const unmuteHostMicAfterMedia = async () => {
   if (!hostMicMutedForMedia) return;
   hostMicMutedForMedia = false;
   const result = await setHostMicForMedia(true);
-  // The hall can't be heard in Zoom until someone unmutes it.
-  if (!result.ok) {
-    notifyFailure('zoom-host', 'zoom-host-mic-unmute-failed');
-    if (result.error !== CANCELLED.error) {
-      void reportHostMicFailure(true, result, getZoomTitlesFromSettings());
-    }
+  if (result.ok) return;
+  // Nothing left to unmute: Zoom's own settings say how the host rejoins.
+  if (result.error === 'meeting-not-found') {
+    notifyZoomMeetingLost();
+    return;
   }
+  // The hall can't be heard in Zoom until someone unmutes it.
+  notifyFailure('zoom-host', 'zoom-host-mic-unmute-failed');
+  if (result.error === CANCELLED.error) return;
+  void reportHostMicFailure(true, result, getZoomTitlesFromSettings());
+  if (mediaShareStartedByM3) hostMicUnmuteRetryWanted = true;
 };
 
 /**
@@ -1474,6 +1529,31 @@ const setHostMicMutedForMedia = (muted: boolean) => {
       errorCatcher(error, {
         contexts: { fn: { name: 'setHostMicMutedForMedia' } },
       });
+    });
+  return hostMicChanges;
+};
+
+/**
+ * Tries once more to unmute the host microphone that M³ couldn't unmute
+ * after media while its share was on (see hostMicUnmuteRetryWanted), as
+ * that share ends: from the meeting window, which Zoom shows again. Not
+ * while media wants it muted again: muting for that media takes it over.
+ */
+const retryHostMicUnmute = () => {
+  hostMicChanges = hostMicChanges
+    .then(async () => {
+      if (!hostMicUnmuteRetryWanted || hostMicMuteWanted) return;
+      hostMicUnmuteRetryWanted = false;
+      log(
+        'Zoom host microphone: unmuting again as the share ends',
+        'zoom',
+        'info',
+      );
+      hostMicMutedForMedia = true;
+      await unmuteHostMicAfterMedia();
+    })
+    .catch((error: unknown) => {
+      errorCatcher(error, { contexts: { fn: { name: 'retryHostMicUnmute' } } });
     });
   return hostMicChanges;
 };
@@ -1719,6 +1799,7 @@ const startAutomatedMediaShare = async () => {
     () => startSharingMediaInZoom(),
   );
   if (mediaShareStartedByM3) {
+    meetingLossNotified = false;
     // Not waited for: the media plays meanwhile. The microphone is muted
     // now if the media's first seconds played while the share started.
     void syncHostMicWithMedia();
@@ -1743,19 +1824,19 @@ const stopAutomatedMediaShare = async () => {
   if (mediaShareStarting !== null) await mediaShareStarting;
   if (!mediaShareStartedByM3) return true;
   const meeting = await getZoomMeetingState();
+  if (meeting && !meeting.found) notifyZoomMeetingLost();
   // Already stopped in Zoom, or the meeting was left.
-  if (meeting && !meeting.sharing) {
-    mediaShareOver();
-    await setHostMicMutedForMedia(false);
-    return true;
-  }
-  const stopped = await withZoomRun('zoom-run-media-sharing-stop', () =>
-    stopSharingMediaInZoom(),
-  );
+  const stopped =
+    (!!meeting && !meeting.sharing) ||
+    (await withZoomRun('zoom-run-media-sharing-stop', () =>
+      stopSharingMediaInZoom(),
+    ));
   if (stopped) mediaShareOver();
   // The media is finished whether or not the share stopped. Most often, the
-  // media stopping unmuted it already (see followZoomHostMicWithMedia).
+  // media stopping unmuted it already (see followZoomHostMicWithMedia),
+  // unless Zoom ignored that (see retryHostMicUnmute).
   await setHostMicMutedForMedia(false);
+  await retryHostMicUnmute();
   return stopped;
 };
 

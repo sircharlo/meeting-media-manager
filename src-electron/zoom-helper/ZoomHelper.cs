@@ -1686,15 +1686,19 @@ namespace M3.ZoomHelper
         /// <summary>Puts a two-state toolbar button (the microphone or the camera)
         /// in the state named `on ? onTitle : offTitle`, telling its states
         /// apart by the names captured in M³'s settings. `what` ("mic",
-        /// "video") starts the error names.</summary>
-        static Dictionary<string, object> SetButtonState(Func<El> find, string what, bool on, string onTitle, string offTitle)
+        /// "video") starts the error names. With `repressPosted`, a press that
+        /// Zoom ignored is made again with a click sent to the button's
+        /// window (see below).</summary>
+        static Dictionary<string, object> SetButtonState(Func<El> find, string what, bool on, string onTitle, string offTitle, bool repressPosted = false)
         {
+            onTitle = FirstSegment(onTitle);
+            offTitle = FirstSegment(offTitle);
+            // Checked first: the share toolbar's button is only found by these
+            // names, so without them "not found" would hide why (MMM-V2-3PQ).
+            if (onTitle.Length == 0 || offTitle.Length == 0) throw new ZoomActionError(what + "-titles-not-captured");
             var button = find();
             if (button == null) throw new ZoomActionError(what + "-button-not-found");
             var current = FirstSegment(button.Name);
-            onTitle = FirstSegment(onTitle);
-            offTitle = FirstSegment(offTitle);
-            if (onTitle.Length == 0 || offTitle.Length == 0) throw new ZoomActionError(what + "-titles-not-captured");
             if (current != onTitle && current != offTitle) throw new ZoomActionError(what + "-title-unrecognized:" + current);
             if ((current == onTitle) == on) return Changed(false);
             var wanted = on ? onTitle : offTitle;
@@ -1708,9 +1712,16 @@ namespace M3.ZoomHelper
             // Zoom now and then ignores a press of these buttons (MMM-V2-3MR:
             // unmuting, in Italian and Portuguese). Press once more, but only
             // if the button still reads as before, or a slow first press
-            // would be undone.
+            // would be undone. On the share toolbar, where Zoom ignored that
+            // second Invoke too (MMM-V2-3PT), with a click sent to its window
+            // instead: that toolbar takes those as well, shown or hidden by
+            // Zoom (verified live, Zoom 7.2.5), and Zoom's meeting window
+            // doesn't.
             var unchanged = find();
-            if (unchanged != null && FirstSegment(unchanged.Name) == current) Press(unchanged);
+            if (unchanged != null && FirstSegment(unchanged.Name) == current)
+            {
+                if (!repressPosted || !TryPostClick(unchanged)) Press(unchanged);
+            }
             if (!WaitUntil(reachedWanted, WaitTimeoutMs - RepressAfterMs)) throw new ZoomActionError(what + "-not-changed");
             return Changed(true);
         }
@@ -1730,7 +1741,7 @@ namespace M3.ZoomHelper
         public static Dictionary<string, object> SetMic(bool on, string onTitle, string offTitle)
         {
             if (FindMeetingWindow() == null && IsSharing())
-                return SetButtonState(() => ShareToolbarMicButton(onTitle, offTitle), "share-toolbar-mic", on, onTitle, offTitle);
+                return SetButtonState(() => ShareToolbarMicButton(onTitle, offTitle), "share-toolbar-mic", on, onTitle, offTitle, true);
             var window = RequireMeetingWindow();
             if (!AudioJoined(window)) throw new ZoomActionError("audio-not-joined");
             return SetButtonState(() => MicButton(window), "mic", on, onTitle, offTitle);

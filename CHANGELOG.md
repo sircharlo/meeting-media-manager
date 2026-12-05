@@ -4,6 +4,21 @@
 
 For translations of the most important changes, see the [`./release-notes/`](./release-notes/) directory.
 
+## UPCOMING VERSION
+
+### 🛠️ Improvements and Tweaks
+
+- 🛠️ **Zoom Meeting Manager**: If the Zoom meeting closes while M³ is sharing media in it (Zoom closed, its connection dropped, or the meeting was ended), M³ now says so, so that it can be rejoined in Zoom. It used to say instead that it couldn't unmute the host microphone after the media, with no meeting left to unmute it in.
+
+### 🐞 Bug Fixes
+
+- 🐞 **Zoom Meeting Manager**: After a video or audio file shared in Zoom, the host microphone could stay muted, and M³ said it couldn't unmute it: Zoom now and then ignores the press of its share toolbar's microphone button, even when M³ presses it a second time. M³ now makes that second press another way, which the share toolbar also takes, whether Zoom shows or hides it. And if the microphone is still muted when the share ends, M³ unmutes it once more from Zoom's meeting window.
+- 🐞 **Zoom Meeting Manager**: For a profile where the setup assistant hasn't learned Zoom's microphone buttons yet, M³ no longer tries to mute the host microphone for each video, only to warn that it couldn't. It leaves the microphone as it is, as the meeting settings already do, until the setup assistant is done.
+
+### 🔧 Chores
+
+- 🔧 **Error Reporting**: A language's font that the computer can't download, on a network that blocks its server for example, is no longer reported as an error. One the server answers with an error for, such as a missing file, still is, with what the server answered. A failure to switch the Zoom host microphone for media is no longer reported when the meeting has closed or Zoom's microphone buttons aren't learned yet, and M³'s Zoom helper now says when it's missing those buttons' names, instead of that it couldn't find the share toolbar's microphone button.
+
 ## v26.12.2
 
 ### 🛠️ Improvements and Tweaks
