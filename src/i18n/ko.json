@@ -1464,6 +1464,8 @@
   "zoom-layout-screen-missing": "Zoom용으로 선택한 화면을 사용할 수 없으므로 당분간 Zoom이 M³의 화면을 함께 사용합니다.",
   "zoom-layout-turn-off": "끄기",
   "zoom-layout-turned-off": "창 배치를 껐습니다. 설정의 Zoom 회의 관리자에서 다시 켤 수 있습니다.",
+  "zoom-meeting-lost": "M³가 미디어를 공유하는 동안 Zoom 회의가 종료되었습니다",
+  "zoom-meeting-lost-caption": "의도하지 않게 종료된 경우, Zoom 참가자가 다시 홀의 소리를 들을 수 있도록 Zoom에서 회의에 다시 참가해 주십시오.",
   "zoom-meeting-manager-meeting-id-missing": "여기서 회의를 시작하려면 설정에서 Zoom 회의 ID를 설정하십시오.",
   "zoom-meeting-settings": "회의 설정",
   "zoom-meeting-window-found": "Zoom 회의 창 감지됨",
