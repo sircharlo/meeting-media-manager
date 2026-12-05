@@ -16,10 +16,13 @@ name: Store Release
 #   publishing" (Manager role). Its four secrets are MSSTORE_TENANT_ID,
 #   MSSTORE_CLIENT_ID, MSSTORE_CLIENT_SECRET (the application's key, which
 #   expires: Partner Center → Account settings → User management →
-#   Microsoft Entra applications) and MSSTORE_SELLER_ID. The CLI only
-#   updates an app that's live in the Store: until then, or without the
-#   secrets, or if the submission fails, this opens an issue with a link to
-#   the MSIX and the steps to upload it by hand.
+#   Microsoft Entra applications) and MSSTORE_SELLER_ID. The package is
+#   checked to be the release's own (by its version: beta releases upload an
+#   artifact of the same name), and every older package leaves the
+#   submission (the CLI alone only replaces one). The CLI only updates an
+#   app that's live in the Store: until then, or without the secrets, or if
+#   the submission fails, this opens an issue with a link to the MSIX, the
+#   draft submission if there is one, and the steps to upload it by hand.
 #
 # A release published by a workflow's GITHUB_TOKEN starts no workflow, so
 # betas (published by beta-release.yml) never get here; the prerelease check
@@ -137,29 +140,52 @@ jobs:
     permissions:
       actions: read
       issues: write
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       # The Store ID of M³'s app in Partner Center (see quasar.config.ts).
       MSSTORE_PRODUCT_ID: 9PDC5BZ593BM
       REPOSITORY: ${{ github.repository }}
     steps:
-      # The release's MSIX: the newest "M³ for the Microsoft Store" artifact
-      # made after the release's commit.
+      # The release's MSIX comes from a "M³ for the Microsoft Store" artifact
+      # made after the release's commit by a manual release run: beta releases
+      # upload an artifact of the same name, and a later release's run may
+      # have made one too. These are the candidates, newest first; the
+      # download step takes the one whose package has the release's version.
       - name: Find the release's MSIX
         id: msix
         shell: bash
         run: |
           since=$(gh api "repos/$REPOSITORY/releases/tags/$TAG" --jq .created_at)
-          found=$(gh api "repos/$REPOSITORY/actions/artifacts?name=M%C2%B3%20for%20the%20Microsoft%20Store&per_page=20" \
-            --jq "[.artifacts[] | select(.created_at > \"$since\" and (.expired | not))] | sort_by(.created_at) | last | select(.) | \"\(.workflow_run.id) \(.id)\"")
-          if [ -z "$found" ]; then
-            echo "::warning::No \"M³ for the Microsoft Store\" artifact newer than the release's commit ($since)."
+          artifacts=$(gh api "repos/$REPOSITORY/actions/artifacts?name=M%C2%B3%20for%20the%20Microsoft%20Store&per_page=50" \
+            --jq "[.artifacts[] | select(.created_at > \"$since\" and (.expired | not))] | sort_by(.created_at) | reverse | .[] | \"\(.workflow_run.id) \(.id)\"")
+          candidates=()
+          skipped=()
+          while read -r run_id artifact_id; do
+            [ -n "$run_id" ] || continue
+            workflow=$(gh api "repos/$REPOSITORY/actions/runs/$run_id" --jq .path)
+            if [ "$workflow" = ".github/workflows/manual-release.yml" ]; then
+              candidates+=("$run_id $artifact_id")
+            else
+              skipped+=("$artifact_id (${workflow##*/})")
+            fi
+          done <<< "$artifacts"
+          if [ ${#skipped[@]} -gt 0 ]; then
+            echo "Not from a manual release, so left out: ${skipped[*]}"
+          fi
+          if [ ${#candidates[@]} -eq 0 ]; then
+            echo "::warning::No \"M³ for the Microsoft Store\" artifact from a manual release run newer than the release's commit ($since)."
             exit 0
           fi
-          read -r run_id artifact_id <<< "$found"
-          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
-          echo "url=https://github.com/$REPOSITORY/actions/runs/$run_id/artifacts/$artifact_id" >> "$GITHUB_OUTPUT"
+          echo "Candidates (run, artifact), newest first: ${candidates[*]}"
+          printf '%s\n' "${candidates[@]}" > "$RUNNER_TEMP/msix-candidates.txt"
+          urls=()
+          for candidate in "${candidates[@]}"; do
+            read -r run_id artifact_id <<< "$candidate"
+            urls+=("https://github.com/$REPOSITORY/actions/runs/$run_id/artifacts/$artifact_id")
+          done
+          echo "found=true" >> "$GITHUB_OUTPUT"
+          echo "urls=${urls[*]}" >> "$GITHUB_OUTPUT"
       - name: Check for the Partner Center credentials
         id: credentials
         shell: bash
@@ -220,34 +246,64 @@ jobs:
             "Published submission $($app.lastPublishedApplicationSubmission.id), none pending."
             "ready=true" >> $env:GITHUB_OUTPUT
           }
-      # electron-builder's appx target writes an .appx; the CLI takes the
-      # same package as an .msix.
+      # The first candidate whose package (AppxManifest.xml's Identity) has
+      # the release's version. electron-builder's appx target writes an
+      # .appx; the CLI takes the same package as an .msix, so it's renamed,
+      # keeping its versioned name (Partner Center lists packages by file
+      # name).
       - name: Download the MSIX
         id: download
-        if: steps.state.outputs.ready == 'true' && steps.msix.outputs.run_id != ''
+        if: steps.state.outputs.ready == 'true' && steps.msix.outputs.found == 'true'
         continue-on-error: true
-        shell: bash
-        env:
-          RUN_ID: ${{ steps.msix.outputs.run_id }}
+        shell: pwsh
         run: |
-          gh run download "$RUN_ID" --repo "$REPOSITORY" --name "M³ for the Microsoft Store" --dir msix
-          packages=(msix/*.appx)
-          if [ ${#packages[@]} -ne 1 ] || [ ! -f "${packages[0]}" ]; then
-            echo "::error::Expected one .appx in the artifact, found: $(ls msix)"
-            exit 1
-          fi
-          mv "${packages[0]}" msix/package.msix
-          echo "path=$(cygpath -w "$PWD/msix/package.msix")" >> "$GITHUB_OUTPUT"
+          $expected = "$($env:TAG -replace '^v', '').0"
+          $found = @()
+          foreach ($line in Get-Content -LiteralPath "$env:RUNNER_TEMP/msix-candidates.txt") {
+            $runId, $artifactId = $line -split ' '
+            $dir = Join-Path $PWD "msix/$artifactId"
+            gh run download $runId --repo $env:REPOSITORY --name 'M³ for the Microsoft Store' --dir $dir
+            if ($LASTEXITCODE -ne 0) { $found += "artifact $artifactId (run $runId): not downloaded"; continue }
+            $packages = @(Get-ChildItem -LiteralPath $dir -Filter *.appx)
+            if ($packages.Count -ne 1) {
+              $found += "artifact $artifactId (run $runId): $((Get-ChildItem -LiteralPath $dir -Name) -join ', ')"
+              continue
+            }
+            $zip = [System.IO.Compression.ZipFile]::OpenRead($packages[0].FullName)
+            try {
+              $reader = [System.IO.StreamReader]::new($zip.GetEntry('AppxManifest.xml').Open())
+              $version = ([xml]$reader.ReadToEnd()).Package.Identity.Version
+              $reader.Dispose()
+            } finally {
+              $zip.Dispose()
+            }
+            if ($version -ne $expected) {
+              $found += "artifact $artifactId (run $runId): $($packages[0].Name), version $version"
+              Remove-Item -Recurse -Force -LiteralPath $dir
+              continue
+            }
+            $msix = [System.IO.Path]::ChangeExtension($packages[0].FullName, '.msix')
+            Move-Item -LiteralPath $packages[0].FullName -Destination $msix
+            "Package $($packages[0].Name), version $version, from artifact $artifactId (run $runId)"
+            "path=$msix" >> $env:GITHUB_OUTPUT
+            "url=https://github.com/$($env:REPOSITORY)/actions/runs/$runId/artifacts/$artifactId" >> $env:GITHUB_OUTPUT
+            exit 0
+          }
+          $reason = "no candidate artifact holds a package of version $expected ($($found -join '; '))"
+          "::error::$reason"
+          "reason=$reason" >> $env:GITHUB_OUTPUT
+          exit 1
       - name: Set up the Microsoft Store CLI
         if: steps.download.outcome == 'success'
         uses: microsoft/microsoft-store-apppublisher@cc9910a8d59f2eb55cbb83df0a3800cf3b5300e0 # v1.4
         with:
           version: v0.4.4
-      # It uploads the package to a new submission made from the published
-      # one (same listing) and submits it; the Store publishes it once it
-      # passes certification.
-      - name: Submit the MSIX
-        id: submit
+      # It uploads the package to a new draft submission made from the
+      # published one (same listing), without committing it: the CLI only
+      # replaces the first older package with the same extension (.msix), so
+      # the next step removes the others.
+      - name: Upload the MSIX to a new submission
+        id: upload
         if: steps.download.outcome == 'success'
         continue-on-error: true
         shell: pwsh
@@ -265,23 +321,96 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           msstore settings --enableTelemetry false
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          msstore publish $env:MSIX_PATH --appId $env:MSSTORE_PRODUCT_ID
+          msstore publish $env:MSIX_PATH --appId $env:MSSTORE_PRODUCT_ID --noCommit
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          "Submitted $($env:TAG) to the Microsoft Store: it's published once it passes certification (Partner Center shows its progress)." >> $env:GITHUB_STEP_SUMMARY
+      # Every package the draft still holds from before ("Uploaded") is marked
+      # for deletion, so the submission only has the new one. The draft is
+      # edited as JSON nodes, leaving everything else as Partner Center gave
+      # it. Then the draft is committed, and its status read until Partner
+      # Center has checked it; the Store publishes it once it passes
+      # certification.
+      - name: Remove the older packages and submit
+        id: submit
+        if: steps.upload.outcome == 'success'
+        continue-on-error: true
+        shell: pwsh
+        env:
+          MSSTORE_CLIENT_ID: ${{ secrets.MSSTORE_CLIENT_ID }}
+          MSSTORE_CLIENT_SECRET: ${{ secrets.MSSTORE_CLIENT_SECRET }}
+          MSSTORE_TENANT_ID: ${{ secrets.MSSTORE_TENANT_ID }}
+        run: |
+          $api = "https://manage.devcenter.microsoft.com/v1.0/my/applications/$($env:MSSTORE_PRODUCT_ID)"
+          $token = (Invoke-RestMethod -Method Post -Uri "https://login.microsoftonline.com/$($env:MSSTORE_TENANT_ID)/oauth2/token" -Body @{
+            client_id     = $env:MSSTORE_CLIENT_ID
+            client_secret = $env:MSSTORE_CLIENT_SECRET
+            grant_type    = 'client_credentials'
+            resource      = 'https://manage.devcenter.microsoft.com'
+          }).access_token
+          $headers = @{ Authorization = "Bearer $token" }
+          $id = (Invoke-RestMethod -Uri $api -Headers $headers).pendingApplicationSubmission.id
+          if (-not $id) {
+            "::error::Partner Center shows no draft submission after the upload."
+            exit 1
+          }
+          "draft_url=https://partner.microsoft.com/dashboard/products/$($env:MSSTORE_PRODUCT_ID)/submissions/$id" >> $env:GITHUB_OUTPUT
+          # Read as UTF-8 bytes (JSON's encoding), whatever charset the
+          # response names, so the listings' text goes back unchanged.
+          $response = Invoke-WebRequest -Uri "$api/submissions/$id" -Headers $headers
+          $submission = [System.Text.Json.Nodes.JsonNode]::Parse([System.Text.Encoding]::UTF8.GetString($response.RawContentStream.ToArray()))
+          $older = @()
+          foreach ($package in $submission['applicationPackages'].AsArray()) {
+            "Draft $id package: $($package['fileName']), version $($package['version']), $($package['fileStatus'])"
+            if ([string]$package['fileStatus'] -eq 'Uploaded') {
+              $package['fileStatus'] = 'PendingDelete'
+              $older += "$($package['fileName']) ($($package['version']))"
+            }
+          }
+          if ($older.Count -gt 0) {
+            "Removing the older packages: $($older -join ', ')"
+            Invoke-RestMethod -Method Put -Uri "$api/submissions/$id" -Headers $headers -ContentType 'application/json; charset=utf-8' -Body $submission.ToJsonString() | Out-Null
+          }
+          $status = Invoke-RestMethod -Method Post -Uri "$api/submissions/$id/commit" -Headers $headers
+          $deadline = (Get-Date).AddMinutes(20)
+          while ($status.status -in 'PendingCommit', 'CommitStarted' -and (Get-Date) -lt $deadline) {
+            "Draft $id is $($status.status)"
+            Start-Sleep -Seconds 30
+            $status = Invoke-RestMethod -Uri "$api/submissions/$id/status" -Headers $headers
+          }
+          foreach ($warning in $status.statusDetails.warnings) { "::warning::$($warning.code): $($warning.details)" }
+          foreach ($problem in $status.statusDetails.errors) { "::error::$($problem.code): $($problem.details)" }
+          if ($status.status -in 'PendingCommit', 'CommitStarted', 'Canceled' -or $status.status -like '*Failed') {
+            "::error::Submission $id is $($status.status): Partner Center shows why on the draft."
+            exit 1
+          }
+          "Submitted $($env:TAG) to the Microsoft Store (submission $id, $($status.status)): it's published once it passes certification (Partner Center shows its progress)." >> $env:GITHUB_STEP_SUMMARY
       # Whatever failed before it (but not when the run is cancelled).
       - name: Open an issue to upload the MSIX by hand
         if: ${{ !cancelled() && steps.submit.outcome != 'success' }}
         shell: bash
         env:
-          ARTIFACT_URL: ${{ steps.msix.outputs.url }}
-          REASON: ${{ steps.credentials.outputs.reason || steps.state.outputs.reason || (steps.msix.outputs.run_id == '' && 'the release''s MSIX artifact wasn''t found') || (steps.download.outcome == 'failure' && 'the MSIX couldn''t be downloaded') || 'the submission failed' }}
+          ARTIFACT_URL: ${{ steps.download.outputs.url }}
+          CANDIDATE_URLS: ${{ steps.msix.outputs.urls }}
+          DRAFT_URL: ${{ steps.submit.outputs.draft_url }}
+          REASON: ${{ steps.credentials.outputs.reason || steps.state.outputs.reason || (steps.msix.outputs.found != 'true' && 'the release''s MSIX artifact wasn''t found') || steps.download.outputs.reason || (steps.download.outcome == 'failure' && 'the MSIX couldn''t be downloaded') || (steps.upload.outcome == 'failure' && 'the MSIX couldn''t be uploaded') || 'the submission failed' }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           echo "::warning::Not submitted to the Microsoft Store automatically: $REASON."
           version="${TAG#v}"
-          artifact="$ARTIFACT_URL"
-          if [ -z "$artifact" ]; then
+          # The package checked by the download step, else the candidates (a
+          # later release's run may have made one too).
+          read -r -a candidates <<< "$CANDIDATE_URLS"
+          if [ -n "$ARTIFACT_URL" ]; then
+            artifact="$ARTIFACT_URL"
+          elif [ ${#candidates[@]} -eq 1 ]; then
+            artifact="${candidates[0]}"
+          elif [ ${#candidates[@]} -gt 1 ]; then
+            artifact="the one of these whose \`.appx\` is version $version: ${candidates[*]}"
+          else
             artifact="(not found: see the manual release run that built the release)"
+          fi
+          draft=""
+          if [ -n "$DRAFT_URL" ]; then
+            draft=" Partner Center shows why on [the draft submission]($DRAFT_URL) (for example, updated terms of the Microsoft Application Developer Agreement to accept): fix it there and select **Submit for certification**, or delete the draft and follow these steps."
           fi
           title="Upload $version to the Microsoft Store"
           if [ -n "$(gh issue list --repo "$REPOSITORY" --state open --search "\"$title\" in:title" --json number --jq '.[].number')" ]; then
@@ -289,11 +418,11 @@ jobs:
             exit 0
           fi
           body=$(cat <<EOF
-          This release wasn't submitted to the Microsoft Store automatically: $REASON ([run]($RUN_URL)). Its MSIX goes to Partner Center by hand this time.
+          This release wasn't submitted to the Microsoft Store automatically: $REASON ([run]($RUN_URL)). Its MSIX goes to Partner Center by hand this time.$draft
 
           1. Download the MSIX: $artifact (a zip with the \`.appx\` inside; unzip it).
           2. In [Partner Center](https://partner.microsoft.com/dashboard/apps-and-games/overview), open **Meeting Media Manager** and select **Start update** (or **Update** on the current submission).
-          3. In **Packages**, remove the previous package and upload the new one.
+          3. In **Packages**, remove every previous package (there can be more than one, \`.appx\` or \`.msix\`) and upload the new one.
           4. Optionally, in each **Store listing**, fill in **What's new in this version** from the [release notes](https://github.com/$REPOSITORY/releases/tag/$TAG).
           5. Select **Submit to the Store**, then close this issue.
 
