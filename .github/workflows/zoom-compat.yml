@@ -36,11 +36,17 @@ on:
         description: Leave empty (a second attempt sets it)
         type: string
         default: ''
+  # The check itself, and the M³ code its tests drive.
   pull_request:
     paths:
       - .github/workflows/zoom-compat.yml
       - scripts/zoom-ci/**
       - scripts/zoom-live/**
+      - src-electron/main/zoom-helper-process.ts
+      - src-electron/zoom-helper/**
+      - src/constants/zoom.ts
+      - src/helpers/zoom*.ts
+      - src/stores/zoom-state.ts
       - test/zoom-live/**
 
 # A new push to a pull request replaces its run; other runs never cancel each

@@ -143,8 +143,9 @@ yet (it asks Zoom for its latest version once a day):
 
 If Zoom's web client turns the test participant away on both runners, the
 run fails without an issue: everything else passed, and the next day's run
-tries again. A pull request that changes the check or these tests runs it
-too, but never opens issues.
+tries again. A pull request that changes the check, these tests or M³'s
+Zoom code (the helper, `src/helpers/zoom*.ts` and the like) runs it too, but
+never opens issues.
 
 To check a version now, run the workflow from the Actions tab: leave
 "Zoom version" empty for the latest, and tick "force" to test a version
