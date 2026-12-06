@@ -3737,12 +3737,31 @@ namespace M3.ZoomHelper
             if (toolbar == IntPtr.Zero) return Changed(false);
             var stop = StopShareButton(toolbar, true);
             if (stop == null) throw new ZoomActionError("stop-share-button-not-found");
-            // It turns Invoke down, but takes a click sent to it; a real
-            // click if sharing goes on all the same.
+            // It turns Invoke down, but takes a click sent to it. If sharing
+            // goes on all the same: once more, then a real click, each where
+            // the button is by then. Zoom now and then folds its toolbar up
+            // into the "You are screen sharing" bar, which moves the button,
+            // and a click where it was misses it (Zoom 7.2.5). Nothing is
+            // pressed once sharing has stopped.
             Press(stop);
-            if (!WaitUntil(() => !IsSharing(), 2500) && IsSharing()) Click(stop);
+            if (WaitUntil(() => !IsSharing(), 2500)) return Changed(true);
+            var again = StopShareButtonNow();
+            if (again != null) Press(again);
+            if (!WaitUntil(() => !IsSharing(), 2500))
+            {
+                var last = StopShareButtonNow();
+                if (last != null) Click(last);
+            }
             if (!WaitUntil(() => !IsSharing(), WaitTimeoutMs)) throw new ZoomActionError("share-not-stopped");
             return Changed(true);
+        }
+
+        /// <summary>The "Stop share" button where it is now; null once sharing
+        /// has stopped, or if the toolbar can't be read.</summary>
+        static El StopShareButtonNow()
+        {
+            var toolbar = ShareToolbarWindow(true);
+            return toolbar == IntPtr.Zero ? null : StopShareButton(toolbar, false);
         }
 
         static List<El> ShareToolbarButtons()
