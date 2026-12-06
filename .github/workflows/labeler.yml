@@ -1,9 +1,14 @@
 name: Pull Request Labeler
 
-on: pull_request_target
+# pull_request, not pull_request_target: since December 2, 2026, GitHub blocks
+# pull_request_target in public repositories unless an Actions policy allows
+# it, and labelling needs none of its extra trust. Under pull_request, a pull
+# request from a fork only gets a read-only token, so those are skipped.
+on: pull_request
 
 jobs:
   triage:
+    if: github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       contents: read
       pull-requests: write
