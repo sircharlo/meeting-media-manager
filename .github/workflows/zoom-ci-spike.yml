@@ -1,0 +1,104 @@
+name: Zoom CI spike
+
+# Throwaway spike: can a GitHub-hosted Windows runner run the live Zoom tests
+# (test/zoom-live)? Phase 1 needs no secrets: desktop session, screen size,
+# virtual sound card and camera, the latest Zoom, and M³'s Zoom helper.
+
+on:
+  push:
+    branches:
+      - spike/zoom-ci
+  workflow_dispatch:
+
+concurrency:
+  group: zoom-ci-spike
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Probe the runner as it starts
+        shell: powershell
+        run: ./scripts/zoom-ci/probe.ps1 -Label 01-start
+
+      - name: Set the screen to 1920x1080
+        shell: powershell
+        run: |
+          try {
+            Set-DisplayResolution -Width 1920 -Height 1080 -Force
+          } catch {
+            Write-Warning "Set-DisplayResolution: $_"
+          }
+          Add-Type -AssemblyName System.Windows.Forms
+          [System.Windows.Forms.Screen]::AllScreens | ForEach-Object { "$($_.DeviceName) $($_.Bounds)" }
+
+      - name: Add a virtual sound card (VB-CABLE)
+        uses: LABSN/sound-ci-helpers@8d23f568d34e481a2ce2bc94445795476d29b53a
+
+      - name: Add a virtual camera (UnityCapture's DirectShow filter)
+        shell: powershell
+        run: |
+          # Shows a test pattern when nothing feeds it, so Zoom sees a live camera.
+          $dir = Join-Path $env:RUNNER_TEMP 'unitycapture'
+          New-Item -ItemType Directory -Force $dir | Out-Null
+          $dll = Join-Path $dir 'UnityCaptureFilter64.dll'
+          Invoke-WebRequest 'https://raw.githubusercontent.com/schellingb/UnityCapture/3ed54c325e0ad71afcf4f246c07e5e17b3d7f2d2/Install/UnityCaptureFilter64.dll' -OutFile $dll
+          $hash = (Get-FileHash $dll -Algorithm SHA256).Hash
+          if ($hash -ne '72812F5363D8ECB45632253F8C8C888844B1B62E27616F3C8CC21064CCDE25E5') {
+            throw "Unexpected UnityCaptureFilter64.dll hash $hash"
+          }
+          $register = Start-Process regsvr32 -ArgumentList '/s', "`"$dll`"" -Wait -PassThru
+          "regsvr32 exit code: $($register.ExitCode)"
+
+      - name: Install the latest Zoom
+        shell: powershell
+        run: |
+          $info = Invoke-RestMethod 'https://zoom.us/rest/download?os=win'
+          $version = $info.result.downloadVO.zoomX64.version
+          if ($version -notmatch '^\d+(\.\d+){3}$') { throw "Unexpected Zoom version '$version'" }
+          "Latest Zoom for Windows x64: $version"
+          $msi = Join-Path $env:RUNNER_TEMP 'ZoomInstallerFull.msi'
+          Invoke-WebRequest "https://zoom.us/client/$version/ZoomInstallerFull.msi?archType=x64" -OutFile $msi
+          $signature = Get-AuthenticodeSignature $msi
+          "Signature: $($signature.Status) $($signature.SignerCertificate.Subject)"
+          if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'O="?Zoom (Video )?Communications') {
+            throw 'The Zoom installer is not signed by Zoom'
+          }
+          $log = Join-Path $env:RUNNER_TEMP 'zoom-ci\zoom-install.log'
+          New-Item -ItemType Directory -Force (Split-Path $log) | Out-Null
+          $install = Start-Process msiexec -ArgumentList '/i', "`"$msi`"", '/qn', '/norestart', '/l*v', "`"$log`"" -Wait -PassThru
+          "msiexec exit code: $($install.ExitCode)"
+          if ($install.ExitCode -ne 0) { throw 'The Zoom install failed' }
+          Add-Content -Path $env:GITHUB_ENV -Value "ZOOM_VERSION=$version" -Encoding ascii
+
+      - name: Probe after setup
+        shell: powershell
+        run: ./scripts/zoom-ci/probe.ps1 -Label 02-setup
+
+      - name: Start the Zoom helper (no Zoom running)
+        shell: powershell
+        run: ./scripts/zoom-ci/helper-requests.ps1 -Label 03-helper-no-zoom -Requests '{"type":"ping","echo":"hi"};;{"type":"meeting"};;{"type":"snapshot"}'
+
+      - name: Start Zoom and look at it
+        shell: powershell
+        run: |
+          $zoom = Join-Path $env:ProgramFiles 'Zoom\bin\Zoom.exe'
+          Start-Process $zoom
+          Start-Sleep -Seconds 40
+          ./scripts/zoom-ci/probe.ps1 -Label 04-zoom-started -DumpZoom
+          ./scripts/zoom-ci/helper-requests.ps1 -Label 05-helper-zoom-home -Requests '{"type":"meeting"};;{"type":"snapshot"}'
+
+      - name: Upload what the probes saw
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: zoom-ci-spike-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/zoom-ci
+          retention-days: 5
