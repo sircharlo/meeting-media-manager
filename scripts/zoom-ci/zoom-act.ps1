@@ -105,7 +105,9 @@ public static class M3CiAct
         return lines;
     }
 
-    public static IUIAutomationElement Find(IntPtr hwnd, string pattern, int controlType)
+    // PowerShell can't hand a UI Automation element back to C# (it only
+    // sees a __ComObject), so finding and acting happen in one call.
+    static IUIAutomationElement Find(IntPtr hwnd, string pattern, int controlType)
     {
         var regex = new Regex(pattern, RegexOptions.IgnoreCase);
         var all = All(hwnd);
@@ -118,7 +120,26 @@ public static class M3CiAct
         return null;
     }
 
-    public static string Press(IUIAutomationElement e)
+    public static bool Has(IntPtr hwnd, string pattern, int controlType)
+    {
+        return Find(hwnd, pattern, controlType) != null;
+    }
+
+    // "<name>: <how>", or null when there's no such control.
+    public static string PressFirst(IntPtr hwnd, string pattern, int controlType)
+    {
+        var e = Find(hwnd, pattern, controlType);
+        return e == null ? null : e.CurrentName + ": " + Press(e);
+    }
+
+    // How the text went in, or null without an Edit in that window.
+    public static string TypeIntoFirstEdit(IntPtr hwnd, string text)
+    {
+        var e = Find(hwnd, "", 50004);
+        return e == null ? null : SetText(e, text);
+    }
+
+    static string Press(IUIAutomationElement e)
     {
         try
         {
@@ -139,7 +160,7 @@ public static class M3CiAct
         return "click";
     }
 
-    public static string SetText(IUIAutomationElement e, string text)
+    static string SetText(IUIAutomationElement e, string text)
     {
         try
         {
@@ -199,9 +220,10 @@ function Invoke-Join {
     Write-Windows "at $([int]($deadline - (Get-Date)).TotalSeconds) s left"
     # Pre-join dialogs (name, video preview): press their Join button.
     foreach ($hwnd in Get-ZoomWindows) {
-      $join = [M3CiAct]::Find($hwnd, '^Join( without video| with video| meeting)?$', 50000)
-      if ($join -and $lastPressed -ne "$hwnd") {
-        "Pressing '$($join.CurrentName)' in [$([M3CiAct]::ClassOf($hwnd))]: $([M3CiAct]::Press($join))"
+      if ($lastPressed -eq "$hwnd") { continue }
+      $pressed = [M3CiAct]::PressFirst($hwnd, '^Join( without video| with video| meeting)?$', 50000)
+      if ($pressed) {
+        "Pressed in [$([M3CiAct]::ClassOf($hwnd))]: $pressed"
         $lastPressed = "$hwnd"
         break
       }
@@ -220,20 +242,20 @@ function Invoke-Claim {
   $panelWindow = $null
   while ((Get-Date) -lt $deadline) {
     foreach ($hwnd in Get-ZoomWindows) {
-      $claim = [M3CiAct]::Find($hwnd, '^Claim host', 50000)
-      if ($claimPressed -and "$hwnd" -ne $panelWindow -and $claim) {
-        $edit = [M3CiAct]::Find($hwnd, '', 50004)
-        if (-not $edit) { continue }
-        "Host key dialog [$([M3CiAct]::ClassOf($hwnd))]: typing the key ($([M3CiAct]::SetText($edit, $env:ZOOM_TEST_HOST_KEY)))"
+      $hasClaim = [M3CiAct]::Has($hwnd, '^Claim host', 50000)
+      if ($claimPressed -and "$hwnd" -ne $panelWindow -and $hasClaim) {
+        $typed = [M3CiAct]::TypeIntoFirstEdit($hwnd, $env:ZOOM_TEST_HOST_KEY)
+        if (-not $typed) { continue }
+        "Host key dialog [$([M3CiAct]::ClassOf($hwnd))]: typed the key ($typed)"
         Start-Sleep -Milliseconds 500
-        "Pressing '$($claim.CurrentName)': $([M3CiAct]::Press($claim))"
+        "Pressed: $([M3CiAct]::PressFirst($hwnd, '^Claim host', 50000))"
         Start-Sleep -Seconds 3
         Write-Windows 'after claiming'
         'CLAIMED'
         return
       }
-      if (-not $claimPressed -and $claim) {
-        "Pressing '$($claim.CurrentName)' in [$([M3CiAct]::ClassOf($hwnd))]: $([M3CiAct]::Press($claim))"
+      if (-not $claimPressed -and $hasClaim) {
+        "Pressed in [$([M3CiAct]::ClassOf($hwnd))]: $([M3CiAct]::PressFirst($hwnd, '^Claim host', 50000))"
         $claimPressed = $true
         $panelWindow = "$hwnd"
         Start-Sleep -Seconds 2
