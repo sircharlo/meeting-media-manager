@@ -133,7 +133,8 @@ yet (it asks Zoom for its latest version once a day):
    signs in), and claims host with the host key.
 3. It runs `zoom-share`, `zoom-edge`, `zoom-startup`, `zoom` and `zoom-hand`
    in turn, in English, with one test participant
-   (`scripts/zoom-live/participants.mjs`).
+   (`scripts/zoom-live/participants.mjs`), then ends the meeting for
+   everyone, so that nobody stays behind, holding host, for the next run.
 4. A result other than a pass starts the check once more, on a fresh runner.
    If that one fails too, it opens an issue labelled `zoom-compat` with what
    failed, or comments on the open one if what fails has changed. When the

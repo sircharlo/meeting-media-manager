@@ -2,7 +2,7 @@ import type { ChildProcess } from 'node:child_process';
 import type { ZoomScreenRect } from 'src/types';
 
 import { MEDIA_WINDOW_TITLE } from 'src/constants/zoom';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 
 import {
   canRunLive,
@@ -119,6 +119,12 @@ describe.skipIf(!canRunLive)('Zoom helper, live share', () => {
       findWindowByTitle('Media Player - M'),
       'the stand-in media window',
     ).not.toBe(0);
+  });
+
+  // A test that fails while sharing would otherwise leave the share on, and
+  // every later one, starting its own share, would fail too.
+  afterEach(async () => {
+    await stopShare();
   });
 
   afterAll(async () => {
