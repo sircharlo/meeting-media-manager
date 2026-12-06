@@ -1432,12 +1432,17 @@ namespace M3.ZoomHelper
 
         /// <summary>The share toolbar while sharing, shown or hidden (see
         /// IsSharing); IntPtr.Zero when not sharing. With `show`, a hidden one
-        /// is first brought back into view (without the focus), so that what's
-        /// pressed in it can't land on whatever is behind it.</summary>
+        /// is first brought back into view (without the focus), and a folded
+        /// one unfolded (see UnfoldShareToolbar), so that what's pressed in it
+        /// can't land on whatever is behind it.</summary>
         static IntPtr ShareToolbarWindow(bool show)
         {
             var shown = TopWindows(ShareToolbarClass, true);
-            if (shown.Count > 0) return shown[0];
+            if (shown.Count > 0)
+            {
+                if (show) UnfoldShareToolbar(shown[0]);
+                return shown[0];
+            }
             if (!IsSharing()) return IntPtr.Zero;
             var hidden = TopWindows(ShareToolbarClass, false);
             if (hidden.Count == 0) return IntPtr.Zero;
@@ -1446,8 +1451,45 @@ namespace M3.ZoomHelper
             {
                 Native.ShowWindow(handle, Native.SwShowNoActivate);
                 WaitUntil(() => Native.IsWindowVisible(handle), 1000);
+                UnfoldShareToolbar(handle);
             }
             return handle;
+        }
+
+        /// <summary>Docked at the top of the screen, while it shows the share's
+        /// preview, Zoom folds its share toolbar up into the "You are sharing"
+        /// bar (Zoom 7.2.5, Zoom's own docking): its buttons are then above its
+        /// window, off screen, where Zoom turns Invoke down and a click sent to
+        /// them can't be aimed, so the microphone stayed as it was. The mouse
+        /// over that bar unfolds it, and so does a mouse move sent to the bar,
+        /// which leaves the mouse where it is.</summary>
+        static void UnfoldShareToolbar(IntPtr toolbar)
+        {
+            Native.Rect frame;
+            if (!ShareToolbarFolded(toolbar) || !Native.GetWindowRect(toolbar, out frame)) return;
+            // The bar carries "Stop share"; elsewhere is the preview.
+            var stop = StopShareButton(toolbar, false);
+            var onBar = stop != null && stop.Rect.top >= frame.Top && stop.Rect.bottom <= frame.Bottom;
+            PostHover(toolbar, (frame.Left + frame.Right) / 2, onBar ? stop.CenterY : frame.Top + 10);
+            var unfolded = WaitUntil(() => !ShareToolbarFolded(toolbar), 1500);
+            Console.Error.WriteLine("Zoom helper: the share toolbar was folded, " + (unfolded ? "unfolded it" : "it stayed folded"));
+        }
+
+        /// <summary>Whether some of the share toolbar's buttons are out of its
+        /// window, above or below it (see UnfoldShareToolbar).</summary>
+        static bool ShareToolbarFolded(IntPtr toolbar)
+        {
+            Native.Rect frame;
+            if (!Native.GetWindowRect(toolbar, out frame)) return false;
+            try
+            {
+                return Uia.Descendants(Uia.FromHandle(toolbar), Uia.ButtonType)
+                    .Exists(button => button.Area > 0 && (button.Rect.bottom <= frame.Top || button.Rect.top >= frame.Bottom));
+            }
+            catch (Exception)
+            {
+                return false; // the toolbar went away
+            }
         }
 
         /// <summary>What's going on in Zoom. Without `reveal`, it never changes
