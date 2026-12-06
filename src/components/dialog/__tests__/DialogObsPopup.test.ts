@@ -215,6 +215,67 @@ describe('DialogObsPopup - scene switch error handling', () => {
   );
 });
 
+// MMM-V2-3HB: the remembered scene keeps the form (name or UUID) of the
+// congregation selected when OBS last switched scenes, so after switching
+// between a congregation with scene names and one with UUIDs, it's in the
+// other form. The SetCurrentProgramScene key must follow the value itself.
+describe('DialogObsPopup - scene key follows the scene value', () => {
+  const CAMERA_UUID = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+  const MEDIA_UUID = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
+  const STAGE_UUID = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc';
+  const obsScenes = [
+    { sceneName: 'Camera', sceneUuid: CAMERA_UUID },
+    { sceneName: 'Media', sceneUuid: MEDIA_UUID },
+    { sceneName: 'Stage', sceneUuid: STAGE_UUID },
+  ];
+
+  const switchToCamera = async () => {
+    mount(DialogObsPopup, { props: { modelValue: true } });
+    await Promise.resolve();
+    globalThis.dispatchEvent(
+      new CustomEvent('obsSceneEvent', { detail: { scene: 'camera' } }),
+    );
+    await flushPromises();
+  };
+
+  it('sends a remembered scene name as sceneName when the settings are UUIDs', async () => {
+    const obsState = setupObsSettings({
+      obsCameraScene: CAMERA_UUID,
+      obsMediaScene: MEDIA_UUID,
+      obsRememberPreviouslyUsedScene: true,
+      obsSwitchSceneAfterMedia: true,
+    });
+    obsState.obsConnectionState = 'connected';
+    obsState.scenes = obsScenes;
+    obsState.previousScene = 'Stage';
+
+    await switchToCamera();
+
+    expect(callMock).toHaveBeenCalledWith('SetCurrentProgramScene', {
+      sceneName: 'Stage',
+    });
+    expect(callMock).not.toHaveBeenCalledWith('SetCurrentProgramScene', {
+      sceneUuid: 'Stage',
+    });
+  });
+
+  it('sends a remembered scene UUID as sceneUuid when the settings are names', async () => {
+    const obsState = setupObsSettings({
+      obsRememberPreviouslyUsedScene: true,
+      obsSwitchSceneAfterMedia: true,
+    });
+    obsState.obsConnectionState = 'connected';
+    obsState.scenes = obsScenes;
+    obsState.previousScene = STAGE_UUID;
+
+    await switchToCamera();
+
+    expect(callMock).toHaveBeenCalledWith('SetCurrentProgramScene', {
+      sceneUuid: STAGE_UUID,
+    });
+  });
+});
+
 // FE-15 (full-audit-2026-09-05.md): isRecording was only ever reconciled
 // against OBS's actual state once, on the first successful connection - a
 // later disconnect/reconnect cycle (e.g. OBS crashing mid-meeting, then
