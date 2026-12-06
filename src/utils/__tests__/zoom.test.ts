@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   areZoomButtonsLearned,
+  describeZoomMeetingIdShape,
   isOlderZoomVersion,
   parseZoomMeetingId,
   zoomReleaseOf,
@@ -34,6 +35,33 @@ describe('parseZoomMeetingId', () => {
   ])('finds no meeting ID in %j', (input) => {
     expect(parseZoomMeetingId(input)).toBeNull();
   });
+});
+
+describe('describeZoomMeetingIdShape', () => {
+  it.each([
+    ['123 4567 8901', '999 9999 9999'],
+    ['  123-456-7890 ', '999-999-9999'],
+    [
+      'https://us02web.zoom.us/j/12345678901?pwd=Ab3',
+      'aaaaa://aa99aaa.aaaa.aa/a/99999999999?aaa=aa9',
+    ],
+    ['Salle du Royaume', 'aaaaa aa aaaaaaa'],
+  ])('describes %j as %j, without what it says', (input, expected) => {
+    expect(describeZoomMeetingIdShape(input)).toBe(expected);
+  });
+
+  it('cuts a long one short', () => {
+    expect(describeZoomMeetingIdShape('1'.repeat(100))).toBe(
+      `${'9'.repeat(80)}…`,
+    );
+  });
+
+  it.each([[''], ['  '], [null], [undefined]])(
+    'says nothing for %j',
+    (input) => {
+      expect(describeZoomMeetingIdShape(input)).toBeNull();
+    },
+  );
 });
 
 describe('areZoomButtonsLearned', () => {

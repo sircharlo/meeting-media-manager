@@ -112,6 +112,24 @@ describe('Settings Utilities', () => {
       expect(result?.length).toBe(1);
     });
 
+    it.each([
+      ['123 4567 8901', true],
+      ['123-456-7890', true],
+      ['https://us02web.zoom.us/j/12345678901?pwd=abc123', true],
+      // Empty is down to notEmpty.
+      ['', true],
+      ['https://zoom.us/my/kingdom-hall', false],
+      ['12345', false],
+    ])(
+      'accepts %j as a Zoom meeting ID: %s (MMM-V2-3MW)',
+      (value, accepted) => {
+        const [rule] = getRules(['zoomMeetingId'], false) ?? [];
+        expect(typeof rule).toBe('function');
+        const validate = rule as (value: string) => boolean | string;
+        expect(validate(value) === true).toBe(accepted);
+      },
+    );
+
     it('should return multiple rules when multiple rules provided', () => {
       const rules: SettingsItemRule[] = ['notEmpty', 'portNumber'];
       const result = getRules(rules, false);

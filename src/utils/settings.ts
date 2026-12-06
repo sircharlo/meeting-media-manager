@@ -12,6 +12,7 @@ import { errorCatcher } from 'src/helpers/error-catcher';
 import { resetFeatureNudgesForCurrentProfile } from 'src/helpers/feature-nudges';
 import { isZoomSetupNeeded } from 'src/helpers/zoom';
 import { getDateDiff, getSpecificWeekday, isInPast } from 'src/utils/date';
+import { parseZoomMeetingId } from 'src/utils/zoom';
 
 const requiredRule: ValidationRule = (val: boolean | string) =>
   (val?.toString() && val?.toString().length > 0) || '';
@@ -24,6 +25,12 @@ export const portNumberValidator = (val: string): boolean => {
 
 const portNumberRule: ValidationRule = (val: string) =>
   portNumberValidator(val) || '';
+
+// A meeting ID M³ can read (see parseZoomMeetingId), with its spaces or
+// dashes, or in an invitation link: Zoom, given anything else, opens nothing
+// (MMM-V2-3MW). Empty is down to notEmpty.
+const zoomMeetingIdRule: ValidationRule = (val: null | string) =>
+  !val?.trim() || !!parseZoomMeetingId(val) || '';
 
 const coTuesdays = (lookupDate: string) => {
   try {
@@ -119,6 +126,8 @@ export const getRules = (
               : undefined;
           } else if (rule === 'portNumber') {
             return portNumberRule;
+          } else if (rule === 'zoomMeetingId') {
+            return zoomMeetingIdRule;
           } else {
             return undefined;
           }

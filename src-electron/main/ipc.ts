@@ -167,6 +167,7 @@ import { isZoomCommand } from 'src-electron/main/zoom-helper-process';
 import { getZoomLayoutTargets } from 'src-electron/main/zoom-layout';
 import { handleZoomTestParticipants } from 'src-electron/main/zoom-test-participants';
 import { getInstalledZoomVersion } from 'src-electron/main/zoom-version';
+import { ZOOM_MEETING_ID_PATTERN } from 'src/constants/zoom';
 
 const { openExternal } = shell;
 
@@ -414,7 +415,10 @@ handleIpcSend('zoomWebsiteWindow', (_e, direction: 'in' | 'out') => {
 });
 
 handleIpcSend('launchZoomMeeting', (_e, meetingId: string) => {
-  if (!meetingId) return;
+  // Only a meeting ID: given anything else, Zoom opens nothing, or never
+  // shows the meeting it sets about joining (see ZOOM_MEETING_ID_PATTERN).
+  // The renderer reads it out of what was typed in the settings.
+  if (!ZOOM_MEETING_ID_PATTERN.test(meetingId)) return;
   openExternal(
     `zoommtg://zoom.us/join?confno=${encodeURIComponent(meetingId)}`,
   ).catch((error: unknown) => {

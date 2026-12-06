@@ -23,6 +23,16 @@ export const HOST_MIC_UNMUTE_BEFORE_MEDIA_END_SECONDS = 10;
  */
 export const HOST_MIC_MIN_MEDIA_SECONDS = 30;
 
+/**
+ * A Zoom meeting ID, as M³ hands it to Zoom: 9 to 11 digits, nothing else
+ * (src/utils/zoom.ts reads one out of what the user typed). Zoom, given
+ * anything else to join, says the ID is invalid, reading it only up to the
+ * first space or dash, or, given an invitation link, sets about joining a
+ * meeting it never shows, which keeps its Join and New meeting buttons
+ * greyed out until it restarts (MMM-V2-3MW).
+ */
+export const ZOOM_MEETING_ID_PATTERN = /^\d{9,11}$/;
+
 /** The setup assistant's id in the dialog-state store. */
 export const ZOOM_SETUP_ASSISTANT_DIALOG_ID = 'zoom-setup-assistant';
 

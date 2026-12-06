@@ -5,7 +5,8 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 // Covers handleIpcSendSync through the real secret channels: their listeners
 // are async since safeStorage's sync API is removed in Electron 46, so the
 // reply has to be delivered after the await, and a rejection must still
-// answer (a never-set returnValue would block the renderer forever).
+// answer (a never-set returnValue would block the renderer forever). Also
+// covers what launchZoomMeeting refuses to hand Zoom.
 
 const {
   captureElectronErrorMock,
@@ -14,6 +15,7 @@ const {
   ipcMainOn,
   isSecretEncryptionAvailableMock,
   isSelfMock,
+  openExternalMock,
 } = vi.hoisted(() => ({
   captureElectronErrorMock: vi.fn(),
   decryptSecretMock: vi.fn(),
@@ -21,12 +23,13 @@ const {
   ipcMainOn: vi.fn(),
   isSecretEncryptionAvailableMock: vi.fn(),
   isSelfMock: vi.fn(() => true),
+  openExternalMock: vi.fn(async () => undefined),
 }));
 
 vi.mock('electron', () => ({
   app: { on: vi.fn() },
   ipcMain: { handle: vi.fn(), on: ipcMainOn },
-  shell: { openExternal: vi.fn() },
+  shell: { openExternal: openExternalMock },
 }));
 
 vi.mock('src-electron/main/secrets', () => ({
@@ -178,5 +181,32 @@ describe('handleIpcSendSync', () => {
 
     expect(replies).toEqual([undefined]);
     expect(encryptSecretMock).not.toHaveBeenCalled();
+  });
+});
+
+describe('launchZoomMeeting', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    isSelfMock.mockReturnValue(true);
+  });
+
+  it('opens the meeting with its ID', () => {
+    getListener('launchZoomMeeting')(createEvent().event, '12345678901');
+
+    expect(openExternalMock).toHaveBeenCalledWith(
+      'zoommtg://zoom.us/join?confno=12345678901',
+    );
+  });
+
+  it.each([
+    '123 4567 8901',
+    'https://us02web.zoom.us/j/12345678901',
+    '12345',
+    '',
+  ])('hands Zoom nothing but a meeting ID, not %j (MMM-V2-3MW)', (typed) => {
+    // Zoom, given a link that way, keeps its Join button greyed out.
+    getListener('launchZoomMeeting')(createEvent().event, typed);
+
+    expect(openExternalMock).not.toHaveBeenCalled();
   });
 });

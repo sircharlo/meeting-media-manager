@@ -1,5 +1,7 @@
 import type { SettingsValues } from 'src/types';
 
+import { ZOOM_MEETING_ID_PATTERN } from 'src/constants/zoom';
+
 /**
  * Whether the setup assistant learned what Zoom's microphone and camera
  * buttons say in both states (Zoom only names them in the user's language),
@@ -44,7 +46,6 @@ export const isOlderZoomVersion = (version: string, than: string) => {
 
 // Zoom meeting IDs are 9 to 11 digits ("123 4567 8901"); invitation links
 // carry them after /j/ or /s/ (https://us02web.zoom.us/j/12345678901?pwd=...).
-const MEETING_ID_DIGITS = /^\d{9,11}$/;
 const MEETING_LINK = /\/(?:j|s|wc(?:\/join)?)\/(\d{9,11})(?:\D|$)/;
 
 /**
@@ -60,5 +61,24 @@ export const parseZoomMeetingId = (
   const fromLink = MEETING_LINK.exec(text)?.[1];
   if (fromLink) return fromLink;
   const digits = text.replaceAll(/[\s\-.]/g, '');
-  return MEETING_ID_DIGITS.test(digits) ? digits : null;
+  return ZOOM_MEETING_ID_PATTERN.test(digits) ? digits : null;
+};
+
+// Long enough for an invitation link with its passcode.
+const MEETING_ID_SHAPE_MAX_LENGTH = 80;
+
+/**
+ * What a typed meeting ID looks like, without what it says, for logs and
+ * error reports: each digit as a 9 and each letter as an a ("999 9999 9999",
+ * "aaaaa://aa99aaa.aaaa.aa/a/99999999999"). Null if nothing was typed.
+ */
+export const describeZoomMeetingIdShape = (
+  input: null | string | undefined,
+): null | string => {
+  const text = (input ?? '').trim();
+  if (!text) return null;
+  const shape = text.replaceAll(/\d/g, '9').replaceAll(/\p{L}/gu, 'a');
+  return shape.length > MEETING_ID_SHAPE_MAX_LENGTH
+    ? `${shape.slice(0, MEETING_ID_SHAPE_MAX_LENGTH)}…`
+    : shape;
 };
