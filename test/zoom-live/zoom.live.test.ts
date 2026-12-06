@@ -24,6 +24,7 @@ import {
   openFakeMediaWindow,
   print,
   ROOT,
+  skipTurnedAway,
   titles,
   waitUntilHostAlone,
 } from './support';
@@ -76,6 +77,14 @@ const participantsApi = (port: number) => {
     list: async () => (await call('/state')).participants ?? [],
   };
   return { call, probe };
+};
+
+const everyParticipantTurnedAway = async (
+  api: null | ReturnType<typeof participantsApi>,
+) => {
+  if (!api) return false;
+  const list = await api.probe.list().catch(() => []);
+  return list.length > 0 && list.every((p) => p.phase === 'blocked');
 };
 
 /** Participants already running for this meeting, if any are still in it. */
@@ -165,7 +174,7 @@ describe.skipIf(!canRunLive)('Zoom Meeting Manager, live', () => {
     helper.stop();
   });
 
-  it('performs and verifies every Zoom Meeting Manager action', async () => {
+  it('performs and verifies every Zoom Meeting Manager action', async (context) => {
     print(`\n  Zoom Meeting Manager self-test (meeting ${meetingId})`);
     const steps = await runZoomSelfTest({
       onProgress: printProgress,
@@ -174,7 +183,17 @@ describe.skipIf(!canRunLive)('Zoom Meeting Manager, live', () => {
       titles,
     });
 
-    const failed = steps.filter((step) => step.status === 'failed');
+    // Zoom's web client turning every participant away says nothing about
+    // M³ or the Zoom desktop app: the host side still has to pass, and the
+    // participant side couldn't run (the daily CI check retries on another
+    // runner then).
+    const turnedAway = await everyParticipantTurnedAway(participants);
+    const failed = steps.filter(
+      (step) =>
+        step.status === 'failed' &&
+        !(turnedAway && step.id === 'participants-join'),
+    );
     expect(failed.map((step) => `${label(step)}: ${step.detail}`)).toEqual([]);
+    if (turnedAway) skipTurnedAway(context);
   });
 });

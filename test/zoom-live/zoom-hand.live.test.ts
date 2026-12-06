@@ -22,11 +22,13 @@ import {
   callParticipants,
   canRunLive,
   createHelper,
+  describePhases,
   ensureMeeting,
   env,
   meetingId,
   print,
   ROOT,
+  skipTurnedAway,
   titles,
   waitUntilHostAlone,
 } from './support';
@@ -90,6 +92,14 @@ const waitFor = async <T>(
   }
   return { done: done(value), value };
 };
+
+const allTurnedAway = (list: ZoomTestParticipant[]) =>
+  list.length > 0 && list.every((p) => p.phase === 'blocked');
+
+const failedVerdicts = (verdicts: Record<string, boolean | null | string>) =>
+  Object.entries(verdicts)
+    .filter(([, value]) => value === false)
+    .map(([key]) => key);
 
 /** Which of Zoom's two hand-raising buttons raised the host's hand. */
 const learnedWith = (reply?: {
@@ -219,7 +229,7 @@ describe.skipIf(!canRunLive)('Zoom Meeting Manager, raised hands', () => {
       });
     });
 
-  it('learns, notices and acts on raised hands, recording what it saw', async () => {
+  it('learns, notices and acts on raised hands, recording what it saw', async (context) => {
     print(`\n  Zoom raised hands (meeting ${meetingId})`);
     const verdicts: Record<string, boolean | null | string> = {};
 
@@ -339,7 +349,8 @@ describe.skipIf(!canRunLive)('Zoom Meeting Manager, raised hands', () => {
     participants = testParticipants;
     const joined = await waitFor(
       testParticipants.list,
-      (list) => list.some((p) => p.phase === 'in-meeting'),
+      (list) =>
+        list.some((p) => p.phase === 'in-meeting') || allTurnedAway(list),
       PARTICIPANT_JOIN_TIMEOUT_MS,
     );
     const waiting = joined.value
@@ -357,14 +368,20 @@ describe.skipIf(!canRunLive)('Zoom Meeting Manager, raised hands', () => {
         60_000,
       );
     }
-    const inMeeting = (await participants.list()).filter(
-      (p) => p.phase === 'in-meeting',
-    );
-    const name = inMeeting[0]?.name;
+    const settled = await participants.list();
+    const name = settled.find((p) => p.phase === 'in-meeting')?.name;
+    if (!name && allTurnedAway(settled)) {
+      // Says nothing about M³ or the Zoom app: what the host side found
+      // still counts, and the rest couldn't run.
+      report.finish({ ...verdicts, detected: null, testParticipants: null });
+      expect(failedVerdicts(verdicts)).toEqual([]);
+      skipTurnedAway(context);
+      return;
+    }
     if (!name) {
       report.finish({ ...verdicts, detected: null, testParticipants: false });
       throw new Error(
-        'No test participant reached the meeting (see the report)',
+        `No test participant reached the meeting: ${describePhases(settled)} (see the report)`,
       );
     }
 
@@ -450,9 +467,6 @@ describe.skipIf(!canRunLive)('Zoom Meeting Manager, raised hands', () => {
 
     // The outcome a user depends on. Every probe is in the report either way,
     // so a failure here is a finding, not a dead end.
-    const failures = Object.entries(verdicts)
-      .filter(([, value]) => value === false)
-      .map(([key]) => key);
-    expect(failures).toEqual([]);
+    expect(failedVerdicts(verdicts)).toEqual([]);
   });
 });

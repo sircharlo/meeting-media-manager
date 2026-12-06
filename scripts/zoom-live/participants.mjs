@@ -3,9 +3,10 @@
 // client, so the Zoom Meeting Manager automation can be exercised end to end
 // (mute everyone, ask everyone to unmute, etc.) without real attendees.
 //
-// Local developer tool only - never run it in CI, and never point it at a
-// real congregation meeting. Reads the meeting from .env.zoom-test
-// (gitignored) at the repo root:
+// A developer tool, also run by the daily Zoom compatibility check
+// (.github/workflows/zoom-compat.yml) against its own test meeting. Never
+// point it at a real congregation meeting. Reads the meeting from
+// .env.zoom-test (gitignored) at the repo root, or the environment:
 //   ZOOM_TEST_MEETING_ID=...
 //   ZOOM_TEST_PASSCODE=...
 //   ZOOM_TEST_PARTICIPANTS=3

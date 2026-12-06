@@ -6,7 +6,8 @@ import baseConfig from '../../vitest.config.mjs';
 
 // The live Zoom test drives the real Zoom desktop app on this computer (see
 // test/zoom-live/README.md). It is deliberately not one of the projects in
-// the main Vitest config, so `yarn test:unit` and CI never run it.
+// the main Vitest config, so `yarn test:unit` and the regular CI never run
+// it; only the daily Zoom compatibility check does.
 export default defineConfig({
   define: baseConfig.define,
   plugins: [
@@ -18,6 +19,8 @@ export default defineConfig({
   ],
   resolve: baseConfig.resolve,
   test: {
+    // The self-test's failures come as one list of steps: show all of it.
+    chaiConfig: { truncateThreshold: 0 },
     env: { VITEST: 'true' },
     environment: 'happy-dom',
     // Lets happy-dom's fetch reach the local helper and participants
@@ -28,6 +31,11 @@ export default defineConfig({
     fileParallelism: false,
     hookTimeout: 180_000,
     include: ['test/zoom-live/**/*.live.test.ts'],
+    // The daily CI check (.github/workflows/zoom-compat.yml) reads what
+    // ci-reporter.ts writes.
+    reporters: process.env.ZOOM_CI_REPORT
+      ? ['default', './test/zoom-live/ci-reporter.ts']
+      : ['default'],
     setupFiles: 'test/zoom-live/setup.ts',
     testTimeout: 900_000,
   },

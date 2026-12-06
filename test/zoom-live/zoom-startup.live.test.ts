@@ -18,11 +18,13 @@ import {
   callParticipants,
   canRunLive,
   createHelper,
+  describePhases,
   env,
   meetingId,
   openFakeMediaWindow,
   print,
   ROOT,
+  skipTurnedAway,
   sleep,
   titles,
   waitUntilHostAlone,
@@ -143,24 +145,26 @@ const startParticipants = (count: number) =>
     child.on('error', reject);
   });
 
-/** Admits the participants from the waiting room until some are in. */
+/**
+ * Admits the participants from the waiting room until they are all in or
+ * turned away, and returns them as they last were.
+ */
 const admitParticipants = async (port: number) => {
   const deadline = Date.now() + PARTICIPANTS_JOIN_TIMEOUT_MS;
+  let participants: ZoomTestParticipant[] = [];
   while (Date.now() < deadline) {
-    const { participants = [] } = await callParticipants<{
+    ({ participants = [] } = await callParticipants<{
       participants?: ZoomTestParticipant[];
-    }>(port, '/state');
+    }>(port, '/state'));
     const waiting = participants.filter((p) => p.phase === 'waiting-room');
     if (waiting.length) await admitZoomParticipants(waiting.map((p) => p.name));
     const settled = participants.every(
       (p) => p.phase === 'in-meeting' || p.phase === 'blocked',
     );
-    if (participants.length && settled) {
-      return participants.filter((p) => p.phase === 'in-meeting').length;
-    }
+    if (participants.length && settled) return participants;
     await sleep(2000);
   }
-  return 0;
+  return participants;
 };
 
 describe.skipIf(!canRunLive)('Zoom startup check, live', () => {
@@ -284,12 +288,17 @@ describe.skipIf(!canRunLive)('Zoom startup check, live', () => {
     const launched = await startParticipants(2);
     children.push(launched.child);
     participantsPort = launched.port;
-    const joined = await admitParticipants(launched.port);
+    const settled = await admitParticipants(launched.port);
+    const joined = settled.filter((p) => p.phase === 'in-meeting').length;
     print(`  ${joined} test participant(s) in the meeting`);
-    if (!joined) {
-      context.skip('Zoom turned every test participant away');
+    if (settled.length && settled.every((p) => p.phase === 'blocked')) {
+      skipTurnedAway(context);
       return;
     }
+    expect(
+      joined,
+      `No test participant reached the meeting: ${describePhases(settled)}`,
+    ).toBeGreaterThan(0);
 
     expect(before).not.toBeNull();
     expect(await countZoomMeetingParticipants()).toBe((before ?? 0) + joined);
