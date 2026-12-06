@@ -140,7 +140,8 @@ describe.skipIf(!canRunLive)('Zoom Meeting Manager, raised hands', () => {
   const store = useCurrentStateStore();
 
   let participants: ParticipantsApi | undefined;
-  let ownParticipants = false;
+  // The control server of the participants this test started, if it did.
+  let ownParticipantsPort = 0;
 
   const handSettings = () => ({
     handButtonTitle: store.currentSettings?.zoomHandButtonTitle ?? null,
@@ -173,8 +174,10 @@ describe.skipIf(!canRunLive)('Zoom Meeting Manager, raised hands', () => {
   });
 
   afterAll(async () => {
-    if (participants && ownParticipants) {
-      await callParticipants(0, '/quit', {}).catch(() => undefined);
+    if (participants && ownParticipantsPort) {
+      await callParticipants(ownParticipantsPort, '/quit', {}).catch(
+        () => undefined,
+      );
       if (!(await waitUntilHostAlone(helper))) {
         print('  The test participants are still in the meeting');
       }
@@ -201,8 +204,8 @@ describe.skipIf(!canRunLive)('Zoom Meeting Manager, raised hands', () => {
     } catch {
       // No session: start our own below.
     }
-    ownParticipants = true;
-    return participantsApi(await startParticipants());
+    ownParticipantsPort = await startParticipants();
+    return participantsApi(ownParticipantsPort);
   };
 
   const startParticipants = () =>
