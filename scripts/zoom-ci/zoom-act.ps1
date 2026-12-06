@@ -11,13 +11,15 @@
 #                  until the meeting window is up
 #   -Action claim  presses "Claim host" (the participants panel must be
 #                  open), enters the host key and checks Zoom lists this
-#                  computer as the host
+#                  computer as the host, or waits for Zoom to hand host over;
+#                  then waits for anyone an earlier run left behind to go
+#   -Action leave  ends the meeting for everyone
 #   -Action dump   lists the named controls of every visible Zoom window
 #
 # The control names are those of Zoom in English, the runner's language.
 
 param(
-  [Parameter(Mandatory = $true)][ValidateSet('start', 'join', 'claim', 'dump')][string]$Action,
+  [Parameter(Mandatory = $true)][ValidateSet('start', 'join', 'claim', 'leave', 'dump')][string]$Action,
   [string]$Name = 'M3 CI Host',
   [int]$TimeoutSeconds = 120
 )
@@ -46,6 +48,7 @@ public static class M3CiAct
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetClassName(IntPtr hwnd, StringBuilder text, int max);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetWindowText(IntPtr hwnd, StringBuilder text, int max);
     [DllImport("user32.dll")] static extern bool SetCursorPos(int x, int y);
+    [DllImport("user32.dll")] static extern bool PostMessage(IntPtr hwnd, uint msg, IntPtr wParam, IntPtr lParam);
     [DllImport("user32.dll")] static extern void mouse_event(uint flags, uint dx, uint dy, uint data, UIntPtr extra);
 
     static readonly CUIAutomation8 Automation = new CUIAutomation8();
@@ -117,6 +120,19 @@ public static class M3CiAct
     public static bool Has(IntPtr hwnd, string pattern, int controlType)
     {
         return Find(hwnd, pattern, controlType) != null;
+    }
+
+    // The name of the first matching control, or null.
+    public static string NameOf(IntPtr hwnd, string pattern, int controlType)
+    {
+        var e = Find(hwnd, pattern, controlType);
+        return e == null ? null : e.CurrentName;
+    }
+
+    // As the window's close button does: Zoom asks what to do.
+    public static void Close(IntPtr hwnd)
+    {
+        PostMessage(hwnd, 0x0010, IntPtr.Zero, IntPtr.Zero);
     }
 
     // "<name>: <how>", or null when there's no such control.
@@ -254,12 +270,28 @@ function Invoke-Claim {
   }
 
   # 1. "Claim host" at the bottom of the participants panel (open it first,
-  #    e.g. with the helper's "participants" request).
+  #    e.g. with the helper's "participants" request). Zoom only offers it
+  #    while nobody else is host. A participant an earlier run left behind
+  #    (its runner gone before it could leave) can hold host for minutes,
+  #    until Zoom drops it and hands host to this computer.
   $pressed = $null
+  $otherHost = $null
   while (-not $pressed -and (Get-Date) -lt $deadline) {
+    if (Test-IsHost) {
+      Write-Windows 'host handed over'
+      'HANDED OVER'
+      return
+    }
     $meeting = Get-ZoomWindowOfClass 'ConfMultiTabContentWndClass'
-    if ($meeting) { $pressed = [M3CiAct]::PressFirst($meeting, '^Claim host$', 50000) }
-    if (-not $pressed) { Start-Sleep -Seconds 1 }
+    if ($meeting) {
+      $pressed = [M3CiAct]::PressFirst($meeting, '^Claim host$', 50000)
+      $holder = [M3CiAct]::NameOf($meeting, ', \((Co-)?Host\),', 0)
+      if ($holder -and $holder -ne $otherHost) {
+        "Someone else is host, waiting for Zoom to drop them: $(Hide-Secrets $holder)"
+        $otherHost = $holder
+      }
+    }
+    if (-not $pressed) { Start-Sleep -Seconds 2 }
   }
   if (-not $pressed) {
     Write-Windows 'at the timeout'
@@ -314,9 +346,62 @@ function Invoke-Claim {
   'CLAIMED'
 }
 
+# The tests count who is in the meeting: participants an earlier run left
+# behind must be gone first. Zoom drops them within a few minutes.
+function Wait-Alone([int]$seconds) {
+  $deadline = (Get-Date).AddSeconds($seconds)
+  while ((Get-Date) -lt $deadline) {
+    $meeting = Get-ZoomWindowOfClass 'ConfMultiTabContentWndClass'
+    if ($meeting -and [M3CiAct]::Has($meeting, '^Participants \(1\)$', 0)) {
+      'ALONE'
+      return
+    }
+    Start-Sleep -Seconds 3
+  }
+  Write-Windows 'not alone'
+  "::warning::Others are still in the test meeting after $seconds s (left behind by an earlier run?): the tests that count participants may fail."
+}
+
+# Ends the meeting for everyone, so nobody this run joined (its browser
+# participants included) stays behind, holding host, for the next run.
+function Invoke-Leave {
+  $meeting = Get-ZoomWindowOfClass 'ConfMultiTabContentWndClass'
+  if (-not $meeting) {
+    'NOT IN A MEETING'
+    return
+  }
+  [M3CiAct]::Close($meeting)
+  $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
+  $pressed = $null
+  while (-not $pressed -and (Get-Date) -lt $deadline) {
+    Start-Sleep -Seconds 1
+    foreach ($hwnd in Get-ZoomWindows) {
+      $pressed = [M3CiAct]::PressFirst($hwnd, '^End meeting for all$', 50000)
+      if ($pressed) { break }
+    }
+  }
+  if (-not $pressed) {
+    Write-Windows 'without an "End meeting for all" button'
+    throw 'Zoom offered no "End meeting for all" after closing the meeting window'
+  }
+  "Pressed: $pressed"
+  while ((Get-ZoomWindowOfClass 'ConfMultiTabContentWndClass') -and (Get-Date) -lt $deadline) {
+    Start-Sleep -Seconds 1
+  }
+  if (Get-ZoomWindowOfClass 'ConfMultiTabContentWndClass') {
+    Write-Windows 'still in the meeting'
+    throw 'Still in the meeting after "End meeting for all"'
+  }
+  'ENDED'
+}
+
 switch ($Action) {
   'start' { Invoke-Start }
   'join' { Invoke-Join }
-  'claim' { Invoke-Claim }
+  'claim' {
+    Invoke-Claim
+    Wait-Alone $TimeoutSeconds
+  }
+  'leave' { Invoke-Leave }
   'dump' { Write-Windows 'now' }
 }

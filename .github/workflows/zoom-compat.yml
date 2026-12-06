@@ -36,11 +36,17 @@ on:
         description: Leave empty (a second attempt sets it)
         type: string
         default: ''
+  # The check itself, and the M³ code its tests drive.
   pull_request:
     paths:
       - .github/workflows/zoom-compat.yml
       - scripts/zoom-ci/**
       - scripts/zoom-live/**
+      - src-electron/main/zoom-helper-process.ts
+      - src-electron/zoom-helper/**
+      - src/constants/zoom.ts
+      - src/helpers/zoom*.ts
+      - src/stores/zoom-state.ts
       - test/zoom-live/**
 
 # A new push to a pull request replaces its run; other runs never cancel each
@@ -277,18 +283,19 @@ jobs:
         run: ./scripts/zoom-ci/zoom-act.ps1 -Action join
 
       # "Claim host" is at the bottom of the participants panel, which the
-      # helper's participants request opens.
+      # helper's participants request opens. Someone an earlier run left
+      # behind can hold host, and stay in the meeting, for a few minutes.
       - name: Claim host with the host key
         id: claim
         shell: powershell
-        timeout-minutes: 5
+        timeout-minutes: 12
         env:
           ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
           ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
           ZOOM_TEST_HOST_KEY: ${{ secrets.ZOOM_TEST_HOST_KEY }}
         run: |
           ./scripts/zoom-ci/helper-requests.ps1 -Label 03-joined -Requests '{"type":"meeting"};;{"type":"participants"}' -AllowErrors
-          ./scripts/zoom-ci/zoom-act.ps1 -Action claim -TimeoutSeconds 45
+          ./scripts/zoom-ci/zoom-act.ps1 -Action claim -TimeoutSeconds 300
           ./scripts/zoom-ci/helper-requests.ps1 -Label 04-host -Requests '{"type":"join-audio"};;{"type":"participants"};;{"type":"diagnose"}' -AllowErrors
 
       # Each suite writes what it found to $ZOOM_CI_REPORT
@@ -347,6 +354,20 @@ jobs:
           ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
           ZOOM_TEST_HOST_KEY: ${{ secrets.ZOOM_TEST_HOST_KEY }}
         run: ./scripts/zoom-ci/probe.ps1 -Label 99-end -DumpZoom | Out-Null
+
+      # Otherwise the runner goes away still in the meeting, and so do the
+      # browser participants of a suite that couldn't make them leave: the
+      # next run would find them there, holding host, for minutes.
+      - name: End the test meeting
+        if: always() && steps.join.outcome == 'success'
+        continue-on-error: true
+        shell: powershell
+        timeout-minutes: 3
+        env:
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+          ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
+          ZOOM_TEST_HOST_KEY: ${{ secrets.ZOOM_TEST_HOST_KEY }}
+        run: ./scripts/zoom-ci/zoom-act.ps1 -Action leave -TimeoutSeconds 60
 
       - name: Sum up
         id: summary
