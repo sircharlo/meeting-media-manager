@@ -191,7 +191,11 @@ const fileIssue = async (summary, fingerprint) => {
       labels: [LABEL.name, 'bug'],
       title: `Zoom ${version} compatibility check failed`,
     });
-    console.log(`Opened ${created?.html_url ?? 'an issue'}.`);
+    // Only its number, not text from the API.
+    const number = Number(created?.number);
+    console.log(
+      Number.isInteger(number) ? `Opened #${number}.` : 'Opened an issue.',
+    );
     return;
   }
   const last = await lastMarker(issue);

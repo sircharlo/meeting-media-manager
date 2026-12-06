@@ -78,7 +78,9 @@ const secrets = [
   process.env.ZOOM_TEST_MEETING_ID,
   process.env.ZOOM_TEST_PASSCODE,
   process.env.ZOOM_TEST_HOST_KEY,
-].filter((value) => value?.trim());
+]
+  .map((value) => value ?? '')
+  .filter((value) => value.trim());
 const meetingDigits = (process.env.ZOOM_TEST_MEETING_ID ?? '').replaceAll(
   /\D/g,
   '',
@@ -198,7 +200,7 @@ const fingerprintSource = failedSetup
       ...new Set(
         failures.map((failure) => `${failure.suite}: ${failure.name}`),
       ),
-    ].sort();
+    ].sort((a, b) => a.localeCompare(b, 'en'));
 const fingerprint = createHash('sha256')
   .update(fingerprintSource.join('\n'))
   .digest('hex')

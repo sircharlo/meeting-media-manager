@@ -74,7 +74,7 @@ jobs:
         env:
           REQUESTED: ${{ inputs.zoom-version }}
         run: |
-          latest=$(curl -fsSL --retry 3 --max-time 30 'https://zoom.us/rest/download?os=win' | jq -r '.result.downloadVO.zoomX64.version')
+          latest=$(curl -fsSL --proto '=https' --proto-redir '=https' --retry 3 --max-time 30 'https://zoom.us/rest/download?os=win' | jq -r '.result.downloadVO.zoomX64.version')
           version="${REQUESTED:-$latest}"
           for value in "$latest" "$version"; do
             if [[ ! "$value" =~ ^[0-9]+(\.[0-9]+){3}$ ]]; then

@@ -35,7 +35,11 @@ $start.StandardErrorEncoding = New-Object System.Text.UTF8Encoding $false
 # Process.Start writes stdin's byte order mark at once, in the console's
 # input encoding: with a UTF-8 one, the mark spoils the first request.
 # Requests go out as UTF-8 without one, as from M3's Node process.
-try { [Console]::InputEncoding = New-Object System.Text.UTF8Encoding $false } catch { }
+try {
+  [Console]::InputEncoding = New-Object System.Text.UTF8Encoding $false
+} catch {
+  "Kept the console's input encoding ($($_.Exception.Message)): the first request may fail"
+}
 
 $clock = [Diagnostics.Stopwatch]::StartNew()
 $helper = [Diagnostics.Process]::Start($start)
@@ -75,7 +79,11 @@ try {
     if ($reply -notmatch '"ok"\s*:\s*true') { [void]$failed.Add($request.Trim()) }
   }
 } finally {
-  try { $stdin.Close() } catch { }
+  try {
+    $stdin.Close()
+  } catch {
+    "Could not close the helper's input ($($_.Exception.Message)): it may not exit by itself"
+  }
   if (-not $helper.WaitForExit(10000)) { $helper.Kill() }
   $errors = Hide-Secrets $stderr.Result
   if ($errors) { "helper stderr: $errors" }
