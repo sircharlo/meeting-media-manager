@@ -269,10 +269,11 @@ const readState = async (participant) => {
 };
 
 // Raises or lowers the participant's own hand. The web client builds its
-// footer a few seconds after joining, keeps the hand button in its Reactions
-// panel, or shows it straight in the footer where reactions are turned off
-// for the account: it is looked for for a while, and the panel opened once if
-// it isn't there.
+// footer a few seconds after joining, keeps the hand button in its reactions
+// panel (its footer button says "React" in December 2026, "Reactions" before),
+// or shows it straight in the footer where reactions are turned off for the
+// account: it is looked for for a while, and the panel opened once if it
+// isn't there.
 const setHand = async (page, raising) => {
   const pattern = raising ? /^raise hand$/i : /^lower hand$/i;
   const deadline = Date.now() + 20_000;
@@ -282,7 +283,7 @@ const setHand = async (page, raising) => {
   const look = async (openedPanel) => {
     if (Date.now() >= deadline) return false;
     if (await clickButton(page, pattern)) return true;
-    if (!openedPanel && (await clickButton(page, /^reactions$/i))) {
+    if (!openedPanel && (await clickButton(page, /^react(ions)?$/i))) {
       // The panel is a portal of its own: give it a moment to render.
       await sleep(600);
       return look(true);
