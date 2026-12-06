@@ -215,9 +215,10 @@ describe('DialogObsPopup - scene switch error handling', () => {
   );
 });
 
-// MMM-V2-3HB: a remembered scene can be in a different format than the
-// configured scenes (e.g. a scene name saved before the settings switched to
-// UUIDs). The SetCurrentProgramScene key must follow the value itself.
+// MMM-V2-3HB: the remembered scene keeps the form (name or UUID) of the
+// congregation selected when OBS last switched scenes, so after switching
+// between a congregation with scene names and one with UUIDs, it's in the
+// other form. The SetCurrentProgramScene key must follow the value itself.
 describe('DialogObsPopup - scene key follows the scene value', () => {
   const CAMERA_UUID = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
   const MEDIA_UUID = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';

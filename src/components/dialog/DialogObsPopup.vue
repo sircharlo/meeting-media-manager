@@ -86,12 +86,8 @@ import { useI18n } from 'vue-i18n';
 const open = defineModel<boolean>({ default: false });
 
 const currentState = useCurrentStateStore();
-const {
-  additionalScenes,
-  configuredScenesAreAllUUIDs,
-  currentSettings,
-  mediaPlaying,
-} = storeToRefs(currentState);
+const { additionalScenes, currentSettings, mediaPlaying } =
+  storeToRefs(currentState);
 const obsState = useObsStateStore();
 const {
   currentScene,
@@ -180,35 +176,17 @@ const getProgramSceneFromType = (sceneType: ObsSceneType) => {
   return scene;
 };
 
-const getSetSceneArguments = (newProgramScene: string) => {
-  const hasSceneUuid = scenes.value?.every((scene) => 'sceneUuid' in scene);
-  const useUuid = hasSceneUuid && configuredScenesAreAllUUIDs.value;
-  // The key must follow the value itself, as sceneExists does: a remembered
-  // scene (previousScene) or a desired scene can be in a different format
-  // than the configured scenes, e.g. a scene name saved before the settings
-  // switched to UUIDs. Sending that name as sceneUuid made OBS answer
-  // "No source was found by the UUID of `Stage`" (MMM-V2-3HB).
-  const sendAsUuid = isUUID(newProgramScene);
-
-  if (sendAsUuid !== useUuid) {
-    log('OBS scene format differs from the configured scenes', 'obs', 'warn', {
-      configuredScenesAreAllUUIDs: configuredScenesAreAllUUIDs.value,
-      hasSceneUuid,
-      newProgramScene,
-      obsCameraScene: currentSettings.value?.obsCameraScene,
-      obsImageScene: currentSettings.value?.obsImageScene,
-      obsMediaScene: currentSettings.value?.obsMediaScene,
-      sampleScenes: scenes.value?.slice(0, 3),
-      scenesCount: scenes.value?.length,
-      sendAsUuid,
-      useUuid,
-    });
-  }
-
-  return sendAsUuid
+// A scene goes to OBS by UUID or by name according to the value itself, as
+// sceneExists finds it, not to how the selected congregation's scenes are
+// set. The remembered scene keeps the form it had when OBS last switched
+// scenes, which followed the congregation selected then: after switching to
+// a congregation with UUIDs from one with names, it was still "Stage", and
+// sending that as a UUID made OBS answer "No source was found by the UUID of
+// `Stage`" (MMM-V2-3HB).
+const getSetSceneArguments = (newProgramScene: string) =>
+  isUUID(newProgramScene)
     ? { sceneUuid: newProgramScene }
     : { sceneName: newProgramScene };
-};
 
 const setObsScene = async (sceneType?: ObsSceneType, desiredScene?: string) => {
   try {
