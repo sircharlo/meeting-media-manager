@@ -1,8 +1,17 @@
+import type { TestContext } from 'vitest';
+
 import { type ChildProcess, spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { request } from 'node:http';
 import { join } from 'node:path';
 import { ZoomHelperProcess } from 'src-electron/main/zoom-helper-process';
+
+declare module 'vitest' {
+  interface TaskMeta {
+    /** Set by skipTurnedAway: see there. */
+    zoomTurnedAway?: boolean;
+  }
+}
 
 // Shared setup for the live Zoom tests (see README.md).
 
@@ -31,6 +40,22 @@ const readEnv = (): Record<string, string> => {
 export const env = { ...readEnv(), ...process.env } as Record<string, string>;
 export const meetingId = (env.ZOOM_TEST_MEETING_ID ?? '').replaceAll(/\D/g, '');
 export const canRunLive = !!meetingId && process.platform === 'win32';
+
+/**
+ * Skips a test whose test participants Zoom's web client all turned away:
+ * that says nothing about M³ or the Zoom app, so what the host side checked
+ * must still have passed before. The mark survives in Vitest's JSON report,
+ * where the daily CI check (.github/workflows/zoom-compat.yml) looks for it
+ * to try again on another runner.
+ */
+export const skipTurnedAway = (context: TestContext) => {
+  context.task.meta.zoomTurnedAway = true;
+  context.skip('Zoom turned every test participant away');
+};
+
+/** Where each test participant got to, for a failure message. */
+export const describePhases = (list: { name: string; phase: string }[]) =>
+  list.map((p) => `${p.name}: ${p.phase}`).join(', ') || 'none started';
 
 export const titles = {
   micOffTitle: env.ZOOM_TEST_MIC_OFF_TITLE || null,

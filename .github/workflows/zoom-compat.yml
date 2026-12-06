@@ -1,0 +1,459 @@
+name: Zoom compatibility check
+
+# Once a day, when Zoom has shipped a version of its Windows app that hasn't
+# passed yet (release notes: https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0061222),
+# installs it on a GitHub-hosted Windows runner, joins the dedicated test
+# meeting as a guest, claims host with the host key, and runs the live Zoom
+# tests (test/zoom-live) against it, with one test participant in a browser.
+# A failure, confirmed by a second attempt on a fresh runner, opens a
+# zoom-compat issue with what failed; a later pass of the latest Zoom closes
+# it. See test/zoom-live/README.md ("Daily check on GitHub").
+#
+# Secrets, all from the dedicated test account (never a real congregation
+# meeting): ZOOM_TEST_MEETING_ID, ZOOM_TEST_PASSCODE and ZOOM_TEST_HOST_KEY,
+# plus ZOOM_CI_ARTIFACT_KEY, the password of the encrypted artifact with the
+# screenshots and logs. They go only to the steps that need them, never to
+# the third-party setup steps.
+
+on:
+  schedule:
+    - cron: '23 7 * * *'
+  workflow_dispatch:
+    inputs:
+      zoom-version:
+        description: Zoom version to test, such as 7.2.5.51704 (empty for the latest)
+        type: string
+        default: ''
+      force:
+        description: Test it even if it already passed
+        type: boolean
+        default: false
+      attempt:
+        description: Leave at 1 (a second attempt sets it)
+        type: string
+        default: '1'
+      previous-run:
+        description: Leave empty (a second attempt sets it)
+        type: string
+        default: ''
+  pull_request:
+    paths:
+      - .github/workflows/zoom-compat.yml
+      - scripts/zoom-ci/**
+      - scripts/zoom-live/**
+      - test/zoom-live/**
+
+# A new push to a pull request replaces its run; other runs never cancel each
+# other (the test job queues for the meeting instead).
+concurrency:
+  group: zoom-compat-${{ github.head_ref || github.run_id }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    name: Pick the Zoom version
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      last-passed: ${{ steps.decide.outputs.last-passed }}
+      latest: ${{ steps.pick.outputs.latest }}
+      test: ${{ steps.decide.outputs.test }}
+      version: ${{ steps.pick.outputs.version }}
+    steps:
+      - name: Ask Zoom for its latest Windows version
+        id: pick
+        env:
+          REQUESTED: ${{ inputs.zoom-version }}
+        run: |
+          latest=$(curl -fsSL --retry 3 --max-time 30 'https://zoom.us/rest/download?os=win' | jq -r '.result.downloadVO.zoomX64.version')
+          version="${REQUESTED:-$latest}"
+          for value in "$latest" "$version"; do
+            if [[ ! "$value" =~ ^[0-9]+(\.[0-9]+){3}$ ]]; then
+              echo "::error::Not a Zoom version: '$value'"
+              exit 1
+            fi
+          done
+          echo "Latest Zoom for Windows x64: $latest. Testing: $version."
+          echo "latest=$latest" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      # A passed version leaves a cache entry (see the report job). The newest
+      # entry, whatever its version, is the last version that passed; reading
+      # it every day keeps it from expiring.
+      - name: Look for an earlier pass
+        id: passed
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: zoom-compat-passed
+          key: zoom-compat-passed-${{ steps.pick.outputs.version }}
+          restore-keys: zoom-compat-passed-
+
+      - name: Decide whether to test
+        id: decide
+        env:
+          EVENT: ${{ github.event_name }}
+          FORCE: ${{ inputs.force }}
+          HAS_SECRETS: ${{ secrets.ZOOM_TEST_MEETING_ID != '' && secrets.ZOOM_TEST_PASSCODE != '' && secrets.ZOOM_TEST_HOST_KEY != '' && secrets.ZOOM_CI_ARTIFACT_KEY != '' }}
+          PASSED: ${{ steps.passed.outputs.cache-hit }}
+          VERSION: ${{ steps.pick.outputs.version }}
+        run: |
+          last_passed=$(tr -cd '0-9.' 2>/dev/null < zoom-compat-passed/version.txt || true)
+          test=false
+          if [ "$HAS_SECRETS" != true ]; then
+            reason="the test meeting's secrets aren't available (pull requests from forks don't get them)"
+          elif [ "$EVENT" = pull_request ]; then
+            test=true
+            reason='this pull request changes the check'
+          elif [ "$PASSED" = true ] && [ "$FORCE" != true ]; then
+            reason="Zoom $VERSION already passed"
+          else
+            test=true
+            reason="Zoom $VERSION hasn't passed yet (last version that passed: ${last_passed:-none recorded})"
+          fi
+          echo "Test: $test, because $reason."
+          echo "Test: **$test**, because $reason." >> "$GITHUB_STEP_SUMMARY"
+          echo "last-passed=$last_passed" >> "$GITHUB_OUTPUT"
+          echo "test=$test" >> "$GITHUB_OUTPUT"
+
+  test:
+    name: Live Zoom tests on Windows
+    needs: version
+    if: needs.version.outputs.test == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 90
+    # One run at a time in the test meeting.
+    concurrency:
+      group: zoom-test-meeting
+      cancel-in-progress: false
+    outputs:
+      fingerprint: ${{ steps.summary.outputs.fingerprint }}
+      result: ${{ steps.summary.outputs.result }}
+      summary: ${{ steps.summary.outputs.summary }}
+    env:
+      ZOOM_VERSION: ${{ needs.version.outputs.version }}
+      # What the live tests need besides the secrets (test/zoom-live/README.md),
+      # in the runner's language, English.
+      ZOOM_TEST_PARTICIPANTS: '1'
+      ZOOM_TEST_MIC_ON_TITLE: Mute
+      ZOOM_TEST_MIC_OFF_TITLE: Unmute
+      ZOOM_TEST_VIDEO_ON_TITLE: Stop my video
+      ZOOM_TEST_VIDEO_OFF_TITLE: Start my video
+      ZOOM_TEST_SHARE_BUTTON_TITLE: Share
+      ZOOM_TEST_HAND_ENTRY: Raise hand
+    steps:
+      # GitHub hides secrets in the log, but not the meeting ID as Zoom spaces
+      # it out.
+      - name: Hide the meeting ID as Zoom writes it
+        env:
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+        run: |
+          $id = $env:ZOOM_TEST_MEETING_ID -replace '\D', ''
+          $groupings = @(@(3, 3, 4), @(3, 4, 4), @(3, 4, 3), @(3, 3, 5))
+          foreach ($grouping in $groupings) {
+            if (($grouping | Measure-Object -Sum).Sum -ne $id.Length) { continue }
+            $parts = @(); $at = 0
+            foreach ($size in $grouping) { $parts += $id.Substring($at, $size); $at += $size }
+            foreach ($separator in ' ', '-', [char]0x00A0) { "::add-mask::$($parts -join $separator)" }
+          }
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Set the screen to 1920x1080
+        id: screen
+        shell: powershell
+        run: |
+          Set-DisplayResolution -Width 1920 -Height 1080 -Force
+          Add-Type -AssemblyName System.Windows.Forms
+          $screen = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          "Screen: $($screen.Width)x$($screen.Height)"
+          if ($screen.Width -ne 1920 -or $screen.Height -ne 1080) { throw 'The screen is still not 1920x1080' }
+
+      - name: Add a virtual sound card (VB-CABLE)
+        id: sound
+        uses: LABSN/sound-ci-helpers@8d23f568d34e481a2ce2bc94445795476d29b53a
+
+      - name: Add a virtual camera (UnityCapture's DirectShow filter)
+        id: camera
+        shell: powershell
+        run: |
+          # Shows a test pattern when nothing feeds it, so Zoom sees a live camera.
+          $ProgressPreference = 'SilentlyContinue'
+          $dir = Join-Path $env:RUNNER_TEMP 'unitycapture'
+          New-Item -ItemType Directory -Force $dir | Out-Null
+          $dll = Join-Path $dir 'UnityCaptureFilter64.dll'
+          Invoke-WebRequest 'https://raw.githubusercontent.com/schellingb/UnityCapture/3ed54c325e0ad71afcf4f246c07e5e17b3d7f2d2/Install/UnityCaptureFilter64.dll' -OutFile $dll
+          $hash = (Get-FileHash $dll -Algorithm SHA256).Hash
+          if ($hash -ne '72812F5363D8ECB45632253F8C8C888844B1B62E27616F3C8CC21064CCDE25E5') {
+            throw "Unexpected UnityCaptureFilter64.dll hash $hash"
+          }
+          $register = Start-Process regsvr32 -ArgumentList '/s', "`"$dll`"" -Wait -PassThru
+          if ($register.ExitCode -ne 0) { throw "regsvr32 exit code $($register.ExitCode)" }
+
+      - name: Let desktop apps use the microphone and camera
+        id: privacy
+        shell: powershell
+        run: |
+          # Without it, Zoom can't join computer audio.
+          foreach ($device in 'microphone', 'webcam') {
+            foreach ($root in 'HKLM:', 'HKCU:') {
+              $key = "$root\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\$device"
+              New-Item -Path "$key\NonPackaged" -Force | Out-Null
+              Set-ItemProperty -Path $key -Name Value -Value Allow
+              Set-ItemProperty -Path "$key\NonPackaged" -Name Value -Value Allow
+            }
+          }
+
+      - name: Install Zoom ${{ needs.version.outputs.version }}
+        id: install
+        shell: powershell
+        timeout-minutes: 10
+        run: |
+          # Windows PowerShell's progress bar slows big downloads to a crawl.
+          $ProgressPreference = 'SilentlyContinue'
+          $msi = Join-Path $env:RUNNER_TEMP 'ZoomInstallerFull.msi'
+          Invoke-WebRequest "https://zoom.us/client/$env:ZOOM_VERSION/ZoomInstallerFull.msi?archType=x64" -OutFile $msi
+          $signature = Get-AuthenticodeSignature $msi
+          "Signature: $($signature.Status) $($signature.SignerCertificate.Subject)"
+          if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'O="?Zoom (Video )?Communications') {
+            throw 'The Zoom installer is not signed by Zoom'
+          }
+          $log = Join-Path $env:RUNNER_TEMP 'zoom-ci\private\zoom-install.log'
+          New-Item -ItemType Directory -Force (Split-Path $log) | Out-Null
+          # No update in the middle of the check.
+          $install = Start-Process msiexec -ArgumentList '/i', "`"$msi`"", '/qn', '/norestart', 'ZoomAutoUpdate=false', '/l*v', "`"$log`"" -Wait -PassThru
+          if ($install.ExitCode -ne 0) { throw "msiexec exit code $($install.ExitCode)" }
+          $exe = Join-Path $env:ProgramFiles 'Zoom\bin\Zoom.exe'
+          "Installed: $exe $((Get-Item $exe).VersionInfo.FileVersion)"
+
+      - name: Set up Node
+        id: node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24
+          cache: 'yarn'
+
+      - name: Install dependencies
+        id: deps
+        run: |
+          yarn install --immutable
+          yarn quasar prepare
+
+      # Also builds the UI Automation interop assembly the scripts below load.
+      - name: Start M³'s Zoom helper
+        id: helper
+        shell: powershell
+        run: ./scripts/zoom-ci/helper-requests.ps1 -Label 01-helper -Requests '{"type":"ping","echo":"hi"}'
+
+      - name: Look at the runner
+        continue-on-error: true
+        shell: powershell
+        run: ./scripts/zoom-ci/probe.ps1 -Label 02-runner | Out-Null
+
+      - name: Take a screenshot every 15 s (encrypted before upload)
+        shell: powershell
+        run: |
+          $shots = Start-Process powershell.exe -WindowStyle Hidden -PassThru -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$PWD\scripts\zoom-ci\screenshots.ps1`""
+          Add-Content -Path $env:GITHUB_ENV -Value "ZOOM_CI_SCREENSHOTS_PID=$($shots.Id)" -Encoding ascii
+
+      - name: Start Zoom
+        id: start
+        shell: powershell
+        timeout-minutes: 5
+        run: ./scripts/zoom-ci/zoom-act.ps1 -Action start -TimeoutSeconds 90
+
+      - name: Join the test meeting as a guest
+        id: join
+        shell: powershell
+        timeout-minutes: 5
+        env:
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+          ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
+          ZOOM_TEST_HOST_KEY: ${{ secrets.ZOOM_TEST_HOST_KEY }}
+        run: ./scripts/zoom-ci/zoom-act.ps1 -Action join
+
+      # "Claim host" is at the bottom of the participants panel, which the
+      # helper's participants request opens.
+      - name: Claim host with the host key
+        id: claim
+        shell: powershell
+        timeout-minutes: 5
+        env:
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+          ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
+          ZOOM_TEST_HOST_KEY: ${{ secrets.ZOOM_TEST_HOST_KEY }}
+        run: |
+          ./scripts/zoom-ci/helper-requests.ps1 -Label 03-joined -Requests '{"type":"meeting"};;{"type":"participants"}' -AllowErrors
+          ./scripts/zoom-ci/zoom-act.ps1 -Action claim -TimeoutSeconds 45
+          ./scripts/zoom-ci/helper-requests.ps1 -Label 04-host -Requests '{"type":"join-audio"};;{"type":"participants"};;{"type":"diagnose"}' -AllowErrors
+
+      # Each suite writes what it found to $ZOOM_CI_REPORT
+      # (test/zoom-live/ci-reporter.ts); the summary step reads them.
+      - name: 'Live tests: sharing the media window'
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          ZOOM_CI_REPORT: ${{ runner.temp }}/zoom-ci/private/reports/share.json
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+          ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
+        run: yarn vitest run --config test/zoom-live/vitest.config.mts test/zoom-live/zoom-share.live.test.ts
+
+      - name: 'Live tests: edge cases'
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          ZOOM_CI_REPORT: ${{ runner.temp }}/zoom-ci/private/reports/edge.json
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+          ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
+        run: yarn vitest run --config test/zoom-live/vitest.config.mts test/zoom-live/zoom-edge.live.test.ts
+
+      - name: 'Live tests: startup check'
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          ZOOM_CI_REPORT: ${{ runner.temp }}/zoom-ci/private/reports/startup.json
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+          ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
+        run: yarn vitest run --config test/zoom-live/vitest.config.mts test/zoom-live/zoom-startup.live.test.ts
+
+      - name: 'Live tests: every action, with a test participant'
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          ZOOM_CI_REPORT: ${{ runner.temp }}/zoom-ci/private/reports/actions.json
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+          ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
+        run: yarn vitest run --config test/zoom-live/vitest.config.mts test/zoom-live/zoom.live.test.ts
+
+      - name: 'Live tests: raised hands'
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          ZOOM_CI_REPORT: ${{ runner.temp }}/zoom-ci/private/reports/hand.json
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+          ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
+        run: yarn vitest run --config test/zoom-live/vitest.config.mts test/zoom-live/zoom-hand.live.test.ts
+
+      - name: Look at Zoom at the end
+        if: always() && steps.helper.outcome == 'success'
+        continue-on-error: true
+        shell: powershell
+        env:
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+          ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
+          ZOOM_TEST_HOST_KEY: ${{ secrets.ZOOM_TEST_HOST_KEY }}
+        run: ./scripts/zoom-ci/probe.ps1 -Label 99-end -DumpZoom | Out-Null
+
+      - name: Sum up
+        id: summary
+        if: always()
+        env:
+          ZOOM_CI_ATTEMPT: ${{ inputs.attempt || '1' }}
+          ZOOM_CI_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          ZOOM_CI_SETUP: >-
+            {"devices":"${{ (steps.screen.outcome == 'success' && steps.sound.outcome == 'success' && steps.camera.outcome == 'success' && steps.privacy.outcome == 'success') && 'success' || 'failure' }}",
+            "install":"${{ steps.install.outcome }}",
+            "deps":"${{ (steps.node.outcome == 'success' && steps.deps.outcome == 'success') && 'success' || steps.deps.outcome }}",
+            "helper":"${{ steps.helper.outcome }}",
+            "start":"${{ steps.start.outcome }}",
+            "join":"${{ steps.join.outcome }}",
+            "claim":"${{ steps.claim.outcome }}"}
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+          ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
+          ZOOM_TEST_HOST_KEY: ${{ secrets.ZOOM_TEST_HOST_KEY }}
+        run: node scripts/zoom-ci/summarize.mjs
+
+      - name: Encrypt the screenshots, logs and reports
+        if: always()
+        env:
+          ZOOM_CI_ARTIFACT_KEY: ${{ secrets.ZOOM_CI_ARTIFACT_KEY }}
+        run: |
+          if ($env:ZOOM_CI_SCREENSHOTS_PID) {
+            Stop-Process -Id $env:ZOOM_CI_SCREENSHOTS_PID -Force -ErrorAction SilentlyContinue
+          }
+          $private = Join-Path $env:RUNNER_TEMP 'zoom-ci\private'
+          New-Item -ItemType Directory -Force $private | Out-Null
+          # zoom-hand.live.test.ts's report.
+          if (Test-Path 'reports\zoom-live') {
+            Copy-Item 'reports\zoom-live' (Join-Path $private 'hand-reports') -Recurse -Force
+          }
+          $archive = Join-Path $env:RUNNER_TEMP 'zoom-ci\zoom-compat-private.7z'
+          & 'C:\Program Files\7-Zip\7z.exe' a -t7z -mhe=on "-p$env:ZOOM_CI_ARTIFACT_KEY" $archive "$private\*" | Select-Object -Last 2
+          if ($LASTEXITCODE -ne 0) { throw "7-Zip exit code $LASTEXITCODE" }
+
+      - name: Upload them
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: zoom-compat-private
+          path: ${{ runner.temp }}/zoom-ci/zoom-compat-private.7z
+          if-no-files-found: ignore
+          overwrite: true
+          retention-days: 14
+
+      - name: Fail when a check failed
+        if: always() && steps.summary.outputs.result != 'passed'
+        env:
+          RESULT: ${{ steps.summary.outputs.result }}
+        run: |
+          if ($env:RESULT -eq 'turned-away') {
+            "::warning::Zoom's web client turned the test participants away, so the checks that need them couldn't run (everything else passed)."
+            exit 0
+          }
+          "::error::The Zoom compatibility check didn't pass ($env:RESULT): see the job summary."
+          exit 1
+
+  report:
+    name: Report
+    needs: [version, test]
+    if: always() && github.event_name != 'pull_request' && needs.test.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      # Starts the second attempt.
+      actions: write
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/zoom-ci
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24
+
+      - name: Remember that this version passed
+        if: needs.test.outputs.result == 'passed'
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          mkdir -p zoom-compat-passed
+          echo "$VERSION" > zoom-compat-passed/version.txt
+
+      - name: Save it for the next runs
+        if: needs.test.outputs.result == 'passed'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: zoom-compat-passed
+          key: zoom-compat-passed-${{ needs.version.outputs.version }}
+
+      - name: Open, update or close the issue, or try again
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ZOOM_CI_ATTEMPT: ${{ inputs.attempt || '1' }}
+          ZOOM_CI_FINGERPRINT: ${{ needs.test.outputs.fingerprint }}
+          ZOOM_CI_PREVIOUS_RUN: ${{ inputs.previous-run }}
+          ZOOM_CI_RESULT: ${{ needs.test.outputs.result }}
+          ZOOM_CI_SUMMARY: ${{ needs.test.outputs.summary }}
+          ZOOM_CI_TEST_JOB: ${{ needs.test.result }}
+          ZOOM_LAST_PASSED: ${{ needs.version.outputs.last-passed }}
+          ZOOM_LATEST_VERSION: ${{ needs.version.outputs.latest }}
+          ZOOM_VERSION: ${{ needs.version.outputs.version }}
+        run: node scripts/zoom-ci/report.mjs

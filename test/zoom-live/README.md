@@ -1,4 +1,4 @@
-# Live Zoom test (local only)
+# Live Zoom test
 
 `yarn test:zoom-live` checks the Zoom Meeting Manager against the real Zoom
 desktop app on your computer:
@@ -33,8 +33,11 @@ desktop app on your computer:
   below), so a report from another Zoom language can be reproduced by
   switching this computer's Zoom to that language.
 
-It never runs in CI or in `yarn test:unit`. The same checks are available in
-development builds from the Zoom popup ("Test Zoom integration").
+It never runs in `yarn test:unit` or the regular CI. A daily GitHub workflow
+runs it against each new Zoom version (see
+[Daily check on GitHub](#daily-check-on-github)). The same checks are
+available in development builds from the Zoom popup ("Test Zoom
+integration").
 
 > Use a test meeting you host, never a real congregation meeting: the test
 > mutes everyone, admits people from the waiting room, and shares a window.
@@ -117,12 +120,79 @@ Pieces you can also run on their own:
 - `powershell -ExecutionPolicy Bypass -File scripts/zoom-live/fake-media-window.ps1`
   opens the stand-in media window.
 
+## Daily check on GitHub
+
+`.github/workflows/zoom-compat.yml` runs these tests on a GitHub-hosted
+Windows runner whenever Zoom has shipped a Windows version that hasn't passed
+yet (it asks Zoom for its latest version once a day):
+
+1. It prepares the runner (1920x1080 screen, a virtual sound card and
+   camera, microphone access), installs that Zoom version (checking Zoom's
+   signature) and starts M³'s Zoom helper.
+2. Zoom joins the test meeting as a guest, "M3 CI Host" (the runner never
+   signs in), and claims host with the host key.
+3. It runs `zoom-share`, `zoom-edge`, `zoom-startup`, `zoom` and `zoom-hand`
+   in turn, in English, with one test participant
+   (`scripts/zoom-live/participants.mjs`).
+4. A result other than a pass starts the check once more, on a fresh runner.
+   If that one fails too, it opens an issue labelled `zoom-compat` with what
+   failed, or comments on the open one if what fails has changed. When the
+   latest Zoom passes, it closes that issue and remembers the version, so it
+   isn't tested again.
+
+If Zoom's web client turns the test participant away on both runners, the
+run fails without an issue: everything else passed, and the next day's run
+tries again. A pull request that changes the check or these tests runs it
+too, but never opens issues.
+
+To check a version now, run the workflow from the Actions tab: leave
+"Zoom version" empty for the latest, and tick "force" to test a version
+that already passed.
+
+The scripts in `scripts/zoom-ci/` do what a developer's computer takes for
+granted: `zoom-act.ps1` starts Zoom, joins and claims host, `probe.ps1`
+records the runner and Zoom's windows, `helper-requests.ps1` sends requests
+to the helper, and `summarize.mjs` and `report.mjs` turn the suites' reports
+(written by `ci-reporter.ts`) into the job summary and the issue.
+
+### What the check can't cover
+
+- Dual window and anything else that needs a second monitor (skipped).
+- Zoom in other languages, and Zoom signed in as the host.
+- Waiting rooms: the test meeting has none, so admitting participants only
+  runs locally.
+
+### The test account
+
+The check uses a free Zoom account of its own, never a real congregation
+meeting. In its settings:
+
+- Meetings: "Allow participants to join before host" on, "Waiting Room"
+  off, a passcode on, joining from the browser allowed, and email
+  notifications off.
+- Its Personal Room: the same join-before-host and waiting room settings
+  (they are set per meeting too).
+- Profile: the host key.
+
+The repository secrets `ZOOM_TEST_MEETING_ID` (the Personal Meeting ID),
+`ZOOM_TEST_PASSCODE` and `ZOOM_TEST_HOST_KEY` hold that meeting.
+`ZOOM_CI_ARTIFACT_KEY` is the password of each run's `zoom-compat-private`
+artifact: screenshots every 15 seconds, the helper's replies, Zoom's UI
+Automation tree and the suites' reports, which show the meeting and so are
+never uploaded in the clear. To open one:
+
+```sh
+7z x zoom-compat-private.7z -p<ZOOM_CI_ARTIFACT_KEY>
+```
+
 ## Troubleshooting
 
-- **"Zoom turned the test participants away"**: Zoom's web client sometimes
+- **"Zoom turned every test participant away"**: Zoom's web client sometimes
   rejects automated browsers, more often after many joins in a short time.
-  The participants retry a few times; wait a while and run it again, and
-  keep a participants session running between runs (see above).
+  The participants retry a few times. If they are all turned away, the
+  checks that need them are skipped (not failed) once the host side has
+  passed. Wait a while and run it again, and keep a participants session
+  running between runs (see above).
 - **The meeting ends after 40 minutes**: a free Zoom account limits meetings
   with three or more people. Rerun the test; it starts a new meeting.
 - **A step fails after a Zoom update**: Zoom's window classes or the order of
