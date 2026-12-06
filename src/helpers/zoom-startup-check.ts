@@ -19,6 +19,7 @@ import {
   describeSnapshotTitles,
   describeZoomTitles,
   diagnoseZoom,
+  getZoomMeetingIdToOpen,
   getZoomMeetingState,
   getZoomSnapshot,
   getZoomTitlesFromSettings,
@@ -45,6 +46,7 @@ import {
   type ZoomSelfTestStepId,
 } from 'src/helpers/zoom-self-test';
 import { log } from 'src/shared/vanilla';
+import { describeZoomMeetingIdShape } from 'src/utils/zoom';
 import { SCREEN_PRIORITY, useAttentionStore } from 'stores/attention';
 import {
   dismissZoomHelperStartFailedNotice,
@@ -381,8 +383,13 @@ const checkMeetingUntilStopped = async (
   const open = !meetingToOpen || (await openMeeting(meetingToOpen, signal));
   if (signal.aborted) return stopped();
   if (!open) {
+    // What was typed in the settings, without the ID: a meeting ID with
+    // spaces, or an invitation link, can tell why (MMM-V2-3MW).
+    const typed = describeZoomMeetingIdShape(
+      useCurrentStateStore().currentSettings?.zoomMeetingManagerMeetingId,
+    );
     return meetingNotFound(
-      `meeting: not open ${MEETING_OPEN_TIMEOUT_MS / 1000} s after opening it`,
+      `meeting: not open ${MEETING_OPEN_TIMEOUT_MS / 1000} s after opening it, its ID typed as ${typed}`,
     );
   }
   if (!mayPress) return checkWithoutPressing(signal);
@@ -410,9 +417,6 @@ const checkMeeting = (meetingToOpen: string | undefined, mayPress: boolean) =>
     ),
   );
 
-const getMeetingId = () =>
-  useCurrentStateStore().currentSettings?.zoomMeetingManagerMeetingId?.trim();
-
 /**
  * What a check can do, given what Zoom shows (null: the helper couldn't
  * tell). On its own, it only runs in the meeting's window (see
@@ -434,7 +438,9 @@ const planCheck = (
     if (opening !== 'now') return { checkInSeconds: opening };
   }
   if (meeting.found) return {};
-  const meetingId = getMeetingId();
+  // Only ever a meeting ID M³ can read (see getZoomMeetingIdToOpen): none
+  // in what was typed counts as none at all, which Settings asks for.
+  const meetingId = getZoomMeetingIdToOpen();
   if (meetingId) return { meetingToOpen: meetingId };
   return manual ? 'no-meeting' : null;
 };

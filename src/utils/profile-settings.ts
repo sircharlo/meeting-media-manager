@@ -3,6 +3,7 @@ import type { SettingsValues } from 'src/types';
 import { defaultSettings } from 'src/constants/settings';
 import { cloneMeetingQuickActionSettings } from 'src/utils/clone-settings';
 import { moveTimerRemoteSettings } from 'src/utils/remote-view-settings';
+import { clearUnusableZoomMeetingId } from 'src/utils/zoom';
 
 const PROFILE_SETTINGS_EXPORT_VERSION = 1;
 
@@ -82,10 +83,13 @@ export const normalizeProfileSettings = (value: unknown): SettingsValues => {
     );
   }
 
-  return cloneMeetingQuickActionSettings({
+  const settings = cloneMeetingQuickActionSettings({
     ...defaultSettings,
     ...importedSettings,
   });
+  // A file from before Settings checked the Zoom meeting ID.
+  clearUnusableZoomMeetingId(settings);
+  return settings;
 };
 
 export const exportProfileSettingsToFile = async (

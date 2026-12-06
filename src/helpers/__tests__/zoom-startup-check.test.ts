@@ -495,7 +495,7 @@ describe('Zoom startup check', () => {
     const outcome = runZoomStartupCheck();
     await vi.runAllTimersAsync();
     expect(await outcome).toBe('passed');
-    expect(launch).toHaveBeenCalledWith('123 456 7890');
+    expect(launch).toHaveBeenCalledWith('1234567890');
     expect(zoom.runZoomSelfTest).toHaveBeenCalledOnce();
   });
 
@@ -522,7 +522,7 @@ describe('Zoom startup check', () => {
     await vi.runAllTimersAsync();
 
     expect(await outcome).toBe('passed');
-    expect(launch).toHaveBeenCalledWith('123 456 7890');
+    expect(launch).toHaveBeenCalledWith('1234567890');
     expect(zoom.runZoomSelfTest).toHaveBeenCalledWith(
       expect.objectContaining({
         steps: [
@@ -578,7 +578,10 @@ describe('Zoom startup check', () => {
             dialogs: { 'SomeZoomDialog 420x240': ['Join', 'Cancel'] },
             failedActionDetails: [],
             failedActions: [],
-            failedSteps: ['meeting: not open 90 s after opening it'],
+            // What was typed in the settings, without the ID itself.
+            failedSteps: [
+              'meeting: not open 90 s after opening it, its ID typed as 999 999 9999',
+            ],
             meeting: false,
             namesChanged: false,
             problems: ['zoom-check-problem-meeting'],
@@ -625,6 +628,53 @@ describe('Zoom startup check', () => {
     expect(zoomState.checkedCongregations).toEqual([]);
     // Nothing was opened, so there's nothing to look at in Zoom.
     expect(zoom.getZoomSnapshot).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['123 4567 8901', '12345678901'],
+    ['123-4567-8901', '12345678901'],
+    ['https://us02web.zoom.us/j/12345678901?pwd=abc123', '12345678901'],
+  ])(
+    'opens the meeting with the ID in %j, never as typed (MMM-V2-3MW)',
+    async (typed, meetingId) => {
+      vi.useFakeTimers();
+      const { runZoomStartupCheck } = await import('../zoom-startup-check');
+      currentState.currentSettings.zoomMeetingManagerMeetingId = typed;
+      const launch = meetingClosedUntilLaunched();
+
+      const outcome = runZoomStartupCheck();
+      await vi.runAllTimersAsync();
+
+      expect(await outcome).toBe('passed');
+      // Zoom, given the ID with its spaces or dashes, says it's invalid; given
+      // the link, it opens nothing and keeps its Join button greyed out.
+      expect(launch).toHaveBeenCalledExactlyOnceWith(meetingId);
+    },
+  );
+
+  it('opens nothing when no meeting ID is in what was typed, as with none at all', async () => {
+    const { runZoomStartupCheck } = await import('../zoom-startup-check');
+    currentState.currentSettings.zoomMeetingManagerMeetingId =
+      'https://zoom.us/my/kingdom-hall';
+    const launch = meetingClosedUntilLaunched();
+
+    expect(await runZoomStartupCheck()).toBe('skipped');
+    // Zoom, given a link that way, keeps its Join button greyed out.
+    expect(launch).not.toHaveBeenCalled();
+    expect(prompt.ask).not.toHaveBeenCalled();
+    expect(zoom.withZoomRun).not.toHaveBeenCalled();
+  });
+
+  it('says there is no meeting ID when tested again with none in what was typed', async () => {
+    const { runZoomStartupCheck } = await import('../zoom-startup-check');
+    currentState.currentSettings.zoomMeetingManagerMeetingId = '12345';
+    const launch = meetingClosedUntilLaunched();
+
+    expect(await runZoomStartupCheck({ manual: true })).toBe('skipped');
+    expect(launch).not.toHaveBeenCalled();
+    expect(notification()?.caption).toBe(
+      'Set a Zoom meeting ID in the settings to launch the meeting from here.',
+    );
   });
 
   it('checks again when Zoom changed, even if today was checked already', async () => {

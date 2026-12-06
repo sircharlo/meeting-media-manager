@@ -13,6 +13,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 
 ### 🐞 Bug Fixes
 
+- 🐞 **Zoom Meeting Manager**: A Zoom meeting ID typed in Settings with its spaces or dashes, like **123 4567 8901**, or pasted as the meeting's invitation link, didn't open the meeting. M³ passed it to Zoom as it was typed. Zoom then said the meeting ID was invalid or, given an invitation link, did nothing at all and greyed out its **Join** and **New meeting** buttons until it was restarted, so the meeting couldn't be joined from Zoom either. The check before the meeting then reported that the meeting didn't open and paused the Zoom automations. M³ now reads the meeting ID out of what was typed, as the setup assistant already did, and only ever passes Zoom the ID itself. A meeting ID setting with no meeting ID in it at all, such as a personal link's name, is cleared, so M³ asks for the meeting ID as it does when none is set, and Settings no longer saves such a value.
 - 🐞 **Zoom Meeting Manager**: After a video or audio file shared in Zoom, the host microphone could stay muted, and M³ said it couldn't unmute it: Zoom now and then ignores the press of its share toolbar's microphone button, even when M³ presses it a second time. M³ now makes that second press another way, which the share toolbar also takes, whether Zoom shows or hides it. And if the microphone is still muted when the share ends, M³ unmutes it once more from Zoom's meeting window.
 - 🐞 **Zoom Meeting Manager**: Stopping a share in Zoom could now and then fail, with M³ saying that Zoom was still sharing. From time to time Zoom folds its share toolbar up into its **You are screen sharing** bar, which moves the **Stop share** button, and M³ pressed it again where it had been. M³ now looks for the button again before each new try.
 - 🐞 **Zoom Meeting Manager**: For a profile where the setup assistant hasn't learned Zoom's microphone buttons yet, M³ no longer tries to mute the host microphone for each video, only to warn that it couldn't. It leaves the microphone as it is, as the meeting settings already do, until the setup assistant is done.
@@ -21,6 +22,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 
 ### 🔧 Chores
 
+- 🔧 **Privacy**: When M³ opened the Zoom meeting by itself before a meeting, it wrote the meeting ID in its log, which an error report sent afterwards could include. It no longer does, as the privacy policy says.
 - 🔧 **Error Reporting**: A language's font that the computer can't download, on a network that blocks its server for example, is no longer reported as an error. One the server answers with an error for, such as a missing file, still is, with what the server answered. A failure to switch the Zoom host microphone for media is no longer reported when the meeting has closed or Zoom's microphone buttons aren't learned yet, and M³'s Zoom helper now says when it's missing those buttons' names, instead of that it couldn't find the share toolbar's microphone button.
 
 ## v26.12.2

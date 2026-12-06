@@ -28,6 +28,7 @@ import { describeForReport, log } from 'src/shared/vanilla';
 import {
   areZoomButtonsLearned,
   isOlderZoomVersion,
+  parseZoomMeetingId,
   zoomReleaseOf,
 } from 'src/utils/zoom';
 import {
@@ -1193,6 +1194,15 @@ export const automateZoomSettingsOnMusicStart = async (now = new Date()) => {
 };
 
 /**
+ * The meeting ID M³ opens the congregation's meeting with: the one in the
+ * settings, read out of what was typed there, with its spaces or dashes, or
+ * in an invitation link (see parseZoomMeetingId). Null without one M³ can
+ * read, as nothing else may go to Zoom (see ZOOM_MEETING_ID_PATTERN).
+ */
+export const getZoomMeetingIdToOpen = () =>
+  parseZoomMeetingId(getSettings()?.zoomMeetingManagerMeetingId);
+
+/**
  * Launches the congregation's Zoom meeting, if enabled and no meeting is
  * open yet. (Triggered before each meeting: see zoom-meeting-day.ts.)
  */
@@ -1201,7 +1211,7 @@ export const autoLaunchZoomMeetingIfNeeded = async () => {
   if (!settings?.zoomMeetingManagerEnable) return;
   if (!settings.zoomMeetingManagerAutoLaunchMeeting) return;
 
-  const meetingId = settings.zoomMeetingManagerMeetingId?.trim();
+  const meetingId = getZoomMeetingIdToOpen();
   if (!meetingId) return;
 
   if (!(await zoomAutomationsAllowed('Zoom meeting auto-launch'))) return;
@@ -1209,9 +1219,7 @@ export const autoLaunchZoomMeetingIfNeeded = async () => {
   const meeting = await getZoomMeetingState();
   if (meeting?.found) return;
 
-  log('Auto-launching Zoom meeting before meeting start', 'zoom', 'info', {
-    meetingId,
-  });
+  log('Auto-launching Zoom meeting before meeting start', 'zoom', 'info');
   globalThis.electronApi.launchZoomMeeting(meetingId);
 };
 

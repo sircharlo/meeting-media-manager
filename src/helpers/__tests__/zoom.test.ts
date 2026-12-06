@@ -21,7 +21,7 @@ const currentSettings = {
   zoomMeetingManagerAutomateMeetingAudioSettings: false,
   zoomMeetingManagerAutomatePostMeetingAudioSettings: false,
   zoomMeetingManagerEnable: true,
-  zoomMeetingManagerMeetingId: '123 456' as null | string,
+  zoomMeetingManagerMeetingId: '123 456 7890' as null | string,
   zoomMeetingManagerMuteHostMicDuringMedia: false,
   zoomMeetingManagerPostMeetingAskToUnmute: true,
   zoomMicOffTitle: 'Unmute' as null | string,
@@ -714,7 +714,26 @@ describe('Zoom meeting auto-launch', () => {
 
     await autoLaunchZoomMeetingIfNeeded();
 
-    expect(launchZoomMeetingMock).toHaveBeenCalledWith('123 456');
+    // Its digits only: Zoom, given the spaces, says the ID is invalid.
+    expect(launchZoomMeetingMock).toHaveBeenCalledWith('1234567890');
+  });
+
+  it('launches nothing when no meeting ID is in what was typed (MMM-V2-3MW)', async () => {
+    Object.assign(currentSettings, {
+      zoomMeetingManagerAutoLaunchMeeting: true,
+      zoomMeetingManagerMeetingId: 'https://zoom.us/my/kingdom-hall',
+    });
+    meetingFound = false;
+    const { autoLaunchZoomMeetingIfNeeded } = await import('../zoom');
+
+    try {
+      await autoLaunchZoomMeetingIfNeeded();
+    } finally {
+      currentSettings.zoomMeetingManagerMeetingId = '123 456 7890';
+    }
+
+    // Zoom, given a link that way, would keep its Join button greyed out.
+    expect(launchZoomMeetingMock).not.toHaveBeenCalled();
   });
 
   it('does not launch a second meeting', async () => {

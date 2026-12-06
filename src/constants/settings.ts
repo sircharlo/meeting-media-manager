@@ -727,7 +727,7 @@ export const settingsDefinitions: SettingsItems = {
     depends: 'zoomMeetingManagerEnable',
     group: 'integrations',
     platforms: ['win32'],
-    rules: ['notEmpty'],
+    rules: ['notEmpty', 'zoomMeetingId'],
     subgroup: 'zoomMeetingManager',
     type: 'text',
   },

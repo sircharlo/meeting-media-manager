@@ -326,10 +326,32 @@ describe('DialogZoomMeetingManagerPopup', () => {
     const launchSpy = vi.spyOn(globalThis.electronApi, 'launchZoomMeeting');
     launchSpy.mockImplementation(() => undefined);
 
-    await mountPopup({ settings: { zoomMeetingManagerMeetingId: ' 123 ' } });
+    await mountPopup({
+      settings: {
+        zoomMeetingManagerMeetingId:
+          ' https://us02web.zoom.us/j/12345678901?pwd=abc123 ',
+      },
+    });
     findButton('Launch Zoom meeting').click();
 
-    expect(launchSpy).toHaveBeenCalledWith('123');
+    // The meeting ID only (MMM-V2-3MW): Zoom, given the link, opens nothing.
+    expect(launchSpy).toHaveBeenCalledWith('12345678901');
+  });
+
+  it('sends to the meeting ID setting when no meeting ID is in what was typed', async () => {
+    const launchSpy = vi.spyOn(globalThis.electronApi, 'launchZoomMeeting');
+
+    await mountPopup({
+      settings: { zoomMeetingManagerMeetingId: 'https://zoom.us/my/hall' },
+    });
+
+    expect(() => findButton('Launch Zoom meeting')).toThrow();
+    // As with none at all.
+    expect(document.body.textContent).toContain(
+      'Set a Zoom meeting ID in the settings',
+    );
+    expect(isDisabled(findButton('Go to Settings'))).toBe(false);
+    expect(launchSpy).not.toHaveBeenCalled();
   });
 
   it('sends to the meeting ID setting when none is set', async () => {
@@ -351,7 +373,7 @@ describe('DialogZoomMeetingManagerPopup', () => {
     useAppSettingsStore().zoomLayout.enabled = true;
     await mountPopup({
       meeting: MEETING,
-      settings: { zoomMeetingManagerMeetingId: '123' },
+      settings: { zoomMeetingManagerMeetingId: '123 456 7890' },
     });
 
     expect(() => findButton('Launch Zoom meeting')).toThrow();

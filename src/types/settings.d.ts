@@ -206,7 +206,8 @@ export type SettingsItemListKey =
 
 export type SettingsItemOption = 'coTuesdays' | 'futureDate' | 'meetingTime';
 
-export type SettingsItemRule = 'notEmpty' | 'portNumber' | 'regular';
+export type SettingsItemRule =
+  'notEmpty' | 'portNumber' | 'regular' | 'zoomMeetingId';
 
 export type SettingsItems = Record<keyof SettingsValues, SettingsItem>;
 

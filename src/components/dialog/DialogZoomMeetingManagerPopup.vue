@@ -439,6 +439,7 @@ import {
 } from 'src/helpers/zoom';
 import { arrangeZoomWindows } from 'src/helpers/zoom-layout';
 import { runZoomStartupCheck } from 'src/helpers/zoom-startup-check';
+import { parseZoomMeetingId } from 'src/utils/zoom';
 import { useAppSettingsStore } from 'stores/app-settings';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useHandAlertStore } from 'stores/hand-alert';
@@ -561,8 +562,13 @@ const toggleLogs = () => {
   logsExpanded.value = showLogs.value;
 };
 
+// Only ever a meeting ID M³ can read: Zoom, given anything else, opens
+// nothing (see ZOOM_MEETING_ID_PATTERN). None in what was typed counts as
+// none at all, which Settings asks for.
 const meetingId = computed(
-  () => currentSettings.value?.zoomMeetingManagerMeetingId?.trim() ?? '',
+  () =>
+    parseZoomMeetingId(currentSettings.value?.zoomMeetingManagerMeetingId) ??
+    '',
 );
 
 const showMeetingSettingsSection = computed(
