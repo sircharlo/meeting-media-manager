@@ -3,6 +3,8 @@ name: Zoom CI spike
 # Throwaway spike: can a GitHub-hosted Windows runner run the live Zoom tests
 # (test/zoom-live)? Phase 1 needs no secrets: desktop session, screen size,
 # virtual sound card and camera, the latest Zoom, and M³'s Zoom helper.
+# Phase 2 joins the test meeting as a guest, claims host with the host key
+# and runs the live tests, with one browser participant.
 
 on:
   push:
@@ -20,7 +22,16 @@ permissions:
 jobs:
   probe:
     runs-on: windows-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
+    env:
+      # What the live tests need besides the secrets (see test/zoom-live/README.md),
+      # for an English Zoom.
+      ZOOM_TEST_PARTICIPANTS: '1'
+      ZOOM_TEST_MIC_ON_TITLE: Mute
+      ZOOM_TEST_MIC_OFF_TITLE: Unmute
+      ZOOM_TEST_VIDEO_ON_TITLE: Stop Video
+      ZOOM_TEST_VIDEO_OFF_TITLE: Start Video
+      ZOOM_TEST_SHARE_BUTTON_TITLE: Share
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
@@ -46,6 +57,7 @@ jobs:
         shell: powershell
         run: |
           # Shows a test pattern when nothing feeds it, so Zoom sees a live camera.
+          $ProgressPreference = 'SilentlyContinue'
           $dir = Join-Path $env:RUNNER_TEMP 'unitycapture'
           New-Item -ItemType Directory -Force $dir | Out-Null
           $dll = Join-Path $dir 'UnityCaptureFilter64.dll'
@@ -59,7 +71,10 @@ jobs:
 
       - name: Install the latest Zoom
         shell: powershell
+        timeout-minutes: 10
         run: |
+          # Windows PowerShell's progress bar slows big downloads to a crawl.
+          $ProgressPreference = 'SilentlyContinue'
           $info = Invoke-RestMethod 'https://zoom.us/rest/download?os=win'
           $version = $info.result.downloadVO.zoomX64.version
           if ($version -notmatch '^\d+(\.\d+){3}$') { throw "Unexpected Zoom version '$version'" }
@@ -94,6 +109,127 @@ jobs:
           Start-Sleep -Seconds 40
           ./scripts/zoom-ci/probe.ps1 -Label 04-zoom-started -DumpZoom
           ./scripts/zoom-ci/helper-requests.ps1 -Label 05-helper-zoom-home -Requests '{"type":"meeting"};;{"type":"snapshot"}'
+
+      # Phase 2: the test meeting. Secrets go only to the steps that need
+      # them (never to the third-party setup steps above).
+      - name: Check for the test meeting's secrets
+        id: meeting
+        shell: powershell
+        env:
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+          ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
+          ZOOM_TEST_HOST_KEY: ${{ secrets.ZOOM_TEST_HOST_KEY }}
+        run: |
+          $missing = @('ZOOM_TEST_MEETING_ID', 'ZOOM_TEST_PASSCODE', 'ZOOM_TEST_HOST_KEY') |
+            Where-Object { -not [Environment]::GetEnvironmentVariable($_) }
+          if ($missing) { "Phase 2 skipped, missing: $($missing -join ', ')" } else { 'Phase 2: secrets present' }
+          Add-Content -Path $env:GITHUB_OUTPUT -Value "ready=$(-not $missing)" -Encoding ascii
+
+      - name: Set up Node
+        if: steps.meeting.outputs.ready == 'True'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24
+          cache: 'yarn'
+
+      - name: Install dependencies
+        if: steps.meeting.outputs.ready == 'True'
+        run: |
+          yarn install --immutable
+          yarn quasar prepare
+
+      - name: Take screenshots every 15 s (encrypted before upload)
+        if: steps.meeting.outputs.ready == 'True'
+        shell: powershell
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'zoom-ci-shots'
+          New-Item -ItemType Directory -Force $dir | Out-Null
+          $loop = @"
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          while (`$true) {
+            `$b = [System.Windows.Forms.SystemInformation]::VirtualScreen
+            `$bmp = New-Object System.Drawing.Bitmap `$b.Width, `$b.Height
+            `$g = [System.Drawing.Graphics]::FromImage(`$bmp)
+            try { `$g.CopyFromScreen(`$b.Left, `$b.Top, 0, 0, `$bmp.Size); `$bmp.Save((Join-Path '$dir' ((Get-Date).ToString('HHmmss') + '.png')), [System.Drawing.Imaging.ImageFormat]::Png) } catch { }
+            `$g.Dispose(); `$bmp.Dispose()
+            Start-Sleep -Seconds 15
+          }
+          "@
+          $script = Join-Path $env:RUNNER_TEMP 'screenshots.ps1'
+          Set-Content -Path $script -Value $loop -Encoding ascii
+          Start-Process powershell.exe -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-File', "`"$script`""
+
+      - name: Join the test meeting as a guest
+        if: steps.meeting.outputs.ready == 'True'
+        shell: powershell
+        timeout-minutes: 5
+        env:
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+          ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
+          ZOOM_TEST_HOST_KEY: ${{ secrets.ZOOM_TEST_HOST_KEY }}
+        run: ./scripts/zoom-ci/zoom-act.ps1 -Action join
+
+      - name: Read the meeting and its participants
+        if: steps.meeting.outputs.ready == 'True'
+        shell: powershell
+        env:
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+          ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
+          ZOOM_TEST_HOST_KEY: ${{ secrets.ZOOM_TEST_HOST_KEY }}
+        run: |
+          ./scripts/zoom-ci/helper-requests.ps1 -Label 10-joined -Requests '{"type":"meeting"};;{"type":"participants"};;{"type":"diagnose"}'
+          ./scripts/zoom-ci/zoom-act.ps1 -Action dump
+
+      - name: Claim host with the host key
+        if: steps.meeting.outputs.ready == 'True'
+        continue-on-error: true
+        timeout-minutes: 5
+        shell: powershell
+        env:
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+          ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
+          ZOOM_TEST_HOST_KEY: ${{ secrets.ZOOM_TEST_HOST_KEY }}
+        run: |
+          ./scripts/zoom-ci/zoom-act.ps1 -Action claim -TimeoutSeconds 45
+          ./scripts/zoom-ci/helper-requests.ps1 -Label 11-claimed -Requests '{"type":"participants"}'
+
+      - name: 'Live test: share'
+        if: steps.meeting.outputs.ready == 'True'
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+          ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
+        run: yarn test:zoom-share
+
+      - name: 'Live test: edge cases'
+        if: steps.meeting.outputs.ready == 'True'
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+          ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
+        run: yarn vitest run --config test/zoom-live/vitest.config.mts test/zoom-live/zoom-edge.live.test.ts
+
+      - name: 'Live test: every action, with a browser participant'
+        if: steps.meeting.outputs.ready == 'True'
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+          ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
+        run: yarn vitest run --config test/zoom-live/vitest.config.mts test/zoom-live/zoom.live.test.ts
+
+      - name: Encrypt the screenshots
+        if: always() && steps.meeting.outputs.ready == 'True'
+        shell: powershell
+        env:
+          ZOOM_CI_ARTIFACT_KEY: ${{ secrets.ZOOM_CI_ARTIFACT_KEY }}
+        run: |
+          Get-Process powershell -ErrorAction SilentlyContinue | Where-Object { $_.Id -ne $PID } | Stop-Process -Force -ErrorAction SilentlyContinue
+          if (-not $env:ZOOM_CI_ARTIFACT_KEY) { 'No ZOOM_CI_ARTIFACT_KEY: screenshots dropped'; exit 0 }
+          $shots = Join-Path $env:RUNNER_TEMP 'zoom-ci-shots'
+          & 'C:\Program Files\7-Zip\7z.exe' a -t7z -mhe=on "-p$($env:ZOOM_CI_ARTIFACT_KEY)" (Join-Path $env:RUNNER_TEMP 'zoom-ci\screenshots.7z') "$shots\*.png" | Select-Object -Last 3
 
       - name: Upload what the probes saw
         if: always()
