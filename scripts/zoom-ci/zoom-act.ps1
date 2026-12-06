@@ -132,11 +132,15 @@ public static class M3CiAct
         return e == null ? null : e.CurrentName + ": " + Press(e);
     }
 
-    // How the text went in, or null without an Edit in that window.
-    public static string TypeIntoFirstEdit(IntPtr hwnd, string text)
+    // Types into the window's first Edit with real key presses (as a user
+    // would, so Zoom's own input handling runs). False without an Edit.
+    public static bool KeysIntoFirstEdit(IntPtr hwnd, string text)
     {
         var e = Find(hwnd, "", 50004);
-        return e == null ? null : SetText(e, text);
+        if (e == null) return false;
+        e.SetFocus();
+        System.Windows.Forms.SendKeys.SendWait(text);
+        return true;
     }
 
     static string Press(IUIAutomationElement e)
@@ -158,19 +162,6 @@ public static class M3CiAct
         mouse_event(0x0002, 0, 0, 0, UIntPtr.Zero);
         mouse_event(0x0004, 0, 0, 0, UIntPtr.Zero);
         return "click";
-    }
-
-    static string SetText(IUIAutomationElement e, string text)
-    {
-        try
-        {
-            var value = e.GetCurrentPattern(10002) as IUIAutomationValuePattern;
-            if (value != null) { value.SetValue(text); return "value"; }
-        }
-        catch (COMException) { }
-        e.SetFocus();
-        System.Windows.Forms.SendKeys.SendWait(text);
-        return "keys";
     }
 }
 '@
@@ -233,39 +224,65 @@ function Invoke-Join {
   throw "Not in the meeting after $TimeoutSeconds s"
 }
 
+function Get-ZoomWindowOfClass([string]$class) {
+  Get-ZoomWindows | Where-Object { [M3CiAct]::ClassOf($_) -eq $class } | Select-Object -First 1
+}
+
 function Invoke-Claim {
   if (-not $env:ZOOM_TEST_HOST_KEY) { throw 'ZOOM_TEST_HOST_KEY is not set' }
   $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
-  $claimPressed = $false
-  # The window "Claim Host" was first pressed in: its participants panel has
-  # a search box, which must never get the host key.
-  $panelWindow = $null
-  while ((Get-Date) -lt $deadline) {
-    foreach ($hwnd in Get-ZoomWindows) {
-      $hasClaim = [M3CiAct]::Has($hwnd, '^Claim host', 50000)
-      if ($claimPressed -and "$hwnd" -ne $panelWindow -and $hasClaim) {
-        $typed = [M3CiAct]::TypeIntoFirstEdit($hwnd, $env:ZOOM_TEST_HOST_KEY)
-        if (-not $typed) { continue }
-        "Host key dialog [$([M3CiAct]::ClassOf($hwnd))]: typed the key ($typed)"
-        Start-Sleep -Milliseconds 500
-        "Pressed: $([M3CiAct]::PressFirst($hwnd, '^Claim host', 50000))"
-        Start-Sleep -Seconds 3
-        Write-Windows 'after claiming'
-        'CLAIMED'
-        return
-      }
-      if (-not $claimPressed -and $hasClaim) {
-        "Pressed in [$([M3CiAct]::ClassOf($hwnd))]: $([M3CiAct]::PressFirst($hwnd, '^Claim host', 50000))"
-        $claimPressed = $true
-        $panelWindow = "$hwnd"
-        Start-Sleep -Seconds 2
-        break
-      }
-    }
-    Start-Sleep -Seconds 1
+
+  # 1. "Claim host" at the bottom of the participants panel (open it first,
+  #    e.g. with the helper's "participants" request).
+  $pressed = $null
+  while (-not $pressed -and (Get-Date) -lt $deadline) {
+    $meeting = Get-ZoomWindowOfClass 'ConfMultiTabContentWndClass'
+    if ($meeting) { $pressed = [M3CiAct]::PressFirst($meeting, '^Claim host$', 50000) }
+    if (-not $pressed) { Start-Sleep -Seconds 1 }
   }
-  Write-Windows 'at the timeout'
-  throw "No Claim Host flow within $TimeoutSeconds s (pressed the first button: $claimPressed)"
+  if (-not $pressed) {
+    Write-Windows 'at the timeout'
+    throw 'No "Claim host" button in the meeting window'
+  }
+  "Pressed in the meeting window: $pressed"
+
+  # 2. Its dialog (run 3): "Enter the host key to claim host role", one Edit,
+  #    "Sign in to claim host" and Close; no submit button before typing.
+  #    Only this dialog gets the key, never the panel's search box.
+  $dialog = $null
+  while (-not $dialog -and (Get-Date) -lt $deadline) {
+    $dialog = Get-ZoomWindowOfClass 'zClaimHostWndClass'
+    if (-not $dialog) { Start-Sleep -Milliseconds 500 }
+  }
+  if (-not $dialog) {
+    Write-Windows 'at the timeout'
+    throw 'The Claim host dialog did not open'
+  }
+  if (-not [M3CiAct]::KeysIntoFirstEdit($dialog, $env:ZOOM_TEST_HOST_KEY)) {
+    Write-Windows 'without a key field'
+    throw 'The Claim host dialog has no key field'
+  }
+  'Typed the host key'
+  Start-Sleep -Milliseconds 800
+  Write-Windows 'with the key typed'
+
+  # 3. Its button if typing showed one, Enter otherwise.
+  $submitted = [M3CiAct]::PressFirst($dialog, '^(Claim host|Claim|OK|Confirm|Submit)$', 50000)
+  if ($submitted) {
+    "Pressed in the dialog: $submitted"
+  } else {
+    [System.Windows.Forms.SendKeys]::SendWait('{ENTER}')
+    'Pressed Enter in the dialog'
+  }
+
+  # 4. Done once the dialog has closed.
+  $closeBy = (Get-Date).AddSeconds(10)
+  while ((Get-ZoomWindowOfClass 'zClaimHostWndClass') -and (Get-Date) -lt $closeBy) {
+    Start-Sleep -Milliseconds 500
+  }
+  Write-Windows 'after claiming'
+  if (Get-ZoomWindowOfClass 'zClaimHostWndClass') { throw 'The Claim host dialog is still open' }
+  'CLAIMED'
 }
 
 switch ($Action) {

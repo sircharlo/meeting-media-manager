@@ -29,8 +29,9 @@ jobs:
       ZOOM_TEST_PARTICIPANTS: '1'
       ZOOM_TEST_MIC_ON_TITLE: Mute
       ZOOM_TEST_MIC_OFF_TITLE: Unmute
-      ZOOM_TEST_VIDEO_ON_TITLE: Stop Video
-      ZOOM_TEST_VIDEO_OFF_TITLE: Start Video
+      # Zoom 7.2.5's English toolbar says "Stop my video" (run 3).
+      ZOOM_TEST_VIDEO_ON_TITLE: Stop my video
+      ZOOM_TEST_VIDEO_OFF_TITLE: Start my video
       ZOOM_TEST_SHARE_BUTTON_TITLE: Share
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -68,6 +69,21 @@ jobs:
           }
           $register = Start-Process regsvr32 -ArgumentList '/s', "`"$dll`"" -Wait -PassThru
           "regsvr32 exit code: $($register.ExitCode)"
+
+      - name: Let desktop apps use the microphone and camera
+        shell: powershell
+        run: |
+          # Run 3: Zoom couldn't join computer audio ("Allow Zoom Workplace to
+          # access your microphone"): Windows' privacy settings blocked it.
+          foreach ($device in 'microphone', 'webcam') {
+            foreach ($root in 'HKLM:', 'HKCU:') {
+              $key = "$root\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\$device"
+              New-Item -Path "$key\NonPackaged" -Force | Out-Null
+              Set-ItemProperty -Path $key -Name Value -Value Allow
+              Set-ItemProperty -Path "$key\NonPackaged" -Name Value -Value Allow
+              "$key = $((Get-ItemProperty $key).Value), NonPackaged = $((Get-ItemProperty "$key\NonPackaged").Value)"
+            }
+          }
 
       - name: Install the latest Zoom
         shell: powershell
@@ -191,7 +207,7 @@ jobs:
           ZOOM_TEST_HOST_KEY: ${{ secrets.ZOOM_TEST_HOST_KEY }}
         run: |
           ./scripts/zoom-ci/zoom-act.ps1 -Action claim -TimeoutSeconds 45
-          ./scripts/zoom-ci/helper-requests.ps1 -Label 11-claimed -Requests '{"type":"participants"}'
+          ./scripts/zoom-ci/helper-requests.ps1 -Label 11-claimed -Requests '{"type":"participants"};;{"type":"join-audio"};;{"type":"meeting"};;{"type":"diagnose"}'
 
       - name: 'Live test: share'
         if: steps.meeting.outputs.ready == 'True'
