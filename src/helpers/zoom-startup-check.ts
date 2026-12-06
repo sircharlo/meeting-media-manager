@@ -19,7 +19,6 @@ import {
   describeSnapshotTitles,
   describeZoomTitles,
   diagnoseZoom,
-  getUnreadableZoomMeetingIdShape,
   getZoomMeetingIdToOpen,
   getZoomMeetingState,
   getZoomSnapshot,
@@ -112,16 +111,11 @@ type NotChecked = NoGoAhead | NothingToCheck;
 /**
  * Why a check can't go ahead now: no meeting today, or it's starting or
  * under way (null); 'no-meeting', asked for with no meeting open and no ID
- * to open it; 'unreadable-meeting-id', no meeting open, and no meeting ID in
- * what was typed in the settings; 'sharing', until Zoom stops sharing; or,
- * before the meeting's window, when to check.
+ * to open it; 'sharing', until Zoom stops sharing; or, before the meeting's
+ * window, when to check.
  */
 type NothingToCheck =
-  | 'no-meeting'
-  | 'sharing'
-  | 'unreadable-meeting-id'
-  | null
-  | { checkInSeconds: number };
+  'no-meeting' | 'sharing' | null | { checkInSeconds: number };
 
 const findings = (problems: string[], details: string[] = []): Findings => ({
   details,
@@ -444,12 +438,10 @@ const planCheck = (
     if (opening !== 'now') return { checkInSeconds: opening };
   }
   if (meeting.found) return {};
+  // Only ever a meeting ID M³ can read (see getZoomMeetingIdToOpen): none
+  // in what was typed counts as none at all, which Settings asks for.
   const meetingId = getZoomMeetingIdToOpen();
   if (meetingId) return { meetingToOpen: meetingId };
-  // Never handed to Zoom, which, given an invitation link that way, would
-  // keep the user from joining the meeting until it restarts (see
-  // ZOOM_MEETING_ID_PATTERN): they're told to correct it instead.
-  if (getUnreadableZoomMeetingIdShape()) return 'unreadable-meeting-id';
   return manual ? 'no-meeting' : null;
 };
 
@@ -810,30 +802,6 @@ const sayThereIsNoMeeting = (): ZoomStartupCheckOutcome => {
 };
 
 /**
- * No meeting open, and no meeting ID in what was typed in the settings to
- * open it (see getZoomMeetingIdToOpen): like no ID at all, it's down to the
- * setup, so the user is told what to correct, but it isn't reported, and
- * the automations stay as they were.
- */
-const sayMeetingIdIsUnreadable = (): ZoomStartupCheckOutcome => {
-  log(
-    'Zoom check: no meeting open, and no meeting ID in what was typed',
-    'zoom',
-    'warn',
-    {
-      typed: getUnreadableZoomMeetingIdShape(),
-    },
-  );
-  createTemporaryNotification({
-    caption: t('zoom-meeting-id-unreadable'),
-    group: 'zoom-check',
-    message: t('zoom-meeting-window-not-found'),
-    type: 'warning',
-  });
-  return 'skipped';
-};
-
-/**
  * Zoom is sharing: the regular recheck runs the check once sharing has
  * stopped; asked for, the user is told.
  */
@@ -859,11 +827,6 @@ const settleNotChecked = (
     return 'skipped';
   }
   if (reason === 'declined') return turnOffForMeeting(congregationId);
-  // Told once for an automatic check: the meeting day's schedule runs the
-  // next every few seconds while one is due (see zoom-meeting-day.ts).
-  if (reason === 'unreadable-meeting-id' && !manual) {
-    return sayMeetingIdIsUnreadable();
-  }
   if (reason === 'too-late') {
     // Nor is it asked again today: the meeting is about to start.
     log('Zoom check: too close to the meeting to ask', 'zoom', 'info', {
@@ -875,7 +838,6 @@ const settleNotChecked = (
   // Today's check is still to do.
   checkLater(congregationId);
   if (reason === 'no-meeting') return sayThereIsNoMeeting();
-  if (reason === 'unreadable-meeting-id') return sayMeetingIdIsUnreadable();
   if (reason === 'sharing') return waitForSharingToStop(manual);
   if (reason === 'unanswered') {
     // Also what happens when no dialog is there to answer it: asked again

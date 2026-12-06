@@ -5,6 +5,7 @@ import type { MigrationFunction } from './types';
 import { addBaseUrlToAllCongregations } from './add-base-url';
 import { autoEnrollMeetingSync } from './auto-enroll-meeting-sync';
 import { backfillLastUsed } from './backfill-last-used';
+import { clearUnusableZoomMeetingIds } from './clear-unusable-zoom-meeting-id';
 import { emptyFontsFolder } from './empty-fonts-folder';
 import { firstRun } from './first-run';
 import { graphicsModeFromHardwareAcceleration } from './graphics-mode';
@@ -36,6 +37,7 @@ export const MIGRATION_REGISTRY: Record<string, MigrationFunction> = {
   '26.7.5 refreshDynamicMedia': refreshDynamicMedia,
   '26.7.9 refreshDynamicMediaSignLanguage': refreshDynamicMediaSignLanguage,
   '26.11.6 timerRemoteToRemoteView': timerRemoteToRemoteView,
+  '26.12.3 clearUnusableZoomMeetingIds': clearUnusableZoomMeetingIds,
   addBaseUrlToAllCongregations,
   firstRun,
   [GRAPHICS_MODE_MIGRATION]: graphicsModeFromHardwareAcceleration,

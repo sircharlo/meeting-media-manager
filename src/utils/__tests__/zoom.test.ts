@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   areZoomButtonsLearned,
+  clearUnusableZoomMeetingId,
   describeZoomMeetingIdShape,
   isOlderZoomVersion,
   parseZoomMeetingId,
@@ -34,6 +35,29 @@ describe('parseZoomMeetingId', () => {
     ['514618515a'],
   ])('finds no meeting ID in %j', (input) => {
     expect(parseZoomMeetingId(input)).toBeNull();
+  });
+});
+
+describe('clearUnusableZoomMeetingId', () => {
+  it.each([
+    ['https://zoom.us/my/kingdom-hall'],
+    ['12345'],
+    ['Salle du Royaume'],
+  ])('clears %j, with no meeting ID in it', (typed) => {
+    const profile = { zoomMeetingManagerMeetingId: typed };
+    expect(clearUnusableZoomMeetingId(profile)).toBe(true);
+    expect(profile.zoomMeetingManagerMeetingId).toBeNull();
+  });
+
+  it.each([
+    ['123 4567 8901'],
+    ['https://us02web.zoom.us/j/12345678901?pwd=abc123'],
+    [''],
+    [null],
+  ])('keeps %j as it is', (typed) => {
+    const profile = { zoomMeetingManagerMeetingId: typed };
+    expect(clearUnusableZoomMeetingId(profile)).toBe(false);
+    expect(profile.zoomMeetingManagerMeetingId).toBe(typed);
   });
 });
 

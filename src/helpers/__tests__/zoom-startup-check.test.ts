@@ -652,45 +652,29 @@ describe('Zoom startup check', () => {
     },
   );
 
-  it('says what to correct, opening nothing and reporting nothing, when no meeting ID is in what was typed', async () => {
+  it('opens nothing when no meeting ID is in what was typed, as with none at all', async () => {
     const { runZoomStartupCheck } = await import('../zoom-startup-check');
-    const zoomState = useZoomStateStore();
     currentState.currentSettings.zoomMeetingManagerMeetingId =
       'https://zoom.us/my/kingdom-hall';
     const launch = meetingClosedUntilLaunched();
 
     expect(await runZoomStartupCheck()).toBe('skipped');
+    // Zoom, given a link that way, keeps its Join button greyed out.
     expect(launch).not.toHaveBeenCalled();
-    // Nothing to press in Zoom, so nothing to ask either.
     expect(prompt.ask).not.toHaveBeenCalled();
     expect(zoom.withZoomRun).not.toHaveBeenCalled();
-    expect(notification()).toMatchObject({
-      caption:
-        'The Zoom meeting ID in the settings isn’t one M³ can open. Correct it there: a meeting ID has 9 to 11 digits, like 123 4567 8901.',
-      message: 'No Zoom meeting window detected',
-      type: 'warning',
-    });
-    // Down to the setup: not reported, and the automations stay as they were.
-    await new Promise((resolve) => {
-      setTimeout(resolve, 0);
-    });
-    expect(sentry.captureMessage).not.toHaveBeenCalled();
-    expect(zoomState.automationsPaused).toBe(false);
-    // Said once: the meeting day's schedule runs the check every few
-    // seconds while it's due.
-    expect(zoomState.checkedCongregations).toEqual(['cong-1']);
   });
 
-  it('leaves the check to do when tested again with no meeting ID in what was typed', async () => {
+  it('says there is no meeting ID when tested again with none in what was typed', async () => {
     const { runZoomStartupCheck } = await import('../zoom-startup-check');
-    const zoomState = useZoomStateStore();
     currentState.currentSettings.zoomMeetingManagerMeetingId = '12345';
     const launch = meetingClosedUntilLaunched();
 
     expect(await runZoomStartupCheck({ manual: true })).toBe('skipped');
     expect(launch).not.toHaveBeenCalled();
-    expect(notification()?.caption).toContain('isn’t one M³ can open');
-    expect(zoomState.checkedCongregations).toEqual([]);
+    expect(notification()?.caption).toBe(
+      'Set a Zoom meeting ID in the settings to launch the meeting from here.',
+    );
   });
 
   it('checks again when Zoom changed, even if today was checked already', async () => {

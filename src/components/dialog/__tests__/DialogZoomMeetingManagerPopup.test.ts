@@ -346,8 +346,9 @@ describe('DialogZoomMeetingManagerPopup', () => {
     });
 
     expect(() => findButton('Launch Zoom meeting')).toThrow();
+    // As with none at all.
     expect(document.body.textContent).toContain(
-      'The Zoom meeting ID in the settings isn’t one M³ can open.',
+      'Set a Zoom meeting ID in the settings',
     );
     expect(isDisabled(findButton('Go to Settings'))).toBe(false);
     expect(launchSpy).not.toHaveBeenCalled();

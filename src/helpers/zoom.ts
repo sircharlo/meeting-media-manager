@@ -27,7 +27,6 @@ import { MEETING_SCHEDULED_DURATION_MINUTES } from 'src/helpers/meeting-parts';
 import { describeForReport, log } from 'src/shared/vanilla';
 import {
   areZoomButtonsLearned,
-  describeZoomMeetingIdShape,
   isOlderZoomVersion,
   parseZoomMeetingId,
   zoomReleaseOf,
@@ -1204,16 +1203,6 @@ export const getZoomMeetingIdToOpen = () =>
   parseZoomMeetingId(getSettings()?.zoomMeetingManagerMeetingId);
 
 /**
- * What the meeting ID typed in the settings looks like, when M³ can't read
- * one in it (see describeZoomMeetingIdShape): null if it can, or if none
- * was typed.
- */
-export const getUnreadableZoomMeetingIdShape = () =>
-  getZoomMeetingIdToOpen()
-    ? null
-    : describeZoomMeetingIdShape(getSettings()?.zoomMeetingManagerMeetingId);
-
-/**
  * Launches the congregation's Zoom meeting, if enabled and no meeting is
  * open yet. (Triggered before each meeting: see zoom-meeting-day.ts.)
  */
@@ -1223,20 +1212,7 @@ export const autoLaunchZoomMeetingIfNeeded = async () => {
   if (!settings.zoomMeetingManagerAutoLaunchMeeting) return;
 
   const meetingId = getZoomMeetingIdToOpen();
-  if (!meetingId) {
-    const typed = getUnreadableZoomMeetingIdShape();
-    if (typed) {
-      log(
-        'Zoom meeting auto-launch: no meeting ID in what was typed',
-        'zoom',
-        'warn',
-        {
-          typed,
-        },
-      );
-    }
-    return;
-  }
+  if (!meetingId) return;
 
   if (!(await zoomAutomationsAllowed('Zoom meeting auto-launch'))) return;
 

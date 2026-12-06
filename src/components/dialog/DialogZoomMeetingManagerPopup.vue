@@ -297,13 +297,7 @@
         v-if="footerAction === 'settings'"
         class="text-caption text-dark-grey"
       >
-        {{
-          t(
-            meetingIdUnreadable
-              ? 'zoom-meeting-id-unreadable'
-              : 'zoom-meeting-manager-meeting-id-missing',
-          )
-        }}
+        {{ t('zoom-meeting-manager-meeting-id-missing') }}
       </div>
       <div class="action-popup__footer-row">
         <q-btn
@@ -569,17 +563,12 @@ const toggleLogs = () => {
 };
 
 // Only ever a meeting ID M³ can read: Zoom, given anything else, opens
-// nothing (see ZOOM_MEETING_ID_PATTERN).
+// nothing (see ZOOM_MEETING_ID_PATTERN). None in what was typed counts as
+// none at all, which Settings asks for.
 const meetingId = computed(
   () =>
     parseZoomMeetingId(currentSettings.value?.zoomMeetingManagerMeetingId) ??
     '',
-);
-
-const meetingIdUnreadable = computed(
-  () =>
-    !meetingId.value &&
-    !!currentSettings.value?.zoomMeetingManagerMeetingId?.trim(),
 );
 
 const showMeetingSettingsSection = computed(

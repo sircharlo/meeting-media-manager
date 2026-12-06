@@ -64,6 +64,22 @@ export const parseZoomMeetingId = (
   return ZOOM_MEETING_ID_PATTERN.test(digits) ? digits : null;
 };
 
+/**
+ * Clears a profile's Zoom meeting ID when there's no meeting ID in it (see
+ * parseZoomMeetingId), such as a personal link's name: M³ never hands Zoom
+ * anything else, and Settings then asks for one, as it does for a profile
+ * with none. True if it cleared one.
+ */
+export const clearUnusableZoomMeetingId = (
+  profile: Partial<Pick<SettingsValues, 'zoomMeetingManagerMeetingId'>>,
+) => {
+  const typed = profile.zoomMeetingManagerMeetingId;
+  if (typeof typed !== 'string' || !typed.trim()) return false;
+  if (parseZoomMeetingId(typed)) return false;
+  profile.zoomMeetingManagerMeetingId = null;
+  return true;
+};
+
 // Long enough for an invitation link with its passcode.
 const MEETING_ID_SHAPE_MAX_LENGTH = 80;
 
