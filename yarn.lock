@@ -3755,15 +3755,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vitejs/plugin-vue@npm:^6.1.0":
-  version: 6.1.0
-  resolution: "@vitejs/plugin-vue@npm:6.1.0"
+"@vitejs/plugin-vue@npm:^6.1.1":
+  version: 6.1.1
+  resolution: "@vitejs/plugin-vue@npm:6.1.1"
   dependencies:
     "@rolldown/pluginutils": "npm:^1.1.1"
   peerDependencies:
     vite: ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
     vue: ^3.2.25 || ^3.6.0-rc.15
-  checksum: 10c0/2bd6225e3fb8f24d68a7828f8f1bfc81c5b321f82c8a538b0bfd6836a961f6d8000ddc77b63291a9c7bf42bdfc24bb807af1d9154aa7fe5808b4e9a687b24f52
+  checksum: 10c0/8ddff528feb82ddbd1a219b42613495c883fa2baa11f2986246c7162b1829ec0a18c100bfa332c4e26ab8e8fa143ced92e075ad424c6d159ee92c56911f41444
   languageName: node
   linkType: hard
 
@@ -8499,7 +8499,7 @@ __metadata:
     "@types/mousetrap": "npm:^1.6.15"
     "@types/node": "npm:^26.6.11"
     "@types/yauzl": "npm:^3.4.0"
-    "@vitejs/plugin-vue": "npm:^6.1.0"
+    "@vitejs/plugin-vue": "npm:^6.1.1"
     "@vitest/eslint-plugin": "npm:^1.6.28"
     "@vue/compiler-dom": "npm:^3.5.46"
     "@vue/eslint-config-prettier": "npm:^10.2.0"
