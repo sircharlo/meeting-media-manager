@@ -1599,8 +1599,8 @@ export const getHostMicPlayback = (
   confirmed:
     playing.playToken > 0 &&
     playing.playbackConfirmedToken === playing.playToken,
-  // A trim's end of 0 means to the end. The media window's duration stays 0
-  // after media just as long, as its report doesn't change.
+  // A trim's end of 0 means to the end. The media window's duration is 0
+  // until it has read the file's length.
   end: item?.customDuration?.max || playing.duration || item?.duration || 0, // NOSONAR: 0 is unknown
   loops: !!item?.repeat || playing.shouldLoop,
   position: playing.currentPosition,

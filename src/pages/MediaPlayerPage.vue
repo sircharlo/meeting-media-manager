@@ -426,7 +426,15 @@ const { post: postPositionReport } = useBroadcastChannel<
 const postCurrentTime = (time: number) =>
   postPositionReport({ at: Date.now(), time });
 
-const { post: postDuration } = useBroadcastChannel<number, number>({
+// The playing file's duration, with the url it belongs to. A new object each
+// time: the main window takes in every report, also the same duration again
+// for the same file played again (a bare number, unchanged, wasn't taken in,
+// and the duration stayed at the 0 each play starts with); and a late report
+// for the previous file can't be taken for this one's.
+const { post: postDuration } = useBroadcastChannel<
+  { duration: number; url: string },
+  { duration: number; url: string }
+>({
   name: 'media-duration',
 });
 
@@ -1005,7 +1013,10 @@ const playMedia = () => {
     // that fails to report a real duration) - consumers (the media preview's
     // progress bar) treat 0 as "unknown" already.
     const { duration } = element;
-    postDuration(Number.isFinite(duration) ? duration : 0);
+    postDuration({
+      duration: Number.isFinite(duration) ? duration : 0,
+      url: mediaPlayingUrl.value,
+    });
     watchFrameRate(element);
 
     stopTimeUpdates();

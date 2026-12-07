@@ -670,6 +670,21 @@ describe('remote view page: the end of a video, and its trim', () => {
     expect(page.video.at).toBeGreaterThan(7.9);
   });
 
+  it("plays a video whose length M3 doesn't know, rather than taking it for ended", async () => {
+    // An iPhone: nothing loads until the page asks it to play. M3 sends a
+    // length of 0 until the media window has read the file's (and for a
+    // file whose length it can't read).
+    const page = await openPage({ video: { preload: false } });
+    const m3 = tv({ duration: 0 });
+    page.stream?.send(m3.data(200));
+    await run(3000);
+    expect(page.video.log.plays).toBeGreaterThan(0);
+    expect(page.video.state.playing).toBe(true);
+    // In step with M3, which is 3 seconds further on.
+    expect(Math.abs(page.video.at - 13)).toBeLessThan(0.1);
+    expect(page.byId('mediaBar').hidden).toBe(true);
+  });
+
   it('plays again from its trimmed start on repeat', async () => {
     const page = await openPage();
     const m3 = tv({ position: 6 });
