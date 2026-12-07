@@ -2868,6 +2868,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@sentry/conventions@npm:^0.37.0":
+  version: 0.37.0
+  resolution: "@sentry/conventions@npm:0.37.0"
+  checksum: 10c0/96433dd840e9c6ea949b73b45d10892be76e0df22b491be3f8d9098b68e329f667545fb22a0d6a155f1bf467b24932e3fd676f64e8d728c89b82fe3e8b282b60
+  languageName: node
+  linkType: hard
+
 "@sentry/core@npm:11.11.0":
   version: 11.11.0
   resolution: "@sentry/core@npm:11.11.0"
@@ -2886,12 +2893,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@sentry/core@npm:11.21.0, @sentry/core@npm:^11.21.0":
+"@sentry/core@npm:11.21.0":
   version: 11.21.0
   resolution: "@sentry/core@npm:11.21.0"
   dependencies:
     "@sentry/conventions": "npm:^0.36.0"
   checksum: 10c0/d17b2a8ea3d53ef02d865e72944f31981cbb58c5faaea9e437d8b86c305832d41055c04c60765cc3183709215731dee0b55bac8c95063903a196110a5f42ca9f
+  languageName: node
+  linkType: hard
+
+"@sentry/core@npm:^11.23.0":
+  version: 11.23.0
+  resolution: "@sentry/core@npm:11.23.0"
+  dependencies:
+    "@sentry/conventions": "npm:^0.37.0"
+  checksum: 10c0/6d845db5b77cc014ec554bea8a6012e5217b846bbfc1de639facedd4db5da857db343863178e63fb84d3720723efbd0ef65ac8e70dbeec742309b9417fb6dda6
   languageName: node
   linkType: hard
 
@@ -8497,7 +8513,7 @@ __metadata:
     "@quasar/app-vite": "npm:^3.10.4"
     "@quasar/extras": "npm:^2.1.0"
     "@quasar/vite-plugin": "npm:^2.0.2"
-    "@sentry/core": "npm:^11.21.0"
+    "@sentry/core": "npm:^11.23.0"
     "@sentry/electron": "npm:^8.5.0"
     "@sentry/rollup-plugin": "npm:11.11.0"
     "@sentry/vite-plugin": "npm:11.11.0"
