@@ -391,6 +391,63 @@ const SHARE_SCENARIOS: { expected: number; name: string; toolbar: string[] }[] =
     },
   ];
 
+// --- Zoom's version --------------------------------------------------------
+const SUSPENDED_FAKE_ZOOMS = 5;
+
+// Starts $Fake (a Zoom.exe) once running and SUSPENDED_FAKE_ZOOMS times
+// suspended, then writes to $Out how many of the suspended ones couldn't be
+// read (all, or the test proves nothing) and the version the helper reads.
+// Ends them all.
+const VERSION_PROBE = String.raw`
+param([string]$Interop, [string]$Source, [string]$Fake, [string]$Out)
+$ErrorActionPreference = 'Stop'
+[Reflection.Assembly]::LoadFrom($Interop) | Out-Null
+Add-Type -Path $Source -ReferencedAssemblies $Interop, 'System.Web.Extensions', 'WindowsBase'
+Add-Type -AssemblyName System.Web.Extensions
+Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+public static class SuspendedProcess {
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    struct StartupInfo { public int cb; public string reserved, desktop, title; public int x, y, xSize, ySize, xCountChars, yCountChars, fillAttribute, flags; public short showWindow, reserved2; public IntPtr reserved3, stdIn, stdOut, stdErr; }
+    [StructLayout(LayoutKind.Sequential)]
+    public struct Info { public IntPtr process, thread; public int pid, tid; }
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    static extern bool CreateProcess(string app, string cmd, IntPtr pa, IntPtr ta, bool inherit, uint flags, IntPtr env, string dir, ref StartupInfo si, out Info pi);
+    [DllImport("kernel32.dll")] public static extern bool TerminateProcess(IntPtr process, uint code);
+    [DllImport("kernel32.dll")] public static extern bool CloseHandle(IntPtr handle);
+    // CREATE_SUSPENDED | CREATE_NO_WINDOW
+    public static Info Start(string exe) {
+        var si = new StartupInfo(); si.cb = Marshal.SizeOf(si);
+        Info pi;
+        if (!CreateProcess(exe, "\"" + exe + "\" -n 1 127.0.0.1", IntPtr.Zero, IntPtr.Zero, false, 0x08000004, IntPtr.Zero, null, ref si, out pi)) throw new System.ComponentModel.Win32Exception();
+        return pi;
+    }
+    public static bool CanRead(int pid) {
+        try { using (var p = System.Diagnostics.Process.GetProcessById(pid)) return p.MainModule != null; }
+        catch (Exception) { return false; }
+    }
+}
+'@
+$running = Start-Process -FilePath $Fake -ArgumentList '-n', '120', '127.0.0.1' -WindowStyle Hidden -PassThru
+$suspended = @()
+try {
+  for ($i = 0; $i -lt ${SUSPENDED_FAKE_ZOOMS}; $i++) { $suspended += [SuspendedProcess]::Start($Fake) }
+  $unreadable = 0
+  foreach ($info in $suspended) { if (-not [SuspendedProcess]::CanRead($info.pid)) { $unreadable++ } }
+  $json = New-Object System.Web.Script.Serialization.JavaScriptSerializer
+  $result = @{ unreadable = $unreadable; version = [M3.ZoomHelper.Helper]::ZoomVersion() }
+  [IO.File]::WriteAllText($Out, $json.Serialize($result), (New-Object Text.UTF8Encoding $false))
+} finally {
+  foreach ($info in $suspended) {
+    [void][SuspendedProcess]::TerminateProcess($info.process, 1)
+    [void][SuspendedProcess]::CloseHandle($info.thread)
+    [void][SuspendedProcess]::CloseHandle($info.process)
+  }
+  Stop-Process -Id $running.Id -Force -ErrorAction SilentlyContinue
+}
+`;
+
 /** Runs PowerShell to the end: its exit code and what it wrote to stderr. */
 const runPowerShell = (args: string[]) =>
   new Promise<{ code: null | number; stderr: string }>((resolve) => {
@@ -614,25 +671,75 @@ describe.runIf(process.platform === 'win32')(
       TIMEOUT,
     );
 
+    /** The interop the helper generated, generated now if it isn't yet. */
+    const findInterop = async () => {
+      const find = () =>
+        readdirSync(cacheDir)
+          .map((folder) =>
+            join(cacheDir, folder, 'Interop.UIAutomationClient.dll'),
+          )
+          .find((file) => existsSync(file));
+      if (!find()) {
+        const helper = newHelper();
+        await helper.start();
+        helper.stop();
+      }
+      return find();
+    };
+
+    // MMM-V2-3P9: one Zoom.exe that couldn't be read (just starting) left
+    // the Original sound reports without Zoom's version. Fake Zoom.exe
+    // processes started suspended have no modules to read yet, every time.
+    it(
+      "reads Zoom's version past a Zoom process it can't read",
+      async () => {
+        const interop = await findInterop();
+        const probeDir = mkdtempSync(join(tmpdir(), 'm3-zoom-helper-version-'));
+        try {
+          const fake = join(probeDir, 'Zoom.exe');
+          copyFileSync(
+            join(
+              process.env.SystemRoot ?? 'C:\\Windows',
+              'System32',
+              'PING.EXE',
+            ),
+            fake,
+          );
+          const probe = join(probeDir, 'probe.ps1');
+          const output = join(probeDir, 'version.json');
+          writeFileSync(probe, VERSION_PROBE, 'utf8');
+          const { code, stderr } = await runPowerShell([
+            '-File',
+            probe,
+            '-Interop',
+            interop ?? '',
+            '-Source',
+            SOURCE,
+            '-Fake',
+            fake,
+            '-Out',
+            output,
+          ]);
+          if (code !== 0) {
+            throw new Error(`The probe exited with ${code}: ${stderr}`);
+          }
+          const result = JSON.parse(readFileSync(output, 'utf8')) as {
+            unreadable: number;
+            version: null | string;
+          };
+
+          expect(result.unreadable).toBe(SUSPENDED_FAKE_ZOOMS);
+          expect(result.version).toMatch(/^\d+\.\d+/);
+        } finally {
+          await removeWhenReleased(probeDir);
+        }
+      },
+      TIMEOUT,
+    );
+
     describe("Zoom's toolbar names", () => {
       let replies: ParticipantsReply[][] = [];
       let shareButtons: number[] = [];
-
-      /** The interop the helper generated, generated now if it isn't yet. */
-      const findInterop = async () => {
-        const find = () =>
-          readdirSync(cacheDir)
-            .map((folder) =>
-              join(cacheDir, folder, 'Interop.UIAutomationClient.dll'),
-            )
-            .find((file) => existsSync(file));
-        if (!find()) {
-          const helper = newHelper();
-          await helper.start();
-          helper.stop();
-        }
-        return find();
-      };
 
       // Compiles the helper's C# once for every scenario.
       beforeAll(async () => {

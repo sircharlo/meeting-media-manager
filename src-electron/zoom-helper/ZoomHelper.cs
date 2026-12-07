@@ -4629,17 +4629,29 @@ namespace M3.ZoomHelper
             return cachedZoomVersion;
         }
 
-        static string ZoomVersion()
+        /// <summary>The running Zoom's version ("7.2.5.51704"), null if no
+        /// Zoom in this Windows session could be read. Zoom runs several
+        /// Zoom.exe processes (its own, a service, a meeting one it starts
+        /// ahead of time), listed in no set order, and one just starting
+        /// or ending can't be read. So each is tried in turn: one that
+        /// couldn't be read used to give no version at all (MMM-V2-3P9's
+        /// "unknown"). Another user's Zoom isn't the one M3 drives.</summary>
+        public static string ZoomVersion()
         {
-            try
+            int session;
+            using (var self = System.Diagnostics.Process.GetCurrentProcess()) session = self.SessionId;
+            foreach (var process in System.Diagnostics.Process.GetProcessesByName("Zoom"))
             {
-                foreach (var process in System.Diagnostics.Process.GetProcessesByName("Zoom"))
+                try
                 {
-                    var version = process.MainModule.FileVersionInfo.FileVersion;
+                    if (process.SessionId != session) continue;
+                    var module = process.MainModule;
+                    var version = module == null ? null : module.FileVersionInfo.FileVersion;
                     if (!string.IsNullOrEmpty(version)) return version;
                 }
+                catch (Exception) { }
+                finally { process.Dispose(); }
             }
-            catch (Exception) { }
             return null;
         }
 
