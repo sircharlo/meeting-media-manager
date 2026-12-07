@@ -4,10 +4,6 @@
   "description": "Meeting Media Manager Electron main/preload folder",
   "private": true,
   "type": "module",
-  "resolutions": {
-    "plist": "3.1.1",
-    "strtok3": "^10.7.0"
-  },
   "dependencies": {
     "@carboneio/image-size": "3.0.1",
     "@numairawan/video-duration": "^1.0.0",
