@@ -106,7 +106,7 @@
     "@types/yauzl": "^3.4.0",
     "@vitejs/plugin-vue": "^6.1.0",
     "@vitest/eslint-plugin": "^1.6.28",
-    "@vue/compiler-dom": "^3.5.46",
+    "@vue/compiler-dom": "^3.5.47",
     "@vue/eslint-config-prettier": "^10.2.0",
     "@vue/eslint-config-typescript": "^14.9.0",
     "@vue/test-utils": "^2.6.0",
