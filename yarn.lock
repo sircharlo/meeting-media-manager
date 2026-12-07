@@ -8535,7 +8535,7 @@ __metadata:
     mime: "npm:^4.1.2"
     mousetrap: "npm:^1.6.5"
     msw: "npm:^3.0.8"
-    music-metadata: "npm:^13.0.3"
+    music-metadata: "npm:^13.0.5"
     obs-websocket-js: "npm:^5.0.8"
     p-queue: "npm:^10.0.0"
     pdf-parse: "npm:^2.4.5"
@@ -8951,9 +8951,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"music-metadata@npm:^13.0.3":
-  version: 13.0.3
-  resolution: "music-metadata@npm:13.0.3"
+"music-metadata@npm:^13.0.5":
+  version: 13.0.5
+  resolution: "music-metadata@npm:13.0.5"
   dependencies:
     "@borewit/text-codec": "npm:^0.2.3"
     "@tokenizer/token": "npm:^0.3.0"
@@ -8963,7 +8963,7 @@ __metadata:
     strtok3: "npm:^10.8.0"
     token-types: "npm:^6.1.2"
     win-guid: "npm:^0.2.1"
-  checksum: 10c0/cb05d515221da2ac80465182eee37a05ad8e3f498ae65b5390e417aff8799cabef6f8d7d7494565052863e532f3f79a54d0abe731cab77af24195e5847392280
+  checksum: 10c0/967080d6f1ddc609f45960b1a52539f34d883656b5106bbd6e61bf757dc7b0a5413268983107a82ca30662583a9f39a5a242c41cd1beaa2015d20cd215add6c4
   languageName: node
   linkType: hard
 
