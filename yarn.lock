@@ -8570,7 +8570,7 @@ __metadata:
     vue: "npm:^3.5.46"
     vue-eslint-parser: "npm:^10.5.1"
     vue-i18n: "npm:^11.4.25"
-    vue-router: "npm:^5.6.0"
+    vue-router: "npm:^5.6.1"
     vue-tsc: "npm:^3.3.14"
     vue-zoomable: "npm:^1.2.8"
     yauzl: "npm:^3.4.0"
@@ -12616,9 +12616,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vue-router@npm:^5.6.0":
-  version: 5.6.0
-  resolution: "vue-router@npm:5.6.0"
+"vue-router@npm:^5.6.1":
+  version: 5.6.1
+  resolution: "vue-router@npm:5.6.1"
   dependencies:
     "@vue-macros/common": "npm:^3.1.4"
     "@vue/devtools-api": "npm:^8.2.1"
@@ -12651,7 +12651,7 @@ __metadata:
       optional: true
     vite:
       optional: true
-  checksum: 10c0/fb199ff8ecdbe8f05116ee5e5c572972d9612297c1808b2087d985ddda02cad7e3d4c7440f8baa915212b71518624e4a70a3b1fa805d02c83db9d4f328cfdc23
+  checksum: 10c0/60f497157dab26f6858b61a8a8cc705ad3497996a054203f335de3f3e9e1c0b082ac16e2c468e1f4fbe48923a40a49834743a210eb5d15b790e216fd5ee7f67f
   languageName: node
   linkType: hard
 
