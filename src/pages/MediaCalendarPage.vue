@@ -700,7 +700,11 @@ const applyReportedPosition = latestOnly((report: MediaPositionReport) => {
   mediaPlaying.value.currentPositionUpdatedAt = report.at;
 });
 
-const { data: durationData } = useBroadcastChannel<number, number>({
+// With the url it's for (see MediaPlayerPage.vue's postDuration).
+const { data: durationData } = useBroadcastChannel<
+  { duration: number; url: string },
+  { duration: number; url: string }
+>({
   name: 'media-duration',
 });
 
@@ -3264,11 +3268,12 @@ watch(
 
 watch(
   () => durationData.value,
-  (newDuration) => {
-    if (typeof newDuration !== 'number') return;
-    mediaPlaying.value.duration = Number.isFinite(newDuration)
-      ? newDuration
-      : 0;
+  (report) => {
+    const duration = report?.duration;
+    if (typeof duration !== 'number') return;
+    // Another file's: what's playing now has its own report coming.
+    if (report?.url !== mediaPlaying.value.url) return;
+    mediaPlaying.value.duration = Number.isFinite(duration) ? duration : 0;
   },
 );
 

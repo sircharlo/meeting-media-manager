@@ -103,3 +103,24 @@ describe('MediaPlayerPage position updates', () => {
     expect(await postsOver(3000)).toBe(0);
   });
 });
+
+describe('MediaPlayerPage duration report', () => {
+  it('reports the duration with its url, each time the file is loaded', async () => {
+    const video = await mountPlaying();
+    Object.defineProperty(video.element, 'duration', {
+      configurable: true,
+      value: 42,
+    });
+    await video.trigger('loadedmetadata');
+    // The same file played again: the main window takes in each report as a
+    // new one (a bare number, the same again, wasn't).
+    await video.trigger('loadedmetadata');
+
+    const reports = postsTo('media-duration').mock.calls.map(([r]) => r);
+    expect(reports).toEqual([
+      { duration: 42, url: VIDEO },
+      { duration: 42, url: VIDEO },
+    ]);
+    expect(reports[0]).not.toBe(reports[1]);
+  });
+});

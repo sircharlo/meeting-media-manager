@@ -139,8 +139,12 @@ body { box-sizing: border-box; padding: env(safe-area-inset-top, 0px) env(safe-a
 @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .75; transform: scale(.94); } }
 .status { background: rgba(255,255,255,.12); border-radius: 999px; bottom: 2vh; font-size: clamp(0.8rem, 2.5vw, 1.2rem); left: 50%; padding: .4em 1.2em; position: absolute; transform: translateX(-50%); }
 
-/* ---- Focus layout: a progress ring, and the raised hands beside it ---- */
-.clock { display: none; font-size: clamp(0.8rem, 2.4vh, 1.3rem); font-variant-numeric: tabular-nums; opacity: .7; position: absolute; right: 2.4vw; top: 2.2vh; }
+/* ---- Focus layout: a progress ring, and the raised hands beside it ----
+   What's placed side by side across the screen goes by % of the display,
+   not vw: on a phone held sideways, the display is the screen less the
+   notch's safe area on both sides, so parts sized from the whole screen's
+   width overlapped (the hands over the media). */
+.clock { display: none; font-size: clamp(0.8rem, 2.4vh, 1.3rem); font-variant-numeric: tabular-nums; opacity: .7; position: absolute; right: 2.4%; top: 2.2vh; }
 .display.focus .clock { display: block; }
 .display.focus { padding: 4vh 4vw; }
 .dial { display: block; position: relative; }
@@ -157,10 +161,10 @@ body { box-sizing: border-box; padding: env(safe-area-inset-top, 0px) env(safe-a
 .display.focus.is-active .time { font-size: min(11vh, 17vw, calc(min(58vh, 92vw) * .8 / (var(--chars, 5) * .62))); }
 .display.focus.is-active .caption { display: none; }
 .display.focus .label { font-size: clamp(1.1rem, 4.6vh, 2.6rem); font-weight: 800; letter-spacing: 0; opacity: 1; text-transform: none; }
-.display.focus.has-hands { padding-right: calc(30vw + 6vw); }
+.display.focus.has-hands { padding-right: 36%; }
 /* The time of day beside the raised hands fits the room left of them. */
 .display.focus.has-hands:not(.is-active) .time { font-size: max(1rem, min(16vw, 40vh, calc(56vw / (var(--chars, 5) * .62)))); }
-.hands { bottom: 3vh; display: flex; flex-direction: column; gap: 1.6vh; overflow: hidden; position: absolute; right: 2.4vw; top: 7vh; width: 30vw; }
+.hands { bottom: 3vh; display: flex; flex-direction: column; gap: 1.6vh; overflow: hidden; position: absolute; right: 2.4%; top: 7vh; width: 30%; }
 .hand-banner { align-items: center; background: rgba(255,214,10,.08); border: 2px solid #ffd60a; border-radius: 14px; box-shadow: 0 0 3vh rgba(255,214,10,.35), inset 0 0 3vh rgba(255,214,10,.12); color: #ffd60a; display: flex; gap: 1.2vw; justify-content: center; padding: 1.6vh 1vw; }
 .hand-banner__icon { fill: currentColor; flex: none; height: 4.4vh; width: 4.4vh; }
 .hand-banner__text { font-size: clamp(.9rem, 3vh, 2rem); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
@@ -193,8 +197,8 @@ body { box-sizing: border-box; padding: env(safe-area-inset-top, 0px) env(safe-a
 .display.focus.has-media { display: block; padding: 0; }
 .display.has-media .clock { display: block; }
 .display.has-media .caption { display: none; }
-.media { box-sizing: border-box; display: flex; flex-direction: column; gap: 1.6vh; left: 3vw; position: absolute; top: 8vh; width: 62vw; }
-.display.media-only .media { left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94vw, calc((100vh - 28vh) * 16 / 9)); }
+.media { box-sizing: border-box; display: flex; flex-direction: column; gap: 1.6vh; left: 3%; position: absolute; top: 8vh; width: 62%; }
+.display.media-only .media { left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94%, calc((100vh - 28vh) * 16 / 9)); }
 .media__tile { aspect-ratio: 16 / 9; background: #0a0a0a; border-radius: 1.4vmin; box-shadow: 0 0 0 1px rgba(255,255,255,.1); overflow: hidden; position: relative; width: 100%; }
 .media__img, .media__video { display: block; height: 100%; object-fit: contain; width: 100%; }
 /* Pan and zoom come twice a second at most: eased in between. */
@@ -219,30 +223,39 @@ body { box-sizing: border-box; padding: env(safe-area-inset-top, 0px) env(safe-a
 .media__bar { align-items: center; color: rgba(255,255,255,.6); display: flex; font-size: clamp(.6rem, 1.9vmin, 1rem); font-variant-numeric: tabular-nums; gap: 1.2vmin; grid-area: bar; }
 .media__track { background: rgba(255,255,255,.14); border-radius: 999px; flex: 1; height: .7vmin; overflow: hidden; }
 .media__track i { background: #fff; display: block; height: 100%; width: 0; }
-.display.has-media .timer { background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.09); border-radius: 1.8vmin; bottom: 3vh; box-sizing: border-box; justify-content: center; padding: 2vmin; position: absolute; right: 2.4vw; top: 8vh; transition: background-color .4s, border-color .4s; width: 31vw; }
+.display.has-media .timer { background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.09); border-radius: 1.8vmin; bottom: 3vh; box-sizing: border-box; justify-content: center; padding: 2vmin; position: absolute; right: 2.4%; top: 8vh; transition: background-color .4s, border-color .4s; width: 31%; }
 .display.has-media:not(.is-active) .timer { display: none; }
 .display.has-media.over .timer { background: rgba(255,69,58,.16); border-color: rgba(255,69,58,.9); }
-.display.has-media .label { font-size: clamp(.9rem, 3vh, 1.8rem); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The part's name keeps its line: on a phone, the card's height (below) was
+   less than the name, the word above the time and the time, and the name
+   was squeezed to nothing. The card grows the little it needs instead. */
+.display.has-media .label { flex: none; font-size: clamp(.9rem, 3vh, 1.8rem); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .display.has-media.focus.is-active .dial { width: min(24vw, 52vh); }
 .display.has-media.focus.is-active .time { font-size: min(9vh, 5.4vw, calc(min(24vw, 52vh) * .8 / (var(--chars, 5) * .62))); }
-.display.has-media.compact .timer { bottom: auto; gap: .8vh; height: 20vh; }
+.display.has-media.compact .timer { bottom: auto; gap: .8vh; min-height: 20vh; }
 .display.has-media.compact .dial__ring { display: none; }
 .display.has-media.focus.is-active.compact .dial { aspect-ratio: auto; display: block; width: auto; }
 .display.has-media.focus.is-active.compact .time { font-size: min(8vh, 5vw); }
 .display.has-media .hands { top: 8vh; }
 .display.has-media.is-active.has-hands .hands { top: 30vh; }
+/* A phone held sideways has no room in that card for the word above the
+   time too: overtime still shows (the card turns red, a + before the time),
+   and so does a pause (the time blinks). */
+@media (orientation: landscape) and (max-height: 500px) {
+  .display.has-media.compact .eyebrow { display: none; }
+}
 .display.glow::after { animation: glow 1s ease-in-out infinite; box-shadow: inset 0 0 0 .7vmin #ffd60a, inset 0 0 8vmin rgba(255,214,10,.45); content: ''; inset: 0; pointer-events: none; position: absolute; }
 @keyframes glow { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
 /* A song, or what the device can't play: one line at the top, over the
    usual layout. */
-.media.media--strip { left: 3vw; right: 16vw; top: 2vh; width: auto; }
+.media.media--strip { left: 3%; right: 16%; top: 2vh; width: auto; }
 .media--strip .media__bar { display: none; }
 @media (orientation: portrait) {
   .media { left: 3vw; top: 6vh; width: 94vw; }
   .media.media--strip { right: 3vw; top: 6vh; width: auto; }
   .display.media-only .media { left: 3vw; top: 50%; transform: translateY(-50%); width: 94vw; }
   .display.has-media .timer { bottom: 2vh; left: 3vw; right: 3vw; top: calc(6vh + 52.9vw + 11vh); width: auto; }
-  .display.has-media.compact .timer { bottom: auto; height: 15vh; }
+  .display.has-media.compact .timer { bottom: auto; min-height: 15vh; }
   .display.has-media.focus.is-active.compact .time { font-size: min(7vh, 12vw); }
   .display.has-media.focus.is-active .dial { width: min(56vw, 28vh); }
   .display.has-media.focus.is-active .time { font-size: min(7vh, 11vw, calc(min(56vw, 28vh) * .8 / (var(--chars, 5) * .62))); }
@@ -563,10 +576,17 @@ export const PAGE_JS = String.raw`(function () {
   var needsTap = false;
 
   function startOf(item) { return item.start > 0 ? item.start : 0; }
+  // Its (trimmed) end, or 0 while M3 doesn't know its length: the media
+  // window hasn't read it yet, or can't. Unknown isn't over: such a video
+  // plays on (an iPhone or iPad loads nothing until asked to play).
   function endOf(item) {
     var end = item.duration || 0;
     if (item.end > 0 && (!end || item.end < end)) end = item.end;
     return end;
+  }
+  function pastEnd(item, position, margin) {
+    var end = endOf(item);
+    return end > 0 && position >= end - margin;
   }
   function expectedPosition(item) {
     var at = typeof item.positionAt === 'number' ? item.positionAt : dataAt + clockOffset;
@@ -669,7 +689,7 @@ export const PAGE_JS = String.raw`(function () {
   // At its end (or its trimmed end): it stays on its last frame there,
   // rather than starting again (unless on repeat).
   function isAtEnd(video, item) {
-    return video.ended || (!item.loop && video.currentTime >= endOf(item) - 0.02);
+    return video.ended || (!item.loop && pastEnd(item, video.currentTime, 0.02));
   }
   // Paused, or at its end: M3's very frame, sought once for each.
   function holdFrame(video, position, rate) {
@@ -739,7 +759,7 @@ export const PAGE_JS = String.raw`(function () {
   function watchEnd(item) {
     clearTimeout(endTimer);
     var video = media.video;
-    if (video.paused || video.seeking) return;
+    if (video.paused || video.seeking || !(endOf(item) > 0)) return;
     var left = (endOf(item) - video.currentTime) / (video.playbackRate || 1);
     if (left < CHECK_EVERY_S * 2) endTimer = setTimeout(atEnd, Math.max(0, left * 1000));
   }
@@ -747,7 +767,7 @@ export const PAGE_JS = String.raw`(function () {
     var item = data && data.media;
     var video = media.video;
     if (!item || item.kind !== 'video' || item.source !== shownSource || item.paused || video.seeking) return;
-    if (!video.ended && video.currentTime < endOf(item) - 0.02) {
+    if (!video.ended && !pastEnd(item, video.currentTime, 0.02)) {
       watchEnd(item);
       return;
     }
@@ -775,7 +795,7 @@ export const PAGE_JS = String.raw`(function () {
     }
     // M3's video ends: the device's stays on its last frame (it plays on to
     // it when it's nearly there).
-    if (!item.loop && expected >= endOf(item) - END_S) {
+    if (!item.loop && pastEnd(item, expected, END_S)) {
       if (video.paused || Math.abs(video.currentTime - expected) > SEEK_FROM_S) holdFrame(video, endOf(item), rate);
       else watchEnd(item);
       return;
