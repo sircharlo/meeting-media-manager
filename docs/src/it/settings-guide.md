@@ -484,16 +484,16 @@ Abilita una finestra timer separata per cronometrare le parti dell'adunanza. Que
 
 Configura se la finestra del timer si apre automaticamente, se i timer dei partecipanti contano in avanti o alla rovescia per impostazione predefinita, se l'orologio usa il formato a 12 o 24 ore e se il valore corrente del timer viene mostrato sul pulsante del timer nell'isola di azione.
 
-### Clock {#timer-clock}
+### Orologio {#timer-clock}
 
 <!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds` -->
 
-Choose how the clock shows the time of day, in the timer window and on the remote view:
+Scegli come l'orologio mostra l'ora, nella finestra del timer e nella vista remota:
 
-- **Show AM/PM on the clock**: shows AM or PM with the time. Turn it off for a shorter clock that shows the time alone. It's only offered when the clock uses 12-hour time.
-- **Show seconds on the clock**: shows the seconds of the time of day, or the second hand on the analog clock. The part timer and the countdowns always show their seconds.
+- **Mostra AM/PM sull'orologio**: mostra AM o PM accanto all'ora. Disattivalo per un orologio più corto che mostra solo l'ora. È disponibile solo quando l'orologio usa il formato a 12 ore.
+- **Mostra i secondi sull'orologio**: mostra i secondi dell'ora, o la lancetta dei secondi sull'orologio analogico. Il timer delle parti e i conti alla rovescia mostrano sempre i loro secondi.
 
-Both are on by default.
+Entrambe le opzioni sono attive per impostazione predefinita.
 
 ### Accesso rapido al timer {#timer-quick-access}
 

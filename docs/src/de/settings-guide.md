@@ -484,16 +484,16 @@ Aktivieren Sie ein separates Timer-Fenster zur Zeitmessung der Programmpunkte. D
 
 Legen Sie fest, ob sich das Timer-Fenster automatisch öffnet, ob die Timer der Mitwirkenden standardmäßig hoch- oder herunterzählen, ob die Uhr im 12- oder 24-Stunden-Format angezeigt wird und ob der aktuelle Timerwert auf der Timer-Schaltfläche der Aktionsinsel angezeigt wird.
 
-### Clock {#timer-clock}
+### Uhr {#timer-clock}
 
 <!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds` -->
 
-Choose how the clock shows the time of day, in the timer window and on the remote view:
+Legen Sie fest, wie die Uhr die Uhrzeit anzeigt, im Timer-Fenster und in der Fernanzeige:
 
-- **Show AM/PM on the clock**: shows AM or PM with the time. Turn it off for a shorter clock that shows the time alone. It's only offered when the clock uses 12-hour time.
-- **Show seconds on the clock**: shows the seconds of the time of day, or the second hand on the analog clock. The part timer and the countdowns always show their seconds.
+- **AM/PM auf der Uhr anzeigen**: Zeigt AM oder PM zur Uhrzeit an. Schalten Sie es aus, damit die Uhr kürzer ist und nur die Uhrzeit zeigt. Wird nur angeboten, wenn die Uhr das 12-Stunden-Format verwendet.
+- **Sekunden auf der Uhr anzeigen**: Zeigt die Sekunden der Uhrzeit an, bei der analogen Uhr den Sekundenzeiger. Der Timer für die Programmpunkte und die Countdowns zeigen ihre Sekunden immer an.
 
-Both are on by default.
+Beides ist standardmäßig aktiviert.
 
 ### Schnellzugriff auf den Timer {#timer-quick-access}
 

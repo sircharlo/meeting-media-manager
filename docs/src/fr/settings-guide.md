@@ -484,16 +484,16 @@ Activer une fenêtre de minuteur séparée pour chronométrer les parties d'une 
 
 Configurer si la fenêtre du minuteur s'ouvre automatiquement, si le minuteur des parties compte par défaut en montant ou bien à rebours, si l'horloge utilise le format 12 heures ou 24 heures, et si la valeur actuelle du minuteur devrait être affichée sur le bouton du minuteur dans l'îlot d'actions.
 
-### Clock {#timer-clock}
+### Horloge {#timer-clock}
 
 <!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds` -->
 
-Choose how the clock shows the time of day, in the timer window and on the remote view:
+Choisissez comment l'horloge affiche l'heure, dans la fenêtre du minuteur et dans l'affichage à distance :
 
-- **Show AM/PM on the clock**: shows AM or PM with the time. Turn it off for a shorter clock that shows the time alone. It's only offered when the clock uses 12-hour time.
-- **Show seconds on the clock**: shows the seconds of the time of day, or the second hand on the analog clock. The part timer and the countdowns always show their seconds.
+- **Afficher AM/PM sur l'horloge** : affiche AM ou PM avec l'heure. Désactivez cette option pour une horloge plus courte qui n'affiche que l'heure. Elle n'est proposée que si l'horloge utilise le format 12 heures.
+- **Afficher les secondes sur l'horloge** : affiche les secondes de l'heure, ou la trotteuse sur l'horloge analogique. Le minuteur des parties et les comptes à rebours affichent toujours leurs secondes.
 
-Both are on by default.
+Les deux options sont activées par défaut.
 
 ### Accès rapide au minuteur {#timer-quick-access}
 

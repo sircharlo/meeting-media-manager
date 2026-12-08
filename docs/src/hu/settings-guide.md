@@ -484,16 +484,16 @@ Külön időzítőablakot engedélyez az összejövetel programrészeinek időm�
 
 Beállíthatja, hogy az időzítőablak automatikusan megnyíljon-e, hogy a programot tartók időzítője alapértelmezés szerint felfelé számoljon vagy visszaszámoljon, hogy az óra 12 vagy 24 órás formátumot használjon, valamint hogy az időzítő aktuális értéke megjelenjen-e a műveleti panel időzítőgombján.
 
-### Clock {#timer-clock}
+### Óra {#timer-clock}
 
 <!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds` -->
 
-Choose how the clock shows the time of day, in the timer window and on the remote view:
+Válassza ki, hogyan mutassa az óra az időt az időzítőablakban és a távoli nézetben:
 
-- **Show AM/PM on the clock**: shows AM or PM with the time. Turn it off for a shorter clock that shows the time alone. It's only offered when the clock uses 12-hour time.
-- **Show seconds on the clock**: shows the seconds of the time of day, or the second hand on the analog clock. The part timer and the countdowns always show their seconds.
+- **De./du. megjelenítése az órán**: a napszakot (de. vagy du.) is megjeleníti az idő mellett. Kapcsolja ki egy rövidebb óráért, amely csak az időt mutatja. Csak akkor érhető el, ha az óra 12 órás formátumot használ.
+- **Másodpercek megjelenítése az órán**: megjeleníti az idő másodperceit, illetve az analóg órán a másodpercmutatót. A programrészek időzítője és a visszaszámlálások mindig mutatják a másodperceket.
 
-Both are on by default.
+Alapértelmezés szerint mindkettő be van kapcsolva.
 
 ### Gyors hozzáférés az időzítőhöz {#timer-quick-access}
 

@@ -484,16 +484,16 @@ I-enable ti naisina a window ti timer tapno matiempuan dagiti paset ti gimong. B
 
 I-set up no automatiko a malukatan ti window ti timer, no agbilang a pangato wenno pababa iti default dagiti timer dagiti paset, no 12 nga oras wenno 24 nga oras ti usaren ti relo, ken no maipakita ti agdama nga oras ti timer iti button ti timer iti isla dagiti aksion.
 
-### Clock {#timer-clock}
+### Relo {#timer-clock}
 
 <!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds` -->
 
-Choose how the clock shows the time of day, in the timer window and on the remote view:
+Piliem no kasano nga ipakita ti relo ti oras, iti window ti timer ken iti remote view:
 
-- **Show AM/PM on the clock**: shows AM or PM with the time. Turn it off for a shorter clock that shows the time alone. It's only offered when the clock uses 12-hour time.
-- **Show seconds on the clock**: shows the seconds of the time of day, or the second hand on the analog clock. The part timer and the countdowns always show their seconds.
+- **Ipakita ti AM/PM iti relo**: ipakitana ti AM wenno PM a kadua ti oras. I-off daytoy tapno umababa ti relo ket ti oras laeng ti maipakita. Maipakita laeng daytoy nga option no 12 nga oras ti usaren ti relo.
+- **Ipakita dagiti segundo iti relo**: ipakitana dagiti segundo ti oras, wenno ti ima ti segundo iti analog a relo. Kanayon nga ipakita ti timer dagiti paset ken dagiti countdown dagiti segundoda.
 
-Both are on by default.
+Agpada a naka-on dagitoy a kas default.
 
 ### Napartak a Panangusar iti Timer {#timer-quick-access}
 

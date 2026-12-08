@@ -484,16 +484,16 @@ Luba eraldi taimeri akna kasutamine koosoleku osade ajastamiseks. Taimer on beet
 
 Määrake, kas ajastuse aken avatakse automaatselt, kas osalejate taimerid loevad vaikimisi üles või alla, kas kell kasutab 12- või 24-tunnist ajavormingut ning kas ajastuse hetkeväärtus kuvatakse tegevusala ajastuse nupul.
 
-### Clock {#timer-clock}
+### Kell {#timer-clock}
 
 <!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds` -->
 
-Choose how the clock shows the time of day, in the timer window and on the remote view:
+Vali, kuidas kell näitab kellaaega taimeri aknas ja kaugkuval:
 
-- **Show AM/PM on the clock**: shows AM or PM with the time. Turn it off for a shorter clock that shows the time alone. It's only offered when the clock uses 12-hour time.
-- **Show seconds on the clock**: shows the seconds of the time of day, or the second hand on the analog clock. The part timer and the countdowns always show their seconds.
+- **Näita kellal AM/PM**: näitab kellaaja juures AM või PM. Lülita välja, et kell oleks lühem ja näitaks ainult aega. See valik on saadaval ainult siis, kui kell kasutab 12-tunnist vormingut.
+- **Näita kellal sekundeid**: näitab kellaaja sekundeid või analoogkellal sekundiosutit. Osade taimer ja loendurid näitavad sekundeid alati.
 
-Both are on by default.
+Mõlemad on vaikimisi sisse lülitatud.
 
 ### Kiirjuurdepääs taimerile {#timer-quick-access}
 

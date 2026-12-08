@@ -484,16 +484,16 @@ Omogoči ločeno okno časovnika za merjenje posameznih delov shoda. To je funkc
 
 Nastavi, ali se okno časovnika odpre samodejno, ali časovniki za udeležence privzeto štejejo navzgor ali navzdol, ali ura uporablja 12‑urni ali 24‑urni format ter ali je trenutna vrednost časovnika prikazana na gumbu časovnika v orodni vrstici.
 
-### Clock {#timer-clock}
+### Ura {#timer-clock}
 
 <!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds` -->
 
-Choose how the clock shows the time of day, in the timer window and on the remote view:
+Izberi, kako naj ura prikazuje čas v oknu časovnika in v oddaljenem prikazu:
 
-- **Show AM/PM on the clock**: shows AM or PM with the time. Turn it off for a shorter clock that shows the time alone. It's only offered when the clock uses 12-hour time.
-- **Show seconds on the clock**: shows the seconds of the time of day, or the second hand on the analog clock. The part timer and the countdowns always show their seconds.
+- **Na uri prikaži dop./pop.**: ob času prikaže dop. ali pop. Izklopi za krajšo uro, ki prikazuje samo čas. Ta možnost je na voljo le, kadar ura uporablja 12‑urni zapis.
+- **Na uri prikaži sekunde**: prikaže sekunde trenutnega časa oziroma sekundni kazalec na analogni uri. Časovnik točk in odštevanja vedno prikazujejo sekunde.
 
-Both are on by default.
+Obe možnosti sta privzeto vklopljeni.
 
 ### Hiter dostop do časovnika {#timer-quick-access}
 
