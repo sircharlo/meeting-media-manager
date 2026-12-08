@@ -484,16 +484,16 @@ M³ создает в общей папке папку для каждой пр�
 
 Укажите, открывается ли окно таймера автоматически, ведут ли таймеры выступающих по умолчанию прямой или обратный отсчет, используют ли часы 12- или 24-часовой формат и показывается ли текущее значение таймера на кнопке таймера на панели действий.
 
-### Clock {#timer-clock}
+### Часы {#timer-clock}
 
 <!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds` -->
 
-Choose how the clock shows the time of day, in the timer window and on the remote view:
+Выберите, как часы показывают время в окне таймера и в удаленном просмотре:
 
-- **Show AM/PM on the clock**: shows AM or PM with the time. Turn it off for a shorter clock that shows the time alone. It's only offered when the clock uses 12-hour time.
-- **Show seconds on the clock**: shows the seconds of the time of day, or the second hand on the analog clock. The part timer and the countdowns always show their seconds.
+- **Показывать AM/PM на часах**: показывает AM или PM рядом со временем. Отключите, чтобы часы были короче и показывали только время. Эта настройка доступна, только если часы используют 12-часовой формат.
+- **Показывать секунды на часах**: показывает секунды текущего времени или секундную стрелку на аналоговых часах. Таймер частей и обратный отсчет всегда показывают секунды.
 
-Both are on by default.
+Обе настройки включены по умолчанию.
 
 ### Быстрый доступ к таймеру {#timer-quick-access}
 
