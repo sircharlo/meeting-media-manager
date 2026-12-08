@@ -484,16 +484,16 @@ I-enable ang hiwalay na window ng timer para maorasan ang mga bahagi ng pulong. 
 
 Itakda kung awtomatikong magbubukas ang timer window, kung pataas o pababa ang default na bilang ng mga timer ng mga may bahagi, kung 12-oras o 24-oras ang orasan, at kung ipapakita ang kasalukuyang oras ng timer sa button ng timer sa action island.
 
-### Clock {#timer-clock}
+### Orasan {#timer-clock}
 
 <!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds` -->
 
-Choose how the clock shows the time of day, in the timer window and on the remote view:
+Piliin kung paano ipapakita ng orasan ang oras, sa timer window at sa remote view:
 
-- **Show AM/PM on the clock**: shows AM or PM with the time. Turn it off for a shorter clock that shows the time alone. It's only offered when the clock uses 12-hour time.
-- **Show seconds on the clock**: shows the seconds of the time of day, or the second hand on the analog clock. The part timer and the countdowns always show their seconds.
+- **Ipakita ang AM/PM sa orasan**: ipinapakita ang AM o PM kasama ng oras. I-off ito para mas maikli ang orasan at oras lang ang ipakita. Lumalabas lang ang option na ito kapag 12-oras ang format ng orasan.
+- **Ipakita ang segundo sa orasan**: ipinapakita ang mga segundo ng oras, o ang kamay ng segundo sa analog na orasan. Laging ipinapakita ng timer ng mga bahagi at ng mga countdown ang mga segundo nila.
 
-Both are on by default.
+Parehong naka-on ang mga ito bilang default.
 
 ### Mabilisang Access sa Timer {#timer-quick-access}
 
