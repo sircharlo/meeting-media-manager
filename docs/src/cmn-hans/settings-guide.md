@@ -484,16 +484,16 @@ M³ 会在共享文件夹中为每个即将举行的聚会创建一个文件夹�
 
 可以设置计时器窗口是否自动打开、节目参与者计时默认使用正计时还是倒计时、时钟使用 12 小时制还是 24 小时制，以及是否在操作图标中的计时器按钮上显示当前计时数值。
 
-### Clock {#timer-clock}
+### 时钟 {#timer-clock}
 
 <!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds` -->
 
-Choose how the clock shows the time of day, in the timer window and on the remote view:
+选择时钟在计时器窗口和远程显示中如何显示时间：
 
-- **Show AM/PM on the clock**: shows AM or PM with the time. Turn it off for a shorter clock that shows the time alone. It's only offered when the clock uses 12-hour time.
-- **Show seconds on the clock**: shows the seconds of the time of day, or the second hand on the analog clock. The part timer and the countdowns always show their seconds.
+- **在时钟上显示上午/下午**：在时间旁显示“上午”或“下午”。关闭后，时钟只显示时间，更加简短。只有当时钟使用 12 小时制时才会提供此选项。
+- **在时钟上显示秒**：显示当前时间的秒数，在模拟时钟上则显示秒针。节目计时和倒计时始终显示秒数。
 
-Both are on by default.
+这两个选项默认都是开启的。
 
 ### 快速访问计时器 {#timer-quick-access}
 
