@@ -484,16 +484,16 @@ M³는 공유 폴더 안에 예정된 집회마다 폴더를 만들고, 집회 �
 
 타이머 창을 자동으로 열지, 참여자 타이머를 기본적으로 카운트업할지 카운트다운할지, 시계에 12시간제와 24시간제 중 무엇을 사용할지, 작업 아일랜드의 타이머 버튼에 현재 타이머 값을 표시할지를 설정합니다.
 
-### Clock {#timer-clock}
+### 시계 {#timer-clock}
 
 <!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds` -->
 
-Choose how the clock shows the time of day, in the timer window and on the remote view:
+타이머 창과 원격 화면에서 시계가 시각을 표시하는 방식을 선택합니다.
 
-- **Show AM/PM on the clock**: shows AM or PM with the time. Turn it off for a shorter clock that shows the time alone. It's only offered when the clock uses 12-hour time.
-- **Show seconds on the clock**: shows the seconds of the time of day, or the second hand on the analog clock. The part timer and the countdowns always show their seconds.
+- **시계에 오전/오후 표시**: 시각에 오전 또는 오후를 함께 표시합니다. 끄면 시각만 표시되어 시계가 더 짧아집니다. 시계가 12시간제를 사용할 때만 이 옵션이 표시됩니다.
+- **시계에 초 표시**: 시각의 초를 표시하며, 아날로그 시계에서는 초침을 표시합니다. 파트 타이머와 카운트다운에는 항상 초가 표시됩니다.
 
-Both are on by default.
+두 옵션 모두 기본적으로 켜져 있습니다.
 
 ### 타이머 빠른 접근 {#timer-quick-access}
 
