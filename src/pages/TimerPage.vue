@@ -70,6 +70,7 @@
               :style="{ transform: `rotate(${clockHands.minute}deg)` }"
             />
             <div
+              v-if="showClockSeconds"
               class="analog-clock__hand analog-clock__hand--second"
               :style="{ transform: `rotate(${clockHands.second}deg)` }"
             />
@@ -176,6 +177,7 @@ import type { TimerData } from 'src/types';
 
 import { useBroadcastChannel, useIntervalFn } from '@vueuse/core';
 import { formatAheadBehind } from 'src/composables/useTimerAheadBehindText';
+import { formatClockTime } from 'src/utils/clock';
 import { computed, type CSSProperties, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
@@ -516,20 +518,18 @@ const overlayStyles = computed<CSSProperties>(() => ({
   top: '20px',
 }));
 
+// The clock's seconds (its second hand too), unless turned off.
+const showClockSeconds = computed(
+  () => timerData.value?.timerClockShowSeconds !== false,
+);
+
 // Format the time of day in the main window's language (24h by default)
-const formatTime = (date: Date) => {
-  const options: Intl.DateTimeFormatOptions = {
-    hour: '2-digit',
+const formatTime = (date: Date) =>
+  formatClockTime(date, timerData.value?.locale, {
     hour12: timerData.value?.timerHourFormat === '12h',
-    minute: '2-digit',
-    second: '2-digit',
-  };
-  try {
-    return date.toLocaleTimeString(timerData.value?.locale || [], options); // NOSONAR: '' means not set
-  } catch {
-    return date.toLocaleTimeString([], options);
-  }
-};
+    showAmPm: timerData.value?.timerClockShowAmPm !== false,
+    showSeconds: showClockSeconds.value,
+  });
 
 // Update current time every second
 const updateTime = () => {

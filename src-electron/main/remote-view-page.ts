@@ -424,9 +424,17 @@ export const PAGE_JS = String.raw`(function () {
     var safe = Math.max(0, Math.floor(total));
     return pad(Math.floor(safe / 60)) + ':' + pad(safe % 60);
   }
+  // The time of day as M3's timer window shows it: AM/PM and the seconds
+  // each show unless turned off. AM/PM is left out by dropping that part of
+  // the language's own format, wherever the language puts it.
   function formatTime(date) {
-    var options = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: !!(data && data.timerHourFormat === '12h') };
-    try { return date.toLocaleTimeString((data && data.locale) || [], options); } catch (e) { return date.toLocaleTimeString([], options); }
+    var hour12 = !!(data && data.timerHourFormat === '12h');
+    var options = { hour: '2-digit', minute: '2-digit', hour12: hour12 };
+    if (!data || data.timerClockShowSeconds !== false) options.second = '2-digit';
+    var formatter;
+    try { formatter = new Intl.DateTimeFormat((data && data.locale) || [], options); } catch (e) { formatter = new Intl.DateTimeFormat([], options); }
+    if (!hour12 || data.timerClockShowAmPm !== false || !formatter.formatToParts) return formatter.format(date);
+    return formatter.formatToParts(date).filter(function (part) { return part.type !== 'dayPeriod'; }).map(function (part) { return part.value; }).join('').trim();
   }
   function parseTime(str, base) {
     var parts = String(str).split(':');

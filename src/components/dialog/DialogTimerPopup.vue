@@ -657,6 +657,8 @@ watchImmediate(
     currentSettings.value?.timerCountdownDisplay,
     currentSettings.value?.timerCountdownWarningIndicator,
     currentSettings.value?.timerHourFormat,
+    currentSettings.value?.timerClockShowAmPm,
+    currentSettings.value?.timerClockShowSeconds,
     currentSettings.value?.timerTextColor,
     currentSettings.value?.timerTextSize,
     currentSettings.value?.timerTimeOfDayDisplay,

@@ -8,6 +8,7 @@ import { resetFeatureNudgesForCurrentProfile } from 'src/helpers/feature-nudges'
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
+  areValueDependenciesMet,
   getBlockingSettingReasons,
   getBlockingSettings,
   getDateOptions,
@@ -203,6 +204,33 @@ describe('Settings Utilities', () => {
 
     it('should handle undefined actions', () => {
       expect(() => performActions(undefined)).not.toThrow();
+    });
+  });
+
+  describe('areValueDependenciesMet', () => {
+    it('shows the AM/PM switch only with a 12-hour clock', () => {
+      expect(
+        areValueDependenciesMet(
+          { timerHourFormat: '12h' },
+          'timerClockShowAmPm',
+        ),
+      ).toBe(true);
+      expect(
+        areValueDependenciesMet(
+          { timerHourFormat: '24h' },
+          'timerClockShowAmPm',
+        ),
+      ).toBe(false);
+      expect(areValueDependenciesMet(null, 'timerClockShowAmPm')).toBe(false);
+    });
+
+    it('holds for settings that wait on no other value', () => {
+      expect(
+        areValueDependenciesMet(
+          { timerHourFormat: '24h' },
+          'timerClockShowSeconds',
+        ),
+      ).toBe(true);
     });
   });
 

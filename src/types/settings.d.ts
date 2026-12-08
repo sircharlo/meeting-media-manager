@@ -162,6 +162,8 @@ export interface SettingsItem {
   /** i18n key of an action button's label (otherwise its value is shown). */
   buttonLabel?: keyof MessageSchema;
   depends?: (keyof SettingsValues)[] | keyof SettingsValues;
+  /** Shown only while these settings have these values, e.g. a 12-hour clock. */
+  dependsOnValue?: Partial<SettingsValues>;
   disableWhen?: (keyof SettingsValues)[] | keyof SettingsValues;
   group: SettingsGroupKey;
   hidden?: boolean;
@@ -397,6 +399,8 @@ export interface SettingsValues {
   suppressHardwareAccelerationReminder: boolean;
   timerAutoOpen: boolean;
   timerBackgroundColor: string;
+  timerClockShowAmPm: boolean;
+  timerClockShowSeconds: boolean;
   timerCountdownDisplay: TimerCountdownDisplay;
   timerCountdownWarningIndicator: boolean;
   timerDockedPanel: boolean;

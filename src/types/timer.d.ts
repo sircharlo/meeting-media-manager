@@ -80,6 +80,10 @@ export interface TimerData {
   running: boolean;
   time: string;
   timerBackgroundColor?: string;
+  /** AM/PM with a 12-hour clock (on unless turned off). */
+  timerClockShowAmPm?: boolean;
+  /** The seconds of the time of day (on unless turned off). */
+  timerClockShowSeconds?: boolean;
   timerCountdownDisplay?: TimerCountdownDisplay;
   timerCountdownTargetSeconds?: number;
   timerCountdownWarningIndicator?: boolean;

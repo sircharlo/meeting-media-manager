@@ -457,6 +457,19 @@ export const settingsDefinitions: SettingsItems = {
     subgroup: 'timerDisplay',
     type: 'list',
   },
+  timerClockShowAmPm: {
+    depends: 'enableTimerDisplay',
+    dependsOnValue: { timerHourFormat: '12h' },
+    group: 'meetingTimer',
+    subgroup: 'timerDisplay',
+    type: 'toggle',
+  },
+  timerClockShowSeconds: {
+    depends: 'enableTimerDisplay',
+    group: 'meetingTimer',
+    subgroup: 'timerDisplay',
+    type: 'toggle',
+  },
   timerShowOnActionIsland: {
     depends: 'enableTimerDisplay',
     group: 'meetingTimer',
@@ -1454,6 +1467,8 @@ export const defaultSettings: SettingsValues = {
   suppressHardwareAccelerationReminder: false,
   timerAutoOpen: false,
   timerBackgroundColor: '#000000',
+  timerClockShowAmPm: true,
+  timerClockShowSeconds: true,
   timerCountdownDisplay: 'digital',
   timerCountdownWarningIndicator: false,
   timerDockedPanel: false,

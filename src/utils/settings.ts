@@ -79,6 +79,18 @@ export const isSettingInEffect = (
 };
 
 /**
+ * Whether the settings this one only means something with (see
+ * `dependsOnValue`) are set that way, e.g. AM/PM with a 12-hour clock.
+ */
+export const areValueDependenciesMet = (
+  settings: null | Partial<SettingsValues> | undefined,
+  settingId: keyof SettingsValues,
+): boolean =>
+  Object.entries(settingsDefinitions[settingId]?.dependsOnValue ?? {}).every(
+    ([key, value]) => settings?.[key as keyof SettingsValues] === value,
+  );
+
+/**
  * The settings (see `disableWhen`) that make this one unavailable right now,
  * e.g. the other Zoom integration, as both would drive Zoom's screen sharing.
  */
