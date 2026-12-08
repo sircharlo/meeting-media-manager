@@ -484,16 +484,16 @@ Ativa uma janela de temporizador separada para cronometrar as partes da reunião
 
 Configure se a janela do temporizador abre automaticamente, se os temporizadores dos oradores fazem contagem progressiva ou regressiva por padrão, se o relógio usa o formato de 12 ou 24 horas e se o valor atual do temporizador aparece no botão do temporizador da barra de ações.
 
-### Clock {#timer-clock}
+### Relógio {#timer-clock}
 
 <!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds` -->
 
-Choose how the clock shows the time of day, in the timer window and on the remote view:
+Escolha como o relógio mostra a hora, na janela do temporizador e na visualização remota:
 
-- **Show AM/PM on the clock**: shows AM or PM with the time. Turn it off for a shorter clock that shows the time alone. It's only offered when the clock uses 12-hour time.
-- **Show seconds on the clock**: shows the seconds of the time of day, or the second hand on the analog clock. The part timer and the countdowns always show their seconds.
+- **Mostrar AM/PM no relógio**: mostra AM ou PM junto com a hora. Desative para um relógio mais curto que mostra só a hora. Essa opção só aparece quando o relógio usa o formato de 12 horas.
+- **Mostrar os segundos no relógio**: mostra os segundos da hora, ou o ponteiro dos segundos no relógio analógico. O temporizador das partes e as contagens regressivas sempre mostram os segundos.
 
-Both are on by default.
+As duas opções vêm ativadas por padrão.
 
 ### Acesso rápido ao temporizador {#timer-quick-access}
 
