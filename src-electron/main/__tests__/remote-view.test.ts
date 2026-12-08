@@ -9,8 +9,11 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+// Each Windows account's M3 has a data folder of its own.
+const userData = vi.hoisted(() => ({ path: 'user-data' }));
+
 vi.mock('src-electron/main/utils', () => ({ captureElectronError: vi.fn() }));
-vi.mock('electron', () => ({ app: { getPath: () => 'user-data' } }));
+vi.mock('electron', () => ({ app: { getPath: () => userData.path } }));
 // The paired devices stay in memory here.
 vi.mock('src-electron/main/resilient-storage', () => ({
   readJsonResilient: vi.fn(async () => null),
@@ -96,6 +99,22 @@ const readFirstEvent = async (
     controller.abort();
   }
 };
+
+/** A browser's cookies for one computer: one of each name, whatever the port. */
+const cookieJar = () => {
+  const cookies = new Map<string, string>();
+  return {
+    header: () =>
+      [...cookies].map(([name, value]) => `${name}=${value}`).join('; '),
+    keep: (cookie: string) => {
+      const [name = '', ...value] = cookie.split('=');
+      cookies.set(name, value.join('='));
+    },
+  };
+};
+
+const isPaired = async (port: number, cookie: string) =>
+  JSON.parse((await get(port, '/api/session', cookie)).body).paired;
 
 const waitFor = async (check: () => boolean, timeoutMs = 3000) => {
   const start = Date.now();
@@ -265,7 +284,7 @@ describe('remote view', () => {
 
     const paired = await pair(port, { code: state.code, device: 'iPad' });
     expect(paired.status).toBe(200);
-    expect(paired.cookie).toMatch(/^m3_remote_view=[\w-]{20,}$/);
+    expect(paired.cookie).toMatch(/^m3_remote_view_[\da-f]{12}=[\w-]{20,}$/);
 
     expect(
       JSON.parse((await get(port, '/api/session', paired.cookie)).body),
@@ -321,6 +340,44 @@ describe('remote view', () => {
     expect((await pair(port, { key: state.key })).status).toBe(200);
     // Whoever photographed the QR code is too late.
     expect((await pair(port, { key: state.key })).status).toBe(401);
+  });
+
+  // A computer shared by congregations, one Windows account each: every
+  // account's M3 pairs the same device, and none forgets it (#11287).
+  it("keeps a device paired with every account's M3 on the computer", async () => {
+    const browser = cookieJar();
+    const first = await startPairing();
+    browser.keep((await pair(first.port, { code: first.state.code })).cookie);
+    userData.path = 'other-account';
+    vi.resetModules();
+    try {
+      const second = await startPairing();
+      browser.keep(
+        (await pair(second.port, { code: second.state.code })).cookie,
+      );
+
+      expect(await isPaired(first.port, browser.header())).toBe(true);
+      expect(await isPaired(second.port, browser.header())).toBe(true);
+    } finally {
+      first.remoteView.stopRemoteView();
+      userData.path = 'user-data';
+    }
+  });
+
+  it('still knows a device paired when all M3s shared one cookie name', async () => {
+    const { port, state } = await startPairing();
+    const { cookie } = await pair(port, { code: state.code });
+    const token = cookie.split('=')[1];
+
+    expect(await isPaired(port, `m3_remote_view=${token}`)).toBe(true);
+    // Another M3's cookie comes first: this M3's token still counts.
+    expect(
+      await isPaired(
+        port,
+        `m3_remote_view_0123456789ab=other-token; m3_remote_view=${token}`,
+      ),
+    ).toBe(true);
+    expect(await isPaired(port, 'm3_remote_view=other-token')).toBe(false);
   });
 
   it('cuts off a forgotten device at once', async () => {
