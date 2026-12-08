@@ -850,3 +850,31 @@ describe('remote view page: raised hands', () => {
     expect(page.byId('hands').hidden).toBe(true);
   });
 });
+
+describe('remote view page: the clock', () => {
+  const clock = { locale: 'en-US', running: false, timerHourFormat: '12h' };
+
+  it('shows AM/PM and the seconds unless they are turned off', async () => {
+    const page = await openPage();
+    page.stream?.send(clock);
+    await run(1000);
+    expect(page.byId('timeValue').textContent).toMatch(
+      /^\d{2}:\d{2}:\d{2}\s[AP]M$/u,
+    );
+  });
+
+  it('leaves out AM/PM and the seconds when they are turned off', async () => {
+    const page = await openPage();
+    page.stream?.send({ ...clock, timerClockShowAmPm: false });
+    await run(1000);
+    expect(page.byId('timeValue').textContent).toMatch(/^\d{2}:\d{2}:\d{2}$/);
+
+    page.stream?.send({
+      ...clock,
+      timerClockShowAmPm: false,
+      timerClockShowSeconds: false,
+    });
+    await run(1000);
+    expect(page.byId('timeValue').textContent).toMatch(/^\d{2}:\d{2}$/);
+  });
+});

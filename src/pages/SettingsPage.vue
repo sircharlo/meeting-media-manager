@@ -481,6 +481,7 @@ import {
   importProfileSettingsFromFile,
 } from 'src/utils/profile-settings';
 import {
+  areValueDependenciesMet,
   getBlockingSettingReasons,
   getBlockingSettings,
 } from 'src/utils/settings';
@@ -1049,6 +1050,9 @@ const shouldShowSetting = (
       : currentSettings.value?.[item.depends]);
 
   if (!dependenciesSatisfied) return false;
+
+  // Settings that only mean something with another one set a certain way
+  if (!areValueDependenciesMet(currentSettings.value, settingId)) return false;
 
   // Check invalid settings filter
   const shouldShowInvalid =

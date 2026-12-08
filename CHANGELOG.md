@@ -9,6 +9,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 ### 🛠️ Improvements and Tweaks
 
 - 🛠️ **Yeartext**: The yeartext and the logo on the media display now look exactly like JW Library's: the same text size, line spacing, color and width, and the logo the same size and in the same place. The text was a little bigger and the logo a little smaller and closer to the corner. A line of the yeartext too long to fit across the screen also no longer overlaps the next one when it wraps.
+- 🛠️ **Meeting Timer**: The clock in the timer window and on the remote view can now leave out AM/PM and the seconds, for a shorter clock that's easier to read from a distance. Turn off **Show AM/PM on the clock** (shown when the clock uses 12-hour time) or **Show seconds on the clock** in the meeting timer settings. On the analog clock, the second hand goes away with the seconds. The part timer and the countdowns still show their seconds.
 - 🛠️ **Zoom Meeting Manager**: If the Zoom meeting closes while M³ is sharing media in it (Zoom closed, its connection dropped, or the meeting was ended), M³ now says so, so that it can be rejoined in Zoom. It used to say instead that it couldn't unmute the host microphone after the media, with no meeting left to unmute it in.
 
 ### 🐞 Bug Fixes
