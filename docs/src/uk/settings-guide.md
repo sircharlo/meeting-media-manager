@@ -484,16 +484,16 @@ M³ створює у спільній папці папку для кожног
 
 Укажіть, чи відкривається вікно таймера автоматично, чи таймери промовців за замовчуванням ведуть прямий чи зворотний відлік, чи годинник використовує 12-годинний чи 24-годинний формат і чи показується поточне значення таймера на кнопці таймера на панелі дій.
 
-### Clock {#timer-clock}
+### Годинник {#timer-clock}
 
 <!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds` -->
 
-Choose how the clock shows the time of day, in the timer window and on the remote view:
+Виберіть, як годинник показує час у вікні таймера та у віддаленому перегляді:
 
-- **Show AM/PM on the clock**: shows AM or PM with the time. Turn it off for a shorter clock that shows the time alone. It's only offered when the clock uses 12-hour time.
-- **Show seconds on the clock**: shows the seconds of the time of day, or the second hand on the analog clock. The part timer and the countdowns always show their seconds.
+- **Показувати дп/пп на годиннику**: показує дп або пп поруч із часом. Вимкніть, щоб годинник був коротшим і показував лише час. Цей параметр доступний, лише коли годинник використовує 12-годинний формат.
+- **Показувати секунди на годиннику**: показує секунди поточного часу або секундну стрілку на аналоговому годиннику. Таймер частин і зворотний відлік завжди показують секунди.
 
-Both are on by default.
+Обидва параметри ввімкнено за замовчуванням.
 
 ### Швидкий доступ до таймера {#timer-quick-access}
 
