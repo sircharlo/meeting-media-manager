@@ -484,16 +484,16 @@ Ha’amatinata i te ho’e ha’amāramarama tāime ta’a ’ē nō te faito i 
 
 A fa’anaho i te huru o te ha’amāramarama tāime: ia ’īrava ’ōpani-’ore-hia anei te reira, ia faito i ni’a a’e aore rā i raro te tāime o te mau ta’ata ’orero, ia fa’a’ohipa i te hora 12 aore rā 24, e ia fa’a’ite-hia anei te tāime i ni’a i te tuha’a fa’a’itera’a o te tāime.
 
-### Clock {#timer-clock}
+### Uati {#timer-clock}
 
 <!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds` -->
 
-Choose how the clock shows the time of day, in the timer window and on the remote view:
+’A mā’iti e nāfea te uati e fa’a’ite ai i te hora, i roto i te ha’amāramarama nō te tai’ora’a ’e i ni’a i te Hi’ora’a mai te ātea:
 
-- **Show AM/PM on the clock**: shows AM or PM with the time. Turn it off for a shorter clock that shows the time alone. It's only offered when the clock uses 12-hour time.
-- **Show seconds on the clock**: shows the seconds of the time of day, or the second hand on the analog clock. The part timer and the countdowns always show their seconds.
+- **E fa’a’ite i te AM/PM i ni’a i te uati**: e fa’a’ite i te AM ’aore rā te PM i pīha’i iho i te hora. ’A tāpohe i te reira nō te hō’ē uati poto a’e e fa’a’ite noa i te hora. E fa’a’itehia noa teie mā’itira’a ’ia fa’a’ohipa te uati i te hora 12.
+- **E fa’a’ite i te mau tētoni i ni’a i te uati**: e fa’a’ite i te mau tētoni o te hora, ’aore rā te rima tētoni i ni’a i te uati rima. E fa’a’ite noa te tai’ora’a o te mau tuha’a ’e te mau tai’ora’a i raro i tō rātou mau tētoni.
 
-Both are on by default.
+Ua fa’atupuhia mai nā mā’itira’a e piti mai te mātauhia.
 
 ### Fa’a’ohipara’a vitiviti i te fa’atere-hora {#timer-quick-access}
 
