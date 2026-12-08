@@ -5,6 +5,7 @@ import type {
   RemoteViewStatus,
 } from 'src/types';
 
+import { app } from 'electron';
 import { createHash } from 'node:crypto';
 import {
   createServer,
@@ -63,7 +64,13 @@ const MIN_PORT = 1024;
 const MAX_PORT = 65_535;
 const KEEPALIVE_MS = 20_000;
 const MAX_BODY_BYTES = 2048;
-const COOKIE_NAME = 'm3_remote_view';
+// Every M3 names its cookie after its own data folder: a browser keeps one
+// cookie of a name per computer, whatever the port, and each Windows account
+// runs an M3 of its own, with its own paired devices. Under one shared name,
+// a device paired with a second account lost the first one's token, and the
+// first account asked for a code again. Cookies of any M3 (and of the shared
+// name all M3s used before) are all tried: only this M3's tokens match.
+const COOKIE_PREFIX = 'm3_remote_view';
 // Browsers cap cookie lifetimes at 400 days; M3 forgets a device unseen for
 // 90 days anyway.
 const COOKIE_MAX_AGE_S = 400 * 24 * 60 * 60;
@@ -257,16 +264,33 @@ const isAllowedHost = (host: string | undefined) => {
   );
 };
 
-const readCookie = (req: IncomingMessage, name: string) => {
+/** This M3's cookie name: the same at every start, another for each account. */
+const ownCookieName = () =>
+  `${COOKIE_PREFIX}_${createHash('sha256')
+    .update(app.getPath('userData'))
+    .digest('hex')
+    .slice(0, 12)}`;
+
+const isRemoteViewCookie = (name: string) =>
+  name === COOKIE_PREFIX || name.startsWith(`${COOKIE_PREFIX}_`);
+
+/** The tokens in the request's remote view cookies, those of other M3s too. */
+const readTokens = (req: IncomingMessage) => {
+  const tokens: string[] = [];
   for (const part of (req.headers.cookie ?? '').split(';')) {
-    const [key, ...rest] = part.trim().split('=');
-    if (key === name) return rest.join('=');
+    const [key = '', ...rest] = part.trim().split('=');
+    if (isRemoteViewCookie(key)) tokens.push(rest.join('='));
+  }
+  return tokens;
+};
+
+const pairedDeviceOf = (req: IncomingMessage) => {
+  for (const token of readTokens(req)) {
+    const deviceId = findRemoteViewDevice(token);
+    if (deviceId) return deviceId;
   }
   return undefined;
 };
-
-const pairedDeviceOf = (req: IncomingMessage) =>
-  findRemoteViewDevice(readCookie(req, COOKIE_NAME));
 
 const BROWSERS: [RegExp, string][] = [
   [/Edg(A|iOS)?\//, 'Edge'],
@@ -382,7 +406,7 @@ const handlePair = async (req: IncomingMessage, res: ServerResponse) => {
     200,
     { paired: true },
     {
-      'Set-Cookie': `${COOKIE_NAME}=${token}; Path=/; Max-Age=${COOKIE_MAX_AGE_S}; HttpOnly; SameSite=Strict`,
+      'Set-Cookie': `${ownCookieName()}=${token}; Path=/; Max-Age=${COOKIE_MAX_AGE_S}; HttpOnly; SameSite=Strict`,
     },
   );
 };
