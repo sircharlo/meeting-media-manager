@@ -2,6 +2,8 @@
 
 Este guia completo explica todas as configurações disponíveis no M³, organizadas por categoria. Entender essas configurações vai ajudar você a configurar o M³ para atender perfeitamente às necessidades da sua congregação.
 
+Most settings belong to the profile you are using. The few marked **All profiles** in M³'s settings are shared by every profile: changing one of them changes it for all profiles.
+
 ## Geral {#application-configuration}
 
 ### Idioma da interface {#display-language}
@@ -919,7 +921,7 @@ Estas configurações só devem ser alteradas se você entender suas implicaçõ
 
 :::
 
-A configuração de aceleração gráfica abaixo vale para o computador inteiro e é reversível; ela está nesta seção apenas porque afeta como a janela inteira é renderizada.
+The graphics acceleration setting below is shared by every profile, so it is marked **All profiles**. In M³'s settings, it is in the **Global preferences** card.
 
 #### URL base {#base-url}
 

@@ -2,6 +2,8 @@
 
 E fa’ata’a teie arata’i a’ano i te mau fa’anahora’a ato’a i roto i te M³, ma te tufa-’a’ano-hia ’ia au i te mau tuha’a. E tauturu te māramarama-maita’i-ra’a i teie mau fa’anahora’a ia ’oe i te fa’anaho maita’i i te M³ ’ia au i te mau hina’aro o tō ’oe amuira’a.
 
+Most settings belong to the profile you are using. The few marked **All profiles** in M³'s settings are shared by every profile: changing one of them changes it for all profiles.
+
 ## Te mau mea matauhia {#application-configuration}
 
 ### Reo fa’a’ite {#display-language}
@@ -919,7 +921,7 @@ A hōro’a i te mau fa’anahora’a o te hōho’a ta’ata i teie nei i roto 
 
 :::
 
-’O te fa’anahora’a fa’atere-vave-ra’a hōho’a i raro nei, nō te mātini atoa ïa ’e e nehenehe e fa’aho’i; tei roto noa ïa i teie tuhaa nō te mea e fa’a’ite ïa i te huru o te hōho’a o te porotarama atoa.
+The graphics acceleration setting below is shared by every profile, so it is marked **All profiles**. In M³'s settings, it is in the **Global preferences** card.
 
 #### Vāhi ha’amatara’a o te upe’a rāve’a {#base-url}
 

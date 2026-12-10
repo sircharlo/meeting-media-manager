@@ -1099,6 +1099,8 @@
   "setupWizard.sharedFolderQuestion": "Olyan alkalmazásban tárolja az összejövetelekhez tartozó fájlokat, mint a Dropbox, a OneDrive, az iCloud Drive vagy a Google Drive?",
   "setupWizard.sharedFolderTitle": "Megosztott mappa",
   "setupWizard.welcome": "Üdvözöljük az M³-ban",
+  "shared-setting": "All profiles",
+  "shared-setting-tooltip": "This setting is shared by all profiles. Changing it here changes it for every profile.",
   "shortcut-already-assigned": "Ez a billentyűkombináció már hozzá van rendelve ehhez: „{action}”",
   "shortcutMediaNext": "Ugrás a következő médiaelemre",
   "shortcutMediaNext-explain": "Billentyűparancs a listában következő videó vagy kép kiválasztásához.",

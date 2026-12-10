@@ -2,6 +2,8 @@
 
 Ilawlawag daytoy a naan-anay a giya ti amin a setting nga adda iti M³, a naurnos a sigun iti kategoria. No maawatam dagitoy a setting, matulongannaka a mangi-set up iti M³ tapno naan-anay a maitutop iti kasapulan ti kongregasionmo.
 
+Most settings belong to the profile you are using. The few marked **All profiles** in M³'s settings are shared by every profile: changing one of them changes it for all profiles.
+
 ## Sapasap {#application-configuration}
 
 ### Lengguahe ti App {#display-language}
@@ -919,7 +921,7 @@ Sukatam laeng dagitoy a setting no maawatam ti mabalin nga ibunga dagitoy.
 
 :::
 
-Ti setting ti acceleration ti graphics iti baba ket para iti intero a kompiuter ken mabalin a maisubli; adda laeng daytoy iti daytoy a seksion gapu ta apektaranna ti panagdrowing ti intero a window.
+The graphics acceleration setting below is shared by every profile, so it is marked **All profiles**. In M³'s settings, it is in the **Global preferences** card.
 
 #### Address ti Website {#base-url}
 
