@@ -57,6 +57,7 @@ const mocks = vi.hoisted(() => ({
   ipcHandle: vi.fn(),
   log: vi.fn(),
   onceHandlers: new Map<string, Handler>(),
+  platform: { value: 'darwin' as NodeJS.Platform },
   startupCrashCount: { value: 0 },
   window: { mainWindow: null as FakeWindow | null },
   writeJsonResilientSync: vi.fn(),
@@ -83,7 +84,10 @@ vi.mock('src-electron/constants', () => ({
   IS_DEMO_MODE: true,
   IS_DEV: false,
   IS_TEST: false,
-  PLATFORM: 'darwin',
+  // Read when the module loads (SOFTWARE_UI_SWITCHES): set it before loadMain.
+  get PLATFORM() {
+    return mocks.platform.value;
+  },
   PRODUCT_NAME: 'Test',
   SENTRY_DSN: undefined,
   SENTRY_ENVIRONMENT: 'test',
@@ -187,6 +191,10 @@ const rendererGone = (reason: string) => {
 
 const loggedMessages = () => mocks.log.mock.calls.map(([message]) => message);
 
+/** The Chromium switches the launch appended. */
+const appendedSwitches = () =>
+  mocks.app.commandLine.appendSwitch.mock.calls.map(([name]) => name);
+
 /** The per-session crash counts logged, e.g. "GPU crash count this session: 1". */
 const crashCountsLogged = () =>
   loggedMessages().filter(
@@ -243,6 +251,7 @@ describe('electron-main process crash handling', () => {
     });
     mocks.app.getGPUFeatureStatus.mockImplementation(() => ({}));
     mocks.hwAccelFile.value = null;
+    mocks.platform.value = 'darwin';
     mocks.startupCrashCount.value = 0;
     mocks.writeJsonResilientSync.mockImplementation(
       (_dir: string, _file: string, data: unknown) => {
@@ -513,6 +522,38 @@ describe('electron-main process crash handling', () => {
       );
     }
   });
+
+  it.each([
+    ['win32', true],
+    ['darwin', false],
+    ['linux', false],
+  ] as const)(
+    'presents without DirectComposition in software UI on %s: %s',
+    async (platform, expected) => {
+      mocks.platform.value = platform;
+      mocks.hwAccelFile.value = { disabled: false, mode: 'software-ui' };
+      await loadMain();
+
+      expect(appendedSwitches().includes('disable-direct-composition')).toBe(
+        expected,
+      );
+    },
+  );
+
+  it.each([
+    { disabled: false, mode: 'full' },
+    { disabled: true, mode: 'all-software' },
+    { disabled: false, forced: 'all-software', mode: 'software-ui' },
+  ])(
+    'keeps DirectComposition on Windows outside software UI (%o)',
+    async (file) => {
+      mocks.platform.value = 'win32';
+      mocks.hwAccelFile.value = file;
+      await loadMain();
+
+      expect(appendedSwitches()).not.toContain('disable-direct-composition');
+    },
+  );
 
   it('logs the GPU feature status only once the GPU process has reported', async () => {
     mocks.hwAccelFile.value = { disabled: false, mode: 'software-ui' };

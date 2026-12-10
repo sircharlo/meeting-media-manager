@@ -87,11 +87,20 @@ let forcedThisLaunch = false;
 let legacyAccelerationDisabled = false;
 
 // Keep the interface (canvas, raster) on the CPU while the display compositor
-// - and therefore video presentation and hardware decoding - stay on the GPU.
+// and hardware video decoding stay on the GPU.
+//
+// On Windows, also present each window without DirectComposition: Chromium
+// then hands Windows one composed picture per window, so none of M³'s
+// content - its videos in particular - goes on the display's hardware overlay
+// planes, which some older drivers mishandle under load (the taskbar and
+// window frames vanishing and the desktop glitching during a Zoom meeting with
+// many participants, on an Intel UHD 630 with a 2021 driver). Only Windows
+// reads this switch.
 const SOFTWARE_UI_SWITCHES = [
   'disable-accelerated-2d-canvas',
   'disable-gpu-rasterization',
   'disable-oop-rasterization',
+  ...(PLATFORM === 'win32' ? ['disable-direct-composition'] : []),
 ];
 
 const isGraphicsMode = (value: unknown): value is GraphicsMode =>
@@ -366,6 +375,9 @@ function getGpuDiagnosticSnapshot(reason: string, details?: unknown) {
     reason,
     screens: getScreenDiagnostics(),
     switches: {
+      disableDirectComposition: app.commandLine.hasSwitch(
+        'disable-direct-composition',
+      ),
       disableGpu: app.commandLine.hasSwitch('disable-gpu'),
       disableGpuSandbox: app.commandLine.hasSwitch('disable-gpu-sandbox'),
       disableSoftwareRasterizer: app.commandLine.hasSwitch(
