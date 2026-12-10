@@ -2,6 +2,8 @@
 
 이 종합 가이드에서는 M³에서 사용할 수 있는 모든 설정을 카테고리별로 설명합니다. 이 설정을 이해하면 회중의 필요에 꼭 맞게 M³를 구성할 수 있습니다.
 
+Most settings belong to the profile you are using. The few marked **All profiles** in M³'s settings are shared by every profile: changing one of them changes it for all profiles.
+
 ## 일반 {#application-configuration}
 
 ### 표시 언어 {#display-language}
@@ -919,7 +921,7 @@ OBS 녹화 컨트롤이 활성화되어 있으면 이 옵션은 표시되지 않
 
 :::
 
-아래의 그래픽 가속 설정은 컴퓨터 전체에 적용되며 언제든지 되돌릴 수 있습니다. 이 설정이 이 섹션에 있는 이유는 창 전체의 렌더링 방식에 영향을 주기 때문입니다.
+The graphics acceleration setting below is shared by every profile, so it is marked **All profiles**. In M³'s settings, it is in the **Global preferences** card.
 
 #### 기본 URL {#base-url}
 
