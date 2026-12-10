@@ -20,16 +20,40 @@ modes plus the GPU feature status.
 
 ## Modes
 
-| Mode           | What it does                                                                              | Cost                                                                                         |
-| -------------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `full`         | No switches. Everything is drawn and decoded by the GPU.                                  | None                                                                                         |
-| `software-ui`  | `disable-accelerated-2d-canvas`, `disable-gpu-rasterization`, `disable-oop-rasterization` | Interface raster and canvas move to the CPU; the compositor and video decode stay on the GPU |
-| `all-software` | `app.disableHardwareAcceleration()`, plus `disable-gpu-sandbox` on Linux                  | Slowest; no GPU use at all                                                                   |
+| Mode           | What it does                                                                                                                            | Cost                                                                                                                                                                                                                                      |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `full`         | No switches. Everything is drawn and decoded by the GPU.                                                                                | None                                                                                                                                                                                                                                      |
+| `software-ui`  | `disable-accelerated-2d-canvas`, `disable-gpu-rasterization`, `disable-oop-rasterization`, plus `disable-direct-composition` on Windows | Interface raster and canvas move to the CPU; the compositor and video decode stay on the GPU. On Windows, windows are presented without DirectComposition, so nothing goes on hardware overlay planes and Windows copies each video frame |
+| `all-software` | `app.disableHardwareAcceleration()`, plus `disable-gpu-sandbox` on Linux                                                                | Slowest; no GPU use at all                                                                                                                                                                                                                |
 
 Measurements used to choose the middle stop: two 1080p60 players plus the UI
 and window capture kept 59 fps and 0 dropped frames with `full`, stayed near
 the decode rate with `software-ui`, and fell to roughly 52 fps with ~110
-dropped frames with `all-software` (or with the compositor disabled).
+dropped frames with `all-software` (or with the compositor disabled). The
+`software-ui` figures, and the preview costs in `getMediaPreviewPlan`
+(`src/utils/media.ts`), predate `disable-direct-composition`: re-measure them
+on Windows, Intel graphics first.
+
+### Why `software-ui` disables DirectComposition on Windows
+
+Field report (Windows 11 26H2, Intel UHD 630 with a 2021 driver, Zoom with
+many participants' videos): in `software-ui`, the taskbar, menus and window
+frames vanished, window contents glitched without their frames and the
+pointer stopped redrawing, with nothing logged (no driver reset, no `dwm.exe`
+crash). The next two meetings, in `all-software`, had no glitch. The likely
+mechanism is the desktop compositor's layer stalling while hardware overlay
+(MPO) planes keep showing app content: through DirectComposition, Chromium can
+put M³'s videos on overlay planes alongside Zoom's.
+
+Without DirectComposition, Chromium presents through ANGLE's copy-based
+(`DXGI_SWAP_EFFECT_SEQUENTIAL`) swap chain, so M³ never takes an overlay
+plane, while GPU compositing and hardware video decode (and the
+`video_decode` feature status the preview plan reads) stay as they are. Cost:
+Windows copies each frame (more GPU bandwidth, about one frame of latency).
+Chromium only reads the switch on Windows, so it is only added there. A
+narrower GPU workaround, `disable_direct_composition_video_overlays`, keeps
+DirectComposition but only takes videos off the overlays; it is the fallback
+if `software-ui` turns out measurably slower.
 
 ## Stored file
 
