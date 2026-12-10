@@ -2,6 +2,8 @@
 
 Este guia completo explica todas as definições disponíveis no M³, organizadas por categoria. Compreender estas definições vai ajudá-lo a configurar o M³ para que funcione perfeitamente de acordo com as necessidades da sua congregação.
 
+Most settings belong to the profile you are using. The few marked **All profiles** in M³'s settings are shared by every profile: changing one of them changes it for all profiles.
+
 ## Geral {#application-configuration}
 
 ### Língua da Interface {#display-language}
@@ -919,7 +921,7 @@ Estas definições só devem ser alteradas se compreender as suas consequências
 
 :::
 
-A definição de aceleração gráfica abaixo aplica-se a todo o computador e é reversível; está nesta secção apenas porque afeta a forma como toda a janela é renderizada.
+The graphics acceleration setting below is shared by every profile, so it is marked **All profiles**. In M³'s settings, it is in the **Global preferences** card.
 
 #### Endereço do Site {#base-url}
 
