@@ -1099,6 +1099,8 @@
   "setupWizard.sharedFolderQuestion": "Você guarda os arquivos das reuniões em um aplicativo como Dropbox, OneDrive, iCloud Drive ou Google Drive?",
   "setupWizard.sharedFolderTitle": "Pasta compartilhada",
   "setupWizard.welcome": "Bem-vindo ao M³",
+  "shared-setting": "All profiles",
+  "shared-setting-tooltip": "This setting is shared by all profiles. Changing it here changes it for every profile.",
   "shortcut-already-assigned": "Essa combinação de teclas já está atribuída a \"{action}\"",
   "shortcutMediaNext": "Reproduzir a próxima mídia",
   "shortcutMediaNext-explain": "Atalho para selecionar o próximo vídeo ou imagem da lista.",
