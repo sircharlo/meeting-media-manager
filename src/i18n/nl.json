@@ -1099,6 +1099,8 @@
   "setupWizard.sharedFolderQuestion": "Bewaar je bestanden voor vergaderingen in een app zoals Dropbox, OneDrive, iCloud Drive of Google Drive?",
   "setupWizard.sharedFolderTitle": "Gedeelde map",
   "setupWizard.welcome": "Welkom bij M³",
+  "shared-setting": "All profiles",
+  "shared-setting-tooltip": "This setting is shared by all profiles. Changing it here changes it for every profile.",
   "shortcut-already-assigned": "Die toetscombinatie is al toegewezen aan \"{action}\"",
   "shortcutMediaNext": "Ga naar het volgende media-item",
   "shortcutMediaNext-explain": "Sneltoets om de volgende video of afbeelding in de lijst te selecteren.",
