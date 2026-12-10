@@ -1099,6 +1099,8 @@
   "setupWizard.sharedFolderQuestion": "Nagtatabi ka ba ng mga file para sa mga pulong sa isang app gaya ng Dropbox, OneDrive, iCloud Drive o Google Drive?",
   "setupWizard.sharedFolderTitle": "Naka-share na folder",
   "setupWizard.welcome": "Maligayang pagdating sa M³",
+  "shared-setting": "All profiles",
+  "shared-setting-tooltip": "This setting is shared by all profiles. Changing it here changes it for every profile.",
   "shortcut-already-assigned": "Naka-assign na sa “{action}” ang key combination na iyan",
   "shortcutMediaNext": "Pumunta sa susunod na media item",
   "shortcutMediaNext-explain": "Shortcut para piliin ang susunod na video o larawan sa listahan.",
