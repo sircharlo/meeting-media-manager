@@ -913,9 +913,23 @@ The checklist categories and tasks for both the before-meeting and after-meeting
 
 Export the current profile's settings to a JSON file or import a previously exported profile settings file. Importing replaces the current profile's settings.
 
-### Global Preferences {#global-preferences}
+### Danger Zone {#danger-zone}
 
-These settings are shared by every profile, so each one is marked **All profiles**.
+::: warning Warning
+
+These settings should only be changed if you understand their implications.
+
+:::
+
+The graphics acceleration setting below is shared by every profile, so it is marked **All profiles**. In M³'s settings, it is in the **Global preferences** card.
+
+#### Base URL {#base-url}
+
+<!-- **Setting**: `baseUrl` -->
+
+Base domain used to download publications and media.
+
+**Default**: `jw.org`
 
 #### Graphics Acceleration {#disable-hardware-acceleration}
 
@@ -930,22 +944,6 @@ Choose how M³ uses the GPU on this computer. This is a machine-wide setting, no
 - **All software**: no GPU use at all. The slowest option for video; use it only if the other modes still show problems.
 
 **Default**: Full acceleration
-
-### Danger Zone {#danger-zone}
-
-::: warning Warning
-
-These settings should only be changed if you understand their implications.
-
-:::
-
-#### Base URL {#base-url}
-
-<!-- **Setting**: `baseUrl` -->
-
-Base domain used to download publications and media.
-
-**Default**: `jw.org`
 
 #### Suppress Hardware Acceleration Reminder {#suppress-hardware-acceleration-reminder}
 
