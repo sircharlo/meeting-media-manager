@@ -2,6 +2,8 @@
 
 This comprehensive guide explains all the settings available in M³, organized by category. Understanding these settings will help you configure M³ to work perfectly for your congregation's needs.
 
+Most settings belong to the profile you are using. The few marked **All profiles** in M³'s settings are shared by every profile: changing one of them changes it for all profiles.
+
 ## General {#application-configuration}
 
 ### Display Language {#display-language}
@@ -911,24 +913,9 @@ The checklist categories and tasks for both the before-meeting and after-meeting
 
 Export the current profile's settings to a JSON file or import a previously exported profile settings file. Importing replaces the current profile's settings.
 
-### Danger Zone {#danger-zone}
+### Global Preferences {#global-preferences}
 
-::: warning Warning
-
-These settings should only be changed if you understand their implications.
-
-:::
-
-The graphics acceleration setting below is machine-wide and reversible; it is
-in this section only because it affects how the whole window is rendered.
-
-#### Base URL {#base-url}
-
-<!-- **Setting**: `baseUrl` -->
-
-Base domain used to download publications and media.
-
-**Default**: `jw.org`
+These settings are shared by every profile, so each one is marked **All profiles**.
 
 #### Graphics Acceleration {#disable-hardware-acceleration}
 
@@ -943,6 +930,22 @@ Choose how M³ uses the GPU on this computer. This is a machine-wide setting, no
 - **All software**: no GPU use at all. The slowest option for video; use it only if the other modes still show problems.
 
 **Default**: Full acceleration
+
+### Danger Zone {#danger-zone}
+
+::: warning Warning
+
+These settings should only be changed if you understand their implications.
+
+:::
+
+#### Base URL {#base-url}
+
+<!-- **Setting**: `baseUrl` -->
+
+Base domain used to download publications and media.
+
+**Default**: `jw.org`
 
 #### Suppress Hardware Acceleration Reminder {#suppress-hardware-acceleration-reminder}
 

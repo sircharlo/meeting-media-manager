@@ -10,6 +10,11 @@ import { errorCatcher } from 'src/helpers/error-catcher';
 import { MIGRATION_REGISTRY } from 'src/migrations';
 import { DEFAULT_ZOOM_LAYOUT } from 'src/shared/zoom-layout';
 
+/**
+ * Settings shared by every profile on this computer. One the settings page
+ * shows also goes in SHARED_SETTINGS (src/constants/settings.ts), which marks
+ * it "All profiles".
+ */
 interface Store {
   displayCameraId: null | string;
   /**

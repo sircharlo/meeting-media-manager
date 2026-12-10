@@ -1,4 +1,9 @@
-import type { SettingsGroups, SettingsItems, SettingsValues } from 'src/types';
+import type {
+  SettingsGroupKey,
+  SettingsGroups,
+  SettingsItems,
+  SettingsValues,
+} from 'src/types';
 
 import { CUSTOM_MEDIA_SECTIONS_ID } from 'src/constants/media';
 
@@ -1526,3 +1531,23 @@ export const defaultSettings: SettingsValues = {
   zoomVideoOffTitle: null,
   zoomVideoOnTitle: null,
 };
+
+/**
+ * Settings stored once for all profiles (in the app settings or in a file of
+ * their own), not in a profile's settings, with the settings group that shows
+ * each one. The settings page marks them "All profiles" and resolves deep
+ * links to the ones settingsDefinitions lacks from here. A setting shown on
+ * the settings page that every profile shares belongs here.
+ */
+export const SHARED_SETTINGS = {
+  autoUpdateApp: 'advanced',
+  graphicsMode: 'advanced',
+  receiveBetaUpdates: 'advanced',
+  remoteViewPair: 'remoteView',
+  zoomMeetingManagerWindowLayout: 'integrations',
+} as const satisfies Record<string, SettingsGroupKey>;
+
+export type SharedSettingId = keyof typeof SHARED_SETTINGS;
+
+export const isSharedSetting = (id: string): id is SharedSettingId =>
+  Object.hasOwn(SHARED_SETTINGS, id);

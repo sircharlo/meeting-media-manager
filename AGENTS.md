@@ -123,7 +123,9 @@ script` (in `src/i18n/index.ts`, `docs/locales/index.ts`,
 ## Common Changes
 
 - **Add/change a setting**: `src/constants/settings.ts` (`settingsDefinitions`,
-  `defaultSettings`) + `src/types/settings.d.ts` + `src/i18n/en.json` keys.
+  `defaultSettings`) + `src/types/settings.d.ts` + `src/i18n/en.json` keys. A
+  setting every profile shares (not stored per profile) also goes in
+  `SHARED_SETTINGS`, so the settings page marks it "All profiles".
 - **Persisted store shape change**: edit the store and add a migration to
   `src/migrations/`.
 - **New feature**: if it's a good candidate (off by default, useful to many

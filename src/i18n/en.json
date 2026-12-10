@@ -1099,6 +1099,8 @@
   "setupWizard.sharedFolderQuestion": "Do you keep files for meetings in an app like Dropbox, OneDrive, iCloud Drive or Google Drive?",
   "setupWizard.sharedFolderTitle": "Shared folder",
   "setupWizard.welcome": "Welcome to M³",
+  "shared-setting": "All profiles",
+  "shared-setting-tooltip": "This setting is shared by all profiles. Changing it here changes it for every profile.",
   "shortcut-already-assigned": "That key combination is already assigned to “{action}”",
   "shortcutMediaNext": "Go to next media item",
   "shortcutMediaNext-explain": "Shortcut to select the next video or picture in the list.",

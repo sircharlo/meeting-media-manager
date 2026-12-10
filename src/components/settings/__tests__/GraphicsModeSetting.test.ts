@@ -40,6 +40,12 @@ describe('GraphicsModeSetting', () => {
     vi.restoreAllMocks();
   });
 
+  it('is marked as shared by all profiles', () => {
+    const wrapper = mount(GraphicsModeSetting);
+
+    expect(wrapper.get('.q-item__label').text()).toContain('All profiles');
+  });
+
   it('shows the main-process mode before migrations and makes choosing full explicit', async () => {
     const appSettings = useAppSettingsStore();
     const wrapper = mount(GraphicsModeSetting);
