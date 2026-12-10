@@ -2,6 +2,8 @@
 
 Ce guide complet explique tous les paramètres disponibles dans M³, organisés par catégorie. Comprendre ces paramètres vous aidera à configurer M³ pour qu'il fonctionne parfaitement selon les besoins de votre assemblée locale.
 
+Most settings belong to the profile you are using. The few marked **All profiles** in M³'s settings are shared by every profile: changing one of them changes it for all profiles.
+
 ## Général {#application-configuration}
 
 ### Langue d'affichage {#display-language}
@@ -919,7 +921,7 @@ Ces paramètres ne doivent être modifiés que si vous comprenez leurs implicati
 
 :::
 
-Le paramètre d'accélération graphique ci-dessous s'applique à tout l'ordinateur et reste réversible ; il ne figure dans cette section que parce qu'il influe sur le rendu de toute la fenêtre.
+The graphics acceleration setting below is shared by every profile, so it is marked **All profiles**. In M³'s settings, it is in the **Global preferences** card.
 
 #### Adresse du site web {#base-url}
 
