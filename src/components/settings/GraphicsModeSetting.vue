@@ -1,7 +1,10 @@
 <template>
   <q-item class="rounded-borders">
     <q-item-section>
-      <q-item-label>{{ t('graphicsMode') }}</q-item-label>
+      <q-item-label>
+        {{ t('graphicsMode') }}
+        <SharedSettingBadge setting-id="graphicsMode" />
+      </q-item-label>
       <q-item-label caption>{{ t('graphicsMode-explain') }}</q-item-label>
       <q-item-label v-if="statusText" caption class="text-notice-info">
         <q-icon name="mmm-info" size="xs" />
@@ -71,6 +74,7 @@ import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import GraphicsStatusDialog from './GraphicsStatusDialog.vue';
+import SharedSettingBadge from './SharedSettingBadge.vue';
 
 const { t } = useI18n({ useScope: 'global' });
 

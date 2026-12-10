@@ -2,6 +2,8 @@
 
 This comprehensive guide explains all the settings available in M³, organized by category. Understanding these settings will help you configure M³ to work perfectly for your congregation's needs.
 
+Most settings belong to the profile you are using. The few marked **All profiles** in M³'s settings are shared by every profile: changing one of them changes it for all profiles.
+
 ## General {#application-configuration}
 
 ### Display Language {#display-language}
@@ -919,8 +921,7 @@ These settings should only be changed if you understand their implications.
 
 :::
 
-The graphics acceleration setting below is machine-wide and reversible; it is
-in this section only because it affects how the whole window is rendered.
+The graphics acceleration setting below is shared by every profile, so it is marked **All profiles**. In M³'s settings, it is in the **Global preferences** card.
 
 #### Base URL {#base-url}
 

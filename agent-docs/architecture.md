@@ -213,6 +213,13 @@ merge or confuse them.
   `src/constants/settings.ts` (`settingsDefinitions` + `defaultSettings`) and
   typed in `src/types/settings.d.ts`; the settings UI, validation, and missing-
   key backfill all derive from those definitions.
+- **Shared (all-profile) settings**: a few settings are stored once for every
+  profile instead: in the `app-settings` store (`graphicsMode`, `zoomLayout`),
+  in marker files (auto-update, beta updates) or in a main-process file (the
+  remote view's paired devices). `SHARED_SETTINGS` in
+  `src/constants/settings.ts` lists the ones the settings page shows, with
+  their group: they get an "All profiles" badge (`SharedSettingBadge.vue`),
+  and their deep links resolve from it.
 - **JW cached data** (`jw` store): `lookupPeriod[congregationId]` is an array of
   `DateInfo` days, each with `mediaSections` (array of sections, each with
   `items: MediaItem[]`). Fetching is: `src/utils/api.ts` (fetchJson/fetchRaw,
@@ -237,7 +244,9 @@ merge or confuse them.
 ## Common Task Cheat-Sheet (where to look first)
 
 - **Add/change a setting**: `src/constants/settings.ts` (`settingsDefinitions`,
-  `defaultSettings`) + `src/types/settings.d.ts` + `src/i18n/en.json` keys.
+  `defaultSettings`) + `src/types/settings.d.ts` + `src/i18n/en.json` keys. A
+  setting shared by every profile also goes in `SHARED_SETTINGS`, so the
+  settings page marks it "All profiles".
 - **New feature? Suggest it**: if it's a good candidate (off by default,
   useful to many congregations, a safe toggle or with its own setup path),
   add it to `FEATURE_NUDGES` in `src/constants/feature-nudges.ts` (order =
