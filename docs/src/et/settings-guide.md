@@ -2,6 +2,8 @@
 
 See põhjalik juhend selgitab kõiki M³-s saadaval olevaid sätteid, mis on järjestatud kategooriate kaupa. Nende sättete mõistmine aitab sul M³ seadistada nii, et see vastaks täielikult teie koguduse vajadustele.
 
+Most settings belong to the profile you are using. The few marked **All profiles** in M³'s settings are shared by every profile: changing one of them changes it for all profiles.
+
 ## Üldine {#application-configuration}
 
 ### Rakenduse keel {#display-language}
@@ -919,7 +921,7 @@ Neid seadeid tuleks muuta ainult juhul, kui mõistad nende mõju.
 
 :::
 
-Allpool olev graafilise kiirenduse seade kehtib kogu arvuti kohta ja on tagasipööratav; see asub selles jaotises ainult seetõttu, et mõjutab kogu akna kuvamist.
+The graphics acceleration setting below is shared by every profile, so it is marked **All profiles**. In M³'s settings, it is in the **Global preferences** card.
 
 #### Baas-URL {#base-url}
 

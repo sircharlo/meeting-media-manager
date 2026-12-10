@@ -1099,6 +1099,8 @@
   "setupWizard.sharedFolderQuestion": "Вы храните файлы для встреч в приложении вроде Dropbox, OneDrive, iCloud Drive или Google Drive?",
   "setupWizard.sharedFolderTitle": "Общая папка",
   "setupWizard.welcome": "Добро пожаловать в M³",
+  "shared-setting": "All profiles",
+  "shared-setting-tooltip": "This setting is shared by all profiles. Changing it here changes it for every profile.",
   "shortcut-already-assigned": "Это сочетание клавиш уже назначено действию «{action}»",
   "shortcutMediaNext": "Перейти к следующему медиафайлу",
   "shortcutMediaNext-explain": "Горячая клавиша для выбора следующего видео или изображения в списке.",

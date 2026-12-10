@@ -2,6 +2,8 @@
 
 Ez az átfogó útmutató kategóriák szerint csoportosítva ismerteti az M³-ban elérhető összes beállítást. Ezen beállítások megértése segít abban, hogy az M³-at úgy konfigurálja, hogy az tökéletesen megfeleljen a gyülekezet szükségleteinek.
 
+Most settings belong to the profile you are using. The few marked **All profiles** in M³'s settings are shared by every profile: changing one of them changes it for all profiles.
+
 ## Általános {#application-configuration}
 
 ### Alkalmazás megjelenítési nyelve {#display-language}
@@ -919,7 +921,7 @@ Ezeket a beállításokat csak akkor módosítsa, ha tisztában van azok követk
 
 :::
 
-Az alábbi grafikus gyorsítás beállítás az egész számítógépre vonatkozik, és visszafordítható; csak azért szerepel ebben a szakaszban, mert hatással van az egész ablak megjelenítésére.
+The graphics acceleration setting below is shared by every profile, so it is marked **All profiles**. In M³'s settings, it is in the **Global preferences** card.
 
 #### Alap-URL {#base-url}
 

@@ -2,6 +2,8 @@
 
 Ipinapaliwanag ng kumpletong gabay na ito ang lahat ng setting sa M³, na nakaayos ayon sa kategorya. Kapag naunawaan mo ang mga setting na ito, maise-set up mo ang M³ para gumana nang mahusay ayon sa pangangailangan ng kongregasyon mo.
 
+Most settings belong to the profile you are using. The few marked **All profiles** in M³'s settings are shared by every profile: changing one of them changes it for all profiles.
+
 ## Pangkalahatan {#application-configuration}
 
 ### Wika ng App {#display-language}
@@ -919,7 +921,7 @@ Baguhin lang ang mga setting na ito kung nauunawaan mo ang magiging epekto nito.
 
 :::
 
-Ang graphics acceleration setting sa ibaba ay para sa buong computer at maibabalik; nasa seksyong ito lang ito dahil naaapektuhan nito kung paano nire-render ang buong window.
+The graphics acceleration setting below is shared by every profile, so it is marked **All profiles**. In M³'s settings, it is in the **Global preferences** card.
 
 #### Address ng Website {#base-url}
 

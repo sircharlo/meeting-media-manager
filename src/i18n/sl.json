@@ -1099,6 +1099,8 @@
   "setupWizard.sharedFolderQuestion": "Ali shranjuješ datoteke za shode v aplikaciji, kot je Dropbox, OneDrive, iCloud Drive ali Google Drive?",
   "setupWizard.sharedFolderTitle": "Mapa v skupni rabi",
   "setupWizard.welcome": "Dobrodošel v M³",
+  "shared-setting": "All profiles",
+  "shared-setting-tooltip": "This setting is shared by all profiles. Changing it here changes it for every profile.",
   "shortcut-already-assigned": "Ta kombinacija tipk je že dodeljena dejanju »{action}«.",
   "shortcutMediaNext": "Pojdi na naslednjo multimedijsko datoteko",
   "shortcutMediaNext-explain": "Bližnjica za izbiro naslednjega videoposnetka ali slike na seznamu.",
