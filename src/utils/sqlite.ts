@@ -1,5 +1,4 @@
 import type {
-  FileDownloader,
   JwLangCode,
   MultimediaExtractItem,
   MultimediaItem,
@@ -17,12 +16,18 @@ import { findFile, getPublicationDirectory } from 'src/utils/fs';
 import { decodeEntities } from 'src/utils/general';
 import { useCurrentStateStore } from 'stores/current-state';
 
-let getDbFromJWPUBProvider:
+let getCitedPublicationDbProvider:
   | ((
       publication: PublicationFetcher,
       meetingDate?: string,
-      progressCategory?: FileDownloader['progressCategory'],
     ) => Promise<null | string>)
+  | null = null;
+let ensureCitedPublicationFilesProvider:
+  | ((
+      publication: PublicationFetcher,
+      items: MultimediaItem[],
+      meetingDate?: string,
+    ) => Promise<void>)
   | null = null;
 let getJwLangCodeProvider: ((mepsId?: number) => JwLangCode | null) | null =
   null;
@@ -31,26 +36,41 @@ let getJwLangCodeProvider: ((mepsId?: number) => JwLangCode | null) | null =
  * Registers providers for sqlite utilities to avoid circular dependencies.
  */
 export const registerSqliteProviders = (providers: {
-  getDbFromJWPUB: (
+  ensureCitedPublicationFiles: (
+    publication: PublicationFetcher,
+    items: MultimediaItem[],
+    meetingDate?: string,
+  ) => Promise<void>;
+  getCitedPublicationDb: (
     publication: PublicationFetcher,
     meetingDate?: string,
-    progressCategory?: FileDownloader['progressCategory'],
   ) => Promise<null | string>;
   getJwLangCode: (mepsId?: number) => JwLangCode | null;
 }) => {
-  getDbFromJWPUBProvider = providers.getDbFromJWPUB;
+  ensureCitedPublicationFilesProvider = providers.ensureCitedPublicationFiles;
+  getCitedPublicationDbProvider = providers.getCitedPublicationDb;
   getJwLangCodeProvider = providers.getJwLangCode;
 };
 
-const getDbFromJWPUB = async (
+const getCitedPublicationDb = async (
   publication: PublicationFetcher,
   meetingDate?: string,
-  progressCategory?: FileDownloader['progressCategory'],
 ) => {
-  if (!getDbFromJWPUBProvider) {
-    throw new Error('getDbFromJWPUBProvider not registered');
+  if (!getCitedPublicationDbProvider) {
+    throw new Error('getCitedPublicationDbProvider not registered');
   }
-  return getDbFromJWPUBProvider(publication, meetingDate, progressCategory);
+  return getCitedPublicationDbProvider(publication, meetingDate);
+};
+
+const ensureCitedPublicationFiles = async (
+  publication: PublicationFetcher,
+  items: MultimediaItem[],
+  meetingDate?: string,
+) => {
+  if (!ensureCitedPublicationFilesProvider) {
+    throw new Error('ensureCitedPublicationFilesProvider not registered');
+  }
+  return ensureCitedPublicationFilesProvider(publication, items, meetingDate);
 };
 
 const getJwLangCode = (mepsId?: number) => {
@@ -922,7 +942,7 @@ const getExtractMultimedia = async (
   if (['it', 'snnw'].includes(symbol)) return empty;
 
   let extractLang = extractLangOrig;
-  let extractDb = await getDbFromJWPUB(
+  let extractDb = await getCitedPublicationDb(
     {
       issue: extract.IssueTagNumber,
       langwritten: extractLang,
@@ -933,7 +953,7 @@ const getExtractMultimedia = async (
 
   if (!extractDb && settings?.langFallback) {
     extractLang = settings.langFallback;
-    extractDb = await getDbFromJWPUB(
+    extractDb = await getCitedPublicationDb(
       {
         issue: extract.IssueTagNumber,
         langwritten: extractLang,
@@ -1009,6 +1029,9 @@ const getExtractMultimedia = async (
 
     extractItems[i] = await addFullFilePathToMultimediaItem(item, extractPub); // NOSONAR: sequential - avoid flooding the network drive
   }
+
+  // Only the database may have been read so far (getCitedPublicationDb).
+  await ensureCitedPublicationFiles(extractPub, extractItems, meetingDate);
 
   return { items: extractItems, mepsLanguagesByMediaItem };
 };

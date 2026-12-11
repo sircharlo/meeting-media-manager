@@ -34,6 +34,7 @@ export const devRendererFaults = reactive({
  */
 export const devMainFaults = reactive<Record<DevFault, boolean>>({
   failDownloads: false,
+  failPartialJwpubReads: false,
   lowDiskSpace: false,
 });
 

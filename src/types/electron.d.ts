@@ -8,6 +8,11 @@ import type {
   SettingsValues,
   VideoDuration,
 } from 'src/types/electron';
+import type {
+  RemoteJwpubRequest,
+  RemoteJwpubResult,
+  RemoteJwpubSource,
+} from 'src/types/fs';
 import type { UpdaterState, UpdateVersionInfo } from 'src/types/general';
 import type {
   PlaybackConversionProgress,
@@ -82,9 +87,12 @@ export type DevEmitChannel =
  * (see setDevFault):
  * - failDownloads: every new download fails at once, as if the server
  *   answered 404;
+ * - failPartialJwpubReads: reading single files of a JWPUB on the server
+ *   fails, so the whole JWPUB is downloaded instead;
  * - lowDiskSpace: the low disk space check finds under 10 GB free.
  */
-export type DevFault = 'failDownloads' | 'lowDiskSpace';
+export type DevFault =
+  'failDownloads' | 'failPartialJwpubReads' | 'lowDiskSpace';
 
 /**
  * Dev-only commands sent from the main process's Demo menu to the main
@@ -222,6 +230,15 @@ export interface ElectronApi {
     defaultFileName: string,
   ) => Promise<ExportPdfResult>;
   extname: typeof extname;
+  /**
+   * Extracts the database and/or named files of a JWPUB's contents from
+   * the server with HTTP range requests, without downloading the JWPUB.
+   */
+  extractFromRemoteJwpub: (
+    source: RemoteJwpubSource,
+    outputDir: string,
+    request: RemoteJwpubRequest,
+  ) => Promise<RemoteJwpubResult>;
   extractNestedZipEntry: (
     input: string,
     outerEntryName: string,
@@ -650,6 +667,7 @@ export type ElectronIpcInvokeKey =
   | 'ensureMacosFolderPermission'
   | 'executeQuery'
   | 'exportHtmlToPdf'
+  | 'extractFromRemoteJwpub'
   | 'extractNestedZipEntry'
   | 'forgetRemoteViewDevice'
   | 'get-graphics-status'

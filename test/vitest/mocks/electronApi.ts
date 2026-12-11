@@ -75,6 +75,11 @@ export const electronApi: ElectronApi = {
   },
   exportHtmlToPdf: async () => ({ canceled: true }),
   extname,
+  extractFromRemoteJwpub: async () => ({
+    bytes: 0,
+    ok: false,
+    reason: 'not available in tests',
+  }),
   extractNestedZipEntry: function () {
     throw new Error('Function not implemented.');
   },
