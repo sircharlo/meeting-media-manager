@@ -33,6 +33,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 
 - 🔧 **Privacy**: When M³ opened the Zoom meeting by itself before a meeting, it wrote the meeting ID in its log, which an error report sent afterwards could include. It no longer does, as the privacy policy says.
 - 🔧 **Error Reporting**: A language's font that the computer can't download, on a network that blocks its server for example, is no longer reported as an error. One the server answers with an error for, such as a missing file, still is, with what the server answered. A failure to switch the Zoom host microphone for media is no longer reported when the meeting has closed or Zoom's microphone buttons aren't learned yet, and M³'s Zoom helper now says when it's missing those buttons' names, instead of that it couldn't find the share toolbar's microphone button.
+- 🔧 **Error Reporting**: M³ no longer opens Zoom's audio menu once a session, after it starts sharing media, to report where Zoom offers its **Original sound for musicians** option. The reports have shown where current versions of Zoom have it.
 
 ## v26.12.2
 

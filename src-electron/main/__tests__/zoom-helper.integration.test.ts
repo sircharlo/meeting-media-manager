@@ -688,7 +688,7 @@ describe.runIf(process.platform === 'win32')(
     };
 
     // MMM-V2-3P9: one Zoom.exe that couldn't be read (just starting) left
-    // the Original sound reports without Zoom's version. Fake Zoom.exe
+    // M³'s reports without Zoom's version. Fake Zoom.exe
     // processes started suspended have no modules to read yet, every time.
     it(
       "reads Zoom's version past a Zoom process it can't read",
