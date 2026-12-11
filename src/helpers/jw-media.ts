@@ -2774,7 +2774,10 @@ export const ensureCitedPublicationFiles = async (
       'mediaFetching',
       'warn',
     );
-    await removePartialJwpubFiles(publicationDirectory, marker);
+    // The files read so far stay: offline, the download fails too, and they
+    // still serve every item they did, the missing files being read the next
+    // time. Once the JWPUB is there, its extraction keeps those of the right
+    // size, adds the others, and the marker goes (getCitedPublicationDb).
     await getDbFromJWPUB(publication, meetingDate);
   } catch (error) {
     errorCatcher(error, {

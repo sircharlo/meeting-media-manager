@@ -289,7 +289,7 @@ describe('ensureCitedPublicationFiles', () => {
     expect(extractFromRemoteJwpub).not.toHaveBeenCalled();
   });
 
-  it('downloads the JWPUB, and drops the partial copy, when a file cannot be read', async () => {
+  it('downloads the JWPUB when a file cannot be read', async () => {
     await getCitedPublicationDb(PUBLICATION, '2027/01/04');
     extractFromRemoteJwpub.mockResolvedValue({
       bytes: 10,
@@ -303,15 +303,73 @@ describe('ensureCitedPublicationFiles', () => {
       '2027/01/04',
     );
 
-    expect(closeSqliteConnection).toHaveBeenCalledWith(
-      join(folder(), 'gwt_E.db'),
-    );
     expect(downloadFile).toHaveBeenCalledWith(
       URL,
       folder(),
       'gwt_E.jwpub',
       expect.any(Boolean),
     );
-    expect(await listFolder()).toEqual(new Set([]));
+  });
+
+  it('keeps what it read when the JWPUB cannot be downloaded either, and reads the rest later', async () => {
+    await getCitedPublicationDb(PUBLICATION, '2027/01/04');
+    await ensureCitedPublicationFiles(PUBLICATION, [item('cnt_1.jpg')]);
+    // Offline: neither single files nor the JWPUB come through.
+    extractFromRemoteJwpub.mockResolvedValue({
+      bytes: 0,
+      ok: false,
+      reason: 'fetch failed',
+    });
+
+    await ensureCitedPublicationFiles(PUBLICATION, [
+      item('cnt_1.jpg'),
+      item('cnt_2.jpg'),
+    ]);
+
+    expect(downloadFile).toHaveBeenCalledOnce();
+    expect(closeSqliteConnection).not.toHaveBeenCalled();
+    expect(await listFolder()).toEqual(
+      new Set(['.partial-jwpub.json', 'cnt_1.jpg', 'gwt_E.db']),
+    );
+    // Still offline: the database read earlier still serves.
+    mocks.fetchPubMediaLinks.mockResolvedValue(null);
+    expect(await getCitedPublicationDb(PUBLICATION, '2027/01/11')).toBe(
+      join(folder(), 'gwt_E.db'),
+    );
+
+    // Back online, only the file still missing is read.
+    listJwpub();
+    serveFiles();
+    await ensureCitedPublicationFiles(PUBLICATION, [
+      item('cnt_1.jpg'),
+      item('cnt_2.jpg'),
+    ]);
+
+    expect(extractFromRemoteJwpub).toHaveBeenLastCalledWith(
+      { checksum: 'aaa', size: 5000, url: URL },
+      folder(),
+      { index: INDEX, names: ['cnt_2.jpg'] },
+    );
+    expect(await listFolder()).toEqual(
+      new Set(['.partial-jwpub.json', 'cnt_1.jpg', 'cnt_2.jpg', 'gwt_E.db']),
+    );
+  });
+
+  it('serves a later citation of the same publication with only its new pictures', async () => {
+    await getCitedPublicationDb(PUBLICATION, '2027/01/04');
+    await ensureCitedPublicationFiles(PUBLICATION, [item('cnt_1.jpg')]);
+
+    // A later week cites another paragraph, with another picture.
+    await getCitedPublicationDb(PUBLICATION, '2027/01/11');
+    await ensureCitedPublicationFiles(PUBLICATION, [item('cnt_2.jpg')]);
+
+    expect(
+      extractFromRemoteJwpub.mock.calls.map(([, , request]) => request),
+    ).toEqual([
+      { db: true },
+      { index: INDEX, names: ['cnt_1.jpg'] },
+      { index: INDEX, names: ['cnt_2.jpg'] },
+    ]);
+    expect(downloadFile).not.toHaveBeenCalled();
   });
 });
