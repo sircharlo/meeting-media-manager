@@ -2,7 +2,7 @@
 
 Este guia completo explica todas as definições disponíveis no M³, organizadas por categoria. Compreender estas definições vai ajudá-lo a configurar o M³ para que funcione perfeitamente de acordo com as necessidades da sua congregação.
 
-Most settings belong to the profile you are using. The few marked **All profiles** in M³'s settings are shared by every profile: changing one of them changes it for all profiles.
+A maioria das definições pertence ao perfil que está a utilizar. As poucas definições assinaladas com **Todos os perfis** nas definições do M³ são partilhadas por todos os perfis: alterar uma delas altera-a em todos os perfis.
 
 ## Geral {#application-configuration}
 
@@ -921,7 +921,7 @@ Estas definições só devem ser alteradas se compreender as suas consequências
 
 :::
 
-The graphics acceleration setting below is shared by every profile, so it is marked **All profiles**. In M³'s settings, it is in the **Global preferences** card.
+A definição de aceleração gráfica abaixo é partilhada por todos os perfis, por isso está assinalada com **Todos os perfis**. Nas definições do M³, encontra-se no cartão **Preferências globais**.
 
 #### Endereço do Site {#base-url}
 
