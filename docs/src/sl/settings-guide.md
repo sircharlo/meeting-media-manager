@@ -2,7 +2,7 @@
 
 Ta izčrpen vodnik pojasnjuje vse nastavitve, ki so na voljo v M³, razvrščene po kategorijah. Razumevanje teh nastavitev vam bo pomagalo nastaviti M³ tako, da bo popolnoma ustrezal potrebam vaše občine.
 
-Most settings belong to the profile you are using. The few marked **All profiles** in M³'s settings are shared by every profile: changing one of them changes it for all profiles.
+Večina nastavitev pripada profilu, ki ga uporabljate. Redke nastavitve, ki so v nastavitvah M³ označene z **Vsi profili**, si delijo vsi profili: če spremenite eno od njih, se spremeni za vse profile.
 
 ## Splošno {#application-configuration}
 
@@ -921,7 +921,7 @@ Te nastavitve spreminjajte le, če razumete njihove posledice.
 
 :::
 
-The graphics acceleration setting below is shared by every profile, so it is marked **All profiles**. In M³'s settings, it is in the **Global preferences** card.
+Spodnjo nastavitev grafičnega pospeševanja si delijo vsi profili, zato je označena z **Vsi profili**. V nastavitvah M³ je na kartici **Globalne nastavitve**.
 
 #### Osnovni URL {#base-url}
 
