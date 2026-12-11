@@ -270,6 +270,57 @@ describe('analyzeCacheFiles', () => {
       ]),
     );
   });
+
+  it('keeps magazine issues from the last 12 months, and lets older ones be cleared', async () => {
+    const issueTag = (monthsAgo: number, day = '00') => {
+      const d = new Date();
+      d.setDate(1);
+      d.setMonth(d.getMonth() - monthsAgo);
+      return `${d.getFullYear()}${pad(d.getMonth() + 1)}${day}`;
+    };
+    const kept = [
+      `w_E_${issueTag(-2)}`, // downloaded ahead of its meetings
+      `w_E_${issueTag(2)}`, // this month's Watchtower study
+      `g_E_${issueTag(11)}`,
+      `wp_E_${issueTag(12, '01')}`,
+    ];
+    const cleared = [
+      `w_E_${issueTag(13)}`,
+      'w_E_20061015', // an old issue a workbook cited once
+      'g_E_20220700',
+      `w_F_${issueTag(2)}`, // a language no congregation uses
+    ];
+    readdirMock.mockImplementation(async (root: string) =>
+      root === '/publications'
+        ? [...kept, ...cleared].flatMap((name) => [
+            { isDirectory: true, isFile: false, name },
+            {
+              isDirectory: false,
+              isFile: true,
+              name: 'pub.db',
+              parentPath: `/publications/${name}`,
+              size: 1000,
+            },
+          ])
+        : [],
+    );
+    const fs = await import('src/utils/fs');
+    vi.mocked(fs.getPublicationDirectory).mockImplementation(
+      async ({ issue, langwritten, pub }) =>
+        `/publications/${pub}_${langwritten}_${issue ?? ''}`,
+    );
+    const jw = await import('src/utils/jw');
+    vi.mocked(jw.getPubId).mockImplementation(
+      ({ langwritten, pub }) => `${pub}_${langwritten}`,
+    );
+    const { analyzeCacheFiles } = await import('../cleanup');
+
+    const analysis = await analyzeCacheFiles();
+
+    expect(
+      new Set(Object.keys(analysis?.unusedParentDirectories ?? {})),
+    ).toEqual(new Set(cleared.map((name) => `/publications/${name}`)));
+  });
 });
 
 describe('deleteCacheFiles', () => {

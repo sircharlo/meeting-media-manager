@@ -509,6 +509,50 @@ const addS34Directories = async (directories: string[]): Promise<void> => {
   }
 };
 
+// Watchtower and Awake! issues (and Watchtower public editions) stay cached
+// for this many months after their issue date. The meetings use each study
+// edition for a couple of months after it's dated; older issues, which the
+// workbook often cites only once, are left to the usual cleanup and simply
+// downloaded again on the rare occasion they're cited again.
+const RECENT_MAGAZINE_MONTHS = 12;
+const MAGAZINE_ISSUE_FOLDER = /^(?:g|w|wp)_([^_]+)_(\d{6})\d{2}$/;
+
+/**
+ * Adds the folders of magazine issues dated within the last
+ * RECENT_MAGAZINE_MONTHS months (or later), in the given languages
+ */
+const addRecentMagazineDirectories = async (
+  directories: string[],
+  languages: Set<JwLangCode>,
+): Promise<void> => {
+  try {
+    const now = new Date();
+    const oldest = new Date(
+      now.getFullYear(),
+      now.getMonth() - RECENT_MAGAZINE_MONTHS,
+      1,
+    );
+    const oldestYearMonth = oldest.getFullYear() * 100 + oldest.getMonth() + 1;
+    const pubsRootDefault = await getPublicationsPath();
+    const items = await readdir(pubsRootDefault);
+
+    for (const item of items) {
+      const match = item.isDirectory
+        ? MAGAZINE_ISSUE_FOLDER.exec(item.name)
+        : null;
+      if (
+        match &&
+        languages.has(match[1] as JwLangCode) &&
+        Number(match[2]) >= oldestYearMonth
+      ) {
+        directories.push(join(pubsRootDefault, item.name));
+      }
+    }
+  } catch (error) {
+    errorCatcher(error);
+  }
+};
+
 const loadFrequentlyUsedDirectories = async (): Promise<Set<string>> => {
   try {
     const currentState = useCurrentStateStore();
@@ -543,10 +587,6 @@ const loadFrequentlyUsedDirectories = async (): Promise<Set<string>> => {
         // Public Talk media
         getDir('S-34', 'any'),
         getDir('S-34mp', 'any'),
-        // Magazines
-        getDir('g', 'any'),
-        getDir('w', 'any'),
-        getDir('wp', 'any'),
         // Various publication info
         getDir('jwlb', undefined, true),
       ])
@@ -554,6 +594,7 @@ const loadFrequentlyUsedDirectories = async (): Promise<Set<string>> => {
 
     // Add S-34 directories
     await addS34Directories(directories);
+    await addRecentMagazineDirectories(directories, allLanguages);
 
     return new Set<string>(directories.filter(Boolean));
   } catch (error) {
