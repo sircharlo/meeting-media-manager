@@ -537,6 +537,9 @@ const loadFrequentlyUsedDirectories = async (): Promise<Set<string>> => {
         getDir('lmd', 0),
         getDir('lmdv', 0),
         getDir('ijwbv', 0),
+        // Congregation Bible Study books, each studied for months
+        getDir('gwt', 0),
+        getDir('wcg', 0),
         // Public Talk media
         getDir('S-34', 'any'),
         getDir('S-34mp', 'any'),
