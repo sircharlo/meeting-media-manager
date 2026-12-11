@@ -2,7 +2,7 @@
 
 Deze uitgebreide gids legt alle instellingen uit die beschikbaar zijn in M³, georganiseerd per categorie. Het begrijpen van deze instellingen zal je helpen om M³ perfect te configureren voor de behoeften van je gemeente.
 
-Most settings belong to the profile you are using. The few marked **All profiles** in M³'s settings are shared by every profile: changing one of them changes it for all profiles.
+De meeste instellingen horen bij het profiel dat je gebruikt. De paar instellingen die in de instellingen van M³ met **Alle profielen** zijn gemarkeerd, worden door alle profielen gedeeld: als je er één wijzigt, verandert die voor alle profielen.
 
 ## Algemeen {#application-configuration}
 
@@ -921,7 +921,7 @@ Wijzig deze instellingen alleen als je de gevolgen ervan begrijpt.
 
 :::
 
-The graphics acceleration setting below is shared by every profile, so it is marked **All profiles**. In M³'s settings, it is in the **Global preferences** card.
+De instelling voor grafische versnelling hieronder wordt door alle profielen gedeeld, daarom is ze gemarkeerd met **Alle profielen**. In de instellingen van M³ staat ze op de kaart **Algemene voorkeuren**.
 
 #### Basis-URL {#base-url}
 

@@ -2,7 +2,7 @@
 
 Este guia completo explica todas as configurações disponíveis no M³, organizadas por categoria. Entender essas configurações vai ajudar você a configurar o M³ para atender perfeitamente às necessidades da sua congregação.
 
-Most settings belong to the profile you are using. The few marked **All profiles** in M³'s settings are shared by every profile: changing one of them changes it for all profiles.
+A maioria das configurações pertence ao perfil que você está usando. As poucas configurações marcadas com **Todos os perfis** nas configurações do M³ são compartilhadas por todos os perfis: mudar uma delas muda em todos os perfis.
 
 ## Geral {#application-configuration}
 
@@ -921,7 +921,7 @@ Estas configurações só devem ser alteradas se você entender suas implicaçõ
 
 :::
 
-The graphics acceleration setting below is shared by every profile, so it is marked **All profiles**. In M³'s settings, it is in the **Global preferences** card.
+A configuração de aceleração gráfica abaixo é compartilhada por todos os perfis, por isso está marcada com **Todos os perfis**. Nas configurações do M³, ela fica no cartão **Preferências globais**.
 
 #### URL base {#base-url}
 

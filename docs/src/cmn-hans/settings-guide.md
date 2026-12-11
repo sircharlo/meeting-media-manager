@@ -2,7 +2,7 @@
 
 本综合指南按类别说明 M³ 中所有可用的设置。了解这些设置，可以帮助你根据会众的实际需要配置 M³。
 
-Most settings belong to the profile you are using. The few marked **All profiles** in M³'s settings are shared by every profile: changing one of them changes it for all profiles.
+大多数设置属于你当前使用的配置。在 M³ 的设置中标有 **所有配置** 的少数设置由所有配置共享：更改其中任何一项，所有配置都会随之更改。
 
 ## 常规 {#application-configuration}
 
@@ -921,7 +921,7 @@ OBS Studio WebSocket 连接所使用的密码。
 
 :::
 
-The graphics acceleration setting below is shared by every profile, so it is marked **All profiles**. In M³'s settings, it is in the **Global preferences** card.
+下面的图形加速设置由所有配置共享，因此标有 **所有配置**。在 M³ 的设置中，它位于 **全局设置** 卡片中。
 
 #### 网站地址 {#base-url}
 

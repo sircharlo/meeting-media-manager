@@ -2,7 +2,7 @@
 
 У цьому докладному посібнику пояснено всі налаштування M³, згруповані за категоріями. Знаючи, як працюють ці налаштування, ви зможете підлаштувати M³ саме під потреби вашого збору.
 
-Most settings belong to the profile you are using. The few marked **All profiles** in M³'s settings are shared by every profile: changing one of them changes it for all profiles.
+Більшість налаштувань належать до профілю, яким ви користуєтеся. Кілька налаштувань M³, позначених як **Усі профілі**, спільні для всіх профілів: якщо змінити одне з них, воно зміниться в усіх профілях.
 
 ## Загальні {#application-configuration}
 
@@ -921,7 +921,7 @@ M³ може поставити вікно конференції Zoom і сво
 
 :::
 
-The graphics acceleration setting below is shared by every profile, so it is marked **All profiles**. In M³'s settings, it is in the **Global preferences** card.
+Наведений нижче параметр графічного прискорення спільний для всіх профілів, тому його позначено як **Усі профілі**. У налаштуваннях M³ він міститься на картці **Загальні параметри**.
 
 #### Базова URL-адреса {#base-url}
 
