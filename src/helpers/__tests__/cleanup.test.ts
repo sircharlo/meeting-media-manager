@@ -233,6 +233,45 @@ describe('cleanCache', () => {
   });
 });
 
+describe('analyzeCacheFiles', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.resetModules();
+
+    congregationSettingsStore.congregations = { congA: { lang: 'E' } };
+    currentStateStore.currentSettings = {};
+    currentStateStore.currentSongbook = { pub: 'sjj' };
+
+    pathExistsMock.mockResolvedValue(true);
+    readdirMock.mockResolvedValue([]);
+
+    vi.stubGlobal('electronApi', {
+      fs: { pathExists: pathExistsMock, remove: removeMock },
+      join: (...parts: string[]) => parts.join('/'),
+      normalize: (p: string) => p,
+      readdir: readdirMock,
+    });
+  });
+
+  it("keeps the Congregation Bible Study books between the weeks they're studied", async () => {
+    const fs = await import('src/utils/fs');
+    vi.mocked(fs.getPublicationDirectory).mockImplementation(
+      async ({ issue, langwritten, pub }) =>
+        `/publications/${pub}_${langwritten}_${issue ?? ''}`,
+    );
+    const { analyzeCacheFiles } = await import('../cleanup');
+
+    const analysis = await analyzeCacheFiles();
+
+    expect([...(analysis?.frequentlyUsedDirectories ?? [])]).toEqual(
+      expect.arrayContaining([
+        '/publications/gwt_E_0',
+        '/publications/wcg_E_0',
+      ]),
+    );
+  });
+});
+
 describe('deleteCacheFiles', () => {
   beforeEach(() => {
     vi.clearAllMocks();
