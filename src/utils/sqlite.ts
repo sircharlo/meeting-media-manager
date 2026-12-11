@@ -812,11 +812,73 @@ const getExtractSymbol = (
   return symbol;
 };
 
+/**
+ * The ordinal of the first numbered paragraph ("¶1") of a document, or null
+ * when the document has no numbered paragraphs (e.g. the lessons of the Enjoy
+ * Life Forever book) or the database doesn't store paragraph numbers.
+ */
+const getFirstNumberedParagraphOrdinal = async (
+  db: string,
+  mepsId: number,
+): Promise<null | number> => {
+  const paragraphColumns = await executeQuery<{ name: string }>(
+    db,
+    "PRAGMA table_info('DocumentParagraph')",
+  );
+  if (
+    !paragraphColumns.some((column) => column.name === 'ParagraphNumberLabel')
+  ) {
+    return null;
+  }
+
+  const [row] = await executeQuery<{ FirstNumberedParagraph: null | number }>(
+    db,
+    `SELECT MIN(DocumentParagraph.ParagraphIndex) AS FirstNumberedParagraph
+    FROM DocumentParagraph
+      INNER JOIN Document ON DocumentParagraph.DocumentId = Document.DocumentId
+    WHERE Document.MepsDocumentId = ?
+    AND DocumentParagraph.ParagraphNumberLabel IS NOT NULL
+    AND DocumentParagraph.ParagraphNumberLabel <> ''`,
+    [mepsId],
+  );
+  return row?.FirstNumberedParagraph ?? null;
+};
+
+// Lessons with no numbered paragraphs (Enjoy Life Forever, Love People—Make
+// Disciples): a reference starting before this ordinal starts in the lesson's
+// opening, above its first point.
+const UNNUMBERED_LESSON_PUBS = new Set(['lff', 'lmd']);
+const UNNUMBERED_LESSON_OPENING_END = 8;
+
+/**
+ * Where a reference's media starts. A reference that starts at the top of
+ * its document (at or before ¶1, or in the opening of an unnumbered lesson)
+ * also gets the pictures placed above it, under the title: e.g. the portrait
+ * of the Bible writer that opens each chapter of God's Word Is Truth.
+ */
+const getExtractBeginParagraphOrdinal = (
+  symbol: string,
+  refBeginParagraphOrdinal: number,
+  firstNumberedParagraphOrdinal: null | number,
+): number => {
+  const startsAtFirstNumberedParagraph =
+    firstNumberedParagraphOrdinal !== null &&
+    refBeginParagraphOrdinal <= firstNumberedParagraphOrdinal;
+  const startsInUnnumberedLessonOpening =
+    UNNUMBERED_LESSON_PUBS.has(symbol) &&
+    refBeginParagraphOrdinal < UNNUMBERED_LESSON_OPENING_END;
+
+  return startsAtFirstNumberedParagraph || startsInUnnumberedLessonOpening
+    ? 1
+    : refBeginParagraphOrdinal;
+};
+
 const getMultimediaRequestParams = (
   symbol: string,
   extract: MultimediaExtractItem,
   db: string,
   lang: JwLangCode,
+  firstNumberedParagraphOrdinal: null | number,
 ) => {
   const params: MultimediaItemsFetcher = {
     db,
@@ -825,11 +887,11 @@ const getMultimediaRequestParams = (
   };
 
   if (extract.RefBeginParagraphOrdinal) {
-    params.BeginParagraphOrdinal =
-      ['bt', 'lff', 'lmd'].includes(symbol) &&
-      extract.RefBeginParagraphOrdinal < 8
-        ? 1
-        : extract.RefBeginParagraphOrdinal;
+    params.BeginParagraphOrdinal = getExtractBeginParagraphOrdinal(
+      symbol,
+      extract.RefBeginParagraphOrdinal,
+      firstNumberedParagraphOrdinal,
+    );
   }
 
   if (extract.RefEndParagraphOrdinal) {
@@ -894,11 +956,19 @@ const getExtractMultimedia = async (
     db: extractDb,
   });
 
+  const firstNumberedParagraphOrdinal = extract.RefBeginParagraphOrdinal
+    ? await getFirstNumberedParagraphOrdinal(
+        extractDb,
+        extract.RefMepsDocumentId,
+      )
+    : null;
+
   const requestParams = getMultimediaRequestParams(
     symbol,
     extract,
     extractDb,
     extractLang,
+    firstNumberedParagraphOrdinal,
   );
 
   const extractItems = (
