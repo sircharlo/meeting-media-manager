@@ -20,6 +20,8 @@ import type {
   Publication,
   PublicationFetcher,
   PublicationFiles,
+  RemoteJwpubIndex,
+  RemoteJwpubSource,
   SongItem,
 } from 'src/types';
 
@@ -137,6 +139,7 @@ const {
   downloadFile,
   executeQuery,
   extname,
+  extractFromRemoteJwpub,
   extractNestedZipEntry,
   fileUrlToPath,
   fs,
@@ -2530,6 +2533,260 @@ export const getDbFromJWPUB = async (
   meetingDate?: string,
   progressCategory?: FileDownloader['progressCategory'],
 ) => (await loadDbFromJWPUB(publication, meetingDate, progressCategory)).db;
+
+/**
+ * Marks a publication folder holding only the database and some pictures of
+ * a JWPUB, read from the server without downloading the JWPUB (see
+ * getCitedPublicationDb): which version of the JWPUB they came from, and
+ * where its other files are, to fetch them the same way when needed.
+ */
+const PARTIAL_JWPUB_MARKER = '.partial-jwpub.json';
+
+interface PartialJwpubMarker {
+  index: RemoteJwpubIndex;
+  source: RemoteJwpubSource;
+}
+
+const readPartialJwpubMarker = async (
+  publicationDirectory: string,
+): Promise<PartialJwpubMarker | undefined> => {
+  try {
+    const marker = (await fs.readJSON(
+      join(publicationDirectory, PARTIAL_JWPUB_MARKER),
+    )) as Partial<PartialJwpubMarker>;
+    return marker?.source?.url && Array.isArray(marker.index?.entries)
+      ? (marker as PartialJwpubMarker)
+      : undefined;
+  } catch {
+    return undefined;
+  }
+};
+
+const readPublicationFolder = async (publicationDirectory: string) => {
+  try {
+    return await readdir(publicationDirectory, true);
+  } catch {
+    return [];
+  }
+};
+
+const hasJwpubFile = (folderItems: FileItem[]) =>
+  folderItems.some(
+    (item) => item.isFile && item.name.toLowerCase().endsWith('.jwpub'),
+  );
+
+/**
+ * Removes the marker and the files read from an earlier version of a
+ * partial JWPUB, so nothing of that version stays next to a newer one.
+ */
+const removePartialJwpubFiles = async (
+  publicationDirectory: string,
+  marker: PartialJwpubMarker,
+) => {
+  const listed = new Set(marker.index.entries.map((entry) => entry.name));
+  const present = (await readPublicationFolder(publicationDirectory)).filter(
+    (item) => item.isFile && listed.has(item.name),
+  );
+  for (const item of present) {
+    const path = join(publicationDirectory, item.name);
+    if (item.name.endsWith('.db')) {
+      await closeSqliteConnection(path).catch(() => undefined); // NOSONAR: sequential - few files, before removing them
+    }
+    await remove(path).catch(() => undefined); // NOSONAR: sequential - few files
+  }
+  await remove(join(publicationDirectory, PARTIAL_JWPUB_MARKER)).catch(
+    () => undefined,
+  );
+};
+
+/**
+ * Reads only the database of a publication's JWPUB from the server, or
+ * reuses the one read earlier if the JWPUB hasn't changed since. Falls back
+ * to downloading the JWPUB on anything unexpected.
+ */
+const loadCitedPublicationDb = async (
+  publication: PublicationFetcher,
+  meetingDate?: string,
+): Promise<null | string> => {
+  const publicationDirectory = await getPublicationDirectory(publication);
+  const folderItems = await readPublicationFolder(publicationDirectory);
+  const marker = await readPartialJwpubMarker(publicationDirectory);
+  if (hasJwpubFile(folderItems)) {
+    if (marker) {
+      await remove(join(publicationDirectory, PARTIAL_JWPUB_MARKER)).catch(
+        () => undefined,
+      );
+    }
+    return getDbFromJWPUB(publication, meetingDate);
+  }
+
+  const existingDb = await findDb(publicationDirectory);
+  const mediaLink = await getJwpubMediaLink(
+    { ...publication },
+    meetingDate,
+    true,
+  );
+  if (!mediaLink?.file.url || !mediaLink.filesize) {
+    // Offline, or the publication media API didn't answer: the database read
+    // earlier still serves, and without one the full download reports why.
+    if (marker && existingDb) return existingDb;
+    return getDbFromJWPUB(publication, meetingDate);
+  }
+
+  await updateLastUsedDate(publicationDirectory, meetingDate || new Date()); // NOSONAR: '' means not set
+  const source: RemoteJwpubSource = {
+    checksum: mediaLink.file.checksum,
+    size: mediaLink.filesize,
+    url: mediaLink.file.url,
+  };
+  if (
+    marker &&
+    existingDb &&
+    marker.source.checksum === source.checksum &&
+    marker.source.size === source.size
+  ) {
+    return existingDb;
+  }
+
+  if (marker) await removePartialJwpubFiles(publicationDirectory, marker);
+  else if (existingDb) await closeSqliteConnection(existingDb);
+
+  const result = await extractFromRemoteJwpub(source, publicationDirectory, {
+    db: true,
+  });
+  const db = result.ok ? result.files[0] : undefined;
+  if (result.ok && db) {
+    await fs.writeFile(
+      join(publicationDirectory, PARTIAL_JWPUB_MARKER),
+      JSON.stringify({ index: result.index, source }),
+    );
+    log(
+      `[getCitedPublicationDb] Read ${db} from ${source.url}: ${result.bytes} bytes instead of the ${source.size}-byte JWPUB`,
+      'mediaFetching',
+      'info',
+    );
+    return db;
+  }
+
+  log(
+    `[getCitedPublicationDb] Could not read the database of ${source.url} on its own (${result.ok ? 'no file extracted' : result.reason}), after ${result.bytes} bytes. Downloading the JWPUB instead.`,
+    'mediaFetching',
+    'warn',
+  );
+  return getDbFromJWPUB(publication, meetingDate);
+};
+
+const ongoingCitedPublicationDbs = new Map<string, Promise<null | string>>();
+
+/**
+ * The database of a publication a meeting part cites. Unless its JWPUB is
+ * already downloaded, only the database is read from the server, with HTTP
+ * range requests, and later only the pictures of the paragraphs cited
+ * (ensureCitedPublicationFiles): a cited publication is mostly needed for a
+ * few pictures, and its JWPUB holds them all. Anything unexpected falls back
+ * to downloading the JWPUB, as for any other publication.
+ * @param publication The publication cited
+ * @param meetingDate The meeting it is cited in
+ * @returns The database's path, or null without one
+ */
+export const getCitedPublicationDb = async (
+  publication: PublicationFetcher,
+  meetingDate?: string,
+): Promise<null | string> => {
+  const key = getPubId(publication, true);
+  let pending = ongoingCitedPublicationDbs.get(key);
+  if (!pending) {
+    pending = loadCitedPublicationDb(publication, meetingDate)
+      .catch((error: unknown) => {
+        errorCatcher(error, {
+          contexts: {
+            fn: {
+              args: { meetingDate, publication },
+              name: 'getCitedPublicationDb',
+            },
+          },
+        });
+        return getDbFromJWPUB(publication, meetingDate);
+      })
+      .finally(() => ongoingCitedPublicationDbs.delete(key));
+    ongoingCitedPublicationDbs.set(key, pending);
+  }
+  return pending;
+};
+
+const MEDIA_ITEM_FILE_KEYS = [
+  'FilePath',
+  'LinkedPreviewFilePath',
+  'CoverPictureFilePath',
+] as const;
+
+/**
+ * Fetches the files a cited publication's media items need that its folder
+ * lacks, when only its database was read from the server
+ * (getCitedPublicationDb). Anything unexpected falls back to downloading the
+ * JWPUB, which brings every file.
+ * @param publication The publication cited
+ * @param items Its media items, with full file paths
+ * @param meetingDate The meeting it is cited in
+ */
+export const ensureCitedPublicationFiles = async (
+  publication: PublicationFetcher,
+  items: MultimediaItem[],
+  meetingDate?: string,
+) => {
+  try {
+    const publicationDirectory = await getPublicationDirectory(publication);
+    const marker = await readPartialJwpubMarker(publicationDirectory);
+    if (!marker) return;
+    const folderItems = await readPublicationFolder(publicationDirectory);
+    if (hasJwpubFile(folderItems)) return;
+
+    const listed = new Map(
+      marker.index.entries.map((entry) => [entry.name, entry]),
+    );
+    const present = new Map(folderItems.map((item) => [item.name, item]));
+    const names = new Set<string>();
+    for (const item of items) {
+      for (const key of MEDIA_ITEM_FILE_KEYS) {
+        const name = item[key] ? basename(item[key]) : '';
+        const entry = listed.get(name);
+        if (entry && present.get(name)?.size !== entry.size) names.add(name);
+      }
+    }
+    if (!names.size) return;
+
+    const result = await extractFromRemoteJwpub(
+      marker.source,
+      publicationDirectory,
+      { index: marker.index, names: [...names] },
+    );
+    if (result.ok) {
+      log(
+        `[ensureCitedPublicationFiles] Read ${[...names].join(', ')} from ${marker.source.url}: ${result.bytes} bytes`,
+        'mediaFetching',
+        'info',
+      );
+      return;
+    }
+
+    log(
+      `[ensureCitedPublicationFiles] Could not read ${[...names].join(', ')} from ${marker.source.url} (${result.reason}), after ${result.bytes} bytes. Downloading the JWPUB instead.`,
+      'mediaFetching',
+      'warn',
+    );
+    await removePartialJwpubFiles(publicationDirectory, marker);
+    await getDbFromJWPUB(publication, meetingDate);
+  } catch (error) {
+    errorCatcher(error, {
+      contexts: {
+        fn: {
+          args: { meetingDate, publication },
+          name: 'ensureCitedPublicationFiles',
+        },
+      },
+    });
+  }
+};
 
 export const resolveFilePath = async (
   targetPath: string,
@@ -6273,6 +6530,36 @@ export const downloadSongbookVideos = () => {
   }
 };
 
+/**
+ * The JWPUB the publication media API lists for a publication, or
+ * undefined when it lists none or doesn't answer.
+ * @param publication The publication; its fileformat is set to JWPUB
+ * @param meetingDate The meeting it is for
+ * @param suppressDownloadError Don't show an unanswered request as a download error
+ */
+const getJwpubMediaLink = async (
+  publication: PublicationFetcher,
+  meetingDate?: string,
+  suppressDownloadError = false,
+): Promise<MediaLink | undefined> => {
+  publication.fileformat = 'JWPUB';
+  const publicationInfo = await getPubMediaLinks(
+    publication,
+    meetingDate,
+    suppressDownloadError,
+  );
+  if (!publicationInfo?.files || !publication.langwritten) return undefined;
+  return (
+    publicationInfo.files[publication.langwritten]?.[publication.fileformat] ||
+    []
+  )
+    .filter((element) => isMediaLink(element))
+    .find(
+      (mediaLink) =>
+        !publication.maxTrack || mediaLink.track < publication.maxTrack,
+    );
+};
+
 const downloadJwpub = async (
   publication: PublicationFetcher,
   meetingDate?: string,
@@ -6342,23 +6629,8 @@ const downloadJwpub = async (
       if (cachedJwpub.path) return cachedJwpub;
       return { error: true, new: false, path: '' };
     };
-    const publicationInfo = await getPubMediaLinks(publication, meetingDate);
-    if (!publicationInfo?.files) {
-      return handleDownloadError();
-    }
-    const mediaLinks =
-      (publication.langwritten
-        ? publicationInfo.files[publication.langwritten]?.[
-            publication.fileformat
-          ] || []
-        : []
-      )
-        .filter((element) => isMediaLink(element))
-        .filter(
-          (mediaLink) =>
-            !publication.maxTrack || mediaLink.track < publication.maxTrack,
-        ) || [];
-    if (!mediaLinks.length) {
+    const mediaLink = await getJwpubMediaLink(publication, meetingDate);
+    if (!mediaLink) {
       return handleDownloadError();
     }
 
@@ -6374,8 +6646,8 @@ const downloadJwpub = async (
       lowPriority,
       meetingDate,
       progressCategory,
-      size: mediaLinks[0]?.filesize,
-      url: mediaLinks[0]?.file.url ?? '',
+      size: mediaLink.filesize,
+      url: mediaLink.file.url ?? '',
     };
 
     const firstAttempt = await downloadFileIfNeeded(downloadOptions);
@@ -6528,6 +6800,7 @@ registerMediaProviders({
 });
 
 registerSqliteProviders({
-  getDbFromJWPUB,
+  ensureCitedPublicationFiles,
+  getCitedPublicationDb,
   getJwLangCode,
 });
