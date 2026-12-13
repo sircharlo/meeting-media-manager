@@ -339,6 +339,11 @@ export const useDevActions = () => {
       mainFaultToggle('failDownloads', 'New downloads fail', {
         caption: 'As a missing file (404). Cached files never download again',
       }),
+      mainFaultToggle(
+        'failPartialJwpubReads',
+        "Reading cited publications' pictures fails",
+        { caption: 'Their whole JWPUB downloads instead' },
+      ),
       button('Pause all downloads', () => {
         globalThis.electronApi.pauseAllDownloads();
       }),
@@ -744,6 +749,9 @@ export const useDevActions = () => {
     if (!currentState.online) things.push('offline');
     if (devRendererFaults.failFetches) things.push('requests fail');
     if (devMainFaults.failDownloads) things.push('downloads fail');
+    if (devMainFaults.failPartialJwpubReads) {
+      things.push('partial publication reads fail');
+    }
     if (devMainFaults.lowDiskSpace) things.push('low disk space');
     return things;
   });

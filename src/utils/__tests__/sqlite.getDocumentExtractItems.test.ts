@@ -172,7 +172,8 @@ const setUp = async (
   const { getDocumentExtractItems, registerSqliteProviders } =
     await import('../sqlite');
   registerSqliteProviders({
-    getDbFromJWPUB: async ({ pub }) =>
+    ensureCitedPublicationFiles: async () => undefined,
+    getCitedPublicationDb: async ({ pub }) =>
       `${pub}.db` in databases ? `${pub}.db` : null,
     getJwLangCode: () => 'E',
   });

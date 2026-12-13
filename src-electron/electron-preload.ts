@@ -111,6 +111,8 @@ const electronApi: ElectronApi = {
     invoke('executeQuery', db, query, params),
   exportHtmlToPdf: (html, name) => invoke('exportHtmlToPdf', html, name),
   extname,
+  extractFromRemoteJwpub: (source, outputDir, request) =>
+    invoke('extractFromRemoteJwpub', source, outputDir, request),
   extractNestedZipEntry: (i, e, o, op) =>
     invoke('extractNestedZipEntry', i, e, o, op),
   fileUrlToPath,

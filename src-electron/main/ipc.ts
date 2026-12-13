@@ -12,6 +12,8 @@ import type {
   MediaAccessStatus,
   NavigateWebsiteAction,
   PlaybackConversionRequest,
+  RemoteJwpubRequest,
+  RemoteJwpubSource,
   SettingsValues,
   UnzipOptions,
   UrlVariables,
@@ -72,6 +74,7 @@ import {
   cancelPlaybackConversion,
   convertForPlayback,
 } from 'src-electron/main/playback-conversion';
+import { extractFromRemoteJwpub } from 'src-electron/main/remote-jwpub';
 import {
   closeRemoteViewPairing,
   forgetRemoteViewDeviceById,
@@ -789,6 +792,16 @@ handleIpcInvoke(
     output: string,
     opts: ExtractNestedZipEntryOptions,
   ) => extractNestedZipEntry(input, outerEntryName, output, opts),
+);
+
+handleIpcInvoke(
+  'extractFromRemoteJwpub',
+  async (
+    _e,
+    source: RemoteJwpubSource,
+    outputDir: string,
+    request: RemoteJwpubRequest,
+  ) => extractFromRemoteJwpub(source, outputDir, request),
 );
 
 handleIpcSend('quitAndInstall', () => {
