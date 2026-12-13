@@ -864,31 +864,36 @@ const getFirstNumberedParagraphOrdinal = async (
   return row?.FirstNumberedParagraph ?? null;
 };
 
-// Lessons with no numbered paragraphs (Enjoy Life Forever, Love People—Make
-// Disciples): a reference starting before this ordinal starts in the lesson's
-// opening, above its first point.
-const UNNUMBERED_LESSON_PUBS = new Set(['lff', 'lmd']);
-const UNNUMBERED_LESSON_OPENING_END = 8;
+// The ordinal of the first point of every lesson of the publications whose
+// lessons have no numbered paragraphs, where the "¶1" of the rule below is.
+// Paragraph ordinals are the same in every language. An Enjoy Life Forever
+// lesson opens with its "LESSON" label (and the lesson's picture), its title
+// and one paragraph of introduction; a Love People—Make Disciples lesson with
+// its section, "LESSON" label, title, principle, "What Jesus Did" heading and
+// video. The workbooks cite "lff lesson 46 points 1-2" from ordinal 4 and
+// "lmd lesson N points 1-2" from ordinal 7, for every lmd lesson.
+const UNNUMBERED_LESSON_FIRST_POINT: Partial<Record<string, number>> = {
+  lff: 4,
+  lmd: 7,
+};
 
 /**
  * Where a reference's media starts. A reference that starts at the top of
- * its document (at or before ¶1, or in the opening of an unnumbered lesson)
- * also gets the pictures placed above it, under the title: e.g. the portrait
- * of the Bible writer that opens each chapter of God's Word Is Truth.
+ * its document (at or before ¶1, or at or before the first point of an
+ * unnumbered lesson) also gets the pictures placed above it, under the
+ * title: e.g. the portrait of the Bible writer that opens each chapter of
+ * God's Word Is Truth.
  */
 const getExtractBeginParagraphOrdinal = (
   symbol: string,
   refBeginParagraphOrdinal: number,
   firstNumberedParagraphOrdinal: null | number,
 ): number => {
-  const startsAtFirstNumberedParagraph =
-    firstNumberedParagraphOrdinal !== null &&
-    refBeginParagraphOrdinal <= firstNumberedParagraphOrdinal;
-  const startsInUnnumberedLessonOpening =
-    UNNUMBERED_LESSON_PUBS.has(symbol) &&
-    refBeginParagraphOrdinal < UNNUMBERED_LESSON_OPENING_END;
+  const firstParagraphOrdinal =
+    firstNumberedParagraphOrdinal ?? UNNUMBERED_LESSON_FIRST_POINT[symbol];
 
-  return startsAtFirstNumberedParagraph || startsInUnnumberedLessonOpening
+  return firstParagraphOrdinal !== undefined &&
+    refBeginParagraphOrdinal <= firstParagraphOrdinal
     ? 1
     : refBeginParagraphOrdinal;
 };
