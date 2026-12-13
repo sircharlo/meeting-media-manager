@@ -199,6 +199,71 @@ describe('JW Store', () => {
         status: 'complete',
       }) as DateInfo;
 
+    it('drops the pictures a day stored twice, keeping the first of each', () => {
+      const picture = (name: string, extra: Partial<MediaItem> = {}) =>
+        ({
+          fileUrl: `file:///pubs/lmd_E/${name}`,
+          source: 'dynamic',
+          type: 'media',
+          uniqueId: `20270108-file:///pubs/lmd_E/${name}`,
+          ...extra,
+        }) as MediaItem;
+      const group = (children: MediaItem[]) =>
+        ({
+          children,
+          extractCaption: 'lmd appendix A',
+          source: 'dynamic',
+          title: 'lmd appendix A',
+          type: 'media',
+          uniqueId: 'group-lmd appendix A',
+        }) as MediaItem;
+      // Stored before the fix: the appendix cited by two parts, its pictures
+      // listed twice; then another reference repeating cnt_2.jpg on its own.
+      const day = {
+        date: new Date(),
+        mediaSections: [
+          {
+            config: { uniqueId: 'ayfm' },
+            items: [
+              group([
+                picture('cnt_1.jpg', { hidden: true }),
+                picture('cnt_2.jpg'),
+                picture('cnt_1.jpg'),
+                picture('cnt_2.jpg'),
+              ]),
+            ],
+          },
+          {
+            config: { uniqueId: 'lac' },
+            items: [
+              {
+                ...group([picture('cnt_2.jpg')]),
+                extractCaption: 'lmd appendix A ¶3',
+                uniqueId: 'group-lmd appendix A ¶3',
+              },
+              picture('cnt_2.jpg', { source: 'additional' }),
+            ],
+          },
+        ],
+        status: 'complete',
+      } as DateInfo;
+
+      // The refresh brings the group without its repeats.
+      replaceMissingMediaByPubMediaId(day, {
+        ayfm: [group([picture('cnt_1.jpg'), picture('cnt_2.jpg')])],
+      });
+
+      const [ayfm, lac] = day.mediaSections;
+      expect(ayfm?.items?.[0]?.children).toEqual([
+        picture('cnt_1.jpg', { hidden: true }),
+        picture('cnt_2.jpg'),
+      ]);
+      // The group left with nothing new is gone; an item added by hand stays.
+      expect(lac?.items).toEqual([
+        picture('cnt_2.jpg', { source: 'additional' }),
+      ]);
+    });
+
     it('replaces a placeholder item unconditionally', () => {
       const day = buildDay({
         fileUrl: 'pub-media-1',
