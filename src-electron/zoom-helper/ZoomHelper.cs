@@ -1419,15 +1419,54 @@ namespace M3.ZoomHelper
             return buttons.Count > 1 ? buttons[1] : null;
         }
 
-        /// <summary>Whether Zoom is sharing. Zoom hides its share toolbar a few
-        /// seconds after the mouse leaves it (and keeps it, hidden, once
-        /// sharing stops), but the annotation layer over what's shared and the
-        /// annotate button beside it stay for as long as the share does.</summary>
+        /// <summary>Whether Zoom is sharing. Its share toolbar shows while it
+        /// does, until Zoom hides it a few seconds after the mouse leaves it
+        /// ("Always show meeting controls" off) or the user hides Zoom's
+        /// floating controls (Ctrl+Alt+Shift+H); Zoom keeps it, hidden, once
+        /// sharing stops. The annotation layer over what's shared and the
+        /// annotate button beside it show for as long as the share does, but
+        /// not while it's paused, and never with annotation turned off. With
+        /// all of them hidden, the meeting window, hidden too, tells (see
+        /// IsHiddenShare): taking that for no meeting at all left the
+        /// microphone muted after media (MMM-V2-3PS).</summary>
         static bool IsSharing()
         {
             return TopWindows(ShareToolbarClass, true).Count > 0 ||
                 TopWindows(AnnotationLayerClass, true).Count > 0 ||
-                TopWindows(AnnotateButtonClass, true).Count > 0;
+                TopWindows(AnnotateButtonClass, true).Count > 0 ||
+                IsHiddenShare();
+        }
+
+        // How long after a hidden share is seen it's checked again (see
+        // IsHiddenShare). As a share stops, Zoom hides its toolbar 30 to 45 ms
+        // before it shows the meeting window again; as a meeting ends during
+        // a share, it hides the meeting window about 125 ms before it closes
+        // the share toolbar (Zoom 7.2.5).
+        const int HiddenShareRecheckMs = 250;
+
+        /// <summary>A share whose windows Zoom all hides (see IsSharing): the
+        /// share toolbar is there, hidden, and so is the meeting window, which
+        /// Zoom hides only while sharing (its mini view shows a thumbnail
+        /// instead, and a minimized window still counts as shown). With
+        /// Zoom's "Dual window", the second window stays up: it isn't the
+        /// meeting window (see IsSecondWindow). Checked twice, a moment
+        /// apart, for the moment a share stops or the meeting ends (see
+        /// HiddenShareRecheckMs). Once the meeting is over, its share toolbar
+        /// is gone, though Zoom keeps a hidden meeting window, toolbar and
+        /// all, for the next one.</summary>
+        static bool IsHiddenShare()
+        {
+            if (!MeetingHiddenForShare()) return false;
+            Thread.Sleep(HiddenShareRecheckMs);
+            return MeetingHiddenForShare();
+        }
+
+        static bool MeetingHiddenForShare()
+        {
+            if (TopWindows(ShareToolbarClass, false).Count == 0) return false;
+            var withToolbar = MeetingWindowsWithToolbar();
+            if (withToolbar.Count == 0 || InMiniView()) return false;
+            return withToolbar.TrueForAll(handle => !Native.IsWindowVisible(handle));
         }
 
         /// <summary>The share toolbar while sharing, shown or hidden (see
@@ -4514,6 +4553,9 @@ namespace M3.ZoomHelper
             {
                 snapshot["zoomVersion"] = ZoomVersion();
                 snapshot["windows"] = ZoomWindowClasses();
+                snapshot["meetingWindows"] = MeetingWindowStates();
+                var shareToolbars = TopWindows(ShareToolbarClass, false);
+                snapshot["shareToolbarWindow"] = shareToolbars.Count > 0 ? WindowState(shareToolbars[0]) : "none";
                 snapshot["dialogs"] = DialogControlNames();
                 var sharing = IsSharing();
                 snapshot["sharing"] = sharing;
@@ -4538,6 +4580,26 @@ namespace M3.ZoomHelper
                 snapshot["error"] = error.Message;
             }
             return snapshot;
+        }
+
+        /// <summary>For the snapshot: Zoom's meeting-class windows, shown or
+        /// not (see WindowState), ", toolbar" marking those that hold the
+        /// toolbar. The meeting window is hidden while sharing (see
+        /// IsHiddenShare), and Zoom's second window ("Dual window") never
+        /// holds the toolbar.</summary>
+        static List<object> MeetingWindowStates()
+        {
+            var withToolbar = MeetingWindowsWithToolbar();
+            var states = new List<object>();
+            foreach (var handle in TopWindows(MeetingWindowClass, false))
+                states.Add(WindowState(handle) + (withToolbar.Contains(handle) ? ", toolbar" : ""));
+            return states;
+        }
+
+        static string WindowState(IntPtr handle)
+        {
+            if (!Native.IsWindowVisible(handle)) return "hidden";
+            return Native.IsIconic(handle) ? "minimized" : "shown";
         }
 
         static List<object> Names(List<El> elements)
