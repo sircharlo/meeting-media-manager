@@ -18,6 +18,7 @@ import {
   getScreens,
   getVisibleWindowRects,
   getWindowRect,
+  hideWindows,
   type ScreenBounds,
   watchCursor,
 } from './windows';
@@ -40,6 +41,22 @@ const TIMING_LINE =
 // window" on, Zoom itself takes longer to settle the share: 2.5 to 4.6 s
 // after the click (Zoom 7.2.5, 2026-11-29).
 const MAX_AFTER_CLICK_MS = 5000;
+
+// Zoom's windows that show while it shares: its share toolbar, and with
+// annotation on, the annotation layer and the annotate button.
+const SHARE_WINDOW_CLASSES = [
+  'ZPFloatToolbarClass',
+  'ZoomAnnoWindowWndClass',
+  'ZPAnnotateEntryPointClass',
+];
+
+/** Turns the host's microphone on or off, with the titles from .env.zoom-test. */
+const micCommand = (on: boolean) => ({
+  offTitle: titles.micOffTitle,
+  on,
+  onTitle: titles.micOnTitle,
+  type: 'set-mic' as const,
+});
 
 type Rect = ReturnType<typeof getWindowRect>;
 
@@ -180,12 +197,6 @@ describe.skipIf(!canRunLive)('Zoom helper, live share', () => {
   it.runIf(titles.micOnTitle && titles.micOffTitle)(
     "mutes and unmutes the host microphone while sharing, with the share toolbar's button",
     async () => {
-      const micCommand = (on: boolean) => ({
-        offTitle: titles.micOffTitle,
-        on,
-        onTitle: titles.micOnTitle,
-        type: 'set-mic' as const,
-      });
       const meetingWindowShown = async () =>
         (await helper.request({ type: 'snapshot' })).snapshot?.meeting;
 
@@ -228,6 +239,52 @@ describe.skipIf(!canRunLive)('Zoom helper, live share', () => {
         changed: true,
         ok: true,
       });
+    },
+  );
+
+  // Zoom hides its share toolbar a few seconds after the mouse leaves it
+  // ("Always show meeting controls" off) or when the user hides its floating
+  // controls (Ctrl+Alt+Shift+H), and shows no annotation layer with
+  // annotation turned off, nor while the share is paused. With none of the
+  // share's windows showing, the meeting window, hidden as sharing hides it,
+  // is what tells the share from no meeting at all: taken for none, the
+  // microphone muted for media stayed muted after it (MMM-V2-3PS). Hidden
+  // here as Zoom hides them, before each press (pressing the share toolbar's
+  // microphone shows the toolbar again).
+  it.runIf(titles.micOnTitle && titles.micOffTitle)(
+    'keeps the meeting, its microphone and its share with every share window hidden',
+    async () => {
+      const hideShareWindows = () => {
+        for (const className of SHARE_WINDOW_CLASSES) hideWindows(className);
+        for (const className of SHARE_WINDOW_CLASSES) {
+          expect(getVisibleWindowRects(className), className).toHaveLength(0);
+        }
+      };
+      const meeting = async () =>
+        (await helper.request({ type: 'meeting' })).meeting;
+
+      expect((await helper.request(micCommand(true))).ok).toBe(true);
+      expect(await startShare()).toMatchObject({ changed: true, ok: true });
+      let stopped;
+      try {
+        hideShareWindows();
+        expect(await meeting()).toMatchObject({ found: true, sharing: true });
+        expect(await helper.request(micCommand(false))).toMatchObject({
+          changed: true,
+          ok: true,
+        });
+        hideShareWindows();
+        expect(await helper.request(micCommand(true))).toMatchObject({
+          changed: true,
+          ok: true,
+        });
+        hideShareWindows();
+      } finally {
+        stopped = await stopShare();
+      }
+      expect(stopped).toMatchObject({ changed: true, ok: true });
+      await sleep(1000);
+      expect(await meeting()).toMatchObject({ found: true, sharing: false });
     },
   );
 

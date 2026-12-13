@@ -135,11 +135,22 @@ export interface ZoomFailureSnapshot {
   dialogs?: Record<string, string[]>;
   error?: string;
   meeting?: boolean;
+  /**
+   * Each of Zoom's meeting-class windows: "shown", "hidden" or "minimized",
+   * with ", toolbar" for those holding the toolbar (the meeting window, never
+   * Zoom's second window). Sharing hides the meeting window.
+   */
+  meetingWindows?: string[];
   /** Names of the buttons under the participants list. */
   panelRow?: string[];
   participantsPanelOpen?: boolean;
   /** While sharing: names of the share toolbar's controls. */
   shareToolbar?: string[];
+  /**
+   * The share toolbar's window: Zoom hides it while sharing at times, and
+   * keeps it, hidden, once sharing stops.
+   */
+  shareToolbarWindow?: 'hidden' | 'minimized' | 'none' | 'shown';
   sharing?: boolean;
   titles?: ZoomKnownTitles;
   /** Names of the meeting toolbar's buttons. */
