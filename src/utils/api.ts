@@ -195,12 +195,18 @@ export const fetchRaw = async (
   if (!isCacheable) return fetchFromNetwork(url, init, logDetails);
 
   const cacheKey = `${method}:${url}:${JSON.stringify(init?.headers || {})}`;
-  const cachedResponse = getFreshCachedResponse(cacheKey, logDetails);
+  // A reload wants a fresh copy (fetchJson's second read of a body that isn't
+  // JSON): the cached copy, or a request already on its way, would give back
+  // the one it replaces. Its answer still goes in the cache.
+  const reusesCopies = init?.cache !== 'reload';
+  const cachedResponse = reusesCopies
+    ? getFreshCachedResponse(cacheKey, logDetails)
+    : undefined;
   if (cachedResponse) return cachedResponse;
 
   // Looked up and registered without awaiting in between, so two calls
   // made in the same tick can't both miss it.
-  const inFlight = inFlightFetches.get(cacheKey);
+  const inFlight = reusesCopies ? inFlightFetches.get(cacheKey) : undefined;
   if (inFlight) {
     const sharedResponse = await joinInFlightFetch(
       inFlight,
@@ -342,6 +348,23 @@ async function waitUnlessAborted<T>(
 // individually rather than guessing at a broader pattern.
 const IGNORED_400_PUB_SYMBOLS = new Set(['cew', 'ewt', 'iut', 'jtf']);
 
+/**
+ * A body that isn't JSON, read twice: as the first request got it, then
+ * again from the network. Keeps the parse error's name and message (which
+ * isFetchNetworkError classifies) and adds what each copy held.
+ */
+class UnreadableJsonError extends SyntaxError {
+  readonly copies: { firstCopy: string; freshCopy: string };
+
+  constructor(
+    error: SyntaxError,
+    copies: { firstCopy: string; freshCopy: string },
+  ) {
+    super(error.message, { cause: error });
+    this.copies = copies;
+  }
+}
+
 export async function shouldReportCaughtError(error: unknown, online: boolean) {
   if (!online) return false;
 
@@ -355,6 +378,32 @@ export async function shouldReportCaughtError(error: unknown, online: boolean) {
 
   if (isFetchNetworkError(error)) return false;
   return !isExpected;
+}
+
+/**
+ * What a response body held, for a report.
+ * @param response The response.
+ * @param bytes Its body.
+ * @returns Its size, headers and first bytes.
+ */
+function describeBody(response: Response, bytes: Uint8Array) {
+  const start = Array.from(bytes.subarray(0, 16), (byte) =>
+    byte.toString(16).padStart(2, '0'),
+  ).join(' ');
+  const contentLength = response.headers.get('content-length') ?? 'none';
+  const contentType = response.headers.get('content-type') ?? 'none';
+  return `${bytes.byteLength} bytes (content-length: ${contentLength}, content-type: ${contentType}), starting ${start || '(empty)'}`;
+}
+
+function handleFailedStatus(
+  response: Response,
+  url: string,
+  params?: URLSearchParams,
+) {
+  if (shouldReportStatus(response, url, params)) {
+    reportFetchJsonMainError(response, url, params);
+  }
+  return null;
 }
 
 // GitHub's API has brief 500 outages of its own (MMM-V2-3D2) - nothing the
@@ -383,6 +432,14 @@ function isOkResponse(response: Response) {
   return response.ok || response.status === 304;
 }
 
+function parseJson<T>(bytes: Uint8Array): T {
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+async function readBody(response: Response) {
+  return new Uint8Array(await response.arrayBuffer());
+}
+
 function reportFetchJsonCatchError(
   e: unknown,
   url: string,
@@ -396,6 +453,7 @@ function reportFetchJsonCatchError(
         params: Object.fromEntries(params || []),
         responseUrl: buildUrl(url, params),
         url,
+        ...(e instanceof UnreadableJsonError ? e.copies : {}),
       },
     },
   });
@@ -441,6 +499,46 @@ function shouldReportStatus(
 // network error by isFetchNetworkError.
 const FETCH_JSON_TIMEOUT_MS = 15_000;
 
+/**
+ * Reads a JSON response again from the network, after the first copy
+ * wouldn't parse. On Windows, Chromium's disk cache keeps no checksums: a
+ * damaged entry (zeros, or bytes from another entry) comes back as a 200 for
+ * its whole max-age (a day for the pub-media API), across relaunches, and
+ * the network is never asked (MMM-V2-3Q7). A reload replaces that entry.
+ * @param request Sends the request with the given options.
+ * @param firstCopy What the first copy held.
+ * @param parseError Why it wouldn't parse.
+ * @param url The url, for reports.
+ * @param params The url's query, for reports.
+ * @returns The fresh copy's JSON, or null for an HTTP error.
+ */
+async function fetchJsonAgain<T>(
+  request: (init?: RequestInit) => Promise<Response>,
+  firstCopy: string,
+  parseError: SyntaxError,
+  url: string,
+  params?: URLSearchParams,
+): Promise<null | T> {
+  log(
+    `The response to ${buildUrl(url, params)} isn't JSON (${parseError.message}): ${firstCopy}. Reading it again from the network.`,
+    'api',
+    'warn',
+  );
+  const response = await request({ cache: 'reload' });
+  if (!isOkResponse(response)) return handleFailedStatus(response, url, params);
+
+  const bytes = await readBody(response);
+  try {
+    return parseJson<T>(bytes);
+  } catch (error) {
+    if (!(error instanceof SyntaxError)) throw error;
+    throw new UnreadableJsonError(error, {
+      firstCopy,
+      freshCopy: describeBody(response, bytes),
+    });
+  }
+}
+
 export const fetchJson = async <T>(
   url: string,
   params?: URLSearchParams,
@@ -448,23 +546,34 @@ export const fetchJson = async <T>(
 ): Promise<null | T> => {
   if (!url) return null;
 
+  const fullUrl = buildUrl(url, params);
+  const request = (init?: RequestInit) =>
+    fetchRaw(
+      fullUrl,
+      { ...init, signal: AbortSignal.timeout(FETCH_JSON_TIMEOUT_MS) },
+      true,
+    );
+
   try {
     return await withFetchRetry(async () => {
-      const fullUrl = buildUrl(url, params);
-      const response = await fetchRaw(
-        fullUrl,
-        { signal: AbortSignal.timeout(FETCH_JSON_TIMEOUT_MS) },
-        true,
-      );
-
-      if (isOkResponse(response)) {
-        return await response.json();
+      const response = await request();
+      if (!isOkResponse(response)) {
+        return handleFailedStatus(response, url, params);
       }
 
-      if (shouldReportStatus(response, url, params)) {
-        reportFetchJsonMainError(response, url, params);
+      const bytes = await readBody(response);
+      try {
+        return parseJson<T>(bytes);
+      } catch (error) {
+        if (!(error instanceof SyntaxError)) throw error;
+        return await fetchJsonAgain<T>(
+          request,
+          describeBody(response, bytes),
+          error,
+          url,
+          params,
+        );
       }
-      return null;
     });
   } catch (e) {
     if (await shouldReportCaughtError(e, online)) {

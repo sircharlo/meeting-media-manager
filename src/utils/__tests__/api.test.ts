@@ -400,6 +400,20 @@ describe('fetchRaw requests in flight', () => {
     expect(fetchSpy).toHaveBeenCalledTimes(1);
   });
 
+  it('does not join a request on its way for a reload', async () => {
+    const { fetchSpy, pending } = deferFetch();
+
+    const first = fetchRaw(handledUrl, undefined, true);
+    const reload = fetchRaw(handledUrl, { cache: 'reload' }, true);
+    await vi.waitFor(() => expect(pending).toHaveLength(2));
+    pending[0]?.resolve(new Response('damaged', { status: 200 }));
+    pending[1]?.resolve(new Response(JSON.stringify(jwLangs), { status: 200 }));
+
+    await expect((await first).text()).resolves.toBe('damaged');
+    await expect((await reload).json()).resolves.toEqual(jwLangs);
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+  });
+
   it('does not share requests made without the cache', async () => {
     const { fetchSpy, pending } = deferFetch();
 
@@ -533,14 +547,18 @@ describe('fetchJson network errors', () => {
   });
 
   it('should not report an empty/truncated JSON response body', async () => {
-    // A 200 OK with an empty body throws a SyntaxError out of response.json()
-    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
-      new Response('', { status: 200 }),
-    );
+    // A 200 OK with an empty body throws a SyntaxError out of the JSON parse,
+    // and is still empty when read again from the network.
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockImplementation(() =>
+        Promise.resolve(new Response('', { status: 200 })),
+      );
 
     const result = await fetchJson(handledUrl);
 
     expect(result).toBeNull();
+    expect(fetchSpy.mock.calls[1]?.[1]).toMatchObject({ cache: 'reload' });
     expect(errorCatcher).not.toHaveBeenCalled();
   });
 
@@ -619,6 +637,85 @@ describe('fetchJson network errors', () => {
       expect(errorCatcher).not.toHaveBeenCalled();
     },
   );
+});
+
+// MMM-V2-3Q7: Chromium's disk cache served damaged copies of API answers
+// (zeros, gzip bytes) as 200s, for a day, across relaunches.
+describe('fetchJson bodies that are not JSON', () => {
+  const handledUrl = 'https://b.jw-cdn.org/apis/pub-media/GETPUBMEDIALINKS';
+  const params = new URLSearchParams({ issue: '20221100', pub: 'w' });
+  const gzipBytes = [0x1f, 0x8b, 0x08, 0, 0, 0, 0, 0, 0, 0xff, 0x01, 0x02];
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    clearFetchCache();
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    clearFetchCache();
+  });
+
+  it('reads a damaged copy again from the network, and keeps the fresh one', async () => {
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(new Response(new Uint8Array(938), { status: 200 }))
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify(jwLangs), { status: 200 }),
+      );
+
+    await expect(fetchJson(handledUrl, params)).resolves.toEqual(jwLangs);
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+    expect(fetchSpy.mock.calls[1]?.[1]).toMatchObject({ cache: 'reload' });
+    expect(errorCatcher).not.toHaveBeenCalled();
+
+    // The next reader gets the fresh copy, not the damaged one.
+    await expect(fetchJson(handledUrl, params)).resolves.toEqual(jwLangs);
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+  });
+
+  it('reports what both copies held when the fresh one is damaged too', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation(() =>
+      Promise.resolve(
+        new Response(new Uint8Array(gzipBytes), {
+          headers: {
+            'content-length': '12',
+            'content-type': 'application/json; charset=utf-8',
+          },
+          status: 200,
+        }),
+      ),
+    );
+
+    await expect(fetchJson(handledUrl, params)).resolves.toBeNull();
+
+    // Not a network error: no further retries.
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+    const copy =
+      '12 bytes (content-length: 12, content-type: application/json; charset=utf-8), starting 1f 8b 08 00 00 00 00 00 00 ff 01 02';
+    expect(errorCatcher).toHaveBeenCalledExactlyOnceWith(expect.any(SyntaxError), {
+      contexts: {
+        fn: expect.objectContaining({
+          firstCopy: copy,
+          freshCopy: copy,
+          name: 'fetchJson',
+          params: { issue: '20221100', pub: 'w' },
+        }),
+      },
+    });
+  });
+
+  it('reports the HTTP error of the fresh copy', async () => {
+    vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(new Response('\0\0\0', { status: 200 }))
+      .mockResolvedValueOnce(new Response(null, { status: 500 }));
+
+    await expect(fetchJson(handledUrl, params)).resolves.toBeNull();
+
+    expect(errorCatcher).toHaveBeenCalledExactlyOnceWith(new Error('Failed to fetch json!'), expect.objectContaining({
+        contexts: { fn: expect.objectContaining({ status: 500 }) },
+      }));
+  });
 });
 
 describe('fetchMemorials', () => {
