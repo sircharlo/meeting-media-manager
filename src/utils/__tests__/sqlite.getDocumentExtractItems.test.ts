@@ -129,13 +129,27 @@ const numberedChapter: PublicationDocument = {
   mepsId: CHAPTER_MEPS_ID,
 };
 
-// A lesson with no numbered paragraphs, like those of Enjoy Life Forever:
-// its opening picture sits at ordinal 1, its first point starts at 3.
-const unnumberedLesson: PublicationDocument = {
+// A lesson of Enjoy Life Forever, with no numbered paragraphs: its "LESSON"
+// label at ordinal 1 carries the lesson's picture, the title and the
+// introduction follow, point 1 starts at 4 and point 2 at 6, with a picture
+// at 7.
+const lffLesson: PublicationDocument = {
   labels: Array.from({ length: 12 }, () => ''),
   media: [
     { file: 'lesson-opening.jpg', ordinal: 1 },
-    { file: 'point-3.jpg', ordinal: 9 },
+    { file: 'point-2.jpg', ordinal: 7 },
+  ],
+  mepsId: CHAPTER_MEPS_ID,
+};
+
+// A lesson of Love People—Make Disciples: its picture at ordinal 1, point 1
+// at 7 (after the principle, "What Jesus Did" and the video), point 3 at 13
+// with a picture at 14.
+const lmdLesson: PublicationDocument = {
+  labels: Array.from({ length: 20 }, () => ''),
+  media: [
+    { file: 'lesson-opening.jpg', ordinal: 1 },
+    { file: 'point-3.jpg', ordinal: 14 },
   ],
   mepsId: CHAPTER_MEPS_ID,
 };
@@ -226,35 +240,55 @@ describe('getDocumentExtractItems: pictures above where a reference starts', () 
     expect(filesByReference('jr reference 2')).toEqual([]);
   });
 
-  it.each(['lff', 'lmd'])(
-    'includes the opening picture of an unnumbered %s lesson only for references in its opening',
-    async (symbol) => {
-      const { filesByReference } = await setUp(
-        { [symbol]: createPublication([unnumberedLesson]) },
-        createWorkbook([
-          { refBegin: 3, refEnd: 9, symbol }, // the first points
-          { refBegin: 8, refEnd: 9, symbol }, // a later point
-        ]),
-      );
+  it("includes an lff lesson's picture for references from its first point at the latest", async () => {
+    const { filesByReference } = await setUp(
+      { lff: createPublication([lffLesson]) },
+      createWorkbook([
+        { refBegin: 3, refEnd: 5, symbol: 'lff' }, // "lesson 20 point 1"
+        { refBegin: 4, refEnd: 7, symbol: 'lff' }, // "lesson 46 points 1-2"
+        { refBegin: 6, refEnd: 10, symbol: 'lff' }, // "lesson 20 points 2-3"
+      ]),
+    );
 
-      expect(filesByReference(`${symbol} reference 1`)).toEqual([
-        '/publications/lesson-opening.jpg',
-        '/publications/point-3.jpg',
-      ]);
-      expect(filesByReference(`${symbol} reference 2`)).toEqual([
-        '/publications/point-3.jpg',
-      ]);
-    },
-  );
+    expect(filesByReference('lff reference 1')).toEqual([
+      '/publications/lesson-opening.jpg',
+    ]);
+    expect(filesByReference('lff reference 2')).toEqual([
+      '/publications/lesson-opening.jpg',
+      '/publications/point-2.jpg',
+    ]);
+    expect(filesByReference('lff reference 3')).toEqual([
+      '/publications/point-2.jpg',
+    ]);
+  });
+
+  it("includes an lmd lesson's picture for references from its first point at the latest", async () => {
+    const { filesByReference } = await setUp(
+      { lmd: createPublication([lmdLesson]) },
+      createWorkbook([
+        { refBegin: 7, refEnd: 11, symbol: 'lmd' }, // "points 1-2"
+        { refBegin: 8, refEnd: 11, symbol: 'lmd' }, // within point 1
+        { refBegin: 13, refEnd: 17, symbol: 'lmd' }, // "point 3"
+      ]),
+    );
+
+    expect(filesByReference('lmd reference 1')).toEqual([
+      '/publications/lesson-opening.jpg',
+    ]);
+    expect(filesByReference('lmd reference 2')).toEqual([]);
+    expect(filesByReference('lmd reference 3')).toEqual([
+      '/publications/point-3.jpg',
+    ]);
+  });
 
   it('leaves other unnumbered publications to the exact range', async () => {
     const { filesByReference } = await setUp(
-      { wp: createPublication([unnumberedLesson]) },
+      { wp: createPublication([lffLesson]) },
       createWorkbook([{ refBegin: 3, refEnd: 9, symbol: 'wp' }]),
     );
 
     expect(filesByReference('wp reference 1')).toEqual([
-      '/publications/point-3.jpg',
+      '/publications/point-2.jpg',
     ]);
   });
 
