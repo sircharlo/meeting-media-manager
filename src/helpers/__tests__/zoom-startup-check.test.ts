@@ -1129,6 +1129,40 @@ describe('Zoom startup check', () => {
     );
   });
 
+  // MMM-V2-3Q8: a UI Automation call timed out, in the Windows language.
+  it("reports how long a failed action ran, and an unexpected error's message and calls", async () => {
+    const { runZoomStartupCheck } = await import('../zoom-startup-check');
+    zoom.getZoomMeetingState.mockResolvedValue(null);
+    zoom.takeZoomActionFailures.mockReturnValue([
+      {
+        action: 'set-mic',
+        detail:
+          'Operation timed out. in CUIAutomation8Class.ElementFromHandleBuildCache < Uia.FromHandle < Helper.ShareToolbarButtons',
+        elapsedMs: 2140,
+        error: 'unexpected:COMException 0x80131505',
+      },
+      { action: 'set-video', error: 'video-not-changed' },
+    ]);
+
+    expect(await runZoomStartupCheck()).toBe('failed');
+    await vi.waitFor(() =>
+      expect(sentry.captureMessage).toHaveBeenCalledWith(
+        'Zoom check failed: automations paused',
+        expect.objectContaining({
+          extra: expect.objectContaining({
+            failedActionDetails: [
+              'set-mic: Operation timed out. in CUIAutomation8Class.ElementFromHandleBuildCache < Uia.FromHandle < Helper.ShareToolbarButtons',
+            ],
+            failedActions: [
+              'set-mic: unexpected:COMException 0x80131505 after 2140 ms',
+              'set-video: video-not-changed',
+            ],
+          }),
+        }),
+      ),
+    );
+  });
+
   it("lets the setup assistant close a failed check's result", async () => {
     const { dismissFailedZoomCheckNotice, runZoomStartupCheck } =
       await import('../zoom-startup-check');

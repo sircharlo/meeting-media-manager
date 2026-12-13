@@ -646,6 +646,38 @@ describe.runIf(process.platform === 'win32')(
       TIMEOUT,
     );
 
+    // MMM-V2-3Q8: the error was the exception's message, in the Windows
+    // language, so one failure split into an issue per language; and its
+    // calls only reached Sentry in a console breadcrumb.
+    it(
+      'names an unexpected error by its type and code, with its message, calls and timing beside it',
+      async () => {
+        // A window handle that isn't a number: nothing expects that, and the
+        // helper runs into it before it moves anything.
+        const [, reply] = await rawSession(cacheDir, [
+          '{"id":1,"type":"place-windows","m3":{"x":0,"y":0,"width":800,"height":600},"m3Handle":"abc"}',
+        ]);
+        const { detail, elapsedMs, snapshot } = reply as {
+          detail?: string;
+          elapsedMs?: number;
+          snapshot?: Record<string, unknown>;
+        };
+
+        expect(reply).toMatchObject({
+          error: 'unexpected:FormatException 0x80131537',
+          id: 1,
+          ok: false,
+        });
+        expect(detail).toMatch(/ in \S+ < Helper\.PlaceWindows < /);
+        expect(typeof elapsedMs).toBe('number');
+        expect(Array.isArray(snapshot?.windowsBefore)).toBe(true);
+        expect(typeof snapshot?.snapshotMs).toBe('number');
+        // Answered in so many milliseconds, didn't answer, or wasn't there.
+        expect(snapshot).toHaveProperty('zoomAnswerMs');
+      },
+      TIMEOUT,
+    );
+
     it(
       'reports a compile failure instead of hanging',
       async () => {

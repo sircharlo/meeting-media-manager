@@ -143,6 +143,9 @@ namespace M3.ZoomHelper
         public const uint WmLButtonUp = 0x0202;
         public const uint WmLButtonDblClk = 0x0203;
         public const uint WmMouseWheel = 0x020A;
+        public const uint WmNull = 0x0000;
+        public const uint SmtoAbortIfHung = 0x0002;
+        [DllImport("user32.dll")] public static extern IntPtr SendMessageTimeout(IntPtr hwnd, uint msg, UIntPtr wParam, IntPtr lParam, uint flags, uint timeoutMs, out UIntPtr result);
         public const int MkLButton = 0x0001;
         public const uint CwpSkipInvisible = 0x0001;
         public const uint CwpSkipTransparent = 0x0004;
@@ -4545,12 +4548,18 @@ namespace M3.ZoomHelper
         /// windows (dialogs in the way) and of the share toolbar, and the
         /// names M3 knows. Nothing personal: no window titles, no participant
         /// rows, nothing in a list. Reads only, without moving the mouse or
-        /// focus.</summary>
-        public static Dictionary<string, object> Snapshot()
+        /// focus. After a failed action, also the windows Zoom showed as it
+        /// started (see WindowsBefore), so that one that came up meanwhile
+        /// shows; and, first, how quickly Zoom answers (see
+        /// ZoomAnswerMs).</summary>
+        public static Dictionary<string, object> Snapshot(List<object> windowsBefore = null)
         {
+            var watch = System.Diagnostics.Stopwatch.StartNew();
             var snapshot = new Dictionary<string, object>();
             try
             {
+                snapshot["zoomAnswerMs"] = ZoomAnswerMs();
+                if (windowsBefore != null) snapshot["windowsBefore"] = windowsBefore;
                 snapshot["zoomVersion"] = ZoomVersion();
                 snapshot["windows"] = ZoomWindowClasses();
                 snapshot["meetingWindows"] = MeetingWindowStates();
@@ -4579,8 +4588,87 @@ namespace M3.ZoomHelper
             {
                 snapshot["error"] = error.Message;
             }
+            finally
+            {
+                // A slow snapshot means Zoom was still slow to answer.
+                snapshot["snapshotMs"] = watch.ElapsedMilliseconds;
+            }
             return snapshot;
         }
+
+        // How long Zoom gets to answer the snapshot's first message (see
+        // ZoomAnswerMs).
+        const uint ZoomAnswerTimeoutMs = 1000;
+
+        /// <summary>For the snapshot: how many milliseconds Zoom took to answer
+        /// a message that does nothing, sent to its share toolbar or else its
+        /// meeting window; null if it didn't within a second (busy or hung),
+        /// "no window" without either. UI Automation waits on that same
+        /// answer, and gives up with a timeout (HRESULT 0x80131505) when it
+        /// doesn't come (MMM-V2-3Q8).</summary>
+        static object ZoomAnswerMs()
+        {
+            var windows = TopWindows(ShareToolbarClass, false);
+            if (windows.Count == 0) windows = MeetingWindowsWithToolbar();
+            if (windows.Count == 0) return "no window";
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            UIntPtr result;
+            var answered = Native.SendMessageTimeout(windows[0], Native.WmNull, UIntPtr.Zero, IntPtr.Zero,
+                Native.SmtoAbortIfHung, ZoomAnswerTimeoutMs, out result) != IntPtr.Zero;
+            return answered ? (object)watch.ElapsedMilliseconds : null;
+        }
+
+        /// <summary>The windows Zoom shows as a request starts (their classes,
+        /// see ZoomWindowClasses), for the snapshot if it fails: a dialog or
+        /// a poll that came up meanwhile then shows (MMM-V2-3Q8). Not for
+        /// the requests M3 repeats every second or so, which read only.</summary>
+        public static List<object> WindowsBefore(Dictionary<string, object> request)
+        {
+            var type = GetString(request, "type");
+            return type == null || PolledRequests.Contains(type) ? null : ZoomWindowClasses();
+        }
+
+        static readonly HashSet<string> PolledRequests = new HashSet<string>
+        {
+            "meeting", "ping", "raised-hands", "snapshot", "window-layout",
+        };
+
+        /// <summary>The error code for an exception nothing expected: its type
+        /// and HRESULT, the same in every Windows language (its message isn't:
+        /// "Operation timed out" in English Windows, "Tempo limite da
+        /// operação" in Portuguese), so that each failure is one issue in M3's
+        /// error reports.</summary>
+        public static string UnexpectedError(Exception error)
+        {
+            return "unexpected:" + error.GetType().Name + " 0x" + error.HResult.ToString("X8");
+        }
+
+        /// <summary>The rest of an unexpected exception, for the report: its
+        /// message, in the Windows language, and where it came from: the
+        /// call that threw, then the helper's own methods it ran through,
+        /// innermost first.</summary>
+        public static string UnexpectedDetail(Exception error)
+        {
+            var calls = new List<string>();
+            var frames = new System.Diagnostics.StackTrace(error, false).GetFrames();
+            if (frames != null)
+            {
+                foreach (var frame in frames)
+                {
+                    var method = frame.GetMethod();
+                    if (method == null) continue;
+                    var type = method.DeclaringType;
+                    var helpers = type != null && type.Namespace == "M3.ZoomHelper";
+                    // The call that threw, whoever's it is, then the helper's.
+                    if (calls.Count > 0 && !helpers) continue;
+                    calls.Add((type != null ? type.Name + "." : "") + method.Name);
+                    if (calls.Count == UnexpectedDetailMaxCalls) break;
+                }
+            }
+            return error.Message + (calls.Count > 0 ? " in " + string.Join(" < ", calls.ToArray()) : "");
+        }
+
+        const int UnexpectedDetailMaxCalls = 10;
 
         /// <summary>For the snapshot: Zoom's meeting-class windows, shown or
         /// not (see WindowState), ", toolbar" marking those that hold the
@@ -4967,11 +5055,16 @@ namespace M3.ZoomHelper
                 if (line.Trim().Length == 0) continue;
                 object id = null;
                 Dictionary<string, object> reply;
+                // For a failure's report: how long the action ran, and which
+                // windows Zoom showed as it started (see WindowsBefore).
+                var watch = System.Diagnostics.Stopwatch.StartNew();
+                List<object> windowsBefore = null;
                 try
                 {
                     var request = json.DeserializeObject(line) as Dictionary<string, object>;
                     if (request == null) throw new ZoomActionError("invalid-request");
                     request.TryGetValue("id", out id);
+                    windowsBefore = Helper.WindowsBefore(request);
                     reply = Helper.Handle(request);
                     reply["ok"] = true;
                 }
@@ -4979,7 +5072,11 @@ namespace M3.ZoomHelper
                 {
                     reply = new Dictionary<string, object> { { "error", error.Message }, { "ok", false } };
                     // Only an action in Zoom that failed is worth a look at Zoom.
-                    if (error.Message != "unknown-command" && error.Message != "invalid-request") reply["snapshot"] = Helper.Snapshot();
+                    if (error.Message != "unknown-command" && error.Message != "invalid-request")
+                    {
+                        reply["elapsedMs"] = watch.ElapsedMilliseconds;
+                        reply["snapshot"] = Helper.Snapshot(windowsBefore);
+                    }
                 }
                 catch (ArgumentException)
                 {
@@ -4988,7 +5085,14 @@ namespace M3.ZoomHelper
                 catch (Exception error)
                 {
                     Console.Error.WriteLine("Zoom helper error: " + error);
-                    reply = new Dictionary<string, object> { { "error", "unexpected:" + error.Message }, { "ok", false }, { "snapshot", Helper.Snapshot() } };
+                    reply = new Dictionary<string, object>
+                    {
+                        { "detail", Helper.UnexpectedDetail(error) },
+                        { "elapsedMs", watch.ElapsedMilliseconds },
+                        { "error", Helper.UnexpectedError(error) },
+                        { "ok", false },
+                        { "snapshot", Helper.Snapshot(windowsBefore) },
+                    };
                 }
                 reply["id"] = id;
                 stdout.WriteLine(json.Serialize(reply));

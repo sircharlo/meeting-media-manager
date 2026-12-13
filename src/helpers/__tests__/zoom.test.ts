@@ -1226,6 +1226,7 @@ describe('Zoom setup assistant', () => {
 
   it('keeps the latest failed actions for the startup check to report', async () => {
     zoomCommandMock.mockResolvedValue({
+      elapsedMs: 840,
       error: 'participants-panel-not-opened',
       ok: false,
       snapshot: { toolbar: ['Mute, Alt+A'] },
@@ -1240,6 +1241,7 @@ describe('Zoom setup assistant', () => {
 
     expect(takeZoomActionFailures()).toContainEqual({
       action: 'mute-all',
+      elapsedMs: 840,
       error: 'participants-panel-not-opened',
       snapshot: { toolbar: ['Mute, Alt+A'] },
     });
@@ -1827,7 +1829,12 @@ describe('the host microphone while media plays', () => {
     const respond = zoomCommandMock.getMockImplementation();
     zoomCommandMock.mockImplementation(async (command) =>
       command.type === 'set-mic'
-        ? { error: 'meeting-toolbar-not-found', ok: false, snapshot }
+        ? {
+            elapsedMs: 320,
+            error: 'meeting-toolbar-not-found',
+            ok: false,
+            snapshot,
+          }
         : (respond?.(command) ?? { ok: true }),
     );
     const { automateZoomMediaSharing, play } = await loadZoom();
@@ -1847,6 +1854,7 @@ describe('the host microphone while media plays', () => {
       expect.objectContaining({
         extra: expect.objectContaining({
           ...snapshot,
+          elapsedMs: 320,
           error: 'meeting-toolbar-not-found',
           wanted: 'mute',
         }),
