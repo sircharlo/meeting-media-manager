@@ -513,6 +513,19 @@ const findProblems = async (
 };
 
 /**
+ * A failed action for the check's report: what it ran into and, when the
+ * helper timed it, how long it ran (a UI Automation timeout takes seconds).
+ */
+const describeFailedAction = ({
+  action,
+  elapsedMs,
+  error,
+}: ZoomActionFailure) => {
+  const ran = elapsedMs === undefined ? '' : ` after ${elapsedMs} ms`;
+  return `${action}: ${error ?? 'failed'}${ran}`;
+};
+
+/**
  * Tells Sentry that a check failed, grouped by what failed, with what each
  * failed step and action ran into (and the helper's own detail, such as why
  * it couldn't start: MMM-V2-3NY's only reached Sentry in a console
@@ -553,9 +566,7 @@ const reportFailedCheck = async (
         failedActionDetails: failures
           .filter(({ detail }) => detail)
           .map(({ action, detail }) => `${action}: ${detail}`),
-        failedActions: failures.map(
-          ({ action, error }) => `${action}: ${error ?? 'failed'}`,
-        ),
+        failedActions: failures.map(describeFailedAction),
         failedSteps: details,
         namesChanged,
         problems,

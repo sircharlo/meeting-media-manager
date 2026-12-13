@@ -25,13 +25,16 @@ export interface ZoomCommandResult {
   /** Whether the action changed anything (false: already in that state). */
   changed?: boolean;
   /**
-   * Technical detail for logs, when the helper couldn't start: see
-   * ZoomHelperStartResult.
+   * Technical detail for logs, when the helper couldn't start (see
+   * ZoomHelperStartResult), or after an `unexpected:` error: its message, in
+   * the Windows language, and the calls it came from.
    */
   detail?: string;
   diagnosis?: ZoomDiagnosis;
   /** The `ping` command's echo, to check the helper's text encoding. */
   echo?: null | string;
+  /** When the action failed: how long it ran, in milliseconds. */
+  elapsedMs?: number;
   /** `share-entries`, `panel-entries`, `share-toolbar-entries`: the buttons to pick from. */
   entries?: string[];
   /** A short machine-readable reason, e.g. `meeting-not-found`. */
@@ -152,6 +155,8 @@ export interface ZoomFailureSnapshot {
    */
   shareToolbarWindow?: 'hidden' | 'minimized' | 'none' | 'shown';
   sharing?: boolean;
+  /** How long the snapshot took: slow when Zoom still was. */
+  snapshotMs?: number;
   titles?: ZoomKnownTitles;
   /** Names of the meeting toolbar's buttons. */
   toolbar?: string[];
@@ -159,6 +164,17 @@ export interface ZoomFailureSnapshot {
   toolbarVisible?: boolean;
   /** Classes of Zoom's visible windows. */
   windows?: string[];
+  /**
+   * After a failed action: the classes of Zoom's visible windows as it
+   * started, so one that came up meanwhile shows.
+   */
+  windowsBefore?: string[];
+  /**
+   * How many milliseconds Zoom took to answer a message that does nothing,
+   * as the snapshot started: null if it didn't within a second (busy or
+   * hung), "no window" without a share toolbar or meeting window to ask.
+   */
+  zoomAnswerMs?: 'no window' | null | number;
   zoomVersion?: null | string;
 }
 

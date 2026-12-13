@@ -386,8 +386,10 @@ const leaveFailureBreadcrumb = async (
 /** A Zoom action that failed, with what Zoom showed then. */
 export interface ZoomActionFailure {
   action: ZoomCommandType;
-  /** Why the helper couldn't start, for the log (see ZoomCommandResult). */
+  /** Technical detail for the log (see ZoomCommandResult). */
   detail?: string;
+  /** How long the action ran before it failed, in milliseconds. */
+  elapsedMs?: number;
   error?: string;
   /** The name M³ expected, escaped, for the check's report (MMM-V2-3PQ). */
   expectedTitle?: string;
@@ -406,6 +408,7 @@ const keepFailure = (command: ZoomCommand, result: ZoomCommandResult) => {
   actionFailures.push({
     action: command.type,
     detail: result.detail,
+    elapsedMs: result.elapsedMs,
     error: result.error,
     // Kept with the failure: the settings' titles may differ by the time the
     // check reports (MMM-V2-3PQ).
@@ -1422,6 +1425,7 @@ const reportHostMicFailure = async (
         // Spread out: Sentry flattens the snapshot's lists if nested deeper.
         ...result.snapshot,
         detail: result.detail ?? null,
+        elapsedMs: result.elapsedMs ?? null,
         error,
         // Escaped: what M³ looked for can differ from the names Zoom showed
         // by a character that doesn't show.
