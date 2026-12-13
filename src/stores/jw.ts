@@ -317,6 +317,8 @@ export function replaceMissingMediaByPubMediaId(
       });
     }
   });
+
+  removeRepeatedDynamicMedia(targetDay);
 }
 
 /**
@@ -424,6 +426,34 @@ function hasDynamicMediaContentChanged(
   return (
     existing.duration !== incoming.duration || existing.title !== incoming.title
   );
+}
+
+/**
+ * Lists each media file once in a day, where it first comes, as
+ * dynamicMediaMapper does since it stopped repeating the pictures of a
+ * reference cited by two parts. A day stored before that keeps them
+ * otherwise: the merge above keeps a group it already has as it is.
+ * Only dynamic items are removed, and a group left empty goes too.
+ * @param day The day to clean up
+ */
+function removeRepeatedDynamicMedia(day: DateInfo) {
+  const seenIds = new Set<string>();
+  const isRepeat = (item: MediaItem) => {
+    if (!seenIds.has(item.uniqueId)) {
+      seenIds.add(item.uniqueId);
+      return false;
+    }
+    return item.source === 'dynamic';
+  };
+
+  for (const section of Object.values(day.mediaSections ?? {})) {
+    if (!section?.items) continue;
+    section.items = section.items.filter((item) => {
+      if (!item.children?.length) return !isRepeat(item);
+      item.children = item.children.filter((child) => !isRepeat(child));
+      return item.children.length > 0 || item.source !== 'dynamic';
+    });
+  }
 }
 
 /**

@@ -1648,6 +1648,76 @@ describe('jw-media helpers', () => {
     expect(result.find((m) => m.pubMediaId === 'wcg')?.cbs).toBe(false);
   });
 
+  it('lists the pictures of a reference cited by two parts only once', async () => {
+    currentStateStore.currentSettings = {};
+
+    const { isCoWeek, isMwMeetingDay, isWeMeetingDay } =
+      await import('src/helpers/date');
+    const { convertImageIfNeeded } = await import('src/utils/converters');
+    const { sanitizeId } = await import('src/utils/general');
+    const { isLikelyFile } = await import('src/utils/media');
+
+    vi.mocked(isMwMeetingDay).mockReturnValue(true);
+    vi.mocked(isWeMeetingDay).mockReturnValue(false);
+    vi.mocked(isCoWeek).mockReturnValue(false);
+    vi.mocked(convertImageIfNeeded).mockImplementation(
+      async (path) => path as string,
+    );
+    vi.mocked(sanitizeId).mockImplementation((value: string) => value);
+    vi.mocked(isLikelyFile).mockReturnValue(true);
+    vi.mocked(globalThis.electronApi.pathToFileURL).mockImplementation(
+      (path: string) => `file://${path}`,
+    );
+    formatDateMock.mockReturnValue('20270108');
+
+    // The whole appendix A of lmd, cited by two field ministry parts (¶21 and
+    // ¶23), as in the workbook week of January 4, 2027.
+    const appendixPicture = (
+      BeginParagraphOrdinal: number,
+      name: string,
+    ): MultimediaItem => ({
+      BeginParagraphOrdinal,
+      Caption: '',
+      CategoryType: 8,
+      DocumentId: 1,
+      ExtractCaption: 'lmd appendix A',
+      FilePath: `/pubs/lmd_E/${name}`,
+      KeySymbol: 'lmd',
+      Label: name,
+      MajorType: 1,
+      MimeType: 'image/jpeg',
+      MultimediaId: Number(name.replace(/\D/g, '')),
+      TargetParagraphNumberLabel: 0,
+    });
+    const song: MultimediaItem = {
+      ...appendixPicture(31, 'song.mp4'),
+      ExtractCaption: undefined,
+      KeySymbol: 'sjjm',
+      MimeType: 'video/mp4',
+    };
+
+    const { dynamicMediaMapper } = await import('../jw-media');
+    const result = await dynamicMediaMapper(
+      [
+        appendixPicture(21, 'cnt_1.jpg'),
+        appendixPicture(21, 'cnt_2.jpg'),
+        appendixPicture(23, 'cnt_1.jpg'),
+        appendixPicture(23, 'cnt_2.jpg'),
+        song,
+      ],
+      new Date('2027-01-08'),
+      'dynamic',
+    );
+
+    expect(errorCatcherMock).not.toHaveBeenCalled();
+    expect(result).toHaveLength(2);
+    const group = result.find((m) => m.extractCaption === 'lmd appendix A');
+    expect(group?.children?.map((child) => child.uniqueId)).toEqual([
+      '20270108-file:///pubs/lmd_E/cnt_1.jpg',
+      '20270108-file:///pubs/lmd_E/cnt_2.jpg',
+    ]);
+  });
+
   describe('processMissingMediaInfo language resolution for sign-language congregations', () => {
     // A video embedded inside a nested extract publication (e.g. a lesson
     // pulled in from "lff", referencing a clip from "lrc") that isn't

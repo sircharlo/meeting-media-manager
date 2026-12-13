@@ -4072,10 +4072,18 @@ export const dynamicMediaMapper = async (
     );
 
     // --- Group by extractCaption ------------------------------------------
+    // Each media file is listed once per day, where it first comes: the same
+    // reference cited by two parts (e.g. a whole appendix of a lesson
+    // brochure, cited by two field ministry parts) used to list all its
+    // pictures twice in its group, and those repeated ids
+    // (hasDuplicateMediaUniqueIds) had the day fetched again on every refresh.
+    const seenIds = new Set<string>();
     const grouped = Object.values(
       mediaItems.reduce<Record<string, MediaItem>>((acc, item) => {
+        if (seenIds.has(item.uniqueId)) return acc;
+        seenIds.add(item.uniqueId);
         if (!item.extractCaption) {
-          acc[item.uniqueId] = acc[item.uniqueId] || item;
+          acc[item.uniqueId] = item;
           return acc;
         }
 
