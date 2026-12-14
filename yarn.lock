@@ -5056,13 +5056,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"content-type@npm:^3.1.1":
-  version: 3.1.1
-  resolution: "content-type@npm:3.1.1"
-  checksum: 10c0/a9ff3f2afac5aae1356f545e19fc0d6dca644ee3bf694b788f178185954bfe46ba51ca309950e40e07681290da0b7934652fdb5b7fa4ec1e7d43cb71bd703e1f
-  languageName: node
-  linkType: hard
-
 "convert-hrtime@npm:^5.0.0":
   version: 5.0.0
   resolution: "convert-hrtime@npm:5.0.0"
@@ -8215,7 +8208,7 @@ __metadata:
     mime: "npm:^4.1.2"
     mousetrap: "npm:^1.6.5"
     msw: "npm:^3.0.10"
-    music-metadata: "npm:^13.1.0"
+    music-metadata: "npm:^13.2.2"
     obs-websocket-js: "npm:^5.0.8"
     p-queue: "npm:^10.0.0"
     pdf-parse: "npm:^2.4.5"
@@ -8631,19 +8624,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"music-metadata@npm:^13.1.0":
-  version: 13.1.0
-  resolution: "music-metadata@npm:13.1.0"
+"music-metadata@npm:^13.2.2":
+  version: 13.2.2
+  resolution: "music-metadata@npm:13.2.2"
   dependencies:
     "@borewit/text-codec": "npm:^0.2.3"
     "@tokenizer/token": "npm:^0.3.0"
-    content-type: "npm:^3.1.1"
     debug: "npm:^4.4.3"
     media-typer: "npm:^2.0.0"
     strtok3: "npm:^10.8.0"
     token-types: "npm:^6.1.2"
     win-guid: "npm:^0.2.1"
-  checksum: 10c0/b6554571e6934620c8998f525327d8ea552b31d71b8ca41d15357da77715451273bd67ef05003adb059d75cfb658df8e00799cc95d9b69a06e86ce34a6ba9cfa
+  checksum: 10c0/dc7b17326717c86157f670b858fa56dad99faca7832fd9dfa1abcaab52e90122dd46f02ad3f1aad9e2758b4bd767f92fac8679e168a29396a55caeb09cf1463d
   languageName: node
   linkType: hard
 
