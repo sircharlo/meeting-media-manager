@@ -124,7 +124,7 @@
     "lint-staged": "^17.7.0",
     "lodash-es": "^4.18.1",
     "msw": "^3.0.10",
-    "playwright": "^1.65.2",
+    "playwright": "^1.66.0",
     "png2icons": "^2.0.1",
     "postcss": "^8.5.34",
     "prettier": "^3.10.2",
