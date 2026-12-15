@@ -4,6 +4,12 @@
 
 Para iti kompleto a listaan dagiti nabaliwan iti nagbaetan dagiti bersion, kitaem ti CHANGELOG.md a file-mi iti GitHub.
 
+## SUMARUNO A BERSION
+
+### ✨ Dagiti Baro a Feature
+
+- ✨ **Umiso nga Oras**: No naladaw wenno nasapa ti relo ti kompiuter iti 30 a segundo agingga iti 15 a minuto, ti umiso nga oras nga automatiko a sukimatenna babaen ti Internet ti suroten itan ti M³, ket ibagana dayta kenka. Suroten ti countdown ti gimong, ti timer ti gimong, ti background music, dagiti automation iti Zoom, ken ti remote view ti umiso nga oras. Saan a mabaliwan ti mismo a relo ti kompiuter. No dakdakkel pay ti nagdumaanna, saan nga umiso ti pannaka-set ti petsa, oras, wenno time zone: ibaga dayta ti M³ kenka, ket ti relo ti kompiuter ti surotenna, kas idi. Tapno kanayon nga usaren ti relo ti kompiuter, i-off ti **Iyumiso ti oras no saan nga umiso ti relo daytoy a kompiuter** iti **Dagiti setting para iti intero nga app**.
+
 ## v26.12.1
 
 ### ✨ Dagiti Baro a Feature

@@ -4,6 +4,12 @@
 
 Die vollständige Liste der Änderungen zwischen den Versionen finden Sie in unserer CHANGELOG.md Datei auf GitHub.
 
+## KOMMENDE VERSION
+
+### ✨ Neue Funktionen
+
+- ✨ **Genaue Uhrzeit**: Wenn die Uhr des Computers 30 Sekunden bis 15 Minuten nach- oder vorgeht, richtet sich M³ jetzt nach der genauen Uhrzeit, die es selbst online prüft, und informiert Sie darüber. Der Countdown bis zur Zusammenkunft, der Zusammenkunfts-Timer, die Hintergrundmusik, die Zoom-Automatisierungen und die Fernanzeige richten sich alle danach. Die Uhr des Computers selbst wird nicht geändert. Wenn sie noch mehr abweicht, ist das Datum, die Uhrzeit oder die Zeitzone falsch eingestellt: M³ informiert Sie dann darüber und richtet sich wie bisher nach der Uhr des Computers. Um immer die Uhr des Computers zu verwenden, schalten Sie **Uhrzeit korrigieren, wenn die Uhr dieses Computers falsch geht** unter **Globale Einstellungen** aus.
+
 ## v26.12.1
 
 ### ✨ Neue Funktionen

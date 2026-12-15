@@ -1,6 +1,6 @@
 # Política de privacidad {#privacy-policy}
 
-Fecha de entrada en vigor: 24 de noviembre de 2026
+Fecha de entrada en vigor: 15 de diciembre de 2026
 
 Meeting Media Manager (M³) es una aplicación gratuita y de código abierto creada por voluntarios. Esta política explica qué datos maneja M³ y adónde van. Se aplica a todas las versiones de M³: los instaladores y la versión portátil de este sitio web, y las versiones de Microsoft Store y Snap Store.
 
@@ -60,6 +60,7 @@ Para hacer su trabajo, M³ se conecta a los servidores que se indican a continua
 - **GitHub**, donde se publica M³, para buscar y descargar actualizaciones de M³ y para mostrar sus novedades. Las versiones de Microsoft Store y Snap Store, en cambio, reciben sus actualizaciones de su tienda.
 - **jsDelivr**, para descargar las fuentes que necesitan algunos idiomas y el componente que usa M³ para leer archivos PDF.
 - **Apple, Cloudflare, icanhazip.com y ipify.org**, para comprobar si tu computadora está conectada a internet.
+- **Cloudflare, o Apple si no se puede acceder a Cloudflare**, para obtener la hora correcta, por si el reloj de tu computadora está mal. Puedes desactivarlo en la configuración de M³.
 - **Sentry**, para enviar los datos de diagnóstico descritos más arriba.
 
 Si los usas, M³ también funciona con los siguientes, en tu computadora o en tu red local:

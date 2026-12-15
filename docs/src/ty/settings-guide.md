@@ -913,6 +913,18 @@ Te mau tuhaa e te mau ohipa no te tapura hiˈopoaraa no te mau pane hou putuputu
 
 A hōro’a i te mau fa’anahora’a o te hōho’a ta’ata i teie nei i roto i te ho’e reni JSON, aore rā a tu’u mai i te ho’e reni fa’anahora’a i fa’ahaere-’ē-hia na. E mono te tāvaha-ra’a i te mau fa’anahora’a o te hoho’a-taata o tei fa’a’ohipa-hia i teie taime.
 
+### Hora tano {#correct-time}
+
+<!-- **Setting**: `correctClock` -->
+
+Mai te mea ’ua taere ’aore rā ’ua vitiviti te hora o teie roro uira, mai te 30 tētoni e tae atu i te 15 miniti, e pe’e M³ i te hora tano tāna e hi’opo’a nā ni’a i te itenati, ’e e fa’a’ite mai ’oia ia ’oe. E pe’e te tāpūra’a-muri nō te putuputura’a, te tauatini nō te putuputura’a, te pehe i muri, te mau ’ohipa taime nō Zoom ’e te hi’ora’a mai te ātea i te hora tano. ’Aita e mea e rave nā ’oe, ’e e’ita roa atu M³ e taui i te hora o te roro uira iho.
+
+Mai te mea ’ua rahi atu ā te ta’a-’ē-ra’a, ’aita ïa te tai’o mahana, te hora ’aore rā te vāhi hora i tano: e fa’a’ite mai M³ ia ’oe, ’e e pe’e ’oia i te hora o te roro uira. Ia ’ore te itenati, e pe’e ato’a M³ i te hora o te roro uira.
+
+No te mau ti’ara’a taata ato’a teie fa’anahora’a, no reira ’ua tāpa’ohia **Te mau ti’ara’a taata ato’a**. I roto i te mau fa’anahora’a a M³, tei roto te reira i te ’api **Te mau mea auhia na te ao nei**.
+
+**Fa’anahora’a tumu**: `true`
+
 ### Vāhi ’ati {#danger-zone}
 
 :::warning Fa’aarara’a

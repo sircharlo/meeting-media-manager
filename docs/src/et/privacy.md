@@ -1,6 +1,6 @@
 # Privaatsuspoliitika {#privacy-policy}
 
-Jõustumise kuupäev: 24. november 2026
+Jõustumise kuupäev: 15. detsember 2026
 
 Meeting Media Manager (M³) on tasuta avatud lähtekoodiga rakendus, mille on loonud vabatahtlikud. Selles poliitikas selgitatakse, milliseid andmeid M³ töötleb ja kuhu need lähevad. See kehtib M³ kõigi versioonide kohta: sellelt veebisaidilt saadavad installifailid ja kaasaskantav versioon ning versioonid Microsoft Store'is ja Snap Store'is.
 
@@ -60,6 +60,7 @@ Oma töö tegemiseks ühendub M³ allpool loetletud serveritega. Nagu iga veebis
 - **GitHub**, kus M³ avaldatakse, et kontrollida M³ uuendusi, neid alla laadida ja näidata, mis M³-s uut on. Microsoft Store'i ja Snap Store'i versioonid saavad oma uuendused hoopis oma poest.
 - **jsDelivr**, et laadida alla fonte, mida mõned keeled vajavad, ja komponenti, mida M³ kasutab PDF-failide lugemiseks.
 - **Apple, Cloudflare, icanhazip.com ja ipify.org**, et kontrollida, kas sinu arvuti on internetiga ühendatud.
+- **Cloudflare või Apple, kui Cloudflare pole kättesaadav**, et saada õige aeg juhuks, kui sinu arvuti kell on vale. Saad selle M³ seadetes välja lülitada.
 - **Sentry**, et saata ülalkirjeldatud diagnostikaandmeid.
 
 M³ töötab ka järgmiste programmide ja funktsioonidega sinu arvutis või kohalikus võrgus, kui neid kasutad:

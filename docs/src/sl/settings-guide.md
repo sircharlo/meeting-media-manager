@@ -913,6 +913,18 @@ Kategorije in naloge kontrolnega seznama za ploščo pred shodom in ploščo po 
 
 Izvozi nastavitve trenutnega profila v datoteko JSON ali uvozi predhodno izvoženo datoteko z nastavitvami profila. Uvoz zamenja trenutne nastavitve profila.
 
+### Točen čas {#correct-time}
+
+<!-- **Setting**: `correctClock` -->
+
+Če ura tega računalnika zaostaja ali prehiteva za 30 sekund do 15 minut, M³ namesto nje upošteva točen čas, ki ga preveri na spletu, in vas o tem obvesti. Po točnem času se ravnajo odštevanje do shoda, časovnik shodov, glasba v ozadju, Zoom avtomatizacije in oddaljeni prikaz. Storiti vam ni treba ničesar, M³ pa ure računalnika nikoli ne spremeni.
+
+Če je odstopanje večje, datum, čas ali časovni pas ni pravilno nastavljen: M³ vas takrat o tem obvesti in upošteva uro računalnika. Tudi brez internetne povezave M³ upošteva uro računalnika.
+
+To nastavitev si delijo vsi profili, zato je označena z **Vsi profili**. V nastavitvah M³ je na kartici **Globalne nastavitve**.
+
+**Privzeto**: `true`
+
 ### Nevarno območje {#danger-zone}
 
 :::warning Opozorilo

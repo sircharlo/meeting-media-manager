@@ -1,6 +1,6 @@
 # Adatvédelmi szabályzat {#privacy-policy}
 
-Hatálybalépés napja: 2026. november 24.
+Hatálybalépés napja: 2026. december 15.
 
 A Meeting Media Manager (M³) egy ingyenes, nyílt forráskódú alkalmazás, amelyet önkéntesek készítettek. Ez a szabályzat elmagyarázza, milyen adatokat kezel az M³, és hová kerülnek ezek. Az M³ minden verziójára vonatkozik: az erről a weboldalról letölthető telepítőkre és hordozható verzióra, valamint a Microsoft Store-ban és a Snap Store-ban elérhető verziókra.
 
@@ -60,6 +60,7 @@ Feladatai ellátásához az M³ az alábbi szerverekhez csatlakozik. Ahogy bárm
 - **GitHub**, ahol az M³-at közzéteszik, az M³ frissítéseinek kereséséhez és letöltéséhez, valamint az újdonságainak megjelenítéséhez. A Microsoft Store-ból és a Snap Store-ból telepített verziók ehelyett a saját áruházukból kapják a frissítéseket.
 - **jsDelivr**, a bizonyos nyelvekhez szükséges betűtípusok, valamint az M³ által a PDF-fájlok olvasásához használt összetevő letöltéséhez.
 - **Apple, Cloudflare, icanhazip.com és ipify.org**, annak ellenőrzéséhez, hogy a számítógépe csatlakozik-e az internethez.
+- **Cloudflare, vagy ha az nem érhető el, az Apple**, a pontos idő lekéréséhez arra az esetre, ha a számítógépe órája rosszul járna. Ezt az M³ beállításaiban kikapcsolhatja.
 - **Sentry**, a fent leírt diagnosztikai adatok elküldéséhez.
 
 Ha használja őket, az M³ ezekkel is együttműködik a számítógépén vagy a helyi hálózatán:

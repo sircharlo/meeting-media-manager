@@ -913,6 +913,18 @@ De categorieën en taken van de checklists voor zowel het paneel vóór als het 
 
 Exporteer de instellingen van het huidige profiel naar een JSON-bestand, of importeer een eerder geëxporteerd bestand met profielinstellingen. Importeren vervangt de instellingen van het huidige profiel.
 
+### Juiste tijd {#correct-time}
+
+<!-- **Setting**: `correctClock` -->
+
+Als de klok van deze computer 30 seconden tot 15 minuten achter- of voorloopt, gaat M³ in plaats daarvan uit van de juiste tijd, die het online controleert, en laat het je dat weten. Het aftellen tot de vergadering, de vergadertimer, de achtergrondmuziek, de Zoom-automatiseringen en de weergave op afstand volgen allemaal die tijd. Je hoeft niets te doen, en M³ verandert de klok van de computer zelf nooit.
+
+Als de klok meer afwijkt, is de datum, tijd of tijdzone niet goed ingesteld: M³ laat je dat dan weten en gaat uit van de klok van de computer. Ook zonder internetverbinding gaat M³ uit van de klok van de computer.
+
+Deze instelling wordt door alle profielen gedeeld, daarom is ze gemarkeerd met **Alle profielen**. In de instellingen van M³ staat ze op de kaart **Algemene voorkeuren**.
+
+**Standaard**: `true`
+
 ### Gevarenzone {#danger-zone}
 
 :::warning Waarschuwing

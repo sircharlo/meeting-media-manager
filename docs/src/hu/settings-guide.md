@@ -913,6 +913,18 @@ Az összejövetel előtti és utáni panel ellenőrzőlistáinak kategóriái é
 
 Exportálja az aktuális profil beállításait JSON-fájlba, vagy importáljon egy korábban exportált profilbeállítás-fájlt. Az importálás felülírja az aktuális profil beállításait.
 
+### Pontos idő {#correct-time}
+
+<!-- **Setting**: `correctClock` -->
+
+Ha ennek a számítógépnek az órája 30 másodperc és 15 perc közötti értékkel késik vagy siet, az M³ helyette a pontos időt veszi alapul, amelyet az interneten ellenőriz, és erről tájékoztatja Önt. Az összejövetelig tartó visszaszámlálás, az összejöveteli időzítő, a háttérzene, a Zoom-automatizálások és a távoli nézet mind ezt követi. Önnek nincs teendője, és az M³ soha nem állítja át a számítógép óráját.
+
+Ha az óra ennél többet téved, akkor a dátum, az idő vagy az időzóna rosszul van beállítva: az M³ ilyenkor tájékoztatja Önt, és a számítógép óráját veszi alapul. Internetkapcsolat nélkül az M³ szintén a számítógép óráját veszi alapul.
+
+Ezt a beállítást minden profil közösen használja, ezért a **Minden profil** jelölés látható rajta. Az M³ beállításaiban a **Globális beállítások** kártyán található.
+
+**Alapértelmezett**: `true`
+
 ### Veszélyes zóna {#danger-zone}
 
 :::warning Figyelmeztetés

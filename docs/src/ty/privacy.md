@@ -1,6 +1,6 @@
 # Fa’aturera’a o te mau ha’amāramaramara’a nō ni’a iā ’oe {#privacy-policy}
 
-Taio mahana e mana ai: 24 nō Novema 2026
+Taio mahana e mana ai: 15 nō Titema 2026
 
 E porotarama tāmoni ’ore ’e puna matara te Meeting Media Manager (M³), tei hāmanihia e te mau rima tauturu. Te fa’ata’a nei teie fa’aturera’a e aha te mau ha’amāramaramara’a tā M³ e ha’apa’o ’e i hea te reira e haere ai. E mana teie fa’aturera’a i ni’a i te mau version ato’a o M³: te mau porotarama fa’atā’atira’a ’e te version Portable nō ni’a mai i teie reni natirara, ’e te mau version i roto i te Microsoft Store ’e te Snap Store.
 
@@ -60,6 +60,7 @@ Nō te rave i tāna ’ohipa, e tū’ati M³ i te mau roro uira tāvini i raro 
 - **GitHub**, te vāhi i reira M³ e piahia ai, nō te hi’opo’a ’e nō te tātari i te mau fa’ahoura’a o M³, ’e nō te fa’a’ite i te mau mea ’āpī i roto iāna. E fāri’i rā te mau version nō Microsoft Store ’e nō Snap Store i tō rātou mau fa’ahoura’a mai tō rātou iho fare toa mai.
 - **jsDelivr**, nō te tātari i te mau huru pāpa’ira’a e tītauhia e te tahi mau reo, ’e te tuha’a porotarama tā M³ e fa’a’ohipa nō te tai’o i te mau dosie PDF.
 - **Apple, Cloudflare, icanhazip.com ’e ipify.org**, nō te hi’opo’a ē ’ua tū’ati ānei tō ’oe roro uira i te itenati.
+- **Cloudflare, ’aore rā Apple mai te mea e’ita e nehenehe e tū’ati iā Cloudflare**, nō te ’ite i te hora tano, pēnei a’e ’ua hape te hora o tō ’oe roro uira. E nehenehe tā ’oe e tāpohe i te reira i roto i te mau fa’anahora’a a M³.
 - **Sentry**, nō te hāpono i te mau ha’amāramaramara’a hi’opo’ara’a i ni’a nei.
 
 Mai te peu e fa’a’ohipa ’oe ia rātou, e ’ohipa ato’a M³ e teie mau mea, i ni’a i tō ’oe roro uira ’aore rā i ni’a i tō ’oe reni itenati nō te fare:
