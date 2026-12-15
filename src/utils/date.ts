@@ -2,6 +2,7 @@ import type { DateLocale, DateOptions, DateUnitOptions } from 'quasar';
 
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { log } from 'src/shared/vanilla';
+import { correctDate } from 'src/utils/correct-time';
 import { capitalize, pad } from 'src/utils/general';
 
 type PotentialDate = Date | number | string;
@@ -150,7 +151,7 @@ export const dateFromString = (
 export const isInPast = (lookupDate: Date | string, includeToday = false) => {
   try {
     if (!lookupDate) return false;
-    const now = new Date();
+    const now = correctDate();
     return (
       getDateDiff(dateFromString(lookupDate), now, 'days') <
       (includeToday ? 1 : 0)

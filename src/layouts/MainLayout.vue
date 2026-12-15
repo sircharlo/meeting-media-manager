@@ -140,6 +140,7 @@ import PageView from 'components/ui/PageView.vue';
 import ZoomDisplaySetupTour from 'components/ui/ZoomDisplaySetupTour.vue';
 import { storeToRefs } from 'pinia';
 import { useMeta, useQuasar } from 'quasar';
+import { useClockCorrection } from 'src/composables/useClockCorrection';
 import {
   chooseGraphicsMode,
   refreshGraphicsStatus,
@@ -226,7 +227,10 @@ import {
   syncZoomHandAlertWatcher,
 } from 'src/helpers/zoom-hand-alert';
 import { syncZoomLayoutWatcher } from 'src/helpers/zoom-layout';
-import { scheduleZoomAutomations } from 'src/helpers/zoom-meeting-day';
+import {
+  scheduleNextZoomStep,
+  scheduleZoomAutomations,
+} from 'src/helpers/zoom-meeting-day';
 import {
   runZoomStartupCheck,
   watchZoomChanges,
@@ -241,6 +245,7 @@ import {
 } from 'src/stores/current-state';
 import { useJwStore } from 'src/stores/jw';
 import { fetchYeartext } from 'src/utils/api';
+import { clockState } from 'src/utils/correct-time';
 import { formatDate } from 'src/utils/date';
 import { kebabToCamelCase } from 'src/utils/general';
 import { mmmIconMapFn } from 'src/utils/icon-map';
@@ -2149,6 +2154,7 @@ watchImmediate(
     currentSettings.value?.zoomMeetingManagerEnable,
     currentSettings.value?.zoomMeetingManagerHandAlert,
     locale.value,
+    clockState.value,
   ],
   () => {
     void syncRemoteView();
@@ -2192,6 +2198,9 @@ watch(
     void pushRemoteViewMediaView();
   },
 );
+
+useClockCorrection();
+watch(clockState, scheduleNextZoomStep);
 
 // Once M³ has started (or a congregation is opened), check its Zoom before
 // any automation relies on it (once a day), then run the automations due

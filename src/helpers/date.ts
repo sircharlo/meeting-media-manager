@@ -6,6 +6,7 @@ import { getDevMeetingOn } from 'src/helpers/dev-state';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { keepMediaItemNotes } from 'src/helpers/media-item-notes';
 import { log } from 'src/shared/vanilla';
+import { correctDate } from 'src/utils/correct-time';
 import {
   addToDate,
   dateFromString,
@@ -300,7 +301,7 @@ export function updateLookupPeriod({
 
     extendLookupPeriod(
       currentCongregation,
-      new Date(),
+      correctDate(),
       currentSettings,
       lookupPeriod,
     );
@@ -525,7 +526,7 @@ const getMeetingStartOn = (now: Date, meetingType: 'mw' | 'we') => {
 // remainingTimeBeforeMeetingStart() and anything that needs to display the
 // planned start time itself, not just a countdown to it.
 export const getTodaysMeetingStartDateTime = (
-  referenceDate = new Date(),
+  referenceDate = correctDate(),
 ): Date | null => {
   try {
     const currentState = useCurrentStateStore();
@@ -550,7 +551,7 @@ export const getTodaysMeetingStartDateTime = (
  * requires to be today); null if today isn't a meeting day or no start time
  * is configured.
  */
-export const getMeetingStartToday = (referenceDate = new Date()) => {
+export const getMeetingStartToday = (referenceDate = correctDate()) => {
   try {
     const now = new Date(referenceDate);
     if (isMwMeetingDay(now)) return getMeetingStartOn(now, 'mw');
@@ -562,7 +563,9 @@ export const getMeetingStartToday = (referenceDate = new Date()) => {
   }
 };
 
-export const remainingTimeBeforeMeetingStart = (referenceDate = new Date()) => {
+export const remainingTimeBeforeMeetingStart = (
+  referenceDate = correctDate(),
+) => {
   try {
     const meetingStartDateTime = getTodaysMeetingStartDateTime(referenceDate);
     if (!meetingStartDateTime) return 0;

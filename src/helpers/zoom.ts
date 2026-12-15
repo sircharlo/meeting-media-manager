@@ -25,6 +25,7 @@ import {
 import { getMeetingStartToday, isMemorialDay } from 'src/helpers/date';
 import { MEETING_SCHEDULED_DURATION_MINUTES } from 'src/helpers/meeting-parts';
 import { describeForReport, log } from 'src/shared/vanilla';
+import { correctDate } from 'src/utils/correct-time';
 import {
   areZoomButtonsLearned,
   isOlderZoomVersion,
@@ -1185,7 +1186,7 @@ export const getAfterMeetingSettingsAskedAt = () => afterMeetingSettingsAskedAt;
  * schedule applies them, right after the startup check (see
  * zoom-meeting-day.ts).
  */
-export const automateZoomSettingsOnMusicStart = async (now = new Date()) => {
+export const automateZoomSettingsOnMusicStart = async (now = correctDate()) => {
   const start = getMeetingStartToday(now);
   if (start && now < start) return;
   afterMeetingSettingsAskedAt = now.getTime();
@@ -1289,7 +1290,7 @@ const AFTER_MEETING_MARGIN_MINUTES = 30;
  * Memorial, which has no start time in M³. Never, for a profile without a
  * meeting schedule.
  */
-export const isAroundMeetingTime = (now = new Date()) => {
+export const isAroundMeetingTime = (now = correctDate()) => {
   if (isMemorialDay(now)) return true;
   const start = getMeetingStartToday(now)?.getTime();
   if (!start) return false;

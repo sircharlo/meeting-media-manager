@@ -15,6 +15,7 @@ import {
 } from 'src/helpers/zoom-meeting-missing';
 import { runZoomStartupCheck } from 'src/helpers/zoom-startup-check';
 import { log } from 'src/shared/vanilla';
+import { correctDate, correctNow } from 'src/utils/correct-time';
 import { SCREEN_PRIORITY, useAttentionStore } from 'stores/attention';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useDialogStateStore } from 'stores/dialog-state';
@@ -176,7 +177,7 @@ const isPending = (schedule: MeetingSchedule | null) =>
  * null once they're done, skipped or past, or with no meeting today. Whether
  * they're turned on, or paused, is up to the caller.
  */
-export const getPendingMeetingSettingsTime = (now = new Date()) => {
+export const getPendingMeetingSettingsTime = (now = correctDate()) => {
   const times = getStepTimes(now);
   if (!times || now.getTime() >= times.meetingUntil) return null;
   if (doneSteps.has(`${times.key}:meeting`)) return null;
@@ -202,7 +203,7 @@ const rememberLaunch = (key: string, { byUser = false } = {}) => {
   const count = meetingLaunches.get(key)?.count ?? 0;
   meetingLaunches.set(key, {
     count: byUser ? count : count + 1,
-    lastAt: Date.now(),
+    lastAt: correctNow(),
   });
 };
 
@@ -211,13 +212,13 @@ const rememberLaunch = (key: string, { byUser = false } = {}) => {
  * until it has been open once, and never once the meeting has started.
  */
 const mayLaunch = (key: string) => {
-  const start = getStepTimes(new Date())?.start ?? 0;
+  const start = getStepTimes(correctDate())?.start ?? 0;
   return (
     !!useCurrentStateStore().currentSettings
       ?.zoomMeetingManagerAutoLaunchMeeting &&
     !openedMeetings.has(key) &&
     (meetingLaunches.get(key)?.count ?? 0) < MAX_LAUNCHES &&
-    Date.now() < start
+    correctNow() < start
   );
 };
 
@@ -229,7 +230,7 @@ const mayLaunch = (key: string) => {
 const launchIfDue = async (key: string, closed: boolean) => {
   if (!mayLaunch(key)) return;
   const last = meetingLaunches.get(key);
-  if (last && (!closed || Date.now() < last.lastAt + LAUNCH_RETRY_MS)) return;
+  if (last && (!closed || correctNow() < last.lastAt + LAUNCH_RETRY_MS)) return;
   rememberLaunch(key);
   await autoLaunchZoomMeetingIfNeeded();
 };
@@ -276,9 +277,9 @@ const runDue = async () => {
   if (!useCurrentStateStore().currentSettings?.zoomMeetingManagerEnable) {
     return;
   }
-  const dueBefore = getSchedule(new Date());
+  const dueBefore = getSchedule(correctDate());
   const outcome = await runZoomStartupCheck();
-  const schedule = getSchedule(new Date());
+  const schedule = getSchedule(correctDate());
   // The check can take a while, though it only asks the user's go-ahead
   // early enough for the question and the check to be over before the
   // before/after-meeting settings' time is (see LAST_QUESTION_MS in
@@ -330,7 +331,7 @@ const getWarningTime = (now: Date) => {
  * care of Zoom.
  */
 const warnIfMeetingMissing = async () => {
-  const now = new Date();
+  const now = correctDate();
   const at = getWarningTime(now);
   const times = getStepTimes(now);
   if (at === null || !times || now.getTime() < at || mustWait()) return;
@@ -357,13 +358,17 @@ const keepScreenPlace = () => {
   useAttentionStore().keepPlace(SCREEN_PLACE, SCREEN_PRIORITY.zoomCheckPrompt);
 };
 
-/** Wakes up when the next step is due, or to try a waiting one again. */
-const scheduleNextStep = () => {
+/**
+ * Wakes up when the next step is due, or to try a waiting one again. Called
+ * again when M³ learns that the computer's clock is off: the step is then due
+ * sooner or later than planned.
+ */
+export const scheduleNextZoomStep = () => {
   clearTimeout(stepTimer);
   if (!useCurrentStateStore().currentSettings?.zoomMeetingManagerEnable) {
     return;
   }
-  const now = Date.now();
+  const now = correctNow();
   const schedule = getSchedule(new Date(now));
   const stepAt = isPending(schedule) ? now + RETRY_MS : schedule?.nextAt;
   const warningAt = getWarningTime(new Date(now));
@@ -404,7 +409,7 @@ export const runDueZoomAutomations = async () => {
   } finally {
     running = false;
     useAttentionStore().releasePlace(SCREEN_PLACE);
-    scheduleNextStep();
+    scheduleNextZoomStep();
   }
 };
 
@@ -418,19 +423,19 @@ export const openMissingZoomMeeting = () => {
   if (!meetingId) return;
   log('Opening the Zoom meeting, as asked', 'zoom', 'info');
   globalThis.electronApi.launchZoomMeeting(meetingId);
-  const key = getStepTimes(new Date())?.key;
+  const key = getStepTimes(correctDate())?.key;
   if (!key) return;
   rememberLaunch(key, { byUser: true });
   warnedMeetings.delete(key);
-  scheduleNextStep();
+  scheduleNextZoomStep();
 };
 
 let startupTimer: ReturnType<typeof setTimeout> | undefined;
 let recheckTimer: ReturnType<typeof setInterval> | undefined;
-let checkedDay = new Date().toDateString();
+let checkedDay = correctDate().toDateString();
 
 const recheck = () => {
-  const today = new Date().toDateString();
+  const today = correctDate().toDateString();
   if (today !== checkedDay) {
     checkedDay = today;
     const zoomState = useZoomStateStore();

@@ -91,9 +91,9 @@
 <script setup lang="ts">
 import type { MediaSectionIdentifier } from 'src/types';
 
-import { useIntervalFn, useNow } from '@vueuse/core';
 import BaseDialog from 'components/dialog/BaseDialog.vue';
 import { storeToRefs } from 'pinia';
+import { useCorrectNow } from 'src/composables/useCorrectNow';
 import { CO_WEEK_ADDITIONAL_SECTION } from 'src/constants/media';
 import {
   getMeetingStartToday,
@@ -130,7 +130,7 @@ const { currentCongregation, currentSongbook, mediaPlaying } =
   storeToRefs(currentState);
 const { lookupPeriod } = storeToRefs(useJwStore());
 
-const now = useNow({ scheduler: (tick) => useIntervalFn(tick, 30_000) });
+const now = useCorrectNow(30_000);
 // Changes once a day: what depends on the date alone doesn't run every 30 s.
 const todayKey = computed(() => formatDate(now.value, 'YYYY/MM/DD'));
 

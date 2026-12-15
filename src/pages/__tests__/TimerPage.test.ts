@@ -3,7 +3,16 @@ import type { TimerData } from 'src/types';
 
 import { mount, type VueWrapper } from '@vue/test-utils';
 import { installQuasarPlugin } from 'app/test/vitest/helpers/install-quasar-plugin';
-import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { clockState } from 'src/utils/correct-time';
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from 'vitest';
 import { type Component, nextTick, ref } from 'vue';
 
 const timerData = ref<TimerData | undefined>();
@@ -126,6 +135,56 @@ describe('TimerPage - analog countdown', () => {
     expect(page.find('.analog-countdown').exists()).toBe(true);
     expect(page.find('.analog-countdown__inner').exists()).toBe(false);
     expect(page.find('.digital-display').text()).toBe('04:30');
+  });
+});
+
+describe("TimerPage - when the computer's clock is off", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    // Tuesday's meeting is at 19:00, and it's 18:50 by the computer's clock.
+    vi.setSystemTime(new Date(2026, 11, 15, 18, 50, 0));
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    clockState.value = { correctionMs: 0, tooFarOff: false };
+  });
+
+  const shownWithCorrection = async (
+    overrides: Partial<TimerData>,
+    correctionMs: number,
+  ) => {
+    wrapper = mount(TimerPage);
+    timerData.value = runningPart({
+      locale: 'en',
+      mwDay: '1',
+      mwStartTime: '19:00',
+      paused: false,
+      running: false,
+      time: '',
+      timerCountdownDisplay: 'digital',
+      timerHourFormat: '24h',
+      timerTimeOfDayDisplay: 'digital',
+      ...overrides,
+    });
+    clockState.value = { correctionMs, tooFarOff: false };
+    await vi.advanceTimersByTimeAsync(1000);
+    return wrapper.text();
+  };
+
+  it('shows the correct time of day', async () => {
+    expect(await shownWithCorrection({}, 0)).toContain('18:50:01');
+    wrapper?.unmount();
+    vi.setSystemTime(new Date(2026, 11, 15, 18, 50, 0));
+    expect(await shownWithCorrection({}, 4 * 60_000)).toContain('18:54:01');
+  });
+
+  it('counts down to the meeting by the correct time', async () => {
+    const countdown = {
+      timerEnableMeetingCountdown: true,
+      timerMeetingCountdownMinutes: 15,
+    };
+    expect(await shownWithCorrection(countdown, 4 * 60_000)).toContain('05:59');
   });
 });
 

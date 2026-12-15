@@ -1,3 +1,4 @@
+import { correctNow } from 'src/utils/correct-time';
 import { SCREEN_PRIORITY, useAttentionStore } from 'stores/attention';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useZoomStateStore } from 'stores/zoom-state';
@@ -29,7 +30,7 @@ export const showMissingMeetingWarning = (meetingStart: number) => {
   useAttentionStore().request(SCREEN_REQUEST, {
     open: () => {
       const zoomState = useZoomStateStore();
-      const untilStart = meetingStart - Date.now();
+      const untilStart = meetingStart - correctNow();
       // Its turn can take a while to come: the Zoom meeting may be open by
       // now, this one started, or another profile opened.
       if (

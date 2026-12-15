@@ -1,4 +1,5 @@
 import { defineStore, storeToRefs } from 'pinia';
+import { correctDate, correctNow } from 'src/utils/correct-time';
 import { formatDate } from 'src/utils/date';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useDemoModeStore } from 'stores/demo-mode';
@@ -86,7 +87,7 @@ export const useMeetingQuickActionsStore = defineStore(
      * date the calendar happens to show.
      */
     const setItemCheckedAutomatically = (itemId: string, checked: boolean) => {
-      const scope = getScope(undefined, new Date());
+      const scope = getScope(undefined, correctDate());
       if (!scope || !itemId) return;
       scope.checkedItemIds[itemId] = checked;
       scope.automaticallyCheckedItemIds[itemId] = checked;
@@ -134,20 +135,20 @@ export const useMeetingQuickActionsStore = defineStore(
     // (virtual clock) is active - unlike every other timing computation in
     // this feature, which reads music.ts's getClockDate()-equivalent pattern.
     const recordLastSongEnded = (
-      endedAt = demoMode.enabled ? demoMode.now : Date.now(),
+      endedAt = demoMode.enabled ? demoMode.now : correctNow(),
     ) => {
       // Always scoped to today, not whatever date is currently browsed in
       // the calendar - this event fires off the actual media player state,
       // so if the operator navigates away from today while the last song
       // is still finishing, it must still land in today's scope rather
       // than wherever the calendar happens to be pointed at that instant.
-      const scope = getScope(undefined, new Date());
+      const scope = getScope(undefined, correctDate());
       if (scope) scope.lastSongEndedAt = endedAt;
     };
 
     /** When today's last song ended, whichever date the calendar shows. */
     const getTodaysLastSongEndedAt = () =>
-      getScope(undefined, new Date())?.lastSongEndedAt ?? null;
+      getScope(undefined, correctDate())?.lastSongEndedAt ?? null;
 
     return {
       checkedItemIds,

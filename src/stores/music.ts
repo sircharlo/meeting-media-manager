@@ -33,6 +33,7 @@ import { getMusicStartMeetingConflict } from 'src/helpers/meeting-quick-actions'
 import { createTemporaryNotification } from 'src/helpers/notifications';
 import { automateZoomSettingsOnMusicStart } from 'src/helpers/zoom';
 import { log } from 'src/shared/vanilla';
+import { clockState, correctNow } from 'src/utils/correct-time';
 import { sleep } from 'src/utils/general';
 import { formatTime } from 'src/utils/time';
 import { useCurrentStateStore } from 'stores/current-state';
@@ -126,7 +127,7 @@ export const useMusicStore = defineStore('music', () => {
   } = storeToRefs(currentState);
 
   const getClockDate = () =>
-    new Date(demoMode.enabled ? demoMode.now : Date.now());
+    new Date(demoMode.enabled ? demoMode.now : correctNow());
 
   const MEETING_STOP_BUFFER_SECONDS = computed(
     () => currentSettings.value?.meetingStopBufferSeconds ?? 60,
@@ -1041,14 +1042,31 @@ export const useMusicStore = defineStore('music', () => {
   );
 
   // Auto-stop
+  const autoStopMusic = () => {
+    if (musicState.value === 'music.stopping') return;
+    log(
+      'Auto-stopping background music before meeting',
+      'backgroundMusic',
+      'info',
+    );
+    stopMusic(false, 5);
+  };
   watch(shouldAutoStop, (shouldStop) => {
-    if (shouldStop && musicState.value !== 'music.stopping') {
-      log(
-        'Auto-stopping background music before meeting',
-        'backgroundMusic',
-        'info',
-      );
-      stopMusic(false, 5);
+    if (shouldStop) autoStopMusic();
+  });
+
+  // Learning that the computer's clock is slow can take the time from before
+  // the music's last minute (see shouldAutoStop) to after the meeting started.
+  watch(clockState, () => {
+    const wasBeforeMeeting = timeUntilMeeting.value > 0;
+    timeUntilMeeting.value = remainingTimeBeforeMeetingStart(getClockDate());
+    if (
+      wasBeforeMeeting &&
+      isMeetingToday.value &&
+      isMeetingStartTimeInPast.value &&
+      musicPlaying.value
+    ) {
+      autoStopMusic();
     }
   });
 

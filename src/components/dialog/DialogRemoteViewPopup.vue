@@ -226,12 +226,13 @@
 <script setup lang="ts">
 import type { RemoteViewDevice, RemoteViewPairingState } from 'src/types';
 
-import { useEventListener, useIntervalFn, useNow } from '@vueuse/core';
+import { useEventListener, useIntervalFn } from '@vueuse/core';
 import RemoteViewAddresses from 'components/media/RemoteViewAddresses.vue';
 import ActionPopup from 'components/ui/ActionPopup.vue';
 import LiquidSpinner from 'components/ui/LiquidSpinner.vue';
 import NoticeBanner from 'components/ui/NoticeBanner.vue';
 import { storeToRefs } from 'pinia';
+import { useCorrectNow } from 'src/composables/useCorrectNow';
 import { AUTO_START_WINDOW_HOURS } from 'src/constants/date';
 import {
   getMeetingStartToday,
@@ -429,7 +430,7 @@ const openSettings = () => {
 // Before a meeting: once per profile and day, from when the Zoom steps start
 // (AUTO_START_WINDOW_HOURS before the start) until the meeting starts, unless
 // a paired device has already connected that day, or media is playing.
-const now = useNow({ scheduler: (tick) => useIntervalFn(tick, 30_000) });
+const now = useCorrectNow(30_000);
 const todayKey = computed(() => formatDate(now.value, 'YYYY/MM/DD'));
 const dayKey = computed(() => `${currentCongregation.value}|${todayKey.value}`);
 const askedDays = ref(new Set<string>());

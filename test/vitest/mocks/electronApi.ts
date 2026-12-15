@@ -96,6 +96,7 @@ export const electronApi: ElectronApi = {
   getAppDataPath: async () => fakePath('app'),
   getBetaUpdatesPath: async () => fakePath('app/beta-updates', false),
   getBundledFfmpegPath: async () => null,
+  getClockState: async () => ({ correctionMs: 0, tooFarOff: false }),
   getGraphicsStatus: async () => ({
     applied: 'full',
     featureStatus: {},
@@ -170,6 +171,7 @@ export const electronApi: ElectronApi = {
     throw new Error('Function not implemented.');
   },
   normalize,
+  onClockStateChanged: () => () => undefined,
   onDevMenuCommand: function () {
     return () => undefined;
   },
@@ -304,6 +306,7 @@ export const electronApi: ElectronApi = {
   setAutoStartAtLogin: function (value) {
     throw new Error('Function not implemented.');
   },
+  setClockCorrection: () => undefined,
   setDevFault: function () {
     // no-op in tests
   },

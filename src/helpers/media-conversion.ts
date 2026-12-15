@@ -7,6 +7,7 @@ import { errorCatcher } from 'src/helpers/error-catcher';
 import { getThumbnailUrl, setupFFmpeg } from 'src/helpers/fs';
 import { createTemporaryNotification } from 'src/helpers/notifications';
 import { log, uuid } from 'src/shared/vanilla';
+import { correctNow } from 'src/utils/correct-time';
 import { getConvertedMediaPath, getTempPath } from 'src/utils/fs';
 import {
   findPlaybackProblem,
@@ -431,7 +432,7 @@ export const removeOrphanedConversions = (fileUrls: (string | undefined)[]) => {
 const minutesUntilMeeting = () => {
   const start = getTodaysMeetingStartDateTime();
   if (!start) return null;
-  const minutes = (start.getTime() - Date.now()) / 60_000;
+  const minutes = (start.getTime() - correctNow()) / 60_000;
   return minutes > 0 ? Math.ceil(minutes) : null;
 };
 

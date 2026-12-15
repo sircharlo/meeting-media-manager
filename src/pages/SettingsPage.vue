@@ -197,7 +197,9 @@
               <div
                 v-if="
                   groupId === 'advanced' &&
-                  (showUpdatePreferences || graphicsModeMatchesFilter)
+                  (showUpdatePreferences ||
+                    correctClockMatchesFilter ||
+                    graphicsModeMatchesFilter)
                 "
                 class="subgroup-card subgroup-card--global"
               >
@@ -274,6 +276,52 @@
                       checked-icon="mmm-check"
                       color="negative"
                       name="receiveBetaUpdates"
+                    />
+                  </q-item-section>
+                </q-item>
+                <q-item
+                  v-if="correctClockMatchesFilter"
+                  id="correctClock"
+                  class="rounded-borders"
+                  :style="$q.screen.lt.sm ? 'flex-direction: column' : ''"
+                  tag="label"
+                >
+                  <q-item-section>
+                    <q-item-label>
+                      {{ t('correctClock') }}
+                      <SharedSettingBadge setting-id="correctClock" />
+                    </q-item-label>
+                    <q-item-label
+                      caption
+                      :class="{ 'q-pb-sm': $q.screen.lt.sm }"
+                    >
+                      {{ t('correctClock-explain') }}
+                    </q-item-label>
+                    <q-item-label
+                      v-if="clockWarning"
+                      caption
+                      :class="
+                        clockWarning.type === 'warning'
+                          ? 'text-negative'
+                          : 'text-primary'
+                      "
+                    >
+                      {{ clockWarning.message }}
+                    </q-item-label>
+                  </q-item-section>
+                  <q-item-section
+                    side
+                    :style="
+                      ($q.screen.lt.sm ? 'padding-left: 0' : '') +
+                      ';align-items: end'
+                    "
+                  >
+                    <q-toggle
+                      v-model="correctClock"
+                      checked-icon="mmm-check"
+                      :color="correctClock ? 'primary' : 'negative'"
+                      keep-color
+                      name="correctClock"
                     />
                   </q-item-section>
                 </q-item>
@@ -458,6 +506,7 @@ import SharedSettingBadge from 'components/settings/SharedSettingBadge.vue';
 import { storeToRefs } from 'pinia';
 import { type QForm, type QInput, useMeta, useQuasar } from 'quasar';
 import DialogCongregationLookup from 'src/components/dialog/DialogCongregationLookup.vue';
+import { useClockWarning } from 'src/composables/useClockCorrection';
 import {
   GRAPHICS_MODE_EXPLAIN_KEYS,
   GRAPHICS_MODE_LABEL_KEYS,
@@ -491,6 +540,7 @@ import {
   getBlockingSettingReasons,
   getBlockingSettings,
 } from 'src/utils/settings';
+import { useAppSettingsStore } from 'stores/app-settings';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useJwStore } from 'stores/jw';
 import { useObsStateStore } from 'stores/obs-state';
@@ -723,6 +773,17 @@ const graphicsModeMatchesFilter = computed(() =>
   ]),
 );
 
+// Nor is correctClock, for the same reason.
+const { correctClock } = storeToRefs(useAppSettingsStore());
+const clockWarning = useClockWarning();
+const correctClockMatchesFilter = computed(() =>
+  textsMatchFilter([
+    t('correctClock'),
+    t('correctClock-explain'),
+    ...globalPreferencesTexts(),
+  ]),
+);
+
 // The update toggles aren't in settingsDefinitions either. A store build has
 // none: its store updates it.
 const showUpdatePreferences = computed(
@@ -771,6 +832,7 @@ const hasAnyVisibleSettings = computed(
     // one use site) - quickActionsMatchesFilter.value is unconditionally
     // true with no filter, which would be wrong to OR in outside of search.
     (filterActive.value && quickActionsMatchesFilter.value) ||
+    (filterActive.value && correctClockMatchesFilter.value) ||
     (filterActive.value && graphicsModeMatchesFilter.value) ||
     (filterActive.value && showUpdatePreferences.value) ||
     Object.values(filteredSettingsByGroup.value).some(
@@ -784,7 +846,9 @@ const hasVisibleSettings = (groupId: SettingsGroupKey): boolean => {
   }
   if (
     groupId === 'advanced' &&
-    (graphicsModeMatchesFilter.value || showUpdatePreferences.value)
+    (correctClockMatchesFilter.value ||
+      graphicsModeMatchesFilter.value ||
+      showUpdatePreferences.value)
   ) {
     return true;
   }

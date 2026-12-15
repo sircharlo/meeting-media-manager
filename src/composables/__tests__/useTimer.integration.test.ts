@@ -3,6 +3,7 @@ import type { DateInfo } from 'src/types';
 import { createPinia, setActivePinia } from 'pinia';
 import { defaultSettings } from 'src/constants/settings';
 import { defaultPartCounts } from 'src/helpers/meeting-parts';
+import { clockState } from 'src/utils/correct-time';
 import { formatDate } from 'src/utils/date';
 import { useCongregationSettingsStore } from 'stores/congregation-settings';
 import { useCurrentStateStore } from 'stores/current-state';
@@ -248,6 +249,46 @@ describe('useTimer timings', () => {
     vi.setSystemTime(new Date(2026, 9, 13, 19, 7, 0));
     timer.selectPart('introduction');
     expect(timer.aheadBehindMinutes.value).toBe(2);
+  });
+});
+
+describe("useTimer when the computer's clock is off", () => {
+  const FOUR_MINUTES = 4 * 60_000;
+
+  afterEach(() => {
+    clockState.value = { correctionMs: 0, tooFarOff: false };
+  });
+
+  it('keeps the correct times, and judges ahead/behind by them', () => {
+    // The introduction starts on time, at 19:05: the clock shows 19:01.
+    vi.setSystemTime(new Date(2026, 9, 13, 19, 1, 0));
+    clockState.value = { correctionMs: FOUR_MINUTES, tooFarOff: false };
+    const timer = useTimer();
+    timer.selectPart('introduction');
+    expect(timer.aheadBehindMinutes.value).toBe(0);
+
+    vi.advanceTimersByTime(60_000);
+    timer.stopTimer();
+    expect(day(MIDWEEK)?.timerPartTimings?.introduction).toEqual({
+      endTime: new Date(2026, 9, 13, 19, 6, 0).getTime(),
+      startTime: new Date(2026, 9, 13, 19, 5, 0).getTime(),
+    });
+  });
+
+  it('goes on timing a part as M³ learns that the clock is off', () => {
+    const timer = useTimer();
+    timer.selectPart('introduction');
+    vi.advanceTimersByTime(30_000);
+    clockState.value = { correctionMs: FOUR_MINUTES, tooFarOff: false };
+    vi.advanceTimersByTime(30_000);
+    expect(timer.elapsedSeconds.value).toBe(60);
+
+    timer.togglePause();
+    clockState.value = { correctionMs: -FOUR_MINUTES, tooFarOff: false };
+    vi.advanceTimersByTime(10_000);
+    timer.togglePause();
+    vi.advanceTimersByTime(5000);
+    expect(timer.elapsedSeconds.value).toBe(65);
   });
 });
 

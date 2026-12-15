@@ -13,6 +13,7 @@ import {
   isPresentationScreen,
 } from 'src/helpers/zoom-layout';
 import { log } from 'src/shared/vanilla';
+import { correctDate } from 'src/utils/correct-time';
 import { useCurrentStateStore } from 'stores/current-state';
 import {
   useZoomDisplaySetupStore,
@@ -76,7 +77,7 @@ const todaysMeetingKey = (now: Date) => {
  * is turned off or was asked already. Null otherwise.
  */
 export const getDueZoomDisplaySetup = (
-  now = new Date(),
+  now = correctDate(),
 ): DueZoomDisplaySetup | null => {
   const currentState = useCurrentStateStore();
   const settings = currentState.currentSettings;
@@ -95,7 +96,7 @@ export const getDueZoomDisplaySetup = (
 };
 
 /** Whether today's meeting has started (or there's none to wait for). */
-export const hasMeetingStarted = (now = new Date()) => {
+export const hasMeetingStarted = (now = correctDate()) => {
   const start = getStartToday(now);
   return !start || now.getTime() >= start;
 };
@@ -284,7 +285,7 @@ export type ZoomSecondWindowCheck = 'media-hidden' | 'share-stopped';
  */
 export const keepZoomSecondWindowOnTv = async (why: ZoomSecondWindowCheck) => {
   if (!keptOnTv || puttingBack || useZoomDisplaySetupStore().meeting) return;
-  if (keptOnTv !== todaysMeetingKey(new Date())) return;
+  if (keptOnTv !== todaysMeetingKey(correctDate())) return;
   if (!canPlaceZoomForDisplaySetup()) return;
   puttingBack = true;
   try {

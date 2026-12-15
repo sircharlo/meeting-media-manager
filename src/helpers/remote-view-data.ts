@@ -7,6 +7,7 @@ import type {
 } from 'src/types';
 import type { MediaPlayingState } from 'stores/current-state';
 
+import { clockState } from 'src/utils/correct-time';
 import { isAudio, isImage, isVideo } from 'src/utils/media';
 
 // What the remote view's page gets (see src-electron/main/remote-view.ts),
@@ -314,6 +315,7 @@ export const toRemoteViewData = (
       };
   return {
     ...timerPart,
+    clockCorrectionMs: clockState.value.correctionMs || undefined,
     countdownMinutes: settings?.remoteViewShowCountdown
       ? settings.remoteViewCountdownMinutes || 0
       : 0,

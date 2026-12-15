@@ -95,6 +95,7 @@ import {
   getVisibleChecklistItemIds,
   predictLastSongEndDateTime,
 } from 'src/helpers/meeting-quick-actions';
+import { correctNow } from 'src/utils/correct-time';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useDemoModeStore } from 'stores/demo-mode';
 import { useMeetingQuickActionsStore } from 'stores/meeting-quick-actions';
@@ -128,9 +129,9 @@ const {
 } = storeToRefs(quickActions);
 const { dismissBefore, undismissAfter, undismissBefore } = quickActions;
 
-const now = ref(Date.now());
+const now = ref(correctNow());
 const updateNow = () => {
-  now.value = demoMode.enabled ? demoMode.now : Date.now();
+  now.value = demoMode.enabled ? demoMode.now : correctNow();
 };
 const afterPanel = ref<HTMLElement | null>(null);
 const hasScrolledToAfterPanel = ref(false);

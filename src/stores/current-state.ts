@@ -27,6 +27,7 @@ import { getRendererPlatform } from 'src/helpers/fs';
 import { getHiddenMediaNames } from 'src/helpers/hidden-media';
 import { dismissAllTemporaryNotifications } from 'src/helpers/notifications';
 import { log } from 'src/shared/vanilla';
+import { correctDate } from 'src/utils/correct-time';
 import { datesAreSame, formatDate } from 'src/utils/date';
 import { downloadsByFilename } from 'src/utils/download-progress';
 import {
@@ -610,7 +611,7 @@ export const useCurrentStateStore = defineStore('current-state', {
       try {
         const selectedDateObj = this.selectedDateObject;
         if (!selectedDateObj?.date) return false;
-        return datesAreSame(selectedDateObj.date, new Date());
+        return datesAreSame(selectedDateObj.date, correctDate());
       } catch (error) {
         errorCatcher(error);
         return false;
@@ -762,7 +763,7 @@ export const useCurrentStateStore = defineStore('current-state', {
       pinyinActive: false,
       remoteViewDevices: [],
       remoteViewUrls: [],
-      selectedDate: formatDate(new Date(), 'YYYY/MM/DD'),
+      selectedDate: formatDate(correctDate(), 'YYYY/MM/DD'),
       settingsPinFailedAttempts: {},
       settingsUnlocked: false,
       timerWindowVisible: false,

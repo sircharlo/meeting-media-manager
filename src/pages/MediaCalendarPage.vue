@@ -303,6 +303,7 @@ import { stopZoomSharingAfterMedia } from 'src/helpers/zoom';
 import { isExpectedNetworkPathAccessError } from 'src/shared/filesystem-errors';
 import { log, uuid } from 'src/shared/vanilla';
 import { convertImageIfNeeded, convertPdfToImages } from 'src/utils/converters';
+import { correctDate } from 'src/utils/correct-time';
 import {
   dateFromString,
   formatDate,
@@ -3474,7 +3475,7 @@ onMounted(() => {
 
   // If no date with media is found, go to today's date
   if (!selectedDate.value) {
-    selectedDate.value = formatDate(new Date(), 'YYYY/MM/DD');
+    selectedDate.value = formatDate(correctDate(), 'YYYY/MM/DD');
   }
 
   // Restore pinyin state from persisted media (handles migration from non-persisted state)
@@ -3595,7 +3596,7 @@ watch(
       errorCatcher(error, { contexts: { fn: { name: 'checkMemorialDate' } } });
     });
     if (!selectedDate.value) {
-      selectedDate.value = formatDate(new Date(), 'YYYY/MM/DD');
+      selectedDate.value = formatDate(correctDate(), 'YYYY/MM/DD');
     }
     checkSpecialDates();
     requestQuickStartTour();

@@ -7,6 +7,7 @@ import {
   getTodaysMeetingStartDateTime,
 } from 'src/helpers/date';
 import { errorCatcher } from 'src/helpers/error-catcher';
+import { clockState } from 'src/utils/correct-time';
 import { useCongregationSettingsStore } from 'stores/congregation-settings';
 import {
   type MediaPlayingState,
@@ -112,6 +113,25 @@ describe('predictLastSongEndDateTime', () => {
     );
 
     expect(result?.getTime()).toBe(now + 20_000);
+  });
+
+  it("gives the correct end time when the computer's clock is off", () => {
+    vi.useFakeTimers({ now: 1_000_000, toFake: ['Date'] });
+    clockState.value = { correctionMs: 240_000, tooFarOff: false };
+    try {
+      // The media window read the position 5 seconds ago, by that clock.
+      const result = predictLastSongEndDateTime(
+        createPlayingState({
+          currentPosition: 10,
+          currentPositionUpdatedAt: 995_000,
+        }),
+        createDateInfoWithSong(60),
+      );
+      expect(result?.getTime()).toBe(1_000_000 + 240_000 + 45_000);
+    } finally {
+      clockState.value = { correctionMs: 0, tooFarOff: false };
+      vi.useRealTimers();
+    }
   });
 });
 

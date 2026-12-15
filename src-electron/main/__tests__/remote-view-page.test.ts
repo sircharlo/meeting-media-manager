@@ -854,6 +854,51 @@ describe('remote view page: raised hands', () => {
 describe('remote view page: the clock', () => {
   const clock = { locale: 'en-US', running: false, timerHourFormat: '12h' };
 
+  it("shows the correct time when the computer's clock is off", async () => {
+    vi.setSystemTime(new Date(2026, 11, 15, 18, 50, 0));
+    const page = await openPage();
+    // M3 shows no AM/PM or seconds here, to compare the time alone.
+    const shown = {
+      ...clock,
+      timerClockShowAmPm: false,
+      timerClockShowSeconds: false,
+    };
+    page.stream?.send(shown);
+    await run(1000);
+    expect(page.byId('timeValue').textContent).toBe('06:50');
+
+    page.stream?.send({ ...shown, clockCorrectionMs: 4 * 60_000 });
+    await run(1000);
+    expect(page.byId('timeValue').textContent).toBe('06:54');
+  });
+
+  it('counts down to the meeting by the correct time', async () => {
+    // Tuesday's meeting is at 19:00.
+    vi.setSystemTime(new Date(2026, 11, 15, 18, 50, 0));
+    const page = await openPage();
+    const countdown = {
+      ...clock,
+      countdownMinutes: 15,
+      mwDay: '1',
+      mwStartTime: '19:00',
+    };
+    const left = () => {
+      const [minutes, seconds] = (page.byId('timeValue').textContent ?? '')
+        .split(':')
+        .map(Number);
+      return (minutes ?? 0) * 60 + (seconds ?? 0);
+    };
+    page.stream?.send(countdown);
+    await run(1000);
+    const uncorrected = left();
+    page.stream?.send({ ...countdown, clockCorrectionMs: 4 * 60_000 });
+    await run(1000);
+
+    expect(uncorrected).toBeGreaterThan(9 * 60);
+    expect(uncorrected - left()).toBeGreaterThanOrEqual(4 * 60);
+    expect(uncorrected - left()).toBeLessThanOrEqual(4 * 60 + 3);
+  });
+
   it('shows AM/PM and the seconds unless they are turned off', async () => {
     const page = await openPage();
     page.stream?.send(clock);

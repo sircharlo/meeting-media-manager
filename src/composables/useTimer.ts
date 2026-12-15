@@ -48,6 +48,7 @@ import {
   toRemoteViewData,
   toRemoteViewMedia,
 } from 'src/helpers/remote-view-data';
+import { correctDate, correctNow, toCorrectTime } from 'src/utils/correct-time';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useHandAlertStore } from 'stores/hand-alert';
 import { useJwStore } from 'stores/jw';
@@ -146,7 +147,7 @@ const getCustomEndTimeCountdownTarget = (
   const m = Number(parts[1]);
   const endTime = new Date(meetingStartTime);
   endTime.setHours(h, m, 0, 0);
-  const now = new Date();
+  const now = correctDate();
   const remaining = Math.max(0, endTime.getTime() - now.getTime()) / 1000;
   const remainingWholeSeconds = Math.floor(remaining);
   return Math.min(remainingWholeSeconds, maxDurationSeconds);
@@ -692,6 +693,10 @@ const createTimer = () => {
   /**
    * Starts timing the current part. `startedAt` is when the user asked for
    * it, which is earlier than now when M³ first asked for the part counts.
+   *
+   * The time that went by is measured with the computer's clock, so it never
+   * jumps when M³ learns that clock is off. The times kept for the part are
+   * times of day, compared with the meeting's schedule: the correct ones.
    */
   const startTimer = (startedAt = Date.now()) => {
     if (!isMeetingDay(selectedDate.value)) {
@@ -715,7 +720,7 @@ const createTimer = () => {
 
     // Log the start time for the current part
     runningDayState = dayState.value;
-    setPartTiming(currentPart.value, { startTime: startedAt });
+    setPartTiming(currentPart.value, { startTime: toCorrectTime(startedAt) });
 
     resumeInterval();
     updateTimerWindow();
@@ -826,7 +831,7 @@ const createTimer = () => {
     // Log the end time for the current part
     setPartTiming(
       currentPart.value,
-      { endTime: Date.now() },
+      { endTime: correctNow() },
       runningDayState ?? dayState.value,
     );
     runningDayState = null;

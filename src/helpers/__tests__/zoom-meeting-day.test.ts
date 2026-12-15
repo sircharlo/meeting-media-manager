@@ -159,6 +159,23 @@ describe('The warning that no Zoom meeting is open', () => {
     expect(zoomState.meetingMissing).toBe(false);
   });
 
+  it("shows 10 minutes before the meeting when the computer's clock is slow", async () => {
+    startAt(30 * MINUTE);
+    zoom.world.meetingOpen = false;
+
+    // It shows 19:00, but it's 19:04.
+    const { zoomState } = await startM3();
+    const { clockState } = await import('src/utils/correct-time');
+    clockState.value = { correctionMs: 4 * MINUTE, tooFarOff: false };
+    await vi.advanceTimersByTimeAsync(15 * MINUTE);
+    expect(zoomState.meetingMissing).toBe(false);
+    await vi.advanceTimersByTimeAsync(MINUTE);
+    expect(zoomState.meetingMissing).toBe(true);
+
+    await vi.advanceTimersByTimeAsync(10 * MINUTE);
+    expect(zoomState.meetingMissing).toBe(false);
+  });
+
   it('shows once, when closed', async () => {
     startAt(30 * MINUTE);
     zoom.world.meetingOpen = false;
@@ -392,6 +409,35 @@ describe('Zoom meeting day', () => {
     expect(zoom.automateZoomMeetingSettings).toHaveBeenCalledOnce();
     expect(errors.errorCatcher).not.toHaveBeenCalled();
   });
+
+  it.each([
+    ['known from the start', 0],
+    ['learned while waiting for the next step', 10 * MINUTE],
+  ])(
+    "applies the meeting settings on time with the computer's clock 4 minutes slow, %s",
+    async (_, learnedAfter) => {
+      startAt(30 * MINUTE + 3 * SECOND);
+      const { scheduleNextZoomStep, scheduleZoomAutomations } = await setup();
+      const { clockState } = await import('src/utils/correct-time');
+      const learn = () => {
+        clockState.value = { correctionMs: 4 * MINUTE, tooFarOff: false };
+        scheduleNextZoomStep();
+      };
+      if (!learnedAfter) learn();
+      scheduleZoomAutomations();
+      await vi.advanceTimersByTimeAsync(10 * MINUTE);
+      if (learnedAfter) learn();
+
+      // It's 19:28:59, then 19:29:01: the meeting starts at 19:30.
+      await vi.advanceTimersByTimeAsync(15 * MINUTE + 2 * SECOND);
+      expect(actions()).toEqual(['before-meeting settings']);
+      await vi.advanceTimersByTimeAsync(2 * SECOND);
+      expect(actions()).toEqual([
+        'before-meeting settings',
+        'meeting settings',
+      ]);
+    },
+  );
 
   it('waits until an hour and a quarter before the meeting', async () => {
     startAt(3 * 60 * MINUTE);
