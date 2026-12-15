@@ -1473,6 +1473,8 @@
   "zoom-meeting-lost": "Конференция Zoom закрылась, пока M³ демонстрировал медиа",
   "zoom-meeting-lost-caption": "Если она не должна была завершиться, войдите в конференцию в Zoom заново, чтобы участники Zoom снова слышали зал.",
   "zoom-meeting-manager-meeting-id-missing": "Укажите в настройках идентификатор конференции Zoom, чтобы запускать ее отсюда.",
+  "zoom-meeting-missing-message": "The meeting starts soon, but no Zoom meeting is open on this computer. Until one is, M³ can't get Zoom ready or share media in it.",
+  "zoom-meeting-missing-title": "The Zoom meeting isn't open yet",
   "zoom-meeting-settings": "Настройки для встречи",
   "zoom-meeting-window-found": "Окно конференции Zoom обнаружено",
   "zoom-meeting-window-not-found": "Окно конференции Zoom не обнаружено",

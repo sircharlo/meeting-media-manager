@@ -1473,6 +1473,8 @@
   "zoom-meeting-lost": "A reunião do Zoom fechou enquanto o M³ compartilhava mídia",
   "zoom-meeting-lost-caption": "Se não era para ela terminar, entre de novo na reunião no Zoom para que os participantes do Zoom voltem a ouvir o salão.",
   "zoom-meeting-manager-meeting-id-missing": "Defina um ID de reunião do Zoom nas configurações para iniciar a reunião daqui.",
+  "zoom-meeting-missing-message": "The meeting starts soon, but no Zoom meeting is open on this computer. Until one is, M³ can't get Zoom ready or share media in it.",
+  "zoom-meeting-missing-title": "The Zoom meeting isn't open yet",
   "zoom-meeting-settings": "Configurações da reunião",
   "zoom-meeting-window-found": "Janela de reunião do Zoom detectada",
   "zoom-meeting-window-not-found": "Nenhuma janela de reunião do Zoom detectada",

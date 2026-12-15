@@ -1473,6 +1473,8 @@
   "zoom-meeting-lost": "’Ua ’opanihia te putuputura’a Zoom i te taime a ’ōpere ai M³ i te media",
   "zoom-meeting-lost-caption": "Mai te mea ’aita te reira i ti’a ia hope, ’a tomo fa’ahou i roto i te putuputura’a nā roto iā Zoom ia fa’aroo fa’ahou te feia i ni’a iā Zoom i te fare.",
   "zoom-meeting-manager-meeting-id-missing": "A tuu i te numera putuputuraa Zoom i ni‘a i te mau tauturu nō te haamata i te putuputuraa mai i ǒ nei.",
+  "zoom-meeting-missing-message": "The meeting starts soon, but no Zoom meeting is open on this computer. Until one is, M³ can't get Zoom ready or share media in it.",
+  "zoom-meeting-missing-title": "The Zoom meeting isn't open yet",
   "zoom-meeting-settings": "Te mau faahopearaa nō te putuputuraa",
   "zoom-meeting-window-found": "Ua itehia mai te tahua putuputuraa Zoom",
   "zoom-meeting-window-not-found": "Aita i itehia mai te tahua putuputuraa Zoom",
