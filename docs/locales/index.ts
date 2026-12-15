@@ -25,6 +25,9 @@ import ru from './ru.json' with { type: 'json' };
 // 99.7% translated as of 2026-12-15
 import uk from './uk.json' with { type: 'json' };
 
+// 99.6% translated as of 2026-12-15
+import ja from './ja.json' with { type: 'json' };
+
 // 99.5% translated as of 2026-12-15
 import hu from './hu.json' with { type: 'json' };
 
@@ -58,6 +61,9 @@ import nl from './nl.json' with { type: 'json' };
 // 99.0% translated as of 2026-12-15
 import es from './es.json' with { type: 'json' };
 
+// 99.0% translated as of 2026-12-15
+import ro from './ro.json' with { type: 'json' };
+
 // 98.7% translated as of 2026-12-15
 import de from './de.json' with { type: 'json' };
 
@@ -86,10 +92,12 @@ const messages: Partial<Record<LanguageValue, Partial<typeof en>>> = {
   hu,
   ilo,
   it,
+  ja,
   ko,
   nl,
   pt,
   ptPt,
+  ro,
   ru,
   sl,
   sw,
