@@ -9,19 +9,19 @@ hero:
   actions:
     - theme: brand
       text: Pakua
-      link: /download
+      link: /sw/download
     - theme: brand
       text: Kuhusu
-      link: /about
+      link: /sw/about
     - theme: brand
       text: Mwongozo wa Mtumiaji
-      link: /user-guide
+      link: /sw/user-guide
     - theme: brand
       text: Mwongozo wa Mipangilio
-      link: /settings-guide
+      link: /sw/settings-guide
     - theme: brand
       text: Maswali Yanayoulizwa Mara kwa Mara
-      link: /faq
+      link: /sw/faq
 features:
   - icon: 🚀
     title: Usimamizi wa Media Kiotomatiki
