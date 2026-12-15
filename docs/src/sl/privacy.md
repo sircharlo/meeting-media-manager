@@ -1,6 +1,6 @@
 # Pravilnik o zasebnosti {#privacy-policy}
 
-Datum začetka veljavnosti: 24. november 2026
+Datum začetka veljavnosti: 15. december 2026
 
 Meeting Media Manager (M³) je brezplačna odprtokodna aplikacija, ki so jo izdelali prostovoljci. Ta pravilnik pojasnjuje, katere podatke M³ obdeluje in kam gredo. Velja za vse različice M³: namestitvene programe in prenosno različico s tega spletnega mesta ter različici v trgovinah Microsoft Store in Snap Store.
 
@@ -60,6 +60,7 @@ Za svoje delovanje se M³ povezuje s spodaj navedenimi strežniki. Kot pri vsake
 - **GitHub**, kjer je M³ objavljen, za preverjanje in prenos posodobitev M³ ter za prikaz novosti v njem. Različici iz trgovin Microsoft Store in Snap Store namesto tega posodobitve prejemata iz svoje trgovine.
 - **jsDelivr**, za prenos pisav, ki jih potrebujejo nekateri jeziki, in komponente, ki jo M³ uporablja za branje datotek PDF.
 - **Apple, Cloudflare, icanhazip.com in ipify.org**, za preverjanje, ali je tvoj računalnik povezan z internetom.
+- **Cloudflare ali Apple, če Cloudflare ni dosegljiv**, za pridobitev točnega časa, če ura tvojega računalnika ni točna. To lahko izklopiš v nastavitvah M³.
 - **Sentry**, za pošiljanje zgoraj opisanih diagnostičnih podatkov.
 
 Če jih uporabljaš, M³ deluje tudi z naslednjimi, na tvojem računalniku ali v tvojem lokalnem omrežju:
