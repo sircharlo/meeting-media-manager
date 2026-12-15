@@ -1473,6 +1473,8 @@
   "zoom-meeting-lost": "De Zoom-vergadering is gesloten terwijl M³ media deelde",
   "zoom-meeting-lost-caption": "Als dat niet de bedoeling was, neem dan in Zoom opnieuw deel aan de vergadering, zodat Zoom-deelnemers de zaal weer kunnen horen.",
   "zoom-meeting-manager-meeting-id-missing": "Stel in de instellingen een Zoom-vergadering-ID in om de vergadering hiervandaan te starten.",
+  "zoom-meeting-missing-message": "The meeting starts soon, but no Zoom meeting is open on this computer. Until one is, M³ can't get Zoom ready or share media in it.",
+  "zoom-meeting-missing-title": "The Zoom meeting isn't open yet",
   "zoom-meeting-settings": "Vergaderinstellingen",
   "zoom-meeting-window-found": "Venster van de Zoom-vergadering gevonden",
   "zoom-meeting-window-not-found": "Geen venster van een Zoom-vergadering gevonden",
