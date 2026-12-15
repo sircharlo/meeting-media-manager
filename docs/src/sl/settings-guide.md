@@ -488,7 +488,7 @@ Nastavi, ali se okno časovnika odpre samodejno, ali časovniki za udeležence p
 
 ### Ura {#timer-clock}
 
-<!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds` -->
+<!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds`, `timerClockSmallSeconds` -->
 
 Izberi, kako naj ura prikazuje čas v oknu časovnika in v oddaljenem prikazu:
 
@@ -496,6 +496,8 @@ Izberi, kako naj ura prikazuje čas v oknu časovnika in v oddaljenem prikazu:
 - **Na uri prikaži sekunde**: prikaže sekunde trenutnega časa oziroma sekundni kazalec na analogni uri. Časovnik točk in odštevanja vedno prikazujejo sekunde.
 
 Obe možnosti sta privzeto vklopljeni.
+
+Kadar so sekunde prikazane, jih možnost **Prikaži manjše sekunde** pomanjša, naredi bolj blede in dvigne ob minutah, da ure in minute izstopajo. Privzeto je izklopljena in ne spremeni analogne ure.
 
 ### Hiter dostop do časovnika {#timer-quick-access}
 
@@ -539,6 +541,8 @@ Prikaži odštevalnik pred načrtovanimi shodi in po želji prikazuj, ali progra
 <!-- **Settings**: `timerBackgroundColor`, `timerTextColor`, `timerTextSize`, `timerOvertimeIndicator`, `timerOvertimeBackgroundColor`, `timerOvertimeTextColor`, `timerOvertimeAnimation`, `timerOvertimeShowAmountOnly` -->
 
 Prilagodi velikost besedila časovnika in barve ter nastavi indikatorje prekoračitve časa, kot so alternativne barve, utripanje ali prikaz samo prekoračenega časa v načinu štetja navzgor.
+
+Za čim večje števke nastavi **Velikost merilnika časa** na **Zapolni okno**. Trenutni čas, časovnik točk in odštevanje so potem tako veliki, kot dopušča okno časovnika, ne glede na njegovo velikost.
 
 ## Oddaljeni prikaz {#remote-view}
 

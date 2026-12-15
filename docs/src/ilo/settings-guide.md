@@ -488,7 +488,7 @@ I-set up no automatiko a malukatan ti window ti timer, no agbilang a pangato wen
 
 ### Relo {#timer-clock}
 
-<!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds` -->
+<!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds`, `timerClockSmallSeconds` -->
 
 Piliem no kasano nga ipakita ti relo ti oras, iti window ti timer ken iti remote view:
 
@@ -496,6 +496,8 @@ Piliem no kasano nga ipakita ti relo ti oras, iti window ti timer ken iti remote
 - **Ipakita dagiti segundo iti relo**: ipakitana dagiti segundo ti oras, wenno ti ima ti segundo iti analog a relo. Kanayon nga ipakita ti timer dagiti paset ken dagiti countdown dagiti segundoda.
 
 Agpada a naka-on dagitoy a kas default.
+
+No maipakita dagiti segundo, pagbalinen ida ti **Ipakita a babbabassit dagiti segundo** a babbabassit ken nalidlidem, naipangato iti abay dagiti minuto, tapno ad-adda a madlaw ti oras ken minuto. Naka-off daytoy a kas default, ken saanna a baliwan ti analog a relo.
 
 ### Napartak a Panangusar iti Timer {#timer-quick-access}
 
@@ -539,6 +541,8 @@ Ipakita ti countdown sakbay dagiti naiskediul a gimong, ken no kayatmo, ipakita 
 <!-- **Settings**: `timerBackgroundColor`, `timerTextColor`, `timerTextSize`, `timerOvertimeIndicator`, `timerOvertimeBackgroundColor`, `timerOvertimeTextColor`, `timerOvertimeAnimation`, `timerOvertimeShowAmountOnly` -->
 
 I-customize ti kadakkel ken kolor ti teksto ti timer, ken i-set up dagiti pagilasinan no lumbes iti oras, kas iti sabali a kolor, panagkiremkirem, ken ti panangipakita laeng no mano ti limbes iti oras iti mode nga agbilang a pangato.
+
+Para iti kadadakkelan a numero, i-set ti **Kadakkel ti timer** iti **Punnuen ti window**. Iti kasta, dumakkel ti oras, ti timer dagiti paset, ken ti countdown agingga iti kabaelan ti window ti timer, aniaman ti kadakkelna.
 
 ## Remote View {#remote-view}
 

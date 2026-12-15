@@ -488,7 +488,7 @@ Määrake, kas ajastuse aken avatakse automaatselt, kas osalejate taimerid loeva
 
 ### Kell {#timer-clock}
 
-<!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds` -->
+<!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds`, `timerClockSmallSeconds` -->
 
 Vali, kuidas kell näitab kellaaega taimeri aknas ja kaugkuval:
 
@@ -496,6 +496,8 @@ Vali, kuidas kell näitab kellaaega taimeri aknas ja kaugkuval:
 - **Näita kellal sekundeid**: näitab kellaaja sekundeid või analoogkellal sekundiosutit. Osade taimer ja loendurid näitavad sekundeid alati.
 
 Mõlemad on vaikimisi sisse lülitatud.
+
+Kui sekundid on näha, muudab **Näita sekundeid väiksemalt** need väiksemaks ja tuhmimaks ning tõstab need minutite kõrval üles, et tunnid ja minutid paistaksid paremini silma. See on vaikimisi välja lülitatud ega muuda analoogkella.
 
 ### Kiirjuurdepääs taimerile {#timer-quick-access}
 
@@ -539,6 +541,8 @@ Näita enne planeeritud koosolekuid tagasiarvestust ja vajaduse korral ka seda, 
 <!-- **Settings**: `timerBackgroundColor`, `timerTextColor`, `timerTextSize`, `timerOvertimeIndicator`, `timerOvertimeBackgroundColor`, `timerOvertimeTextColor`, `timerOvertimeAnimation`, `timerOvertimeShowAmountOnly` -->
 
 Saate kohandada taimeri teksti suurust ja värve ning seadistada üle aja näitajaid, nagu näiteks vahelduvad värvid, vilkumine ja ainult möödunud üle aja kuvamine loendamisrežiimis.
+
+Võimalikult suurte numbrite jaoks vali sätte **Taimeri suurus** väärtuseks **Täida aken**. Kellaaeg, osade taimer ja loendur on siis nii suured, kui taimeri aken võimaldab, olenemata akna suurusest.
 
 ## Kaugkuva {#remote-view}
 
