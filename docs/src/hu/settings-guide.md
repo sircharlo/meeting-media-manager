@@ -488,7 +488,7 @@ Beállíthatja, hogy az időzítőablak automatikusan megnyíljon-e, hogy a prog
 
 ### Óra {#timer-clock}
 
-<!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds` -->
+<!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds`, `timerClockSmallSeconds` -->
 
 Válassza ki, hogyan mutassa az óra az időt az időzítőablakban és a távoli nézetben:
 
@@ -496,6 +496,8 @@ Válassza ki, hogyan mutassa az óra az időt az időzítőablakban és a távol
 - **Másodpercek megjelenítése az órán**: megjeleníti az idő másodperceit, illetve az analóg órán a másodpercmutatót. A programrészek időzítője és a visszaszámlálások mindig mutatják a másodperceket.
 
 Alapértelmezés szerint mindkettő be van kapcsolva.
+
+Amikor a másodpercek láthatók, a **Kisebb másodpercek megjelenítése** beállítás kisebbé és halványabbá teszi őket, a percek mellett megemelve, hogy az óra és a perc kiemelkedjen. Alapértelmezés szerint ki van kapcsolva, és az analóg órát nem változtatja meg.
 
 ### Gyors hozzáférés az időzítőhöz {#timer-quick-access}
 
@@ -539,6 +541,8 @@ Visszaszámlálás megjelenítése a tervezett összejövetelek előtt, és igé
 <!-- **Settings**: `timerBackgroundColor`, `timerTextColor`, `timerTextSize`, `timerOvertimeIndicator`, `timerOvertimeBackgroundColor`, `timerOvertimeTextColor`, `timerOvertimeAnimation`, `timerOvertimeShowAmountOnly` -->
 
 Testreszabhatja az időzítő szövegméretét és színeit, valamint beállíthatja az időtúllépés jelzéseit, például az eltérő színeket, a villogást, illetve azt, hogy felfelé számláló módban csak a túllépés mértéke jelenjen meg.
+
+A lehető legnagyobb számjegyekhez **Az időzítő mérete** beállításnál válassza ezt: **Ablak kitöltése**. Az idő, a programrészek időzítője és a visszaszámlálás ekkor olyan nagy lesz, amekkorát az időzítőablak megenged, bármekkora is az ablak.
 
 ## Távoli nézet {#remote-view}
 
