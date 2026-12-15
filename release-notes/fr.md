@@ -4,6 +4,12 @@
 
 Pour la liste complète des changements entre les versions, consultez notre fichier CHANGELOG.md sur GitHub.
 
+## VERSION À VENIR
+
+### ✨ Nouvelles fonctionnalités
+
+- ✨ **Heure exacte** : si l'horloge de l'ordinateur retarde ou avance de 30 secondes à 15 minutes, M³ se fie désormais à l'heure exacte, qu'il vérifie lui-même en ligne, et vous en informe. Le compte à rebours avant la réunion, le minuteur de réunion, la musique de fond, les automatisations Zoom et l'affichage à distance la suivent tous. L'horloge de l'ordinateur n'est pas modifiée. Si le décalage est plus important, c'est que la date, l'heure ou le fuseau horaire est mal réglé : M³ vous en informe alors et se fie à l'horloge de l'ordinateur, comme avant. Pour toujours utiliser l'horloge de l'ordinateur, désactivez **Corriger l'heure quand l'horloge de cet ordinateur est déréglée** dans les **Préférences globales**.
+
 ## v26.12.1
 
 ### ✨ Nouvelles fonctionnalités
