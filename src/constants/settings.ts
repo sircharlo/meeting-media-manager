@@ -10,6 +10,9 @@ import { CUSTOM_MEDIA_SECTIONS_ID } from 'src/constants/media';
 // Enum Types
 export const RESOLUTIONS = ['240p', '360p', '480p', '720p', '1080p'] as const;
 
+/** The timer size that is as big as the timer window allows. */
+export const FILL_WINDOW_SIZE = 'fill';
+
 /* eslint-disable perfectionist/sort-objects */
 export const settingsGroups: SettingsGroups = {
   app: {
@@ -471,6 +474,12 @@ export const settingsDefinitions: SettingsItems = {
   },
   timerClockShowSeconds: {
     depends: 'enableTimerDisplay',
+    group: 'meetingTimer',
+    subgroup: 'timerDisplay',
+    type: 'toggle',
+  },
+  timerClockSmallSeconds: {
+    depends: ['enableTimerDisplay', 'timerClockShowSeconds'],
     group: 'meetingTimer',
     subgroup: 'timerDisplay',
     type: 'toggle',
@@ -1474,6 +1483,7 @@ export const defaultSettings: SettingsValues = {
   timerBackgroundColor: '#000000',
   timerClockShowAmPm: true,
   timerClockShowSeconds: true,
+  timerClockSmallSeconds: false,
   timerCountdownDisplay: 'digital',
   timerCountdownWarningIndicator: false,
   timerDockedPanel: false,

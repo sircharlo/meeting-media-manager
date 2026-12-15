@@ -615,3 +615,30 @@ describe("useTimer in the circuit overseer's week", () => {
     expect(useTimer().partDurations.value.wt).toBe(60);
   });
 });
+
+describe('useTimer timer window', () => {
+  it('tells the timer window and the remote view how to show the clock', () => {
+    const remoteViewUpdate = vi.spyOn(
+      globalThis.electronApi,
+      'remoteViewUpdate',
+    );
+    const postMessage = vi.spyOn(BroadcastChannel.prototype, 'postMessage');
+    Object.assign(useCongregationSettingsStore().congregations['cong'] ?? {}, {
+      remoteViewEnable: true,
+      timerClockSmallSeconds: true,
+      timerTextSize: 'fill',
+    });
+
+    useTimer().updateTimerWindow();
+
+    expect(postMessage).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        timerClockSmallSeconds: true,
+        timerTextSize: 'fill',
+      }),
+    );
+    expect(remoteViewUpdate).toHaveBeenLastCalledWith(
+      expect.objectContaining({ timerClockSmallSeconds: true }),
+    );
+  });
+});

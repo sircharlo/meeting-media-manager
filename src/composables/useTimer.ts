@@ -952,6 +952,7 @@ const createTimer = () => {
       timerBackgroundColor: currentSettings.value?.timerBackgroundColor,
       timerClockShowAmPm: currentSettings.value?.timerClockShowAmPm,
       timerClockShowSeconds: currentSettings.value?.timerClockShowSeconds,
+      timerClockSmallSeconds: currentSettings.value?.timerClockSmallSeconds,
       timerCountdownDisplay: currentSettings.value?.timerCountdownDisplay,
       timerCountdownTargetSeconds: countdownTarget.value,
       timerCountdownWarningIndicator:

@@ -12,12 +12,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import DialogTimerPopup from '../DialogTimerPopup.vue';
 
-const { handleTimerWindowVisibilityMock, resetAllPartTimingsMock } = vi.hoisted(
-  () => ({
-    handleTimerWindowVisibilityMock: vi.fn(),
-    resetAllPartTimingsMock: vi.fn(),
-  }),
-);
+const {
+  handleTimerWindowVisibilityMock,
+  resetAllPartTimingsMock,
+  updateTimerWindowMock,
+} = vi.hoisted(() => ({
+  handleTimerWindowVisibilityMock: vi.fn(),
+  resetAllPartTimingsMock: vi.fn(),
+  updateTimerWindowMock: vi.fn(),
+}));
 
 // The popup only lays out what useTimer holds; the timer itself is tested in
 // src/composables/__tests__.
@@ -44,7 +47,7 @@ vi.mock('src/composables/useTimer', async () => {
     timerMode: ref('countdown'),
     timerRunning: ref(false),
     updateCustomTimerPart: vi.fn(),
-    updateTimerWindow: vi.fn(),
+    updateTimerWindow: updateTimerWindowMock,
     wtCustomEndTime: ref(''),
     wtEndTimeRules: [],
   };
@@ -202,6 +205,22 @@ describe('DialogTimerPopup', () => {
     expect(body.firstElementChild?.textContent).toContain('Meeting part');
     expect(body.lastElementChild?.textContent).toContain('Advanced');
     expect(body.lastElementChild?.textContent).toContain('Add a custom part');
+  });
+
+  it.each([
+    ['its size', { timerTextSize: 'fill' }],
+    ['smaller seconds', { timerClockSmallSeconds: true }],
+  ])('updates the timer window right away for %s', async (_, change) => {
+    await mountPopup();
+    updateTimerWindowMock.mockClear();
+
+    Object.assign(
+      useCongregationSettingsStore().congregations[CONGREGATION_ID] ?? {},
+      change,
+    );
+    await flushPromises();
+
+    expect(updateTimerWindowMock).toHaveBeenCalledOnce();
   });
 
   it('asks before resetting all timings', async () => {

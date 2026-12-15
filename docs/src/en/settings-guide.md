@@ -488,7 +488,7 @@ Configure whether the timer window opens automatically, whether participant time
 
 ### Clock {#timer-clock}
 
-<!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds` -->
+<!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds`, `timerClockSmallSeconds` -->
 
 Choose how the clock shows the time of day, in the timer window and on the remote view:
 
@@ -496,6 +496,8 @@ Choose how the clock shows the time of day, in the timer window and on the remot
 - **Show seconds on the clock**: shows the seconds of the time of day, or the second hand on the analog clock. The part timer and the countdowns always show their seconds.
 
 Both are on by default.
+
+While the seconds are shown, **Show smaller seconds** makes them smaller and dimmer, raised beside the minutes, so the hours and minutes stand out. It's off by default, and it doesn't change the analog clock.
 
 ### Quick Access to the Timer {#timer-quick-access}
 
@@ -539,6 +541,8 @@ Show a countdown before scheduled meetings and optionally display whether the me
 <!-- **Settings**: `timerBackgroundColor`, `timerTextColor`, `timerTextSize`, `timerOvertimeIndicator`, `timerOvertimeBackgroundColor`, `timerOvertimeTextColor`, `timerOvertimeAnimation`, `timerOvertimeShowAmountOnly` -->
 
 Customize the timer text size and colors, and configure overtime indicators such as alternate colors, blinking, and showing only the elapsed overtime amount in count-up mode.
+
+For the biggest digits, set **Timer size** to **Fill the window**. The time of day, the part timer and the countdown then get as big as the timer window allows, whatever its size.
 
 ## Remote View {#remote-view}
 

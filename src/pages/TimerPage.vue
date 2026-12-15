@@ -13,6 +13,10 @@
           'timer-display--combined': isCombinedDisplay,
           'timer-display--labelled': !!displayLabel,
         }"
+        :style="{
+          '--digits-size': digitalFontSize,
+          '--label-size': labelFontSize,
+        }"
       >
         <!-- What the number means: the pre-meeting countdown must never be
              read as the time of day ("4:59" five minutes before a 5 PM
@@ -119,16 +123,31 @@
             </div>
           </div>
 
-          <div
-            v-if="showDigitalDisplay"
-            class="digital-display"
-            :style="digitalTextStyles"
-          >
-            {{ digitalDisplayTime }}
+          <div v-if="showDigitalDisplay" class="digital-display">
+            {{ digitalTime.start
+            }}<span v-if="digitalTime.seconds" class="small-seconds">{{
+              digitalTime.seconds
+            }}</span
+            >{{ digitalTime.end }}
           </div>
         </div>
       </div>
     </transition>
+
+    <!-- The same text at a known size, never seen: how wide it is tells how
+         big it can get to fill the window. -->
+    <div
+      v-if="fillsWindow && showDigitalDisplay"
+      ref="measuredText"
+      aria-hidden="true"
+      class="digital-display measured-text"
+    >
+      {{ digitalTime.start
+      }}<span v-if="digitalTime.seconds" class="small-seconds">{{
+        digitalTime.seconds
+      }}</span
+      >{{ digitalTime.end }}
+    </div>
 
     <!-- Hand alert: someone on Zoom raised their hand (or the operator
          switched it on), shown big enough to catch the chairman's eye.
@@ -175,11 +194,27 @@
 <script setup lang="ts">
 import type { TimerData } from 'src/types';
 
-import { useBroadcastChannel, useIntervalFn } from '@vueuse/core';
+import {
+  useBroadcastChannel,
+  useElementSize,
+  useIntervalFn,
+} from '@vueuse/core';
 import { formatAheadBehind } from 'src/composables/useTimerAheadBehindText';
-import { formatClockTime } from 'src/utils/clock';
+import { FILL_WINDOW_SIZE } from 'src/constants/settings';
+import {
+  type ClockParts,
+  formatClockTime,
+  splitClockTime,
+} from 'src/utils/clock';
 import { correctDate } from 'src/utils/correct-time';
-import { computed, type CSSProperties, onMounted, ref, watch } from 'vue';
+import {
+  computed,
+  type CSSProperties,
+  onMounted,
+  ref,
+  useTemplateRef,
+  watch,
+} from 'vue';
 import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
@@ -187,7 +222,12 @@ const { t } = useI18n();
 const displayTime = ref<string>('');
 const paused = ref<boolean>(false);
 const currentDate = ref(correctDate());
-const currentTime = ref<string>('');
+const wholeText = (text: string): ClockParts => ({
+  end: '',
+  seconds: '',
+  start: text,
+});
+const currentTime = ref(wholeText(''));
 const meetingCountdownRemainingSeconds = ref<null | number>(null);
 const meetingCountdownTargetSeconds = ref<null | number>(null);
 const clockTicks = Array.from({ length: 12 }, (_, index) => index);
@@ -268,9 +308,11 @@ const showDigitalDisplay = computed(
     currentDisplayFormat.value === 'analog-digital',
 );
 
-const digitalDisplayTime = computed(() => {
-  return currentMode.value === 'clock' ? currentTime.value : displayTime.value;
-});
+const digitalTime = computed(() =>
+  currentMode.value === 'clock'
+    ? currentTime.value
+    : wholeText(displayTime.value),
+);
 
 const displayLabel = computed(() => {
   if (currentMode.value === 'countdown') return t('meeting-starts-in');
@@ -314,32 +356,52 @@ const containerStyles = computed(() => {
 });
 
 const timerTextSize = computed(() => timerData.value?.timerTextSize || '10vw'); // NOSONAR: '' means not set
+const fillsWindow = computed(() => timerTextSize.value === FILL_WINDOW_SIZE);
 
-const fittedDigitalFontSize = computed(() => {
-  const characterCount = Math.max(digitalDisplayTime.value.length, 1);
-  const characterWidthRatio = 0.62;
+// Filling the window is about the digits: what they mean stays as big as with
+// the largest of the other sizes.
+const labelFontSize = computed(
+  () =>
+    `clamp(1rem, calc(${fillsWindow.value ? '20vw' : timerTextSize.value} / 4), 8vh)`,
+);
+
+/** The font size of the measured text (see .measured-text), in px. */
+const MEASURED_FONT_SIZE = 100;
+const { width: measuredWidth } = useElementSize(
+  useTemplateRef<HTMLElement>('measuredText'),
+);
+
+/** How wide the digital display's text is, for a font size of 1. */
+const textWidthRatio = computed(() => {
+  if (fillsWindow.value && measuredWidth.value) {
+    return measuredWidth.value / MEASURED_FONT_SIZE;
+  }
+  // About that much for each character, with room to spare: the other sizes
+  // only have to fit. Also until the text has been measured.
+  const { end, seconds, start } = digitalTime.value;
+  const characterCount = start.length + seconds.length / 2 + end.length;
+  return Math.max(characterCount, 1) * 0.62;
+});
+
+const digitalFontSize = computed(() => {
   // Beside the dial, the digits get the width it leaves them.
   const availableWidth = isCombinedDisplay.value
     ? '(94vw - var(--dial-size) - var(--main-gap))'
     : '94vw';
-  const maxFontSize = `calc(${availableWidth} / ${characterCount * characterWidthRatio})`;
+  const maxFontSize = `calc(${availableWidth} / ${textWidthRatio.value})`;
 
-  return `min(${timerTextSize.value}, ${maxFontSize})`;
+  if (fillsWindow.value) {
+    const availableHeight = displayLabel.value
+      ? `calc(100vh - 1.5 * var(--label-size) - var(--label-gap))`
+      : '100vh';
+    return `min(${maxFontSize}, ${availableHeight})`;
+  }
+  const fontSize = `min(${timerTextSize.value}, ${maxFontSize})`;
+  return isCombinedDisplay.value ? `min(${fontSize}, 40vh)` : fontSize;
 });
-
-const digitalTextStyles = computed(() => ({
-  fontSize: isCombinedDisplay.value
-    ? `min(${fittedDigitalFontSize.value}, 40vh)`
-    : fittedDigitalFontSize.value,
-  fontVariantNumeric: 'tabular-nums',
-  fontWeight: 'bold',
-  lineHeight: 1,
-  whiteSpace: 'nowrap',
-}));
 
 const labelStyles = computed<CSSProperties>(() => ({
   color: textColor.value,
-  fontSize: `clamp(1rem, calc(${timerTextSize.value} / 4), 8vh)`,
   opacity: 0.85,
 }));
 
@@ -525,12 +587,17 @@ const showClockSeconds = computed(
 );
 
 // Format the time of day in the main window's language (24h by default)
-const formatTime = (date: Date) =>
-  formatClockTime(date, timerData.value?.locale, {
-    hour12: timerData.value?.timerHourFormat === '12h',
-    showAmPm: timerData.value?.timerClockShowAmPm !== false,
+const formatTime = (date: Date): ClockParts => {
+  const data = timerData.value;
+  const format = {
+    hour12: data?.timerHourFormat === '12h',
+    showAmPm: data?.timerClockShowAmPm !== false,
     showSeconds: showClockSeconds.value,
-  });
+  };
+  return data?.timerClockSmallSeconds
+    ? splitClockTime(date, data.locale, format)
+    : wholeText(formatClockTime(date, data?.locale, format));
+};
 
 // Update current time every second
 const updateTime = () => {
@@ -544,7 +611,7 @@ const updateTime = () => {
     meetingCountdownRemainingSeconds.value = countdown.remainingSeconds;
     meetingCountdownTargetSeconds.value = countdown.targetSeconds;
   } else {
-    displayTime.value = currentTime.value;
+    displayTime.value = '';
     meetingCountdownRemainingSeconds.value = null;
     meetingCountdownTargetSeconds.value = null;
   }
@@ -748,11 +815,12 @@ watch(isClockArcDisplay, (showing) => {
 }
 
 .timer-display {
+  --label-gap: clamp(8px, 2vh, 24px);
   --main-gap: clamp(24px, 5vw, 80px);
   align-items: center;
   display: flex;
   flex-direction: column;
-  gap: clamp(8px, 2vh, 24px);
+  gap: var(--label-gap);
   justify-content: center;
 }
 
@@ -775,9 +843,12 @@ watch(isClockArcDisplay, (showing) => {
 .timer-display__label {
   align-items: center;
   display: flex;
+  font-size: var(--label-size);
   font-weight: 600;
   gap: 0.4em;
   letter-spacing: 0.04em;
+  /* Known by what fills the rest of the window (see digitalFontSize). */
+  line-height: 1.5;
   max-width: 94vw;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -790,8 +861,33 @@ watch(isClockArcDisplay, (showing) => {
 }
 
 .digital-display {
+  font-size: var(--digits-size);
+  font-variant-numeric: tabular-nums;
+  font-weight: bold;
+  line-height: 1;
   max-width: 96vw;
   text-align: center;
+  white-space: nowrap;
+}
+
+/* Half as big, so raised by half the height of a digit (0.71em) for their
+   tops to line up with those of the hours and minutes. */
+.small-seconds {
+  font-size: 0.5em;
+  font-weight: 400;
+  margin-inline-start: 0.15em;
+  opacity: 0.7;
+  vertical-align: 0.71em;
+}
+
+.measured-text {
+  font-size: 100px;
+  left: 0;
+  max-width: none;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  visibility: hidden;
 }
 
 .analog-clock {

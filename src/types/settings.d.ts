@@ -401,6 +401,7 @@ export interface SettingsValues {
   timerBackgroundColor: string;
   timerClockShowAmPm: boolean;
   timerClockShowSeconds: boolean;
+  timerClockSmallSeconds: boolean;
   timerCountdownDisplay: TimerCountdownDisplay;
   timerCountdownWarningIndicator: boolean;
   timerDockedPanel: boolean;
@@ -423,6 +424,7 @@ export interface SettingsValues {
   timerShowOnActionIsland: boolean;
   timerShowPlannedStartTimes: boolean;
   timerTextColor: string;
+  /** A CSS size, or FILL_WINDOW_SIZE. */
   timerTextSize: string;
   timerTimeOfDayDisplay: TimerTimeOfDayDisplay;
   weDay: `${number}` | null;
