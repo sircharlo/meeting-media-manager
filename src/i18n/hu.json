@@ -1473,6 +1473,8 @@
   "zoom-meeting-lost": "A Zoom-értekezlet bezárult, miközben az M³ médiát osztott meg",
   "zoom-meeting-lost-caption": "Ha nem kellett volna véget érnie, csatlakozzon újra az értekezlethez a Zoomban, hogy a Zoom-résztvevők újra hallják a termet.",
   "zoom-meeting-manager-meeting-id-missing": "Adjon meg egy Zoom-értekezletazonosítót a beállításokban, hogy innen indíthassa az értekezletet.",
+  "zoom-meeting-missing-message": "The meeting starts soon, but no Zoom meeting is open on this computer. Until one is, M³ can't get Zoom ready or share media in it.",
+  "zoom-meeting-missing-title": "The Zoom meeting isn't open yet",
   "zoom-meeting-settings": "Összejöveteli beállítások",
   "zoom-meeting-window-found": "Zoom-értekezletablak észlelve",
   "zoom-meeting-window-not-found": "Nem észlelhető Zoom-értekezletablak",
