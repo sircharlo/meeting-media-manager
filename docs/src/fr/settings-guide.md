@@ -488,7 +488,7 @@ Configurer si la fenêtre du minuteur s'ouvre automatiquement, si le minuteur de
 
 ### Horloge {#timer-clock}
 
-<!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds` -->
+<!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds`, `timerClockSmallSeconds` -->
 
 Choisissez comment l'horloge affiche l'heure, dans la fenêtre du minuteur et dans l'affichage à distance :
 
@@ -496,6 +496,8 @@ Choisissez comment l'horloge affiche l'heure, dans la fenêtre du minuteur et da
 - **Afficher les secondes sur l'horloge** : affiche les secondes de l'heure, ou la trotteuse sur l'horloge analogique. Le minuteur des parties et les comptes à rebours affichent toujours leurs secondes.
 
 Les deux options sont activées par défaut.
+
+Lorsque les secondes sont affichées, **Afficher les secondes en plus petit** les rend plus petites et plus pâles, surélevées à côté des minutes, pour faire ressortir les heures et les minutes. Cette option est désactivée par défaut et ne change pas l'horloge analogique.
 
 ### Accès rapide au minuteur {#timer-quick-access}
 
@@ -539,6 +541,8 @@ Afficher un compte à rebours avant les réunions et, si désiré, indiquer si l
 <!-- **Settings**: `timerBackgroundColor`, `timerTextColor`, `timerTextSize`, `timerOvertimeIndicator`, `timerOvertimeBackgroundColor`, `timerOvertimeTextColor`, `timerOvertimeAnimation`, `timerOvertimeShowAmountOnly` -->
 
 Personnalisez la taille et les couleurs du texte du minuteur, et configurez les indicateurs de dépassement de temps tels que les couleurs alternées, le clignotement et la possibilité de n'afficher que le dépassement de temps en mode « Compte croissant ».
+
+Pour des chiffres aussi grands que possible, réglez **Taille du minuteur** sur **Remplir la fenêtre**. L'heure, le minuteur des parties et le compte à rebours deviennent alors aussi grands que le permet la fenêtre du minuteur, quelle que soit sa taille.
 
 ## Affichage à distance {#remote-view}
 
