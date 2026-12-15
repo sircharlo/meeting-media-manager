@@ -488,7 +488,7 @@ Legen Sie fest, ob sich das Timer-Fenster automatisch öffnet, ob die Timer der 
 
 ### Uhr {#timer-clock}
 
-<!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds` -->
+<!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds`, `timerClockSmallSeconds` -->
 
 Legen Sie fest, wie die Uhr die Uhrzeit anzeigt, im Timer-Fenster und in der Fernanzeige:
 
@@ -496,6 +496,8 @@ Legen Sie fest, wie die Uhr die Uhrzeit anzeigt, im Timer-Fenster und in der Fer
 - **Sekunden auf der Uhr anzeigen**: Zeigt die Sekunden der Uhrzeit an, bei der analogen Uhr den Sekundenzeiger. Der Timer für die Programmpunkte und die Countdowns zeigen ihre Sekunden immer an.
 
 Beides ist standardmäßig aktiviert.
+
+Wenn die Sekunden angezeigt werden, macht **Sekunden kleiner anzeigen** sie kleiner und blasser und stellt sie neben den Minuten hoch, damit Stunden und Minuten hervorstechen. Das ist standardmäßig deaktiviert und ändert die analoge Uhr nicht.
 
 ### Schnellzugriff auf den Timer {#timer-quick-access}
 
@@ -539,6 +541,8 @@ Zeigen Sie vor geplanten Zusammenkünften einen Countdown an und lassen Sie opti
 <!-- **Settings**: `timerBackgroundColor`, `timerTextColor`, `timerTextSize`, `timerOvertimeIndicator`, `timerOvertimeBackgroundColor`, `timerOvertimeTextColor`, `timerOvertimeAnimation`, `timerOvertimeShowAmountOnly` -->
 
 Passen Sie Textgröße und Farben des Timers an und konfigurieren Sie Hinweise auf Überziehungen, etwa andere Farben, Blinken oder die Anzeige nur der überzogenen Zeit im Hochzählmodus.
+
+Für möglichst große Ziffern stellen Sie **Timer-Größe** auf **Fenster ausfüllen**. Die Uhrzeit, der Timer für die Programmpunkte und der Countdown werden dann so groß, wie es das Timer-Fenster zulässt, egal wie groß es ist.
 
 ## Fernanzeige {#remote-view}
 
