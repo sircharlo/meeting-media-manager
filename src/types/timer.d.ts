@@ -84,6 +84,8 @@ export interface TimerData {
   timerClockShowAmPm?: boolean;
   /** The seconds of the time of day (on unless turned off). */
   timerClockShowSeconds?: boolean;
+  /** Those seconds smaller, raised beside the minutes (off unless turned on). */
+  timerClockSmallSeconds?: boolean;
   timerCountdownDisplay?: TimerCountdownDisplay;
   timerCountdownTargetSeconds?: number;
   timerCountdownWarningIndicator?: boolean;

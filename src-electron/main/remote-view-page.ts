@@ -64,7 +64,7 @@ export const PAGE_HTML = `<!doctype html>
       </svg>
       <div class="dial__inner">
         <div id="eyebrow" class="eyebrow"></div>
-        <div id="time" class="time"><span id="timeSign" class="time__sign"></span><span id="timeValue">--:--</span></div>
+        <div id="time" class="time"><span id="timeSign" class="time__sign"></span><span id="timeValue">--:--</span><span id="timeSeconds" class="time__seconds"></span><span id="timeEnd"></span></div>
       </div>
     </div>
     <div id="caption" class="caption"></div>
@@ -128,6 +128,10 @@ body { box-sizing: border-box; padding: env(safe-area-inset-top, 0px) env(safe-a
 .time { font-size: max(1rem, min(26vw, 40vh, calc(94vw / (var(--chars, 5) * .62)))); font-variant-numeric: tabular-nums; font-weight: 700; line-height: 1; white-space: nowrap; }
 .time__sign { color: var(--ring, #ff453a); }
 .time__sign:empty { display: none; }
+/* Half as big, so raised by half the height of a digit (0.71em) for their
+   tops to line up with those of the hours and minutes. */
+.time__seconds { font-size: .5em; font-weight: 400; margin-left: .15em; opacity: .7; vertical-align: .71em; }
+.time__seconds:empty { display: none; }
 .caption { font-size: clamp(0.9rem, 3vw, 2rem); opacity: 0.7; }
 .caption:empty { display: none; }
 .blink { animation: blink 2s infinite; }
@@ -317,6 +321,7 @@ export const PAGE_JS = String.raw`(function () {
     caption: document.getElementById('caption'),
     clock: document.getElementById('clock'),
     display: document.getElementById('display'),
+    end: document.getElementById('timeEnd'),
     eyebrow: document.getElementById('eyebrow'),
     hand: document.getElementById('hand'),
     handBanner: document.getElementById('handBanner'),
@@ -329,6 +334,7 @@ export const PAGE_JS = String.raw`(function () {
     handsTitle: document.getElementById('handsTitle'),
     label: document.getElementById('label'),
     ring: document.getElementById('ringProgress'),
+    seconds: document.getElementById('timeSeconds'),
     sign: document.getElementById('timeSign'),
     status: document.getElementById('status'),
     time: document.getElementById('time'),
@@ -428,15 +434,21 @@ export const PAGE_JS = String.raw`(function () {
   }
   // The time of day as M3's timer window shows it: AM/PM and the seconds
   // each show unless turned off. AM/PM is left out by dropping that part of
-  // the language's own format, wherever the language puts it.
-  function formatTime(date) {
+  // the language's own format, wherever the language puts it. With smaller
+  // seconds, they're apart from what comes before and after them, without the
+  // ":" between them and the minutes.
+  function clockParts(date, smallSeconds) {
     var hour12 = !!(data && data.timerHourFormat === '12h');
-    var options = { hour: '2-digit', minute: '2-digit', hour12: hour12 };
+    var options = { hour: hour12 ? 'numeric' : '2-digit', minute: '2-digit', hour12: hour12 };
     if (!data || data.timerClockShowSeconds !== false) options.second = '2-digit';
     var formatter;
     try { formatter = new Intl.DateTimeFormat((data && data.locale) || [], options); } catch (e) { formatter = new Intl.DateTimeFormat([], options); }
-    if (!hour12 || data.timerClockShowAmPm !== false || !formatter.formatToParts) return formatter.format(date);
-    return formatter.formatToParts(date).filter(function (part) { return part.type !== 'dayPeriod'; }).map(function (part) { return part.value; }).join('').trim();
+    if (!formatter.formatToParts) return { start: formatter.format(date), seconds: '', end: '' };
+    var join = function (parts) { return parts.map(function (part) { return part.value; }).join(''); };
+    var parts = formatter.formatToParts(date).filter(function (part) { return part.type !== 'dayPeriod' || !data || data.timerClockShowAmPm !== false; });
+    var index = smallSeconds ? parts.map(function (part) { return part.type; }).indexOf('second') : -1;
+    if (index < 1) return { start: join(parts).trim(), seconds: '', end: '' };
+    return { start: join(parts.slice(0, index - 1)).trim(), seconds: parts[index].value, end: join(parts.slice(index + 1)).replace(/\s+$/, '') };
   }
   function parseTime(str, base) {
     var parts = String(str).split(':');
@@ -957,8 +969,9 @@ export const PAGE_JS = String.raw`(function () {
     el.display.style.setProperty('--ring', ringColor(overtime, ringRemaining, ringTotal));
 
     el.clock.hidden = !(focus && (active || hasMedia));
-    el.clock.textContent = formatTime(time);
+    el.clock.textContent = clockParts(time, false).start;
 
+    var clock = null;
     if (running) {
       var shown = data.time || '';
       var sign = '';
@@ -980,15 +993,19 @@ export const PAGE_JS = String.raw`(function () {
       el.caption.textContent = '';
       el.eyebrow.textContent = '';
     } else {
+      clock = clockParts(time, !!(data && data.timerClockSmallSeconds));
       el.label.textContent = '';
       el.sign.textContent = '';
-      el.value.textContent = formatTime(time);
+      el.value.textContent = clock.start;
       el.caption.textContent = '';
       el.eyebrow.textContent = '';
     }
+    el.seconds.textContent = clock ? clock.seconds : '';
+    el.end.textContent = clock ? clock.end : '';
     // The time's size fits its length to the width (see .time): the clock
-    // with seconds and AM/PM is twice as long as a countdown.
-    el.time.style.setProperty('--chars', String(Math.max(1, (el.sign.textContent + el.value.textContent).length)));
+    // with seconds and AM/PM is twice as long as a countdown. Smaller seconds
+    // take half the room.
+    el.time.style.setProperty('--chars', String(Math.max(1, (el.sign.textContent + el.value.textContent + el.end.textContent).length + el.seconds.textContent.length / 2)));
 
     var blink = running && (data.paused || (overtime && data.timerOvertimeAnimation));
     setClass(el.time, 'time' + (blink ? ' blink' : ''));

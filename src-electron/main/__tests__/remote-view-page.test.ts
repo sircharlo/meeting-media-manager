@@ -865,11 +865,11 @@ describe('remote view page: the clock', () => {
     };
     page.stream?.send(shown);
     await run(1000);
-    expect(page.byId('timeValue').textContent).toBe('06:50');
+    expect(page.byId('timeValue').textContent).toBe('6:50');
 
     page.stream?.send({ ...shown, clockCorrectionMs: 4 * 60_000 });
     await run(1000);
-    expect(page.byId('timeValue').textContent).toBe('06:54');
+    expect(page.byId('timeValue').textContent).toBe('6:54');
   });
 
   it('counts down to the meeting by the correct time', async () => {
@@ -904,7 +904,7 @@ describe('remote view page: the clock', () => {
     page.stream?.send(clock);
     await run(1000);
     expect(page.byId('timeValue').textContent).toMatch(
-      /^\d{2}:\d{2}:\d{2}\s[AP]M$/u,
+      /^\d{1,2}:\d{2}:\d{2}\s[AP]M$/u,
     );
   });
 
@@ -912,7 +912,7 @@ describe('remote view page: the clock', () => {
     const page = await openPage();
     page.stream?.send({ ...clock, timerClockShowAmPm: false });
     await run(1000);
-    expect(page.byId('timeValue').textContent).toMatch(/^\d{2}:\d{2}:\d{2}$/);
+    expect(page.byId('timeValue').textContent).toMatch(/^\d{1,2}:\d{2}:\d{2}$/);
 
     page.stream?.send({
       ...clock,
@@ -920,6 +920,50 @@ describe('remote view page: the clock', () => {
       timerClockShowSeconds: false,
     });
     await run(1000);
-    expect(page.byId('timeValue').textContent).toMatch(/^\d{2}:\d{2}$/);
+    expect(page.byId('timeValue').textContent).toMatch(/^\d{1,2}:\d{2}$/);
+  });
+
+  it('keeps the 0 before the hour on a 24-hour clock', async () => {
+    vi.setSystemTime(new Date(2026, 11, 15, 7, 5, 0));
+    const page = await openPage();
+    // Spanish would leave it out by itself.
+    page.stream?.send({
+      ...clock,
+      locale: 'es',
+      timerClockShowSeconds: false,
+      timerHourFormat: '24h',
+    });
+    await run(1000);
+    expect(page.byId('timeValue').textContent).toBe('07:05');
+  });
+
+  it('sets smaller seconds apart, and gives them half the room', async () => {
+    vi.setSystemTime(new Date(2026, 11, 15, 19, 5, 0));
+    const page = await openPage();
+    const characters = () =>
+      Number(page.byId('time').style.getPropertyValue('--chars'));
+    page.stream?.send(clock);
+    await run(1000);
+    expect(page.byId('timeSeconds').textContent).toBe('');
+    expect(characters()).toBe('7:05:01 PM'.length);
+
+    page.stream?.send({ ...clock, timerClockSmallSeconds: true });
+    await run(1000);
+    expect(page.byId('timeValue').textContent).toBe('7:05');
+    expect(page.byId('timeSeconds').textContent).toMatch(/^\d{2}$/);
+    expect(page.byId('timeEnd').textContent).toMatch(/^\sPM$/u);
+    expect(characters()).toBe('7:05 PM'.length + 1);
+  });
+
+  it('has no smaller seconds left over when a part starts', async () => {
+    const page = await openPage();
+    const small = { ...clock, timerClockSmallSeconds: true };
+    page.stream?.send(small);
+    await run(1000);
+    expect(page.byId('timeSeconds').textContent).not.toBe('');
+
+    page.stream?.send({ ...small, running: true, time: '04:30' });
+    await run(1000);
+    expect(page.byId('time').textContent).toBe('04:30');
   });
 });

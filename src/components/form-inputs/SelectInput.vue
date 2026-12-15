@@ -51,7 +51,7 @@ import type { JsonObject } from 'type-fest';
 import { storeToRefs } from 'pinia';
 import { useLocale } from 'src/composables/useLocale';
 import { SORTER } from 'src/constants/general';
-import { RESOLUTIONS } from 'src/constants/settings';
+import { FILL_WINDOW_SIZE, RESOLUTIONS } from 'src/constants/settings';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { localeOptions } from 'src/i18n';
 import { getObsSceneField } from 'src/utils/obs-scene';
@@ -269,6 +269,7 @@ const listOptions = computed(
           { label: t('large'), value: '10vw' },
           { label: t('extra-large'), value: '12.5vw' },
           { label: t('huge'), value: '20vw' },
+          { label: t('fill-window'), value: FILL_WINDOW_SIZE },
         ];
       } else if (props.list === 'timerModes') {
         return filteredTimerModes.value;
