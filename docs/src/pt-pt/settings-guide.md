@@ -913,6 +913,18 @@ As categorias e as tarefas da lista de verificação dos painéis de antes e de 
 
 Exportar as definições do perfil atual para um ficheiro JSON ou importar um ficheiro de definições de perfil exportado anteriormente. A importação substitui as definições do perfil atual.
 
+### Hora certa {#correct-time}
+
+<!-- **Setting**: `correctClock` -->
+
+Se o relógio deste computador estiver atrasado ou adiantado entre 30 segundos e 15 minutos, o M³ guia-se antes pela hora certa, que verifica online, e avisa-o. A contagem decrescente para a reunião, o temporizador da reunião, a música de fundo, as automatizações do Zoom e a vista remota seguem todos a hora certa. Não precisa de fazer nada, e o M³ nunca altera o relógio do computador.
+
+Se o desvio for maior, a data, a hora ou o fuso horário não está bem definido: nesse caso, o M³ avisa-o e guia-se pelo relógio do computador. Sem ligação à Internet, o M³ também se guia pelo relógio do computador.
+
+Esta definição é partilhada por todos os perfis, por isso está assinalada com **Todos os perfis**. Nas definições do M³, encontra-se no cartão **Preferências globais**.
+
+**Predefinição**: `true`
+
 ### Zona de Perigo {#danger-zone}
 
 :::warning Aviso
