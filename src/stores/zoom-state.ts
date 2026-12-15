@@ -66,6 +66,11 @@ interface Store {
    * helper couldn't tell), for the action island's Zoom button.
    */
   meeting: null | ZoomMeetingState;
+  /**
+   * The meeting starts soon and no Zoom meeting is open (see
+   * DialogZoomMeetingMissing).
+   */
+  meetingMissing: boolean;
   pause: null | ZoomAutomationPause;
   /** How many nested automation runs are going (0: none). */
   runDepth: number;
@@ -109,6 +114,9 @@ export const useZoomStateStore = defineStore('zoom-state', {
     },
     closeFailedCheck() {
       this.failedCheck = null;
+    },
+    closeMissingMeeting() {
+      this.meetingMissing = false;
     },
     /**
      * A new day: the automations the user turned off for a meeting, by
@@ -155,6 +163,10 @@ export const useZoomStateStore = defineStore('zoom-state', {
     showFailedCheck(result: ZoomFailedCheck) {
       this.failedCheck = result;
     },
+    /** Says that no Zoom meeting is open (see DialogZoomMeetingMissing). */
+    showMissingMeeting() {
+      this.meetingMissing = true;
+    },
   },
   getters: {
     /** Whether a failed check paused the current congregation's automations. */
@@ -185,6 +197,7 @@ export const useZoomStateStore = defineStore('zoom-state', {
     checkRunning: false,
     failedCheck: null,
     meeting: null,
+    meetingMissing: false,
     pause: null,
     runDepth: 0,
     runLabel: null,

@@ -561,8 +561,8 @@ const isStillToAsk = (congId: string) =>
 
 // Only on the media calendar, with no Zoom check or automation and no
 // media showing, once today's Zoom check is done (it asks its own question
-// first). What else is on screen is left to the attention store: the
-// question waits for its turn there (see tryToAsk).
+// first) or nobody answered it. What else is on screen is left to the
+// attention store: the question waits for its turn there (see tryToAsk).
 const isGoodMoment = () =>
   route.name === 'media-calendar' &&
   !zoomState.checkRunning &&

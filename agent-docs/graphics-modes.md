@@ -100,6 +100,22 @@ forces `all-software` for one launch. The forced mode is stored separately
 from the requested mode, so the user's own choice is not lost and the next
 launch after the fallback uses it again.
 
+The second GPU crash in a session relaunches M³ right away, so the safer mode
+applies before Chromium gives up on the GPU process and ends the app. It only
+does so when the next launch runs a safer mode than this one: in
+`all-software`, a relaunch would change nothing, and a GPU process that can't
+start at all would have M³ relaunch itself without end (MMM-V2-3Q9).
+
+A GPU process Windows won't start without elevation (`launch-failed` with
+`systemErrorCode` 740) isn't a graphics problem and never reaches the ladder.
+`src-electron/main/elevation-required.ts` handles it, for every kind of child
+process: Windows' **Run this program as an administrator** compatibility
+setting is on for M³'s `.exe`. With M³ open, it sets the `RunAsInvoker`
+compatibility layer, which lets the GPU, sound and other service processes
+start again. Chromium doesn't pass that variable to pages, so a launch with
+the setting on can't show anything: M³ says which setting to turn off, and
+quits.
+
 When a fallback launch starts, the renderer receives
 `hardware-acceleration-temporary-disabled`, shows the safe-mode notice, and can
 keep the forced mode, try `software-ui` (when the forced mode is

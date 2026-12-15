@@ -2790,21 +2790,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@sentry/core@npm:11.27.0":
+"@sentry/core@npm:11.27.0, @sentry/core@npm:^11.27.0":
   version: 11.27.0
   resolution: "@sentry/core@npm:11.27.0"
   dependencies:
     "@sentry/conventions": "npm:^0.38.0"
   checksum: 10c0/d6e4bfcf7be23b20d4a37ea1658bd69b16f459ad75d72ab25f38772b8dd711b40cb343384fcdd998a9a598ff76633687ed493928289b378b2c66e147578d20c6
-  languageName: node
-  linkType: hard
-
-"@sentry/core@npm:^11.26.0":
-  version: 11.26.0
-  resolution: "@sentry/core@npm:11.26.0"
-  dependencies:
-    "@sentry/conventions": "npm:^0.38.0"
-  checksum: 10c0/ae63c80907456593a9f843ce8432f470cc533a58651d54ec0940f60c6ac774a069e4bbea111198890e52c1138ec46222d5b60612110aacceccfe6c9d34aa9610
   languageName: node
   linkType: hard
 
@@ -6035,7 +6026,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-scope@npm:^8.2.0 || ^9.0.0, eslint-scope@npm:^9.1.2":
+"eslint-scope@npm:^8.2.0 || ^9.0.0":
   version: 9.1.2
   resolution: "eslint-scope@npm:9.1.2"
   dependencies:
@@ -6044,6 +6035,16 @@ __metadata:
     esrecurse: "npm:^4.3.0"
     estraverse: "npm:^5.2.0"
   checksum: 10c0/9fb8bca5a73e5741efb6cec84467027b6cb6f4203ff9b43a938e272c5cd30800bde46a5c20dfd1609f840225f0b62b7673be391b20acadf8658ca9fa4729b3dd
+  languageName: node
+  linkType: hard
+
+"eslint-scope@npm:^9.1.3":
+  version: 9.1.3
+  resolution: "eslint-scope@npm:9.1.3"
+  dependencies:
+    "@types/estree": "npm:^1.0.8"
+    estraverse: "npm:^5.2.0"
+  checksum: 10c0/37ff8b55e639e9e53a23999ba5264c491750c3897f8b1bd83d82ec06b57ecd007f83038c7fc4c65d175cea33842c2e92e5acd5d586360dfc61183b231f358825
   languageName: node
   linkType: hard
 
@@ -6061,9 +6062,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint@npm:^10.16.0":
-  version: 10.16.0
-  resolution: "eslint@npm:10.16.0"
+"eslint@npm:^10.17.0":
+  version: 10.17.0
+  resolution: "eslint@npm:10.17.0"
   dependencies:
     "@eslint-community/eslint-utils": "npm:^4.8.0"
     "@eslint-community/regexpp": "npm:^4.12.2"
@@ -6079,7 +6080,7 @@ __metadata:
     cross-spawn: "npm:^7.0.6"
     debug: "npm:^4.3.2"
     escape-string-regexp: "npm:^4.0.0"
-    eslint-scope: "npm:^9.1.2"
+    eslint-scope: "npm:^9.1.3"
     eslint-visitor-keys: "npm:^5.0.1"
     espree: "npm:^11.2.0"
     esquery: "npm:^1.7.0"
@@ -6102,7 +6103,7 @@ __metadata:
       optional: true
   bin:
     eslint: bin/eslint.js
-  checksum: 10c0/64e67dc2e943a596987f4f7ed721b0de5fdc3dcbfbeef64866c6415bf3d21d0a69a0b0d9e26b4092e295a5020f6f3ddd8e98d074e25e6528e53288e5dc48f771
+  checksum: 10c0/82e8ff51ed4b36f98a80b337bf20995fccfe66b612aedf88e381204806429ce129460e34a0c0c7049ab61b9eb00bf76ae9a649f5ecc5c7632c01014361a8b327
   languageName: node
   linkType: hard
 
@@ -8177,7 +8178,7 @@ __metadata:
     "@quasar/app-vite": "npm:^3.10.4"
     "@quasar/extras": "npm:^2.1.0"
     "@quasar/vite-plugin": "npm:^2.0.2"
-    "@sentry/core": "npm:^11.26.0"
+    "@sentry/core": "npm:^11.27.0"
     "@sentry/electron": "npm:^8.5.0"
     "@sentry/rollup-plugin": "npm:11.23.0"
     "@sentry/vite-plugin": "npm:11.23.0"
@@ -8208,7 +8209,7 @@ __metadata:
     electron: "npm:^45.7.0"
     electron-builder: "npm:26.18.0"
     electron-updater: "npm:^6.8.11"
-    eslint: "npm:^10.16.0"
+    eslint: "npm:^10.17.0"
     eslint-plugin-perfectionist: "npm:^5.14.0"
     eslint-plugin-vue: "npm:^10.13.0"
     fantasticon: "patch:fantasticon@npm%3A4.1.0#~/.yarn/patches/fantasticon-npm-4.1.0-3af043d076.patch"
@@ -8225,15 +8226,15 @@ __metadata:
     mime: "npm:^4.1.2"
     mousetrap: "npm:^1.6.5"
     msw: "npm:^3.0.10"
-    music-metadata: "npm:^13.2.2"
+    music-metadata: "npm:^13.4.0"
     obs-websocket-js: "npm:^5.0.8"
     p-queue: "npm:^10.0.0"
     pdf-parse: "npm:^2.4.5"
     pinia: "npm:^4.1.0"
     pinia-plugin-persistedstate: "npm:^4.7.1"
-    playwright: "npm:^1.65.2"
+    playwright: "npm:^1.66.0"
     png2icons: "npm:^2.0.1"
-    postcss: "npm:^8.5.34"
+    postcss: "npm:^8.5.35"
     prettier: "npm:^3.10.2"
     pretty-bytes: "npm:^7.2.0"
     quasar: "npm:^2.36.0"
@@ -8641,9 +8642,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"music-metadata@npm:^13.2.2":
-  version: 13.2.2
-  resolution: "music-metadata@npm:13.2.2"
+"music-metadata@npm:^13.4.0":
+  version: 13.4.0
+  resolution: "music-metadata@npm:13.4.0"
   dependencies:
     "@borewit/text-codec": "npm:^0.2.3"
     "@tokenizer/token": "npm:^0.3.0"
@@ -8652,7 +8653,7 @@ __metadata:
     strtok3: "npm:^10.8.0"
     token-types: "npm:^6.1.2"
     win-guid: "npm:^0.2.1"
-  checksum: 10c0/dc7b17326717c86157f670b858fa56dad99faca7832fd9dfa1abcaab52e90122dd46f02ad3f1aad9e2758b4bd767f92fac8679e168a29396a55caeb09cf1463d
+  checksum: 10c0/e743443aa367a65d6fb76bfd1202f7788721b0b7f4f45f3188d43b10b64a2519e660d1cdbc952474385aace83bbd07aae7aeba442362f862f3eead3655ee8bbd
   languageName: node
   linkType: hard
 
@@ -9475,23 +9476,23 @@ __metadata:
   languageName: node
   linkType: hard
 
-"playwright-core@npm:1.65.2":
-  version: 1.65.2
-  resolution: "playwright-core@npm:1.65.2"
+"playwright-core@npm:1.66.0":
+  version: 1.66.0
+  resolution: "playwright-core@npm:1.66.0"
   bin:
     playwright-core: cli.js
-  checksum: 10c0/046623f10fcc617d85c363e0d5279bac2dba6929fe168c9ef468ca9a19acded9bb9dcb3281750820446ca2c247d89bcb224e2e6fc522187079d177e0ecf94fef
+  checksum: 10c0/10db7b6261ce140aed0be988c7d461e7c07b3d280f3a1c8b2c08c9fc8adb95ac3b4a211c6a43be1b84f2f373c9fff6a7d43c7df90dd08ae60dc2bdef99a1af5d
   languageName: node
   linkType: hard
 
-"playwright@npm:^1.65.2":
-  version: 1.65.2
-  resolution: "playwright@npm:1.65.2"
+"playwright@npm:^1.66.0":
+  version: 1.66.0
+  resolution: "playwright@npm:1.66.0"
   dependencies:
-    playwright-core: "npm:1.65.2"
+    playwright-core: "npm:1.66.0"
   bin:
     playwright: cli.js
-  checksum: 10c0/ba310775eafdc811a7c9c86c30eb058b3b062d6748618ebcef195d84ceb74dd7e4816f7162b7b61a06467d185f8d3ee144895fc9f28e30104c671d0b996954f4
+  checksum: 10c0/5d1747bb6f1a51cd0b684ee2f9cdd78c4146e166a9e2619066c66b14fbfc76d15faa4bd744c02ca16a3a9d4e4c39c1541e1d6cc84c37116dbaf25d6c68678932
   languageName: node
   linkType: hard
 
@@ -9566,6 +9567,17 @@ __metadata:
     picocolors: "npm:^1.1.1"
     source-map-js: "npm:^1.2.4"
   checksum: 10c0/8345019777ceeda8c4a9b8c3155840b591ebb63e1b659762f9ea88f897b3d29dd1d0915fca9359704a515b6d49c3a0761ec77a13d469090979c3b405699960d0
+  languageName: node
+  linkType: hard
+
+"postcss@npm:^8.5.35":
+  version: 8.5.35
+  resolution: "postcss@npm:8.5.35"
+  dependencies:
+    nanoid: "npm:^3.3.20"
+    picocolors: "npm:^1.1.1"
+    source-map-js: "npm:^1.3.0"
+  checksum: 10c0/18ccb23e09799740b784e8ed2d17c0a925f5f200b333da39527b6d97ffeac062eff782215c4421f38cfa7b9d1bc7fbe3e9a7a4f211429e62dd6b3b245d95f70a
   languageName: node
   linkType: hard
 

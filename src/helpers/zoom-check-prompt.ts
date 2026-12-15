@@ -13,10 +13,11 @@ import { useZoomStateStore } from 'stores/zoom-state';
 const SCREEN_REQUEST = 'zoom-check-prompt';
 
 /**
- * What the user said when asked whether M³ may test Zoom, or 'unanswered'
- * when nobody did in time.
+ * What the user said when asked whether M³ may test Zoom; 'unanswered' when
+ * nobody did in time, or 'not-shown' when the question never got its turn
+ * meanwhile, another screen being up.
  */
-export type ZoomCheckPromptAnswer = 'run' | 'skip' | 'unanswered';
+export type ZoomCheckPromptAnswer = 'not-shown' | 'run' | 'skip' | 'unanswered';
 
 /**
  * How long the question waits for an answer. The dialog may not be there to
@@ -44,20 +45,25 @@ const settle = (answer: ZoomCheckPromptAnswer) => {
 
 /**
  * Asks the user whether a check may run now, and resolves to what they chose
- * (see DialogZoomCheckPrompt), or to 'unanswered' if they didn't say within
- * `timeoutMs`.
+ * (see DialogZoomCheckPrompt), or to 'unanswered' or 'not-shown' if they
+ * didn't say within `timeoutMs`.
  */
 export const askBeforeCheckingZoom = (timeoutMs = CHECK_PROMPT_TIMEOUT_MS) => {
   // A question left over from an earlier ask is not worth waiting for.
   settle('unanswered');
   return new Promise<ZoomCheckPromptAnswer>((resolve) => {
-    const timer = setTimeout(() => settle('unanswered'), timeoutMs);
+    let shown = false;
+    const timer = setTimeout(
+      () => settle(shown ? 'unanswered' : 'not-shown'),
+      timeoutMs,
+    );
     awaitingAnswer = (answer) => {
       clearTimeout(timer);
       resolve(answer);
     };
     useAttentionStore().request(SCREEN_REQUEST, {
       open: () => {
+        shown = true;
         useZoomStateStore().promptForCheck();
       },
       priority: SCREEN_PRIORITY.zoomCheckPrompt,

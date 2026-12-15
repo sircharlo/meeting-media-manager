@@ -38,6 +38,10 @@ import {
 import { JPG_EXTENSIONS } from 'src/constants/media';
 import mepslangs from 'src/constants/mepslangs';
 import {
+  isClearingCache,
+  waitForCacheClear,
+} from 'src/helpers/cache-clear-lock';
+import {
   isCoWeek,
   isMwMeetingDay,
   isReplacedByMemorial,
@@ -2245,6 +2249,8 @@ export const fetchMedia = async () => {
   // cycle instead of resolving to a real status right away.
   const checkingDateKeys = new Set<string>();
   try {
+    await waitForCacheClear();
+
     // Live demo-mode gate: also returns early while a dev has demo mode
     // enabled at runtime, so a refresh can't overwrite the seeded demo media.
     if (isDemoModeActive()) return;
@@ -2319,18 +2325,28 @@ export const fetchMedia = async () => {
     }
 
     log(`🔍 Day Analysis`, 'mediaFetching', 'info');
-    const meetingsToFetch = (
-      await Promise.all(
-        jwStore.lookupPeriod[currentStateStore.currentCongregation]?.map(
-          (day, index) =>
-            getMeetingDayRefreshCandidate(
-              day,
-              index,
-              !!currentStateStore.currentSettings?.meteredConnection,
-            ),
-        ) || [],
-      )
-    ).filter((day) => !!day);
+    const pickMeetingsToFetch = async () =>
+      (
+        await Promise.all(
+          jwStore.lookupPeriod[currentStateStore.currentCongregation]?.map(
+            (day, index) =>
+              getMeetingDayRefreshCandidate(
+                day,
+                index,
+                !!currentStateStore.currentSettings?.meteredConnection,
+              ),
+          ) || [],
+        )
+      ).filter((day) => !!day);
+
+    let meetingsToFetch = await pickMeetingsToFetch();
+    // The cache started being cleared meanwhile: pick again from what's left
+    // in it. Nothing is awaited between this check and the 'checking' status
+    // below, which the next clear waits for (see deleteCacheFiles).
+    while (isClearingCache()) {
+      await waitForCacheClear();
+      meetingsToFetch = await pickMeetingsToFetch();
+    }
 
     meetingsToFetch.forEach((day) => {
       day.status = null;

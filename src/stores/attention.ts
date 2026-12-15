@@ -6,11 +6,11 @@ import { computed, nextTick, ref, watch } from 'vue';
 /**
  * Which goes first when several things that open on their own want the
  * screen at the same time: the highest. Before a meeting, Zoom comes first:
- * its check's result, then its question, then the Zoom display question
- * (which also waits for today's check, see DialogZoomDisplaySetup); then
- * today's song check, connecting the remote view (part of the same A/V
- * setup before the meeting), the missing special dates, the quick-start
- * tour, and feature tips last. What's still on its way keeps its place meanwhile (see
+ * its check's result, then that no Zoom meeting is open, then the check's
+ * question, then the Zoom display question (which also waits for today's
+ * check, see DialogZoomDisplaySetup); then today's song check, connecting
+ * the remote view (part of the same A/V setup before the meeting), the
+ * missing special dates, the quick-start tour, and feature tips last. What's still on its way keeps its place meanwhile (see
  * keepPlace): the Zoom steps while they run, the Zoom display question until
  * it's asked.
  */
@@ -23,6 +23,7 @@ export const SCREEN_PRIORITY = {
   zoomCheckPrompt: 50,
   zoomCheckResult: 60,
   zoomDisplayQuestion: 45,
+  zoomMeetingMissing: 55,
 } as const;
 
 /** Something waiting for its turn to open (see request). */
@@ -50,8 +51,8 @@ export interface ScreenRequest {
  *
  * What opens on its own asks for its turn (request) instead of opening: the
  * feature tips, the quick-start tour, the missing-dates screen, today's song
- * check, and the Zoom questions and check result. What the user opens still
- * opens at once.
+ * check, and the Zoom questions, warning and check result. What the user
+ * opens still opens at once.
  *
  * Notifications wait for the screens that cover the whole window (see
  * holdsNotifications). Keyboard shortcuts still look at dialogs only

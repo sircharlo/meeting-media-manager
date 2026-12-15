@@ -114,7 +114,7 @@ vi.mock('src/helpers/notifications', () => ({
 
 const prompt = vi.hoisted(() => ({
   answer: vi.fn(),
-  ask: vi.fn<() => Promise<'run' | 'skip' | 'unanswered'>>(),
+  ask: vi.fn<() => Promise<'not-shown' | 'run' | 'skip' | 'unanswered'>>(),
   // Whether a question waits for its answer (see isAskingBeforeCheckingZoom).
   asking: false,
 }));
@@ -271,6 +271,31 @@ describe('Zoom startup check', () => {
     expect(await runZoomStartupCheck()).toBe('passed');
     expect(prompt.ask).toHaveBeenCalledTimes(2);
     expect(zoom.withZoomRun).toHaveBeenCalledOnce();
+  });
+
+  it('asks again at once after a question that never got its turn', async () => {
+    const { runZoomStartupCheck } = await import('../zoom-startup-check');
+
+    // Another screen was up all along: nobody was asked.
+    prompt.ask.mockResolvedValueOnce('not-shown');
+    expect(await runZoomStartupCheck()).toBe('scheduled');
+    expect(await runZoomStartupCheck()).toBe('passed');
+    expect(prompt.ask).toHaveBeenCalledTimes(2);
+  });
+
+  it('holds nothing back after an unanswered question, until it asks again', async () => {
+    vi.useFakeTimers();
+    const { isZoomCheckStillToCome, runZoomStartupCheck } =
+      await import('../zoom-startup-check');
+    meetingStartsIn(60 * MINUTE);
+    expect(isZoomCheckStillToCome()).toBe(true);
+
+    prompt.ask.mockResolvedValueOnce('unanswered');
+    expect(await runZoomStartupCheck()).toBe('scheduled');
+    expect(isZoomCheckStillToCome()).toBe(false);
+
+    vi.advanceTimersByTime(15 * MINUTE);
+    expect(isZoomCheckStillToCome()).toBe(true);
   });
 
   it.each([

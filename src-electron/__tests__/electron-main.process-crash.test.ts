@@ -51,6 +51,8 @@ const mocks = vi.hoisted(() => ({
   },
   captureElectronError: vi.fn(),
   captureException: vi.fn(),
+  clearInheritedElevationBypass: vi.fn(),
+  handleElevationRequired: vi.fn(() => false),
   handlers: new Map<string, Handler>(),
   // The hw-accel-disabled.json file.
   hwAccelFile: { value: null as unknown },
@@ -101,6 +103,10 @@ vi.mock('src-electron/main/dev-menu', () => ({ createDevMenu: vi.fn() }));
 vi.mock('src-electron/main/downloads', () => ({
   cancelAllDownloads: vi.fn(),
   resumeAllDownloads: vi.fn(),
+}));
+vi.mock('src-electron/main/elevation-required', () => ({
+  clearInheritedElevationBypass: mocks.clearInheritedElevationBypass,
+  handleElevationRequired: mocks.handleElevationRequired,
 }));
 vi.mock('src-electron/main/ffmpeg', () => ({
   cleanupFfmpegConversions: vi.fn(),
@@ -250,6 +256,7 @@ describe('electron-main process crash handling', () => {
       mocks.onceHandlers.set(event, handler);
     });
     mocks.app.getGPUFeatureStatus.mockImplementation(() => ({}));
+    mocks.handleElevationRequired.mockReturnValue(false);
     mocks.hwAccelFile.value = null;
     mocks.platform.value = 'darwin';
     mocks.startupCrashCount.value = 0;
@@ -363,6 +370,48 @@ describe('electron-main process crash handling', () => {
     await vi.waitFor(() => {
       expect(mocks.captureException).toHaveBeenCalledTimes(1);
     });
+  });
+
+  // MMM-V2-3Q9: a GPU process that couldn't start at all made M³ relaunch
+  // itself over and over, each launch running all software like the last.
+  it.each([
+    ['chosen in the settings', { disabled: true, mode: 'all-software' }],
+    [
+      'forced by the previous launch',
+      { forced: 'all-software', mode: 'full', temporary: true },
+    ],
+  ])(
+    'does not relaunch when already running all software (%s)',
+    async (_, file) => {
+      mocks.hwAccelFile.value = file;
+      await loadMain();
+
+      for (let i = 0; i < 6; i++) childProcessGone('GPU', 'launch-failed');
+
+      expect(mocks.log).toHaveBeenCalledWith(
+        'GPU crash count this session: 6',
+        'electron',
+        'log',
+      );
+      expect(mocks.app.relaunch).not.toHaveBeenCalled();
+      expect(mocks.app.exit).not.toHaveBeenCalled();
+    },
+  );
+
+  it('does not take a process Windows wanted to elevate for a graphics problem', async () => {
+    mocks.handleElevationRequired.mockReturnValue(true);
+    await loadMain();
+    expect(mocks.clearInheritedElevationBypass).toHaveBeenCalledOnce();
+
+    const details = childProcessGone('GPU', 'launch-failed');
+    childProcessGone('GPU', 'launch-failed');
+    await flush();
+
+    expect(mocks.handleElevationRequired).toHaveBeenCalledWith(details);
+    expect(mocks.writeJsonResilientSync).not.toHaveBeenCalled();
+    expect(mocks.captureException).not.toHaveBeenCalled();
+    expect(mocks.app.relaunch).not.toHaveBeenCalled();
+    expect(crashCountsLogged()).toEqual([]);
   });
 
   it.each(['killed', 'clean-exit'])(

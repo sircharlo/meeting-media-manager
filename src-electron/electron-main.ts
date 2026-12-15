@@ -32,6 +32,10 @@ import {
   cancelAllDownloads,
   resumeAllDownloads,
 } from 'src-electron/main/downloads';
+import {
+  clearInheritedElevationBypass,
+  handleElevationRequired,
+} from 'src-electron/main/elevation-required';
 import { cleanupFfmpegConversions } from 'src-electron/main/ffmpeg';
 import { cleanupHeicWorker } from 'src-electron/main/heic';
 import {
@@ -492,6 +496,7 @@ async function writeGpuDiagnosticSnapshot(
 
 if (gotTheLock) {
   configureAppDataPaths();
+  clearInheritedElevationBypass();
 
   // Check for crash loop on startup (see crash-loop.ts for why this is
   // gated on the previous session's clean-exit flag rather than just
@@ -637,7 +642,8 @@ if (gotTheLock) {
   }
 
   /**
-   * Counts a GPU crash, relaunching the app on the second one this session.
+   * Counts a GPU crash, relaunching the app on the second one this session if
+   * that takes it to a safer graphics mode.
    * @returns Whether the app is relaunching
    */
   function countGpuCrash() {
@@ -649,7 +655,15 @@ if (gotTheLock) {
     // no JS event and no chance for the user to see the disabled-hw-accel
     // flag above take effect. Relaunch proactively on a second crash in the
     // same session so the flag is picked up before Chromium can do that.
-    if (gpuCrashCount >= 2 && !hasRelaunchedForGpuCrash) {
+    //
+    // Not when this launch already runs all software: the next one would run
+    // the same way, so if the GPU process can't start at all, M³ would
+    // relaunch itself without end (MMM-V2-3Q9: 272 launches in 3 minutes).
+    if (
+      gpuCrashCount >= 2 &&
+      !hasRelaunchedForGpuCrash &&
+      appliedGraphicsMode !== 'all-software'
+    ) {
       hasRelaunchedForGpuCrash = true;
       log(
         'Repeated GPU crashes this session. Relaunching with all software graphics.',
@@ -701,6 +715,8 @@ if (gotTheLock) {
 
   // Listen for child process crashes, especially GPU
   app.on('child-process-gone', (_, details) => {
+    // Not a graphics problem, even for the GPU process.
+    if (handleElevationRequired(details)) return;
     handleProcessCrash(details.type, details);
   });
 

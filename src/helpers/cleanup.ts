@@ -6,6 +6,7 @@ import type {
   PublicationFetcher,
 } from 'src/types';
 
+import { runCacheClear } from 'src/helpers/cache-clear-lock';
 import { updateLookupPeriod } from 'src/helpers/date';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { getLastUsedDate, LAST_USED_FILENAME } from 'src/helpers/usage';
@@ -25,6 +26,7 @@ import { getPubId } from 'src/utils/jw';
 import { useCongregationSettingsStore } from 'stores/congregation-settings';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useJwStore } from 'stores/jw';
+import { watch } from 'vue';
 
 const { closeSqliteConnections, fs, join, normalize, readdir } =
   globalThis.electronApi;
@@ -844,16 +846,83 @@ const cleanupEmptyDirectories = async (
   }
 };
 
-export const deleteCacheFiles = async (
-  type: 'all' | 'smart' = 'smart',
-): Promise<{
+/**
+ * Resolves once no meeting's media is being fetched
+ * @param signal Stops waiting, and rejects with the signal's reason
+ */
+const waitForMeetingMediaFetch = (signal?: AbortSignal) =>
+  new Promise<void>((resolve, reject) => {
+    const currentState = useCurrentStateStore();
+    if (!currentState.isFetchingMeetingMedia) {
+      resolve();
+      return;
+    }
+
+    log('[Cache] Waiting for the meeting media fetch to finish', 'cleanup');
+    const stop = watch(
+      () => currentState.isFetchingMeetingMedia,
+      (isFetching) => {
+        if (isFetching) return;
+        stop();
+        resolve();
+      },
+    );
+    signal?.addEventListener(
+      'abort',
+      () => {
+        stop();
+        reject(signal.reason);
+      },
+      { once: true },
+    );
+  });
+
+interface CacheClearResult {
   bytesFreed: number;
   itemsDeleted: number;
   mode: 'all' | 'smart';
-}> => {
-  try {
-    const analysis = await analyzeCacheFiles();
+}
 
+/**
+ * Deletes cached files, once no meeting's media is being fetched: the fetch is
+ * reading them. A fetch that starts during the deletion waits for it.
+ * @param type 'smart' for the unused folders only, 'all' for every file
+ * @param signal Cancels the clear as long as it hasn't started deleting; the
+ * returned promise then rejects with the signal's reason
+ */
+export const deleteCacheFiles = async (
+  type: 'all' | 'smart' = 'smart',
+  signal?: AbortSignal,
+): Promise<CacheClearResult> => {
+  await waitForMeetingMediaFetch(signal);
+
+  // Listing the cache can take a while. A fetch that starts meanwhile can use
+  // folders the list says are unused, so the list is then made again.
+  const currentState = useCurrentStateStore();
+  let hasFetched = false;
+  const stop = watch(
+    () => currentState.isFetchingMeetingMedia,
+    () => {
+      hasFetched = true;
+    },
+    { flush: 'sync' },
+  );
+  const analysis = await analyzeCacheFiles().finally(stop);
+  signal?.throwIfAborted();
+  if (hasFetched || currentState.isFetchingMeetingMedia) {
+    return deleteCacheFiles(type, signal);
+  }
+
+  // Nothing is awaited between the check above and this, so no fetch can start
+  // in between (see fetchMedia).
+  return runCacheClear(() => deleteAnalyzedCacheFiles(type, analysis));
+};
+
+const deleteAnalyzedCacheFiles = async (
+  type: 'all' | 'smart',
+  analysis: CacheAnalysis,
+): Promise<CacheClearResult> => {
+  try {
     log('[Cache] Analyzed cache:', 'cleanup', 'log', analysis);
 
     const filepathsToDelete =
