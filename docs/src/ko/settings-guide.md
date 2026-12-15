@@ -488,7 +488,7 @@ M³는 공유 폴더 안에 예정된 집회마다 폴더를 만들고, 집회 �
 
 ### 시계 {#timer-clock}
 
-<!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds` -->
+<!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds`, `timerClockSmallSeconds` -->
 
 타이머 창과 원격 화면에서 시계가 시각을 표시하는 방식을 선택합니다.
 
@@ -496,6 +496,8 @@ M³는 공유 폴더 안에 예정된 집회마다 폴더를 만들고, 집회 �
 - **시계에 초 표시**: 시각의 초를 표시하며, 아날로그 시계에서는 초침을 표시합니다. 파트 타이머와 카운트다운에는 항상 초가 표시됩니다.
 
 두 옵션 모두 기본적으로 켜져 있습니다.
+
+초가 표시될 때 **초를 작게 표시**를 켜면 초가 더 작고 흐리게, 분 옆에 위로 올려 표시되어 시와 분이 돋보입니다. 기본적으로 꺼져 있으며, 아날로그 시계는 바뀌지 않습니다.
 
 ### 타이머 빠른 접근 {#timer-quick-access}
 
@@ -539,6 +541,8 @@ M³는 공유 폴더 안에 예정된 집회마다 폴더를 만들고, 집회 �
 <!-- **Settings**: `timerBackgroundColor`, `timerTextColor`, `timerTextSize`, `timerOvertimeIndicator`, `timerOvertimeBackgroundColor`, `timerOvertimeTextColor`, `timerOvertimeAnimation`, `timerOvertimeShowAmountOnly` -->
 
 타이머의 글자 크기와 색상을 사용자 지정하고, 다른 색상, 깜박임, 카운트업 모드에서 초과 시간만 표시하기 등 시간 초과 표시 방식을 설정합니다.
+
+숫자를 가장 크게 표시하려면 **타이머 크기**를 **창에 꽉 채우기**로 설정하세요. 그러면 시각, 파트 타이머, 카운트다운이 타이머 창의 크기에 맞춰 최대한 크게 표시됩니다.
 
 ## 원격 화면 {#remote-view}
 
