@@ -488,7 +488,7 @@ A fa’anaho i te huru o te ha’amāramarama tāime: ia ’īrava ’ōpani-’
 
 ### Uati {#timer-clock}
 
-<!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds` -->
+<!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds`, `timerClockSmallSeconds` -->
 
 ’A mā’iti e nāfea te uati e fa’a’ite ai i te hora, i roto i te ha’amāramarama nō te tai’ora’a ’e i ni’a i te Hi’ora’a mai te ātea:
 
@@ -496,6 +496,8 @@ A fa’anaho i te huru o te ha’amāramarama tāime: ia ’īrava ’ōpani-’
 - **E fa’a’ite i te mau tētoni i ni’a i te uati**: e fa’a’ite i te mau tētoni o te hora, ’aore rā te rima tētoni i ni’a i te uati rima. E fa’a’ite noa te tai’ora’a o te mau tuha’a ’e te mau tai’ora’a i raro i tō rātou mau tētoni.
 
 Ua fa’atupuhia mai nā mā’itira’a e piti mai te mātauhia.
+
+’Ia fa’a’itehia te mau tētoni, e fa’ana’ina’i ’e e fa’amōhimohi te **E fa’a’ite i te mau tētoni na’ina’i a’e** i te reira, i ni’a ri’i i pīha’i iho i te mau minuti, ’ia ’ite-maita’i-hia te hora ’e te minuti. Ua tāpohehia te reira mai te mātauhia, ’e ’aita te uati rima e taui.
 
 ### Fa’a’ohipara’a vitiviti i te fa’atere-hora {#timer-quick-access}
 
@@ -539,6 +541,8 @@ A fa’a’ite i te tāime tāta’u hou te mau putuputura’a i fa’anahohia, 
 <!-- **Settings**: `timerBackgroundColor`, `timerTextColor`, `timerTextSize`, `timerOvertimeIndicator`, `timerOvertimeBackgroundColor`, `timerOvertimeTextColor`, `timerOvertimeAnimation`, `timerOvertimeShowAmountOnly` -->
 
 A fa’anaho i te rahi e te mau fa’a’ine’ine o te tāreta tāime, e a fa’anaho i te mau fa’aara tāime hau mai te mau fa’a’ine’ine ta’a ’ē, te ’ana’anatae, e te fa’a’itera’a i te tāime hau i ravehia noa i roto i te huru tāta’u i ni’a.
+
+Nō te mau nūmera rahi roa a’e, ’a mā’iti i te **E fa’a’ī i te ha’amāramarama** i roto i te **Fā’itera’a rahi o te fa’atere-hora**. E riro ïa te hora, te tai’ora’a o te mau tuha’a ’e te tai’ora’a i raro ’ei mea rahi mai te au i te ha’amāramarama nō te tai’ora’a, noa atu tōna rahi.
 
 ## Hi’ora’a mai te ātea {#remote-view}
 
