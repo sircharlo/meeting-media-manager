@@ -100,11 +100,13 @@ interface Findings {
 
 /**
  * Why a check that needed the user's go-ahead went without it: 'declined',
- * they'd rather not have Zoom tested; 'unanswered', nobody said; 'snoozed',
- * nobody answered the last question, not long ago; 'too-late', too close to
- * the meeting to ask (see LAST_QUESTION_MS).
+ * they'd rather not have Zoom tested; 'unanswered', nobody said;
+ * 'not-shown', another screen stayed up all along, so nobody was asked;
+ * 'snoozed', nobody answered the last question, not long ago; 'too-late',
+ * too close to the meeting to ask (see LAST_QUESTION_MS).
  */
-type NoGoAhead = 'declined' | 'snoozed' | 'too-late' | 'unanswered';
+type NoGoAhead =
+  'declined' | 'not-shown' | 'snoozed' | 'too-late' | 'unanswered';
 
 type NotChecked = NoGoAhead | NothingToCheck;
 
@@ -756,13 +758,17 @@ const mayCheck = (congregationId: string, manual: boolean) => {
  * Whether today's automatic check is still to come: under way, or it may
  * run on its own (see mayCheck) and it isn't too late for it to ask before
  * the meeting. What else M³ asks about Zoom before the meeting waits for it
- * (see DialogZoomDisplaySetup): the check comes first.
+ * (see DialogZoomDisplaySetup): the check comes first. Not after a question
+ * nobody answered, until it's asked again: what comes after it would wait
+ * until a few minutes before the meeting, if nobody ever answers.
  */
 export const isZoomCheckStillToCome = () => {
   const congregationId = useCurrentStateStore().currentCongregation;
   if (!congregationId) return false;
-  if (useZoomStateStore().checkRunning) return true;
+  const zoomState = useZoomStateStore();
+  if (zoomState.checkRunning) return true;
   return (
+    Date.now() >= zoomState.checkPromptSnoozedUntil &&
     mayCheck(congregationId, false) &&
     getMeetingOpeningWindow() !== null &&
     !isTooLateToAsk()
@@ -855,6 +861,8 @@ const settleNotChecked = (
     // later (see ASK_AGAIN_AFTER_MS), rather than Zoom going untested for
     // the day.
     log('Zoom check: nobody answered, asking again later', 'zoom', 'warn');
+  } else if (reason === 'not-shown') {
+    log('Zoom check: no turn to ask yet, another screen is up', 'zoom', 'info');
   } else if (reason === 'snoozed') {
     const snoozedUntil = useZoomStateStore().checkPromptSnoozedUntil;
     log(
