@@ -4,6 +4,12 @@
 
 Voor de volledige lijst van wijzigingen tussen versies, zie ons CHANGELOG.md bestand op GitHub.
 
+## AANKOMENDE VERSIE
+
+### ✨ Nieuwe functies
+
+- ✨ **Juiste tijd**: Als de klok van de computer 30 seconden tot 15 minuten achter- of voorloopt, gaat M³ nu uit van de juiste tijd, die het zelf online controleert, en laat het je dat weten. Het aftellen tot de vergadering, de vergadertimer, de achtergrondmuziek, de Zoom-automatiseringen en de weergave op afstand volgen allemaal die tijd. De klok van de computer zelf wordt niet veranderd. Als die meer afwijkt, is de datum, tijd of tijdzone niet goed ingesteld: M³ laat je dat dan weten en gaat net als voorheen uit van de klok van de computer. Wil je altijd de klok van de computer gebruiken, schakel dan **De tijd corrigeren als de klok van deze computer niet goed staat** uit bij de **Algemene voorkeuren**.
+
 ## v26.12.1
 
 ### ✨ Nieuwe functies
