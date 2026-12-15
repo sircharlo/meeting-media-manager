@@ -488,7 +488,7 @@ Itakda kung awtomatikong magbubukas ang timer window, kung pataas o pababa ang d
 
 ### Orasan {#timer-clock}
 
-<!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds` -->
+<!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds`, `timerClockSmallSeconds` -->
 
 Piliin kung paano ipapakita ng orasan ang oras, sa timer window at sa remote view:
 
@@ -496,6 +496,8 @@ Piliin kung paano ipapakita ng orasan ang oras, sa timer window at sa remote vie
 - **Ipakita ang segundo sa orasan**: ipinapakita ang mga segundo ng oras, o ang kamay ng segundo sa analog na orasan. Laging ipinapakita ng timer ng mga bahagi at ng mga countdown ang mga segundo nila.
 
 Parehong naka-on ang mga ito bilang default.
+
+Kapag ipinapakita ang mga segundo, ginagawa ng **Ipakita nang mas maliit ang segundo** na mas maliit at mas mapusyaw ang mga ito, nakaangat sa tabi ng mga minuto, para mas kapansin-pansin ang oras at minuto. Naka-off ito bilang default, at hindi nito binabago ang analog na orasan.
 
 ### Mabilisang Access sa Timer {#timer-quick-access}
 
@@ -539,6 +541,8 @@ Magpakita ng countdown bago ang mga nakaiskedyul na pulong, at kung gusto mo, ip
 <!-- **Settings**: `timerBackgroundColor`, `timerTextColor`, `timerTextSize`, `timerOvertimeIndicator`, `timerOvertimeBackgroundColor`, `timerOvertimeTextColor`, `timerOvertimeAnimation`, `timerOvertimeShowAmountOnly` -->
 
 I-customize ang laki at mga kulay ng text ng timer, at itakda ang mga indicator ng paglampas sa oras, gaya ng ibang mga kulay, pagkislap, at pagpapakita lang kung gaano katagal na lumampas sa oras kapag pataas ang bilang.
+
+Para sa pinakamalaking mga numero, itakda ang **Laki ng timer** sa **Punuin ang window**. Magiging kasinlaki ng kaya ng timer window ang oras, ang timer ng mga bahagi, at ang countdown, anuman ang laki ng window.
 
 ## Remote View {#remote-view}
 

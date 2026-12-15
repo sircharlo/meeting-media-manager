@@ -488,7 +488,7 @@ Weka kama dirisha la kipima muda hufunguka kwa kiotomatiki, kama vipima muda vya
 
 ### Saa {#timer-clock}
 
-<!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds` -->
+<!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds`, `timerClockSmallSeconds` -->
 
 Chagua jinsi saa inavyoonyesha muda wa siku, katika dirisha la kipima muda na kwenye mwonekano wa mbali:
 
@@ -496,6 +496,8 @@ Chagua jinsi saa inavyoonyesha muda wa siku, katika dirisha la kipima muda na kw
 - **Onyesha sekunde kwenye saa**: huonyesha sekunde za muda wa siku, au mkono wa sekunde kwenye saa ya analojia. Kipima muda cha sehemu na hesabu za kushuka huonyesha sekunde zake kila mara.
 
 Zote mbili zimewashwa kwa chaguo-msingi.
+
+Sekunde zinapoonyeshwa, **Onyesha sekunde ndogo zaidi** huzifanya ziwe ndogo na hafifu zaidi, zikiwa zimeinuliwa kando ya dakika, ili saa na dakika zionekane wazi. Imezimwa kwa chaguo-msingi, na haibadilishi saa ya analojia.
 
 ### Ufikiaji wa Haraka wa Kipima Muda {#timer-quick-access}
 
@@ -539,6 +541,8 @@ Onyesha hesabu kushuka kabla ya mikutano iliyoratibiwa na, kwa hiari, onyesha ka
 <!-- **Settings**: `timerBackgroundColor`, `timerTextColor`, `timerTextSize`, `timerOvertimeIndicator`, `timerOvertimeBackgroundColor`, `timerOvertimeTextColor`, `timerOvertimeAnimation`, `timerOvertimeShowAmountOnly` -->
 
 Rekebisha ukubwa wa maandishi na rangi za kipima muda, na weka viashiria vya muda wa ziada kama vile rangi mbadala, kumeta-meta, na kuonyesha tu kiasi cha muda wa ziada uliopita katika hali ya kuhesabu kupanda.
+
+Ili tarakimu ziwe kubwa iwezekanavyo, weka **Ukubwa wa kipima muda** kuwa **Jaza dirisha**. Kisha muda wa siku, kipima muda cha sehemu na hesabu ya kushuka huwa vikubwa kadiri dirisha la kipima muda linavyoruhusu, bila kujali ukubwa wake.
 
 ## Mwonekano wa Mbali {#remote-view}
 

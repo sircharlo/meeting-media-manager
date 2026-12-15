@@ -488,7 +488,7 @@ Stel in of het timervenster automatisch opent, of timers voor sprekers standaard
 
 ### Klok {#timer-clock}
 
-<!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds` -->
+<!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds`, `timerClockSmallSeconds` -->
 
 Kies hoe de klok de tijd toont, in het timervenster en in de weergave op afstand:
 
@@ -496,6 +496,8 @@ Kies hoe de klok de tijd toont, in het timervenster en in de weergave op afstand
 - **Seconden tonen op de klok**: toont de seconden van de tijd, of de secondewijzer op de analoge klok. De timer van de onderdelen en het aftellen tonen altijd hun seconden.
 
 Beide staan standaard aan.
+
+Als de seconden worden getoond, maakt **Seconden kleiner tonen** ze kleiner en minder fel, verhoogd naast de minuten, zodat de uren en minuten opvallen. Dit staat standaard uit en verandert de analoge klok niet.
 
 ### Snelle toegang tot de timer {#timer-quick-access}
 
@@ -539,6 +541,8 @@ Toon een aftelling vóór geplande vergaderingen en laat optioneel zien of de ve
 <!-- **Settings**: `timerBackgroundColor`, `timerTextColor`, `timerTextSize`, `timerOvertimeIndicator`, `timerOvertimeBackgroundColor`, `timerOvertimeTextColor`, `timerOvertimeAnimation`, `timerOvertimeShowAmountOnly` -->
 
 Pas de tekstgrootte en kleuren van de timer aan en stel indicatoren voor overschrijding in, zoals afwijkende kleuren, knipperen en in optelmodus alleen de verstreken overschrijding tonen.
+
+Zet **Grootte van de timer** op **Venster vullen** voor zo groot mogelijke cijfers. De tijd, de timer van de onderdelen en het aftellen worden dan zo groot als het timervenster toelaat, hoe groot of klein het ook is.
 
 ## Weergave op afstand {#remote-view}
 

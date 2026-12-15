@@ -488,7 +488,7 @@ Configura si la ventana del cronómetro se abre automáticamente, si los cronóm
 
 ### Reloj {#timer-clock}
 
-<!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds` -->
+<!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds`, `timerClockSmallSeconds` -->
 
 Elige cómo muestra el reloj la hora, en la ventana del cronómetro y en la vista remota:
 
@@ -496,6 +496,8 @@ Elige cómo muestra el reloj la hora, en la ventana del cronómetro y en la vist
 - **Mostrar los segundos en el reloj**: muestra los segundos de la hora, o el segundero en el reloj analógico. El cronómetro de las partes y las cuentas regresivas siempre muestran sus segundos.
 
 Ambas opciones están activadas por defecto.
+
+Cuando se muestran los segundos, **Mostrar los segundos más pequeños** los hace más pequeños y tenues, elevados junto a los minutos, para que destaquen las horas y los minutos. Esta opción está desactivada por defecto y no cambia el reloj analógico.
 
 ### Acceso rápido al cronómetro {#timer-quick-access}
 
@@ -539,6 +541,8 @@ Muestra una cuenta regresiva antes de las reuniones programadas y, si quieres, i
 <!-- **Settings**: `timerBackgroundColor`, `timerTextColor`, `timerTextSize`, `timerOvertimeIndicator`, `timerOvertimeBackgroundColor`, `timerOvertimeTextColor`, `timerOvertimeAnimation`, `timerOvertimeShowAmountOnly` -->
 
 Personaliza el tamaño y los colores del texto del cronómetro, y configura indicadores de tiempo excedido, como colores alternativos, parpadeo y mostrar solo el tiempo excedido en modo de cuenta progresiva.
+
+Para que los dígitos sean lo más grandes posible, elige **Llenar la ventana** en **Tamaño del cronómetro**. La hora, el cronómetro de las partes y la cuenta regresiva se muestran entonces tan grandes como permita la ventana del cronómetro, sea cual sea su tamaño.
 
 ## Vista remota {#remote-view}
 

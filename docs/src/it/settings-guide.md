@@ -488,7 +488,7 @@ Configura se la finestra del timer si apre automaticamente, se i timer dei parte
 
 ### Orologio {#timer-clock}
 
-<!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds` -->
+<!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds`, `timerClockSmallSeconds` -->
 
 Scegli come l'orologio mostra l'ora, nella finestra del timer e nella vista remota:
 
@@ -496,6 +496,8 @@ Scegli come l'orologio mostra l'ora, nella finestra del timer e nella vista remo
 - **Mostra i secondi sull'orologio**: mostra i secondi dell'ora, o la lancetta dei secondi sull'orologio analogico. Il timer delle parti e i conti alla rovescia mostrano sempre i loro secondi.
 
 Entrambe le opzioni sono attive per impostazione predefinita.
+
+Quando i secondi sono visibili, **Mostra i secondi più piccoli** li rende più piccoli e tenui, rialzati accanto ai minuti, per far risaltare le ore e i minuti. È disattivata per impostazione predefinita e non cambia l'orologio analogico.
 
 ### Accesso rapido al timer {#timer-quick-access}
 
@@ -539,6 +541,8 @@ Mostra un conto alla rovescia prima delle adunanze programmate e, se vuoi, indic
 <!-- **Settings**: `timerBackgroundColor`, `timerTextColor`, `timerTextSize`, `timerOvertimeIndicator`, `timerOvertimeBackgroundColor`, `timerOvertimeTextColor`, `timerOvertimeAnimation`, `timerOvertimeShowAmountOnly` -->
 
 Personalizza la dimensione e i colori del testo del timer e configura gli indicatori di tempo superato, come colori alternati, lampeggiamento e la visualizzazione del solo tempo superato trascorso in modalità conteggio in avanti.
+
+Per avere le cifre più grandi possibile, imposta **Dimensione timer** su **Riempi la finestra**. L'ora, il timer delle parti e il conto alla rovescia diventano allora grandi quanto lo permette la finestra del timer, qualunque sia la sua dimensione.
 
 ## Vista remota {#remote-view}
 

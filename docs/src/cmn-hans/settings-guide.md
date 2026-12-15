@@ -488,7 +488,7 @@ M³ 会在共享文件夹中为每个即将举行的聚会创建一个文件夹�
 
 ### 时钟 {#timer-clock}
 
-<!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds` -->
+<!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds`, `timerClockSmallSeconds` -->
 
 选择时钟在计时器窗口和远程显示中如何显示时间：
 
@@ -496,6 +496,8 @@ M³ 会在共享文件夹中为每个即将举行的聚会创建一个文件夹�
 - **在时钟上显示秒**：显示当前时间的秒数，在模拟时钟上则显示秒针。节目计时和倒计时始终显示秒数。
 
 这两个选项默认都是开启的。
+
+显示秒数时，**缩小显示秒数**会让秒数更小、更淡，并抬高放在分钟旁边，让小时和分钟更加醒目。此选项默认关闭，也不会改变模拟时钟。
 
 ### 快速访问计时器 {#timer-quick-access}
 
@@ -539,6 +541,8 @@ M³ 会在共享文件夹中为每个即将举行的聚会创建一个文件夹�
 <!-- **Settings**: `timerBackgroundColor`, `timerTextColor`, `timerTextSize`, `timerOvertimeIndicator`, `timerOvertimeBackgroundColor`, `timerOvertimeTextColor`, `timerOvertimeAnimation`, `timerOvertimeShowAmountOnly` -->
 
 可以自定义计时器的文字大小和颜色，并设置超时提示，例如不同的背景和文字颜色、闪烁效果，以及在正计时模式下只显示超出的时间。
+
+想让数字尽可能大，请将**计时器文字大小**设为**填满窗口**。这样，无论计时器窗口是什么尺寸，当前时间、节目计时和倒计时都会在窗口允许的范围内尽可能大。
 
 ## 远程显示 {#remote-view}
 
