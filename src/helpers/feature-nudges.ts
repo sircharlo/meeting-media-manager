@@ -12,6 +12,7 @@ import { errorCatcher } from 'src/helpers/error-catcher';
 import { getRendererPlatform } from 'src/helpers/fs';
 import { MEETING_SCHEDULED_DURATION_MINUTES } from 'src/helpers/meeting-parts';
 import { createTemporaryNotification } from 'src/helpers/notifications';
+import { correctDate } from 'src/utils/correct-time';
 import { useAppSettingsStore } from 'stores/app-settings';
 import { useCongregationSettingsStore } from 'stores/congregation-settings';
 import { useCurrentStateStore } from 'stores/current-state';
@@ -27,7 +28,7 @@ const MINUTE_MS = 60 * 1000;
  * meeting until its scheduled end, when the operator is busy.
  */
 export const isOutsideMeetingTime = (
-  now = new Date(),
+  now = correctDate(),
   meetingStart: Date | null = getMeetingStartToday(now),
 ) => {
   if (!meetingStart) return true;

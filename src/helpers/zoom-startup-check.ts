@@ -46,6 +46,7 @@ import {
   type ZoomSelfTestStepId,
 } from 'src/helpers/zoom-self-test';
 import { log } from 'src/shared/vanilla';
+import { correctDate } from 'src/utils/correct-time';
 import { describeZoomMeetingIdShape } from 'src/utils/zoom';
 import { SCREEN_PRIORITY, useAttentionStore } from 'stores/attention';
 import {
@@ -294,7 +295,7 @@ const testEverything = async (signal: AbortSignal): Promise<Findings> => {
  * today.
  */
 const getMeetingWindowTimes = () => {
-  const now = new Date();
+  const now = correctDate();
   // Whichever day is selected in the media calendar.
   const start = getMeetingStartToday(now);
   if (!start) return null;

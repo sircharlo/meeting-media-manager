@@ -1,5 +1,6 @@
 import type { MediaItem, TimerData } from 'src/types';
 
+import { clockState } from 'src/utils/correct-time';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -46,6 +47,16 @@ describe('isRemoteViewOn', () => {
 });
 
 describe('toRemoteViewData', () => {
+  it("passes on how far off the computer's clock is, which the page follows", () => {
+    const settings = { remoteViewEnable: true };
+    expect(
+      toRemoteViewData(running, settings).clockCorrectionMs,
+    ).toBeUndefined();
+    clockState.value = { correctionMs: 240_000, tooFarOff: false };
+    expect(toRemoteViewData(running, settings).clockCorrectionMs).toBe(240_000);
+    clockState.value = { correctionMs: 0, tooFarOff: false };
+  });
+
   it("keeps the device's screen on unless M3's setting says not to", () => {
     expect(
       toRemoteViewData(running, { remoteViewEnable: true }).keepAwake,

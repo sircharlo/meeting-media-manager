@@ -84,6 +84,7 @@ import {
   getZoomChecklistNotice,
   type ZoomChecklistNotice,
 } from 'src/helpers/zoom-checklist';
+import { correctNow } from 'src/utils/correct-time';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useMeetingQuickActionsStore } from 'stores/meeting-quick-actions';
 import { useMusicStore } from 'stores/music';
@@ -125,7 +126,7 @@ const getZoomConfirmMessage = (notice: ZoomChecklistNotice, now: number) => {
 };
 
 const onItemClick = (itemId: string) => {
-  const now = Date.now();
+  const now = correctNow();
   const notice = getZoomChecklistNotice(itemId, props.mode, new Date(now));
   if (!notice) {
     toggleItemChecked(itemId);

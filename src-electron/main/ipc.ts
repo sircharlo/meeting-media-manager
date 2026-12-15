@@ -32,6 +32,7 @@ import {
   systemPreferences,
 } from 'electron';
 import { APP_STORE, IS_DEV, PLATFORM } from 'src-electron/constants';
+import { getClockState, setClockCorrection } from 'src-electron/main/clock';
 import { setDevFault } from 'src-electron/main/dev-faults';
 import { devEmit, updateDevMenuState } from 'src-electron/main/dev-menu';
 import {
@@ -497,6 +498,10 @@ handleIpcInvoke('allowTimerRemoteThroughFirewall', async (_e, port: unknown) =>
   allowTimerRemoteThroughFirewall(port),
 );
 
+handleIpcSend('setClockCorrection', (_e, on: unknown) => {
+  setClockCorrection(on === true);
+});
+
 handleIpcSend('remoteViewText', (_e, text: unknown) => {
   setRemoteViewText(text);
 });
@@ -589,6 +594,7 @@ function handleIpcInvoke<T = unknown>(
 handleIpcInvoke('getAppDataPath', async () => getAppDataPath());
 handleIpcInvoke('getBetaUpdatesPath', async () => getBetaUpdatesPath());
 handleIpcInvoke('getBundledFfmpegPath', () => getBundledFfmpegPath());
+handleIpcInvoke('getClockState', () => getClockState());
 handleIpcInvoke('getLowDiskSpaceStatus', async () => getLowDiskSpaceStatus());
 handleIpcInvoke('getUpdatesDisabledPath', async () => getUpdatesDisabledPath());
 handleIpcInvoke('getUpdaterState', () => getUpdaterState());

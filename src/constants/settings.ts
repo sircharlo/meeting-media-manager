@@ -1541,6 +1541,7 @@ export const defaultSettings: SettingsValues = {
  */
 export const SHARED_SETTINGS = {
   autoUpdateApp: 'advanced',
+  correctClock: 'advanced',
   graphicsMode: 'advanced',
   receiveBetaUpdates: 'advanced',
   remoteViewPair: 'remoteView',

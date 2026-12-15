@@ -375,6 +375,8 @@ export const PAGE_JS = String.raw`(function () {
   media.video.muted = true;
 
   function m3Now() { return Date.now() + clockOffset; }
+  // The time of day M3 goes by: not its computer's when that clock is off.
+  function timeOfDay() { return new Date(m3Now() + ((data && data.clockCorrectionMs) || 0)); }
   function syncClock(done) {
     if (done) clockWaiting.push(done);
     if (clockSyncing) return;
@@ -920,8 +922,9 @@ export const PAGE_JS = String.raw`(function () {
 
   function render() {
     if (el.display.hidden) return;
-    // M3's time: the clock and the countdown match the computer's.
     var now = new Date(m3Now());
+    // For the clock and the countdown, so they match M3's.
+    var time = timeOfDay();
     var mediaItem = (data && data.media) || null;
     // The media layout is for a picture or video; a song's line goes over
     // the usual one.
@@ -929,7 +932,7 @@ export const PAGE_JS = String.raw`(function () {
     // Media is always shown the focus layout's way.
     var focus = !!(data && data.focusLayout) || hasMedia;
     var running = !!(data && data.running);
-    var countdown = running ? null : meetingCountdown(now);
+    var countdown = running ? null : meetingCountdown(time);
     var active = running || countdown !== null;
     var names = (data && data.handAlertNames) || [];
     var handsOn = !!(data && data.handAlertActive);
@@ -954,7 +957,7 @@ export const PAGE_JS = String.raw`(function () {
     el.display.style.setProperty('--ring', ringColor(overtime, ringRemaining, ringTotal));
 
     el.clock.hidden = !(focus && (active || hasMedia));
-    el.clock.textContent = formatTime(now);
+    el.clock.textContent = formatTime(time);
 
     if (running) {
       var shown = data.time || '';
@@ -979,7 +982,7 @@ export const PAGE_JS = String.raw`(function () {
     } else {
       el.label.textContent = '';
       el.sign.textContent = '';
-      el.value.textContent = formatTime(now);
+      el.value.textContent = formatTime(time);
       el.caption.textContent = '';
       el.eyebrow.textContent = '';
     }

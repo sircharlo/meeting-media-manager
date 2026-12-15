@@ -26,6 +26,7 @@ import {
   notifyDiskFull,
 } from 'src/helpers/notifications';
 import { handleRaisedHands } from 'src/helpers/zoom-hand-alert';
+import { correctNow } from 'src/utils/correct-time';
 import { formatDate } from 'src/utils/date';
 import { useAppSettingsStore } from 'stores/app-settings';
 import { useCongregationSettingsStore } from 'stores/congregation-settings';
@@ -153,7 +154,7 @@ export const useDevActions = () => {
   };
 
   const startMeetingIn = (ms: number) => () => {
-    startMeetingAt(Date.now() + ms);
+    startMeetingAt(correctNow() + ms);
   };
 
   const clearMeetingOverride = () => {
@@ -171,9 +172,9 @@ export const useDevActions = () => {
 
   const endLastSong = () => {
     if (!devMeetingOverride.value && !getTodaysMeetingType()) {
-      startMeetingAt(Date.now() - 100 * MINUTE_MS);
+      startMeetingAt(correctNow() - 100 * MINUTE_MS);
     }
-    quickActions.recordLastSongEnded(Date.now());
+    quickActions.recordLastSongEnded(correctNow());
     music.offerMusicAfterLastSong();
   };
 

@@ -75,6 +75,7 @@ import type { CalendarDayStatus, SpecialWeekKind } from 'src/types';
 import { storeToRefs } from 'pinia';
 import { useLocale } from 'src/composables/useLocale';
 import { WEEKS_TO_FETCH } from 'src/constants/date';
+import { correctDate } from 'src/utils/correct-time';
 import {
   addToDate,
   dateFromString,
@@ -136,7 +137,7 @@ const focusKey = ref<string>();
 
 // The popup creates this component each time it opens, so "today" is fresh
 // for every opening without having to watch the clock.
-const today = new Date();
+const today = correctDate();
 const thisMonday = getSpecificWeekday(today, 0);
 
 const toKey = (date: Date) => formatDate(date, DATE_KEY_MASK);

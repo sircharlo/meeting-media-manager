@@ -60,6 +60,7 @@ import {
 import { localeOptions } from 'src/i18n';
 import { log } from 'src/shared/vanilla';
 import { fetchAnnouncements, fetchLatestVersion } from 'src/utils/api';
+import { correctNow } from 'src/utils/correct-time';
 import { updatesDisabled } from 'src/utils/fs';
 import { getPreviousVersion, isVersionWithinBounds } from 'src/utils/general';
 import { useCongregationSettingsStore } from 'stores/congregation-settings';
@@ -169,7 +170,7 @@ const isAroundMeetingTime = () => {
   const meetingStart = getMeetingStartToday();
   if (!meetingStart) return false;
   const minutesUntilStart =
-    (meetingStart.getTime() - Date.now()) / MS_PER_MINUTE;
+    (meetingStart.getTime() - correctNow()) / MS_PER_MINUTE;
   return (
     minutesUntilStart < MINUTES_BEFORE_MEETING_WITHOUT_INSTALL &&
     minutesUntilStart > -MINUTES_AFTER_MEETING_START_WITHOUT_INSTALL

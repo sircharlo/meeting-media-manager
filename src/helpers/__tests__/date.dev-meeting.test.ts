@@ -1,9 +1,15 @@
 import type { SettingsValues } from 'src/types';
 
 import { devMeetingOverride } from 'src/helpers/dev-state';
+import { clockState } from 'src/utils/correct-time';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { getMeetingStartToday, isMwMeetingDay, isWeMeetingDay } from '../date';
+import {
+  getMeetingStartToday,
+  isMwMeetingDay,
+  isWeMeetingDay,
+  remainingTimeBeforeMeetingStart,
+} from '../date';
 
 const { currentStateMock } = vi.hoisted(() => ({
   currentStateMock: {
@@ -37,6 +43,7 @@ describe("the Dev actions popup's meeting override", () => {
 
   afterEach(() => {
     devMeetingOverride.value = null;
+    clockState.value = { correctionMs: 0, tooFarOff: false };
     vi.useRealTimers();
   });
 
@@ -54,6 +61,21 @@ describe("the Dev actions popup's meeting override", () => {
 
     expect(isMwMeetingDay(TOMORROW)).toBe(false);
     expect(getMeetingStartToday(TOMORROW)).toBeNull();
+  });
+
+  it("counts down by the correct time when the computer's clock is off", () => {
+    devMeetingOverride.value = {
+      startsAt: NOW.getTime() + 10 * 60 * 1000,
+      type: 'mw',
+    };
+    Object.assign(currentStateMock, {
+      isSelectedDayToday: true,
+      selectedDayMeetingType: 'mw',
+    });
+    expect(remainingTimeBeforeMeetingStart()).toBe(10 * 60);
+
+    clockState.value = { correctionMs: 4 * 60 * 1000, tooFarOff: false };
+    expect(remainingTimeBeforeMeetingStart()).toBe(6 * 60);
   });
 
   it('goes back to the real schedule once cleared', () => {

@@ -9,6 +9,7 @@ import {
   getZoomPostMeetingSequenceOutcome,
 } from 'src/helpers/zoom';
 import { getPendingMeetingSettingsTime } from 'src/helpers/zoom-meeting-day';
+import { correctDate } from 'src/utils/correct-time';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useMeetingQuickActionsStore } from 'stores/meeting-quick-actions';
 import { useZoomStateStore } from 'stores/zoom-state';
@@ -82,7 +83,7 @@ const getMusicStartNotice = (
 export const getZoomChecklistNotice = (
   itemId: string,
   mode: 'after' | 'before',
-  now = new Date(),
+  now = correctDate(),
 ): null | ZoomChecklistNotice => {
   try {
     const quickActions = useMeetingQuickActionsStore();

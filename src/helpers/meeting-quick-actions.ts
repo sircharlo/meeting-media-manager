@@ -6,6 +6,7 @@ import {
 } from 'src/helpers/date';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { MEETING_SCHEDULED_DURATION_MINUTES } from 'src/helpers/meeting-parts';
+import { correctDate, correctNow, toClockTime } from 'src/utils/correct-time';
 import { getVisibleMeetingItems } from 'src/utils/media';
 import {
   type MediaPlayingState,
@@ -123,11 +124,13 @@ const addDurationsUpTo = (
  * - `Date` if we can extrapolate a plausible end time for the last song
  * - `null` if nothing has played yet today (summing from cold would produce
  *   a falsely-small number, since the media list is only a few minutes)
+ *
+ * `now` is the correct time (see correctNow), and so is the time returned.
  */
 export const predictLastSongEndDateTime = (
   playingState: MediaPlayingState,
   dateInfo: DateInfo | null | undefined,
-  now = Date.now(),
+  now = correctNow(),
 ): Date | null => {
   const visibleItems = getVisibleMeetingItems(dateInfo);
   if (!visibleItems.length) return null;
@@ -155,7 +158,11 @@ export const predictLastSongEndDateTime = (
   // Song already passed (current item is after the last song)
   if (currentIndex > lastSongIndex) return null;
 
-  const extrapolatedPosition = getExtrapolatedPosition(playingState, now);
+  // The media window says when it read the position by the computer's clock.
+  const extrapolatedPosition = getExtrapolatedPosition(
+    playingState,
+    toClockTime(now),
+  );
 
   // Every item's duration between the current position and the last song
   // (inclusive) must be known - silently treating an unset duration as 0
@@ -189,7 +196,7 @@ export const predictLastSongEndDateTime = (
  * predictLastSongEndDateTime() instead, which reflects real playback state.
  */
 export const getTodaysScheduledMeetingEndDateTime = (
-  now = new Date(),
+  now = correctDate(),
 ): Date | null => {
   try {
     const start = getTodaysMeetingStartDateTime(now);
@@ -321,7 +328,7 @@ export const updateChecklistFromZoom = (state: ZoomChecklistState) => {
     if (!settings?.enableMeetingQuickActions) return;
 
     const demoMode = useDemoModeStore();
-    const now = new Date(demoMode.enabled ? demoMode.now : Date.now());
+    const now = new Date(demoMode.enabled ? demoMode.now : correctNow());
     const mode = getTodaysChecklistMode(now);
     if (!mode) return;
 

@@ -913,6 +913,18 @@ The checklist categories and tasks for both the before-meeting and after-meeting
 
 Export the current profile's settings to a JSON file or import a previously exported profile settings file. Importing replaces the current profile's settings.
 
+### Correct Time {#correct-time}
+
+<!-- **Setting**: `correctClock` -->
+
+If this computer's clock is 30 seconds to 15 minutes slow or fast, M³ goes by the correct time instead, which it checks online, and tells you so. The countdown to the meeting, the meeting timer, the background music, the Zoom automations and the remote view all follow it. There is nothing to do, and M³ never changes the computer's own clock.
+
+If the clock is further off, its date, time or time zone isn't set right: M³ then tells you so, and goes by the computer's clock. Without an internet connection, M³ goes by the computer's clock too.
+
+This setting is shared by every profile, so it is marked **All profiles**. In M³'s settings, it is in the **Global preferences** card.
+
+**Default**: `true`
+
 ### Danger Zone {#danger-zone}
 
 ::: warning Warning

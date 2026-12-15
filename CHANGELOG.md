@@ -6,6 +6,10 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 
 ## UPCOMING VERSION
 
+### ✨ New Features
+
+- ✨ **Correct Time**: If the computer's clock is 30 seconds to 15 minutes slow or fast, M³ now goes by the correct time, which it checks online by itself, and tells you so. The countdown to the meeting, the meeting timer, the background music, the Zoom automations and the remote view all follow it. The computer's own clock isn't changed. If it's further off, its date, time or time zone isn't set right: M³ then tells you so and goes by the computer's clock, as before. To always use the computer's clock, turn off **Correct the time when this computer's clock is wrong** in the **Global preferences**.
+
 ### 🛠️ Improvements and Tweaks
 
 - 🛠️ **Settings**: Settings shared by all profiles are now marked **All profiles**, wherever they are: **Graphics acceleration**, the automatic and beta updates, the remote view's **Paired devices** and the Zoom Meeting Manager's **Window layout**. Changing one of them in a profile changes it for all of them. **Graphics acceleration** has also moved into the **Global preferences** card, and a search for "All profiles" finds them all.

@@ -16,6 +16,8 @@ import { DEFAULT_ZOOM_LAYOUT } from 'src/shared/zoom-layout';
  * it "All profiles".
  */
 interface Store {
+  /** Go by the correct time when the computer's clock is off. */
+  correctClock: boolean;
   displayCameraId: null | string;
   /**
    * How M³ uses the GPU on this computer. Machine-wide, not per profile: the
@@ -99,6 +101,7 @@ export const useAppSettingsStore = defineStore('app-settings', {
   getters: {},
   persist: true,
   state: (): Store => ({
+    correctClock: true,
     displayCameraId: null,
     graphicsMode: 'full',
     graphicsModeMigrationNotice: false,

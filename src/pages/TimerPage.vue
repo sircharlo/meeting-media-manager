@@ -178,6 +178,7 @@ import type { TimerData } from 'src/types';
 import { useBroadcastChannel, useIntervalFn } from '@vueuse/core';
 import { formatAheadBehind } from 'src/composables/useTimerAheadBehindText';
 import { formatClockTime } from 'src/utils/clock';
+import { correctDate } from 'src/utils/correct-time';
 import { computed, type CSSProperties, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
@@ -185,7 +186,7 @@ const { t } = useI18n();
 
 const displayTime = ref<string>('');
 const paused = ref<boolean>(false);
-const currentDate = ref(new Date());
+const currentDate = ref(correctDate());
 const currentTime = ref<string>('');
 const meetingCountdownRemainingSeconds = ref<null | number>(null);
 const meetingCountdownTargetSeconds = ref<null | number>(null);
@@ -533,7 +534,7 @@ const formatTime = (date: Date) =>
 
 // Update current time every second
 const updateTime = () => {
-  const now = new Date();
+  const now = correctDate();
   currentDate.value = now;
   currentTime.value = formatTime(now);
 
@@ -657,7 +658,7 @@ watch(timerData, (newData) => {
     // The clock face with the arc keeps its hands moving; the other
     // displays stop the local clock to prevent flashing.
     if (isClockArcDisplay.value) {
-      currentDate.value = new Date();
+      currentDate.value = correctDate();
       resumeClock();
     } else {
       pauseClock();

@@ -74,6 +74,7 @@ export default defineConfig((ctx) => {
     // --> boot files are part of "main.js"
     // https://v2.quasar.dev/quasar-cli-vite/boot-files
     boot: [
+      'clock',
       'demo-mode',
       'dev-menu',
       'fonts',
