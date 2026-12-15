@@ -913,6 +913,18 @@ Dagiti kategoria ken aramiden iti checklist para iti panel sakbay ken kalpasan t
 
 I-export dagiti setting ti agdama a profile iti JSON a file, wenno i-import ti file ti setting ti profile a nai-export idi. No mangi-importka, masukatan dagiti setting ti agdama a profile.
 
+### Umiso nga Oras {#correct-time}
+
+<!-- **Setting**: `correctClock` -->
+
+No naladaw wenno nasapa ti relo daytoy a kompiuter iti 30 a segundo agingga iti 15 a minuto, ti umiso nga oras a sukimatenna babaen ti Internet ti suroten ti M³, ket ibagana dayta kenka. Suroten ti countdown ti gimong, ti timer ti gimong, ti background music, dagiti automation iti Zoom, ken ti remote view ti umiso nga oras. Awan ti masapul nga aramidem, ket saan a pulos a baliwan ti M³ ti mismo a relo ti kompiuter.
+
+No dakdakkel pay ti nagdumaan ti relo, saan nga umiso ti pannaka-set ti petsa, oras, wenno time zone: ibaga dayta ti M³ kenka, ket ti relo ti kompiuter ti surotenna. No awan ti koneksion iti Internet, ti relo met laeng ti kompiuter ti suroten ti M³.
+
+Agpada iti amin a profile daytoy a setting, isu a namarkaan iti **Amin a profile**. Kadagiti setting ti M³, adda daytoy iti card a **Dagiti setting para iti intero nga app**.
+
+**Default**: `true`
+
 ### Napeggad a Paset {#danger-zone}
 
 :::warning Pakdaar
