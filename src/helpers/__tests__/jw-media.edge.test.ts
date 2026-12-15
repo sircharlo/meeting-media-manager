@@ -469,6 +469,93 @@ describe('jw-media edge cases', () => {
       );
     });
 
+    // MMM-V2-3JJ: a fetch running while the cache was cleared lost the files
+    // it was reading.
+    it('waits for a cache clear to finish before it picks the days to fetch', async () => {
+      currentStateStore.currentCongregation = 'cong-1';
+      currentStateStore.getMeetingType.mockReturnValue('we');
+      jwStore.urlVariables = {
+        base: 'jw.org',
+        mediator: 'https://b.jw-cdn.org/apis/mediator',
+      };
+      jwStore.lookupPeriod = {
+        'cong-1': [{ date: new Date(), mediaSections: [], status: null }],
+      };
+
+      const { fetchMedia } = await import('../jw-media');
+      const { runCacheClear } = await import('../cache-clear-lock');
+      let finishClear = () => {
+        /* empty */
+      };
+      const clear = runCacheClear(
+        () =>
+          new Promise<void>((resolve) => {
+            finishClear = resolve;
+          }),
+      );
+
+      const fetch = fetchMedia();
+      await new Promise<void>((resolve) => {
+        setTimeout(resolve, 20);
+      });
+      expect(updateLookupPeriodMock).not.toHaveBeenCalled();
+
+      finishClear();
+      await clear;
+      await fetch;
+      expect(updateLookupPeriodMock).toHaveBeenCalledOnce();
+      expect(Object.values(currentStateStore.meetingCheckStatus)).toEqual([
+        'error',
+      ]);
+    });
+
+    it('picks the days again when the cache was cleared while it picked them', async () => {
+      const day = {
+        date: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+        mediaSections: [] as unknown[],
+        status: 'complete' as null | string,
+      };
+      currentStateStore.currentCongregation = 'cong-1';
+      jwStore.urlVariables = {
+        base: 'jw.org',
+        mediator: 'https://b.jw-cdn.org/apis/mediator',
+      };
+      jwStore.lookupPeriod = { 'cong-1': [day] };
+
+      const { fetchMedia } = await import('../jw-media');
+      const { runCacheClear } = await import('../cache-clear-lock');
+      let finishClear = () => {
+        /* empty */
+      };
+      let clear: Promise<void> | undefined;
+      currentStateStore.getMeetingType.mockImplementation(() => {
+        clear ??= runCacheClear(
+          () =>
+            new Promise<void>((resolve) => {
+              finishClear = () => {
+                day.status = null; // as clearing the whole cache does
+                resolve();
+              };
+            }),
+        );
+        return 'we';
+      });
+
+      const fetch = fetchMedia();
+      await new Promise<void>((resolve) => {
+        setTimeout(resolve, 20);
+      });
+      expect(currentStateStore.meetingCheckStatus).toEqual({});
+
+      finishClear();
+      await clear;
+      await fetch;
+      // Fetched after all, which fails here without a database to read.
+      expect(Object.values(currentStateStore.meetingCheckStatus)).toEqual([
+        'error',
+      ]);
+    });
+
     it('does not abort days an overlapping run queued after its own days were done', async () => {
       currentStateStore.currentCongregation = 'cong-1';
       currentStateStore.currentSettings = {
