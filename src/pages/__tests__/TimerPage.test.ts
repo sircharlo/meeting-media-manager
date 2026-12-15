@@ -203,6 +203,31 @@ describe("TimerPage - when the computer's clock is off", () => {
   });
 });
 
+describe('TimerPage - countdown to the meeting', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('has a clock icon before its label, not the name of the icon', async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 11, 15, 18, 50, 0));
+    wrapper = mount(TimerPage);
+    timerData.value = runningPart({
+      mwDay: '1',
+      mwStartTime: '19:00',
+      running: false,
+      time: '',
+      timerEnableMeetingCountdown: true,
+      timerMeetingCountdownMinutes: 15,
+    });
+    await vi.advanceTimersByTimeAsync(1000);
+
+    const label = wrapper.find('.timer-display__label');
+    expect(label.text()).toBe('Meeting starts in');
+    expect(label.find('.q-icon').classes()).toContain('mmm-time');
+  });
+});
+
 describe('TimerPage - how big the digits are', () => {
   const FULL_WIDTH = /^min\(calc\(94vw \/ ([\d.]+)\), (.+)\)$/;
 

@@ -199,6 +199,7 @@ import {
   useElementSize,
   useIntervalFn,
 } from '@vueuse/core';
+import { useQuasar } from 'quasar';
 import { formatAheadBehind } from 'src/composables/useTimerAheadBehindText';
 import { FILL_WINDOW_SIZE } from 'src/constants/settings';
 import {
@@ -207,6 +208,7 @@ import {
   splitClockTime,
 } from 'src/utils/clock';
 import { correctDate } from 'src/utils/correct-time';
+import { mmmIconMapFn } from 'src/utils/icon-map';
 import {
   computed,
   type CSSProperties,
@@ -218,6 +220,9 @@ import {
 import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
+
+// Without it, an icon shows its name as text.
+useQuasar().iconMapFn = mmmIconMapFn;
 
 const displayTime = ref<string>('');
 const paused = ref<boolean>(false);
