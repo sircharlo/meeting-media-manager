@@ -497,7 +497,7 @@ Chagua jinsi saa inavyoonyesha muda wa siku, katika dirisha la kipima muda na kw
 
 Zote mbili zimewashwa kwa chaguo-msingi.
 
-Sekunde zinapoonyeshwa, **Onyesha sekunde ndogo zaidi** huzifanya ziwe ndogo na hafifu zaidi, zikiwa zimeinuliwa kando ya dakika, ili saa na dakika zionekane wazi. Imezimwa kwa chaguo-msingi, na haibadilishi saa ya analojia.
+Sekunde zinapoonyeshwa, **Onyesha sekunde ndogo** huzifanya ziwe ndogo na hafifu zaidi, zikiwa zimeinuliwa kando ya dakika, ili saa na dakika zionekane wazi. Imezimwa kwa chaguo-msingi, na haibadilishi saa ya analojia.
 
 ### Ufikiaji wa Haraka wa Kipima Muda {#timer-quick-access}
 
