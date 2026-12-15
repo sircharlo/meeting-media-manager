@@ -592,10 +592,7 @@ export const useCurrentStateStore = defineStore('current-state', {
     // island button, the popup, and the cache auto-clear guard can never
     // disagree with each other.
     hasActiveMediaWork(): boolean {
-      if (Object.values(this.meetingCheckStatus).includes('checking')) {
-        return true;
-      }
-      return this.hasActiveDownloads;
+      return this.isFetchingMeetingMedia || this.hasActiveDownloads;
     },
     /** The names of the selected day's hidden media items (see getHiddenMediaNames). */
     hiddenMediaNamesForSelectedDate(): string[] {
@@ -604,6 +601,10 @@ export const useCurrentStateStore = defineStore('current-state', {
         this.selectedDateObject?.mediaSections,
         (songNumber, name) => `${t('song')} ${songNumber}: ${name}`,
       );
+    },
+    /** Whether the media of at least one meeting is being fetched (see fetchMedia). */
+    isFetchingMeetingMedia(): boolean {
+      return Object.values(this.meetingCheckStatus).includes('checking');
     },
     isSelectedDayToday(): boolean {
       try {

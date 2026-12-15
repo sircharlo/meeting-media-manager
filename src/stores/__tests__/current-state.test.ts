@@ -125,6 +125,18 @@ describe('hasActiveDownloads / hasActiveMediaWork', () => {
 
     expect(store.hasActiveDownloads).toBe(false);
     expect(store.hasActiveMediaWork).toBe(true);
+    expect(store.isFetchingMeetingMedia).toBe(true);
+  });
+
+  it('isFetchingMeetingMedia is false during a download that is not part of a meeting check', () => {
+    const store = useCurrentStateStore();
+    store.downloadProgress = {
+      'file.mp4': { filename: 'file.mp4', loaded: 1, total: 10 },
+    };
+    store.meetingCheckStatus = { '20261215': 'complete', '20261219': 'error' };
+
+    expect(store.hasActiveMediaWork).toBe(true);
+    expect(store.isFetchingMeetingMedia).toBe(false);
   });
 });
 

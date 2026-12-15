@@ -18,6 +18,18 @@
     @cancel="handleCancel"
     @confirm="handleDeleteCacheFiles(cacheClearType)"
   >
+    <q-card-section
+      v-if="waitingForFetch"
+      aria-live="polite"
+      class="q-pt-none text-grey"
+    >
+      {{
+        t('checking-meeting-dates', {
+          current: meetingChecks.ongoing,
+          total: meetingChecks.total,
+        })
+      }}
+    </q-card-section>
     <q-card-section class="q-pt-none">
       <q-expansion-item
         class="bg-accent-100"
@@ -45,14 +57,20 @@
 import type { CacheAnalysis } from 'src/types';
 
 import ConfirmDialog from 'components/dialog/ConfirmDialog.vue';
+import { storeToRefs } from 'pinia';
 import prettyBytes from 'pretty-bytes';
 import { deleteCacheFiles } from 'src/helpers/cleanup';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { createTemporaryNotification } from 'src/helpers/notifications';
+import { useCurrentStateStore } from 'stores/current-state';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
+
+const { isFetchingMeetingMedia, meetingCheckStatus } = storeToRefs(
+  useCurrentStateStore(),
+);
 
 // Props
 const props = defineProps<{
@@ -74,7 +92,24 @@ const dialogValue = computed({
 
 const deletingCacheFiles = ref(false);
 
+// deleteCacheFiles() waits for the meetings' media to be fetched.
+const waitingForFetch = computed(
+  () => deletingCacheFiles.value && isFetchingMeetingMedia.value,
+);
+
+const meetingChecks = computed(() => {
+  const statuses = Object.values(meetingCheckStatus.value);
+  return {
+    ongoing: statuses.filter((status) => status === 'checking').length,
+    total: statuses.length,
+  };
+});
+
+let abortController: AbortController | undefined;
+
 const handleCancel = () => {
+  // Drops a clear that's still waiting; one already deleting goes on.
+  abortController?.abort();
   dialogValue.value = false;
   emit('hide');
 };
@@ -91,9 +126,14 @@ const filepathsToDelete = computed(() => {
 const handleDeleteCacheFiles = async (type: '' | 'all' | 'smart') => {
   if (!type || (type !== 'all' && type !== 'smart')) return;
 
+  abortController = new AbortController();
+  const { signal } = abortController;
   try {
     deletingCacheFiles.value = true;
-    const { bytesFreed, itemsDeleted, mode } = await deleteCacheFiles(type);
+    const { bytesFreed, itemsDeleted, mode } = await deleteCacheFiles(
+      type,
+      signal,
+    );
     dialogValue.value = false;
     emit('hide');
 
@@ -118,6 +158,8 @@ const handleDeleteCacheFiles = async (type: '' | 'all' | 'smart') => {
       });
     }
   } catch (error) {
+    // Cancelled before it started deleting.
+    if (signal.aborted && error === signal.reason) return;
     errorCatcher(error);
   } finally {
     // This dialog is mounted unconditionally (toggled via v-model, not
