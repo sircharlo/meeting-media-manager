@@ -913,6 +913,18 @@ Las categorías y tareas de las listas de los paneles de antes y después de la 
 
 Exporta la configuración del perfil actual a un archivo JSON o importa un archivo de configuración de perfil exportado anteriormente. La importación reemplaza la configuración del perfil actual.
 
+### Hora correcta {#correct-time}
+
+<!-- **Setting**: `correctClock` -->
+
+Si el reloj de esta computadora está atrasado o adelantado entre 30 segundos y 15 minutos, M³ se guía por la hora correcta, que comprueba en internet, y te avisa. La cuenta regresiva para la reunión, el cronómetro de la reunión, la música de fondo, las automatizaciones de Zoom y la vista remota siguen la hora correcta. No tienes que hacer nada, y M³ nunca cambia el reloj de la computadora.
+
+Si el desfase es mayor, la fecha, la hora o la zona horaria no está bien configurada: en ese caso, M³ te avisa y se guía por el reloj de la computadora. Sin conexión a internet, M³ también se guía por el reloj de la computadora.
+
+Todos los perfiles comparten esta opción, por eso está marcada como **Todos los perfiles**. En la configuración de M³, está en la tarjeta **Preferencias generales**.
+
+**Predeterminado**: `true`
+
 ### Zona de peligro {#danger-zone}
 
 :::warning Advertencia
