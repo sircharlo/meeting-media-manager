@@ -683,11 +683,46 @@ describe('Zoom startup check', () => {
       'https://zoom.us/my/kingdom-hall';
     const launch = meetingClosedUntilLaunched();
 
-    expect(await runZoomStartupCheck()).toBe('skipped');
+    expect(await runZoomStartupCheck()).toBe('scheduled');
     // Zoom, given a link that way, keeps its Join button greyed out.
     expect(launch).not.toHaveBeenCalled();
     expect(prompt.ask).not.toHaveBeenCalled();
     expect(zoom.withZoomRun).not.toHaveBeenCalled();
+  });
+
+  it('waits for someone to open the meeting when it has no meeting ID', async () => {
+    const { runZoomStartupCheck } = await import('../zoom-startup-check');
+    currentState.currentSettings.zoomMeetingManagerMeetingId = null;
+    zoom.getZoomMeetingState.mockResolvedValue({
+      found: false,
+      sharing: false,
+    });
+
+    expect(await runZoomStartupCheck()).toBe('scheduled');
+    expect(prompt.ask).not.toHaveBeenCalled();
+    // Nobody asked for it: nothing to tell the user.
+    expect(zoom.notify).not.toHaveBeenCalled();
+    expect(useZoomStateStore().checkedCongregations).toEqual([]);
+
+    // Opened by hand later on.
+    zoom.getZoomMeetingState.mockResolvedValue(OPEN);
+    expect(await runZoomStartupCheck()).toBe('passed');
+    expect(prompt.ask).toHaveBeenCalledOnce();
+    expect(await runZoomStartupCheck()).toBe('skipped');
+  });
+
+  it('holds nothing back with no meeting open and no ID to open it', async () => {
+    const { isZoomCheckStillToCome } = await import('../zoom-startup-check');
+    const zoomState = useZoomStateStore();
+    expect(isZoomCheckStillToCome()).toBe(true);
+
+    currentState.currentSettings.zoomMeetingManagerMeetingId = null;
+    expect(isZoomCheckStillToCome()).toBe(false);
+    zoomState.setMeeting({ found: false, sharing: false });
+    expect(isZoomCheckStillToCome()).toBe(false);
+
+    zoomState.setMeeting(OPEN);
+    expect(isZoomCheckStillToCome()).toBe(true);
   });
 
   it('says there is no meeting ID when tested again with none in what was typed', async () => {

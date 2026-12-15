@@ -112,9 +112,9 @@ type NotChecked = NoGoAhead | NothingToCheck;
 
 /**
  * Why a check can't go ahead now: no meeting today, or it's starting or
- * under way (null); 'no-meeting', asked for with no meeting open and no ID
- * to open it; 'sharing', until Zoom stops sharing; or, before the meeting's
- * window, when to check.
+ * under way (null); 'no-meeting', until someone opens the Zoom meeting, with
+ * no ID for M³ to open it; 'sharing', until Zoom stops sharing; or, before
+ * the meeting's window, when to check.
  */
 type NothingToCheck =
   'no-meeting' | 'sharing' | null | { checkInSeconds: number };
@@ -443,8 +443,7 @@ const planCheck = (
   // Only ever a meeting ID M³ can read (see getZoomMeetingIdToOpen): none
   // in what was typed counts as none at all, which Settings asks for.
   const meetingId = getZoomMeetingIdToOpen();
-  if (meetingId) return { meetingToOpen: meetingId };
-  return manual ? 'no-meeting' : null;
+  return meetingId ? { meetingToOpen: meetingId } : 'no-meeting';
 };
 
 const goesAhead = (
@@ -759,8 +758,9 @@ const mayCheck = (congregationId: string, manual: boolean) => {
  * run on its own (see mayCheck) and it isn't too late for it to ask before
  * the meeting. What else M³ asks about Zoom before the meeting waits for it
  * (see DialogZoomDisplaySetup): the check comes first. Not after a question
- * nobody answered, until it's asked again: what comes after it would wait
- * until a few minutes before the meeting, if nobody ever answers.
+ * nobody answered, until it's asked again, nor with no Zoom meeting open and
+ * no ID to open it: what comes after it would wait until a few minutes
+ * before the meeting, if nobody ever answers or opens it.
  */
 export const isZoomCheckStillToCome = () => {
   const congregationId = useCurrentStateStore().currentCongregation;
@@ -769,6 +769,7 @@ export const isZoomCheckStillToCome = () => {
   if (zoomState.checkRunning) return true;
   return (
     Date.now() >= zoomState.checkPromptSnoozedUntil &&
+    (!!zoomState.meeting?.found || !!getZoomMeetingIdToOpen()) &&
     mayCheck(congregationId, false) &&
     getMeetingOpeningWindow() !== null &&
     !isTooLateToAsk()
@@ -802,13 +803,14 @@ const turnOffForMeeting = (congregationId: string): ZoomStartupCheckOutcome => {
 };
 
 /**
- * Asked for with no meeting open, and no meeting ID to open it: nothing to
- * check, which is down to the setup, not to anything broken in Zoom. The
- * user is told, but it isn't reported, and the automations stay as they
- * were.
+ * No meeting open, and no meeting ID to open it: nothing to check, which is
+ * down to the setup, not to anything broken in Zoom. It isn't reported, and
+ * the automations stay as they were. Asked for, the user is told; on its
+ * own, the check runs once someone opens the meeting.
  */
-const sayThereIsNoMeeting = (): ZoomStartupCheckOutcome => {
+const waitForSomeoneToOpen = (manual: boolean): ZoomStartupCheckOutcome => {
   log('Zoom check: no meeting open, and no meeting ID', 'zoom', 'info');
+  if (!manual) return 'scheduled';
   createTemporaryNotification({
     caption: t('zoom-meeting-manager-meeting-id-missing'),
     group: 'zoom-check',
@@ -854,7 +856,7 @@ const settleNotChecked = (
 
   // Today's check is still to do.
   checkLater(congregationId);
-  if (reason === 'no-meeting') return sayThereIsNoMeeting();
+  if (reason === 'no-meeting') return waitForSomeoneToOpen(manual);
   if (reason === 'sharing') return waitForSharingToStop(manual);
   if (reason === 'unanswered') {
     // Also what happens when no dialog is there to answer it: asked again
