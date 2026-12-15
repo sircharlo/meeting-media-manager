@@ -1,6 +1,6 @@
 # Pagannurotan iti Kinapribado {#privacy-policy}
 
-Petsa ti panagepekto: Nobiembre 24, 2026
+Petsa ti panagepekto: Disiembre 15, 2026
 
 Ti Meeting Media Manager (M³) ket libre ken open-source nga app nga inaramid dagiti boluntario. Ilawlawag daytoy a pagannurotan no ania a data ti imanehoen ti M³ ken no sadino ti papananna. Agaplikar daytoy iti amin a bersion ti M³: dagiti installer ken ti portable a bersion manipud iti daytoy a website, ken dagiti bersion iti Microsoft Store ken Snap Store.
 
@@ -60,6 +60,7 @@ Tapno maaramidna ti trabahona, kumonektar ti M³ kadagiti server iti baba. Kas i
 - **GitHub**, a pakaipablaakan ti M³, tapno agsapul ken mangi-download kadagiti update ti M³ ken tapno ipakita no ania ti baro iti dayta. Dagiti bersion iti Microsoft Store ken Snap Store ket alaenda ketdi dagiti update-da iti store-da.
 - **jsDelivr**, tapno mai-download dagiti font a kasapulan ti dadduma a lengguahe, ken ti component nga us-usaren ti M³ a pangbasa kadagiti PDF a file.
 - **Apple, Cloudflare, icanhazip.com ken ipify.org**, tapno sukimaten no nakakonektar ti kompiutermo iti Internet.
+- **Cloudflare, wenno Apple no saan a ma-access ti Cloudflare**, tapno maala ti umiso nga oras, no kas pagarigan ket saan nga umiso ti relo ti kompiutermo. Mabalinmo nga i-off daytoy kadagiti setting ti M³.
 - **Sentry**, tapno maitulod ti diagnostic a data a nadakamat iti ngato.
 
 No us-usarem dagitoy, agtrabaho met ti M³ a kadua dagitoy, iti kompiutermo wenno iti lokal a network-mo:
