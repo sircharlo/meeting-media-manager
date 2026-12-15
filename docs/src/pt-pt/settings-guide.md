@@ -488,7 +488,7 @@ Configure se a janela do temporizador abre automaticamente, se os temporizadores
 
 ### Relógio {#timer-clock}
 
-<!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds` -->
+<!-- **Settings**: `timerClockShowAmPm`, `timerClockShowSeconds`, `timerClockSmallSeconds` -->
 
 Escolha como o relógio mostra a hora, na janela do temporizador e na vista remota:
 
@@ -496,6 +496,8 @@ Escolha como o relógio mostra a hora, na janela do temporizador e na vista remo
 - **Mostrar os segundos no relógio**: mostra os segundos da hora, ou o ponteiro dos segundos no relógio analógico. O temporizador das partes e as contagens decrescentes mostram sempre os seus segundos.
 
 Ambas estão ativadas por predefinição.
+
+Quando os segundos são mostrados, **Mostrar os segundos mais pequenos** torna-os mais pequenos e esbatidos, elevados ao lado dos minutos, para que as horas e os minutos se destaquem. Esta opção está desativada por predefinição e não altera o relógio analógico.
 
 ### Acesso Rápido ao Temporizador {#timer-quick-access}
 
@@ -539,6 +541,8 @@ Mostrar uma contagem decrescente antes das reuniões programadas e, opcionalment
 <!-- **Settings**: `timerBackgroundColor`, `timerTextColor`, `timerTextSize`, `timerOvertimeIndicator`, `timerOvertimeBackgroundColor`, `timerOvertimeTextColor`, `timerOvertimeAnimation`, `timerOvertimeShowAmountOnly` -->
 
 Personalize o tamanho e as cores do texto do temporizador, e configure indicadores de tempo excedido, como cores alternativas, piscar e mostrar apenas o tempo excedido decorrido no modo de contagem crescente.
+
+Para ter os algarismos o maior possível, defina **Tamanho do temporizador** como **Preencher a janela**. A hora, o temporizador das partes e a contagem decrescente ficam então tão grandes quanto a janela do temporizador permitir, seja qual for o tamanho dela.
 
 ## Vista Remota {#remote-view}
 
