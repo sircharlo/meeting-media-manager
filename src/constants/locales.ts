@@ -20,6 +20,7 @@ export type LanguageValue =
   | 'ptPt'
   | 'ru'
   | 'sl'
+  | 'sw'
   | 'tl'
   | 'ty'
   | 'uk'
@@ -44,6 +45,7 @@ export const enabled: LanguageValue[] = [
   'ptPt',
   'ru',
   'sl',
+  'sw',
   'tl',
   'ty',
   'uk',
@@ -196,6 +198,12 @@ export const locales: {
     langcode: 'SV',
     signLangCodes: ['SZJ'],
     value: 'sl',
+  },
+  {
+    englishName: 'Swahili',
+    label: 'Kiswahili',
+    langcode: 'SW',
+    value: 'sw',
   },
   {
     englishName: 'Tagalog',
