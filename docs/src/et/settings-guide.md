@@ -913,6 +913,18 @@ Mõlema paneeli kontrollnimekirja kategooriaid ja ülesandeid hallatakse samas s
 
 Ekspordi praeguse profiili seaded JSON-failina või impordi varem eksporditud profiili seadefail. Importimine asendab praeguse profiili seaded.
 
+### Õige aeg {#correct-time}
+
+<!-- **Setting**: `correctClock` -->
+
+Kui selle arvuti kell on 30 sekundit kuni 15 minutit taga või ees, lähtub M³ selle asemel õigest ajast, mida ta kontrollib internetist, ja annab sulle sellest teada. Õigest ajast lähtuvad koosoleku tagasilugemine, koosoleku taimer, taustamuusika, Zoomi automatiseerimised ja kaugkuva. Sa ei pea midagi tegema ja M³ ei muuda kunagi arvuti enda kella.
+
+Kui kell eksib rohkem, pole kuupäev, kellaaeg või ajavöönd õigesti seadistatud: sel juhul annab M³ sulle sellest teada ja lähtub arvuti kellast. Ka internetiühenduseta lähtub M³ arvuti kellast.
+
+See säte on kõigil profiilidel ühine, seega on see märgitud kui **Kõik profiilid**. M³ seadetes asub see kaardil **Globaalsed eelistused**.
+
+**Vaikimisi**: `lubatud`
+
 ### Ohutsoon {#danger-zone}
 
 :::warning Hoiatus
