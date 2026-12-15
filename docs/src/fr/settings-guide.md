@@ -913,6 +913,18 @@ Les catégories et les tâches des listes de contrôle, tant pour les rubriques 
 
 Exporter les paramètres du profil actuel vers un fichier JSON, ou importer un fichier de paramètres de profil précédemment exporté. L'importation remplace les paramètres du profil actuel.
 
+### Heure exacte {#correct-time}
+
+<!-- **Setting**: `correctClock` -->
+
+Si l'horloge de cet ordinateur retarde ou avance de 30 secondes à 15 minutes, M³ se fie plutôt à l'heure exacte, qu'il vérifie en ligne, et vous en informe. Le compte à rebours avant la réunion, le minuteur de réunion, la musique de fond, les automatisations Zoom et l'affichage à distance la suivent tous. Vous n'avez rien à faire, et M³ ne modifie jamais l'horloge de l'ordinateur.
+
+Si le décalage est plus important, c'est que la date, l'heure ou le fuseau horaire est mal réglé : M³ vous en informe alors et se fie à l'horloge de l'ordinateur. Sans connexion Internet, M³ se fie aussi à l'horloge de l'ordinateur.
+
+Ce paramètre est commun à tous les profils : il est donc marqué **Tous les profils**. Dans les paramètres de M³, il se trouve dans la carte **Préférences globales**.
+
+**Par défaut** : `vrai`
+
 ### Zone à risque {#danger-zone}
 
 :::warning Avertissement
