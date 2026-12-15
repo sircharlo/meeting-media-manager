@@ -913,6 +913,18 @@ Die Kategorien und Aufgaben der Checklisten für beide Bedienfelder, vor und nac
 
 Exportieren Sie die Einstellungen des aktuellen Profils in eine JSON-Datei oder importieren Sie eine zuvor exportierte Datei mit Profileinstellungen. Das Importieren ersetzt die Einstellungen des aktuellen Profils.
 
+### Genaue Uhrzeit {#correct-time}
+
+<!-- **Setting**: `correctClock` -->
+
+Wenn die Uhr dieses Computers 30 Sekunden bis 15 Minuten nach- oder vorgeht, richtet sich M³ stattdessen nach der genauen Uhrzeit, die es online prüft, und informiert Sie darüber. Der Countdown bis zur Zusammenkunft, der Zusammenkunfts-Timer, die Hintergrundmusik, die Zoom-Automatisierungen und die Fernanzeige richten sich alle danach. Sie müssen nichts tun, und M³ ändert nie die Uhr des Computers selbst.
+
+Wenn die Uhr noch mehr abweicht, ist das Datum, die Uhrzeit oder die Zeitzone falsch eingestellt: M³ informiert Sie dann darüber und richtet sich nach der Uhr des Computers. Auch ohne Internetverbindung richtet sich M³ nach der Uhr des Computers.
+
+Diese Einstellung gilt für alle Profile, deshalb ist sie mit **Alle Profile** gekennzeichnet. In den Einstellungen von M³ befindet sie sich in der Karte **Globale Einstellungen**.
+
+**Standard**: `true`
+
 ### Gefahrenzone {#danger-zone}
 
 :::warning Warnung

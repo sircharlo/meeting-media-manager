@@ -913,6 +913,18 @@ Sa seksiyon ding ito ng mga setting pinamamahalaan ang mga kategorya at gawain s
 
 I-export sa isang JSON file ang mga setting ng kasalukuyang profile o mag-import ng file ng mga setting ng profile na na-export dati. Kapag nag-import ka, mapapalitan ang mga setting ng kasalukuyang profile.
 
+### Tamang Oras {#correct-time}
+
+<!-- **Setting**: `correctClock` -->
+
+Kung huli o abante nang 30 segundo hanggang 15 minuto ang orasan ng computer na ito, ang tamang oras na tinitingnan ng M³ online ang susundin nito, at sasabihin nito iyon sa iyo. Susunod sa tamang oras ang countdown bago ang pulong, ang timer ng pulong, ang background music, ang mga automation sa Zoom, at ang remote view. Wala kang kailangang gawin, at hindi kailanman binabago ng M³ ang mismong orasan ng computer.
+
+Kung mas malaki pa ang diperensiya ng orasan, hindi tama ang pagkaka-set ng petsa, oras, o time zone: sasabihin ito sa iyo ng M³, at ang orasan ng computer ang susundin nito. Kapag walang koneksiyon sa internet, ang orasan din ng computer ang sinusunod ng M³.
+
+Pareho sa lahat ng profile ang setting na ito, kaya may markang **Lahat ng profile** ito. Sa mga setting ng M³, nasa card na **Mga setting para sa buong app** ito.
+
+**Default**: `true`
+
 ### Mag-ingat {#danger-zone}
 
 :::warning Babala

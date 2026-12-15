@@ -4,6 +4,12 @@
 
 Para makita ang buong listahan ng mga pagbabago sa pagitan ng mga bersiyon, tingnan ang CHANGELOG.md file namin sa GitHub.
 
+## SUSUNOD NA BERSYON
+
+### ✨ Mga Bagong Feature
+
+- ✨ **Tamang Oras**: Kung huli o abante nang 30 segundo hanggang 15 minuto ang orasan ng computer, ang tamang oras na kusang tinitingnan ng M³ online ang susundin na nito ngayon, at sasabihin nito iyon sa iyo. Susunod sa tamang oras ang countdown bago ang pulong, ang timer ng pulong, ang background music, ang mga automation sa Zoom, at ang remote view. Hindi binabago ang mismong orasan ng computer. Kung mas malaki pa ang diperensiya, hindi tama ang pagkaka-set ng petsa, oras, o time zone: sasabihin ito sa iyo ng M³, at ang orasan ng computer ang susundin nito, gaya ng dati. Para laging gamitin ang orasan ng computer, i-off ang **Itama ang oras kapag mali ang orasan ng computer na ito** sa **Mga setting para sa buong app**.
+
 ## v26.12.1
 
 ### ✨ Mga Bagong Feature

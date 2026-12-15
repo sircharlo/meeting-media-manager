@@ -4,6 +4,12 @@
 
 Per l'elenco completo delle modifiche tra le versioni, consulta il file CHANGELOG.md su GitHub.
 
+## PROSSIMA VERSIONE
+
+### ✨ Nuove funzionalità
+
+- ✨ **Ora esatta**: Se l'orologio del computer è indietro o avanti da 30 secondi a 15 minuti, M³ ora si basa sull'ora esatta, che controlla da solo online, e ti avvisa. Il conto alla rovescia dell'adunanza, il timer dell'adunanza, la musica di sottofondo, le automazioni di Zoom e la vista remota seguono tutti l'ora esatta. L'orologio del computer non viene modificato. Se è sfasato di più, la data, l'ora o il fuso orario non è impostato correttamente: in tal caso M³ ti avvisa e si basa sull'orologio del computer, come prima. Per usare sempre l'orologio del computer, disattiva **Correggi l'ora quando l'orologio di questo computer è sbagliato** nelle **Preferenze globali**.
+
 ## v26.12.1
 
 ### ✨ Nuove funzionalità

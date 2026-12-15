@@ -913,6 +913,18 @@ Le categorie e le attività delle liste di controllo per i pannelli prima e dopo
 
 Esporta le impostazioni del profilo corrente in un file JSON o importa un file di impostazioni del profilo esportato in precedenza. L'importazione sostituisce le impostazioni del profilo corrente.
 
+### Ora esatta {#correct-time}
+
+<!-- **Setting**: `correctClock` -->
+
+Se l'orologio di questo computer è indietro o avanti da 30 secondi a 15 minuti, M³ si basa invece sull'ora esatta, che controlla online, e ti avvisa. Il conto alla rovescia dell'adunanza, il timer dell'adunanza, la musica di sottofondo, le automazioni di Zoom e la vista remota seguono tutti l'ora esatta. Non devi fare nulla, e M³ non modifica mai l'orologio del computer.
+
+Se l'orologio è sfasato di più, la data, l'ora o il fuso orario non è impostato correttamente: in tal caso M³ ti avvisa e si basa sull'orologio del computer. Anche senza connessione a internet M³ si basa sull'orologio del computer.
+
+Questa impostazione è condivisa da tutti i profili, quindi è contrassegnata da **Tutti i profili**. Nelle impostazioni di M³ si trova nella scheda **Preferenze globali**.
+
+**Predefinito**: `true`
+
 ### Zona pericolosa {#danger-zone}
 
 :::warning Attenzione
