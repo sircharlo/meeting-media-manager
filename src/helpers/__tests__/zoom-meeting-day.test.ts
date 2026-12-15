@@ -7,6 +7,7 @@ const currentState = vi.hoisted(() => ({
   currentSettings: {
     meetingStopBufferSeconds: 60,
     zoomMeetingManagerAutoLaunchMeeting: false,
+    zoomMeetingManagerAutomateMediaSharing: false,
     zoomMeetingManagerAutomateMeetingAudioSettings: true,
     zoomMeetingManagerAutomatePostMeetingAudioSettings: true,
     zoomMeetingManagerEnable: true,
@@ -16,7 +17,7 @@ const currentState = vi.hoisted(() => ({
 const zoom = vi.hoisted(() => {
   // What M³ did to Zoom, in order.
   const calls: string[] = [];
-  const world = { meetingOpen: true };
+  const world = { helperAnswers: true, meetingOpen: true };
   return {
     autoLaunchZoomMeetingIfNeeded: vi.fn(async () => {
       calls.push('launch');
@@ -29,10 +30,10 @@ const zoom = vi.hoisted(() => {
     }),
     calls,
     getMeetingStartToday: vi.fn<(now?: Date) => Date | null>(),
-    getZoomMeetingState: vi.fn(async () => ({
-      found: world.meetingOpen,
-      sharing: false,
-    })),
+    getZoomMeetingIdToOpen: vi.fn<() => null | string>(() => '1234567890'),
+    getZoomMeetingState: vi.fn(async () =>
+      world.helperAnswers ? { found: world.meetingOpen, sharing: false } : null,
+    ),
     runZoomStartupCheck: vi.fn<() => Promise<ZoomStartupCheckOutcome>>(),
     world,
   };
@@ -50,6 +51,7 @@ vi.mock('src/helpers/zoom', () => ({
   autoLaunchZoomMeetingIfNeeded: zoom.autoLaunchZoomMeetingIfNeeded,
   automateZoomMeetingSettings: zoom.automateZoomMeetingSettings,
   automateZoomPostMeetingSettings: zoom.automateZoomPostMeetingSettings,
+  getZoomMeetingIdToOpen: zoom.getZoomMeetingIdToOpen,
   getZoomMeetingState: zoom.getZoomMeetingState,
 }));
 
@@ -111,10 +113,13 @@ beforeEach(() => {
   vi.resetModules();
   vi.clearAllMocks();
   zoom.calls.length = 0;
+  zoom.world.helperAnswers = true;
   zoom.world.meetingOpen = true;
+  currentState.currentCongregation = 'cong-1';
   Object.assign(currentState.currentSettings, {
     meetingStopBufferSeconds: 60,
     zoomMeetingManagerAutoLaunchMeeting: false,
+    zoomMeetingManagerAutomateMediaSharing: false,
     zoomMeetingManagerAutomateMeetingAudioSettings: true,
     zoomMeetingManagerAutomatePostMeetingAudioSettings: true,
     zoomMeetingManagerEnable: true,
@@ -128,11 +133,186 @@ beforeEach(() => {
     zoom.calls.push('check');
     return 'passed';
   });
+  // A test may have the launch open the meeting; by default, Zoom doesn't.
+  zoom.autoLaunchZoomMeetingIfNeeded.mockImplementation(async () => {
+    zoom.calls.push('launch');
+  });
 });
 
 afterEach(() => {
   vi.clearAllTimers();
   vi.useRealTimers();
+});
+
+describe('The warning that no Zoom meeting is open', () => {
+  it('shows 10 minutes before the meeting, until it starts', async () => {
+    startAt(30 * MINUTE);
+    zoom.world.meetingOpen = false;
+
+    const { zoomState } = await startM3();
+    await vi.advanceTimersByTimeAsync(19 * MINUTE);
+    expect(zoomState.meetingMissing).toBe(false);
+    await vi.advanceTimersByTimeAsync(MINUTE);
+    expect(zoomState.meetingMissing).toBe(true);
+
+    await vi.advanceTimersByTimeAsync(10 * MINUTE);
+    expect(zoomState.meetingMissing).toBe(false);
+  });
+
+  it('shows once, when closed', async () => {
+    startAt(30 * MINUTE);
+    zoom.world.meetingOpen = false;
+
+    const { zoomState } = await startM3();
+    await vi.advanceTimersByTimeAsync(20 * MINUTE);
+    expect(zoomState.meetingMissing).toBe(true);
+    const { closeMissingMeetingWarning } =
+      await import('../zoom-meeting-missing');
+    closeMissingMeetingWarning();
+
+    for (let minute = 0; minute < 15; minute++) {
+      await vi.advanceTimersByTimeAsync(MINUTE);
+      expect(zoomState.meetingMissing).toBe(false);
+    }
+  });
+
+  it('shows with media sharing as the only automation', async () => {
+    startAt(30 * MINUTE);
+    Object.assign(currentState.currentSettings, {
+      zoomMeetingManagerAutomateMediaSharing: true,
+      zoomMeetingManagerAutomateMeetingAudioSettings: false,
+      zoomMeetingManagerAutomatePostMeetingAudioSettings: false,
+    });
+    zoom.world.meetingOpen = false;
+
+    const { zoomState } = await startM3();
+    await vi.advanceTimersByTimeAsync(20 * MINUTE);
+    expect(zoomState.meetingMissing).toBe(true);
+  });
+
+  it.each([
+    ['the meeting is open', () => (zoom.world.meetingOpen = true)],
+    [
+      "Zoom's helper cannot tell",
+      () => {
+        zoom.world.helperAnswers = false;
+      },
+    ],
+    [
+      'no automation needs it',
+      () =>
+        Object.assign(currentState.currentSettings, {
+          zoomMeetingManagerAutomateMeetingAudioSettings: false,
+          zoomMeetingManagerAutomatePostMeetingAudioSettings: false,
+        }),
+    ],
+    [
+      'the automations are paused',
+      ({ zoomState }: Awaited<ReturnType<typeof setup>>) =>
+        zoomState.pauseAutomations('cong-1', [], false, true),
+    ],
+  ])('does not show when %s', async (_reason, prepare) => {
+    startAt(30 * MINUTE);
+    zoom.world.meetingOpen = false;
+    const context = await setup();
+    prepare(context);
+
+    context.scheduleZoomAutomations();
+    for (let minute = 0; minute < 35; minute++) {
+      await vi.advanceTimersByTimeAsync(MINUTE);
+      expect(context.zoomState.meetingMissing).toBe(false);
+    }
+  });
+
+  it('gives a meeting M³ just launched time to open first', async () => {
+    startAt(6 * MINUTE);
+    currentState.currentSettings.zoomMeetingManagerAutoLaunchMeeting = true;
+    zoom.world.meetingOpen = false;
+
+    const { zoomState } = await startM3();
+    expect(actions()).toEqual(['launch']);
+    await vi.advanceTimersByTimeAsync(MINUTE);
+    expect(zoomState.meetingMissing).toBe(false);
+    await vi.advanceTimersByTimeAsync(MINUTE);
+    expect(zoomState.meetingMissing).toBe(true);
+  });
+
+  it('opens the meeting when asked to, and shows again if Zoom did not', async () => {
+    startAt(30 * MINUTE);
+    zoom.world.meetingOpen = false;
+    const launch = vi
+      .spyOn(globalThis.electronApi, 'launchZoomMeeting')
+      .mockImplementation(() => undefined);
+
+    const { openMissingZoomMeeting, zoomState } = await startM3();
+    await vi.advanceTimersByTimeAsync(20 * MINUTE);
+    openMissingZoomMeeting();
+    expect(launch).toHaveBeenCalledExactlyOnceWith('1234567890');
+    expect(zoomState.meetingMissing).toBe(false);
+
+    await vi.advanceTimersByTimeAsync(MINUTE);
+    expect(zoomState.meetingMissing).toBe(false);
+    await vi.advanceTimersByTimeAsync(MINUTE);
+    expect(zoomState.meetingMissing).toBe(true);
+
+    // This time it opens.
+    openMissingZoomMeeting();
+    zoom.world.meetingOpen = true;
+    await vi.advanceTimersByTimeAsync(3 * MINUTE);
+    expect(zoomState.meetingMissing).toBe(false);
+    expect(launch).toHaveBeenCalledTimes(2);
+  });
+
+  it.each<
+    [string, (context: Awaited<ReturnType<typeof setup>>) => void, boolean]
+  >([
+    ['shows then', () => undefined, true],
+    [
+      'not once the meeting started',
+      () => vi.setSystemTime(MEETING_START.getTime()),
+      false,
+    ],
+    [
+      'not once the Zoom meeting is open',
+      ({ zoomState }) => zoomState.setMeeting({ found: true, sharing: false }),
+      false,
+    ],
+    [
+      'not in another profile',
+      () => {
+        currentState.currentCongregation = 'cong-2';
+      },
+      false,
+    ],
+  ])('waits for its turn: %s', async (_case, meanwhile, shows) => {
+    startAt(30 * MINUTE);
+    zoom.world.meetingOpen = false;
+    const context = await startM3();
+    const show = vi.spyOn(context.zoomState, 'showMissingMeeting');
+    context.dialogState.openDialog('other', 'OtherDialog');
+
+    await vi.advanceTimersByTimeAsync(25 * MINUTE);
+    expect(context.zoomState.meetingMissing).toBe(false);
+    meanwhile(context);
+    context.dialogState.closeDialog('other');
+    await vi.advanceTimersByTimeAsync(0);
+    expect(context.zoomState.meetingMissing).toBe(shows);
+    expect(show).toHaveBeenCalledTimes(shows ? 1 : 0);
+  });
+
+  it("shows later if Zoom's helper could not tell at first", async () => {
+    startAt(30 * MINUTE);
+    zoom.world.helperAnswers = false;
+    zoom.world.meetingOpen = false;
+
+    const { zoomState } = await startM3();
+    await vi.advanceTimersByTimeAsync(22 * MINUTE);
+    expect(zoomState.meetingMissing).toBe(false);
+    zoom.world.helperAnswers = true;
+    await vi.advanceTimersByTimeAsync(MINUTE);
+    expect(zoomState.meetingMissing).toBe(true);
+    expect(errors.errorCatcher).not.toHaveBeenCalled();
+  });
 });
 
 describe('Zoom meeting day', () => {
@@ -310,10 +490,87 @@ describe('Zoom meeting day', () => {
       zoomMeetingManagerAutomatePostMeetingAudioSettings: false,
     });
     zoom.world.meetingOpen = false;
+    zoom.autoLaunchZoomMeetingIfNeeded.mockImplementationOnce(async () => {
+      zoom.calls.push('launch');
+      zoom.world.meetingOpen = true;
+    });
+
+    await startM3();
+    await vi.advanceTimersByTimeAsync(5 * MINUTE);
+    zoom.world.meetingOpen = false;
+    await vi.advanceTimersByTimeAsync(60 * MINUTE);
+    expect(actions()).toEqual(['launch']);
+  });
+
+  it.each([
+    ['with settings to apply', true],
+    ['with none', false],
+  ])(
+    'launches a meeting Zoom did not open again, three times at most, %s',
+    async (_case, applies) => {
+      startAt(40 * MINUTE);
+      Object.assign(currentState.currentSettings, {
+        zoomMeetingManagerAutoLaunchMeeting: true,
+        zoomMeetingManagerAutomateMeetingAudioSettings: applies,
+        zoomMeetingManagerAutomatePostMeetingAudioSettings: applies,
+      });
+      zoom.world.meetingOpen = false;
+
+      await startM3();
+      expect(actions()).toEqual(['launch']);
+      await vi.advanceTimersByTimeAsync(4 * MINUTE);
+      expect(actions()).toEqual(['launch']);
+      await vi.advanceTimersByTimeAsync(2 * MINUTE);
+      expect(actions()).toEqual(['launch', 'launch']);
+      await vi.advanceTimersByTimeAsync(60 * MINUTE);
+      expect(actions()).toEqual(['launch', 'launch', 'launch']);
+    },
+  );
+
+  it('does not launch the meeting again while it cannot tell if it is open', async () => {
+    startAt(40 * MINUTE);
+    currentState.currentSettings.zoomMeetingManagerAutoLaunchMeeting = true;
+    zoom.world.helperAnswers = false;
 
     await startM3();
     await vi.advanceTimersByTimeAsync(60 * MINUTE);
     expect(actions()).toEqual(['launch']);
+  });
+
+  it('never launches the meeting once it has started', async () => {
+    startAt(2 * MINUTE);
+    currentState.currentSettings.zoomMeetingManagerAutoLaunchMeeting = true;
+    zoom.world.meetingOpen = false;
+
+    await startM3();
+    await vi.advanceTimersByTimeAsync(30 * MINUTE);
+    expect(actions()).toEqual(['launch']);
+  });
+
+  it('applies the meeting settings when Zoom opens in the first minutes', async () => {
+    startAt(30 * MINUTE);
+    zoom.world.meetingOpen = false;
+
+    await startM3();
+    await vi.advanceTimersByTimeAsync(32 * MINUTE);
+    expect(actions()).toEqual([]);
+
+    zoom.world.meetingOpen = true;
+    await vi.advanceTimersByTimeAsync(MINUTE);
+    expect(actions()).toEqual(['meeting settings']);
+    await vi.advanceTimersByTimeAsync(30 * MINUTE);
+    expect(actions()).toEqual(['meeting settings']);
+  });
+
+  it('leaves Zoom alone when it opens later than that', async () => {
+    startAt(30 * MINUTE);
+    zoom.world.meetingOpen = false;
+
+    await startM3();
+    await vi.advanceTimersByTimeAsync(36 * MINUTE);
+    zoom.world.meetingOpen = true;
+    await vi.advanceTimersByTimeAsync(30 * MINUTE);
+    expect(actions()).toEqual([]);
   });
 
   it('waits for the user to open the meeting when M³ is not to launch it', async () => {

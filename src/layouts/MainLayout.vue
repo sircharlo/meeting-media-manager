@@ -21,6 +21,7 @@
     <DialogZoomAutomationOverlay />
     <DialogZoomCheckPrompt />
     <DialogZoomCheckResult />
+    <DialogZoomMeetingMissing />
     <DialogZoomDisplaySetup />
     <ZoomDisplaySetupTour />
     <DialogFeatureNudge />
@@ -126,6 +127,7 @@ import DialogZoomAutomationOverlay from 'components/dialog/DialogZoomAutomationO
 import DialogZoomCheckPrompt from 'components/dialog/DialogZoomCheckPrompt.vue';
 import DialogZoomCheckResult from 'components/dialog/DialogZoomCheckResult.vue';
 import DialogZoomDisplaySetup from 'components/dialog/DialogZoomDisplaySetup.vue';
+import DialogZoomMeetingMissing from 'components/dialog/DialogZoomMeetingMissing.vue';
 import DialogZoomSetupAssistant from 'components/dialog/DialogZoomSetupAssistant.vue';
 import MediaConversionConfirm from 'components/dialog/MediaConversionConfirm.vue';
 import HeaderBase from 'components/header/HeaderBase.vue';

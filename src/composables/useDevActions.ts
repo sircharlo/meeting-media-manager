@@ -560,6 +560,13 @@ export const useDevActions = () => {
         { closesPopup: true },
       ),
       button(
+        'Zoom meeting not open',
+        () => {
+          zoomState.showMissingMeeting();
+        },
+        { closesPopup: true },
+      ),
+      button(
         'Test Zoom now',
         () => {
           globalThis.dispatchEvent(new Event('testZoomAgain'));
