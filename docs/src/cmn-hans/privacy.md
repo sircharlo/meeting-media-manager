@@ -1,6 +1,6 @@
 # 隐私政策 {#privacy-policy}
 
-生效日期：2026年11月24日
+生效日期：2026年12月15日
 
 Meeting Media Manager（M³）是一款由志愿者开发的免费开源应用程序。本政策说明 M³ 会处理哪些数据，以及这些数据的去向。本政策适用于 M³ 的所有版本：本网站提供的安装程序和便携版，以及 Microsoft Store 和 Snap Store 中的版本。
 
@@ -60,6 +60,7 @@ M³ 的维护者只会将这些数据用于发现和修复问题。 Sentry 将�
 - **GitHub**，即 M³ 的发布平台，用于检查和下载 M³ 的更新，以及显示 M³ 的新内容。 Microsoft Store 和 Snap Store 版本则从各自的商店获取更新。
 - **jsDelivr**，用于下载某些语言需要的字体，以及 M³ 用来读取 PDF 文件的组件。
 - **Apple、Cloudflare、icanhazip.com 和 ipify.org**，用于检查你的计算机是否已连接到互联网。
+- **Cloudflare，或在无法连接 Cloudflare 时使用 Apple**，用于获取正确的时间，以防你的计算机时钟不准。你可以在 M³ 的设置中关闭此功能。
 - **Sentry**，用于发送上述诊断数据。
 
 如果你使用以下各项，M³ 还会在你的计算机或本地网络上与它们配合工作：
