@@ -4,11 +4,12 @@
 
 For the full list of changes between versions, see our CHANGELOG.md file on GitHub.
 
-## UPCOMING VERSION
+## v26.12.3
 
 ### ✨ New Features
 
 - ✨ **Correct Time**: If the computer's clock is 30 seconds to 15 minutes slow or fast, M³ now goes by the correct time, which it checks online by itself, and tells you so. The countdown to the meeting, the meeting timer, the background music, the Zoom automations and the remote view all follow it. The computer's own clock isn't changed. If it's further off, its date, time or time zone isn't set right: M³ then tells you so and goes by the computer's clock, as before. To always use the computer's clock, turn off **Correct the time when this computer's clock is wrong** in the **Global preferences**.
+- ✨ **Languages**: M³ is now available in Japanese, Romanian and Swahili.
 
 ## v26.12.1
 
