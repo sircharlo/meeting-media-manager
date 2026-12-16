@@ -58,7 +58,7 @@ vi.mock('src/shared/vanilla', () => ({
 import { captureElectronError } from 'src-electron/main/utils';
 import { log } from 'src/shared/vanilla';
 
-import { executeQuery, isDbCorrupt } from '../sqlite';
+import { countFailedReads, executeQuery, isDbCorrupt } from '../sqlite';
 
 const sqliteError = (errcode: number, errstr: string): WorkerReply => ({
   error: { errcode, errstr, message: errstr },
@@ -308,6 +308,36 @@ describe('executeQuery on a database it cannot open', () => {
       folderDbFiles: 'w_S_202611.db',
     });
     expect(reportedFn().fileError).toBeUndefined();
+  });
+});
+
+// The renderer compares this count before and after it reads a publication, to
+// tell a failed query from one without results.
+describe('countFailedReads', () => {
+  const countAfter = async (reply: WorkerReply, queries: string[]) => {
+    const before = countFailedReads();
+    worker.reply = reply;
+    for (const query of queries) {
+      await executeQuery('C:/M3/Publications/count_T_0/count_T.db', query);
+    }
+    return countFailedReads() - before;
+  };
+
+  it.each([
+    ['a file that cannot be read', worker.ioError],
+    ['a file that cannot be opened', sqliteError(14, 'unable to open')],
+    ['a damaged file', sqliteError(11, 'database disk image is malformed')],
+    ['a locked file', sqliteError(5, 'database is locked')],
+    ['a worker that stalled', { error: { message: 'timed out' } }],
+  ])('counts each query on %s, reported or not', async (_name, reply) => {
+    await expect(countAfter(reply, ['SELECT 1', 'SELECT 2'])).resolves.toBe(2);
+  });
+
+  it('does not count a query without results, nor one the database has no table for', async () => {
+    await expect(countAfter({ result: [] }, ['SELECT 1'])).resolves.toBe(0);
+    await expect(
+      countAfter(sqliteError(1, 'SQL logic error'), ['SELECT 1']),
+    ).resolves.toBe(0);
   });
 });
 

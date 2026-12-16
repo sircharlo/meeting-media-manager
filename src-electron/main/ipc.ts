@@ -110,6 +110,7 @@ import { getSnapConnections } from 'src-electron/main/snap';
 import {
   closeAllConnections,
   closeConnection,
+  countFailedReads,
   executeQuery,
   isDbCorrupt,
 } from 'src-electron/main/sqlite';
@@ -649,6 +650,7 @@ handleIpcInvoke('closeSqliteConnection', async (_e, dbPath: string) =>
   closeConnection(dbPath),
 );
 handleIpcInvoke('closeSqliteConnections', async () => closeAllConnections());
+handleIpcInvoke('countFailedSqliteReads', () => countFailedReads());
 handleIpcInvoke('isSqliteDbCorrupt', async (_e, dbPath: string) =>
   isDbCorrupt(dbPath),
 );

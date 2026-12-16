@@ -157,6 +157,7 @@ const lmdLesson: PublicationDocument = {
 const setUp = async (
   publications: Record<string, DatabaseSync>,
   workbook: DatabaseSync,
+  { unreadable }: { unreadable?: string } = {},
 ) => {
   const databases: Record<string, DatabaseSync> = {
     ...Object.fromEntries(
@@ -187,16 +188,23 @@ const setUp = async (
     await import('../sqlite');
   registerSqliteProviders({
     ensureCitedPublicationFiles: async () => undefined,
-    getCitedPublicationDb: async ({ pub }) =>
-      `${pub}.db` in databases ? `${pub}.db` : null,
+    getCitedPublicationDb: async ({ pub }) => {
+      if (pub === unreadable) throw new Error(`${pub} can't be read`);
+      return `${pub}.db` in databases ? `${pub}.db` : null;
+    },
     getJwLangCode: () => 'E',
   });
-  const { items } = await getDocumentExtractItems(WORKBOOK, 1, '2027/01/04');
+  const { incomplete, items } = await getDocumentExtractItems(
+    WORKBOOK,
+    1,
+    '2027/01/04',
+  );
   return {
     filesByReference: (caption: string) =>
       items
         .filter((item) => item.ExtractCaption === caption)
         .map((item) => item.FilePath),
+    incomplete,
     queries,
   };
 };
@@ -318,5 +326,47 @@ describe('getDocumentExtractItems: pictures above where a reference starts', () 
     expect(filesByReference('gwt reference 1')).toEqual([
       '/publications/portrait.jpg',
     ]);
+  });
+});
+
+describe("getDocumentExtractItems: a reference that can't be read", () => {
+  beforeEach(() => {
+    vi.resetModules();
+    errorCatcher.mockClear();
+  });
+
+  const workbook = () =>
+    createWorkbook([
+      { refBegin: 10, refEnd: 15, symbol: 'jr' },
+      { refBegin: 10, refEnd: 15, symbol: 'gwt' },
+    ]);
+
+  it('keeps the media of the others, and says some are missing', async () => {
+    const { filesByReference, incomplete } = await setUp(
+      { gwt: createPublication([numberedChapter]) },
+      workbook(),
+      { unreadable: 'jr' },
+    );
+
+    expect(filesByReference('gwt reference 2')).toEqual([
+      '/publications/portrait.jpg',
+    ]);
+    expect(incomplete).toBe(true);
+    expect(errorCatcher).toHaveBeenCalledExactlyOnceWith(
+      new Error("jr can't be read"),
+    );
+  });
+
+  it('is complete when a referenced publication is only unavailable', async () => {
+    const { filesByReference, incomplete } = await setUp(
+      { gwt: createPublication([numberedChapter]) },
+      workbook(),
+    );
+
+    expect(filesByReference('gwt reference 2')).toEqual([
+      '/publications/portrait.jpg',
+    ]);
+    expect(incomplete).toBe(false);
+    expect(errorCatcher).not.toHaveBeenCalled();
   });
 });

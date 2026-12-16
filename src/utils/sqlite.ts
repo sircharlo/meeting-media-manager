@@ -795,34 +795,42 @@ export const dedupeLinkedMultimedia = (
   );
 };
 
+export const readDocumentMultimediaItems = async (
+  source: MultimediaItemsFetcher,
+  includePrinted: boolean | undefined,
+) => {
+  if (!source.db) return [];
+
+  const { ParagraphColumnsExist, params, query } =
+    await buildDocumentMultimediaQuery(source.db, source, includePrinted);
+
+  const items = await executeQuery<MultimediaItem>(source.db, query, params);
+
+  await Promise.all(
+    items.map(async (item) => {
+      if (!item) return;
+      const videoMarkers = await getMediaVideoMarkers(
+        { db: source.db },
+        item.MultimediaId,
+      );
+      if (videoMarkers) item.VideoMarkers = videoMarkers;
+    }),
+  );
+
+  // Hack: Fix unreliable BeginParagraphOrdinal and EndParagraphOrdinal for sjjm items
+  // by mapping them from DocumentExtract (sjj) ordinals sequentially
+  await fixSjjmItems(items, source.db, source.docId, ParagraphColumnsExist);
+
+  return dedupeLinkedMultimedia(items);
+};
+
+/** Same as {@link readDocumentMultimediaItems}, with no items when it fails. */
 export const getDocumentMultimediaItems = async (
   source: MultimediaItemsFetcher,
   includePrinted: boolean | undefined,
 ) => {
   try {
-    if (!source.db) return [];
-
-    const { ParagraphColumnsExist, params, query } =
-      await buildDocumentMultimediaQuery(source.db, source, includePrinted);
-
-    const items = await executeQuery<MultimediaItem>(source.db, query, params);
-
-    await Promise.all(
-      items.map(async (item) => {
-        if (!item) return;
-        const videoMarkers = await getMediaVideoMarkers(
-          { db: source.db },
-          item.MultimediaId,
-        );
-        if (videoMarkers) item.VideoMarkers = videoMarkers;
-      }),
-    );
-
-    // Hack: Fix unreliable BeginParagraphOrdinal and EndParagraphOrdinal for sjjm items
-    // by mapping them from DocumentExtract (sjj) ordinals sequentially
-    await fixSjjmItems(items, source.db, source.docId, ParagraphColumnsExist);
-
-    return dedupeLinkedMultimedia(items);
+    return await readDocumentMultimediaItems(source, includePrinted);
   } catch (error) {
     errorCatcher(error);
     return [];
@@ -1030,7 +1038,7 @@ const getExtractMultimedia = async (
   );
 
   const extractItems = (
-    await getDocumentMultimediaItems(requestParams, settings?.includePrinted)
+    await readDocumentMultimediaItems(requestParams, settings?.includePrinted)
   )
     .map((extractItem): MultimediaItem => ({
       ...extractItem,
@@ -1079,6 +1087,8 @@ export const getDocumentExtractItems = async (
   docId: number,
   meetingDate: string,
 ): Promise<{
+  /** Whether some of the document's references couldn't be read. */
+  incomplete: boolean;
   items: MultimediaItem[];
   mepsLanguagesByMediaItem: MepsLanguageByMediaItem[];
 }> => {
@@ -1116,17 +1126,34 @@ export const getDocumentExtractItems = async (
         currentStateStore.currentLangObject?.isSignLanguage,
       );
 
+    let incomplete = false;
     for (const extract of extracts) {
-      const { items, mepsLanguagesByMediaItem } = await getMultimedia(extract); // NOSONAR: sequential - may download and unzip the same JWPUB
-      allExtractItems.push(...items);
-      allMepsLanguagesByMediaItem.push(...mepsLanguagesByMediaItem);
+      try {
+        const { items, mepsLanguagesByMediaItem } =
+          await getMultimedia(extract); // NOSONAR: sequential - may download and unzip the same JWPUB
+        allExtractItems.push(...items);
+        allMepsLanguagesByMediaItem.push(...mepsLanguagesByMediaItem);
+      } catch (e: unknown) {
+        incomplete = true;
+        errorCatcher(e, {
+          contexts: {
+            fn: {
+              docId: extract.RefMepsDocumentId,
+              issue: extract.IssueTagNumber,
+              name: 'getDocumentExtractItems',
+              symbol: extract.UniqueEnglishSymbol,
+            },
+          },
+        });
+      }
     }
     return {
+      incomplete,
       items: allExtractItems,
       mepsLanguagesByMediaItem: allMepsLanguagesByMediaItem,
     };
   } catch (e: unknown) {
     errorCatcher(e);
-    return { items: [], mepsLanguagesByMediaItem: [] };
+    return { incomplete: true, items: [], mepsLanguagesByMediaItem: [] };
   }
 };

@@ -98,6 +98,7 @@ const electronApi: ElectronApi = {
   convertForPlayback: (ffmpegPath, request) =>
     invoke('convertForPlayback', ffmpegPath, request),
   convertHeic: (image) => invoke('convertHeic', image),
+  countFailedSqliteReads: () => invoke('countFailedSqliteReads'),
   createVideoFromNonVideo: (f, fP, oD) =>
     invoke('createVideoFromNonVideo', f, fP, oD),
   decryptSecretSync: (cipherText) => sendSync('decryptSecretSync', cipherText),

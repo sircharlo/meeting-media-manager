@@ -116,6 +116,7 @@ import {
   getMepsLanguagesByMediaItem,
   getPublicationInfoFromDb,
   type MepsLanguageByMediaItem,
+  readDocumentMultimediaItems,
   registerSqliteProviders,
   tableExists,
 } from 'src/utils/sqlite';
@@ -140,6 +141,7 @@ const {
   changeExt,
   closeSqliteConnection,
   closeSqliteConnections,
+  countFailedSqliteReads,
   dirname,
   downloadFile,
   executeQuery,
@@ -1987,18 +1989,43 @@ const checkMissingDynamicMediaFile = async (
   return isMissing;
 };
 
+/**
+ * Fetches a meeting's media again if a database couldn't be read meanwhile: a
+ * failed query looks like one without results, so the meeting would come back
+ * with media missing, or none at all. Opening a damaged database again is also
+ * what gets it replaced. If it still can't be read, the result says so.
+ */
+const fetchUntilRead = async (
+  getMedia: () => Promise<MeetingMediaFetchResult>,
+  attemptsLeft = 1,
+): Promise<MeetingMediaFetchResult> => {
+  const failedBefore = await countFailedSqliteReads();
+  const result = await getMedia();
+  const failedReads = (await countFailedSqliteReads()) - failedBefore;
+  if (!failedReads) return result;
+
+  log(
+    `⚠️ ${failedReads} database reads failed while fetching the meeting's media`,
+    'mediaFetching',
+    'warn',
+    { attemptsLeft },
+  );
+  if (attemptsLeft) return fetchUntilRead(getMedia, attemptsLeft - 1);
+  return { ...result, error: true, incomplete: true };
+};
+
 const fetchMeetingMediaForDay = async (
   dayDate: Date,
   meetingType: null | string,
 ) => {
   if (meetingType === 'we') {
     log('🌅 Fetching weekend meeting media', 'mediaFetching', 'info');
-    return await getWeMedia(dayDate);
+    return await fetchUntilRead(() => getWeMedia(dayDate));
   }
 
   if (meetingType === 'mw') {
     log('🌆 Fetching midweek meeting media', 'mediaFetching', 'info');
-    return await getMwMedia(dayDate);
+    return await fetchUntilRead(() => getMwMedia(dayDate));
   }
 
   return null;
@@ -2139,7 +2166,9 @@ const processQueuedMeetingDay = async (day: DateInfo) => {
   log('✅ Media fetched successfully', 'mediaFetching', 'info');
   day.mediaSections ??= [];
   createMeetingSections(day);
-  replaceMissingMediaByPubMediaId(day, fetchResult.media);
+  replaceMissingMediaByPubMediaId(day, fetchResult.media, {
+    incomplete: fetchResult.incomplete,
+  });
   applyFetchedSectionTitles(day, fetchResult.sectionTitles);
   updateFetchedMeetingDayStatus(day, fetchResult.error);
 };
@@ -3975,12 +4004,28 @@ const isCbsParagraph = (
 // tell (see getBibleReadingOrdinal).
 const USUAL_BIBLE_READING_PARAGRAPH = 17;
 
+type MediaItemSource = 'additional' | 'dynamic' | 'playlist' | 'watched';
+
+/** The media items of these, without the ones that couldn't be mapped. */
 export const dynamicMediaMapper = async (
   allMedia: MultimediaItem[],
   lookupDate: Date,
-  source: 'additional' | 'dynamic' | 'playlist' | 'watched',
+  source: MediaItemSource,
   bibleReadingParagraph?: null | number,
-): Promise<MediaItem[]> => {
+): Promise<MediaItem[]> =>
+  (await mapDynamicMedia(allMedia, lookupDate, source, bibleReadingParagraph))
+    .items;
+
+const mapDynamicMedia = async (
+  allMedia: MultimediaItem[],
+  lookupDate: Date,
+  source: MediaItemSource,
+  bibleReadingParagraph?: null | number,
+): Promise<{
+  /** Whether some media couldn't be mapped, and isn't in `items`. */
+  incomplete: boolean;
+  items: MediaItem[];
+}> => {
   const currentStateStore = useCurrentStateStore();
   const { currentSettings } = currentStateStore;
 
@@ -4089,11 +4134,37 @@ export const dynamicMediaMapper = async (
       : allMedia;
 
     // --- Map media ---------------------------------------------------------
-    const mediaItems = await Promise.all(
-      filteredMedia.map((m, index) =>
-        mapDynamicMediaItem(m, index, mapperContext, createPubMediaId),
-      ),
+    // One that can't be mapped is left out: it doesn't cost the meeting the
+    // others.
+    const mappedItems = await Promise.all(
+      filteredMedia.map(async (m, index) => {
+        try {
+          return await mapDynamicMediaItem(
+            m,
+            index,
+            mapperContext,
+            createPubMediaId,
+          );
+        } catch (e) {
+          errorCatcher(e, {
+            contexts: {
+              fn: {
+                issue: m.IssueTagNumber,
+                keySymbol: m.KeySymbol,
+                labelType: typeof m.Label,
+                mimeType: m.MimeType,
+                multimediaId: m.MultimediaId,
+                name: 'mapDynamicMedia',
+                source,
+                track: m.Track,
+              },
+            },
+          });
+          return null;
+        }
+      }),
     );
+    const mediaItems = mappedItems.filter((item) => item !== null);
 
     // --- Group by extractCaption ------------------------------------------
     // Each media file is listed once per day, where it first comes: the same
@@ -4169,10 +4240,13 @@ export const dynamicMediaMapper = async (
       });
     }
 
-    return grouped;
+    return {
+      incomplete: mediaItems.length < mappedItems.length,
+      items: grouped,
+    };
   } catch (e) {
     errorCatcher(e);
-    return [];
+    return { incomplete: true, items: [] };
   }
 };
 
@@ -4920,6 +4994,8 @@ const mergeWeekendSongs = (
 // of TS rejecting the property access on whichever branch omits it.
 interface MeetingMediaFetchResult {
   error: boolean;
+  /** Whether some of the meeting's media may be missing from `media`. */
+  incomplete?: boolean;
   media: Record<string, MediaItem[]>;
   sectionTitles?: Partial<Record<MediaSectionIdentifier, string>>;
 }
@@ -5100,14 +5176,15 @@ export const getWeMedia = async (
       meetingDate: formatDate(lookupDate, 'YYYYMMDD'),
       mepsLanguagesByMediaItem,
     });
-    const mediaForDay = await dynamicMediaMapper(
+    const { incomplete, items: mediaForDay } = await mapDynamicMedia(
       allMedia,
       lookupDate,
       'dynamic',
     );
 
     return {
-      error: false,
+      error: incomplete,
+      incomplete,
       media: { wt: mediaForDay },
       sectionTitles: title ? { wt: title } : undefined,
     };
@@ -5170,7 +5247,7 @@ export const getMwMedia = async (
           db.split('/').pop(),
       );
 
-    const mms = await getDocumentMultimediaItems(
+    const mms = await readDocumentMultimediaItems(
       { db, docId },
       currentStateStore.currentSettings?.includePrinted,
     );
@@ -5184,6 +5261,7 @@ export const getMwMedia = async (
     // );
 
     const {
+      incomplete: extractsIncomplete,
       items: extracts,
       mepsLanguagesByMediaItem: extractMepsLanguagesByMediaItem,
     } = await getDocumentExtractItems(
@@ -5208,15 +5286,18 @@ export const getMwMedia = async (
         meetingDate: formatDate(lookupDate, 'YYYYMMDD'),
         mepsLanguagesByMediaItem,
       })) || [];
-    const mediaForDay = await dynamicMediaMapper(
-      allMedia,
-      lookupDate,
-      'dynamic',
-      await getBibleReadingOrdinal(db, docId),
-    );
+    const { incomplete: mappingIncomplete, items: mediaForDay } =
+      await mapDynamicMedia(
+        allMedia,
+        lookupDate,
+        'dynamic',
+        await getBibleReadingOrdinal(db, docId),
+      );
+    const incomplete = extractsIncomplete || mappingIncomplete;
 
     return {
-      error: errors.length > 0,
+      error: incomplete || errors.length > 0,
+      incomplete,
       media: groupMediaByOriginalSection(mediaForDay),
     };
   } catch (e) {
@@ -5512,17 +5593,17 @@ export async function processMissingMediaInfo({
           { publicationFetcher },
         );
 
-        if (media.KeySymbol === 'nwt') {
-          const bibleDownload = downloadBibleMissingMedia(
-            media,
-            langwritten,
-            meetingDate,
-          );
-          mediaWasDownloaded = !!(await bibleDownload) || mediaWasDownloaded; // NOSONAR: sequential - each step needs the previous result
-          continue;
-        }
-
         try {
+          if (media.KeySymbol === 'nwt') {
+            const bibleDownload = downloadBibleMissingMedia(
+              media,
+              langwritten,
+              meetingDate,
+            );
+            mediaWasDownloaded = !!(await bibleDownload) || mediaWasDownloaded; // NOSONAR: sequential - each step needs the previous result
+            continue;
+          }
+
           const standardDownload = downloadStandardMissingMedia({
             isDynamicMedia,
             keepMediaLabels,
