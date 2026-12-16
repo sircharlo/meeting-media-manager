@@ -42,6 +42,8 @@
   "attemptingToFetchMemorialBannerAndIntroVideo": "Baixando a mídia que será exibida na Celebração",
   "audio-bible": "Gravações de áudio da Bíblia",
   "audio-bible-media": "Gravações de áudio da Tradução do Novo Mundo",
+  "audio-output-failed": "O som não está funcionando neste computador",
+  "audio-output-failed-explain": "A reprodução parou porque não foi possível reproduzir o som, mesmo após novas tentativas. Verifique os alto-falantes ou a tela por onde o som sai e as configurações de som deste computador e, depois, reproduza novamente.",
   "audio:": "Áudio:",
   "auto-update-app": "Baixar e instalar atualizações automaticamente",
   "auto-update-app-explain": "Esta opção deve sempre estar habilitada para receber os últimos recursos, melhorias e correções de bugs.",

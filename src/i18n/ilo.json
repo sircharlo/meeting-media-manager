@@ -42,6 +42,8 @@
   "attemptingToFetchMemorialBannerAndIntroVideo": "Agal-ala iti media a maipakita bayat ti Memorial",
   "audio-bible": "Audio recording ti Biblia",
   "audio-bible-media": "Dagiti audio recording manipud iti Baro a Lubong a Patarus",
+  "audio-output-failed": "Saan nga agandar ti uni iti daytoy a kompiuter",
+  "audio-output-failed-explain": "Nagsardeng ti media ta saan a mai-play ti unina, uray no napadas manen. Kitaem dagiti speaker wenno ti iskrin a pagruaran ti uni, ken dagiti setting ti uni daytoy a kompiuter, sa i-play manen ti media.",
   "audio:": "Audio:",
   "auto-update-app": "Automatiko nga i-download ken i-install dagiti update ti app",
   "auto-update-app-explain": "Rumbeng a kanayon a naka-enable daytoy nga opsion tapno maawatmo dagiti kabaruan a feature, pannakapasayaat, ken pannakaayos dagiti bug.",

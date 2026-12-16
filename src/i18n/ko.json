@@ -42,6 +42,8 @@
   "attemptingToFetchMemorialBannerAndIntroVideo": "기념식에 표시할 미디어를 다운로드 중입니다",
   "audio-bible": "성경 오디오 녹음",
   "audio-bible-media": "「신세계역」 오디오 파일",
+  "audio-output-failed": "이 컴퓨터에서 소리가 작동하지 않습니다",
+  "audio-output-failed-explain": "다시 시도해도 소리를 재생할 수 없어 미디어가 중지되었습니다. 소리가 나오는 스피커나 화면과 이 컴퓨터의 소리 설정을 확인한 다음 미디어를 다시 재생하십시오.",
   "audio:": "오디오:",
   "auto-update-app": "애플리케이션 자동 다운로드 및 업데이트",
   "auto-update-app-explain": "최신 기능, 개선 사항 및 버그 수정을 받으려면 활성화해 두십시오.",
