@@ -9,7 +9,7 @@ Za celoten seznam sprememb med različicami si oglejte našo datoteko CHANGELOG.
 ### ✨ Nove funkcije
 
 - ✨ **Točen čas**: Če ura računalnika zaostaja ali prehiteva za 30 sekund do 15 minut, M³ zdaj upošteva točen čas, ki ga sam preveri na spletu, in te o tem obvesti. Po točnem času se ravnajo odštevanje do shoda, časovnik shodov, glasba v ozadju, Zoom avtomatizacije in oddaljeni prikaz. Ura računalnika se ne spremeni. Če je odstopanje večje, datum, čas ali časovni pas ni pravilno nastavljen: M³ te takrat o tem obvesti in kot doslej upošteva uro računalnika. Če želiš vedno uporabljati uro računalnika, v razdelku **Globalne nastavitve** izklopi možnost **Popravi čas, kadar ura tega računalnika ni točna**.
-- ✨ **Languages**: M³ is now available in Japanese, Romanian and Swahili.
+- ✨ **Jeziki**: M³ je zdaj na voljo v japonščini, romunščini in svahiliju.
 
 ## v26.12.1
 
