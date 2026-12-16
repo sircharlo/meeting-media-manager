@@ -359,6 +359,8 @@ export const getMepsLanguagesByMediaItem = async (
 /**
  * Get BeginParagraphOrdinal and EndParagraphOrdinal from DocumentExtract for sjj items
  * This is used to fix unreliable ordinals in DocumentMultimedia for sjjm items
+ * The songbook is looked up by its English symbol: UndatedSymbol is in the
+ * workbook's language, e.g. 喜歌 in Japanese
  * @param db Database path
  * @param docId Document ID
  * @returns Array of ordinals sorted by SortPosition
@@ -387,7 +389,7 @@ export const getSjjExtractOrdinals = async (db: string, docId: number) => {
        INNER JOIN Extract ON DocumentExtract.ExtractId = Extract.ExtractId
        INNER JOIN RefPublication ON Extract.RefPublicationId = RefPublication.RefPublicationId
        WHERE DocumentExtract.DocumentId = ?
-       AND RefPublication.UndatedSymbol = 'sjj'
+       AND RefPublication.UniqueEnglishSymbol = 'sjj'
        ORDER BY DocumentExtract.SortPosition`,
       [docId],
     );
