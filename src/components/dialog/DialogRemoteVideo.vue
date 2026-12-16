@@ -162,6 +162,7 @@ import { errorCatcher } from 'src/helpers/error-catcher';
 import { getBestImageUrl } from 'src/helpers/jw-media';
 import { fetchJson } from 'src/utils/api';
 import { formatTime } from 'src/utils/time';
+import { keepValidVideos } from 'src/utils/website-data';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useJwStore } from 'stores/jw';
 import { computed, ref, watch } from 'vue';
@@ -250,6 +251,11 @@ const resetDialogState = () => {
   currentPage.value = 1;
 };
 
+const getSubcategoryKeys = (response: JwVideoCategory | null) =>
+  (response?.category?.subcategories ?? [])
+    .map((subcategory) => subcategory?.key)
+    .filter((key) => !!key);
+
 const getJwVideos = async () => {
   try {
     if (!currentSettings.value) return;
@@ -286,20 +292,19 @@ const getJwVideos = async () => {
       parentCategory: string;
     }[] = [{ key: 'LatestVideos', parentCategory: '' }];
     const subcategoriesRequest = await getSubcategories('VideoOnDemand');
-    const subcategoriesFirstLevel =
-      subcategoriesRequest?.category?.subcategories?.map((s) => s.key) || [];
+    const subcategoriesFirstLevel = getSubcategoryKeys(subcategoriesRequest);
     for (const subcategoryFirstLevel of subcategoriesFirstLevel) {
       const subRequest = await getSubcategories(subcategoryFirstLevel); // NOSONAR: sequential - one JW.org lookup at a time
       subcategories.push(
-        ...(subRequest?.category.subcategories.map((s) => {
-          return { key: s.key, parentCategory: subcategoryFirstLevel };
-        }) || []),
+        ...getSubcategoryKeys(subRequest).map((key) => ({
+          key,
+          parentCategory: subcategoryFirstLevel,
+        })),
       );
     }
     for (const category of subcategories) {
-      if (!category?.key) continue;
       const request = await getCategoryVideos(category.key); // NOSONAR: sequential - one JW.org lookup at a time
-      const newVideos = (request?.category?.media || []).filter(
+      const newVideos = keepValidVideos(request?.category?.media).filter(
         (video) => !remoteVideos.value.some((v) => v.guid === video.guid),
       );
       remoteVideos.value.push(...newVideos);

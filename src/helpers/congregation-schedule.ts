@@ -5,6 +5,7 @@ import type {
   MeetingLanguage,
   MeetingSearchResponse,
   NormalizedSchedule,
+  Schedule,
   ScheduleDetails,
   SettingsValues,
 } from 'src/types';
@@ -14,7 +15,7 @@ import { storeToRefs } from 'pinia';
 import { createTemporaryNotification } from 'src/helpers/notifications';
 import { log } from 'src/shared/vanilla';
 import { fetchJson } from 'src/utils/api';
-import { isInPast } from 'src/utils/date';
+import { isCalendarDate, isInPast } from 'src/utils/date';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useJwStore } from 'stores/jw';
 
@@ -79,44 +80,45 @@ export const findMeetingMediaLanguage = async (
   return null;
 };
 
+const isMeetingTime = ({ time, weekday }: Schedule['midweek']) =>
+  Number.isInteger(weekday) &&
+  weekday >= 1 &&
+  weekday <= 7 &&
+  /^([01]\d|2[0-3]):[0-5]\d$/.test(time);
+
+/**
+ * The days and times of a schedule, as the settings have them, or null when
+ * one of them isn't a day or a time: the profile then keeps its own.
+ */
+const toScheduleSettings = ({ midweek, weekend }: Schedule) => {
+  if (![midweek, weekend].every(isMeetingTime)) {
+    errorCatcher(new Error("The meetings site's schedule can't be used"), {
+      contexts: { fn: { midweek, name: 'toScheduleSettings', weekend } },
+    });
+    return null;
+  }
+  return {
+    mwDay: `${midweek.weekday - 1}`,
+    mwStartTime: midweek.time,
+    weDay: `${weekend.weekday - 1}`,
+    weStartTime: weekend.time,
+  } as const;
+};
+
 export const normalizeSchedule = (
   schedule: ScheduleDetails,
 ): NormalizedSchedule => {
   const normalized: NormalizedSchedule = {
-    current: null,
+    current: schedule.current && toScheduleSettings(schedule.current),
     future: null,
   };
 
-  if (schedule.current) {
-    normalized.current = {
-      mwDay: `${schedule.current.midweek.weekday - 1}`,
-      mwStartTime: schedule.current.midweek.time,
-      weDay: `${schedule.current.weekend.weekday - 1}`,
-      weStartTime: schedule.current.weekend.time,
-    };
-  }
+  const future = schedule.future && toScheduleSettings(schedule.future);
+  const date = schedule.futureDate?.replaceAll('-', '/');
+  if (!future || !isCalendarDate(date)) return normalized;
 
-  if (schedule.future && schedule.futureDate) {
-    if (isInPast(schedule.futureDate, true)) {
-      normalized.current = {
-        mwDay: `${schedule.future.midweek.weekday - 1}`,
-        mwStartTime: schedule.future.midweek.time,
-        weDay: `${schedule.future.weekend.weekday - 1}`,
-        weStartTime: schedule.future.weekend.time,
-      };
-    } else {
-      normalized.future = {
-        date: schedule.futureDate.replaceAll(
-          '-',
-          '/',
-        ) as `${number}/${number}/${number}`,
-        mwDay: `${schedule.future.midweek.weekday - 1}`,
-        mwStartTime: schedule.future.midweek.time,
-        weDay: `${schedule.future.weekend.weekday - 1}`,
-        weStartTime: schedule.future.weekend.time,
-      };
-    }
-  }
+  if (isInPast(date, true)) normalized.current = future;
+  else normalized.future = { date, ...future };
 
   return normalized;
 };
@@ -213,6 +215,8 @@ const runMeetingScheduleSync = async (
     if (!selectedMeeting) return 'unavailable';
 
     const normalized = normalizeOnlineMeetingSchedule(selectedMeeting);
+    if (!normalized.current) return 'unavailable';
+
     const changes = applyScheduleToSettings(settings, normalized);
     await handleScheduleSyncChanges(changes);
 
@@ -320,22 +324,22 @@ const handleScheduleSyncChanges = async (changes: {
   await fetchMedia();
 };
 
-const normalizeOnlineMeetingSchedule = (selectedMeeting: CongregationMeeting) =>
+/** '19:00:00' as '19:00' */
+const getOnlineMeetingTime = (time: unknown) =>
+  String(time).slice(0, 5) as `${number}:${number}`;
+
+export const normalizeOnlineMeetingSchedule = (
+  selectedMeeting: CongregationMeeting,
+) =>
   normalizeSchedule({
     changeStamp: null,
     current: {
       midweek: {
-        time: selectedMeeting.midweekMeetingTime.slice(
-          0,
-          5,
-        ) as `${number}:${number}`,
+        time: getOnlineMeetingTime(selectedMeeting.midweekMeetingTime),
         weekday: getOnlineMeetingWeekday(selectedMeeting.midweekMeetingDay),
       },
       weekend: {
-        time: selectedMeeting.weekendMeetingTime.slice(
-          0,
-          5,
-        ) as `${number}:${number}`,
+        time: getOnlineMeetingTime(selectedMeeting.weekendMeetingTime),
         weekday: getOnlineMeetingWeekday(selectedMeeting.weekendMeetingDay),
       },
     },

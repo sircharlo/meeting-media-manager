@@ -1,6 +1,6 @@
 import type { MultimediaItem, Publication } from 'src/types';
 
-import { fetchPubMediaLinks } from 'src/utils/api';
+import { fetchPubMediaLinks, fetchRaw } from 'src/utils/api';
 import { findBestResolution, isMediaLink } from 'src/utils/jw';
 import { findDb } from 'src/utils/sqlite';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -659,6 +659,87 @@ describe('jw-media edge cases', () => {
 
       const result = await promise;
       expect(result).toMatchObject({ new: true });
+    });
+  });
+
+  describe('a file whose size the website lists wrong', () => {
+    const url = 'https://cdn/file.mp4';
+
+    const serverSays = (size: number) =>
+      vi
+        .mocked(fetchRaw)
+        .mockResolvedValue(
+          new Response(null, { headers: { 'content-length': `${size}` } }),
+        );
+
+    const download = async () => {
+      vi.useFakeTimers();
+      downloadFileMock.mockResolvedValue({ key: 'dl', saveDir: '/dir' });
+      const { downloadFileIfNeeded } = await import('../jw-media');
+      const promise = downloadFileIfNeeded({ dir: '/dir', size: 1000, url });
+      await vi.advanceTimersByTimeAsync(0);
+      pathExistsMock.mockResolvedValue(true);
+      currentStateStore.downloadProgress.dl = { complete: true };
+      await vi.advanceTimersByTimeAsync(5000);
+      return promise;
+    };
+
+    it('uses the download when the server gives its size', async () => {
+      statMock.mockResolvedValue({ size: 990 });
+      serverSays(990);
+
+      await expect(download()).resolves.toEqual({
+        new: true,
+        path: '/dir/file.mp4',
+      });
+      expect(fetchRaw).toHaveBeenCalledWith(url, { method: 'HEAD' }, true);
+    });
+
+    it('still refuses a download that was cut short', async () => {
+      statMock.mockResolvedValue({ size: 400 });
+      serverSays(990);
+
+      await expect(download()).resolves.toEqual({
+        error: true,
+        path: '/dir/file.mp4',
+      });
+    });
+
+    it('does not ask the server about a file with the listed size', async () => {
+      statMock.mockResolvedValue({ size: 1000 });
+
+      await expect(download()).resolves.toMatchObject({ new: true });
+      expect(fetchRaw).not.toHaveBeenCalled();
+    });
+
+    it('does not download a complete file again', async () => {
+      pathExistsMock.mockResolvedValue(true);
+      statMock.mockResolvedValue({ size: 990 });
+      serverSays(990);
+      const { downloadFileIfNeeded } = await import('../jw-media');
+
+      await expect(
+        downloadFileIfNeeded({ dir: '/dir', size: 1000, url }),
+      ).resolves.toEqual({ new: false, path: '/dir/file.mp4' });
+      expect(downloadFileMock).not.toHaveBeenCalled();
+    });
+
+    it('plays background music from the file on disk', async () => {
+      pathExistsMock.mockResolvedValue(true);
+      statMock.mockResolvedValue({ size: 990 });
+      serverSays(990);
+      const { resolveBackgroundMusicPlaybackUrl } = await import('../jw-media');
+
+      await expect(
+        resolveBackgroundMusicPlaybackUrl({
+          filesize: 1000,
+          path: '/dir/file.mp4',
+          remoteUrl: url,
+          title: 'Song 1',
+          track: 1,
+        }),
+      ).resolves.toBe('file:///dir/file.mp4');
+      expect(downloadFileMock).not.toHaveBeenCalled();
     });
   });
 

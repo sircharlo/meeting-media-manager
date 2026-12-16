@@ -1,5 +1,7 @@
+import { createPersistedPinia } from 'app/test/vitest/mocks/pinia';
 import { createPinia, setActivePinia } from 'pinia';
 import { defaultSettings } from 'src/constants/settings';
+import { errorCatcher } from 'src/helpers/error-catcher';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
@@ -143,6 +145,84 @@ describe('serializeCongregationSettings / deserializeCongregationSettings', () =
 
     const deserialized = deserializeCongregationSettings(serialized);
     expect(deserialized.congregations.abc?.obsPassword).toBe('');
+  });
+});
+
+describe('saved profiles that cannot be read', () => {
+  const SAVED =
+    '{"congregations":{"abc":{"congregationName":"Springfield","lang":"E"}';
+
+  beforeEach(() => {
+    localStorage.clear();
+    vi.mocked(errorCatcher).mockClear();
+    localStorage.setItem('congregation-settings', SAVED);
+    setActivePinia(createPersistedPinia());
+  });
+
+  afterEach(() => {
+    localStorage.clear();
+  });
+
+  it('keeps a copy of them before anything replaces them', () => {
+    const store = useCongregationSettingsStore();
+    expect(store.congregations).toEqual({});
+
+    store.createCongregation();
+    store.$persist();
+
+    expect(localStorage.getItem('congregation-settings')).not.toBe(SAVED);
+    expect(localStorage.getItem('congregation-settings-unreadable')).toBe(
+      SAVED,
+    );
+  });
+
+  it.each([
+    ['in the middle', 'hunter2","lang":"E"}', '","lang":"E"}'],
+    ['with a quote in it', 'hun\\"ter2","lang":"E"}', '","lang":"E"}'],
+    ['ending with a backslash', 'hunter2\\\\","lang":"E"}', '","lang":"E"}'],
+    ['cut off', 'hunter2', '"'],
+    ['cut off in an escaped character', 'hunter2\\', '"'],
+  ])('leaves the OBS password out of the copy: %s', (_, saved, kept) => {
+    const start = '{"congregations":{"abc":{"obsPassword":"';
+    localStorage.setItem('congregation-settings', `${start}${saved}`);
+
+    useCongregationSettingsStore();
+
+    expect(localStorage.getItem('congregation-settings-unreadable')).toBe(
+      `${start}${kept}`,
+    );
+  });
+
+  it('leaves the OBS password of every profile out of the copy', () => {
+    localStorage.setItem(
+      'congregation-settings',
+      '{"congregations":{"a":{"obsPassword":"one"},"b":{"obsPassword":"two"}',
+    );
+
+    useCongregationSettingsStore();
+
+    expect(localStorage.getItem('congregation-settings-unreadable')).toBe(
+      '{"congregations":{"a":{"obsPassword":""},"b":{"obsPassword":""}',
+    );
+  });
+
+  it('reports them without quoting them', () => {
+    useCongregationSettingsStore();
+
+    expect(errorCatcher).toHaveBeenCalledExactlyOnceWith(
+      new Error("The saved profiles can't be read"),
+      {
+        contexts: {
+          fn: {
+            copyKept: true,
+            errorName: 'SyntaxError',
+            length: SAVED.length,
+            name: 'deserializeCongregationSettings',
+            startsAndEndsAsObject: true,
+          },
+        },
+      },
+    );
   });
 });
 

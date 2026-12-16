@@ -156,7 +156,7 @@ import {
   fetchCongregationSuggestions,
   fetchMeetingLocations,
   findMeetingMediaLanguage,
-  normalizeSchedule,
+  normalizeOnlineMeetingSchedule,
 } from 'src/helpers/congregation-schedule';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { createTemporaryNotification } from 'src/helpers/notifications';
@@ -264,34 +264,10 @@ const applyCongregation = async (congregation: CongregationSuggestion) => {
     }
 
     // Schedule
-    const normalized = normalizeSchedule({
-      changeStamp: null,
-      current: {
-        midweek: {
-          time: selectedMeeting.midweekMeetingTime.slice(
-            0,
-            5,
-          ) as `${number}:${number}`,
-          weekday:
-            selectedMeeting.midweekMeetingDay === 0
-              ? 7
-              : selectedMeeting.midweekMeetingDay,
-        },
-        weekend: {
-          time: selectedMeeting.weekendMeetingTime.slice(
-            0,
-            5,
-          ) as `${number}:${number}`,
-          weekday:
-            selectedMeeting.weekendMeetingDay === 0
-              ? 7
-              : selectedMeeting.weekendMeetingDay,
-        },
-      },
-      future: null,
-      futureDate: null,
-    });
-    applyScheduleToSettings(currentSettings.value, normalized);
+    applyScheduleToSettings(
+      currentSettings.value,
+      normalizeOnlineMeetingSchedule(selectedMeeting),
+    );
 
     if (congregation.name) {
       currentSettings.value.congregationName = congregation.name;

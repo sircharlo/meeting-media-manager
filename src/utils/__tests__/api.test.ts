@@ -93,6 +93,19 @@ describe('fetchYeartext', () => {
     expect(yeartext.wtlocale).toBe('E');
     expect(yeartext.yeartext).toBe(jwYeartext.content);
   });
+
+  it.each([
+    ['says the page does not exist', { ...jwYeartext, exists: false }],
+    ['has no text in it', { ...jwYeartext, content: null }],
+    ['is empty', null],
+  ])('has no yeartext when the answer %s', async (_name, answer) => {
+    clearFetchCache();
+    vi.mocked(globalThis.fetch).mockResolvedValue(
+      new Response(JSON.stringify(answer), { status: 200 }),
+    );
+
+    expect(await fetchYeartext('E', 'jw.org')).toEqual({ wtlocale: 'E' });
+  });
 });
 
 describe('fetchAnnouncements', () => {
@@ -774,6 +787,7 @@ describe('fetchMemorials', () => {
           2024: '2024/03/24',
           2025: '2025/04/12',
           2026: '2026/APR/01',
+          2027: '2027/02/30',
           2028: '',
           nope: '2027/04/01',
         }),
@@ -919,6 +933,32 @@ describe('fetchPubMediaLinks docid/pub fallback', () => {
     expect(fetchSpy).toHaveBeenCalledTimes(1);
     expect(response).toBeNull();
   });
+
+  it.each(['MP3', 'MP4'] as const)(
+    'leaves out the %s files without an address',
+    async (fileformat) => {
+      const file = {
+        file: { url: 'https://cdn.test/a' },
+        title: 'A',
+        track: 1,
+      };
+      vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            files: { E: { [fileformat]: [null, { track: 2 }, file] } },
+          }),
+          { status: 200 },
+        ),
+      );
+
+      const response = await fetchPubMediaLinks(
+        { fileformat, langwritten: 'E', pub: 'sjjm' },
+        pubMediaUrl,
+      );
+
+      expect(response?.files.E?.[fileformat]).toEqual([file]);
+    },
+  );
 
   it('does not retry when the docid lookup succeeds', async () => {
     const fetchSpy = vi

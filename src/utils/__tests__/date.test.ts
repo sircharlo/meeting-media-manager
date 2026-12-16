@@ -8,6 +8,7 @@ import {
   friendlyDayToJsDay,
   getLocalDate,
   getSpecificWeekday,
+  isCalendarDate,
   isInPast,
 } from '../date';
 import { pad } from '../general';
@@ -19,6 +20,30 @@ describe('friendlyDayToJsDay', () => {
     expect(friendlyDayToJsDay(0)).toBe(1);
     expect(friendlyDayToJsDay(3)).toBe(4);
     expect(friendlyDayToJsDay(6)).toBe(0);
+  });
+});
+
+describe('isCalendarDate', () => {
+  it.each(['2027/03/22', '2028/02/29', '2026/12/31'])('accepts %s', (date) => {
+    expect(isCalendarDate(date)).toBe(true);
+  });
+
+  it.each([
+    '2027/02/29',
+    '2027/04/31',
+    '2027/13/01',
+    '2027/00/10',
+    '2027/3/22',
+    '22/03/2027',
+    '2027-03-22',
+    '2027/03/22 ',
+    'yyyy/mm/dd',
+    '',
+    20270322,
+    null,
+    undefined,
+  ])('refuses %s', (value) => {
+    expect(isCalendarDate(value)).toBe(false);
   });
 });
 

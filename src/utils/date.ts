@@ -143,6 +143,26 @@ export const dateFromString = (
 };
 
 /**
+ * Whether a value is a date of the calendar, written the way M³ keeps dates:
+ * '2027/03/22' is, '22/03/2027' and '2027/02/30' aren't.
+ * @param value The value to check.
+ */
+export const isCalendarDate = (
+  value: unknown,
+): value is `${number}/${number}/${number}` => {
+  if (typeof value !== 'string' || !/^\d{4}\/\d{2}\/\d{2}$/.test(value)) {
+    return false;
+  }
+  const [year, month, day] = value.split('/').map(Number) as [
+    number,
+    number,
+    number,
+  ];
+  const date = new Date(year, month - 1, day);
+  return date.getMonth() === month - 1 && date.getDate() === day;
+};
+
+/**
  * Checks if a date is in the past.
  * @param lookupDate The date to check.
  * @param includeToday Whether to include today as a past date. Default is false.
