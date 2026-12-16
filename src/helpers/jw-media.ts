@@ -16,6 +16,8 @@ import type {
   MediaSectionIdentifier,
   MultimediaExtractItem,
   MultimediaItem,
+  PathProbe,
+  PathProbeStage,
   PlaylistTagItem,
   Publication,
   PublicationFetcher,
@@ -151,8 +153,9 @@ const {
   fileUrlToPath,
   fs,
   getZipEntries,
+  inspectPath,
   isSqliteDbCorrupt,
-  isUsablePath: isUsablePathRaw,
+  isUsablePath,
   join,
   pathToFileURL,
   readdir,
@@ -392,8 +395,19 @@ const getValidLocalSongPath = async (song: SongItem): Promise<string> => {
   }
 };
 
-const isUsablePathCache = new Map<string, boolean>();
-const inFlight = new Map<string, Promise<boolean>>();
+// The folders that could be written to this session, so each file of a
+// publication doesn't check its folder again. A folder that couldn't be
+// isn't kept: it may be fine the next time (a full disk with space again, a
+// drive that's back), and remembering it made M³ refuse every download to
+// it until it restarted (MMM-V2-3QB).
+const usableFolders = new Set<string>();
+
+const probeDownloadFolder = async (dir: string): Promise<PathProbe> => {
+  if (usableFolders.has(dir)) return { usable: true };
+  const probe = await inspectPath(dir);
+  if (probe.usable) usableFolders.add(dir);
+  return probe;
+};
 
 type InvalidJwpubRedownloadStatus = 'attempted' | 'failed' | 'recovered';
 
@@ -438,29 +452,6 @@ const isMemorialMeetingDate = (
 ) => {
   if (!meetingDate || !memorialDate) return false;
   return datesAreSame(meetingDate, memorialDate);
-};
-
-const isUsablePath = async (path: string) => {
-  if (isUsablePathCache.has(path)) {
-    return isUsablePathCache.get(path);
-  }
-
-  if (!inFlight.has(path)) {
-    const promise = isUsablePathRaw(path)
-      .then((result) => {
-        isUsablePathCache.set(path, result);
-        inFlight.delete(path);
-        return result;
-      })
-      .catch((err) => {
-        inFlight.delete(path);
-        throw err;
-      });
-
-    inFlight.set(path, promise);
-  }
-
-  return inFlight.get(path);
 };
 
 export const getJwLangCode = (mepsId?: number): JwLangCode | null => {
@@ -1927,11 +1918,18 @@ export const downloadFileIfNeeded = async ({
   }
 
   let destinationPath = '';
+  // What M³ couldn't do in the folder, when it can't be used.
+  let failedProbeStage: PathProbeStage | undefined;
 
   try {
     const currentStateStore = useCurrentStateStore();
-    const dirIsUsable = await isUsablePath(dir);
-    if (!dirIsUsable) throw new Error('Unusable path');
+    const probe = await probeDownloadFolder(dir);
+    if (!probe.usable) {
+      failedProbeStage = probe.stage;
+      // The folder's own error, so that the report says why, and a full disk
+      // is told to the user like any other.
+      throw Object.assign(new Error(probe.message), { code: probe.code });
+    }
     if (!filename) filename = basename(url); // NOSONAR: '' means not set
     filename = sanitizeFilename(filename);
     destinationPath = join(dir, filename);
@@ -1984,6 +1982,7 @@ export const downloadFileIfNeeded = async ({
       contexts: {
         fn: {
           dir,
+          failedProbeStage,
           filename,
           lowPriority,
           meetingDate,

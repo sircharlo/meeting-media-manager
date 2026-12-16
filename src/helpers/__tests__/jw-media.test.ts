@@ -248,6 +248,7 @@ describe('jw-media helpers', () => {
         stat: statMock,
       },
       getZipEntries: getZipEntriesMock,
+      inspectPath: vi.fn(async () => ({ usable: true })),
       isSqliteDbCorrupt: isSqliteDbCorruptMock,
       isUsablePath: isUsablePathMock,
       join: joinMock,

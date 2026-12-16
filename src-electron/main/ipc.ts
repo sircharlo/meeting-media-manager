@@ -56,6 +56,7 @@ import {
   extractNestedZipEntry,
   getAppDataPath,
   getZipEntries,
+  inspectPath,
   isUsablePath,
   openFileDialog,
   openFolderDialog,
@@ -604,6 +605,7 @@ handleIpcInvoke('getSnapConnections', () => getSnapConnections());
 handleIpcInvoke('getUserDataPath', () => app.getPath('userData'));
 handleIpcInvoke('getLocales', () => app.getPreferredSystemLanguages());
 handleIpcInvoke('isUsablePath', async (_e, p: string) => isUsablePath(p));
+handleIpcInvoke('inspectPath', async (_e, p: string) => inspectPath(p));
 handleIpcInvoke('startZoomHelper', async () => startZoomHelper());
 handleIpcSend('stopZoomHelper', () => stopZoomHelper());
 handleIpcInvoke('restartZoomHelper', async () => restartZoomHelper());

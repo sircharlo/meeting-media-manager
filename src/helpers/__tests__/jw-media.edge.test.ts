@@ -1,4 +1,4 @@
-import type { MultimediaItem, Publication } from 'src/types';
+import type { MultimediaItem, PathProbe, Publication } from 'src/types';
 
 import { fetchPubMediaLinks, fetchRaw } from 'src/utils/api';
 import { findBestResolution, isMediaLink } from 'src/utils/jw';
@@ -21,6 +21,7 @@ const basenameMock = vi.fn(
 );
 const extnameMock = vi.fn(() => '.mp4');
 const isUsablePathMock = vi.fn(async () => true);
+const inspectPathMock = vi.fn<(path: string) => Promise<PathProbe>>();
 
 const currentStateStore = {
   currentCongregation: '',
@@ -219,6 +220,7 @@ describe('jw-media edge cases', () => {
     isInPastMock.mockReturnValue(false);
     pathExistsMock.mockResolvedValue(false);
     isUsablePathMock.mockResolvedValue(true);
+    inspectPathMock.mockReset().mockResolvedValue({ usable: true });
     formatDateMock.mockImplementation(
       (date: Date) => date.toISOString().split('T')[0] ?? '',
     );
@@ -242,6 +244,7 @@ describe('jw-media edge cases', () => {
         stat: statMock,
       },
       getZipEntries: vi.fn(),
+      inspectPath: inspectPathMock,
       isUsablePath: isUsablePathMock,
       join: joinMock,
       pathToFileURL: vi.fn((path: string) => `file://${path}`),
@@ -659,6 +662,69 @@ describe('jw-media edge cases', () => {
 
       const result = await promise;
       expect(result).toMatchObject({ new: true });
+    });
+  });
+
+  // MMM-V2-3QB: a folder that couldn't be written to once was remembered as
+  // unusable until M³ restarted, and the report didn't say why.
+  describe("a publication folder that can't be used", () => {
+    const FULL_DISK: PathProbe = {
+      code: 'ENOSPC',
+      message: "ENOSPC: no space left on device, mkdir '/dir/.cache-test'",
+      stage: 'write',
+      usable: false,
+    };
+
+    // A file that's already there, so nothing is left to download once the
+    // folder can be used.
+    const download = async () => {
+      pathExistsMock.mockResolvedValue(true);
+      statMock.mockResolvedValue({ size: 1000 });
+      const { downloadFileIfNeeded } = await import('../jw-media');
+      return downloadFileIfNeeded({
+        dir: '/dir',
+        size: 1000,
+        url: 'https://cdn/file.mp4',
+      });
+    };
+
+    it('is checked again on the next try', async () => {
+      inspectPathMock.mockResolvedValueOnce(FULL_DISK);
+
+      await expect(download()).resolves.toMatchObject({ error: true });
+      await expect(download()).resolves.toEqual({
+        new: false,
+        path: '/dir/file.mp4',
+      });
+    });
+
+    it('is not checked again for each file once it can be used', async () => {
+      await download();
+      await download();
+
+      expect(inspectPathMock).toHaveBeenCalledExactlyOnceWith('/dir');
+    });
+
+    it("is reported with the folder's own error", async () => {
+      inspectPathMock.mockResolvedValueOnce(FULL_DISK);
+
+      await download();
+
+      expect(errorCatcherMock).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({
+          code: 'ENOSPC',
+          message: "ENOSPC: no space left on device, mkdir '/dir/.cache-test'",
+        }),
+        {
+          contexts: {
+            fn: expect.objectContaining({
+              dir: '/dir',
+              failedProbeStage: 'write',
+              name: 'downloadFileIfNeeded',
+            }),
+          },
+        },
+      );
     });
   });
 

@@ -359,6 +359,8 @@ export interface ElectronApi {
   ) => Promise<null | ZoomLayoutTargets>;
   hideFileOnWindows: (filePath: string) => Promise<void>;
   inferExtension: (filename: string, filetype?: string) => Promise<string>;
+  /** Tries to write to a folder, and says what went wrong when it can't. */
+  inspectPath: (path: string) => Promise<PathProbe>;
   /** `true` when the app was launched with `M3_DEMO_MODE` set, for automated screenshotting. */
   isDemoMode: boolean;
   /** `true` for a local dev build (`quasar dev`), `false` for packaged/prod/test builds. */
@@ -386,6 +388,7 @@ export interface ElectronApi {
    * corruption and resolves `false`.
    */
   isSqliteDbCorrupt: (dbPath: string) => Promise<boolean>;
+  /** Whether M³ can use a folder: {@link inspectPath} without the reason. */
   isUsablePath: (path: string) => Promise<boolean>;
   join: typeof join;
   launchZoomMeeting: (meetingId: string) => void;
@@ -714,6 +717,7 @@ export type ElectronIpcInvokeKey =
   | 'getUserDataPath'
   | 'getZipEntries'
   | 'getZoomLayoutTargets'
+  | 'inspectPath'
   | 'isDownloadComplete'
   | 'isDownloadErrorExpected'
   | 'isOnline'
@@ -856,6 +860,21 @@ export type MediaAccessStatus =
   'denied' | 'granted' | 'not-determined' | 'restricted' | 'unknown';
 
 export type NavigateWebsiteAction = 'back' | 'forward' | 'refresh';
+
+/** Whether M³ can use a folder, and if not, what it ran into. */
+export type PathProbe =
+  | {
+      /** The filesystem error's code, such as EACCES, when it has one. */
+      code?: string;
+      /** The error's own message. */
+      message: string;
+      /** What M³ was doing: writing a file, or reading one already there. */
+      stage?: PathProbeStage;
+      usable: false;
+    }
+  | { usable: true };
+
+export type PathProbeStage = 'cleanup' | 'read-existing' | 'write';
 
 /** Sentry capture context a preload error can carry to the main process. */
 export interface PreloadErrorContext {

@@ -149,6 +149,7 @@ const electronApi: ElectronApi = {
     invoke('getZoomLayoutTargets', preferences, screens),
   hideFileOnWindows,
   inferExtension,
+  inspectPath: (p) => invoke('inspectPath', p),
   isDemoMode: IS_DEMO_MODE,
   isDev: IS_DEV,
   isDownloadComplete: (downloadId: string) =>
