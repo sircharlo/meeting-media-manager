@@ -54,6 +54,7 @@ export const electronApi: ElectronApi = {
   convertHeic: function (image) {
     throw new Error('Function not implemented.');
   },
+  countFailedSqliteReads: async () => 0,
   createVideoFromNonVideo: function (originalFile, ffmpegPath) {
     throw new Error('Function not implemented.');
   },

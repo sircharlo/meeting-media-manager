@@ -790,5 +790,40 @@ describe('jw-media edge cases', () => {
       expect(books[0]?.pubName).toBe('Y book 10');
       expect(Object.keys(books[0]?.files ?? {})).toEqual(['Y']);
     });
+
+    it("still fetches a meeting's other media when a Bible reading's list can't be read", async () => {
+      vi.mocked(fetchPubMediaLinks).mockImplementation(
+        async ({ booknum, langwritten, pub }) =>
+          (pub === 'nwt'
+            ? { booknum, files: { [langwritten]: { MP3: [null] } } }
+            : null) as unknown as Publication,
+      );
+      const { processMissingMediaInfo } = await import('../jw-media');
+
+      await processMissingMediaInfo({
+        allMedia: [
+          {
+            BookNumber: 1,
+            ChapterNumber: 1,
+            KeySymbol: 'nwt',
+            MimeType: 'audio/mpeg',
+          } as MultimediaItem,
+          {
+            KeySymbol: 'pk',
+            MimeType: 'video/mp4',
+            Track: 7,
+          } as MultimediaItem,
+        ],
+      });
+
+      expect(
+        vi
+          .mocked(fetchPubMediaLinks)
+          .mock.calls.some(
+            ([publication]) =>
+              publication.pub === 'pk' && publication.track === 7,
+          ),
+      ).toBe(true);
+    });
   });
 });

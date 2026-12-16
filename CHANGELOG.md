@@ -11,6 +11,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - 🐞 **Media Fetching**: A picture or video of the **Apply Yourself to the Field Ministry** part, like the picture for **What Would You Say?** in the week of December 14, 2026, could be listed under **Treasures From God's Word** instead. It's now listed in its own section. The media of a section is now also in the order of the workbook: a picture of the workbook could come before the pictures of a publication referred to earlier in the same part. Weeks already loaded are corrected with **Refresh meeting media**.
 - 🐞 **Media Fetching**: For congregations that include the media of the **Teaching** brochure, the media for the Bible reading's study point was listed under **Apply Yourself to the Field Ministry** in many weeks. M³ now finds where **Treasures From God's Word** ends in each week's workbook, instead of taking it to be at the same place every week.
 - 🐞 **Congregation Lookup**: Keep the profile's media language when M³ can't tell which one the congregation uses, and say so, instead of switching to English.
+- 🐞 **Media Fetching**: Guard against publications that can't be read and media items with damaged information, so that one of them doesn't empty a whole meeting: M³ tries again, keeps the media the meeting already had, lists everything else and shows that something went wrong.
 
 ## v26.12.4
 

@@ -190,6 +190,8 @@ export interface ElectronApi {
     request: PlaybackConversionRequest,
   ) => Promise<PlaybackConversionResult>;
   convertHeic: (image: ConversionOptions) => Promise<ArrayBuffer>;
+  /** How many database reads failed since launch: those answer an empty list. */
+  countFailedSqliteReads: () => Promise<number>;
   createVideoFromNonVideo: (
     originalFile: string,
     ffmpegPath: string,
@@ -682,6 +684,7 @@ export type ElectronIpcInvokeKey =
   | 'closeSqliteConnections'
   | 'convertForPlayback'
   | 'convertHeic'
+  | 'countFailedSqliteReads'
   | 'createVideoFromNonVideo'
   | 'downloadFile'
   | 'ensureMacosFolderPermission'

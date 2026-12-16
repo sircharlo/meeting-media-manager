@@ -185,10 +185,14 @@ export function deduplicateById<T extends { uniqueId: string }>(
  * (see keepMediaItemNotes).
  * @param targetDay The day object containing mediaSections to search and modify
  * @param newMediaItems Record of section identifiers to arrays of new media items
+ * @param options How to replace them
+ * @param options.incomplete Whether the fetch may have missed some items: the
+ * ones it didn't return then stay
  */
 export function replaceMissingMediaByPubMediaId(
   targetDay: DateInfo,
   newMediaItems: Record<string, MediaItem[]> | undefined,
+  { incomplete = false }: { incomplete?: boolean } = {},
 ): void {
   // FE-2 follow-up (full-audit backlog): tracks, per actual target section
   // (resolved via each item's own originalSection - not necessarily the
@@ -301,7 +305,9 @@ export function replaceMissingMediaByPubMediaId(
       if (existingItem.source !== 'dynamic' || !existingItem.pubMediaId) {
         return true;
       }
-      if (seenPubMediaIds.has(existingItem.pubMediaId)) return true;
+      if (incomplete || seenPubMediaIds.has(existingItem.pubMediaId)) {
+        return true;
+      }
       if (currentlyPlayingUrl && existingItem.fileUrl === currentlyPlayingUrl) {
         return true;
       }

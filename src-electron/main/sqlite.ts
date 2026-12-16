@@ -363,6 +363,21 @@ const corruptDbPaths = new Set<string>();
 const SQLITE_CANTOPEN = 14;
 const reportedCantOpenPaths = new Set<string>();
 
+// SQLite's primary result code for a query the database can't answer (e.g. a
+// table it doesn't have): the same every time, however often it's read.
+const SQLITE_ERROR = 1;
+
+// How many reads failed since launch, whether or not they were reported.
+let failedReads = 0;
+
+/**
+ * How many database reads failed since launch: a damaged, locked or missing
+ * file, or a worker that stalled. executeQuery() answers those with an empty
+ * list, like a query without results, so a caller that has to tell them apart
+ * compares this count before and after.
+ */
+export const countFailedReads = () => failedReads;
+
 const getSqliteErrcode = (error: unknown) => {
   const errcode = (error as undefined | { errcode?: unknown })?.errcode;
   return typeof errcode === 'number' ? errcode : undefined;
@@ -425,6 +440,7 @@ const describeUnopenableDb = async (dbPath: string) => {
 const handleQueryError = async (e: unknown, dbPath: string, query: string) => {
   const errcode = getSqliteErrcode(e);
   const primaryErrcode = getPrimaryErrcode(errcode);
+  if (primaryErrcode !== SQLITE_ERROR) failedReads += 1;
   const cloudProvider = getCloudStorageProvider(dbPath);
   const isIoError = primaryErrcode === SQLITE_IOERR;
 
