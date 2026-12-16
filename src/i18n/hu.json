@@ -149,6 +149,8 @@
   "congregation-lookup-error-explain-offline": "Jelenleg offline állapotban van. Ellenőrizze az internetkapcsolatát, és próbálja újra.",
   "congregation-lookup-error-explain-online": "Hiba történt a keresés során. Próbálja újra.",
   "congregation-lookup-explain": "Adjon meg kulcsszavakat, például a gyülekezet nevét, valamint a várost vagy a területet, ahol a gyülekezet található. Ennek alapján megpróbáljuk automatikusan lekérdezni az összejövetelek időpontjait és nyelvét.",
+  "congregation-lookup-language-unknown": "The media language wasn't changed",
+  "congregation-lookup-language-unknown-explain": "M³ couldn't tell which media language this congregation uses. Make sure the right one is selected.",
   "congregationIdentity": "Gyülekezet adatai",
   "congregationMeetings": "Gyülekezeti összejövetelek",
   "congregationMeetingsDescription": "A gyülekezeteddel és az összejövetelek ütemezésével kapcsolatos beállítások",
