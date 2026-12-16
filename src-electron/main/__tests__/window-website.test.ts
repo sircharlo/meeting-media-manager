@@ -16,6 +16,7 @@ vi.mock('src-electron/constants', () => ({
 
 vi.mock('src-electron/main/utils', () => ({
   captureElectronError,
+  isTrustedNavigationTarget: () => true,
 }));
 
 vi.mock('src-electron/main/window/window-base', () => ({
@@ -41,6 +42,7 @@ const mockWebsiteWindow = () => {
     getSize: vi.fn(() => [1920, 1080]),
     getTitle: vi.fn(() => 'Website Stream'),
     isDestroyed: vi.fn(() => false),
+    loadURL: vi.fn(async () => undefined),
     on: vi.fn(),
     setAspectRatio: vi.fn(),
     show: vi.fn(),
@@ -49,7 +51,8 @@ const mockWebsiteWindow = () => {
         pageListeners.set(event, listener);
       }),
       setVisualZoomLevelLimits: vi.fn(async () => undefined),
-      setWindowOpenHandler: vi.fn(),
+      setWindowOpenHandler:
+        vi.fn<(handler: (details: { url: string }) => unknown) => void>(),
     },
   };
   return { pageListeners, win };
@@ -102,6 +105,57 @@ describe('createWebsiteWindow - pages that fail to load', () => {
       );
     },
   );
+});
+
+// MMM-V2-3PV: a link to a publication's file opens in a new tab.
+describe('createWebsiteWindow - links that open a new window', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  const openLink = async (url: string, loadError: Error) => {
+    const { createWindow } =
+      await import('src-electron/main/window/window-base');
+    const { createWebsiteWindow, websiteWindowInfo } =
+      await import('../window/window-website');
+    const { win } = mockWebsiteWindow();
+    win.loadURL.mockRejectedValue(loadError);
+    vi.mocked(createWindow).mockReturnValue(win as never);
+    websiteWindowInfo.websiteWindow = null;
+
+    createWebsiteWindow({ langCode: 'am', langSymbol: 'AM', site: undefined });
+    const [handler] = win.webContents.setWindowOpenHandler.mock.calls[0] ?? [];
+    const response = handler?.({ url });
+    await Promise.resolve();
+    expect(win.loadURL).toHaveBeenCalledExactlyOnceWith(url);
+    expect(response).toEqual({ action: 'deny' });
+  };
+
+  const loadError = (code: string, errno: number) =>
+    Object.assign(new Error(`${code} (${errno}) loading the link`), {
+      code,
+      errno,
+    });
+
+  it("doesn't report a link that downloads a file", async () => {
+    await openLink(
+      'https://example.org/publication.jwpub',
+      loadError('ERR_FAILED', -2),
+    );
+
+    expect(captureElectronError).not.toHaveBeenCalled();
+  });
+
+  it('still reports a page that fails to load', async () => {
+    const error = loadError('ERR_EMPTY_RESPONSE', -324);
+    await openLink('https://example.org/page', error);
+
+    expect(captureElectronError).toHaveBeenCalledExactlyOnceWith(error, {
+      contexts: {
+        fn: { name: 'createWebsiteWindow.setWindowOpenHandler' },
+      },
+    });
+  });
 });
 
 describe('window-website cursor indicator', () => {
