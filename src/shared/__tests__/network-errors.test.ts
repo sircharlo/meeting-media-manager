@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { isChromiumNetworkError, isFetchNetworkError } from '../network-errors';
+import {
+  isChromiumNetworkError,
+  isFetchNetworkError,
+  isLoadWithoutPage,
+} from '../network-errors';
 
 // MMM-V2-3P7: a website window load that failed because the computer
 // couldn't look the site up. Electron gives Chromium's net error name as
@@ -35,6 +39,20 @@ describe('isChromiumNetworkError', () => {
     expect(isChromiumNetworkError(undefined)).toBe(false);
     expect(isChromiumNetworkError(null)).toBe(false);
     expect(isChromiumNetworkError({ code: -105 })).toBe(false);
+  });
+});
+
+// What Electron 45 rejects loadURL with, seen with a local server: a file to
+// download, a page whose server hangs up, and one replaced by another load.
+describe('isLoadWithoutPage', () => {
+  it.each([
+    [{ code: 'ERR_FAILED', errno: -2 }, true],
+    [{ code: 'ERR_EMPTY_RESPONSE', errno: -324 }, false],
+    [{ code: 'ERR_ABORTED', errno: -3 }, false],
+    [new Error('ERR_FAILED'), false],
+    [undefined, false],
+  ])('tells a load without a page from a failed one: %o', (error, expected) => {
+    expect(isLoadWithoutPage(error)).toBe(expected);
   });
 });
 

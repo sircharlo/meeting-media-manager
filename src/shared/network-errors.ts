@@ -49,6 +49,15 @@ export const isChromiumNetworkError = (error: unknown): boolean => {
   return typeof code === 'string' && CHROMIUM_NETWORK_ERROR_CODES.has(code);
 };
 
+/**
+ * Whether a loadURL was for something that isn't a page, such as a file to
+ * download. Electron rejects with this code when the load stops without
+ * finishing or failing; a page that fails to load nearly always has a more
+ * precise one.
+ */
+export const isLoadWithoutPage = (error: unknown): boolean =>
+  (error as null | undefined | { code?: unknown })?.code === 'ERR_FAILED';
+
 export function isFetchNetworkError(error: unknown): boolean {
   if (!(error instanceof Error)) return false;
 
