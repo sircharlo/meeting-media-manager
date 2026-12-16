@@ -9,7 +9,8 @@ const SONG = 'song';
 const DOC_ID = 7;
 
 interface WorkbookWeek {
-  extracts: { ordinal: number; symbol: string }[];
+  // localSymbol: the symbol in the workbook's language, if it's not the same.
+  extracts: { localSymbol?: string; ordinal: number; symbol: string }[];
   media: { name: string; ordinal: number }[];
 }
 
@@ -48,10 +49,10 @@ const createWorkbook = ({ extracts, media }: WorkbookWeek) => {
       ordinal,
     );
   });
-  extracts.forEach(({ ordinal, symbol }, index) => {
+  extracts.forEach(({ localSymbol, ordinal, symbol }, index) => {
     db.prepare('INSERT INTO RefPublication VALUES (?, ?, ?)').run(
       index + 1,
-      symbol,
+      localSymbol ?? symbol,
       symbol,
     );
     db.prepare('INSERT INTO Extract VALUES (?, ?)').run(index + 1, index + 1);
@@ -121,31 +122,40 @@ describe('getDocumentMultimediaItems: paragraphs of a workbook week', () => {
     ]);
   });
 
-  it('still lines the media up with a song that had to be moved', async () => {
-    const { getDocumentMultimediaItems } = await openWorkbook({
-      extracts: songExtracts(3, 30, 43),
-      media: [
-        { name: 'song-49', ordinal: 3 },
-        { name: 'treasures.jpg', ordinal: 5 },
-        { name: 'song-153', ordinal: 50 },
-        { name: 'video-scene.jpg', ordinal: 54 },
-        { name: 'song-133', ordinal: 63 },
-      ],
-    });
+  it.each([
+    { language: 'English', localSymbol: 'sjj' },
+    { language: 'Japanese', localSymbol: '喜歌' },
+  ])(
+    'lines the media up with a song that had to be moved ($language)',
+    async ({ localSymbol }) => {
+      const { getDocumentMultimediaItems } = await openWorkbook({
+        extracts: songExtracts(3, 30, 43).map((extract) => ({
+          ...extract,
+          localSymbol,
+        })),
+        media: [
+          { name: 'song-49', ordinal: 3 },
+          { name: 'treasures.jpg', ordinal: 5 },
+          { name: 'song-153', ordinal: 50 },
+          { name: 'video-scene.jpg', ordinal: 54 },
+          { name: 'song-133', ordinal: 63 },
+        ],
+      });
 
-    const items = await getDocumentMultimediaItems(
-      { db: 'mwb.db', docId: DOC_ID },
-      false,
-    );
+      const items = await getDocumentMultimediaItems(
+        { db: 'mwb.db', docId: DOC_ID },
+        false,
+      );
 
-    expect(paragraphsOf(items)).toEqual([
-      ['song-49', 3],
-      ['treasures.jpg', 4],
-      ['song-153', 30],
-      ['video-scene.jpg', 31],
-      ['song-133', 43],
-    ]);
-  });
+      expect(paragraphsOf(items)).toEqual([
+        ['song-49', 3],
+        ['treasures.jpg', 4],
+        ['song-153', 30],
+        ['video-scene.jpg', 31],
+        ['song-133', 43],
+      ]);
+    },
+  );
 });
 
 describe('getBibleReadingOrdinal', () => {
