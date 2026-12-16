@@ -42,6 +42,8 @@
   "attemptingToFetchMemorialBannerAndIntroVideo": "Kinukuha ang media na ipapakita sa Memoryal",
   "audio-bible": "Audio rekording ng Bibliya",
   "audio-bible-media": "Mga audio rekording mula sa Bagong Sanlibutang Salin",
+  "audio-output-failed": "Hindi gumagana ang tunog sa computer na ito",
+  "audio-output-failed-explain": "Huminto ang media dahil hindi ma-play ang tunog nito kahit sinubukan uli. Tingnan ang mga speaker o ang screen na nilalabasan ng tunog, pati ang mga sound setting ng computer na ito, saka i-play uli ang media.",
   "audio:": "Audio:",
   "auto-update-app": "Awtomatikong mag-download at mag-install ng mga update",
   "auto-update-app-explain": "Dapat laging naka-enable ang opsiyon na ito para matanggap mo ang mga pinakabagong feature, pagpapahusay, at pag-aayos ng bug.",
