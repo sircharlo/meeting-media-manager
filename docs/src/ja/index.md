@@ -9,19 +9,19 @@ hero:
   actions:
     - theme: brand
       text: ダウンロード
-      link: /download
+      link: /ja/download
     - theme: brand
       text: 概要
-      link: /about
+      link: /ja/about
     - theme: brand
       text: ユーザーガイド
-      link: /user-guide
+      link: /ja/user-guide
     - theme: brand
       text: 設定ガイド
-      link: /settings-guide
+      link: /ja/settings-guide
     - theme: brand
       text: FAQ
-      link: /faq
+      link: /ja/faq
 features:
   - icon: 🚀
     title: メディアの自動管理

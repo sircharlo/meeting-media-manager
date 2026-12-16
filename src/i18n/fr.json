@@ -149,6 +149,8 @@
   "congregation-lookup-error-explain-offline": "Vous êtes actuellement hors ligne. Vérifiez votre connexion internet et réessayez.",
   "congregation-lookup-error-explain-online": "Une erreur s'est produite lors de la recherche. Veuillez réessayer.",
   "congregation-lookup-explain": "Entrez des mots-clés tels que le nom de votre assemblée locale ainsi que la ville ou la zone dans laquelle elle se trouve. Ces informations seront utilisées pour tenter de récupérer automatiquement l'horaire et la langue des réunions.",
+  "congregation-lookup-language-unknown": "The media language wasn't changed",
+  "congregation-lookup-language-unknown-explain": "M³ couldn't tell which media language this congregation uses. Make sure the right one is selected.",
   "congregationIdentity": "Identification de l'assemblée locale",
   "congregationMeetings": "Réunions de l'assemblée locale",
   "congregationMeetingsDescription": "Paramètres relatifs à votre assemblée locale et à l'horaire des réunions",
