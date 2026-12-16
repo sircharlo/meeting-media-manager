@@ -42,6 +42,8 @@
   "attemptingToFetchMemorialBannerAndIntroVideo": "Récupération des médias à afficher pendant le Mémorial",
   "audio-bible": "Enregistrement audio de la Bible",
   "audio-bible-media": "Enregistrements audio de la Traduction du monde nouveau",
+  "audio-output-failed": "Le son ne fonctionne pas sur cet ordinateur",
+  "audio-output-failed-explain": "Le média s'est arrêté parce que le son n'a pas pu être lu, même après de nouveaux essais. Vérifiez les haut-parleurs ou l'écran d'où sort le son, ainsi que les paramètres audio de cet ordinateur, puis relancez le média.",
   "audio:": "Audio :",
   "auto-update-app": "Télécharger et installer automatiquement les mises à jour de l'application",
   "auto-update-app-explain": "Cette option devrait toujours être activée pour recevoir les dernières fonctionnalités, améliorations et corrections de bogues.",
