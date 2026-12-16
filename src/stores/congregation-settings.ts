@@ -100,13 +100,23 @@ export const missingSettingsBackfillOverrides: Partial<SettingsValues> = {
 const UNREADABLE_PROFILES_KEY = 'congregation-settings-unreadable';
 
 /**
+ * Empties the OBS passwords in the text of the saved profiles, also one cut
+ * off at the end of the text.
+ */
+const withoutObsPasswords = (data: string) =>
+  data.replaceAll(/"obsPassword":"(?:[^"\\]|\\.)*\\?"?/gs, '"obsPassword":""');
+
+/**
  * Keeps a copy of saved profiles that can't be read, and reports them. The
  * store starts empty without them, and its next save replaces them.
+ *
+ * The copy leaves out the OBS passwords: nothing ever removes it, and they're
+ * plain text on a computer that can't encrypt them.
  */
 const keepUnreadableProfiles = (data: string, error: unknown) => {
   let copyKept = true;
   try {
-    localStorage.setItem(UNREADABLE_PROFILES_KEY, data);
+    localStorage.setItem(UNREADABLE_PROFILES_KEY, withoutObsPasswords(data));
   } catch {
     copyKept = false;
   }

@@ -176,6 +176,36 @@ describe('saved profiles that cannot be read', () => {
     );
   });
 
+  it.each([
+    ['in the middle', 'hunter2","lang":"E"}', '","lang":"E"}'],
+    ['with a quote in it', 'hun\\"ter2","lang":"E"}', '","lang":"E"}'],
+    ['ending with a backslash', 'hunter2\\\\","lang":"E"}', '","lang":"E"}'],
+    ['cut off', 'hunter2', '"'],
+    ['cut off in an escaped character', 'hunter2\\', '"'],
+  ])('leaves the OBS password out of the copy: %s', (_, saved, kept) => {
+    const start = '{"congregations":{"abc":{"obsPassword":"';
+    localStorage.setItem('congregation-settings', `${start}${saved}`);
+
+    useCongregationSettingsStore();
+
+    expect(localStorage.getItem('congregation-settings-unreadable')).toBe(
+      `${start}${kept}`,
+    );
+  });
+
+  it('leaves the OBS password of every profile out of the copy', () => {
+    localStorage.setItem(
+      'congregation-settings',
+      '{"congregations":{"a":{"obsPassword":"one"},"b":{"obsPassword":"two"}',
+    );
+
+    useCongregationSettingsStore();
+
+    expect(localStorage.getItem('congregation-settings-unreadable')).toBe(
+      '{"congregations":{"a":{"obsPassword":""},"b":{"obsPassword":""}',
+    );
+  });
+
   it('reports them without quoting them', () => {
     useCongregationSettingsStore();
 
