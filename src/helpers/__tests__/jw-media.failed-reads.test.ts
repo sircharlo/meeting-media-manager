@@ -66,6 +66,7 @@ Object.assign(globalThis.electronApi, {
   countFailedSqliteReads: async () => database.failedReads,
   executeQuery,
   getZipEntries: async () => ({ contents: 1 }),
+  inspectPath: async () => ({ usable: true }),
   isUsablePath: async () => true,
 });
 const { fetchMedia } = await import('src/helpers/jw-media');

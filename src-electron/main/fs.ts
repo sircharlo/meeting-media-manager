@@ -1,6 +1,8 @@
 import type {
   ExtractNestedZipEntryOptions,
   FileDialogFilter,
+  PathProbe,
+  PathProbeStage,
   UnzipOptions,
   UnzipResult,
 } from 'src/types';
@@ -619,7 +621,7 @@ export async function getAppDataPath(): Promise<string> {
   return defaultAppDataPath;
 }
 
-const isUsablePathPromises = new Map<string, Promise<boolean>>();
+const pathProbes = new Map<string, Promise<PathProbe>>();
 
 const getProbePathContext = (basePath: string) => {
   const resolvedBase = resolve(basePath);
@@ -880,18 +882,27 @@ export async function ensureMacosFolderPermission(
   return { path: folderPath, selectedPath, status: 'failed' };
 }
 
-export function isUsablePath(basePath?: string): Promise<boolean> {
-  if (!basePath) return Promise.resolve(false);
+/**
+ * Checks whether M³ can use a folder, by writing to it (and on macOS, also
+ * reading a file that's already there).
+ * @param basePath The folder to check
+ * @returns Whether it can be used, and if not, what went wrong
+ */
+export function inspectPath(basePath?: string): Promise<PathProbe> {
+  if (!basePath) {
+    return Promise.resolve({ message: 'No folder given', usable: false });
+  }
 
-  if (!isUsablePathPromises.has(basePath)) {
-    const promise = (async () => {
+  let probe = pathProbes.get(basePath);
+  if (!probe) {
+    probe = (async (): Promise<PathProbe> => {
       const { resolvedBase, testDir, testFile } = getProbePathContext(basePath);
       const likelyNetworkPath = isPossiblyNetworkFolderPath(
         basePath,
         process.platform,
       );
 
-      let probeStage: 'cleanup' | 'read-existing' | 'write' = 'write';
+      let probeStage: PathProbeStage = 'write';
 
       try {
         if (isInvalidWindowsResolvedPath(resolvedBase)) {
@@ -911,7 +922,7 @@ export function isUsablePath(basePath?: string): Promise<boolean> {
           await verifySomeExistingFileReadable(resolvedBase);
         }
 
-        return true;
+        return { usable: true };
       } catch (e) {
         const PERMISSION_ERRORS = new Set(['EACCES', 'EPERM']);
         const code = getErrorCode(e);
@@ -955,18 +966,27 @@ export function isUsablePath(basePath?: string): Promise<boolean> {
             },
           });
         }
-        return false;
+        return {
+          code,
+          message: e instanceof Error ? e.message : String(e),
+          stage: probeStage,
+          usable: false,
+        };
       }
     })().finally(() => {
       // Remove from cache after it resolves
       // so failures OR success can be retried later
-      isUsablePathPromises.delete(basePath);
+      pathProbes.delete(basePath);
     });
 
-    isUsablePathPromises.set(basePath, promise);
+    pathProbes.set(basePath, probe);
   }
 
-  return isUsablePathPromises.get(basePath) || Promise.resolve(false);
+  return probe;
+}
+
+export async function isUsablePath(basePath?: string): Promise<boolean> {
+  return (await inspectPath(basePath)).usable;
 }
 
 export async function openFileDialog(

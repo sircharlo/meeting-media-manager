@@ -145,6 +145,7 @@ export const electronApi: ElectronApi = {
   inferExtension: async function (filename, filetype) {
     throw new Error('Function not implemented.');
   },
+  inspectPath: async () => ({ usable: true }),
   isDemoMode: false,
   isDev: false,
   isDownloadComplete: async () => null,

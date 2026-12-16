@@ -374,6 +374,35 @@ describe('isUsablePath', () => {
     );
   });
 
+  it('says why a folder is unusable, and checks it again the next time', async () => {
+    const error = Object.assign(
+      new Error("EACCES: permission denied, mkdir '/tmp/cache/.cache-test'"),
+      { code: 'EACCES' },
+    );
+    mkdirMock.mockRejectedValueOnce(error);
+
+    const { inspectPath } = await import('../fs');
+
+    await expect(inspectPath('/tmp/cache')).resolves.toEqual({
+      code: 'EACCES',
+      message: "EACCES: permission denied, mkdir '/tmp/cache/.cache-test'",
+      stage: 'write',
+      usable: false,
+    });
+    await expect(inspectPath('/tmp/cache')).resolves.toEqual({ usable: true });
+  });
+
+  it('calls no folder at all unusable', async () => {
+    const { inspectPath, isUsablePath } = await import('../fs');
+
+    await expect(inspectPath('')).resolves.toEqual({
+      message: 'No folder given',
+      usable: false,
+    });
+    await expect(isUsablePath()).resolves.toBe(false);
+    expect(mkdirMock).not.toHaveBeenCalled();
+  });
+
   it('also probes an existing file for real readability on macOS', async () => {
     setPlatform('darwin');
     readdirMock.mockResolvedValue([makeDirent('cached.jwpub')]);
