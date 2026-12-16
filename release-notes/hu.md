@@ -9,7 +9,7 @@ A verziók közötti változások teljes listáját megtalálja a GitHubon talá
 ### ✨ Új funkciók
 
 - ✨ **Pontos idő**: Ha a számítógép órája 30 másodperc és 15 perc közötti értékkel késik vagy siet, az M³ mostantól a pontos időt veszi alapul, amelyet magától ellenőriz az interneten, és erről tájékoztat. Az összejövetelig tartó visszaszámlálás, az összejöveteli időzítő, a háttérzene, a Zoom-automatizálások és a távoli nézet mind ezt követi. A számítógép óráját nem állítja át. Ha az óra ennél többet téved, akkor a dátum, az idő vagy az időzóna rosszul van beállítva: az M³ ilyenkor tájékoztat erről, és a korábbiakhoz hasonlóan a számítógép óráját veszi alapul. Ha mindig a számítógép óráját szeretnéd használni, kapcsold ki a(z) **Idő helyesbítése, ha ennek a számítógépnek rosszul jár az órája** beállítást a **Globális beállítások** között.
-- ✨ **Languages**: M³ is now available in Japanese, Romanian and Swahili.
+- ✨ **Nyelvek**: Az M³ mostantól japán, román és szuahéli nyelven is elérhető.
 
 ## v26.12.1
 

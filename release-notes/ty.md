@@ -9,7 +9,7 @@ No te tā’āto’ara’a o te mau fa’ahopura’a i rotopū i te mau nūmera 
 ### ✨ Te mau rave’a ‘āpī
 
 - ✨ **Hora tano**: Mai te mea ’ua taere ’aore rā ’ua vitiviti te hora o te roro uira, mai te 30 tētoni e tae atu i te 15 miniti, e pe’e M³ i teie nei i te hora tano tāna iho e hi’opo’a nā ni’a i te itenati, ’e e fa’a’ite mai ’oia ia ’oe. E pe’e te tāpūra’a-muri nō te putuputura’a, te tauatini nō te putuputura’a, te pehe i muri, te mau ’ohipa taime nō Zoom ’e te hi’ora’a mai te ātea i te hora tano. E’ita te hora o te roro uira iho e tauihia. Mai te mea ’ua rahi atu ā te ta’a-’ē-ra’a, ’aita ïa te tai’o mahana, te hora ’aore rā te vāhi hora i tano: e fa’a’ite mai M³ ia ’oe, ’e e pe’e ’oia i te hora o te roro uira, mai tei mātauhia. Nō te fa’a’ohipa noa i te hora o te roro uira, ’a tāpohe i te **Fa’atano i te hora ia hape te hora o teie roro uira** i roto i **Te mau mea auhia na te ao nei**.
-- ✨ **Languages**: M³ is now available in Japanese, Romanian and Swahili.
+- ✨ **Te mau reo**: E nehenehe i teie nei e fa’a’ohipa ia M³ nā roto i te reo Tāpōnē, te reo Roumania ’e te reo Swahili.
 
 ## v26.12.1
 

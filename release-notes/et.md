@@ -9,7 +9,7 @@ Täielik nimekiri versioonide vahelistest muudatustest on esitatud failis CHANGE
 ### ✨ Uued funktsioonid
 
 - ✨ **Õige aeg**: Kui arvuti kell on 30 sekundit kuni 15 minutit taga või ees, lähtub M³ nüüd õigest ajast, mida ta ise internetist kontrollib, ja annab sulle sellest teada. Õigest ajast lähtuvad koosoleku tagasilugemine, koosoleku taimer, taustamuusika, Zoomi automatiseerimised ja kaugkuva. Arvuti enda kella ei muudeta. Kui see eksib rohkem, pole kuupäev, kellaaeg või ajavöönd õigesti seadistatud: sel juhul annab M³ sulle sellest teada ja lähtub nagu varemgi arvuti kellast. Kui soovid alati kasutada arvuti kella, lülita kaardil **Globaalsed eelistused** välja säte **Paranda aega, kui selle arvuti kell on vale**.
-- ✨ **Languages**: M³ is now available in Japanese, Romanian and Swahili.
+- ✨ **Keeled**: M³ on nüüd saadaval jaapani, rumeenia ja suahiili keeles.
 
 ## v26.12.1
 
