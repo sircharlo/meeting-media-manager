@@ -3,7 +3,11 @@ import {
   releases,
   validAnnouncements,
 } from 'app/test/vitest/mocks/github';
-import { jwLangs, jwYeartext } from 'app/test/vitest/mocks/jw';
+import {
+  brokenJwLanguages,
+  jwLangs,
+  jwYeartext,
+} from 'app/test/vitest/mocks/jw';
 import { installPinia } from 'app/test/vitest/mocks/pinia';
 import { useDemoModeStore } from 'stores/demo-mode';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -46,33 +50,30 @@ describe('fetchJwLanguages', () => {
     expect(languages?.length).toBe(jwLangs.languages.length);
   });
 
-  it('drops and reports languages whose names are not text', async () => {
+  it('drops the broken entries without reporting them', async () => {
     clearFetchCache();
-    const malformed = { ...jwLangs.languages[0], langcode: 'X', name: 123 };
+    vi.mocked(errorCatcher).mockClear();
     vi.mocked(globalThis.fetch).mockResolvedValue(
       new Response(
         JSON.stringify({
           ...jwLangs,
-          languages: [...jwLangs.languages, malformed],
+          languages: [...brokenJwLanguages, ...jwLangs.languages],
         }),
         { status: 200 },
       ),
     );
 
-    const languages = await fetchJwLanguages('jw.org');
+    expect(await fetchJwLanguages('jw.org')).toEqual(jwLangs.languages);
+    expect(errorCatcher).not.toHaveBeenCalled();
+  });
 
-    expect(languages).toEqual(jwLangs.languages);
-    expect(errorCatcher).toHaveBeenCalledWith(
-      expect.any(Error),
-      expect.objectContaining({
-        contexts: {
-          fn: expect.objectContaining({
-            invalidCount: 1,
-            name: 'fetchJwLanguages',
-          }),
-        },
-      }),
+  it('returns no languages when the answer has no list', async () => {
+    clearFetchCache();
+    vi.mocked(globalThis.fetch).mockResolvedValue(
+      new Response(JSON.stringify({ status: 200 }), { status: 200 }),
     );
+
+    expect(await fetchJwLanguages('jw.org')).toEqual([]);
   });
 });
 
@@ -722,16 +723,19 @@ describe('fetchJson bodies that are not JSON', () => {
     expect(fetchSpy).toHaveBeenCalledTimes(2);
     const copy =
       '12 bytes (content-length: 12, content-type: application/json; charset=utf-8), starting 1f 8b 08 00 00 00 00 00 00 ff 01 02';
-    expect(errorCatcher).toHaveBeenCalledExactlyOnceWith(expect.any(SyntaxError), {
-      contexts: {
-        fn: expect.objectContaining({
-          firstCopy: copy,
-          freshCopy: copy,
-          name: 'fetchJson',
-          params: { issue: '20221100', pub: 'w' },
-        }),
+    expect(errorCatcher).toHaveBeenCalledExactlyOnceWith(
+      expect.any(SyntaxError),
+      {
+        contexts: {
+          fn: expect.objectContaining({
+            firstCopy: copy,
+            freshCopy: copy,
+            name: 'fetchJson',
+            params: { issue: '20221100', pub: 'w' },
+          }),
+        },
       },
-    });
+    );
   });
 
   it('reports the HTTP error of the fresh copy', async () => {
@@ -741,9 +745,12 @@ describe('fetchJson bodies that are not JSON', () => {
 
     await expect(fetchJson(handledUrl, params)).resolves.toBeNull();
 
-    expect(errorCatcher).toHaveBeenCalledExactlyOnceWith(new Error('Failed to fetch json!'), expect.objectContaining({
+    expect(errorCatcher).toHaveBeenCalledExactlyOnceWith(
+      new Error('Failed to fetch json!'),
+      expect.objectContaining({
         contexts: { fn: expect.objectContaining({ status: 500 }) },
-      }));
+      }),
+    );
   });
 });
 

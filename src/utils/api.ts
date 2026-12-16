@@ -1,7 +1,6 @@
 import type {
   Announcement,
   JwLangCode,
-  JwLanguage,
   JwLanguageResult,
   MediaItemsMediator,
   Publication,
@@ -18,6 +17,7 @@ import { log } from 'src/shared/vanilla';
 import { addToDate, dateFromString, isInPast } from 'src/utils/date';
 import { withFetchRetry } from 'src/utils/fetch-retry';
 import { betaUpdatesDisabled } from 'src/utils/fs';
+import { keepValidJwLanguages } from 'src/utils/jw';
 import { isDemoModeActive } from 'stores/demo-mode';
 
 const MAX_CACHED_RESPONSE_BYTES = 1024 * 1024;
@@ -594,37 +594,7 @@ export const fetchJwLanguages = async (base: string) => {
   if (!base) return;
   const url = `https://www.${base}/en/languages/`;
   const result = await fetchJson<JwLanguageResult>(url);
-  const languages: unknown = result?.languages;
-  if (!Array.isArray(languages)) return;
-
-  const valid = languages.filter(isValidJwLanguage);
-  const invalid = languages.filter((l) => !isValidJwLanguage(l));
-  if (invalid.length) {
-    errorCatcher(new Error('Invalid entries in jw languages list'), {
-      contexts: {
-        fn: {
-          invalidCount: invalid.length,
-          invalidSamples: JSON.stringify(invalid.slice(0, 5)),
-          name: 'fetchJwLanguages',
-          url,
-        },
-      },
-    });
-  }
-  return valid;
-};
-
-const isValidJwLanguage = (language: unknown): language is JwLanguage => {
-  if (!language || typeof language !== 'object') return false;
-  const { langcode, name, vernacularName } = language as Record<
-    string,
-    unknown
-  >;
-  return (
-    typeof langcode === 'string' &&
-    typeof name === 'string' &&
-    typeof vernacularName === 'string'
-  );
+  return keepValidJwLanguages(result?.languages);
 };
 
 export interface YeartextResult {

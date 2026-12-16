@@ -8,7 +8,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 
 ### 🐞 Bug Fixes
 
-- 🐞 **Setup Wizard**: Searching for a media language no longer stops filtering the list when JW.org sends a language with a malformed name.
+- 🐞 **Media Languages**: Guard against broken entries in the official website's list of languages, which could stop the search in Settings and the search for a media language from working, or make the website button open the wrong page for congregations that use English.
 
 ## v26.12.3
 

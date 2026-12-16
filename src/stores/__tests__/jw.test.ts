@@ -2,6 +2,7 @@ import type * as VanillaModule from 'src/shared/vanilla';
 import type { DateInfo, MediaItem } from 'src/types';
 import type * as ApiModule from 'src/utils/api';
 
+import { jwLangs } from 'app/test/vitest/mocks/jw';
 import { createPinia, setActivePinia } from 'pinia';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { log } from 'src/shared/vanilla';
@@ -55,6 +56,7 @@ vi.mock('src/utils/date', () => ({
 vi.mock('src/utils/jw', () => ({
   findBestResolution: vi.fn(),
   isMediaLink: vi.fn(),
+  keepValidJwLanguages: vi.fn((languages) => languages),
 }));
 
 const WOL_PAGE = 'https://wol.jw.org/en/wol/h/r1/lp-e';
@@ -782,6 +784,21 @@ describe('JW Store', () => {
 
       expect(api.fetchJwLanguages).toHaveBeenCalledWith('jw.org');
       expect(store.jwLanguages.list).toHaveLength(1);
+    });
+
+    it('keeps the saved languages when the download has no valid ones', async () => {
+      const store = useJwStore();
+      const api = await import('src/utils/api');
+      const dateUtils = await import('src/utils/date');
+      const saved = { list: [...jwLangs.languages], updated: new Date(0) };
+      store.jwLanguages = saved;
+      vi.mocked(dateUtils.getDateDiff).mockReturnValue(6);
+      vi.mocked(api.fetchJwLanguages).mockResolvedValue([]);
+
+      await store.updateJwLanguages(true);
+
+      expect(api.fetchJwLanguages).toHaveBeenCalled();
+      expect(store.jwLanguages).toEqual(saved);
     });
   });
 

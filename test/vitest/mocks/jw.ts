@@ -9,6 +9,20 @@ export const jwYeartext: YeartextResult = {
   url: '/en/wol/d/r1/lp-e/1102024800',
 };
 
+/** Entries the website's list has had at its top (2026-12-16). */
+export const brokenJwLanguages = ['fr-cl', 'tr-cryl'].map((symbol) => ({
+  altSpellings: [false, 'English'],
+  direction: 'ltr',
+  hasWebContent: false,
+  isCounted: true,
+  isSignLanguage: false,
+  langcode: 'E',
+  name: false,
+  script: 'ROMAN',
+  symbol,
+  vernacularName: 'English',
+}));
+
 export const jwLangs: JwLanguageResult = {
   languages: [
     {
