@@ -48,7 +48,11 @@ import {
   isInPast,
 } from 'src/utils/date';
 import { createDebouncedStorage } from 'src/utils/debounced-storage';
-import { findBestResolution, isMediaLink } from 'src/utils/jw';
+import {
+  findBestResolution,
+  isMediaLink,
+  keepValidJwLanguages,
+} from 'src/utils/jw';
 import { type Songbook, useCurrentStateStore } from 'stores/current-state';
 import { isDemoModeActive } from 'stores/demo-mode';
 
@@ -780,7 +784,7 @@ export const useJwStore = defineStore('jw-store', {
       try {
         if (shouldUpdateList(this.jwLanguages, 3)) {
           const result = await fetchJwLanguages(this.urlVariables.base);
-          if (result) {
+          if (result?.length) {
             this.jwLanguages = { list: result, updated: new Date() };
           }
         }
@@ -1061,6 +1065,8 @@ export const useJwStore = defineStore('jw-store', {
   persist: {
     afterHydrate: (ctx) => {
       const state = ctx.store.$state as Store;
+      // A list saved before downloads were checked is kept for months.
+      state.jwLanguages.list = keepValidJwLanguages(state.jwLanguages.list);
       // Convert date strings to Date objects in state
       if (state.jwLanguages.updated)
         state.jwLanguages.updated = dateFromString(state.jwLanguages.updated);

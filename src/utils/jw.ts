@@ -1,10 +1,12 @@
 import type {
+  JwLanguage,
   MediaItemsMediatorFile,
   MediaLink,
   PublicationFetcher,
 } from 'src/types';
 
 import { errorCatcher } from 'src/helpers/error-catcher';
+import { log } from 'src/shared/vanilla';
 
 import { isEmpty } from './general';
 
@@ -157,3 +159,37 @@ export function isMediaLink(
   if (!item) return false;
   return !('progressiveDownloadURL' in item);
 }
+
+const isValidJwLanguage = (language: unknown): language is JwLanguage => {
+  if (!language || typeof language !== 'object') return false;
+  const { langcode, name, symbol, vernacularName } = language as Record<
+    string,
+    unknown
+  >;
+  return [langcode, name, symbol, vernacularName].every(
+    (value) => typeof value === 'string',
+  );
+};
+
+/**
+ * Drops the languages whose code, symbol or names aren't text. The website's
+ * list has had such entries: no name, and the code of another language
+ * (English), listed before the real one. Searches crashed on the missing
+ * name, and looking up the code found the wrong language.
+ * @param languages The languages to check, as downloaded or as saved.
+ * @returns The valid languages, none if there's no list.
+ */
+export const keepValidJwLanguages = (languages: unknown): JwLanguage[] => {
+  if (!Array.isArray(languages)) return [];
+  const invalid = languages.filter((l) => !isValidJwLanguage(l));
+  // Only logged: every computer that gets the website's list would report it.
+  if (invalid.length) {
+    log(
+      `Ignored ${invalid.length} of ${languages.length} languages without a valid code, symbol or name`,
+      'jw',
+      'warn',
+      invalid.slice(0, 5),
+    );
+  }
+  return languages.filter(isValidJwLanguage);
+};

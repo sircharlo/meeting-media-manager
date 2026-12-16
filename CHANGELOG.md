@@ -4,6 +4,12 @@
 
 For translations of the most important changes, see the [`./release-notes/`](./release-notes/) directory.
 
+## UPCOMING VERSION
+
+### 🐞 Bug Fixes
+
+- 🐞 **Media Languages**: Guard against broken entries in the official website's list of languages, which could stop the search in Settings and the search for a media language from working, or make the website button open the wrong page for congregations that use English.
+
 ## v26.12.3
 
 ### ✨ New Features

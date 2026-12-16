@@ -1,3 +1,4 @@
+import { brokenJwLanguages, jwLangs } from 'app/test/vitest/mocks/jw';
 import { createPersistedPinia } from 'app/test/vitest/mocks/pinia';
 import { setActivePinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -91,5 +92,39 @@ describe('jw store persistence', () => {
     const store = useJwStore();
 
     expect(store.jwIconsUrl).toBe('https://example.com/hydrated.woff2');
+  });
+
+  it('drops the broken languages of a saved list, so English is found again', () => {
+    localStorage.setItem(
+      'jw-store',
+      JSON.stringify({
+        jwLanguages: {
+          list: [...brokenJwLanguages, ...jwLangs.languages],
+          updated: new Date(),
+        },
+      }),
+    );
+
+    const { jwLanguages } = useJwStore();
+
+    expect(jwLanguages.list).toEqual(jwLangs.languages);
+    expect(jwLanguages.list.find((l) => l.langcode === 'E')?.symbol).toBe('en');
+    expect(shouldUpdateList(jwLanguages, 3)).toBe(false);
+  });
+
+  it('loads the rest of the saved state when the languages have no list', () => {
+    localStorage.setItem(
+      'jw-store',
+      JSON.stringify({
+        jwLanguages: { list: null, updated: new Date() },
+        lookupPeriod: { 'cong-1': [{ date: '2026-08-14T00:00:00.000Z' }] },
+      }),
+    );
+
+    const store = useJwStore();
+
+    expect(store.jwLanguages.list).toEqual([]);
+    expect(shouldUpdateList(store.jwLanguages, 3)).toBe(true);
+    expect(store.lookupPeriod['cong-1']?.[0]?.date).toBeInstanceOf(Date);
   });
 });

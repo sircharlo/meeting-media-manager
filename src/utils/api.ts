@@ -17,6 +17,7 @@ import { log } from 'src/shared/vanilla';
 import { addToDate, dateFromString, isInPast } from 'src/utils/date';
 import { withFetchRetry } from 'src/utils/fetch-retry';
 import { betaUpdatesDisabled } from 'src/utils/fs';
+import { keepValidJwLanguages } from 'src/utils/jw';
 import { isDemoModeActive } from 'stores/demo-mode';
 
 const MAX_CACHED_RESPONSE_BYTES = 1024 * 1024;
@@ -593,7 +594,7 @@ export const fetchJwLanguages = async (base: string) => {
   if (!base) return;
   const url = `https://www.${base}/en/languages/`;
   const result = await fetchJson<JwLanguageResult>(url);
-  return result?.languages;
+  return keepValidJwLanguages(result?.languages);
 };
 
 export interface YeartextResult {

@@ -167,8 +167,12 @@ const filterFn = (val: string, update: (fn: () => void) => void) => {
 
         filteredJwLanguages.value = (jwLanguages.value?.list || []).filter(
           (v) =>
-            v.name.toLowerCase().includes(needle) ||
-            v.vernacularName.toLowerCase().includes(needle),
+            String(v.name ?? '')
+              .toLowerCase()
+              .includes(needle) ||
+            String(v.vernacularName ?? '')
+              .toLowerCase()
+              .includes(needle),
         );
 
         filteredLocaleAppLang.value = localeOptions.filter(
@@ -231,8 +235,8 @@ const listOptions = computed(
     try {
       if (props.list === 'jwLanguages') {
         return filteredJwLanguages.value.map((language) => ({
-          description: language.name,
-          label: language.vernacularName,
+          description: String(language.name ?? ''),
+          label: String(language.vernacularName ?? ''),
           value: language.langcode,
         }));
       } else if (props.list === 'appLanguages') {

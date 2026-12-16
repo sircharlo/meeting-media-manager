@@ -3,6 +3,7 @@ import { installQuasarPlugin } from 'app/test/vitest/helpers/install-quasar-plug
 import { installPinia } from 'app/test/vitest/mocks/pinia';
 import { QSelect } from 'quasar';
 import { FILL_WINDOW_SIZE } from 'src/constants/settings';
+import { useJwStore } from 'stores/jw';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import SelectInput from '../SelectInput.vue';
@@ -34,5 +35,29 @@ describe('SelectInput - the timer sizes', () => {
       { label: 'Fill the window', value: FILL_WINDOW_SIZE },
     ]);
     expect(select.text()).toContain('Fill the window');
+  });
+});
+
+describe('SelectInput - the JW languages', () => {
+  it('filters even when a stored language has a name that is not text', async () => {
+    const jwStore = useJwStore();
+    jwStore.jwLanguages = {
+      list: [
+        { langcode: 'E', name: 'English', vernacularName: 'English' },
+        { langcode: 'X', name: 123, vernacularName: 'Broken' },
+      ] as unknown as typeof jwStore.jwLanguages.list,
+      updated: new Date(),
+    };
+    wrapper = mount(SelectInput, {
+      props: { list: 'jwLanguages', modelValue: 'E' },
+    });
+    await flushPromises();
+
+    const select = wrapper.findComponent(QSelect);
+    select.vm.$emit('filter', 'eng', (fn: () => void) => fn());
+    await flushPromises();
+
+    const options = select.props('options') as { value: string }[];
+    expect(options.map((o) => o.value)).toEqual(['E']);
   });
 });
