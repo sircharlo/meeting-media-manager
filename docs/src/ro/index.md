@@ -9,19 +9,19 @@ hero:
   actions:
     - theme: brand
       text: Descarcă
-      link: /download
+      link: /ro/download
     - theme: brand
       text: Despre
-      link: /about
+      link: /ro/about
     - theme: brand
       text: Ghidul utilizatorului
-      link: /user-guide
+      link: /ro/user-guide
     - theme: brand
       text: Ghidul setărilor
-      link: /settings-guide
+      link: /ro/settings-guide
     - theme: brand
       text: Întrebări frecvente
-      link: /faq
+      link: /ro/faq
 features:
   - icon: 🚀
     title: Gestionarea automată a media
