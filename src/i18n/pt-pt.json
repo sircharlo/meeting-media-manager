@@ -42,6 +42,8 @@
   "attemptingToFetchMemorialBannerAndIntroVideo": "A obter a multimédia a mostrar durante o Memorial",
   "audio-bible": "Gravação de áudio da Bíblia",
   "audio-bible-media": "Gravações de áudio da Tradução do Novo Mundo",
+  "audio-output-failed": "O som não está a funcionar neste computador",
+  "audio-output-failed-explain": "A reprodução parou porque não foi possível reproduzir o som, mesmo após novas tentativas. Verifique as colunas ou o ecrã por onde sai o som e as definições de som deste computador e, em seguida, reproduza novamente.",
   "audio:": "Áudio:",
   "auto-update-app": "Descarregar e instalar automaticamente as atualizações da aplicação",
   "auto-update-app-explain": "Esta opção deve estar sempre ativada para receber as funcionalidades mais recentes, melhorias e correções de erros.",
