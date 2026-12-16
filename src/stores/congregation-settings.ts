@@ -96,10 +96,44 @@ export const missingSettingsBackfillOverrides: Partial<SettingsValues> = {
   showMediaDragHandle: false,
 };
 
-export const deserializeCongregationSettings = (data: string): Store =>
-  transformObsPasswords(JSON.parse(data) as Store, (value) =>
-    globalThis.electronApi.decryptSecretSync(value),
-  );
+/** Where a copy of the saved profiles goes when they can't be read. */
+const UNREADABLE_PROFILES_KEY = 'congregation-settings-unreadable';
+
+/**
+ * Keeps a copy of saved profiles that can't be read, and reports them. The
+ * store starts empty without them, and its next save replaces them.
+ */
+const keepUnreadableProfiles = (data: string, error: unknown) => {
+  let copyKept = true;
+  try {
+    localStorage.setItem(UNREADABLE_PROFILES_KEY, data);
+  } catch {
+    copyKept = false;
+  }
+  // Not the error itself: its message quotes the data.
+  errorCatcher(new Error("The saved profiles can't be read"), {
+    contexts: {
+      fn: {
+        copyKept,
+        errorName: (error as Error | undefined)?.name,
+        length: data.length,
+        name: 'deserializeCongregationSettings',
+        startsAndEndsAsObject: data.startsWith('{') && data.endsWith('}'),
+      },
+    },
+  });
+};
+
+export const deserializeCongregationSettings = (data: string): Store => {
+  try {
+    return transformObsPasswords(JSON.parse(data) as Store, (value) =>
+      globalThis.electronApi.decryptSecretSync(value),
+    );
+  } catch (error) {
+    keepUnreadableProfiles(data, error);
+    throw error;
+  }
+};
 
 // Re-encrypting obsPassword on every serialize would run a blocking
 // encryptSecretSync IPC call (plus an OS keychain round trip) once per

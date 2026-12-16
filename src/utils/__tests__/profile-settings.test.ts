@@ -23,6 +23,22 @@ describe('profile settings utilities', () => {
     ).toBe('123 4567 8901');
   });
 
+  it('leaves out the dates it cannot read', () => {
+    expect(
+      normalizeProfileSettings({
+        congregationName: 'Springfield',
+        coWeek: '22/03/2027',
+        meetingScheduleChangeDate: '2027/02/30',
+        memorialDate: '2027/03/22',
+      }),
+    ).toMatchObject({
+      congregationName: 'Springfield',
+      coWeek: null,
+      meetingScheduleChangeDate: null,
+      memorialDate: '2027/03/22',
+    });
+  });
+
   it('sanitizes the exported filename without regex backtracking risks', async () => {
     const saveFileDialog = vi
       .spyOn(globalThis.electronApi, 'saveFileDialog')

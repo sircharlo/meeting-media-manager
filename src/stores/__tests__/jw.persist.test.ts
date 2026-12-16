@@ -1,6 +1,7 @@
 import { brokenJwLanguages, jwLangs } from 'app/test/vitest/mocks/jw';
 import { createPersistedPinia } from 'app/test/vitest/mocks/pinia';
 import { setActivePinia } from 'pinia';
+import { errorCatcher } from 'src/helpers/error-catcher';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { shouldUpdateList, useJwStore } from '../jw';
@@ -126,5 +127,78 @@ describe('jw store persistence', () => {
     expect(store.jwLanguages.list).toEqual([]);
     expect(shouldUpdateList(store.jwLanguages, 3)).toBe(true);
     expect(store.lookupPeriod['cong-1']?.[0]?.date).toBeInstanceOf(Date);
+  });
+
+  it('drops only the broken parts of the saved state', () => {
+    const song = {
+      file: { url: 'https://cdn.test/song_1.mp4' },
+      title: 'Song 1',
+      track: 1,
+    };
+    const updated = new Date('2026-08-01T00:00:00.000Z');
+    localStorage.setItem(
+      'jw-store',
+      JSON.stringify({
+        jwLanguages: null,
+        jwSongs: {
+          E: { list: [null, { title: 'No file', track: 2 }, song], updated },
+          F: null,
+          X: { list: [song], updated: 'yesterday' },
+        },
+        lookupPeriod: {
+          'cong-1': [
+            null,
+            { mediaSections: [] },
+            { date: 'yesterday' },
+            { date: '2026-08-14T00:00:00.000Z' },
+          ],
+          'cong-2': null,
+        },
+        memorials: { 2026: '2026/04/02', 2027: '22/03/2027' },
+      }),
+    );
+
+    const store = useJwStore();
+
+    expect(store.jwLanguages.list).toEqual([]);
+    expect(shouldUpdateList(store.jwLanguages, 3)).toBe(true);
+    expect(store.jwSongs).toEqual({
+      E: { list: [song], updated },
+      F: { list: [], updated: new Date(0) },
+      X: { list: [song], updated: new Date(0) },
+    });
+    expect(store.lookupPeriod).toEqual({
+      'cong-1': [{ date: new Date('2026-08-14T00:00:00.000Z') }],
+      'cong-2': [],
+    });
+    expect(store.memorials).toEqual({ 2026: '2026/04/02' });
+  });
+
+  it('downloads the songs again when none of the saved ones can be used', () => {
+    localStorage.setItem(
+      'jw-store',
+      JSON.stringify({
+        jwSongs: { E: { list: [{ track: 1 }], updated: new Date() } },
+      }),
+    );
+
+    expect(useJwStore().jwSongs.E).toEqual({ list: [], updated: new Date(0) });
+  });
+
+  it('loads the parts after one that fails, and reports it', () => {
+    localStorage.setItem(
+      'jw-store',
+      JSON.stringify({
+        jwSongs: null,
+        lookupPeriod: { 'cong-1': [{ date: '2026-08-14T00:00:00.000Z' }] },
+      }),
+    );
+
+    const store = useJwStore();
+
+    expect(store.lookupPeriod['cong-1']?.[0]?.date).toBeInstanceOf(Date);
+    expect(errorCatcher).toHaveBeenCalledWith(expect.any(TypeError), {
+      contexts: { fn: { name: 'restoreSavedState', part: 'jwSongs' } },
+    });
   });
 });

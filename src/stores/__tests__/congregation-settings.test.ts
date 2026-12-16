@@ -1,5 +1,7 @@
+import { createPersistedPinia } from 'app/test/vitest/mocks/pinia';
 import { createPinia, setActivePinia } from 'pinia';
 import { defaultSettings } from 'src/constants/settings';
+import { errorCatcher } from 'src/helpers/error-catcher';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
@@ -143,6 +145,54 @@ describe('serializeCongregationSettings / deserializeCongregationSettings', () =
 
     const deserialized = deserializeCongregationSettings(serialized);
     expect(deserialized.congregations.abc?.obsPassword).toBe('');
+  });
+});
+
+describe('saved profiles that cannot be read', () => {
+  const SAVED =
+    '{"congregations":{"abc":{"congregationName":"Springfield","lang":"E"}';
+
+  beforeEach(() => {
+    localStorage.clear();
+    vi.mocked(errorCatcher).mockClear();
+    localStorage.setItem('congregation-settings', SAVED);
+    setActivePinia(createPersistedPinia());
+  });
+
+  afterEach(() => {
+    localStorage.clear();
+  });
+
+  it('keeps a copy of them before anything replaces them', () => {
+    const store = useCongregationSettingsStore();
+    expect(store.congregations).toEqual({});
+
+    store.createCongregation();
+    store.$persist();
+
+    expect(localStorage.getItem('congregation-settings')).not.toBe(SAVED);
+    expect(localStorage.getItem('congregation-settings-unreadable')).toBe(
+      SAVED,
+    );
+  });
+
+  it('reports them without quoting them', () => {
+    useCongregationSettingsStore();
+
+    expect(errorCatcher).toHaveBeenCalledExactlyOnceWith(
+      new Error("The saved profiles can't be read"),
+      {
+        contexts: {
+          fn: {
+            copyKept: true,
+            errorName: 'SyntaxError',
+            length: SAVED.length,
+            name: 'deserializeCongregationSettings',
+            startsAndEndsAsObject: true,
+          },
+        },
+      },
+    );
   });
 });
 

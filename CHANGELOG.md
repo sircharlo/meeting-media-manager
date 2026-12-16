@@ -12,6 +12,11 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - 🐞 **Media Fetching**: For congregations that include the media of the **Teaching** brochure, the media for the Bible reading's study point was listed under **Apply Yourself to the Field Ministry** in many weeks. M³ now finds where **Treasures From God's Word** ends in each week's workbook, instead of taking it to be at the same place every week.
 - 🐞 **Congregation Lookup**: Keep the profile's media language when M³ can't tell which one the congregation uses, and say so, instead of switching to English.
 - 🐞 **Media Fetching**: Guard against publications that can't be read and media items with damaged information, so that one of them doesn't empty a whole meeting: M³ tries again, keeps the media the meeting already had, lists everything else and shows that something went wrong.
+- 🐞 **Meeting Schedule**: Guard against meeting days and times that are missing or wrong on the official website: the profile keeps the ones it has.
+- 🐞 **Downloads**: Guard against wrong file sizes in the official website's lists, which could make M³ download the same file again and again without ever using it.
+- 🐞 **Songs and Videos**: Guard against songs and videos listed without a title or a file, so that one of them doesn't stop the search, the background music or the list of videos. When the official website answers without any songs, keep the ones already listed.
+- 🐞 **Yeartext and Memorial**: Guard against a yeartext without text, and against Memorial dates that can't be read, including in an imported profile.
+- 🐞 **Profiles**: If the saved profiles can't be read, keep a copy of them before anything replaces them.
 
 ## v26.12.4
 

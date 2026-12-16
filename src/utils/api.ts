@@ -18,6 +18,10 @@ import { addToDate, dateFromString, isInPast } from 'src/utils/date';
 import { withFetchRetry } from 'src/utils/fetch-retry';
 import { betaUpdatesDisabled } from 'src/utils/fs';
 import { keepValidJwLanguages } from 'src/utils/jw';
+import {
+  keepValidMemorials,
+  keepValidPublicationFiles,
+} from 'src/utils/website-data';
 import { isDemoModeActive } from 'stores/demo-mode';
 
 const MAX_CACHED_RESPONSE_BYTES = 1024 * 1024;
@@ -628,7 +632,11 @@ export const fetchYeartext = async (
     }),
   );
 
-  return { wtlocale, yeartext: result?.content };
+  // The website can answer that a page doesn't exist, with a text that isn't
+  // a yeartext.
+  const isYeartext =
+    result?.exists !== false && typeof result?.content === 'string';
+  return { wtlocale, yeartext: isYeartext ? result.content : undefined };
 };
 
 /**
@@ -653,37 +661,16 @@ export const fetchMemorials = async (): Promise<null | Record<
 >> => {
   try {
     if (!import.meta.env.repository) return null;
-    const result = await fetchJson<
-      Record<string, `${number}/${number}/${number}`>
-    >(
+    const result = await fetchJson<Record<string, unknown>>(
       `${import.meta.env.repository?.replace('github', 'raw.githubusercontent')}/refs/heads/master/memorials.json`,
     );
     if (!result) return null;
-    const memorials: Record<number, `${number}/${number}/${number}`> = {};
-    for (const [key, value] of Object.entries(result)) {
-      try {
-        if (!key || !value || /[a-zA-Z]/.test(value)) continue;
-
-        const valueIsMoreThanOneMonthInPast = isInPast(
-          addToDate(dateFromString(value), { months: 1 }),
-        );
-        if (valueIsMoreThanOneMonthInPast) continue;
-
-        const year = Number.parseInt(key);
-        if (!year || Number.isNaN(year)) continue;
-
-        memorials[year] = value;
-      } catch (error) {
-        errorCatcher(error, {
-          contexts: {
-            fn: {
-              name: 'fetchMemorials loop',
-            },
-          },
-        });
-      }
-    }
-    return memorials;
+    // Without those more than a month in the past.
+    return Object.fromEntries(
+      Object.entries(keepValidMemorials(result)).filter(
+        ([, date]) => !isInPast(addToDate(dateFromString(date), { months: 1 })),
+      ),
+    );
   } catch (error) {
     errorCatcher(error, {
       contexts: {
@@ -803,19 +790,21 @@ export const fetchPubMediaLinks = async (
       );
     }
 
+    if (!response) return null;
+    const checked = keepValidPublicationFiles(response);
+
     if (
-      response &&
       publication.fileformat &&
       videoExtensions.includes(publication.fileformat)
     ) {
       const mappedVideoFiles = videoExtensions.map(
-        (ext) => response.files[publication.langwritten || 'E']?.[ext] || [],
+        (ext) => checked.files[publication.langwritten || 'E']?.[ext] || [],
       );
       const videoFiles = mappedVideoFiles.flat();
       return {
-        ...response,
+        ...checked,
         files: {
-          ...response.files,
+          ...checked.files,
           [publication.langwritten || 'E']: {
             [publication.fileformat]: videoFiles,
           },
@@ -823,7 +812,7 @@ export const fetchPubMediaLinks = async (
       };
     }
 
-    return response;
+    return checked;
   } catch (e) {
     errorCatcher(e);
     return null;

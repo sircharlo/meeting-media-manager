@@ -41,18 +41,18 @@ import {
   fetchYeartext,
   shouldReportCaughtError,
 } from 'src/utils/api';
-import {
-  dateFromString,
-  datesAreSame,
-  getDateDiff,
-  isInPast,
-} from 'src/utils/date';
+import { datesAreSame, getDateDiff, isInPast } from 'src/utils/date';
 import { createDebouncedStorage } from 'src/utils/debounced-storage';
 import {
   findBestResolution,
   isMediaLink,
   keepValidJwLanguages,
 } from 'src/utils/jw';
+import {
+  hasText,
+  keepValidMediaLinks,
+  keepValidMemorials,
+} from 'src/utils/website-data';
 import { type Songbook, useCurrentStateStore } from 'stores/current-state';
 import { isDemoModeActive } from 'stores/demo-mode';
 
@@ -84,6 +84,62 @@ const jwStoreStorage = createDebouncedStorage(
 
 window.addEventListener('beforeunload', jwStoreStorage.flush);
 window.addEventListener('pagehide', jwStoreStorage.flush);
+
+/** A list without a readable date counts as old, to be downloaded again. */
+const readSavedDate = (value: Date | null | undefined) => {
+  const date = new Date(value ?? oldDate);
+  return Number.isNaN(date.getTime()) ? oldDate : date;
+};
+
+/**
+ * Restores the dates of a saved state, and drops what M³ couldn't work with:
+ * a list is only downloaded again after months, whatever is in it. Each part
+ * on its own, so that one that can't be read doesn't leave the others
+ * unchecked.
+ */
+const restoreSavedState = (state: Store) => {
+  const parts: Record<string, () => void> = {
+    jwLanguages: () => {
+      state.jwLanguages = {
+        list: keepValidJwLanguages(state.jwLanguages?.list),
+        updated: readSavedDate(state.jwLanguages?.updated),
+      };
+    },
+    jwSongs: () => {
+      for (const [lang, songs] of Object.entries(state.jwSongs)) {
+        const list = keepValidMediaLinks(songs?.list);
+        state.jwSongs[lang as JwLangCode] = {
+          list,
+          updated: list.length ? readSavedDate(songs.updated) : oldDate,
+        };
+      }
+    },
+    lookupPeriod: () => {
+      for (const [congregation, days] of Object.entries(state.lookupPeriod)) {
+        // A day without a date can't be shown. The coming ones are added again.
+        state.lookupPeriod[congregation] = (days ?? []).filter((day) => {
+          if (!day?.date) return false;
+          // Saved as text
+          day.date = new Date(day.date);
+          return !Number.isNaN(day.date.getTime());
+        });
+      }
+    },
+    memorials: () => {
+      state.memorials = keepValidMemorials(state.memorials);
+    },
+  };
+
+  for (const [part, restore] of Object.entries(parts)) {
+    try {
+      restore();
+    } catch (error) {
+      errorCatcher(error, {
+        contexts: { fn: { name: 'restoreSavedState', part } },
+      });
+    }
+  }
+};
 
 /**
  * Checks if a caches list should be updated
@@ -868,6 +924,9 @@ export const useJwStore = defineStore('jw-store', {
                 },
                 [],
               );
+              // Nothing usable in this format: try the next one, and keep the
+              // saved list if there's none.
+              if (!filteredMediaItemLinks.length) continue;
               this.jwSongs[lang] = {
                 list: filteredMediaItemLinks,
                 updated: now,
@@ -890,7 +949,7 @@ export const useJwStore = defineStore('jw-store', {
         const currentMemorialDate = this.memorials[currentYear];
         if (!currentMemorialDate || isInPast(currentMemorialDate)) {
           const result = await fetchMemorials();
-          if (result) this.memorials = result;
+          if (result && Object.keys(result).length) this.memorials = result;
         }
       } catch (e) {
         errorCatcher(e);
@@ -932,14 +991,16 @@ export const useJwStore = defineStore('jw-store', {
         for (const result of results) {
           if (result.status === 'fulfilled') {
             const { wtlocale, yeartext } = result.value;
-            if (yeartext) {
-              this.yeartexts[year] ??= {};
+            if (!yeartext) continue;
 
-              this.yeartexts[year][wtlocale] = DOMPurify.sanitize(yeartext, {
-                ALLOWED_ATTR: ['class'],
-                ALLOWED_TAGS: ['b', 'i', 'em', 'strong', 'p'],
-              });
-            }
+            const sanitized = DOMPurify.sanitize(yeartext, {
+              ALLOWED_ATTR: ['class'],
+              ALLOWED_TAGS: ['b', 'i', 'em', 'strong', 'p'],
+            });
+            // It's kept all year: one without text waits for the next fetch.
+            if (!hasText(sanitized)) continue;
+            this.yeartexts[year] ??= {};
+            this.yeartexts[year][wtlocale] = sanitized;
           }
         }
       } catch (error) {
@@ -1070,28 +1131,7 @@ export const useJwStore = defineStore('jw-store', {
   },
   persist: {
     afterHydrate: (ctx) => {
-      const state = ctx.store.$state as Store;
-      // A list saved before downloads were checked is kept for months.
-      state.jwLanguages.list = keepValidJwLanguages(state.jwLanguages.list);
-      // Convert date strings to Date objects in state
-      if (state.jwLanguages.updated)
-        state.jwLanguages.updated = dateFromString(state.jwLanguages.updated);
-      Object.values(state.jwSongs).forEach((lang) => {
-        lang.updated = lang.updated ? dateFromString(lang.updated) : oldDate;
-      });
-      Object.entries(state.lookupPeriod).forEach(([, period]) => {
-        period?.forEach((day: { date: Date | string }) => {
-          try {
-            if (day.date) {
-              // Convert the string back to a Date object
-              day.date = new Date(day.date);
-            }
-          } catch (error) {
-            errorCatcher(error);
-            day.date = new Date();
-          }
-        });
-      });
+      restoreSavedState(ctx.store.$state as Store);
     },
     // jwMepsLanguages stays persisted despite being refetchable: refetching
     // it means downloading and extracting JW Library (see getJwMepsInfo),

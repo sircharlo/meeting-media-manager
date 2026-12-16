@@ -2,6 +2,7 @@ import type { SettingsValues } from 'src/types';
 
 import { defaultSettings } from 'src/constants/settings';
 import { cloneMeetingQuickActionSettings } from 'src/utils/clone-settings';
+import { isCalendarDate } from 'src/utils/date';
 import { moveTimerRemoteSettings } from 'src/utils/remote-view-settings';
 import { clearUnusableZoomMeetingId } from 'src/utils/zoom';
 
@@ -15,6 +16,12 @@ interface ProfileSettingsExport {
 }
 
 const settingsKeys = Object.keys(defaultSettings) as (keyof SettingsValues)[];
+
+const DATE_SETTINGS = [
+  'coWeek',
+  'meetingScheduleChangeDate',
+  'memorialDate',
+] as const satisfies (keyof SettingsValues)[];
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -87,6 +94,10 @@ export const normalizeProfileSettings = (value: unknown): SettingsValues => {
     ...defaultSettings,
     ...importedSettings,
   });
+  // A date that can't be read would count as today.
+  for (const key of DATE_SETTINGS) {
+    if (!isCalendarDate(settings[key])) settings[key] = null;
+  }
   // A file from before Settings checked the Zoom meeting ID.
   clearUnusableZoomMeetingId(settings);
   return settings;

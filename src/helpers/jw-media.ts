@@ -331,6 +331,35 @@ const getPublicationMediaLinks = async (
 const getExpectedDownloadPath = (dir: string, url: string): string =>
   join(dir, sanitizeFilename(basename(url)));
 
+/** The size the server gives for a file, or 0 when it doesn't say. */
+const fetchFileSize = (url: string) =>
+  fetchRaw(url, { method: 'HEAD' }, true)
+    .then((response) => +(response?.headers?.get('content-length') ?? 0))
+    .catch(() => 0);
+
+/**
+ * Whether a downloaded file is complete. The website's lists give its size,
+ * but one with the wrong size made M³ download the file every time, and never
+ * use it. When the sizes differ, the file's own server decides.
+ */
+const isCompleteFile = async (
+  localSize: number,
+  listedSize: number,
+  url: string | undefined,
+) => {
+  if (localSize <= 0) return false;
+  if (localSize === listedSize) return true;
+  if (!url || localSize !== (await fetchFileSize(url))) return false;
+
+  log(
+    `⚠️ The website lists another size than the file has: ${listedSize} instead of ${localSize} bytes`,
+    'mediaFetching',
+    'warn',
+    { url },
+  );
+  return true;
+};
+
 const getValidLocalSongPath = async (song: SongItem): Promise<string> => {
   try {
     if (!song.path || !(await pathExists(song.path))) return '';
@@ -338,7 +367,9 @@ const getValidLocalSongPath = async (song: SongItem): Promise<string> => {
     if (!song.filesize) return song.path;
 
     const statistics = await stat(song.path);
-    if (statistics.size === song.filesize) return song.path;
+    if (await isCompleteFile(statistics.size, song.filesize, song.remoteUrl)) {
+      return song.path;
+    }
 
     log(
       `[${new Date().toISOString()}] Background music local file size mismatch`,
@@ -1807,6 +1838,7 @@ const pollUntilDownloaded = (
   downloadId: string,
   destinationPath: string,
   remoteSize: number,
+  url: string,
   currentStateStore: ReturnType<typeof useCurrentStateStore>,
 ): Promise<DownloadedFile> =>
   new Promise<DownloadedFile>((resolve) => {
@@ -1821,7 +1853,7 @@ const pollUntilDownloaded = (
       }
       if (currentStateStore.downloadProgress[downloadId]?.complete) {
         clearInterval(interval);
-        void resolveDownloadedFile(destinationPath, remoteSize, resolve);
+        void resolveDownloadedFile(destinationPath, remoteSize, url, resolve);
         return;
       }
       const loaded =
@@ -1846,17 +1878,19 @@ const waitBeforeNextDownloadedFileCheck = () =>
 const resolveDownloadedFile = async (
   destinationPath: string,
   remoteSize: number,
+  url: string,
   resolve: (value: DownloadedFile) => void,
 ) => {
   const maxAttempts = 10;
+  let localSize = 0;
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
     try {
       const fileExists = await pathExists(destinationPath); // NOSONAR: sequential - polls until ready
       if (fileExists) {
         const statistics = await stat(destinationPath); // NOSONAR: sequential - polls until ready
-        const hasExpectedSize =
-          remoteSize <= 0 || statistics.size === remoteSize;
-        if (statistics.size > 0 && hasExpectedSize) {
+        localSize = statistics.size;
+        const hasExpectedSize = remoteSize <= 0 || localSize === remoteSize;
+        if (localSize > 0 && hasExpectedSize) {
           resolve({ new: true, path: destinationPath });
           return;
         }
@@ -1868,6 +1902,10 @@ const resolveDownloadedFile = async (
       // and let the retry loop below re-check.
     }
     await waitBeforeNextDownloadedFileCheck(); // NOSONAR: sequential - polls until ready
+  }
+  if (await isCompleteFile(localSize, remoteSize, url)) {
+    resolve({ new: true, path: destinationPath });
+    return;
   }
   resolve({ error: true, path: destinationPath });
 };
@@ -1897,17 +1935,10 @@ export const downloadFileIfNeeded = async ({
     if (!filename) filename = basename(url); // NOSONAR: '' means not set
     filename = sanitizeFilename(filename);
     destinationPath = join(dir, filename);
-    const remoteSize: number =
-      size || // NOSONAR: 0 falls back too
-      (await fetchRaw(url, { method: 'HEAD' }, true)
-        .then((response) => {
-          return +(response?.headers?.get('content-length') ?? 0);
-        })
-        .catch(() => 0));
+    const remoteSize: number = size || (await fetchFileSize(url)); // NOSONAR: 0 falls back too
     if (await pathExists(destinationPath)) {
       const statistics = await stat(destinationPath);
-      const localSize = statistics.size;
-      if (remoteSize > 0 && localSize === remoteSize) {
+      if (await isCompleteFile(statistics.size, remoteSize, url)) {
         return {
           new: false,
           path: destinationPath,
@@ -1944,6 +1975,7 @@ export const downloadFileIfNeeded = async ({
       downloadId,
       destinationPath,
       remoteSize,
+      url,
       currentStateStore,
     );
     return result;
@@ -6421,7 +6453,7 @@ export const getJwMediaInfo = async (publication: PublicationFetcher) => {
       useCurrentStateStore().online,
     );
 
-    const jwMediaInfo = responseObject?.media[0];
+    const jwMediaInfo = responseObject?.media?.[0];
     if (!jwMediaInfo) return emptyResponse;
 
     const best = findBestResolution(
@@ -6434,7 +6466,7 @@ export const getJwMediaInfo = async (publication: PublicationFetcher) => {
       subtitles:
         !isMediaLink(best) && best?.subtitles ? best.subtitles.url : '',
       thumbnail: getBestImageUrl(jwMediaInfo.images) ?? '',
-      title: jwMediaInfo.title,
+      title: typeof jwMediaInfo.title === 'string' ? jwMediaInfo.title : '',
     };
   } catch (error) {
     errorCatcher(error);
