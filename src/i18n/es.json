@@ -42,6 +42,8 @@
   "attemptingToFetchMemorialBannerAndIntroVideo": "Obteniendo los archivos multimedia que se mostrarán durante la Conmemoración",
   "audio-bible": "Grabación de audio de la Biblia",
   "audio-bible-media": "Grabaciones de audio de la Traducción del Nuevo Mundo",
+  "audio-output-failed": "El sonido no funciona en esta computadora",
+  "audio-output-failed-explain": "La reproducción se detuvo porque no se pudo reproducir el sonido, ni siquiera tras volver a intentarlo. Comprueba los altavoces o la pantalla por donde sale el sonido y la configuración de sonido de esta computadora, y luego reprodúcelo de nuevo.",
   "audio:": "Audio:",
   "auto-update-app": "Descargar e instalar automáticamente las actualizaciones de la aplicación",
   "auto-update-app-explain": "Esta opción siempre debería estar activada para recibir las funciones, mejoras y correcciones de errores más recientes.",
