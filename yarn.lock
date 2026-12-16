@@ -1096,6 +1096,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@intlify/message-compiler@npm:11.5.0":
+  version: 11.5.0
+  resolution: "@intlify/message-compiler@npm:11.5.0"
+  dependencies:
+    "@intlify/shared": "npm:11.5.0"
+    source-map-js: "npm:^1.2.2"
+  checksum: 10c0/05f7d2c95c1dd01fc68b845093d3e15f73c966324fb0bb5b4d1fc9f0477e01411713e11c55d79d969dcebc7f045e21b68a55930e89f4057175ace2252e1fd8ea
+  languageName: node
+  linkType: hard
+
 "@intlify/message-compiler@npm:~11.4.15":
   version: 11.4.26
   resolution: "@intlify/message-compiler@npm:11.4.26"
@@ -1117,6 +1127,13 @@ __metadata:
   version: 11.4.29
   resolution: "@intlify/shared@npm:11.4.29"
   checksum: 10c0/3b737507a59d4b0ef0fd2e870f7b9734b3cd13067935c5753e21a630f92c2556c7cb8a277c25763b22f0d7855471666e2f40f3497564b73eb6e69f326310e5c0
+  languageName: node
+  linkType: hard
+
+"@intlify/shared@npm:11.5.0":
+  version: 11.5.0
+  resolution: "@intlify/shared@npm:11.5.0"
+  checksum: 10c0/8cdf7d5f8abce7db1a3ab4fb2c28fd59c8c3366f121d79d374c77b02f1bc4587b4f6e885e0160074c1f496e185df22ef722d3416f37ceebd073266b5fe8607b6
   languageName: node
   linkType: hard
 
@@ -8171,7 +8188,7 @@ __metadata:
     "@fontsource-variable/noto-sans": "npm:^5.3.1"
     "@fontsource-variable/noto-serif": "npm:^5.3.1"
     "@formkit/drag-and-drop": "npm:^0.9.0"
-    "@intlify/message-compiler": "npm:11.4.29"
+    "@intlify/message-compiler": "npm:11.5.0"
     "@intlify/unplugin-vue-i18n": "npm:^11.2.9"
     "@numairawan/video-duration": "npm:^1.0.0"
     "@pinia/testing": "npm:^2.0.2"
