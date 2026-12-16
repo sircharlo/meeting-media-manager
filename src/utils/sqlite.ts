@@ -399,6 +399,32 @@ export const getSjjExtractOrdinals = async (db: string, docId: number) => {
   }
 };
 
+/**
+ * The paragraph of a workbook week's Bible reading, which closes the Treasures
+ * From God's Word section: the first one that refers to a study of the
+ * Teaching brochure (th). The database doesn't say where its sections start,
+ * and that moves by a paragraph or two from week to week.
+ * @param db The workbook's database
+ * @param docId The week's document
+ * @returns The paragraph's ordinal, or null when the week has no such reference
+ */
+export const getBibleReadingOrdinal = async (
+  db: string,
+  docId: number,
+): Promise<null | number> => {
+  const [row] = await executeQuery<{ BibleReading: null | number }>(
+    db,
+    `SELECT MIN(DocumentExtract.BeginParagraphOrdinal) AS BibleReading
+    FROM DocumentExtract
+      INNER JOIN Extract ON DocumentExtract.ExtractId = Extract.ExtractId
+      INNER JOIN RefPublication ON Extract.RefPublicationId = RefPublication.RefPublicationId
+    WHERE DocumentExtract.DocumentId = ?
+    AND RefPublication.UniqueEnglishSymbol = 'th'`,
+    [docId],
+  );
+  return row?.BibleReading ?? null;
+};
+
 const getDbMetadata = async (db: string) => {
   const DocumentMultimediaTable = (
     await executeQuery<{ name: string }>(
@@ -668,11 +694,18 @@ const fixSjjmItems = async (
     }
   });
 
-  // 2. Fix items between sjjm items by incrementing ordinals
+  const wasMoved = (item: MultimediaItem) =>
+    (item.BeginParagraphOrdinal || 0) !==
+    originalOrdinals.get(item.MultimediaId);
+
+  // 2. Fix items between sjjm items by incrementing ordinals. Only next to an
+  // sjjm item that was moved: elsewhere the ordinals are right, and they're
+  // what puts the items in the right section, and in order with the extracts.
   for (let i = 0; i < sjjmItems.length - 1; i++) {
     const current = sjjmItems[i];
     const next = sjjmItems[i + 1];
     if (!current || !next) continue;
+    if (!wasMoved(current) && !wasMoved(next)) continue;
 
     const currentOrigP = originalOrdinals.get(current.MultimediaId) ?? 0;
     const nextOrigP = originalOrdinals.get(next.MultimediaId) ?? 0;

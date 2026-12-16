@@ -1718,6 +1718,81 @@ describe('jw-media helpers', () => {
     ]);
   });
 
+  it.each([
+    // The week of December 14, 2026, where the Bible reading is at 17.
+    { bibleReading: 17, expected: ['tgw', 'ayfm', 'ayfm', 'lac'] },
+    // The week of November 9, 2026, where it's at 18.
+    { bibleReading: 18, expected: ['tgw', 'tgw', 'ayfm', 'lac'] },
+    // A week that doesn't tell.
+    { bibleReading: null, expected: ['tgw', 'ayfm', 'ayfm', 'lac'] },
+  ])(
+    'ends Treasures From God\u2019s Word at the Bible reading ($bibleReading)',
+    async ({ bibleReading, expected }) => {
+      currentStateStore.currentSettings = {};
+
+      const { isCoWeek, isMwMeetingDay, isWeMeetingDay } =
+        await import('src/helpers/date');
+      const { convertImageIfNeeded } = await import('src/utils/converters');
+      const { sanitizeId } = await import('src/utils/general');
+      const { isLikelyFile, isSong } = await import('src/utils/media');
+
+      vi.mocked(isMwMeetingDay).mockReturnValue(true);
+      vi.mocked(isWeMeetingDay).mockReturnValue(false);
+      vi.mocked(isCoWeek).mockReturnValue(false);
+      vi.mocked(convertImageIfNeeded).mockImplementation(
+        async (path) => path as string,
+      );
+      vi.mocked(sanitizeId).mockImplementation((value: string) => value);
+      vi.mocked(isLikelyFile).mockReturnValue(true);
+      vi.mocked(isSong).mockImplementation((item) =>
+        item.KeySymbol === 'sjjm' ? '1' : false,
+      );
+      vi.mocked(globalThis.electronApi.pathToFileURL).mockImplementation(
+        (path: string) => `file://${path}`,
+      );
+      formatDateMock.mockReturnValue('20261215');
+
+      const mediaAt = (
+        BeginParagraphOrdinal: number,
+        KeySymbol?: string,
+      ): MultimediaItem => ({
+        BeginParagraphOrdinal,
+        Caption: '',
+        CategoryType: 8,
+        DocumentId: 7,
+        FilePath: `/pubs/mwb_E/${BeginParagraphOrdinal}`,
+        KeySymbol,
+        Label: 'Label',
+        MajorType: 1,
+        MimeType: KeySymbol ? 'video/mp4' : 'image/jpeg',
+        MultimediaId: BeginParagraphOrdinal,
+        TargetParagraphNumberLabel: 0,
+      });
+
+      const { dynamicMediaMapper } = await import('../jw-media');
+      const result = await dynamicMediaMapper(
+        [
+          mediaAt(3, 'sjjm'),
+          mediaAt(5),
+          mediaAt(18),
+          mediaAt(25),
+          mediaAt(30, 'sjjm'),
+          mediaAt(34),
+        ],
+        new Date('2026-12-15'),
+        'dynamic',
+        bibleReading,
+      );
+      vi.mocked(isSong).mockReset();
+
+      expect(errorCatcherMock).not.toHaveBeenCalled();
+      const pictures = result.filter((item) =>
+        ['5', '18', '25', '34'].includes(item.fileUrl?.split('/').pop() ?? ''),
+      );
+      expect(pictures.map((item) => item.originalSection)).toEqual(expected);
+    },
+  );
+
   describe('processMissingMediaInfo language resolution for sign-language congregations', () => {
     // A video embedded inside a nested extract publication (e.g. a lesson
     // pulled in from "lff", referencing a clip from "lrc") that isn't
