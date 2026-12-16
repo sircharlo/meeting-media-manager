@@ -42,6 +42,8 @@
   "attemptingToFetchMemorialBannerAndIntroVideo": "Inapata media itakayoonyeshwa wakati wa Ukumbusho",
   "audio-bible": "Rekodi ya sauti ya Biblia",
   "audio-bible-media": "Rekodi za sauti kutoka Tafsiri ya Ulimwengu Mpya",
+  "audio-output-failed": "Sauti haifanyi kazi kwenye kompyuta hii",
+  "audio-output-failed-explain": "Media imesimama kwa sababu sauti yake haikuweza kuchezwa, hata baada ya kujaribu tena. Angalia spika au skrini inayotoa sauti, pamoja na mipangilio ya sauti ya kompyuta hii, kisha ucheze media tena.",
   "audio:": "Sauti:",
   "auto-update-app": "Pakua na usakinishe sasisho za programu kiotomatiki",
   "auto-update-app-explain": "Chaguo hili linapaswa kuwa limewezeshwa kila wakati ili kupata vipengele vipya, maboresho, na marekebisho ya hitilafu.",
