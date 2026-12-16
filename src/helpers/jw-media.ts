@@ -109,6 +109,7 @@ import {
   addFullFilePathToMultimediaItem,
   dedupeLinkedMultimedia,
   findDb,
+  getBibleReadingOrdinal,
   getDocumentExtractItems,
   getDocumentMultimediaItems,
   getMediaVideoMarkers,
@@ -3970,10 +3971,15 @@ const isCbsParagraph = (
   media.BeginParagraphOrdinal >= context.lastParagraph - 2 &&
   media.BeginParagraphOrdinal < context.lastParagraph;
 
+// Where the Bible reading usually is in a workbook week, for one that doesn't
+// tell (see getBibleReadingOrdinal).
+const USUAL_BIBLE_READING_PARAGRAPH = 17;
+
 export const dynamicMediaMapper = async (
   allMedia: MultimediaItem[],
   lookupDate: Date,
   source: 'additional' | 'dynamic' | 'playlist' | 'watched',
+  bibleReadingParagraph?: null | number,
 ): Promise<MediaItem[]> => {
   const currentStateStore = useCurrentStateStore();
   const { currentSettings } = currentStateStore;
@@ -4049,6 +4055,8 @@ export const dynamicMediaMapper = async (
     };
 
     const mapperContext = {
+      bibleReadingParagraph:
+        bibleReadingParagraph ?? USUAL_BIBLE_READING_PARAGRAPH,
       calculatedSource,
       currentSettings,
       isAdditional,
@@ -4191,6 +4199,7 @@ const getDynamicMediaFileUrl = async (
 const getDynamicMediaSection = (
   media: MultimediaItem,
   context: {
+    bibleReadingParagraph: number;
     isAdditional: boolean;
     isMeetingMw: boolean;
     isMeetingWe: boolean;
@@ -4198,7 +4207,7 @@ const getDynamicMediaSection = (
   },
 ): MediaSectionIdentifier => {
   if (context.isMeetingMw && context.middleSongParagraph > 0) {
-    return getMidweekDynamicMediaSection(media, context.middleSongParagraph);
+    return getMidweekDynamicMediaSection(media, context);
   }
 
   if (!context.isAdditional) return 'wt';
@@ -4207,10 +4216,12 @@ const getDynamicMediaSection = (
 
 const getMidweekDynamicMediaSection = (
   media: MultimediaItem,
-  middleSongParagraph: number,
+  context: { bibleReadingParagraph: number; middleSongParagraph: number },
 ): MediaSectionIdentifier => {
-  if (media.BeginParagraphOrdinal >= middleSongParagraph) return 'lac';
-  if (media.BeginParagraphOrdinal >= 18) return 'ayfm';
+  if (media.BeginParagraphOrdinal >= context.middleSongParagraph) return 'lac';
+  if (media.BeginParagraphOrdinal > context.bibleReadingParagraph) {
+    return 'ayfm';
+  }
   return 'tgw';
 };
 
@@ -4244,6 +4255,7 @@ const mapDynamicMediaItem = async (
   media: MultimediaItem,
   index: number,
   context: {
+    bibleReadingParagraph: number;
     calculatedSource: 'additional' | 'dynamic' | 'watched';
     currentSettings: ReturnType<typeof useCurrentStateStore>['currentSettings'];
     isAdditional: boolean;
@@ -5200,6 +5212,7 @@ export const getMwMedia = async (
       allMedia,
       lookupDate,
       'dynamic',
+      await getBibleReadingOrdinal(db, docId),
     );
 
     return {
