@@ -4,11 +4,12 @@
 
 Pentru lista completă a modificărilor dintre versiuni, vezi fișierul nostru CHANGELOG.md pe GitHub.
 
-## VERSIUNE VIITOARE
+## v26.12.3
 
 ### ✨ Funcții noi
 
 - ✨ **Ora corectă**: dacă ceasul computerului este cu 30 de secunde până la 15 minute în urmă sau înainte, M³ folosește acum ora corectă, pe care o verifică singur online, și te anunță despre asta. Numărătoarea inversă până la întrunire, cronometrul întrunirii, muzica de fundal, automatizările Zoom și vizualizarea de la distanță o urmează toate. Ceasul propriu al computerului nu este modificat. Dacă diferența este mai mare, data, ora sau fusul orar nu este setat corect: atunci M³ te anunță despre asta și folosește ceasul computerului, ca înainte. Pentru a folosi întotdeauna ceasul computerului, dezactivează **Corectează ora când ceasul acestui computer este greșit** în **Preferințe globale**.
+- ✨ **Limbi**: M³ este acum disponibil în japoneză, română și swahili.
 
 ## v26.12.1
 
