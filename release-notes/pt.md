@@ -4,11 +4,12 @@
 
 Para obter a lista completa das mudanças entre versões, consulte nosso arquivo CHANGELOG.md no GitHub.
 
-## PRÓXIMA VERSÃO
+## v26.12.3
 
 ### ✨ Novos Recursos
 
 - ✨ **Hora certa**: Se o relógio do computador estiver atrasado ou adiantado entre 30 segundos e 15 minutos, o M³ agora se guia pela hora certa, que ele mesmo verifica on-line, e avisa você. A contagem regressiva da reunião, o temporizador da reunião, os cânticos de fundo, as automações do Zoom e a visualização remota seguem todos a hora certa. O relógio do computador não é alterado. Se a diferença for maior, a data, a hora ou o fuso horário não está configurado corretamente: nesse caso, o M³ avisa você e se guia pelo relógio do computador, como antes. Para usar sempre o relógio do computador, desative **Corrigir a hora quando o relógio deste computador estiver errado** nas **Preferências globais**.
+- ✨ **Languages**: M³ is now available in Japanese, Romanian and Swahili.
 
 ## v26.12.1
 
