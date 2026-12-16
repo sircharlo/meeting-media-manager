@@ -17,6 +17,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - 🐞 **Songs and Videos**: Guard against songs and videos listed without a title or a file, so that one of them doesn't stop the search, the background music or the list of videos. When the official website answers without any songs, keep the ones already listed.
 - 🐞 **Yeartext and Memorial**: Guard against a yeartext without text, and against Memorial dates that can't be read, including in an imported profile.
 - 🐞 **Profiles**: If the saved profiles can't be read, keep a copy of them before anything replaces them.
+- 🐞 **Media Playback**: When a song or video stops because the computer's sound output keeps failing, say so, instead of ending it without a word.
 
 ## v26.12.4
 

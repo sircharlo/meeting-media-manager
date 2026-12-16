@@ -42,6 +42,8 @@
   "attemptingToFetchMemorialBannerAndIntroVideo": "Getting media to be displayed during the Memorial",
   "audio-bible": "Bible audio recording",
   "audio-bible-media": "Audio recordings from the New World Translation",
+  "audio-output-failed": "The sound isn't working on this computer",
+  "audio-output-failed-explain": "The media stopped because its sound couldn't be played, even after trying again. Check the speakers or the screen the sound goes to, and this computer's sound settings, then play the media again.",
   "audio:": "Audio:",
   "auto-update-app": "Automatically download and install application updates",
   "auto-update-app-explain": "This option should always be enabled to receive the latest features, improvements, and bug fixes.",
