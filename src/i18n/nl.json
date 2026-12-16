@@ -42,6 +42,8 @@
   "attemptingToFetchMemorialBannerAndIntroVideo": "Media voor de Herdenking worden opgehaald",
   "audio-bible": "Bijbelaudio-opname",
   "audio-bible-media": "Audio-opnames uit de nieuwe wereldvertaling",
+  "audio-output-failed": "Het geluid werkt niet op deze computer",
+  "audio-output-failed-explain": "Het afspelen is gestopt omdat het geluid niet kon worden afgespeeld, ook niet na opnieuw proberen. Controleer de luidsprekers of het scherm waar het geluid uit komt en de geluidsinstellingen van deze computer, en speel het daarna opnieuw af.",
   "audio:": "Audio:",
   "auto-update-app": "Automatisch downloaden en installeren van applicatie-updates",
   "auto-update-app-explain": "Deze optie zou altijd ingeschakeld moeten zijn om de nieuwste functies, verbeteringen en bug fixes te ontvangen.",
