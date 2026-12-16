@@ -42,6 +42,8 @@
   "attemptingToFetchMemorialBannerAndIntroVideo": "記念式で表示するメディアを取得中",
   "audio-bible": "聖書の音声録音",
   "audio-bible-media": "「新世界訳」の音声録音",
+  "audio-output-failed": "このコンピューターの音声出力が機能していません",
+  "audio-output-failed-explain": "何度か試しましたが音声を再生できなかったため，再生が停止しました。音声を出力するスピーカーやディスプレイと，このコンピューターのサウンド設定を確認してから，もう一度再生してください。",
   "audio:": "音声：",
   "auto-update-app": "アプリのアップデートを自動的にダウンロードしてインストールする",
   "auto-update-app-explain": "最新の機能，改善，バグ修正を受け取るには，このオプションを常に有効にする必要があります。",

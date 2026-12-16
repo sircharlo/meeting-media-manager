@@ -42,6 +42,8 @@
   "attemptingToFetchMemorialBannerAndIntroVideo": "Mälestusõhtu ajal kuvatava meedia seadistamine",
   "audio-bible": "Piibli helisalvestused",
   "audio-bible-media": "Piibli Uue maailma tõlke helisalvestused",
+  "audio-output-failed": "Heli ei tööta selles arvutis",
+  "audio-output-failed-explain": "Esitamine peatus, sest heli ei õnnestunud esitada ka pärast uuesti proovimist. Kontrolli kõlareid või ekraani, mille kaudu heli tuleb, ja selle arvuti heliseadeid ning esita siis meedia uuesti.",
   "audio:": "Audio:",
   "auto-update-app": "Rakenduse uuenduste automaatne allalaadimine ja paigaldamine",
   "auto-update-app-explain": "See valik peaks olema alati sisse lülitatud, et saada uusimaid funktsioone, uuendusi ja veaparandusi.",

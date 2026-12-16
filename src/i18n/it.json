@@ -42,6 +42,8 @@
   "attemptingToFetchMemorialBannerAndIntroVideo": "Recupero dei media da mostrare durante la Commemorazione",
   "audio-bible": "Registrazione audio della Bibbia",
   "audio-bible-media": "Registrazioni audio dalla Traduzione del Nuovo Mondo",
+  "audio-output-failed": "L'audio non funziona su questo computer",
+  "audio-output-failed-explain": "La riproduzione si è interrotta perché non è stato possibile riprodurre l'audio, nemmeno dopo altri tentativi. Controlla gli altoparlanti o lo schermo da cui esce l'audio e le impostazioni audio di questo computer, poi avvia di nuovo la riproduzione.",
   "audio:": "Audio:",
   "auto-update-app": "Scarica e installa automaticamente gli aggiornamenti dell'applicazione",
   "auto-update-app-explain": "Questa opzione dovrebbe essere sempre abilitata per ricevere le ultime funzionalità, miglioramenti e correzioni di bug.",

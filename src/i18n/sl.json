@@ -42,6 +42,8 @@
   "attemptingToFetchMemorialBannerAndIntroVideo": "Pridobivanje multimedijske vsebine, ki jo je treba prikazati med spominsko slovesnostjo",
   "audio-bible": "Zvočni posnetek Svetega pisma",
   "audio-bible-media": "Zvočni posnetki iz Prevoda novi svet",
+  "audio-output-failed": "Zvok na tem računalniku ne deluje",
+  "audio-output-failed-explain": "Predvajanje se je ustavilo, ker zvoka tudi po ponovnih poskusih ni bilo mogoče predvajati. Preveri zvočnike ali zaslon, prek katerega se predvaja zvok, in nastavitve zvoka tega računalnika, nato pa znova zaženi predvajanje.",
   "audio:": "Avdio:",
   "auto-update-app": "Samodejno prenesi in namesti posodobitve aplikacij",
   "auto-update-app-explain": "Ta možnost mora biti vedno omogočena, če želiš prejemati najnovejše funkcije, izboljšave in popravke napak.",

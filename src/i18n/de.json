@@ -42,6 +42,8 @@
   "attemptingToFetchMemorialBannerAndIntroVideo": "Medien für das Gedächtnismahl werden abgerufen",
   "audio-bible": "Tonaufnahmen der Bibel",
   "audio-bible-media": "Audioaufnahmen aus der Neuen-Welt-Übersetzung",
+  "audio-output-failed": "Der Ton funktioniert auf diesem Computer nicht",
+  "audio-output-failed-explain": "Die Wiedergabe wurde beendet, weil der Ton auch nach erneuten Versuchen nicht wiedergegeben werden konnte. Prüfen Sie das Gerät für die Tonausgabe (Lautsprecher oder Bildschirm) und die Toneinstellungen dieses Computers, und spielen Sie das Medium dann erneut ab.",
   "audio:": "Audio:",
   "auto-update-app": "Aktualisierungen der Anwendung automatisch herunterladen und installieren",
   "auto-update-app-explain": "Diese Option sollte immer aktiviert sein, um die neuesten Features, Verbesserungen und Fehlerbehebungen zu erhalten.",

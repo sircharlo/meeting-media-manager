@@ -42,6 +42,8 @@
   "attemptingToFetchMemorialBannerAndIntroVideo": "Tē fā’ari’ira’a i te mau pāpāho nō te fa’ahōho’a i te Oro’a Ha’amana’ora’a",
   "audio-bible": "Haruharura’a pūai reo o te Bibilia",
   "audio-bible-media": "Te mau haruharura’a pūai reo o te Hurira’a o te ao ’āpī",
+  "audio-output-failed": "’Aita te reo e ta’i ra i ni’a i teie roro uira",
+  "audio-output-failed-explain": "Ua fa’aea te media nō te mea ’aita i nehenehe e fa’ata’i i tōna reo, noa atu te mau tāmatara’a fa’ahou. ’A hi’opo’a i te mau ’āfata ta’i (haut-parleurs) ’aore rā te paruai e ta’i ai te reo, ’e te mau fa’anahora’a reo o teie roro uira, i muri iho ’a ha’uti fa’ahou i te media.",
   "audio:": "Reo:",
   "auto-update-app": "Tāuta-noa-ra’a i te mau fa’ahou-ra’a o te fa’anahora’a",
   "auto-update-app-explain": "E ti’a ia fa’atura noa teie mā’itira’a nō te fā’ari’i i te mau tuha’a ’āu’ī roa a’e, te mau ha’amaita’ira’a, e te tāmāra’a i te mau hape.",

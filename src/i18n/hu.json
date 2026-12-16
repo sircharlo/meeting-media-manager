@@ -42,6 +42,8 @@
   "attemptingToFetchMemorialBannerAndIntroVideo": "Az emlékünnep alatt megjelenítendő média letöltése",
   "audio-bible": "Hangfelvétel a Bibliából",
   "audio-bible-media": "Hangfelvételek az Új világ fordításból",
+  "audio-output-failed": "A hang nem működik ezen a számítógépen",
+  "audio-output-failed-explain": "A lejátszás leállt, mert a hangot többszöri próbálkozásra sem sikerült lejátszani. Ellenőrizze a hangszórókat vagy a képernyőt, amelyen a hang megszólal, valamint a számítógép hangbeállításait, majd játssza le újra a médiát.",
   "audio:": "Audio:",
   "auto-update-app": "Alkalmazásfrissítések automatikus letöltése és telepítése",
   "auto-update-app-explain": "Ezt a beállítást célszerű mindig engedélyezni, hogy megkapd a legújabb funkciókat, fejlesztéseket és hibajavításokat.",
