@@ -1,6 +1,7 @@
 import type {
   CongregationMeeting,
   CongregationSearchResult,
+  JwLangCode,
   MeetingLanguage,
   MeetingSearchResponse,
   NormalizedSchedule,
@@ -29,33 +30,53 @@ const getMeetingsApiUrl = (endpoint: string) => {
 };
 
 // Keyed by URL, so switching Website doesn't reuse another host's answer.
-const meetingLanguagesPromises = new Map<
-  string,
-  Promise<Map<string, string>>
->();
+const meetingLanguages = new Map<string, MeetingLanguage[]>();
 
 type SyncableScheduleSettings = SettingsValues & {
   congregationName: string;
 };
 
-export const getMeetingLanguageMap = async () => {
+const getMeetingLanguages = async () => {
   const url = getMeetingsApiUrl('languages');
-  let promise = meetingLanguagesPromises.get(url);
-  if (!promise) {
-    promise = (async () => {
-      const languages =
-        (await fetchJson<MeetingLanguage[]>(
-          url,
-          undefined,
-          useCurrentStateStore().online,
-        )) || [];
-      return new Map(
-        languages.map((language) => [language.languageGuid, language.code]),
-      );
-    })();
-    meetingLanguagesPromises.set(url, promise);
-  }
-  return promise;
+  const known = meetingLanguages.get(url);
+  if (known) return known;
+
+  const languages = await fetchJson<MeetingLanguage[]>(
+    url,
+    undefined,
+    useCurrentStateStore().online,
+  );
+  // Only an answer with languages is kept: after a failed request, the next
+  // lookup asks again.
+  if (!Array.isArray(languages) || !languages.length) return [];
+  meetingLanguages.set(url, languages);
+  return languages;
+};
+
+/**
+ * Finds the media language of a meeting. The meetings site has languages
+ * that can't be matched to one on the website: "Chinese (Mandarin)", for
+ * example, is two there, one for each script.
+ * @param languageGuid The meetings site's ID of the language.
+ * @returns The language's code, or null when it can't be told.
+ */
+export const findMeetingMediaLanguage = async (
+  languageGuid: string,
+): Promise<JwLangCode | null> => {
+  const languages = await getMeetingLanguages();
+  const language = languages.find((l) => l?.languageGuid === languageGuid);
+  const mediaLanguage = useJwStore().jwLanguages.list.find(
+    (l) => l.langcode === language?.code,
+  );
+  if (mediaLanguage) return mediaLanguage.langcode;
+
+  log(
+    `⚠️ No media language found for a meeting's language (${languages.length} meeting languages known)`,
+    'congregationSchedule',
+    'warn',
+    language ?? languageGuid,
+  );
+  return null;
 };
 
 export const normalizeSchedule = (
