@@ -42,6 +42,8 @@
   "attemptingToFetchMemorialBannerAndIntroVideo": "Se obține conținutul media care va fi afișat în timpul Comemorării",
   "audio-bible": "Înregistrare audio a Bibliei",
   "audio-bible-media": "Înregistrări audio din Traducerea lumii noi",
+  "audio-output-failed": "Sunetul nu funcționează pe acest computer",
+  "audio-output-failed-explain": "Redarea s-a oprit deoarece sunetul nu a putut fi redat, nici după noi încercări. Verifică difuzoarele sau ecranul prin care se aude sunetul și setările de sunet ale acestui computer, apoi redă din nou.",
   "audio:": "Audio:",
   "auto-update-app": "Descarcă și instalează automat actualizările aplicației",
   "auto-update-app-explain": "Această opțiune ar trebui să fie mereu activată pentru a primi cele mai noi funcții, îmbunătățiri și corecturi de erori.",
