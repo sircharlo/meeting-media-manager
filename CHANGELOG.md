@@ -4,6 +4,12 @@
 
 For translations of the most important changes, see the [`./release-notes/`](./release-notes/) directory.
 
+## UPCOMING VERSION
+
+### 🐞 Bug Fixes
+
+- 🐞 **Setup Wizard**: Searching for a media language no longer stops filtering the list when JW.org sends a language with a malformed name.
+
 ## v26.12.3
 
 ### ✨ New Features

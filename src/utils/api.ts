@@ -1,6 +1,7 @@
 import type {
   Announcement,
   JwLangCode,
+  JwLanguage,
   JwLanguageResult,
   MediaItemsMediator,
   Publication,
@@ -593,7 +594,37 @@ export const fetchJwLanguages = async (base: string) => {
   if (!base) return;
   const url = `https://www.${base}/en/languages/`;
   const result = await fetchJson<JwLanguageResult>(url);
-  return result?.languages;
+  const languages: unknown = result?.languages;
+  if (!Array.isArray(languages)) return;
+
+  const valid = languages.filter(isValidJwLanguage);
+  const invalid = languages.filter((l) => !isValidJwLanguage(l));
+  if (invalid.length) {
+    errorCatcher(new Error('Invalid entries in jw languages list'), {
+      contexts: {
+        fn: {
+          invalidCount: invalid.length,
+          invalidSamples: JSON.stringify(invalid.slice(0, 5)),
+          name: 'fetchJwLanguages',
+          url,
+        },
+      },
+    });
+  }
+  return valid;
+};
+
+const isValidJwLanguage = (language: unknown): language is JwLanguage => {
+  if (!language || typeof language !== 'object') return false;
+  const { langcode, name, vernacularName } = language as Record<
+    string,
+    unknown
+  >;
+  return (
+    typeof langcode === 'string' &&
+    typeof name === 'string' &&
+    typeof vernacularName === 'string'
+  );
 };
 
 export interface YeartextResult {

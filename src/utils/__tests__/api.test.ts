@@ -45,6 +45,35 @@ describe('fetchJwLanguages', () => {
     const languages = await fetchJwLanguages('jw.org');
     expect(languages?.length).toBe(jwLangs.languages.length);
   });
+
+  it('drops and reports languages whose names are not text', async () => {
+    clearFetchCache();
+    const malformed = { ...jwLangs.languages[0], langcode: 'X', name: 123 };
+    vi.mocked(globalThis.fetch).mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          ...jwLangs,
+          languages: [...jwLangs.languages, malformed],
+        }),
+        { status: 200 },
+      ),
+    );
+
+    const languages = await fetchJwLanguages('jw.org');
+
+    expect(languages).toEqual(jwLangs.languages);
+    expect(errorCatcher).toHaveBeenCalledWith(
+      expect.any(Error),
+      expect.objectContaining({
+        contexts: {
+          fn: expect.objectContaining({
+            invalidCount: 1,
+            name: 'fetchJwLanguages',
+          }),
+        },
+      }),
+    );
+  });
 });
 
 describe('fetchYeartext', () => {
