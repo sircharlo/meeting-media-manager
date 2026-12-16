@@ -4013,9 +4013,8 @@ export const dynamicMediaMapper = async (
   source: MediaItemSource,
   bibleReadingParagraph?: null | number,
 ): Promise<MediaItem[]> =>
-  (
-    await mapDynamicMedia(allMedia, lookupDate, source, bibleReadingParagraph)
-  ).items;
+  (await mapDynamicMedia(allMedia, lookupDate, source, bibleReadingParagraph))
+    .items;
 
 const mapDynamicMedia = async (
   allMedia: MultimediaItem[],

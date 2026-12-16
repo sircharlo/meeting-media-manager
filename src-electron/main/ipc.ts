@@ -650,7 +650,7 @@ handleIpcInvoke('closeSqliteConnection', async (_e, dbPath: string) =>
   closeConnection(dbPath),
 );
 handleIpcInvoke('closeSqliteConnections', async () => closeAllConnections());
-handleIpcInvoke('countFailedSqliteReads', async () => countFailedReads());
+handleIpcInvoke('countFailedSqliteReads', () => countFailedReads());
 handleIpcInvoke('isSqliteDbCorrupt', async (_e, dbPath: string) =>
   isDbCorrupt(dbPath),
 );
