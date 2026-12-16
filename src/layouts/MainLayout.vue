@@ -204,6 +204,7 @@ import {
 import {
   checkLowDiskSpaceAndNotify,
   createTemporaryNotification,
+  notifyAudioOutputFailed,
   notifyDiskFull,
   notifyYeartextPreviewFailed,
 } from 'src/helpers/notifications';
@@ -1238,6 +1239,11 @@ const { post: postOnline } = useBroadcastChannel<boolean, boolean>({
 
 const { data: gpuDecodeFailed } = useBroadcastChannel<number, number>({
   name: 'gpu-decode-failed',
+});
+
+// The computer's sound output kept failing, which ended the media.
+const { data: audioOutputFailed } = useBroadcastChannel<number, number>({
+  name: 'audio-output-failed',
 });
 
 // A file the media window has no decoder for on this computer (HEVC on a
@@ -2459,6 +2465,8 @@ useIntervalFn(
 // Tells the user the disk is full whenever a write fails for lack of space
 // (downloads say so through onDownloadError instead).
 useEventListener(globalThis, DISK_FULL_ERROR_EVENT, notifyDiskFull);
+
+whenever(audioOutputFailed, notifyAudioOutputFailed);
 
 watch(noDecoderHere, (failure) => {
   if (failure?.url) void markUnplayable(failure.url);

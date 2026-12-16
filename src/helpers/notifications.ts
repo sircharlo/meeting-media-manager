@@ -358,6 +358,21 @@ export const checkLowDiskSpaceAndNotify = async ({
   }
 };
 
+/**
+ * Tells the user that the media ended because the computer's sound output
+ * kept failing. Shown every time, since each one is a song or video that
+ * didn't play, but as one notification when they follow each other.
+ */
+export const notifyAudioOutputFailed = (): void => {
+  createTemporaryNotification({
+    caption: i18n.global.t('audio-output-failed-explain'),
+    group: 'audio-output-failed',
+    message: i18n.global.t('audio-output-failed'),
+    timeout: 15_000,
+    type: 'negative',
+  });
+};
+
 const DISK_FULL_WARNING_THROTTLE_MS = 5 * 60 * 1000;
 let lastDiskFullWarningAt = 0;
 

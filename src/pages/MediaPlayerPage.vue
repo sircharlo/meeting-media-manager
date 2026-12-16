@@ -189,7 +189,10 @@ import {
 import DOMPurify from 'dompurify';
 import { useQuasar } from 'quasar';
 import { MEDIA_STOP_FADE_DURATION_SECONDS } from 'src/constants/media';
-import { createAudioOutputRecovery } from 'src/helpers/audio-output-recovery';
+import {
+  createAudioOutputRecovery,
+  isAudioOutputError,
+} from 'src/helpers/audio-output-recovery';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import {
   getJwIconFromKeyword,
@@ -589,6 +592,10 @@ const { post: postGpuDecodeFailed } = useBroadcastChannel<number, number>({
   name: 'gpu-decode-failed',
 });
 
+const { post: postAudioOutputFailed } = useBroadcastChannel<number, number>({
+  name: 'audio-output-failed',
+});
+
 const { post: postNoDecoderHere } = useBroadcastChannel<
   { at: number; url: string },
   { at: number; url: string }
@@ -878,6 +885,9 @@ const handleMediaError = (layer: 1 | 2) => {
   // decoder failure (see isGpuDecodeError). Still reported below and still
   // treated as end-of-media.
   if (isGpuDecodeError(element.error)) postGpuDecodeFailed(Date.now());
+  // The sound still fails after the tries above, so the media ends here: the
+  // main window says why, or it looks like M³ just skipped it (MMM-V2-3MH).
+  if (isAudioOutputError(element.error)) postAudioOutputFailed(Date.now());
   // No decoder for the file at all: the main window offers to convert it.
   if (isNoDecoderError(element.error) && layerRef.value.url) {
     postNoDecoderHere({ at: Date.now(), url: layerRef.value.url });

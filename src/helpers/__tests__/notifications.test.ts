@@ -231,6 +231,30 @@ describe('notifyDiskFull', () => {
   });
 });
 
+describe('notifyAudioOutputFailed', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.resetModules();
+  });
+
+  it('says why the media ended every time, as one notification', async () => {
+    const { notifyAudioOutputFailed } = await import('../notifications');
+
+    notifyAudioOutputFailed();
+    notifyAudioOutputFailed();
+
+    expect(mocks.notifyCreate).toHaveBeenCalledTimes(2);
+    expect(mocks.notifyCreate).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        caption: 'audio-output-failed-explain',
+        group: 'audio-output-failed',
+        message: 'audio-output-failed',
+        type: 'negative',
+      }),
+    );
+  });
+});
+
 describe('notifyYeartextPreviewFailed', () => {
   beforeEach(() => {
     vi.clearAllMocks();

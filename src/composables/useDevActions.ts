@@ -463,6 +463,11 @@ export const useDevActions = () => {
         },
         { caption: 'Once per session; never with hardware acceleration off' },
       ),
+      button('Sound output keeps failing', () => {
+        const channel = new BroadcastChannel('audio-output-failed');
+        channel.postMessage(Date.now());
+        channel.close();
+      }),
       button('Camera access needed', () => {
         emit('video-capture-crash-detected');
       }),
