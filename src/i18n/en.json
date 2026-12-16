@@ -149,6 +149,8 @@
   "congregation-lookup-error-explain-offline": "You're currently offline. Check your internet connection and try again.",
   "congregation-lookup-error-explain-online": "Something went wrong while searching. Try again.",
   "congregation-lookup-explain": "Enter keywords such as your congregation's name as well as the city or area in which it is located. This information will be used to attempt to automatically retrieve the meeting schedule and language.",
+  "congregation-lookup-language-unknown": "The media language wasn't changed",
+  "congregation-lookup-language-unknown-explain": "M³ couldn't tell which media language this congregation uses. Make sure the right one is selected.",
   "congregationIdentity": "Congregation identity",
   "congregationMeetings": "Congregation Meetings",
   "congregationMeetingsDescription": "Settings relating to your congregation and meeting schedule",

@@ -155,20 +155,17 @@ import {
   applyScheduleToSettings,
   fetchCongregationSuggestions,
   fetchMeetingLocations,
-  getMeetingLanguageMap,
+  findMeetingMediaLanguage,
   normalizeSchedule,
 } from 'src/helpers/congregation-schedule';
 import { errorCatcher } from 'src/helpers/error-catcher';
+import { createTemporaryNotification } from 'src/helpers/notifications';
 import { log } from 'src/shared/vanilla';
 import { useCurrentStateStore } from 'stores/current-state';
-import { useJwStore } from 'stores/jw';
 import { computed, nextTick, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
-
-const jwStore = useJwStore();
-const { jwLanguages } = storeToRefs(jwStore);
 
 const currentState = useCurrentStateStore();
 const { currentSettings, online } = storeToRefs(currentState);
@@ -250,14 +247,20 @@ const applyCongregation = async (congregation: CongregationSuggestion) => {
 
     // Language
     if (selectedMeeting.languageGuid) {
-      const languageMap = await getMeetingLanguageMap();
-      const mappedLanguageCode =
-        languageMap.get(selectedMeeting.languageGuid) ?? '';
-      const resolvedLangCode =
-        jwLanguages.value?.list.find((l) => l.langcode === mappedLanguageCode)
-          ?.langcode ?? '';
-      currentSettings.value.lang = resolvedLangCode || 'E';
-      currentSettings.value.langSubtitles = resolvedLangCode || null;
+      const lang = await findMeetingMediaLanguage(selectedMeeting.languageGuid);
+      if (lang) {
+        currentSettings.value.lang = lang;
+        currentSettings.value.langSubtitles = lang;
+      } else {
+        createTemporaryNotification({
+          caption: t('congregation-lookup-language-unknown-explain'),
+          deferWhileDialogOpen: true,
+          group: 'congregation-lookup-language-unknown',
+          message: t('congregation-lookup-language-unknown'),
+          timeout: 15_000,
+          type: 'warning',
+        });
+      }
     }
 
     // Schedule
