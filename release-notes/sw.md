@@ -4,11 +4,12 @@
 
 Kwa orodha kamili ya mabadiliko kati ya matoleo, angalia faili letu la CHANGELOG.md kwenye GitHub.
 
-## TOLEO LIJALO
+## v26.12.3
 
 ### ✨ Vipengele Vipya
 
 - ✨ **Sahihi Muda**: Ikiwa saa ya kompyuta iko nyuma au mbele kwa sekunde 30 hadi dakika 15, M³ sasa hutumia muda sahihi, ambao hujiangalia mtandaoni yenyewe, na kukuambia hivyo. Hesabu ya kushuka hadi mkutano, kipima muda cha mkutano, muziki wa chinichini, vitendo vya kiotomatiki vya Zoom na mwonekano wa mbali hufuata muda huo. Saa ya kompyuta yenyewe haibadilishwi. Ikiwa iko mbali zaidi, tarehe, muda au eneo la saa halijawekwa sawa: M³ kisha hukuambia hivyo na kutumia saa ya kompyuta, kama ilivyokuwa awali. Ili kutumia saa ya kompyuta kila wakati, zima **Sahihisha muda wakati saa ya kompyuta hii imekosea** kwenye **Mapendeleo ya jumla**.
+- ✨ **Lugha**: M³ sasa inapatikana katika Kijapani, Kiromania na Kiswahili.
 
 ## v26.12.1
 
