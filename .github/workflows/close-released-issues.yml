@@ -1,0 +1,62 @@
+name: Close Released Issues
+
+# Issues whose fix is on master stay open with the `awaiting-release` label.
+# When a stable release is published on GitHub (by hand, from the manual
+# release's draft), the ones whose fix is in it get a "Released in vX.Y.Z"
+# comment and the `released` label instead, and are closed. This isn't part of
+# the Manual Release workflow because that one only makes the draft, which
+# users don't have yet, and which can be rebuilt or published days later.
+#
+# A fix merged after the release was built isn't in it: its issue keeps
+# waiting (see scripts/close-released-issues.py for how that's worked out).
+#
+# `released` events leave out prereleases, so betas never get here. Run by
+# hand, it previews by default (dry run), for any published stable release.
+
+on:
+  release:
+    types: [released]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag, for example v26.12.4
+        required: true
+      dry_run:
+        description: Only list what would be closed
+        type: boolean
+        default: true
+
+permissions: {}
+
+concurrency:
+  group: close-released-issues
+  cancel-in-progress: false
+
+jobs:
+  close-issues:
+    name: Close released issues
+    runs-on: ubuntu-latest
+    if: github.repository == 'sircharlo/meeting-media-manager'
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: read
+    steps:
+      # The whole history and the tags, to tell which commits a release has.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: master
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Close the issues whose fix is in the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+          # A published release has no inputs, and closes.
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+        run: |
+          options=()
+          if [ "$DRY_RUN" = "true" ]; then options+=(--dry-run); fi
+          python3 scripts/close-released-issues.py --repo "$GITHUB_REPOSITORY" --tag "$TAG" "${options[@]}"
