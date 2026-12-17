@@ -6,6 +6,10 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 
 ## UPCOMING VERSION
 
+### ✨ New Features
+
+- ✨ **Remote View**: A new setting, **Always show raised hands as a list**, keeps the Zoom participants whose hand is raised in the numbered list beside the timer at all times, instead of the large yellow hand and names line, even without Focus layout or a picture or video. It's off by default, under Remote View in Settings.
+
 ### 🐞 Bug Fixes
 
 - 🐞 **Meeting Timer**: The timer panel in the main window no longer runs under the action island: it stops above it, like the media list, so all of its parts and buttons stay visible.
@@ -20,6 +24,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - 🐞 **Profiles**: If the saved profiles can't be read, keep a copy of them before anything replaces them.
 - 🐞 **Media Playback**: When a song or video stops because the computer's sound output keeps failing, say so, instead of ending it without a word.
 - 🐞 **Downloads**: When M³ can't write to a publication's folder, check it again on the next try, such as with **Refresh meeting media**, instead of refusing to download anything to it until M³ restarts. If the disk is full, say so.
+- 🐞 **Remote View**: Keep a long part name clear of the raised hands listed beside it in **Focus layout**, instead of letting it run over them and off the screen.
 
 ## v26.12.4
 

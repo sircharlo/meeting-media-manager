@@ -1,7 +1,7 @@
 import { Window } from 'happy-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { PAGE_HTML, PAGE_JS } from '../remote-view-page';
+import { PAGE_CSS, PAGE_HTML, PAGE_JS } from '../remote-view-page';
 
 // The remote view's page script, run as a device runs it: in a page of its
 // own, with a video that plays (and seeks, loads, fails) by the fake clock,
@@ -848,6 +848,76 @@ describe('remote view page: raised hands', () => {
     await run(500);
     expect(page.byId('hand').hidden).toBe(false);
     expect(page.byId('hands').hidden).toBe(true);
+  });
+
+  it('lists the hands in the classic layout when the list setting is on, keeping the plain timer', async () => {
+    const page = await openPage();
+    page.stream?.send({
+      focusLayout: false,
+      handsAsList: true,
+      ...hands,
+    });
+    await run(500);
+    expect(page.byId('display').className).not.toContain('focus');
+    expect(page.byId('display').className).toContain('has-hands');
+    expect(page.byId('hand').hidden).toBe(true);
+    expect(page.byId('hands').hidden).toBe(false);
+    expect(listedNames(page)).toEqual(['Ann', 'Bob']);
+
+    // Turned back off: the big hand returns in the classic layout.
+    page.stream?.send({ focusLayout: false, handsAsList: false, ...hands });
+    await run(500);
+    expect(page.byId('display').className).not.toContain('has-hands');
+    expect(page.byId('hand').hidden).toBe(false);
+    expect(page.byId('hands').hidden).toBe(true);
+  });
+
+  // Held upright, the list is under the time, not beside it: the time has the
+  // whole width, in either layout. (The focus layout's ring sizes its own.)
+  it.each([
+    { data: { focusLayout: true }, name: 'the clock, focus layout' },
+    {
+      data: { focusLayout: false, handsAsList: true },
+      name: 'the clock, classic layout with the list',
+    },
+    {
+      data: {
+        focusLayout: false,
+        handsAsList: true,
+        running: true,
+        time: '06:40',
+      },
+      name: 'the timer, classic layout with the list',
+    },
+  ])('sizes the time to the room the list leaves: $name', async ({ data }) => {
+    const stylesOn = async (width: number, height: number) => {
+      const page = await openPage();
+      page.window.happyDOM.setViewport({ height, width });
+      // happy-dom can't work out a font size made of max() and min(), but as
+      // a custom property it gives the one of the rule that applies.
+      const style = page.document.createElement('style');
+      style.textContent = PAGE_CSS.replaceAll('font-size:', '--size:');
+      page.document.head.append(style);
+      page.stream?.send({ ...data, ...hands });
+      await run(500);
+      const styleOf = (selector: string) => {
+        const element = page.document.querySelector(selector);
+        if (!element) throw new Error(`No ${selector} on the page`);
+        return page.window.getComputedStyle(element);
+      };
+      return {
+        paddingRight: styleOf('#display').paddingRight,
+        timeSize: styleOf('#time').getPropertyValue('--size'),
+      };
+    };
+
+    const landscape = await stylesOn(1180, 820);
+    expect(landscape.paddingRight).toBe('36%');
+    expect(landscape.timeSize).toMatch(/\* 5[68]\)/);
+
+    const portrait = await stylesOn(820, 1180);
+    expect(portrait.paddingRight).not.toBe('36%');
+    expect(portrait.timeSize).toContain('* 88)');
   });
 });
 

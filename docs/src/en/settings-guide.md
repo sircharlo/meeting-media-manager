@@ -548,7 +548,7 @@ For the biggest digits, set **Timer size** to **Fill the window**. The time of d
 
 ### Remote View {#remote-view-enable}
 
-<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
+<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewHandsAsList`, `remoteViewKeepAwake` -->
 
 When turned on, M³ serves a read-only screen on your local network for a tablet or phone at the lectern, so the speaker sees the time without it being on the congregation's screen or in a Zoom share. All the controls stay in M³, and only [paired devices](#remote-view-pairing) can see it.
 
@@ -557,6 +557,7 @@ What it shows has a setting of its own for each part:
 - **Show the meeting timer**: the part being timed, the time left and the overtime, during the meeting. It's only offered when the meeting timer is on.
 - **Show the countdown to the meeting**: before the meeting, a countdown to its start time, from the meeting schedule. **Start the countdown this many minutes before** sets when it appears.
 - **Show raised hands from Zoom**: the Zoom participants whose hand is raised, in the order they raised them. It's only offered when the Zoom Meeting Manager's raised-hand alert is on (Windows).
+- **Always show raised hands as a list**: show those raised hands as the numbered list beside the timer even without **Focus layout** or a picture or video, instead of the large yellow hand and names line. Off by default. It's only offered when **Show raised hands from Zoom** is on and **Focus layout**, which always lists them, is off.
 - **Show the media window** (beta): the pictures and videos the media window shows (see [Media Window](#remote-view-media)).
 
 When there's nothing else to show, the screen shows the time of day. With **Keep the screen on** (on by default), the page keeps the device's screen awake while it's open, so a tablet at the lectern doesn't lock or dim mid-part. It's set here, in M³, not on the device. Where the browser doesn't allow that on the page's plain-HTTP address, it plays a silent video to hold the screen on instead.

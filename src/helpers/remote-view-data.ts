@@ -21,6 +21,7 @@ type RemoteViewSettings = Partial<
     | 'remoteViewCountdownMinutes'
     | 'remoteViewEnable'
     | 'remoteViewFocusLayout'
+    | 'remoteViewHandsAsList'
     | 'remoteViewKeepAwake'
     | 'remoteViewShowCountdown'
     | 'remoteViewShowHands'
@@ -322,6 +323,7 @@ export const toRemoteViewData = (
     focusLayout: !!settings?.remoteViewFocusLayout,
     handAlertActive: showHands && !!timerData.handAlertActive,
     handAlertNames: showHands ? (timerData.handAlertNames ?? []) : [],
+    handsAsList: !!settings?.remoteViewHandsAsList,
     keepAwake: settings?.remoteViewKeepAwake !== false,
     media: remoteViewShowsMedia(settings) ? media : null,
     // The remote view has a look of its own (a black screen, for now): the

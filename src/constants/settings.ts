@@ -554,6 +554,20 @@ export const settingsDefinitions: SettingsItems = {
     subgroup: 'remoteViewDisplay',
     type: 'toggle',
   },
+  remoteViewHandsAsList: {
+    depends: [
+      'remoteViewEnable',
+      'remoteViewShowHands',
+      'zoomMeetingManagerEnable',
+      'zoomMeetingManagerHandAlert',
+    ],
+    group: 'remoteView',
+    platforms: ['win32'],
+    subgroup: 'remoteViewDisplay',
+    type: 'toggle',
+    // The focus layout always lists them.
+    unless: 'remoteViewFocusLayout',
+  },
   remoteViewShowMedia: {
     beta: true,
     depends: 'remoteViewEnable',
@@ -1459,6 +1473,7 @@ export const defaultSettings: SettingsValues = {
   remoteViewCountdownMinutes: 10,
   remoteViewEnable: false,
   remoteViewFocusLayout: true,
+  remoteViewHandsAsList: false,
   remoteViewKeepAwake: true,
   remoteViewPair: null,
   remoteViewPairBeforeMeeting: true,

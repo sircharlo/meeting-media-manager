@@ -365,6 +365,8 @@ export interface SettingsValues {
   /** A read-only page on the local network for paired tablets and phones. */
   remoteViewEnable: boolean;
   remoteViewFocusLayout: boolean;
+  /** Show raised hands as the numbered list even without focus layout or media. */
+  remoteViewHandsAsList: boolean;
   /** Keep the paired devices' screens on while they show the remote view. */
   remoteViewKeepAwake: boolean;
   /** Button: opens the pairing screen (code, QR code, paired devices). */
