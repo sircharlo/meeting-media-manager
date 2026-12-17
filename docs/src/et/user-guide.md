@@ -192,7 +192,7 @@ Taimeri hüpikakna nupp **Käetõstmise märguanne** näitab taimeri ekraanil su
 
 #### Taimer tahvelarvutis {#user-guide-timer-remote}
 
-Valikuline [kaugkuva](/settings-guide#remote-view) näitab kõnepuldi juures olevas tahvelarvutis või telefonis taimerit, tagasilugemist koosoleku alguseni, Zoomis tõstetud käsi ja beetaversioonina meediaaknas näidatavaid pilte ja videoid – nii näeb kõneleja järelejäänud aega privaatselt, kuid kõik juhtnupud jäävad M³-sse. Seo seade ühe korra: skanni M³-s näidatav QR-kood või sisesta näidatud kood. Tegevussaarel olev kaugkuva nupp avab selle hüpikakna ja M³ avab selle enne koosolekuid ise, kuni mõni seotud seade ühendub. Selle fookusvaade kuvab aega edenemisrõngana ja loetleb selle kõrval Zoomi osalejate nimed, kes on käe tõstnud. Leht hoiab avatud olles ka tahvelarvuti ekraani ärkvel, et see programmi keskel lukku ei läheks.
+Valikuline [kaugkuva](/settings-guide#remote-view) näitab kõnepuldi juures olevas tahvelarvutis või telefonis taimerit, tagasilugemist koosoleku alguseni, Zoomis tõstetud käsi ja beetaversioonina meediaaknas näidatavaid pilte ja videoid – nii näeb kõneleja järelejäänud aega privaatselt, kuid kõik juhtnupud jäävad M³-sse. Seo seade ühe korra: skanni M³-s näidatav QR-kood või sisesta näidatud kood. Tegevussaarel olev kaugkuva nupp avab selle hüpikakna ja M³ avab selle enne koosolekuid ise, kuni mõni seotud seade ühendub. Selle fookusvaade kuvab aega edenemisrõngana ja loetleb selle kõrval Zoomi osalejate nimed, kes on käe tõstnud; ühe seadega saab hoida need nimed alati selles loendis. Leht hoiab avatud olles ka tahvelarvuti ekraani ärkvel, et see programmi keskel lukku ei läheks.
 
 #### Kiirjuurdepääs {#user-guide-timer-quick-access}
 
