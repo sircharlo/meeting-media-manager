@@ -1,5 +1,5 @@
 <template>
-  <q-layout class="non-selectable column no-wrap" view="hHh LpR lFr">
+  <q-layout class="non-selectable column no-wrap" view="hHh LpR lFf">
     <!-- Top bar -->
     <HeaderBase />
 
