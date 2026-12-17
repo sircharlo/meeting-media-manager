@@ -849,6 +849,28 @@ describe('remote view page: raised hands', () => {
     expect(page.byId('hand').hidden).toBe(false);
     expect(page.byId('hands').hidden).toBe(true);
   });
+
+  it('lists the hands in the classic layout when the list setting is on, keeping the plain timer', async () => {
+    const page = await openPage();
+    page.stream?.send({
+      focusLayout: false,
+      handsAsList: true,
+      ...hands,
+    });
+    await run(500);
+    expect(page.byId('display').className).not.toContain('focus');
+    expect(page.byId('display').className).toContain('has-hands');
+    expect(page.byId('hand').hidden).toBe(true);
+    expect(page.byId('hands').hidden).toBe(false);
+    expect(listedNames(page)).toEqual(['Ann', 'Bob']);
+
+    // Turned back off: the big hand returns in the classic layout.
+    page.stream?.send({ focusLayout: false, handsAsList: false, ...hands });
+    await run(500);
+    expect(page.byId('display').className).not.toContain('has-hands');
+    expect(page.byId('hand').hidden).toBe(false);
+    expect(page.byId('hands').hidden).toBe(true);
+  });
 });
 
 describe('remote view page: the clock', () => {

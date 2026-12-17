@@ -138,6 +138,14 @@ describe('toRemoteViewData', () => {
     expect(data.running).toBe(false);
   });
 
+  it('passes on whether raised hands should always use the list', () => {
+    expect(toRemoteViewData(running, { ...zoomHands }).handsAsList).toBe(false);
+    expect(
+      toRemoteViewData(running, { ...zoomHands, remoteViewHandsAsList: true })
+        .handsAsList,
+    ).toBe(true);
+  });
+
   it('has no countdown when it is turned off', () => {
     const data = toRemoteViewData(running, {
       remoteViewCountdownMinutes: 10,

@@ -2153,6 +2153,7 @@ watchImmediate(
     currentSettings.value?.remoteViewShowCountdown,
     currentSettings.value?.remoteViewCountdownMinutes,
     currentSettings.value?.remoteViewShowHands,
+    currentSettings.value?.remoteViewHandsAsList,
     currentSettings.value?.remoteViewShowMedia,
     currentSettings.value?.remoteViewFocusLayout,
     currentSettings.value?.remoteViewKeepAwake,

@@ -6,6 +6,10 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 
 ## UPCOMING VERSION
 
+### ✨ New Features
+
+- ✨ **Remote View**: A new setting, **Always show raised hands as a list**, keeps the Zoom participants whose hand is raised in the numbered list beside the timer at all times, instead of the large yellow hand and names line, even without Focus layout or a picture or video. It's off by default, under Remote View in Settings.
+
 ### 🐞 Bug Fixes
 
 - 🐞 **Media Fetching**: A picture or video of the **Apply Yourself to the Field Ministry** part, like the picture for **What Would You Say?** in the week of December 14, 2026, could be listed under **Treasures From God's Word** instead. It's now listed in its own section. The media of a section is now also in the order of the workbook: a picture of the workbook could come before the pictures of a publication referred to earlier in the same part. Weeks already loaded are corrected with **Refresh meeting media**.

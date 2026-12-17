@@ -165,9 +165,12 @@ body { box-sizing: border-box; padding: env(safe-area-inset-top, 0px) env(safe-a
 .display.focus.is-active .time { font-size: min(11vh, 17vw, calc(min(58vh, 92vw) * .8 / (var(--chars, 5) * .62))); }
 .display.focus.is-active .caption { display: none; }
 .display.focus .label { font-size: clamp(1.1rem, 4.6vh, 2.6rem); font-weight: 800; letter-spacing: 0; opacity: 1; text-transform: none; }
-.display.focus.has-hands { padding-right: 36%; }
+.display.has-hands { padding-right: 36%; }
+.display.has-hands .label { max-width: 100%; }
 /* The time of day beside the raised hands fits the room left of them. */
 .display.focus.has-hands:not(.is-active) .time { font-size: max(1rem, min(16vw, 40vh, calc(56vw / (var(--chars, 5) * .62)))); }
+/* The classic layout with the list setting keeps its plain time, sized to the room left of the list. */
+.display.has-hands:not(.focus) .time { font-size: max(1rem, min(20vw, 40vh, calc(58vw / (var(--chars, 5) * .62)))); }
 .hands { bottom: 3vh; display: flex; flex-direction: column; gap: 1.6vh; overflow: hidden; position: absolute; right: 2.4%; top: 7vh; width: 30%; }
 .hand-banner { align-items: center; background: rgba(255,214,10,.08); border: 2px solid #ffd60a; border-radius: 14px; box-shadow: 0 0 3vh rgba(255,214,10,.35), inset 0 0 3vh rgba(255,214,10,.12); color: #ffd60a; display: flex; gap: 1.2vw; justify-content: center; padding: 1.6vh 1vw; }
 .hand-banner__icon { fill: currentColor; flex: none; height: 4.4vh; width: 4.4vh; }
@@ -186,8 +189,8 @@ body { box-sizing: border-box; padding: env(safe-area-inset-top, 0px) env(safe-a
 .hands__more { color: rgba(255,255,255,.55); font-size: clamp(.8rem, 2.2vh, 1.3rem); font-weight: 700; text-align: center; }
 @media (orientation: portrait) {
   .display.focus.is-active .dial { width: min(44vh, 100%); }
-  .display.focus.has-hands { padding: 4vh 4vw 48vh; }
-  .display.focus.has-hands:not(.is-active) .time { font-size: max(1rem, min(26vw, 30vh, calc(88vw / (var(--chars, 5) * .62)))); }
+  .display.has-hands { padding: 4vh 4vw 48vh; }
+  .display.has-hands:not(.is-active) .time { font-size: max(1rem, min(26vw, 30vh, calc(88vw / (var(--chars, 5) * .62)))); }
   .hands { gap: 1.2vh; bottom: 2vh; height: 44vh; left: 2.4vw; right: 2.4vw; top: auto; width: auto; }
   .hand-banner { padding: 1vh 1vw; }
   .hand-banner__icon { height: 3.6vh; width: 3.6vh; }
@@ -496,10 +499,11 @@ export const PAGE_JS = String.raw`(function () {
     var nameEls = el.handList.querySelectorAll('.hands__name');
     for (var j = 0; j < nameEls.length; j++) nameEls[j].textContent = visible[j];
   }
-  // In the layout shown (focus): media is always shown the focus layout's
-  // way, and the classic layout's big hand would cover it.
-  function renderHands(now, names, handsOn, focus) {
-    if (!focus) {
+  // In the list layout (focus, media, or the setting that always uses the
+  // list), the raised hands are listed beside the timer. Otherwise the
+  // classic layout shows the big hand and names line.
+  function renderHands(now, names, handsOn, listMode) {
+    if (!listMode) {
       el.hands.hidden = true;
       el.hand.hidden = !handsOn;
       el.handNames.textContent = handsOn && names.length ? names.join(' ' + String.fromCharCode(183) + ' ') : '';
@@ -948,7 +952,10 @@ export const PAGE_JS = String.raw`(function () {
     var active = running || countdown !== null;
     var names = (data && data.handAlertNames) || [];
     var handsOn = !!(data && data.handAlertActive);
-    var showHands = focus && (handsOn || names.length > 0);
+    // Raised hands are listed beside the timer in the focus layout, with
+    // media, or when the remote view is set to always use the list.
+    var listHands = focus || !!(data && data.handsAsList);
+    var showHands = listHands && (handsOn || names.length > 0);
     var overtime = running && typeof data.time === 'string' && data.time.charAt(0) === '-';
     var target = partTargetSeconds();
     var remaining = target - ((data && data.timerElapsedSeconds) || 0);
@@ -1016,7 +1023,7 @@ export const PAGE_JS = String.raw`(function () {
     el.ring.style.opacity = ringTotal > 0 || overtime ? '1' : '0';
     el.ring.style.strokeDasharray = (progress * 100) + ' 100';
 
-    renderHands(now, names, handsOn, focus);
+    renderHands(now, names, handsOn, listHands);
     renderMedia(mediaItem);
 
     el.status.hidden = connected;
