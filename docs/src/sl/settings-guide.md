@@ -548,7 +548,7 @@ Za čim večje števke nastavi **Velikost merilnika časa** na **Zapolni okno**.
 
 ### Oddaljeni prikaz {#remote-view-enable}
 
-<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
+<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewHandsAsList`, `remoteViewKeepAwake` -->
 
 Ko je ta možnost vklopljena, M³ v tvojem lokalnem omrežju streže zaslon samo za ogled za tablico ali telefon na govorniškem pultu, da govornik vidi čas, ne da bi bil prikazan na občinskem zaslonu ali deljen prek Zooma. Vse kontrole ostanejo v M³, vidijo pa ga lahko samo [seznanjene naprave](#remote-view-pairing).
 
@@ -557,6 +557,7 @@ Vse, kar prikazuje, ima svojo nastavitev:
 - **Prikaži časovnik shoda**: točka, ki se ji meri čas, preostali čas in prekoračitev, med shodom. Na voljo je le, ko je časovnik shoda vklopljen.
 - **Prikaži odštevanje do začetka shoda**: pred shodom odštevanje do njegovega začetka glede na razpored shodov. **Odštevanje začni toliko minut prej** določa, kdaj se prikaže.
 - **Prikaži dvignjene roke iz Zooma**: udeleženci Zooma, ki imajo dvignjeno roko, po vrstnem redu, kot so jo dvignili. Na voljo je le, ko je vklopljen pomočnik za dvignjene roke v Upravitelju Zoom shoda (Windows).
+- **Dvignjene roke vedno prikaži kot seznam**: dvignjene roke prikaže na oštevilčenem seznamu ob časovniku tudi brez **osrednjega prikaza** in brez slike ali videoposnetka, namesto velike rumene roke in vrstice z imeni. Privzeto je izklopljena. Na voljo je le, ko je vklopljena nastavitev **Prikaži dvignjene roke iz Zooma**, **Osrednji prikaz**, ki jih vedno našteje, pa je izklopljen.
 - **Prikaži multimedijsko okno** (beta): slike in videoposnetki, ki jih prikazuje multimedijsko okno (glej [Multimedijsko okno](#remote-view-media)).
 
 Ko ni ničesar drugega za prikaz, zaslon prikazuje trenutni čas. Z možnostjo **Zaslon naj ostane vklopljen** (privzeto vklopljena) stran ohranja zaslon naprave vklopljen, dokler je odprta, da se tablica na govorniškem pultu med točko ne zaklene ali zatemni. To se nastavi tukaj, v M³, ne na napravi. Kjer brskalnik tega na preprostem naslovu HTTP strani ne dovoli, predvaja nem video, da zaslon ostane vklopljen.
