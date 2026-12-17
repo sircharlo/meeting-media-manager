@@ -548,7 +548,7 @@ Para ter os algarismos o maior possível, defina **Tamanho do temporizador** com
 
 ### Vista Remota {#remote-view-enable}
 
-<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
+<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewHandsAsList`, `remoteViewKeepAwake` -->
 
 Quando esta opção está ativada, o M³ disponibiliza um ecrã só de leitura na sua rede local para um tablet ou telemóvel na tribuna, para que o orador veja o tempo sem que este apareça no ecrã da congregação nem na partilha do Zoom. Todos os controlos continuam no M³, e só os [dispositivos emparelhados](#remote-view-pairing) o podem ver.
 
@@ -557,6 +557,7 @@ O que mostra tem uma definição própria para cada parte:
 - **Mostrar o temporizador da reunião**: a parte que está a ser cronometrada, o tempo restante e o tempo excedido, durante a reunião. Só é proposto quando o temporizador da reunião está ativado.
 - **Mostrar a contagem decrescente para a reunião**: antes da reunião, uma contagem decrescente até à hora de início, de acordo com o programa da reunião. **Iniciar a contagem decrescente estes minutos antes** define quando aparece.
 - **Mostrar as mãos levantadas no Zoom**: os participantes do Zoom com a mão levantada, pela ordem em que a levantaram. Só é proposto quando o auxiliar de mãos levantadas do Gestor de Reuniões do Zoom está ativado (Windows).
+- **Mostrar sempre as mãos levantadas numa lista**: mostra essas mãos levantadas na lista numerada ao lado do temporizador, mesmo sem a **Disposição de foco** e sem uma imagem ou um vídeo, em vez da mão amarela grande e da linha de nomes. Está desativada por defeito. Só é proposta quando **Mostrar as mãos levantadas no Zoom** está ativada e a **Disposição de foco**, que as lista sempre, está desativada.
 - **Mostrar a janela de multimédia** (beta): as imagens e os vídeos que a janela de multimédia mostra (consulte [Janela de Multimédia](#remote-view-media)).
 
 Quando não há mais nada para mostrar, o ecrã mostra a hora atual. Com a opção **Manter o ecrã ligado** (ativada por predefinição), a página mantém o ecrã do dispositivo ligado enquanto está aberta, para que um tablet na tribuna não bloqueie nem escureça a meio de uma parte. Esta opção define-se aqui, no M³, e não no dispositivo. Quando o navegador não o permite no endereço HTTP simples da página, a página reproduz um vídeo sem som para manter o ecrã ligado.
