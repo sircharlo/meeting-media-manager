@@ -4,6 +4,12 @@
 
 Para obter a lista completa das mudanças entre versões, consulte nosso arquivo CHANGELOG.md no GitHub.
 
+## PRÓXIMA VERSÃO
+
+### ✨ Novos Recursos
+
+- ✨ **Visualização remota**: Uma nova configuração, **Sempre mostrar as mãos levantadas em uma lista**, mantém o tempo todo os participantes do Zoom que estão com a mão levantada na lista numerada ao lado do temporizador, em vez da mão amarela grande e da linha de nomes, mesmo sem o Layout de foco e sem uma imagem ou um vídeo. Ela vem desativada por padrão, em Configurações, em Visualização remota.
+
 ## v26.12.3
 
 ### ✨ Novos Recursos
