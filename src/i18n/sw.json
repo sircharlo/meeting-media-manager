@@ -993,6 +993,8 @@
   "remoteViewEnable-explain": "Onyesha kipima muda, hesabu kushuka hadi mkutano, mikono iliyoinuliwa ya Zoom na dirisha la media kwenye kompyuta kibao au simu kwenye mtandao wako wa ndani, kwa mfano kwenye stendi ya hotuba, ili mzungumzaji azione bila kulazimika kutazama skrini ya kutaniko. Vidhibiti vyote vinabaki kwenye M³. Ni vifaa vilivyooanishwa kwa msimbo unaoonyeshwa kwenye M³ pekee vinavyoweza kuiona.",
   "remoteViewFocusLayout": "Mpangilio wa umakini",
   "remoteViewFocusLayout-explain": "Tumia mduara mkubwa wa maendeleo badala ya muda mfupi, na uorodheshe mikono iliyoinuliwa kando yake. Mduara hubadilika kuwa njano katika dakika ya mwisho, kisha nyekundu ukiwa na kiasi cha muda wa ziada. Ikiwa imezimwa, huonyesha muda wa kawaida tu.",
+  "remoteViewHandsAsList": "Onyesha mikono iliyoinuliwa kama orodha kila wakati",
+  "remoteViewHandsAsList-explain": "Onyesha washiriki wa Zoom ambao mkono wao umeinuliwa kwenye orodha yenye nambari kando ya kipima muda, hata bila Mpangilio wa umakini na bila picha au video. Ikiwa imezimwa na hakuna kati ya hivyo kinachoonyeshwa, huonyesha mkono mkubwa wa njano na mstari wa majina badala yake.",
   "remoteViewKeepAwake": "Weka skrini imewaka",
   "remoteViewKeepAwake-explain": "Weka skrini ya kompyuta kibao au simu ikiwa imewashwa inapoonyesha mwonekano wa mbali, ili isizime au kujifunga wakati wa sehemu.",
   "remoteViewNetwork": "Mtandao",
