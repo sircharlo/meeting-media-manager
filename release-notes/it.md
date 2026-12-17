@@ -4,6 +4,12 @@
 
 Per l'elenco completo delle modifiche tra le versioni, consulta il file CHANGELOG.md su GitHub.
 
+## PROSSIMA VERSIONE
+
+### ✨ Nuove funzionalità
+
+- ✨ **Vista remota**: una nuova impostazione, **Mostra sempre le mani alzate in un elenco**, tiene in ogni momento i partecipanti Zoom che hanno la mano alzata nell'elenco numerato accanto al timer, al posto della grande mano gialla e della riga dei nomi, anche senza il Layout mirato e senza un'immagine o un video. È disattivata per impostazione predefinita, nelle Impostazioni, sotto Vista remota.
+
 ## v26.12.3
 
 ### ✨ Nuove funzionalità
