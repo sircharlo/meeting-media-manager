@@ -548,7 +548,7 @@ Für möglichst große Ziffern stellen Sie **Timer-Größe** auf **Fenster ausf�
 
 ### Fernanzeige {#remote-view-enable}
 
-<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
+<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewHandsAsList`, `remoteViewKeepAwake` -->
 
 Wenn diese Option eingeschaltet ist, stellt M³ in Ihrem lokalen Netzwerk eine reine Anzeige für ein Tablet oder Smartphone am Rednerpult bereit, damit der Redner die Zeit sieht, ohne dass sie auf dem Bildschirm im Saal oder in einer Zoom-Freigabe erscheint. Die gesamte Steuerung bleibt in M³, und nur [gekoppelte Geräte](#remote-view-pairing) können sie sehen.
 
@@ -557,6 +557,7 @@ Was sie anzeigt, hat für jeden Teil eine eigene Einstellung:
 - **Zusammenkunfts-Timer anzeigen**: der Programmpunkt, dessen Zeit gemessen wird, die verbleibende Zeit und die Überziehung, während der Zusammenkunft. Die Option wird nur angeboten, wenn der Zusammenkunfts-Timer eingeschaltet ist.
 - **Countdown bis zur Zusammenkunft anzeigen**: vor der Zusammenkunft ein Countdown bis zu ihrem Beginn, laut dem Zusammenkunftsplan. **Countdown so viele Minuten vorher starten** legt fest, wann er erscheint.
 - **Erhobene Hände aus Zoom anzeigen**: die Zoom-Teilnehmer, die die Hand erhoben haben, in der Reihenfolge, in der sie sie erhoben haben. Die Option wird nur angeboten, wenn der Helfer für erhobene Hände des Zoom Meeting Managers eingeschaltet ist (Windows).
+- **Erhobene Hände immer als Liste anzeigen**: zeigt diese erhobenen Hände auch ohne **Fokusansicht** und ohne Bild oder Video in der nummerierten Liste neben dem Timer an, statt der großen gelben Hand und der Namenszeile. Standardmäßig ausgeschaltet. Die Option wird nur angeboten, wenn **Erhobene Hände aus Zoom anzeigen** eingeschaltet und die **Fokusansicht**, die sie immer auflistet, ausgeschaltet ist.
 - **Medienfenster anzeigen** (Beta): die Bilder und Videos, die das Medienfenster zeigt (siehe [Medienfenster](#remote-view-media)).
 
 Wenn nichts anderes anzuzeigen ist, zeigt der Bildschirm die Uhrzeit. Mit **Bildschirm eingeschaltet lassen** (standardmäßig eingeschaltet) hält die Seite den Bildschirm des Geräts wach, solange sie geöffnet ist, damit ein Tablet am Rednerpult während eines Programmpunkts nicht sperrt oder dunkler wird. Das wird hier in M³ eingestellt, nicht auf dem Gerät. Wo der Browser das auf der einfachen HTTP-Adresse der Seite nicht zulässt, spielt sie stattdessen ein stummes Video ab, um den Bildschirm eingeschaltet zu halten.

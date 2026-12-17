@@ -4,6 +4,12 @@
 
 No te tā’āto’ara’a o te mau fa’ahopura’a i rotopū i te mau nūmera parau, a hi’o i ta māua pu’e parau CHANGELOG.md i ni’a i GitHub.
 
+## FAAOHIPARAA API TA MURI MAI
+
+### ✨ Te mau rave’a ‘āpī
+
+- ✨ **Hi’ora’a mai te ātea**: Nā roto i te hō’ē fa’anahora’a ’āpī, **’A fa’a’ite noa i te mau rima i fa’ateiteihia ’ei tāpura**, e vai noa te mau ta’ata o Zoom tei fa’ateitei i tō rātou rima i roto i te tāpura nūmerahia i te taha o te fa’atere-hora, eiaha te rima re’are’a rahi ’e te reni i’oa, noa atu ’aita te Fa’anahora’a fa’atāpū ’e ’aita e hōho’a ’aore rā e video. Ua tāpohehia te reira mai te mātāmua mai; tei roto ’oia i te mau fa’anahora’a, i raro a’e i te Hi’ora’a mai te ātea.
+
 ## v26.12.3
 
 ### ✨ Te mau rave’a ‘āpī

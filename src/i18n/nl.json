@@ -993,6 +993,8 @@
   "remoteViewEnable-explain": "Toon de timer, het aftellen tot de vergadering, de opgestoken handen in Zoom en het mediavenster op een tablet of telefoon in je lokale netwerk, bijvoorbeeld bij het spreekgestoelte, zodat de spreker ze ziet zonder naar het scherm van de gemeente te hoeven kijken. Alle bediening blijft in M³. Alleen apparaten die met een in M³ getoonde code zijn gekoppeld, kunnen het zien.",
   "remoteViewFocusLayout": "Focusindeling",
   "remoteViewFocusLayout-explain": "Gebruik een grote voortgangsring in plaats van de gewone tijd en toon de opgestoken handen ernaast. De ring wordt geel in de laatste minuut en daarna rood met de hoeveelheid over tijd. Uit houdt de gewone weergave.",
+  "remoteViewHandsAsList": "Opgestoken handen altijd als lijst tonen",
+  "remoteViewHandsAsList-explain": "Toon de Zoom-deelnemers die hun hand hebben opgestoken in de genummerde lijst naast de timer, ook zonder Focusindeling en zonder foto of video. Uit toont in plaats daarvan de grote gele hand en de regel met namen als geen van beide wordt getoond.",
   "remoteViewKeepAwake": "Scherm aan houden",
   "remoteViewKeepAwake-explain": "Houd het scherm van de tablet of telefoon aan zolang die de weergave op afstand toont, zodat het tijdens een onderdeel niet dimt of vergrendelt.",
   "remoteViewNetwork": "Netwerk",

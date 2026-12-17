@@ -993,6 +993,8 @@
   "remoteViewEnable-explain": "Näita taimerit, tagasilugemist koosoleku alguseni, Zoomis tõstetud käsi ja meediaakent sinu kohaliku võrgu tahvelarvutis või telefonis, näiteks kõnepuldis, et kõneleja näeks neid, ilma et peaks koguduse ekraanile vaatama. Kõik juhtnupud jäävad M³-sse. Seda näevad ainult seadmed, mis on seotud M³-s näidatud koodiga.",
   "remoteViewFocusLayout": "Fookusvaade",
   "remoteViewFocusLayout-explain": "Kasuta lihtsa aja asemel suurt edenemisrõngast ja loetle selle kõrval tõstetud käed. Rõngas muutub viimasel minutil kollaseks ja seejärel punaseks üleaja näiduga. Väljas hoiab lihtsa vaate.",
+  "remoteViewHandsAsList": "Näita tõstetud käsi alati loendina",
+  "remoteViewHandsAsList-explain": "Näita Zoomi osalejaid, kelle käsi on tõstetud, taimeri kõrval nummerdatud loendis ka ilma fookusvaateta ning ilma pildi või videota. Kui see on väljas ja kumbagi ei kuvata, näidatakse selle asemel suurt kollast kätt ja nimede rida.",
   "remoteViewKeepAwake": "Hoia ekraan sees",
   "remoteViewKeepAwake-explain": "Hoia tahvelarvuti või telefoni ekraan sees, kuni see näitab kaugkuva, et see ei tumeneks ega läheks programmiosa ajal lukku.",
   "remoteViewNetwork": "Võrk",

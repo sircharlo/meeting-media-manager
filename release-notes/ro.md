@@ -4,6 +4,12 @@
 
 Pentru lista completă a modificărilor dintre versiuni, vezi fișierul nostru CHANGELOG.md pe GitHub.
 
+## VERSIUNE VIITOARE
+
+### ✨ Funcții noi
+
+- ✨ **Vizualizarea de la distanță**: o nouă setare, **Afișează întotdeauna mâinile ridicate ca listă**, păstrează tot timpul participanții Zoom care au mâna ridicată în lista numerotată de lângă cronometru, în locul mâinii galbene mari și al rândului cu nume, chiar și fără Aranjamentul focalizat sau o imagine ori un videoclip. Este dezactivată în mod implicit, la Vizualizare de la distanță în Setări.
+
 ## v26.12.3
 
 ### ✨ Funcții noi

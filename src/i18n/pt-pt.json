@@ -993,6 +993,8 @@
   "remoteViewEnable-explain": "Mostrar o temporizador, a contagem decrescente para a reunião, as mãos levantadas no Zoom e a janela de multimédia num tablet ou telemóvel da sua rede local, por exemplo na tribuna, para que o orador os veja sem ter de olhar para o ecrã da congregação. Todos os controlos continuam no M³. Só os dispositivos emparelhados com um código mostrado no M³ podem vê-la.",
   "remoteViewFocusLayout": "Disposição de foco",
   "remoteViewFocusLayout-explain": "Usar um grande anel de progresso em vez do tempo simples e mostrar ao lado as mãos levantadas. O anel fica amarelo no último minuto e depois vermelho, com o tempo excedido. Se esta opção estiver desativada, mantém-se a apresentação simples.",
+  "remoteViewHandsAsList": "Mostrar sempre as mãos levantadas numa lista",
+  "remoteViewHandsAsList-explain": "Mostrar os participantes do Zoom com a mão levantada na lista numerada ao lado do temporizador, mesmo sem a Disposição de foco e sem uma imagem ou um vídeo. Se esta opção estiver desativada e nada disso for mostrado, aparecem a mão amarela grande e a linha de nomes.",
   "remoteViewKeepAwake": "Manter o ecrã ligado",
   "remoteViewKeepAwake-explain": "Manter o ecrã do tablet ou telemóvel ligado enquanto mostra a vista remota, para que não escureça nem bloqueie durante uma parte.",
   "remoteViewNetwork": "Rede",

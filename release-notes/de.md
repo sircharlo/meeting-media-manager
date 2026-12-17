@@ -4,6 +4,12 @@
 
 Die vollständige Liste der Änderungen zwischen den Versionen finden Sie in unserer CHANGELOG.md Datei auf GitHub.
 
+## KOMMENDE VERSION
+
+### ✨ Neue Funktionen
+
+- ✨ **Fernanzeige**: Mit einer neuen Einstellung, **Erhobene Hände immer als Liste anzeigen**, stehen die Zoom-Teilnehmer, die die Hand erhoben haben, jederzeit in der nummerierten Liste neben dem Timer, statt der großen gelben Hand und der Namenszeile, auch ohne Fokusansicht und ohne Bild oder Video. Die Einstellung ist standardmäßig ausgeschaltet und befindet sich in den Einstellungen unter Fernanzeige.
+
 ## v26.12.3
 
 ### ✨ Neue Funktionen

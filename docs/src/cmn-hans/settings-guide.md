@@ -548,7 +548,7 @@ M³ 会在共享文件夹中为每个即将举行的聚会创建一个文件夹�
 
 ### 远程显示 {#remote-view-enable}
 
-<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
+<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewHandsAsList`, `remoteViewKeepAwake` -->
 
 开启后，M³ 会在你的本地网络上为讲台上的平板电脑或手机提供一个只读屏幕，让讲者看到时间，而不必将其显示在会众的屏幕上或 Zoom 共享画面中。所有控制仍保留在 M³ 中，只有[已配对的设备](#remote-view-pairing)才能查看。
 
@@ -557,6 +557,7 @@ M³ 会在共享文件夹中为每个即将举行的聚会创建一个文件夹�
 - **显示聚会计时器**：聚会期间正在计时的节目部分、剩余时间和超时时间。只有在开启聚会计时器时才会提供此选项。
 - **显示聚会倒计时**：聚会开始前，根据聚会时间表倒数到开始时间。**在聚会前多少分钟开始倒计时**决定倒计时何时出现。
 - **显示 Zoom 中举手的参与者**：按举手顺序列出已举手的 Zoom 参与者。只有在开启 Zoom 会议管理器的举手助手时才会提供此选项（Windows）。
+- **始终以列表显示举手的参与者**：即使没有使用**聚焦布局**，也没有显示图片或视频，也在计时器旁的编号列表中显示举手的参与者，而不是显示黄色大手和姓名行。默认关闭。只有在开启**显示 Zoom 中举手的参与者**，并关闭始终会列出他们的**聚焦布局**时，才会提供此选项。
 - **显示媒体窗口**（测试版）：媒体窗口中显示的图片和视频（请参阅[媒体窗口](#remote-view-media)）。
 
 没有其他内容可显示时，屏幕会显示当前时间。开启**保持屏幕常亮**（默认开启）后，页面打开期间会让设备屏幕保持常亮，以免讲台上的平板电脑在节目进行中锁定或变暗。此选项在 M³ 中设置，而不是在设备上设置。如果浏览器不允许在该页面的普通 HTTP 地址上这样做，页面会播放无声视频来保持屏幕常亮。

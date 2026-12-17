@@ -548,7 +548,7 @@ A lehető legnagyobb számjegyekhez **Az időzítő mérete** beállításnál v
 
 ### Távoli nézet {#remote-view-enable}
 
-<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
+<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewHandsAsList`, `remoteViewKeepAwake` -->
 
 Bekapcsolva az M³ csak olvasható képernyőt tesz elérhetővé a helyi hálózaton egy pulpitusnál lévő táblagép vagy telefon számára, így az előadó látja az időt anélkül, hogy az a gyülekezet képernyőjén vagy a Zoom-megosztásban megjelenne. Minden vezérlő az M³-ban marad, és csak a [párosított eszközök](#remote-view-pairing) láthatják.
 
@@ -557,6 +557,7 @@ Mindennek, amit mutat, saját beállítása van:
 - **Az összejöveteli időzítő megjelenítése**: az összejövetel alatt a mért programrész, a hátralévő idő és a túllépés. Csak akkor érhető el, ha az összejöveteli időzítő be van kapcsolva.
 - **Visszaszámlálás megjelenítése az összejövetel kezdetéig**: az összejövetel előtt visszaszámlálás a kezdési időpontig, az összejöveteli időbeosztás alapján. **A visszaszámlálás ennyi perccel előtte induljon** határozza meg, mikor jelenik meg.
 - **A Zoomban felemelt kezek megjelenítése**: azok a Zoom-résztvevők, akiknek fel van emelve a kezük, abban a sorrendben, ahogy felemelték. Csak akkor érhető el, ha a Zoom-értekezletkezelő kézfelemelés-segédje be van kapcsolva (Windows).
+- **A felemelt kezek megjelenítése mindig listában**: a felemelt kezeket a **Fókuszált elrendezés**, illetve kép vagy videó nélkül is az időzítő melletti számozott listában jeleníti meg, a nagy sárga kéz és a nevek sora helyett. Alapértelmezés szerint ki van kapcsolva. Csak akkor érhető el, ha **A Zoomban felemelt kezek megjelenítése** be van kapcsolva, a **Fókuszált elrendezés** pedig, amely mindig listázza őket, ki van kapcsolva.
 - **A médiaablak megjelenítése** (béta): a médiaablakban látható képek és videók (lásd: [Médiaablak](#remote-view-media)).
 
 Ha nincs más megjelenítendő, a képernyő a pontos időt mutatja. A **Képernyő ébren tartása** beállítással (alapértelmezés szerint bekapcsolva) az oldal ébren tartja az eszköz képernyőjét, amíg nyitva van, hogy a pulpitusnál lévő táblagép egy programrész közben ne záródjon le és ne sötétedjen el. Ez itt, az M³-ban állítható be, nem az eszközön. Ahol a böngésző ezt az oldal egyszerű HTTP-címén nem engedi, néma videót játszik le a képernyő bekapcsolva tartásához.

@@ -993,6 +993,8 @@
   "remoteViewEnable-explain": "Afișează cronometrul, numărătoarea inversă până la întrunire, mâinile ridicate din Zoom și fereastra media pe o tabletă sau un telefon din rețeaua ta locală, de exemplu pe pupitru, astfel încât vorbitorul să le vadă fără să trebuiască să privească ecranul congregației. Toate comenzile rămân în M³. Doar dispozitivele asociate cu un cod afișat în M³ îl pot vedea.",
   "remoteViewFocusLayout": "Aranjamentul focalizat",
   "remoteViewFocusLayout-explain": "Folosește un inel de progres mare în loc de timpul simplu și listează mâinile ridicate alături de el. Inelul devine galben în ultimul minut, apoi roșu, cu durata depășirii. Dezactivat păstrează afișajul simplu.",
+  "remoteViewHandsAsList": "Afișează întotdeauna mâinile ridicate ca listă",
+  "remoteViewHandsAsList-explain": "Afișează participanții Zoom care au mâna ridicată în lista numerotată de lângă cronometru, chiar și fără Aranjamentul focalizat sau o imagine ori un videoclip. Dacă setarea este dezactivată și niciunul dintre acestea nu este afișat, apar în schimb mâna galbenă mare și rândul cu nume.",
   "remoteViewKeepAwake": "Menține ecranul pornit",
   "remoteViewKeepAwake-explain": "Menține ecranul tabletei sau telefonului pornit cât timp afișează vizualizarea de la distanță, ca să nu se estompeze sau să se blocheze în timpul unei părți.",
   "remoteViewNetwork": "Rețea",

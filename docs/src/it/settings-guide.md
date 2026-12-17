@@ -548,7 +548,7 @@ Per avere le cifre più grandi possibile, imposta **Dimensione timer** su **Riem
 
 ### Vista remota {#remote-view-enable}
 
-<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
+<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewHandsAsList`, `remoteViewKeepAwake` -->
 
 Quando è attiva, M³ rende disponibile sulla rete locale uno schermo di sola lettura per un tablet o un telefono sul leggio, così l'oratore vede il tempo senza che compaia sullo schermo della congregazione o nella condivisione Zoom. Tutti i controlli restano in M³, e solo i [dispositivi associati](#remote-view-pairing) possono vederla.
 
@@ -557,6 +557,7 @@ Ogni cosa che mostra ha una sua impostazione:
 - **Mostra il timer dell'adunanza**: la parte cronometrata, il tempo rimanente e il tempo di superamento, durante l'adunanza. È disponibile solo quando il timer dell'adunanza è attivo.
 - **Mostra il conto alla rovescia per l'adunanza**: prima dell'adunanza, un conto alla rovescia fino all'orario di inizio, in base al programma delle adunanze. **Avvia il conto alla rovescia questi minuti prima** stabilisce quando compare.
 - **Mostra le mani alzate in Zoom**: i partecipanti Zoom che hanno la mano alzata, nell'ordine in cui l'hanno alzata. È disponibile solo quando l'assistente per le mani alzate dello Zoom Meeting Manager è attivo (Windows).
+- **Mostra sempre le mani alzate in un elenco**: mostra quelle mani alzate nell'elenco numerato accanto al timer anche senza il **Layout mirato** e senza un'immagine o un video, al posto della grande mano gialla e della riga dei nomi. È disattivata per impostazione predefinita. È disponibile solo quando **Mostra le mani alzate in Zoom** è attiva e il **Layout mirato**, che le elenca sempre, è disattivato.
 - **Mostra la finestra multimediale** (beta): le immagini e i video mostrati dalla finestra multimediale (vedi [Finestra multimediale](#remote-view-media)).
 
 Quando non c'è nient'altro da mostrare, lo schermo mostra l'ora. Con **Mantieni lo schermo acceso** (attivo per impostazione predefinita), la pagina mantiene acceso lo schermo del dispositivo finché è aperta, così un tablet sul leggio non si blocca né si oscura a metà parte. Si imposta qui, in M³, non sul dispositivo. Dove il browser non lo consente sull'indirizzo HTTP semplice della pagina, riproduce un video silenzioso per tenere acceso lo schermo.

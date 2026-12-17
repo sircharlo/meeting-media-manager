@@ -993,6 +993,8 @@
   "remoteViewEnable-explain": "在本地网络中的平板电脑或手机上（例如讲台上）显示计时器、聚会倒计时、Zoom 中举手的参与者和媒体窗口，让讲者不必看会众的屏幕就能看到这些内容。所有控制仍在 M³ 中进行。只有使用 M³ 中显示的代码配对的设备才能查看。",
   "remoteViewFocusLayout": "聚焦布局",
   "remoteViewFocusLayout-explain": "使用大号进度环代替普通的时间显示，并在旁边列出举手的参与者。进度环在最后一分钟变为黄色，超时后变为红色并显示超时时间。关闭后保留普通显示。",
+  "remoteViewHandsAsList": "始终以列表显示举手的参与者",
+  "remoteViewHandsAsList-explain": "即使没有使用聚焦布局，也没有显示图片或视频，也在计时器旁的编号列表中显示已举手的 Zoom 参与者。关闭后，如果两者都没有显示，则改为显示黄色大手和姓名行。",
   "remoteViewKeepAwake": "保持屏幕常亮",
   "remoteViewKeepAwake-explain": "在平板电脑或手机显示远程显示期间保持屏幕常亮，以免在节目进行中变暗或锁定。",
   "remoteViewNetwork": "网络",

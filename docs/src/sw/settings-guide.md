@@ -548,7 +548,7 @@ Ili tarakimu ziwe kubwa iwezekanavyo, weka **Ukubwa wa kipima muda** kuwa **Jaza
 
 ### Mwonekano wa Mbali {#remote-view-enable}
 
-<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
+<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewHandsAsList`, `remoteViewKeepAwake` -->
 
 Ukiwashwa, M³ hutoa skrini ya kusoma tu kwenye mtandao wako wa ndani kwa ajili ya kompyuta kibao au simu kwenye stendi ya hotuba, ili mzungumzaji aone muda bila kuuonyesha kwenye skrini ya kutaniko au kwenye kushiriki kwa Zoom. Vidhibiti vyote hubaki kwenye M³, na ni [vifaa vilivyooanishwa](#remote-view-pairing) tu vinavyoweza kuiona.
 
@@ -557,6 +557,7 @@ Kinachoonyesha kina mpangilio wake kwa kila sehemu:
 - **Onyesha kipima muda cha mkutano**: sehemu inayopimwa muda, muda uliobaki na muda wa ziada, wakati wa mkutano. Hutolewa tu wakati kipima muda cha mkutano kikiwa kimewashwa.
 - **Onyesha hesabu ya kushuka hadi mkutano**: kabla ya mkutano, hesabu ya kushuka hadi muda wake wa kuanza, kutoka kwa ratiba ya mkutano. **Anza hesabu ya kushuka dakika hizi kabla** huweka wakati inapoonekana.
 - **Onyesha mikono iliyoinuliwa kutoka Zoom**: washiriki wa Zoom ambao mkono wao umeinuliwa, kwa mpangilio walioinua. Hutolewa tu wakati tahadhari ya mikono iliyoinuliwa ya Kidhibiti cha Mikutano cha Zoom ikiwa imewashwa (Windows).
+- **Onyesha mikono iliyoinuliwa kama orodha kila wakati**: huonyesha mikono hiyo iliyoinuliwa kwenye orodha yenye nambari kando ya kipima muda hata bila **Mpangilio wa umakini** na bila picha au video, badala ya mkono mkubwa wa njano na mstari wa majina. Imezimwa kwa chaguo-msingi. Hutolewa tu wakati **Onyesha mikono iliyoinuliwa kutoka Zoom** imewashwa na **Mpangilio wa umakini**, ambao huiorodhesha kila wakati, umezimwa.
 - **Onyesha dirisha la media** (beta): picha na video ambazo dirisha la media huonyesha (ona [Dirisha la Media](#remote-view-media)).
 
 Wakati hakuna kitu kingine cha kuonyesha, skrini huonyesha muda wa siku. **Weka skrini imewaka** (imewashwa kwa chaguo-msingi) ikiwa imewashwa, ukurasa huweka skrini ya kifaa ikiwa macho wakati umeufungua, ili kompyuta kibao iliyo kwenye stendi ya hotuba isizime au kutiwa giza katikati ya sehemu. Hili huwekwa hapa, kwenye M³, si kwenye kifaa. Kivinjari kisiporuhusu hilo kwenye anwani ya kawaida ya HTTP ya ukurasa, hucheza video isiyo na sauti ili kuweka skrini imewaka badala yake.

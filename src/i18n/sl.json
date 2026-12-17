@@ -993,6 +993,8 @@
   "remoteViewEnable-explain": "Prikaži časovnik, odštevanje do začetka shoda, dvignjene roke v Zoomu in multimedijsko okno na tablici ali telefonu v tvojem lokalnem omrežju, na primer na govorniškem pultu, da jih govornik vidi, ne da bi moral gledati občinski zaslon. Vse kontrole ostanejo v M³. Vidijo ga lahko samo naprave, seznanjene s kodo, ki jo prikaže M³.",
   "remoteViewFocusLayout": "Osrednji prikaz",
   "remoteViewFocusLayout-explain": "Namesto preprostega časa uporabi velik krog napredka in ob njem naštej dvignjene roke. Krog v zadnji minuti postane rumen, nato pa rdeč s časom prekoračitve. Če je ta možnost izklopljena, ostane preprost prikaz.",
+  "remoteViewHandsAsList": "Dvignjene roke vedno prikaži kot seznam",
+  "remoteViewHandsAsList-explain": "Udeležence Zooma, ki imajo dvignjeno roko, prikaži na oštevilčenem seznamu ob časovniku, tudi brez osrednjega prikaza in brez slike ali videoposnetka. Če je ta možnost izklopljena in nič od tega ni prikazano, se namesto seznama prikažeta velika rumena roka in vrstica z imeni.",
   "remoteViewKeepAwake": "Zaslon naj ostane vklopljen",
   "remoteViewKeepAwake-explain": "Zaslon tablice ali telefona naj ostane vklopljen, dokler kaže oddaljeni prikaz, da se med točko ne zatemni ali zaklene.",
   "remoteViewNetwork": "Omrežje",

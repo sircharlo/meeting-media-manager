@@ -548,7 +548,7 @@ Pentru cele mai mari cifre, setează **Dimensiunea cronometrului** la **Umple fe
 
 ### Vizualizare de la distanță {#remote-view-enable}
 
-<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
+<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewHandsAsList`, `remoteViewKeepAwake` -->
 
 Când este activată, M³ servește un ecran doar cu citire în rețeaua ta locală pentru o tabletă sau un telefon de la pupitru, astfel încât vorbitorul să vadă ora fără ca aceasta să fie pe ecranul congregației sau într-o partajare Zoom. Toate comenzile rămân în M³ și doar [dispozitivele asociate](#remote-view-pairing) o pot vedea.
 
@@ -557,6 +557,7 @@ Ce afișează are o setare proprie pentru fiecare parte:
 - **Afișează cronometrul întrunirii**: partea cronometrată, timpul rămas și depășirea timpului, în timpul întrunirii. Este oferită doar când cronometrul întrunirii este activat.
 - **Afișează numărătoarea inversă până la întrunire**: înainte de întrunire, o numărătoare inversă până la ora de începere, conform programului întrunirilor. **Începe numărătoarea inversă cu atâtea minute înainte** stabilește când apare.
 - **Afișează mâinile ridicate din Zoom**: participanții Zoom care au mâna ridicată, în ordinea în care au ridicat-o. Este oferită doar când alerta de mâini ridicate a Managerului întrunirilor Zoom este activată (Windows).
+- **Afișează întotdeauna mâinile ridicate ca listă**: afișează aceste mâini ridicate în lista numerotată de lângă cronometru chiar și fără **Aranjamentul focalizat** sau o imagine ori un videoclip, în locul mâinii galbene mari și al rândului cu nume. Este dezactivată în mod implicit. Este oferită doar când **Afișează mâinile ridicate din Zoom** este activată, iar **Aranjamentul focalizat**, care le listează întotdeauna, este dezactivat.
 - **Afișează fereastra media** (beta): imaginile și videoclipurile pe care le arată fereastra media (vezi [Fereastra media](#remote-view-media)).
 
 Când nu este nimic altceva de arătat, ecranul arată ora din zi. Cu opțiunea **Menține ecranul pornit** (activată implicit), pagina menține ecranul dispozitivului treaz cât timp este deschisă, astfel încât o tabletă de la pupitru să nu se blocheze sau să nu se estompeze în mijlocul părții. Se setează aici, în M³, nu pe dispozitiv. Acolo unde browserul nu permite asta pe adresa HTTP simplă a paginii, redă în schimb un videoclip fără sunet pentru a menține ecranul pornit.

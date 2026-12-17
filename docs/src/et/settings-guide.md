@@ -548,7 +548,7 @@ Võimalikult suurte numbrite jaoks vali sätte **Taimeri suurus** väärtuseks *
 
 ### Kaugkuva {#remote-view-enable}
 
-<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
+<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewHandsAsList`, `remoteViewKeepAwake` -->
 
 Kui see on sisse lülitatud, pakub M³ sinu kohalikus võrgus ainult vaatamiseks mõeldud ekraani kõnepuldi juures olevale tahvelarvutile või telefonile, et kõneleja näeks aega, ilma et see oleks koguduse ekraanil või Zoomi jagamises. Kõik juhtnupud jäävad M³-sse ja seda näevad ainult [seotud seadmed](#remote-view-pairing).
 
@@ -557,6 +557,7 @@ Igal asjal, mida see näitab, on oma seade:
 - **Näita koosoleku taimerit**: ajastatav programmiosa, järelejäänud aeg ja üleaeg koosoleku ajal. Seda pakutakse ainult siis, kui koosoleku taimer on sisse lülitatud.
 - **Näita tagasilugemist koosoleku alguseni**: enne koosolekut tagasilugemine selle algusajani, koosolekute ajakava järgi. **Alusta tagasilugemist nii mitu minutit enne** määrab, millal see ilmub.
 - **Näita Zoomis tõstetud käsi**: Zoomi osalejad, kelle käsi on tõstetud, selles järjekorras, nagu nad käe tõstsid. Seda pakutakse ainult siis, kui Zoomi koosolekuhalduri tõstetud käte abiline on sisse lülitatud (Windows).
+- **Näita tõstetud käsi alati loendina**: näitab neid tõstetud käsi taimeri kõrval nummerdatud loendis ka ilma **fookusvaateta** ning ilma pildi või videota, suure kollase käe ja nimede rea asemel. Vaikimisi välja lülitatud. Seda pakutakse ainult siis, kui **Näita Zoomis tõstetud käsi** on sisse lülitatud ja **Fookusvaade**, mis loetleb need alati, on välja lülitatud.
 - **Näita meediaakent** (beeta): pildid ja videod, mida meediaaken näitab (vt [Meediaaken](#remote-view-media)).
 
 Kui muud näidata pole, näitab ekraan kellaaega. Kui **Hoia ekraan sees** on sisse lülitatud (vaikimisi sees), hoiab leht seadme ekraani avatud olles ärkvel, et kõnepuldi juures olev tahvelarvuti programmiosa keskel lukku ei läheks ega tumeneks. See seatakse siin, M³-s, mitte seadmes. Kui brauser ei luba seda lehe tavalisel HTTP-aadressil, esitab see ekraani sisselülitamiseks vaikse video.
