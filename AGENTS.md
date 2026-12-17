@@ -139,6 +139,10 @@ script` (in `src/i18n/index.ts`, `docs/locales/index.ts`,
 - Conventional Commits: branch `type/description`, commit
   `type(scope?): description`; PRs are squash-merged using the PR title. Write
   detailed, context-rich commit messages, matching recent history.
+- Link issues with `Refs #123`, never `Fixes`/`Closes #123`: those close the
+  issue at merge, and an issue stays open, labelled `awaiting-release`, until a
+  stable (non-beta) release has its fix. Publishing that release closes it
+  (`close-released-issues.yml`).
 - Never bump versions, touch release metadata, or hand-craft a
   `chore: bump version to ...` commit unless the task explicitly requires it;
   the `Manual Release` workflow does that.

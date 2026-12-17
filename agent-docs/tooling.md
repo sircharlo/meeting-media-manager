@@ -86,6 +86,10 @@ Version`) — not by hand-editing `package.json`. The workflow bumps the
   (see `CONTRIBUTING.md` for the full procedure), then auto-builds and
   publishes the draft GitHub release.
 - Mergify + `chore:` commits drive the changelog.
+- Publishing a stable release runs `Close Released Issues`: each issue labelled
+  `awaiting-release` whose fix is in the release gets a "Released in vX.Y.Z"
+  comment and the `released` label instead, and is closed. Fixes merged after
+  the release was built keep waiting. Run by hand, it previews by default.
 
 ## Test Setup Details
 
