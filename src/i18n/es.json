@@ -993,6 +993,8 @@
   "remoteViewEnable-explain": "Muestra el cronómetro, la cuenta regresiva para la reunión, las manos levantadas en Zoom y la ventana de multimedia en una tableta o teléfono de tu red local, por ejemplo en el atril, para que el discursante los vea sin tener que mirar la pantalla de la congregación. Todos los controles se quedan en M³. Solo los dispositivos vinculados con un código que se muestra en M³ pueden verla.",
   "remoteViewFocusLayout": "Vista enfocada",
   "remoteViewFocusLayout-explain": "Usa un anillo de progreso grande en lugar del tiempo simple y enumera a su lado las manos levantadas. El anillo se vuelve amarillo en el último minuto y luego rojo con el tiempo extra. Desactivado mantiene la visualización simple.",
+  "remoteViewHandsAsList": "Mostrar siempre las manos levantadas en una lista",
+  "remoteViewHandsAsList-explain": "Muestra a los participantes de Zoom que tienen la mano levantada en la lista numerada junto al cronómetro, incluso sin la Vista enfocada ni una imagen o un video. Si se desactiva, cuando no se muestra nada de eso aparecen la mano amarilla grande y la línea de nombres.",
   "remoteViewKeepAwake": "Mantener la pantalla encendida",
   "remoteViewKeepAwake-explain": "Mantén encendida la pantalla de la tableta o el teléfono mientras muestra la vista remota, para que no se atenúe ni se bloquee durante una parte.",
   "remoteViewNetwork": "Red",
