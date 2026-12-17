@@ -993,6 +993,8 @@
   "remoteViewEnable-explain": "로컬 네트워크에 있는 태블릿이나 휴대폰(예: 연단)에 타이머, 집회 시작 카운트다운, Zoom에서 손을 든 참여자, 미디어 창을 표시합니다. 따라서 연사가 회중이 보는 화면을 보지 않고도 이 정보를 확인할 수 있습니다. 모든 제어는 계속 M³에서 합니다. M³에 표시된 코드로 페어링한 기기만 볼 수 있습니다.",
   "remoteViewFocusLayout": "집중 레이아웃",
   "remoteViewFocusLayout-explain": "일반 시간 대신 큰 진행 링을 사용하고, 손을 든 참여자를 옆에 나열합니다. 링은 마지막 1분 동안 노란색이 되고, 시간을 초과하면 초과 시간과 함께 빨간색이 됩니다. 끄면 일반 표시가 유지됩니다.",
+  "remoteViewHandsAsList": "손을 든 참여자를 항상 목록으로 표시",
+  "remoteViewHandsAsList-explain": "집중 레이아웃이나 사진 또는 동영상이 없을 때도 손을 든 Zoom 참여자를 타이머 옆의 번호 목록에 표시합니다. 끄면 둘 다 표시되지 않을 때 큰 노란색 손과 이름 줄이 대신 표시됩니다.",
   "remoteViewKeepAwake": "화면 켜 두기",
   "remoteViewKeepAwake-explain": "태블릿이나 휴대폰에 원격 화면이 표시되는 동안 화면을 켜 두어, 프로그램 중에 화면이 어두워지거나 잠기지 않게 합니다.",
   "remoteViewNetwork": "네트워크",
