@@ -4,6 +4,12 @@
 
 Pour la liste complète des changements entre les versions, consultez notre fichier CHANGELOG.md sur GitHub.
 
+## VERSION À VENIR
+
+### ✨ Nouvelles fonctionnalités
+
+- ✨ **Affichage à distance** : Un nouveau paramètre, **Toujours afficher les mains levées sous forme de liste**, garde en tout temps les participants Zoom qui ont levé la main dans la liste numérotée à côté du minuteur, au lieu de la grande main jaune et de la ligne de noms, même sans l'Affichage ciblé, ni image ou vidéo. Il est désactivé par défaut et se trouve dans les Paramètres, sous Affichage à distance.
+
 ## v26.12.3
 
 ### ✨ Nouvelles fonctionnalités
