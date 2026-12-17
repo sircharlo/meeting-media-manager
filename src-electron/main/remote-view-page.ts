@@ -165,11 +165,14 @@ body { box-sizing: border-box; padding: env(safe-area-inset-top, 0px) env(safe-a
 .display.focus.is-active .time { font-size: min(11vh, 17vw, calc(min(58vh, 92vw) * .8 / (var(--chars, 5) * .62))); }
 .display.focus.is-active .caption { display: none; }
 .display.focus .label { font-size: clamp(1.1rem, 4.6vh, 2.6rem); font-weight: 800; letter-spacing: 0; opacity: 1; text-transform: none; }
-.display.has-hands { padding-right: 36%; }
+.display.focus.has-hands { padding-right: 36%; }
 .display.has-hands .label { max-width: 100%; }
 /* The time of day beside the raised hands fits the room left of them. */
 .display.focus.has-hands:not(.is-active) .time { font-size: max(1rem, min(16vw, 40vh, calc(56vw / (var(--chars, 5) * .62)))); }
-/* The classic layout with the list setting keeps its plain time, sized to the room left of the list. */
+/* The classic layout with the list setting keeps its plain time, sized to the
+   room left of the list. Its rules are kept apart from the focus layout's
+   (:not(.focus)), so that neither outranks the other's portrait ones below. */
+.display.has-hands:not(.focus) { padding: 0 36% 0 3%; }
 .display.has-hands:not(.focus) .time { font-size: max(1rem, min(20vw, 40vh, calc(58vw / (var(--chars, 5) * .62)))); }
 .hands { bottom: 3vh; display: flex; flex-direction: column; gap: 1.6vh; overflow: hidden; position: absolute; right: 2.4%; top: 7vh; width: 30%; }
 .hand-banner { align-items: center; background: rgba(255,214,10,.08); border: 2px solid #ffd60a; border-radius: 14px; box-shadow: 0 0 3vh rgba(255,214,10,.35), inset 0 0 3vh rgba(255,214,10,.12); color: #ffd60a; display: flex; gap: 1.2vw; justify-content: center; padding: 1.6vh 1vw; }
@@ -189,8 +192,8 @@ body { box-sizing: border-box; padding: env(safe-area-inset-top, 0px) env(safe-a
 .hands__more { color: rgba(255,255,255,.55); font-size: clamp(.8rem, 2.2vh, 1.3rem); font-weight: 700; text-align: center; }
 @media (orientation: portrait) {
   .display.focus.is-active .dial { width: min(44vh, 100%); }
-  .display.has-hands { padding: 4vh 4vw 48vh; }
-  .display.has-hands:not(.is-active) .time { font-size: max(1rem, min(26vw, 30vh, calc(88vw / (var(--chars, 5) * .62)))); }
+  .display.focus.has-hands, .display.has-hands:not(.focus) { padding: 4vh 4vw 48vh; }
+  .display.focus.has-hands:not(.is-active) .time, .display.has-hands:not(.focus) .time { font-size: max(1rem, min(26vw, 30vh, calc(88vw / (var(--chars, 5) * .62)))); }
   .hands { gap: 1.2vh; bottom: 2vh; height: 44vh; left: 2.4vw; right: 2.4vw; top: auto; width: auto; }
   .hand-banner { padding: 1vh 1vw; }
   .hand-banner__icon { height: 3.6vh; width: 3.6vh; }

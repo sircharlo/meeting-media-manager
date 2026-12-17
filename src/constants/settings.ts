@@ -565,6 +565,8 @@ export const settingsDefinitions: SettingsItems = {
     platforms: ['win32'],
     subgroup: 'remoteViewDisplay',
     type: 'toggle',
+    // The focus layout always lists them.
+    unless: 'remoteViewFocusLayout',
   },
   remoteViewShowMedia: {
     beta: true,
