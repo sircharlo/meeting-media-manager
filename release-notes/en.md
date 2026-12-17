@@ -4,6 +4,12 @@
 
 For the full list of changes between versions, see our CHANGELOG.md file on GitHub.
 
+## UPCOMING VERSION
+
+### ✨ New Features
+
+- ✨ **Remote View**: A new setting, **Always show raised hands as a list**, keeps the Zoom participants whose hand is raised in the numbered list beside the timer at all times, instead of the large yellow hand and names line, even without Focus layout or a picture or video. It's off by default, under Remote View in Settings.
+
 ## v26.12.3
 
 ### ✨ New Features
