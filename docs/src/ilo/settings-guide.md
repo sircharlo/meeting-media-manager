@@ -548,7 +548,7 @@ Para iti kadadakkelan a numero, i-set ti **Kadakkel ti timer** iti **Punnuen ti 
 
 ### Remote View {#remote-view-enable}
 
-<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
+<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewHandsAsList`, `remoteViewKeepAwake` -->
 
 No naka-on, mangipaay ti M³ iti iskrin a para laeng iti panangkita iti lokal a network-mo para iti tablet wenno telepono iti pulpito, tapno makita ti ispiker ti oras a saan nga agparang dayta iti iskrin ti kongregasion wenno iti panangi-share iti Zoom. Agtalinaed iti M³ amin a kontrol, ket dagiti laeng [naka-pair a device](#remote-view-pairing) ti makakita iti dayta.
 
@@ -557,6 +557,7 @@ Addaan ti tunggal paset nga ipakpakitana iti bukodna a setting:
 - **Ipakita ti timer ti gimong**: ti paset nga or-orasan, ti nabati nga oras, ken ti sobra nga oras, bayat ti gimong. Maipaay laeng daytoy no naka-on ti timer ti gimong.
 - **Ipakita ti countdown ti gimong**: sakbay ti gimong, maysa a countdown agingga iti oras ti pangrugianna, a maibatay iti eskediul ti gimong. Ti **Rugian ti countdown iti kastoy a minuto sakbayna** ti mangikeddeng no kaano nga agparang dayta.
 - **Ipakita dagiti nakangato nga ima manipud iti Zoom**: dagiti participant iti Zoom a nakangato ti imada, iti urnos ti panangingatoda. Maipaay laeng daytoy no naka-on ti Katulongan iti nakangato nga ima ti Zoom Meeting Manager (Windows).
+- **Kanayon nga ipakita dagiti nakangato nga ima a kas listaan**: ipakitana dagita a nakangato nga ima iti listaan nga addaan iti numero iti abay ti timer uray awan ti **Focus layout** ken awan ti ladawan wenno video, imbes a ti dakkel a duyaw nga ima ken ti linia dagiti nagan. Naka-off daytoy a kas default. Maipaay laeng daytoy no naka-on ti **Ipakita dagiti nakangato nga ima manipud iti Zoom** ken naka-off ti **Focus layout**, a kanayon a mangilista kadagitoy.
 - **Ipakita ti window ti media** (beta): dagiti ladawan ken video nga ipakpakita ti window ti media (kitaem ti [Window ti Media](#remote-view-media)).
 
 No awanen ti sabali nga ipakita, ipakita ti iskrin ti oras. No naka-on ti **Pagtalinaeden a naka-on ti iskrin** (naka-on a kas default), pagtalinaeden ti panid a naka-on ti iskrin ti device bayat a nakalukat dayta, tapno saan nga ag-lock wenno agkusnaw ti tablet iti pulpito iti tengnga ti paset. Maikabil daytoy ditoy, iti M³, saan nga iti device. No saan nga ipalubos dayta ti browser iti plain-HTTP nga address ti panid, mangi-play ketdi iti video nga awan unina tapno agtalinaed a naka-on ti iskrin.
