@@ -993,6 +993,8 @@
   "remoteViewEnable-explain": "Ipakita ang timer, ang countdown bago ang pulong, ang mga nakataas na kamay sa Zoom, at ang media window sa isang tablet o phone sa local network mo, halimbawa sa harap ng tagapagsalita, para makita niya ang mga ito nang hindi na kailangang tumingin sa screen para sa kongregasyon. Nasa M³ pa rin ang lahat ng kontrol. Ang mga device lang na na-pair gamit ang code na ipinapakita sa M³ ang makakakita nito.",
   "remoteViewFocusLayout": "Focus layout",
   "remoteViewFocusLayout-explain": "Gumamit ng malaking progress ring sa halip na oras lang, at ilista sa tabi nito ang mga nakataas na kamay. Nagiging dilaw ang ring sa huling minuto, at pagkatapos ay pula, kasama ang tagal ng paglampas sa oras. Kapag naka-off, simpleng display ang mananatili.",
+  "remoteViewHandsAsList": "Laging ipakita ang mga nakataas na kamay bilang listahan",
+  "remoteViewHandsAsList-explain": "Ipakita ang mga participant sa Zoom na nakataas ang kamay sa listahang may numero sa tabi ng timer, kahit walang Focus layout at walang larawan o video. Kapag naka-off at wala sa mga iyon ang ipinapakita, ang malaking dilaw na kamay at ang linya ng mga pangalan ang lalabas.",
   "remoteViewKeepAwake": "Panatilihing naka-on ang screen",
   "remoteViewKeepAwake-explain": "Panatilihing naka-on ang screen ng tablet o phone habang ipinapakita nito ang remote view, para hindi ito lumabo o mag-lock sa gitna ng isang bahagi.",
   "remoteViewNetwork": "Network",
