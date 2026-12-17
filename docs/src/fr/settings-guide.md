@@ -548,7 +548,7 @@ Pour des chiffres aussi grands que possible, réglez **Taille du minuteur** sur 
 
 ### Affichage à distance {#remote-view-enable}
 
-<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
+<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewHandsAsList`, `remoteViewKeepAwake` -->
 
 Lorsque cette option est activée, M³ diffuse sur votre réseau local un écran en lecture seule pour une tablette ou un téléphone au pupitre, afin que l'orateur voie le temps sans que celui-ci apparaisse sur l'écran de l'assemblée locale ou dans un partage Zoom. Toutes les commandes restent dans M³, et seuls les [appareils associés](#remote-view-pairing) peuvent le voir.
 
@@ -557,6 +557,7 @@ Chaque élément affiché a son propre paramètre :
 - **Afficher le minuteur de réunion** : la partie chronométrée, le temps restant et le dépassement, pendant la réunion. Il n'est proposé que lorsque le minuteur de réunion est activé.
 - **Afficher le compte à rebours avant la réunion** : avant la réunion, un compte à rebours jusqu'à son heure de début, d'après le programme des réunions. **Démarrer le compte à rebours ce nombre de minutes avant** détermine quand il apparaît.
 - **Afficher les mains levées dans Zoom** : les participants Zoom qui ont levé la main, dans l'ordre où ils l'ont fait. Il n'est proposé que lorsque la gestion des mains levées du Gestionnaire de réunions Zoom est activée (Windows).
+- **Toujours afficher les mains levées sous forme de liste** : affiche ces mains levées dans la liste numérotée à côté du minuteur, même sans l'**Affichage ciblé**, ni image ou vidéo, au lieu de la grande main jaune et de la ligne de noms. Désactivé par défaut. Il n'est proposé que lorsque **Afficher les mains levées dans Zoom** est activé et que l'**Affichage ciblé**, qui les présente toujours en liste, est désactivé.
 - **Afficher la fenêtre multimédia** (bêta) : les images et vidéos qu'affiche la fenêtre multimédia (voir [Fenêtre multimédia](#remote-view-media)).
 
 Quand il n'y a rien d'autre à afficher, l'écran affiche l'heure. Avec **Garder l'écran allumé** (activé par défaut), la page garde l'écran de l'appareil allumé tant qu'elle est ouverte, afin qu'une tablette au pupitre ne se verrouille pas et ne s'assombrisse pas en pleine partie. Ce réglage se fait ici, dans M³, et non sur l'appareil. Lorsque le navigateur ne le permet pas sur l'adresse HTTP simple de la page, elle lit une vidéo silencieuse pour maintenir l'écran allumé.
