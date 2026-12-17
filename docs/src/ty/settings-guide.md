@@ -548,7 +548,7 @@ Nō te mau nūmera rahi roa a’e, ’a mā’iti i te **E fa’a’ī i te ha�
 
 ### Hi’ora’a mai te ātea {#remote-view-enable}
 
-<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
+<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewHandsAsList`, `remoteViewKeepAwake` -->
 
 ’Ia ama te reira, e hōro’a M³ i ni’a i tō ’oe reni itenati nō te fare i te hō’ē paruai nō te hi’o noa nō te hō’ē tablet ’aore rā te hō’ē niuniu i te ’amura’i ’ōrero, ’ia ’ite te ’ōrero i te taime ma te ’ore e fa’a’itehia i ni’a i te paruai o te ’āmuira’a ’aore rā i roto i te ’ōperera’a Zoom. E vai noa te mau fa’aterera’a ato’a i roto ia M³, ’e te mau [mātini i tā’amuhia](#remote-view-pairing) ana’e te nehenehe e ’ite i te reira.
 
@@ -557,6 +557,7 @@ Tē vai ra tāna iho fa’anahora’a nō te tuha’a tāta’itahi e fa’a’i
 - **’A fa’a’ite i te fa’atere-hora nō te putuputura’a**: te tuha’a e fāitohia ra te taime, te taime e toe ra ’e te taime hau, i te roara’a o te putuputura’a. E hōro’ahia noa te reira ’ia ama te fa’atere-hora nō te putuputura’a.
 - **’A fa’a’ite i te tāpūra’a-muri nō te putuputura’a**: hou te putuputura’a, te hō’ē tāpūra’a-muri e tae roa i tōna hora ha’amatara’a, mai te tāpura o te mau putuputura’a. Nā **’A ha’amata i te tāpūra’a-muri teie mau minuti na mua** e fa’aoti āfea te reira e fa’a’itehia ai.
 - **’A fa’a’ite i te mau rima i fa’ateiteihia nō Zoom**: te mau ta’ata o Zoom tei fa’ateitei i tō rātou rima, mai te huru i fa’ateitei ai rātou. E hōro’ahia noa te reira ’ia ama te Tauturu nō te mau rima i fa’ateiteihia a te Fa’atere Putuputura’a Zoom (Windows).
+- **’A fa’a’ite noa i te mau rima i fa’ateiteihia ’ei tāpura**: e fa’a’ite i te reira mau rima i roto i te tāpura nūmerahia i te taha o te fa’atere-hora, noa atu ’aita te **Fa’anahora’a fa’atāpū** ’e ’aita e hōho’a ’aore rā e video, eiaha te rima re’are’a rahi ’e te reni i’oa. Ua tāpohehia te reira mai te mātāmua mai. E hōro’ahia noa te reira ’ia ama te **’A fa’a’ite i te mau rima i fa’ateiteihia nō Zoom** ’e ’ia tāpohehia te **Fa’anahora’a fa’atāpū**, ’o tē tāpura noa i te reira.
 - **’A fa’a’ite i te ha’amāramarama media** (beta): te mau hōho’a ’e te mau video e fa’a’itehia e te ha’amāramarama media (’a hi’o [Ha’amāramarama media](#remote-view-media)).
 
 ’Ia ’ore e mea ’ē atu e fa’a’ite, e fa’a’ite te paruai i te hora. Nā roto i te **’A tāpe’a i te paruai ’ia ama noa** (e ama mai te mātāmua), e tāpe’a te ’api i te paruai o te mātini ’ia ama noa i te taime e matara ra te reira, ’ia ’ore te tablet i te ’amura’i ’ōrero e ponohia ’aore rā e pōiri i roto i te hō’ē tuha’a. E fa’anahohia te reira i ’ō nei, i roto ia M³, ’eiaha i ni’a i te mātini. I reira te porotarama e ’ore e fa’ati’a i te reira i nia i te vāhi HTTP māmā o te ’api, e fa’a’oti te reira i te hō’ē video māma no te fa’aara i te paruai.

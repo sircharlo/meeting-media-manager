@@ -548,7 +548,7 @@ Para ter os números no maior tamanho possível, defina **Tamanho do temporizado
 
 ### Visualização remota {#remote-view-enable}
 
-<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
+<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewHandsAsList`, `remoteViewKeepAwake` -->
 
 Quando ativada, o M³ disponibiliza na sua rede local uma tela somente leitura para um tablet ou celular na tribuna, para que o orador veja o tempo sem que ele apareça na tela da congregação ou no compartilhamento do Zoom. Todos os controles continuam no M³, e somente [dispositivos pareados](#remote-view-pairing) podem vê-la.
 
@@ -557,6 +557,7 @@ Cada coisa que ela mostra tem sua própria configuração:
 - **Mostrar o temporizador da reunião**: a parte que está sendo cronometrada, o tempo restante e o tempo excedido, durante a reunião. Só aparece quando o temporizador da reunião está ativado.
 - **Mostrar a contagem regressiva para a reunião**: antes da reunião, uma contagem regressiva até o horário de início, de acordo com a programação das reuniões. **Iniciar a contagem regressiva estes minutos antes** define quando ela aparece.
 - **Mostrar as mãos levantadas no Zoom**: os participantes do Zoom que estão com a mão levantada, na ordem em que levantaram. Só aparece quando o assistente de mãos levantadas do Gerenciador de Reuniões do Zoom está ativado (Windows).
+- **Sempre mostrar as mãos levantadas em uma lista**: mostra essas mãos levantadas na lista numerada ao lado do temporizador mesmo sem o **Layout de foco** e sem uma imagem ou um vídeo, em vez da mão amarela grande e da linha de nomes. Vem desativada por padrão. Só aparece quando **Mostrar as mãos levantadas no Zoom** está ativada e o **Layout de foco**, que sempre as lista, está desativado.
 - **Mostrar a janela de mídia** (beta): as imagens e os vídeos que a janela de mídia mostra (veja [Janela de mídia](#remote-view-media)).
 
 Quando não há mais nada para mostrar, a tela mostra a hora. Com **Manter a tela ligada** (ativado por padrão), a página mantém a tela do dispositivo ligada enquanto está aberta, para que um tablet na tribuna não bloqueie nem escureça no meio de uma parte. Isso é configurado aqui, no M³, e não no dispositivo. Onde o navegador não permite isso no endereço HTTP simples da página, ela reproduz um vídeo silencioso para manter a tela ligada.

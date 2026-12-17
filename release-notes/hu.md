@@ -4,6 +4,12 @@
 
 A verziók közötti változások teljes listáját megtalálja a GitHubon található CHANGELOG.md fájlban.
 
+## KÖVETKEZŐ VERZIÓ
+
+### ✨ Új funkciók
+
+- ✨ **Távoli nézet**: Egy új beállítással (**A felemelt kezek megjelenítése mindig listában**) azok a Zoom-résztvevők, akiknek fel van emelve a kezük, mindig az időzítő melletti számozott listában láthatók a nagy sárga kéz és a nevek sora helyett, a Fókuszált elrendezés, illetve kép vagy videó nélkül is. Alapértelmezés szerint ki van kapcsolva; a Beállításokban, a Távoli nézet alatt található.
+
 ## v26.12.3
 
 ### ✨ Új funkciók

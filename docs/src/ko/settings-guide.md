@@ -548,7 +548,7 @@ M³는 공유 폴더 안에 예정된 집회마다 폴더를 만들고, 집회 �
 
 ### 원격 화면 {#remote-view-enable}
 
-<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
+<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewHandsAsList`, `remoteViewKeepAwake` -->
 
 이 기능을 켜면 M³가 로컬 네트워크에서 연단의 태블릿이나 휴대폰용 읽기 전용 화면을 제공하므로, 연사는 회중이 보는 화면이나 Zoom 공유 화면에 시간을 표시하지 않고도 시간을 볼 수 있습니다. 모든 제어는 M³에서 하며, [페어링된 기기](#remote-view-pairing)만 이 화면을 볼 수 있습니다.
 
@@ -557,6 +557,7 @@ M³는 공유 폴더 안에 예정된 집회마다 폴더를 만들고, 집회 �
 - **집회 타이머 표시**: 집회 중에 시간을 재고 있는 프로그램, 남은 시간, 초과 시간. 집회 타이머가 켜져 있을 때만 사용할 수 있습니다.
 - **집회 시작 카운트다운 표시**: 집회 전에 집회 일정에 따라 시작 시간까지 카운트다운합니다. 카운트다운이 표시되는 시점은 **카운트다운 시작 시점(집회 몇 분 전)** 설정으로 정합니다.
 - **Zoom에서 손을 든 참여자 표시**: 손을 든 Zoom 참여자를 손을 든 순서대로 표시합니다. Zoom 회의 관리자의 손 들기 도우미가 켜져 있을 때만 사용할 수 있습니다(Windows).
+- **손을 든 참여자를 항상 목록으로 표시**: **집중 레이아웃**이나 사진 또는 동영상이 없을 때도 손을 든 참여자를 큰 노란색 손과 이름 줄 대신 타이머 옆의 번호 목록에 표시합니다. 기본적으로 꺼져 있습니다. **Zoom에서 손을 든 참여자 표시**가 켜져 있고, 손을 든 참여자를 항상 나열하는 **집중 레이아웃**이 꺼져 있을 때만 사용할 수 있습니다.
 - **미디어 창 표시**(베타): 미디어 창에 표시되는 사진과 동영상([미디어 창](#remote-view-media) 참조).
 
 다른 내용이 없을 때는 현재 시각이 표시됩니다. **화면 켜 두기**(기본적으로 켜짐)를 사용하면 페이지가 열려 있는 동안 기기 화면이 켜진 상태로 유지되므로, 연단의 태블릿이 프로그램 중에 잠기거나 어두워지지 않습니다. 이 설정은 기기가 아니라 여기 M³에서 합니다. 브라우저가 페이지의 일반 HTTP 주소에서 이를 허용하지 않으면 대신 무음 동영상을 재생해 화면을 켜 둡니다.

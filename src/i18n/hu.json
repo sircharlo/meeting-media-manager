@@ -993,6 +993,8 @@
   "remoteViewEnable-explain": "Megjeleníti az időzítőt, az összejövetel kezdetéig tartó visszaszámlálást, a Zoomban felemelt kezeket és a médiaablakot egy táblagépen vagy telefonon a helyi hálózaton, például a pulpitusnál, így az előadó anélkül láthatja őket, hogy a gyülekezet képernyőjére kellene néznie. Minden vezérlő az M³-ban marad. Csak az M³-ban megjelenő kóddal párosított eszközök láthatják.",
   "remoteViewFocusLayout": "Fókuszált elrendezés",
   "remoteViewFocusLayout-explain": "A sima idő kijelzése helyett használjon nagy folyamatjelző gyűrűt, és mellette sorolja fel a felemelt kezeket. A gyűrű az utolsó percben sárgára, majd a túllépés mértékével pirosra vált. Kikapcsolva a sima kijelzés marad.",
+  "remoteViewHandsAsList": "A felemelt kezek megjelenítése mindig listában",
+  "remoteViewHandsAsList-explain": "Az időzítő melletti számozott listában jeleníti meg azokat a Zoom-résztvevőket, akiknek fel van emelve a kezük, a Fókuszált elrendezés, illetve kép vagy videó nélkül is. Kikapcsolva, ha egyik sem látható, helyette a nagy sárga kéz és a nevek sora jelenik meg.",
   "remoteViewKeepAwake": "Képernyő ébren tartása",
   "remoteViewKeepAwake-explain": "Ébren tartja a táblagép vagy a telefon képernyőjét, amíg a távoli nézetet mutatja, hogy egy programrész közben ne sötétedjen el és ne záródjon le.",
   "remoteViewNetwork": "Hálózat",

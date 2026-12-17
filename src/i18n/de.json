@@ -993,6 +993,8 @@
   "remoteViewEnable-explain": "Zeigt den Timer, den Countdown bis zur Zusammenkunft, die erhobenen Hände in Zoom und das Medienfenster auf einem Tablet oder Smartphone in Ihrem lokalen Netzwerk an, zum Beispiel am Rednerpult, damit der Redner alles sieht, ohne auf den Bildschirm im Saal schauen zu müssen. Die gesamte Steuerung bleibt in M³. Nur Geräte, die mit einem in M³ angezeigten Code gekoppelt wurden, können die Anzeige sehen.",
   "remoteViewFocusLayout": "Fokusansicht",
   "remoteViewFocusLayout-explain": "Verwenden Sie anstelle der einfachen Zeitanzeige einen großen Fortschrittsring und listen Sie daneben die erhobenen Hände auf. Der Ring wird in der letzten Minute gelb und dann rot mit der Überziehungszeit. Aus behält die einfache Anzeige bei.",
+  "remoteViewHandsAsList": "Erhobene Hände immer als Liste anzeigen",
+  "remoteViewHandsAsList-explain": "Zeigt die Zoom-Teilnehmer, die die Hand erhoben haben, in der nummerierten Liste neben dem Timer an, auch ohne Fokusansicht und ohne Bild oder Video. Aus zeigt stattdessen die große gelbe Hand und die Namenszeile, wenn weder das eine noch das andere angezeigt wird.",
   "remoteViewKeepAwake": "Bildschirm eingeschaltet lassen",
   "remoteViewKeepAwake-explain": "Hält den Bildschirm des Tablets oder Smartphones eingeschaltet, solange er die Fernanzeige zeigt, damit er während eines Programmpunkts nicht dunkler wird oder sperrt.",
   "remoteViewNetwork": "Netzwerk",

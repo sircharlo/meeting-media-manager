@@ -4,6 +4,12 @@
 
 Za celoten seznam sprememb med različicami si oglejte našo datoteko CHANGELOG.md na GitHubu.
 
+## PRIHAJAJOČA RAZLIČICA
+
+### ✨ Nove funkcije
+
+- ✨ **Oddaljeni prikaz**: Z novo nastavitvijo **Dvignjene roke vedno prikaži kot seznam** so udeleženci Zooma, ki imajo dvignjeno roko, vedno na oštevilčenem seznamu ob časovniku, namesto velike rumene roke in vrstice z imeni, tudi brez osrednjega prikaza in brez slike ali videoposnetka. Privzeto je izklopljena, najdeš pa jo v Nastavitvah, pod Oddaljeni prikaz.
+
 ## v26.12.3
 
 ### ✨ Nove funkcije

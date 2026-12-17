@@ -4,6 +4,12 @@
 
 Voor de volledige lijst van wijzigingen tussen versies, zie ons CHANGELOG.md bestand op GitHub.
 
+## AANKOMENDE VERSIE
+
+### ✨ Nieuwe functies
+
+- ✨ **Weergave op afstand**: Met een nieuwe instelling, **Opgestoken handen altijd als lijst tonen**, staan de Zoom-deelnemers die hun hand hebben opgestoken altijd in de genummerde lijst naast de timer, in plaats van de grote gele hand en de regel met namen, ook zonder Focusindeling en zonder foto of video. De instelling staat standaard uit, onder Weergave op afstand in Instellingen.
+
 ## v26.12.3
 
 ### ✨ Nieuwe functies

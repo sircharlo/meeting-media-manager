@@ -4,6 +4,12 @@
 
 Täielik nimekiri versioonide vahelistest muudatustest on esitatud failis CHANGELOG.md GitHubis.
 
+## TULEVANE VERSIOON
+
+### ✨ Uued funktsioonid
+
+- ✨ **Kaugkuva**: Uus seade **Näita tõstetud käsi alati loendina** hoiab Zoomi osalejad, kelle käsi on tõstetud, alati taimeri kõrval nummerdatud loendis, suure kollase käe ja nimede rea asemel, ka ilma fookusvaateta ning ilma pildi või videota. Vaikimisi on see välja lülitatud; selle leiad seadetest jaotisest Kaugkuva.
+
 ## v26.12.3
 
 ### ✨ Uued funktsioonid

@@ -4,6 +4,12 @@
 
 Para iti kompleto a listaan dagiti nabaliwan iti nagbaetan dagiti bersion, kitaem ti CHANGELOG.md a file-mi iti GitHub.
 
+## SUMARUNO A BERSION
+
+### ✨ Dagiti Baro a Feature
+
+- ✨ **Remote View**: Babaen ti baro a setting, **Kanayon nga ipakita dagiti nakangato nga ima a kas listaan**, kanayon nga adda dagiti participant iti Zoom a nakangato ti imada iti listaan nga addaan iti numero iti abay ti timer, imbes a ti dakkel a duyaw nga ima ken ti linia dagiti nagan, uray awan ti Focus layout ken awan ti ladawan wenno video. Naka-off daytoy a kas default, iti Dagiti Setting, iti baba ti Remote View.
+
 ## v26.12.3
 
 ### ✨ Dagiti Baro a Feature

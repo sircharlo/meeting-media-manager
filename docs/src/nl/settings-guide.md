@@ -548,7 +548,7 @@ Zet **Grootte van de timer** op **Venster vullen** voor zo groot mogelijke cijfe
 
 ### Weergave op afstand {#remote-view-enable}
 
-<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
+<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewHandsAsList`, `remoteViewKeepAwake` -->
 
 Als deze optie aan staat, biedt M³ op je lokale netwerk een alleen-lezen scherm aan voor een tablet of telefoon bij het spreekgestoelte, zodat de spreker de tijd ziet zonder dat die op het scherm van de gemeente of in een Zoom-deling te zien is. Alle bediening blijft in M³, en alleen [gekoppelde apparaten](#remote-view-pairing) kunnen het zien.
 
@@ -557,6 +557,7 @@ Wat het toont, heeft voor elk onderdeel een eigen instelling:
 - **Vergadertimer tonen**: het onderdeel dat getimed wordt, de resterende tijd en de overtijd, tijdens de vergadering. Dit wordt alleen aangeboden als de vergadertimer aan staat.
 - **Aftellen tot de vergadering tonen**: vóór de vergadering een aftelling tot de begintijd, volgens het vergaderschema. **Begin zoveel minuten van tevoren met aftellen** bepaalt wanneer die verschijnt.
 - **Opgestoken handen uit Zoom tonen**: de Zoom-deelnemers die hun hand hebben opgestoken, in de volgorde waarin ze dat deden. Dit wordt alleen aangeboden als de hulp bij opgestoken handen van de Zoom-vergaderbeheerder aan staat (Windows).
+- **Opgestoken handen altijd als lijst tonen**: toont die opgestoken handen ook zonder **Focusindeling** en zonder foto of video in de genummerde lijst naast de timer, in plaats van de grote gele hand en de regel met namen. Staat standaard uit. Dit wordt alleen aangeboden als **Opgestoken handen uit Zoom tonen** aan staat en **Focusindeling**, waarin ze altijd in een lijst staan, uit staat.
 - **Mediavenster tonen** (bèta): de foto's en video's die het mediavenster toont (zie [Mediavenster](#remote-view-media)).
 
 Als er verder niets te tonen is, toont het scherm de tijd. Met **Scherm aan houden** (standaard aan) houdt de pagina het scherm van het apparaat wakker zolang ze open is, zodat een tablet bij het spreekgestoelte niet vergrendelt of dimt midden in een onderdeel. Dit stel je hier in M³ in, niet op het apparaat. Waar de browser dat niet toestaat op het gewone HTTP-adres van de pagina, speelt hij een stille video af om het scherm aan te houden.

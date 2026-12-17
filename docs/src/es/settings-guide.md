@@ -548,7 +548,7 @@ Para que los dígitos sean lo más grandes posible, elige **Llenar la ventana** 
 
 ### Vista remota {#remote-view-enable}
 
-<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
+<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewHandsAsList`, `remoteViewKeepAwake` -->
 
 Al activarse, M³ sirve en tu red local una pantalla de solo lectura para una tableta o un teléfono en el atril, para que el discursante vea el tiempo sin que aparezca en la pantalla de la congregación ni en lo que se comparte en Zoom. Todos los controles se quedan en M³, y solo los [dispositivos vinculados](#remote-view-pairing) pueden verla.
 
@@ -557,6 +557,7 @@ Cada cosa que muestra tiene su propio ajuste:
 - **Mostrar el cronómetro de la reunión**: la parte que se está cronometrando, el tiempo restante y el tiempo extra, durante la reunión. Solo se ofrece cuando el cronómetro de la reunión está activado.
 - **Mostrar la cuenta regresiva para la reunión**: antes de la reunión, una cuenta regresiva hasta su hora de inicio, según el horario de las reuniones. **Empezar la cuenta regresiva estos minutos antes** indica cuándo aparece.
 - **Mostrar las manos levantadas en Zoom**: los participantes de Zoom que tienen la mano levantada, en el orden en que la levantaron. Solo se ofrece cuando el ayudante para manos levantadas del Administrador de reuniones de Zoom está activado (Windows).
+- **Mostrar siempre las manos levantadas en una lista**: muestra esas manos levantadas en la lista numerada junto al cronómetro, incluso sin la **Vista enfocada** ni una imagen o un video, en lugar de la mano amarilla grande y la línea de nombres. Está desactivada de forma predeterminada. Solo se ofrece cuando **Mostrar las manos levantadas en Zoom** está activada y la **Vista enfocada**, que siempre las muestra en una lista, está desactivada.
 - **Mostrar la ventana de multimedia** (beta): las imágenes y los videos que muestra la ventana de multimedia (consulta [Ventana de multimedia](#remote-view-media)).
 
 Cuando no hay nada más que mostrar, la pantalla muestra la hora. Con **Mantener la pantalla encendida** (activado de forma predeterminada), la página mantiene encendida la pantalla del dispositivo mientras está abierta, para que una tableta en el atril no se bloquee ni se atenúe a mitad de una parte. Se configura aquí, en M³, no en el dispositivo. Cuando el navegador no lo permite en la dirección HTTP simple de la página, reproduce un vídeo silencioso para mantener la pantalla encendida.

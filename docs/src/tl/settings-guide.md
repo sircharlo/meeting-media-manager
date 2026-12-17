@@ -548,7 +548,7 @@ Para sa pinakamalaking mga numero, itakda ang **Laki ng timer** sa **Punuin ang 
 
 ### Remote View {#remote-view-enable}
 
-<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewKeepAwake` -->
+<!-- **Settings**: `remoteViewEnable`, `remoteViewShowTimer`, `remoteViewShowCountdown`, `remoteViewCountdownMinutes`, `remoteViewShowHands`, `remoteViewHandsAsList`, `remoteViewKeepAwake` -->
 
 Kapag naka-on, magpapakita ang M³ ng read-only na screen sa local network mo para sa tablet o phone sa lectern, para makita ng tagapagsalita ang oras nang hindi ito lumalabas sa screen para sa kongregasyon o sa pagse-share sa Zoom. Nasa M³ pa rin ang lahat ng kontrol, at ang mga [naka-pair na device](#remote-view-pairing) lang ang makakakita nito.
 
@@ -557,6 +557,7 @@ May sariling setting ang bawat bahagi ng ipinapakita nito:
 - **Ipakita ang timer ng pulong**: ang bahaging inoorasan, ang natitirang oras, at ang paglampas sa oras, habang may pulong. Iniaalok lang ito kapag naka-on ang timer ng pulong.
 - **Ipakita ang countdown bago ang pulong**: bago ang pulong, isang countdown hanggang sa oras ng pagsisimula nito, ayon sa iskedyul ng pulong. Itinatakda ng **Simulan ang countdown ilang minuto bago ang pulong** kung kailan ito lalabas.
 - **Ipakita ang mga nakataas na kamay mula sa Zoom**: ang mga participant sa Zoom na nakataas ang kamay, ayon sa pagkakasunod-sunod ng pagtataas nila. Iniaalok lang ito kapag naka-on ang Pagbabantay sa nakataas na kamay ng Zoom Meeting Manager (Windows).
+- **Laging ipakita ang mga nakataas na kamay bilang listahan**: ipinapakita ang mga nakataas na kamay sa listahang may numero sa tabi ng timer kahit walang **Focus layout** at walang larawan o video, sa halip na ang malaking dilaw na kamay at ang linya ng mga pangalan. Naka-off ito bilang default. Iniaalok lang ito kapag naka-on ang **Ipakita ang mga nakataas na kamay mula sa Zoom** at naka-off ang **Focus layout**, na laging naglilista sa mga ito.
 - **Ipakita ang media window** (beta): ang mga larawan at video na ipinapakita ng media window (tingnan ang [Media Window](#remote-view-media)).
 
 Kapag wala nang ibang maipapakita, ipinapakita ng screen ang kasalukuyang oras. Kapag naka-on ang **Panatilihing naka-on ang screen** (naka-on bilang default), pinananatiling gising ng page ang screen ng device habang nakabukas ito, para hindi mag-lock o dumilim ang tablet sa lectern sa gitna ng isang bahagi. Dito ito itinatakda, sa M³, hindi sa device. Kung hindi iyon pinapayagan ng browser sa plain-HTTP na address ng page, magpe-play na lang ito ng video na walang tunog para manatiling naka-on ang screen.

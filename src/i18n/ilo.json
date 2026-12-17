@@ -993,6 +993,8 @@
   "remoteViewEnable-explain": "Ipakita ti timer, ti countdown ti gimong, dagiti nakangato nga ima iti Zoom, ken ti window ti media iti tablet wenno telepono iti lokal a network-mo, kas pagarigan iti pulpito, tapno makita dagitoy ti ispiker a saanen a kasapulan a kitaenna ti iskrin ti kongregasion. Agtalinaed iti M³ amin a kontrol. Dagiti laeng device a naka-pair babaen ti code nga ipakita ti M³ ti makakita iti dayta.",
   "remoteViewFocusLayout": "Focus layout",
   "remoteViewFocusLayout-explain": "Agusar iti dakkel a progress ring imbes a ti oras laeng, ken ilista iti abayna dagiti nakangato nga ima. Agbalin a duyaw ti ring iti naudi a minuto, sa nalabaga a kadua ti kaadu ti sobra nga oras. No naka-off, agtalinaed ti simple a display.",
+  "remoteViewHandsAsList": "Kanayon nga ipakita dagiti nakangato nga ima a kas listaan",
+  "remoteViewHandsAsList-explain": "Ipakita dagiti participant iti Zoom a nakangato ti imada iti listaan nga addaan iti numero iti abay ti timer, uray awan ti Focus layout ken awan ti ladawan wenno video. No naka-off ken awan ti maipakpakita kadagita, ti dakkel a duyaw nga ima ken ti linia dagiti nagan ti agparang.",
   "remoteViewKeepAwake": "Pagtalinaeden a naka-on ti iskrin",
   "remoteViewKeepAwake-explain": "Pagtalinaeden a naka-on ti iskrin ti tablet wenno telepono bayat nga ipakpakitana ti remote view, tapno saan nga agkusnaw wenno ag-lock iti tengnga ti paset.",
   "remoteViewNetwork": "Network",

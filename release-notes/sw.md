@@ -4,6 +4,12 @@
 
 Kwa orodha kamili ya mabadiliko kati ya matoleo, angalia faili letu la CHANGELOG.md kwenye GitHub.
 
+## TOLEO LIJALO
+
+### ✨ Vipengele Vipya
+
+- ✨ **Mwonekano wa Mbali**: Mpangilio mpya, **Onyesha mikono iliyoinuliwa kama orodha kila wakati**, huwaweka washiriki wa Zoom ambao mkono wao umeinuliwa kwenye orodha yenye nambari kando ya kipima muda kila wakati, badala ya mkono mkubwa wa njano na mstari wa majina, hata bila Mpangilio wa umakini na bila picha au video. Imezimwa kwa chaguo-msingi, chini ya Mwonekano wa Mbali kwenye Mipangilio.
+
 ## v26.12.3
 
 ### ✨ Vipengele Vipya
