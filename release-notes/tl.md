@@ -4,6 +4,12 @@
 
 Para makita ang buong listahan ng mga pagbabago sa pagitan ng mga bersiyon, tingnan ang CHANGELOG.md file namin sa GitHub.
 
+## SUSUNOD NA BERSYON
+
+### ✨ Mga Bagong Feature
+
+- ✨ **Remote View**: Sa bagong setting na **Laging ipakita ang mga nakataas na kamay bilang listahan**, laging nasa listahang may numero sa tabi ng timer ang mga participant sa Zoom na nakataas ang kamay, sa halip na ang malaking dilaw na kamay at ang linya ng mga pangalan, kahit walang Focus layout at walang larawan o video. Naka-off ito bilang default, sa ilalim ng Remote View sa Mga Setting.
+
 ## v26.12.3
 
 ### ✨ Mga Bagong Feature
