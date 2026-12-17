@@ -993,6 +993,8 @@
   "remoteViewEnable-explain": "Mostra il timer, il conto alla rovescia per l'adunanza, le mani alzate in Zoom e la finestra multimediale su un tablet o un telefono della tua rete locale, ad esempio sul leggio, così l'oratore li vede senza dover guardare lo schermo della congregazione. Tutti i controlli rimangono in M³. Solo i dispositivi associati con un codice mostrato in M³ possono vederla.",
   "remoteViewFocusLayout": "Layout mirato",
   "remoteViewFocusLayout-explain": "Usa un grande anello di avanzamento al posto del tempo semplice ed elenca accanto le mani alzate. L'anello diventa giallo nell'ultimo minuto, poi rosso con il tempo di superamento. Disattivato mantiene la visualizzazione semplice.",
+  "remoteViewHandsAsList": "Mostra sempre le mani alzate in un elenco",
+  "remoteViewHandsAsList-explain": "Mostra i partecipanti Zoom che hanno la mano alzata nell'elenco numerato accanto al timer, anche senza il Layout mirato e senza un'immagine o un video. Disattivato, quando non è mostrato nulla di tutto ciò, mostra invece la grande mano gialla e la riga dei nomi.",
   "remoteViewKeepAwake": "Mantieni lo schermo acceso",
   "remoteViewKeepAwake-explain": "Mantiene acceso lo schermo del tablet o del telefono mentre mostra la vista remota, così non si oscura né si blocca durante una parte.",
   "remoteViewNetwork": "Rete",
