@@ -4,6 +4,12 @@
 
 Para a lista completa de alterações entre versões, consulte o ficheiro CHANGELOG.md no GitHub.
 
+## PRÓXIMA VERSÃO
+
+### ✨ Novas Funcionalidades
+
+- ✨ **Vista Remota**: Uma nova definição, **Mostrar sempre as mãos levantadas numa lista**, mantém permanentemente os participantes do Zoom com a mão levantada na lista numerada ao lado do temporizador, em vez da mão amarela grande e da linha de nomes, mesmo sem a Disposição de foco e sem uma imagem ou um vídeo. Está desativada por defeito, em Vista Remota, nas Definições.
+
 ## v26.12.3
 
 ### ✨ Novas Funcionalidades
