@@ -4464,7 +4464,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"brotli@npm:^2.1.0":
+"brotli@npm:^2.2.0":
   version: 2.2.0
   resolution: "brotli@npm:2.2.0"
   checksum: 10c0/0dc01d904f810bed00c625ed0585cd68de90f12f70a03087ac44691f4d3202dd883c6399a2a23c543bf727cdc4f18242405e3408e078cd914a015cd4ccc756c8
@@ -6406,7 +6406,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"fflate@npm:^0.8.2, fflate@npm:^0.8.3":
+"fflate@npm:^0.8.2, fflate@npm:^0.8.3, fflate@npm:^0.8.4":
   version: 0.8.4
   resolution: "fflate@npm:0.8.4"
   checksum: 10c0/3153e13bf21afc3456eead0e895d12d964bfd89e36e67e2be1fb4197835b0618ef4f606049b4b712cc88aaada1175806d9821d7853adfc9cc8e7bc5e6a24e815
@@ -6525,17 +6525,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"fontkit@npm:^3.0.0":
-  version: 3.0.0
-  resolution: "fontkit@npm:3.0.0"
+"fontkit@npm:^3.1.1":
+  version: 3.1.1
+  resolution: "fontkit@npm:3.1.1"
   dependencies:
-    brotli: "npm:^2.1.0"
+    brotli: "npm:^2.2.0"
     dfa: "npm:^2.0.0"
-    fflate: "npm:^0.8.3"
+    fflate: "npm:^0.8.4"
     restructure: "npm:^3.0.2"
-    unicode-properties: "npm:^2.0.1"
+    unicode-properties: "npm:^2.0.2"
     unicode-trie: "npm:^3.0.0"
-  checksum: 10c0/7f9f06c14cbf7fcb1e407094f399459e84a7b5188d5fcc85cc6e4a99ba4e00c73b051e1a4275b90e1654d9b73c25213503c493cbb9ffc79e1547e832a4b3c825
+  checksum: 10c0/28d2993876a7a63964697bd652ca8507b5aaa6c6c91f397364e251e2686d297d6fee3ae4df7d5a19e7c1005a1185c77b1f4216109b86a605c9ffcdc15d10fe5b
   languageName: node
   linkType: hard
 
@@ -8214,7 +8214,7 @@ __metadata:
     eslint-plugin-vue: "npm:^10.13.0"
     fantasticon: "patch:fantasticon@npm%3A4.1.0#~/.yarn/patches/fantasticon-npm-4.1.0-3af043d076.patch"
     fluent-ffmpeg: "npm:^2.1.3"
-    fontkit: "npm:^3.0.0"
+    fontkit: "npm:^3.1.1"
     fs-extra: "npm:^11.4.1"
     globals: "npm:^17.15.0"
     happy-dom: "npm:^21.0.4"
@@ -11582,7 +11582,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"unicode-properties@npm:^2.0.1":
+"unicode-properties@npm:^2.0.2":
   version: 2.0.2
   resolution: "unicode-properties@npm:2.0.2"
   dependencies:
