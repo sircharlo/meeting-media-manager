@@ -9,6 +9,7 @@
 ### ✨ 新功能
 
 - ✨ **远程显示**：新设置 **始终以列表显示举手的参与者** 会让已举手的 Zoom 参与者始终显示在计时器旁的编号列表中，而不是显示黄色大手和姓名行，即使没有使用聚焦布局，也没有显示图片或视频。此设置默认关闭，位于“设置”的“远程显示”下。
+- ✨ **Local Language Variant**: Use the regional version of a video when the official website has one, such as Canadian French for a French congregation in Canada. M³ uses it when it's as long as the usual version, since it's then the same film with its own soundtrack. If the length differs, it's a different film: M³ keeps the usual version and marks the video in the media list. That button opens a side-by-side comparison of both versions, with pictures taken from both at the same moments, to choose the one to use. The new **Local language variant** setting, under the media language, picks the variant from the computer's time zone and regional settings, without looking up its location. It's on for new profiles. Existing profiles keep it off, and M³ suggests it when their region has a variant. The video browser also marks the videos available in the local variant.
 
 ## v26.12.3
 
