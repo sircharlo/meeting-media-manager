@@ -128,14 +128,10 @@ export interface ZoomDiagnosis {
  * What the helper saw in Zoom when an action failed (or when asked, with the
  * `snapshot` command), attached to error reports so breakage in any Zoom
  * version or language can be understood. Zoom's own labels only: no window
- * titles, no participant names.
+ * titles, nothing in a list (no participant names, chat messages or windows
+ * offered for sharing), and long numbers are masked.
  */
 export interface ZoomFailureSnapshot {
-  /**
-   * Zoom's other windows (dialogs in the way), keyed by class and size, with
-   * the names of their buttons, menu entries, checkboxes and tabs.
-   */
-  dialogs?: Record<string, string[]>;
   error?: string;
   meeting?: boolean;
   /**
@@ -168,7 +164,8 @@ export interface ZoomFailureSnapshot {
    * class, size and state, with its visible controls and their text as
    * "type: name". Nothing inside a list: Zoom lists people, chat messages
    * and the windows offered for sharing there, which are left out. Long
-   * numbers such as a meeting ID, a passcode or a phone number are masked.
+   * numbers such as a meeting ID, a numeric passcode or a phone number are
+   * masked.
    */
   windowControls?: Record<string, string[]>;
   /** Classes of Zoom's visible windows. */

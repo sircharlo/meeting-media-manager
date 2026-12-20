@@ -32,7 +32,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 
 ### 🔧 Chores
 
-- 🔧 **Error Reporting**: When a Zoom action fails, or the Zoom check finds that Zoom doesn't work as learned, the report now lists every visible Zoom window with its visible controls and their text, and the share picker's test now sends what Zoom showed when it fails. Text inside lists (participants, chat, the windows offered for sharing) is left out, and long numbers such as meeting IDs, passcodes and phone numbers are masked.
+- 🔧 **Error Reporting**: When a Zoom action fails, or the Zoom check finds that Zoom doesn't work as learned, the report now lists every visible Zoom window with its visible controls and their text, and the share picker's test now sends what Zoom showed when it fails. Text inside lists (participants, chat, the windows offered for sharing) is left out, and long numbers such as meeting IDs, numeric passcodes and phone numbers are masked.
 
 ## v26.12.4
 

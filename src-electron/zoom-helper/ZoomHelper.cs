@@ -4599,14 +4599,13 @@ namespace M3.ZoomHelper
         /// with the snapshot command), for M3's error reports: Zoom's
         /// version, its visible windows' classes, every visible window's
         /// visible controls and their text (see AllWindowControls), the names
-        /// of its toolbar and participants panel buttons, those of its other
-        /// windows (dialogs in the way) and of the share toolbar, and the
-        /// names M3 knows. Nothing personal: no window titles, no participant
-        /// rows, nothing in a list, and long numbers are masked. Reads only,
-        /// without moving the mouse or focus. After a failed action, also the
-        /// windows Zoom showed as it started (see WindowsBefore), so that one
-        /// that came up meanwhile shows; and, first, how quickly Zoom answers
-        /// (see ZoomAnswerMs).</summary>
+        /// of its toolbar and participants panel buttons, those of the share
+        /// toolbar, and the names M3 knows. Nothing personal: no window
+        /// titles, no participant rows, nothing in a list, and long numbers
+        /// are masked. Reads only, without moving the mouse or focus. After a
+        /// failed action, also the windows Zoom showed as it started (see
+        /// WindowsBefore), so that one that came up meanwhile shows; and,
+        /// first, how quickly Zoom answers (see ZoomAnswerMs).</summary>
         public static Dictionary<string, object> Snapshot(List<object> windowsBefore = null)
         {
             var watch = System.Diagnostics.Stopwatch.StartNew();
@@ -4620,7 +4619,6 @@ namespace M3.ZoomHelper
                 snapshot["meetingWindows"] = MeetingWindowStates();
                 var shareToolbars = TopWindows(ShareToolbarClass, false);
                 snapshot["shareToolbarWindow"] = shareToolbars.Count > 0 ? WindowState(shareToolbars[0]) : "none";
-                snapshot["dialogs"] = DialogControlNames();
                 snapshot["windowControls"] = AllWindowControls();
                 var sharing = IsSharing();
                 snapshot["sharing"] = sharing;
@@ -4754,36 +4752,13 @@ namespace M3.ZoomHelper
         }
 
         // A snapshot stays small and quick whatever Zoom has open.
-        const int SnapshotMaxWindows = 8;
         const int SnapshotMaxNames = 25;
         const int SnapshotMaxNameLength = 120;
-        const int SnapshotWindowsBudgetMs = 1500;
 
         static readonly int[] SnapshotControlTypes =
         {
             Uia.ButtonType, Uia.CheckBoxType, Uia.MenuItemType, Uia.TabItemType, Uia.SplitButtonType,
         };
-
-        /// <summary>Zoom's other visible windows (dialogs and popups that may
-        /// be in the way), keyed by class and size, with their controls'
-        /// names (see ControlNames).</summary>
-        static Dictionary<string, object> DialogControlNames()
-        {
-            var dialogs = new Dictionary<string, object>();
-            var elapsed = System.Diagnostics.Stopwatch.StartNew();
-            foreach (var entry in ZoomWindows())
-            {
-                if (dialogs.Count >= SnapshotMaxWindows || elapsed.ElapsedMilliseconds > SnapshotWindowsBudgetMs) break;
-                if (IsZoomMainWindow(entry.Value)) continue;
-                Native.Rect rect;
-                if (!Native.GetWindowRect(entry.Key, out rect)) continue;
-                var key = entry.Value + " " + (rect.Right - rect.Left) + "x" + (rect.Bottom - rect.Top);
-                var unique = key;
-                for (int n = 2; dialogs.ContainsKey(unique); n++) unique = key + " #" + n;
-                dialogs[unique] = ControlNames(entry.Key);
-            }
-            return dialogs;
-        }
 
         static List<object> ShareToolbarControlNames()
         {
@@ -4793,7 +4768,7 @@ namespace M3.ZoomHelper
 
         /// <summary>The names of a window's buttons, menu entries, checkboxes
         /// and tabs, capped. None inside a list: Zoom lists people, chat
-        /// messages and the windows offered for sharing.</summary>
+        /// messages and the windows offered for sharing (see InAnyList).</summary>
         static List<object> ControlNames(IntPtr handle)
         {
             var names = new List<object>();
@@ -4805,7 +4780,7 @@ namespace M3.ZoomHelper
                 {
                     if (names.Count >= SnapshotMaxNames) break;
                     if (element.Name.Length == 0) continue;
-                    if (lists.Exists(list => Contains(list.Rect, element))) continue;
+                    if (InAnyList(element, lists)) continue;
                     var name = CappedName(element.Name);
                     if (!names.Contains(name)) names.Add(name);
                 }
@@ -4826,6 +4801,21 @@ namespace M3.ZoomHelper
         const int SnapshotMaxControlsTotal = 300;
         const int SnapshotAllWindowsBudgetMs = 2500;
 
+        /// <summary>Whether an element lies in any of these lists: Zoom lists
+        /// people, chat messages and the windows offered for sharing there,
+        /// which M3 leaves out of its reports. Any overlap counts, so an entry
+        /// that sticks out of its list is left out too.</summary>
+        static bool InAnyList(El element, List<El> lists)
+        {
+            var r = element.Rect;
+            foreach (var list in lists)
+            {
+                var l = list.Rect;
+                if (r.left < l.right && r.right > l.left && r.top < l.bottom && r.bottom > l.top) return true;
+            }
+            return false;
+        }
+
         /// <summary>Every visible Zoom window, its own included (the meeting,
         /// its toolbar and panels, sharing, the home window, dialogs in the
         /// way, notices), keyed by class, size and state, with its visible
@@ -4834,24 +4824,24 @@ namespace M3.ZoomHelper
         /// Zoom version or language.</summary>
         static Dictionary<string, object> AllWindowControls()
         {
-            var windows = new Dictionary<string, object>();
+            var byWindow = new Dictionary<string, object>();
             var elapsed = System.Diagnostics.Stopwatch.StartNew();
             var total = 0;
             foreach (var entry in ZoomWindows())
             {
-                if (windows.Count >= SnapshotMaxAllWindows || total >= SnapshotMaxControlsTotal || elapsed.ElapsedMilliseconds > SnapshotAllWindowsBudgetMs) break;
+                if (byWindow.Count >= SnapshotMaxAllWindows || total >= SnapshotMaxControlsTotal || elapsed.ElapsedMilliseconds > SnapshotAllWindowsBudgetMs) break;
                 Native.Rect rect;
                 if (!Native.GetWindowRect(entry.Key, out rect)) continue;
                 var kind = IsZoomMainWindow(entry.Value) ? "" : ", dialog";
                 var key = entry.Value + " " + (rect.Right - rect.Left) + "x" + (rect.Bottom - rect.Top) + " " + WindowState(entry.Key) + kind;
                 var unique = key;
-                for (int n = 2; windows.ContainsKey(unique); n++) unique = key + " #" + n;
+                for (int n = 2; byWindow.ContainsKey(unique); n++) unique = key + " #" + n;
                 var budget = Math.Min(SnapshotMaxControlsPerWindow, SnapshotMaxControlsTotal - total);
                 var controls = WindowControlTexts(entry.Key, rect, budget, elapsed);
                 total += controls.Count;
-                windows[unique] = controls;
+                byWindow[unique] = controls;
             }
-            return windows;
+            return byWindow;
         }
 
         /// <summary>The visible controls of a window and their text, as
@@ -4866,14 +4856,15 @@ namespace M3.ZoomHelper
             try
             {
                 var window = Uia.FromHandle(handle);
-                var lists = Uia.Descendants(window, Uia.ListType);
-                foreach (var element in Uia.Descendants(window, 0))
+                var elements = Uia.Descendants(window, 0);
+                var lists = elements.FindAll(element => element.ControlType == Uia.ListType);
+                foreach (var element in elements)
                 {
                     if (controls.Count >= budget || elapsed.ElapsedMilliseconds > SnapshotAllWindowsBudgetMs) break;
                     if (element.Name.Length == 0 || element.Area == 0) continue;
                     var r = element.Rect;
                     if (r.right <= windowRect.Left || r.left >= windowRect.Right || r.bottom <= windowRect.Top || r.top >= windowRect.Bottom) continue;
-                    if (lists.Exists(list => Contains(list.Rect, element))) continue;
+                    if (InAnyList(element, lists)) continue;
                     var text = ControlTypeName(element.ControlType) + ": " + CappedName(MaskNumbers(element.Name));
                     if (!controls.Contains(text)) controls.Add(text);
                 }
@@ -4914,7 +4905,7 @@ namespace M3.ZoomHelper
         static readonly Regex LongNumber = new Regex(@"(?<!\d)\d(?:[\s\-().]*\d){5,}(?!\d)");
 
         /// <summary>A long number in a control's text, masked: a meeting ID, a
-        /// passcode or a phone number must not reach M3's reports.</summary>
+        /// numeric passcode or a phone number must not reach M3's reports.</summary>
         public static string MaskNumbers(string text)
         {
             return string.IsNullOrEmpty(text) ? text : LongNumber.Replace(text, "[number]");

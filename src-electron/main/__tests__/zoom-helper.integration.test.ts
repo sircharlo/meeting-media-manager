@@ -683,7 +683,6 @@ describe.runIf(process.platform === 'win32')(
         expect(result.ok).toBe(true);
         expect(result.snapshot?.error).toBeUndefined();
         expect(Array.isArray(result.snapshot?.windows)).toBe(true);
-        expect(typeof result.snapshot?.dialogs).toBe('object');
         expect(typeof result.snapshot?.windowControls).toBe('object');
         expect(typeof result.snapshot?.meeting).toBe('boolean');
         expect(typeof result.snapshot?.sharing).toBe('boolean');

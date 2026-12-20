@@ -576,9 +576,14 @@ describe('Zoom startup check', () => {
       sharing: false,
     });
     zoom.getZoomSnapshot.mockResolvedValue({
-      dialogs: { 'SomeZoomDialog 420x240': ['Join', 'Cancel'] },
       meeting: false,
       sharing: false,
+      windowControls: {
+        'SomeZoomDialog 420x240 shown, dialog': [
+          'button: Join',
+          'button: Cancel',
+        ],
+      },
       windows: ['SomeZoomDialog'],
       zoomVersion: '7.2.5.51704',
     });
@@ -600,7 +605,6 @@ describe('Zoom startup check', () => {
         'Zoom check failed: automations paused',
         expect.objectContaining({
           extra: {
-            dialogs: { 'SomeZoomDialog 420x240': ['Join', 'Cancel'] },
             failedActionDetails: [],
             failedActions: [],
             // What was typed in the settings, without the ID itself.
@@ -617,6 +621,12 @@ describe('Zoom startup check', () => {
             snapshotAction: 'snapshot',
             videoOffTitle: '"Start Video"',
             videoOnTitle: '"Stop Video"',
+            windowControls: {
+              'SomeZoomDialog 420x240 shown, dialog': [
+                'button: Join',
+                'button: Cancel',
+              ],
+            },
             windows: ['SomeZoomDialog'],
             zoomVersion: '7.2.5.51704',
           },
@@ -811,8 +821,12 @@ describe('Zoom startup check', () => {
           action: 'set-video',
           error: 'video-not-changed',
           snapshot: {
-            dialogs: { 'CVoiceActivityDetectedDlgCls 400x120': ['Unmute'] },
             toolbar: ['Start my video, Alt+V'],
+            windowControls: {
+              'CVoiceActivityDetectedDlgCls 400x120 shown, dialog': [
+                'button: Unmute',
+              ],
+            },
             zoomVersion: '7.2.1',
           },
         },
@@ -827,7 +841,6 @@ describe('Zoom startup check', () => {
         'Zoom check failed: automations paused',
         expect.objectContaining({
           extra: {
-            dialogs: { 'CVoiceActivityDetectedDlgCls 400x120': ['Unmute'] },
             failedActionDetails: [],
             failedActions: ['set-video: video-not-changed'],
             failedSteps: ['video-off: Video button reads "x"'],
@@ -844,6 +857,11 @@ describe('Zoom startup check', () => {
             toolbarTitles: ['"Start my video, Alt+V"'],
             videoOffTitle: '"Start Video"',
             videoOnTitle: '"Stop Video"',
+            windowControls: {
+              'CVoiceActivityDetectedDlgCls 400x120 shown, dialog': [
+                'button: Unmute',
+              ],
+            },
             zoomVersion: '7.2.1',
           },
           fingerprint: [
