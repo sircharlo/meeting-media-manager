@@ -9,6 +9,7 @@ import { setActivePinia } from 'pinia';
 import { LONG_MEDIA_DURATION } from 'src/constants/jw';
 import { isVersionChosen } from 'src/helpers/media-versions';
 import { useCurrentStateStore } from 'stores/current-state';
+import { join } from 'upath';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { switchMediaVersion } from '../media-version-switch';
@@ -21,21 +22,33 @@ const { downloadFileIfNeeded, getSubtitlesUrlOfPublication } = vi.hoisted(
 );
 vi.mock('src/helpers/jw-media', () => ({ downloadFileIfNeeded }));
 vi.mock('src/helpers/fs', () => ({ getSubtitlesUrlOfPublication }));
-vi.mock('src/utils/fs', async (importOriginal) => ({
-  ...(await importOriginal<object>()),
-  getPublicationDirectory: async (publication: {
-    langwritten: string;
-    pub: string;
-  }) => `C:/pubs/${publication.pub}_${publication.langwritten}`,
-}));
+const PUBS_DIR = join(process.cwd(), 'pubs');
+const ADDED_DIR = join(process.cwd(), 'added', '20261217');
+
+vi.mock('src/utils/fs', async (importOriginal) => {
+  const { join: joinPath } = await import('upath');
+  return {
+    ...(await importOriginal<object>()),
+    getPublicationDirectory: async (publication: {
+      langwritten: string;
+      pub: string;
+    }) =>
+      joinPath(
+        process.cwd(),
+        'pubs',
+        `${publication.pub}_${publication.langwritten}`,
+      ),
+  };
+});
 
 const TRIM = { max: 60, min: 10 };
 const PUBLICATION = { issue: 0, pub: 'whkh', track: 1 };
+const toFileUrl = (path: string) => globalThis.electronApi.pathToFileURL(path);
 
 const video = (overrides: Partial<MediaItem>): MediaItem => ({
   customDuration: TRIM,
   duration: 105,
-  fileUrl: 'file:///C:/added/20261217/whkh_F_01_r720P.mp4',
+  fileUrl: toFileUrl(join(ADDED_DIR, 'whkh_F_01_r720P.mp4')),
   isVideo: true,
   source: 'additional',
   streamUrl: 'https://cdn.test/whkh_F_01_r720P.mp4',
@@ -60,13 +73,13 @@ describe('switchMediaVersion', () => {
 
     expect(changes).toMatchObject({
       duration: 145,
-      fileUrl: 'file:///C:/added/20261217/whkh_FCA_01_r720P.mp4',
+      fileUrl: toFileUrl(join(ADDED_DIR, 'whkh_FCA_01_r720P.mp4')),
       streamUrl: 'https://cdn.test/whkh_FCA_01_r720P.mp4',
       title: 'whkh (FCA)',
       versions: { using: 'local' },
     });
     expect(downloadFileIfNeeded).toHaveBeenCalledExactlyOnceWith({
-      dir: 'C:/added/20261217',
+      dir: ADDED_DIR,
       lowPriority: false,
       meetingDate: '2026/12/17',
       size: 720_000,
@@ -80,7 +93,7 @@ describe('switchMediaVersion', () => {
   it("downloads a publication's video to that language's folder, with its subtitles", async () => {
     const versions = createDifferentFilms({ publication: PUBLICATION });
     const media = video({
-      fileUrl: 'file:///C:/pubs/whkh_F/whkh_F_01_r720P.mp4',
+      fileUrl: toFileUrl(join(PUBS_DIR, 'whkh_F', 'whkh_F_01_r720P.mp4')),
       source: 'dynamic',
       versions,
     });
@@ -88,7 +101,7 @@ describe('switchMediaVersion', () => {
     const changes = await switchMediaVersion(media, 'local');
 
     expect(changes?.fileUrl).toBe(
-      'file:///C:/pubs/whkh_FCA/whkh_FCA_01_r720P.mp4',
+      toFileUrl(join(PUBS_DIR, 'whkh_FCA', 'whkh_FCA_01_r720P.mp4')),
     );
     expect(changes?.subtitlesUrl).toBe('file:///subtitles.vtt');
     expect(getSubtitlesUrlOfPublication).toHaveBeenCalledWith(

@@ -256,6 +256,14 @@ const filterFn = (val: string, update: (fn: () => void) => void) => {
   }
 };
 
+const getLanguageVariantOptions = () => {
+  const options = buildLanguageVariants();
+  if (!languageVariantFilter.value) return options;
+  return options.filter((option) =>
+    option.label.toLowerCase().includes(languageVariantFilter.value),
+  );
+};
+
 const listOptions = computed(
   (): {
     description?: string;
@@ -271,11 +279,7 @@ const listOptions = computed(
           value: language.langcode,
         }));
       } else if (props.list === 'languageVariants') {
-        const options = buildLanguageVariants();
-        if (!languageVariantFilter.value) return options;
-        return options.filter((option) =>
-          option.label.toLowerCase().includes(languageVariantFilter.value),
-        );
+        return getLanguageVariantOptions();
       } else if (props.list === 'appLanguages') {
         return [...filteredLocaleAppLang.value]
           .sort((a, b) => SORTER.compare(a.englishName, b.englishName))

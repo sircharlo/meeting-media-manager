@@ -5727,6 +5727,122 @@ const downloadInFirstLanguage = async ({
   return { downloadedLang: undefined, triedPublicationFetchers };
 };
 
+const prepareMediaForProcessing = async (
+  allMedia: MultimediaItem[],
+  keepMediaLabels: boolean,
+) => {
+  allMedia.forEach((media) => normalizeWatchtowerMagazineSymbol(media));
+
+  const mediaChecksResults = await Promise.all(
+    allMedia.map((media) => checkMediaFileExistence(media)),
+  );
+
+  const currentLang = useCurrentStateStore().currentSettings?.lang;
+  const mediaToProcess: MultimediaItem[] = [];
+  const mediaToDownloadFallback = new WeakMap<MultimediaItem, string>();
+  for (const result of mediaChecksResults) {
+    if (!result) continue;
+    if (!result.exists) {
+      mediaToProcess.push(result.media);
+      continue;
+    }
+    // NOSONAR: sequential - keeps lookup order deterministic
+    const needsLocalDownload = await reconcileExistingMediaVersions(
+      result.media,
+      currentLang,
+      keepMediaLabels,
+    );
+    if (needsLocalDownload) {
+      mediaToDownloadFallback.set(result.media, result.media.FilePath);
+      result.media.FilePath = '';
+      mediaToProcess.push(result.media);
+    }
+  }
+
+  return { mediaToDownloadFallback, mediaToProcess };
+};
+
+const processMissingMediaItem = async ({
+  isDynamicMedia,
+  keepMediaLabels,
+  media,
+  mediaToDownloadFallback,
+  meetingDate,
+  mepsLanguagesByMediaItem,
+}: {
+  isDynamicMedia: boolean;
+  keepMediaLabels: boolean;
+  media: MultimediaItem;
+  mediaToDownloadFallback: WeakMap<MultimediaItem, string>;
+  meetingDate?: null | string;
+  mepsLanguagesByMediaItem?: MepsLanguageByMediaItem[];
+}): Promise<PublicationFetcher[]> => {
+  const currentStateStore = useCurrentStateStore();
+  const isSignLanguage = !!currentStateStore.currentLangObject?.isSignLanguage;
+  const effectiveMediaKeySymbol = getEffectiveMediaKeySymbol(
+    media,
+    isSignLanguage,
+  );
+  const languageCandidates = getMediaLanguageCandidates(
+    media,
+    effectiveMediaKeySymbol,
+    isSignLanguage,
+    mepsLanguagesByMediaItem,
+  );
+  const { langsWritten, localLang, versions } = await getMissingMediaLanguages(
+    media,
+    [...new Set(languageCandidates)].filter(isJwLangCandidate),
+  );
+
+  log(
+    '[processMissingMediaInfo] Language resolution',
+    'mediaProcessing',
+    'debug',
+    {
+      effectiveMediaKeySymbol,
+      fallbackLang: currentStateStore.currentSettings?.langFallback,
+      isSignLanguage,
+      keySymbol: media.KeySymbol,
+      langsWritten,
+      mepsLanguageAlternativeIndex: media.MepsLanguageAlternativeIndex,
+      mepsLanguageIndex: media.MepsLanguageIndex,
+      track: media.Track,
+    },
+  );
+
+  const { downloadedLang, triedPublicationFetchers } =
+    await downloadInFirstLanguage({
+      isDynamicMedia,
+      keepMediaLabels,
+      langsWritten,
+      localLang,
+      media,
+      meetingDate,
+    });
+
+  if (downloadedLang) {
+    setMediaVersions(media, versions, downloadedLang, keepMediaLabels);
+    return [];
+  }
+
+  const previousFilePath = mediaToDownloadFallback.get(media);
+  if (previousFilePath) {
+    media.FilePath = previousFilePath;
+    if (versions) {
+      setMediaVersions(
+        media,
+        versions,
+        versions.standard.lang,
+        keepMediaLabels,
+      );
+    }
+    return [];
+  }
+
+  markMissingMediaDownloadErrors(triedPublicationFetchers, meetingDate);
+  return triedPublicationFetchers;
+};
+
 export async function processMissingMediaInfo({
   allMedia,
   isDynamicMedia = false,
@@ -5741,100 +5857,21 @@ export async function processMissingMediaInfo({
   mepsLanguagesByMediaItem?: MepsLanguageByMediaItem[];
 }) {
   try {
-    const currentStateStore = useCurrentStateStore();
-    const errors = [];
-
-    allMedia.forEach((media) => normalizeWatchtowerMagazineSymbol(media));
-
-    const mediaChecksResults = await Promise.all(
-      allMedia.map((media) => checkMediaFileExistence(media)),
-    );
-
-    const mediaToProcess: MultimediaItem[] = [];
-    const mediaToDownloadFallback = new WeakMap<MultimediaItem, string>();
-    for (const result of mediaChecksResults) {
-      if (!result) continue;
-      if (!result.exists) {
-        mediaToProcess.push(result.media);
-        continue;
-      }
-      // NOSONAR: sequential - keeps lookup order deterministic
-      const needsLocalDownload = await reconcileExistingMediaVersions(
-        result.media,
-        currentStateStore.currentSettings?.lang,
-        keepMediaLabels,
-      );
-      if (needsLocalDownload) {
-        mediaToDownloadFallback.set(result.media, result.media.FilePath);
-        result.media.FilePath = '';
-        mediaToProcess.push(result.media);
-      }
-    }
+    const errors: PublicationFetcher[] = [];
+    const { mediaToDownloadFallback, mediaToProcess } =
+      await prepareMediaForProcessing(allMedia, keepMediaLabels);
 
     for (const media of mediaToProcess) {
-      const isSignLanguage =
-        !!currentStateStore.currentLangObject?.isSignLanguage;
-      const effectiveMediaKeySymbol = getEffectiveMediaKeySymbol(
-        media,
-        isSignLanguage,
-      );
-      const languageCandidates = getMediaLanguageCandidates(
-        media,
-        effectiveMediaKeySymbol,
-        isSignLanguage,
-        mepsLanguagesByMediaItem,
-      );
-      const { langsWritten, localLang, versions } =
-        await getMissingMediaLanguages(
-          media,
-          [...new Set(languageCandidates)].filter(isJwLangCandidate),
-        );
-
-      log(
-        '[processMissingMediaInfo] Language resolution',
-        'mediaProcessing',
-        'debug',
-        {
-          effectiveMediaKeySymbol,
-          fallbackLang: currentStateStore.currentSettings?.langFallback,
-          isSignLanguage,
-          keySymbol: media.KeySymbol,
-          langsWritten,
-          mepsLanguageAlternativeIndex: media.MepsLanguageAlternativeIndex,
-          mepsLanguageIndex: media.MepsLanguageIndex,
-          track: media.Track,
-        },
-      );
-
-      const { downloadedLang, triedPublicationFetchers } =
-        await downloadInFirstLanguage({
+      errors.push(
+        ...(await processMissingMediaItem({
           isDynamicMedia,
           keepMediaLabels,
-          langsWritten,
-          localLang,
           media,
+          mediaToDownloadFallback,
           meetingDate,
-        });
-
-      if (downloadedLang) {
-        setMediaVersions(media, versions, downloadedLang, keepMediaLabels);
-      } else {
-        const previousFilePath = mediaToDownloadFallback.get(media);
-        if (previousFilePath) {
-          media.FilePath = previousFilePath;
-          if (versions) {
-            setMediaVersions(
-              media,
-              versions,
-              versions.standard.lang,
-              keepMediaLabels,
-            );
-          }
-        } else {
-          markMissingMediaDownloadErrors(triedPublicationFetchers, meetingDate);
-          errors.push(...triedPublicationFetchers);
-        }
-      }
+          mepsLanguagesByMediaItem,
+        })),
+      );
     }
     return errors;
   } catch (e) {
