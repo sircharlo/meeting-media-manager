@@ -9,6 +9,7 @@ Za celoten seznam sprememb med različicami si oglejte našo datoteko CHANGELOG.
 ### ✨ Nove funkcije
 
 - ✨ **Oddaljeni prikaz**: Z novo nastavitvijo **Dvignjene roke vedno prikaži kot seznam** so udeleženci Zooma, ki imajo dvignjeno roko, vedno na oštevilčenem seznamu ob časovniku, namesto velike rumene roke in vrstice z imeni, tudi brez osrednjega prikaza in brez slike ali videoposnetka. Privzeto je izklopljena, najdeš pa jo v Nastavitvah, pod Oddaljeni prikaz.
+- ✨ **Local Language Variant**: Use the regional version of a video when the official website has one, such as Canadian French for a French congregation in Canada. M³ uses it when it's as long as the usual version, since it's then the same film with its own soundtrack. If the length differs, it's a different film: M³ keeps the usual version and marks the video in the media list. That button opens a side-by-side comparison of both versions, with pictures taken from both at the same moments, to choose the one to use. The new **Local language variant** setting, under the media language, picks the variant from the computer's time zone and regional settings, without looking up its location. It's on for new profiles. Existing profiles keep it off, and M³ suggests it when their region has a variant. The video browser also marks the videos available in the local variant.
 
 ## v26.12.3
 
