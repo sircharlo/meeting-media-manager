@@ -2459,7 +2459,6 @@ const atRest: MediaPlayingState = {
 function stopSlideshowPlayback() {
   if (!mediaPlaying.value.slideshowAudioUrl) return;
 
-  stopZoomSharingAfterMedia();
   mediaPlaying.value = atRest;
 }
 
@@ -2998,15 +2997,14 @@ const handleObsMediaSceneChange = (
 /**
  * Starts or stops Zoom's media sharing as the playing media changes, when
  * images go through OBS Studio and other media through Zoom: a video after
- * an image starts it, an image after a video stops it. Media stopping is
- * handled where media stops (see stopZoomSharingAfterMedia). Does nothing
- * otherwise.
+ * an image starts it, and an image or stopping after a video stops it. Does
+ * nothing otherwise.
  */
 const handleSplitZoomSharing = (
   oldMediaPlayingUrl: MediaPlayingPausedState,
   newMediaPlayingUrl: MediaPlayingPausedState,
 ) => {
-  if (typeof newMediaPlayingUrl !== 'string' || !newMediaPlayingUrl) return;
+  if (typeof newMediaPlayingUrl !== 'string') return;
   const change = getZoomShareChange(
     currentSettings.value,
     typeof oldMediaPlayingUrl === 'string' ? oldMediaPlayingUrl : undefined,

@@ -558,6 +558,33 @@ describe('automated media sharing', () => {
     expect(zoomSharing).toBe(false);
   });
 
+  it('starts sharing again after a stop that is still under way', async () => {
+    const { automateZoomMediaSharing } = await import('../zoom');
+    await automateZoomMediaSharing(true);
+
+    const respond = zoomCommandMock.getMockImplementation();
+    if (!respond) throw new Error('Missing Zoom command mock');
+    let releaseStop!: () => void;
+    const stopGate = new Promise<void>((resolve) => {
+      releaseStop = resolve;
+    });
+    zoomCommandMock.mockImplementation(async (command) => {
+      if (command.type === 'stop-share') await stopGate;
+      return respond(command);
+    });
+
+    const stopping = automateZoomMediaSharing(false);
+    await vi.waitFor(() => expect(commandTypes()).toContain('stop-share'));
+    const restarting = automateZoomMediaSharing(true);
+    releaseStop();
+    await Promise.all([stopping, restarting]);
+
+    expect(zoomSharing).toBe(true);
+    expect(
+      commandTypes().filter((type) => type === 'start-share'),
+    ).toHaveLength(2);
+  });
+
   it('leaves a share the user started alone, then and after the media', async () => {
     zoomSharing = true;
     const { automateZoomMediaSharing } = await import('../zoom');

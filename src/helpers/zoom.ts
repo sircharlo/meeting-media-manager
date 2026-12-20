@@ -1307,7 +1307,9 @@ export const isAroundMeetingTime = (now = correctDate()) => {
 // one the user started in Zoom themselves (perhaps of the media window, for
 // the whole meeting).
 let mediaShareStartedByM3 = false;
-let mediaShareStarting: null | Promise<boolean> = null;
+// Sharing starts and stops run one after the other: an image between two
+// videos stops the first video's share before the next video starts another.
+let mediaShareQueue: Promise<unknown> = Promise.resolve();
 
 // Whether M³ has said that the Zoom meeting closed during its share.
 let meetingLossNotified = false;
@@ -1781,7 +1783,6 @@ const mediaShareOver = () => {
 };
 
 const stopAutomatedMediaShare = async () => {
-  if (mediaShareStarting !== null) await mediaShareStarting;
   if (!mediaShareStartedByM3) return true;
   const meeting = await getZoomMeetingState();
   if (meeting && !meeting.found) notifyZoomMeetingLost();
@@ -1808,16 +1809,11 @@ const stopAutomatedMediaShare = async () => {
  * followZoomHostMicWithMedia). Resolves to whether Zoom is sharing (or, when
  * stopping, no longer sharing M³'s media).
  */
-export const automateZoomMediaSharing = async (start: boolean) => {
-  if (!start) return stopAutomatedMediaShare();
-  // Known at once, so a stop right behind it waits for it.
-  const starting = startAutomatedMediaShare();
-  mediaShareStarting = starting;
-  try {
-    return await starting;
-  } finally {
-    if (mediaShareStarting === starting) mediaShareStarting = null;
-  }
+export const automateZoomMediaSharing = (start: boolean) => {
+  const run = start ? startAutomatedMediaShare : stopAutomatedMediaShare;
+  const result = mediaShareQueue.then(run);
+  mediaShareQueue = result.catch(() => undefined);
+  return result;
 };
 
 // --- Window layout ---------------------------------------------------------
@@ -2116,6 +2112,15 @@ export const getZoomShareEntries = async (): Promise<{
   return { more: result.moreEntries ?? [], toolbar: result.entries ?? [] };
 };
 
+/** Whether the Zoom Meeting Manager is set to share media itself. */
+const managerSharesMedia = () => {
+  const settings = getSettings();
+  return (
+    !!settings?.zoomMeetingManagerEnable &&
+    !!settings.zoomMeetingManagerAutomateMediaSharing
+  );
+};
+
 /**
  * Stops Zoom screen sharing after media, whichever Zoom integration is in
  * use: the Zoom Meeting Manager's own sharing, or else the keyboard shortcut
@@ -2124,11 +2129,7 @@ export const getZoomShareEntries = async (): Promise<{
  * shortcut toggles Zoom's sharing, so sending it would start one.
  */
 export const stopZoomSharingAfterMedia = () => {
-  const settings = getSettings();
-  if (
-    settings?.zoomMeetingManagerEnable &&
-    settings.zoomMeetingManagerAutomateMediaSharing
-  ) {
+  if (managerSharesMedia()) {
     void automateZoomMediaSharing(false);
   } else {
     triggerZoomScreenShare(false);
@@ -2142,11 +2143,7 @@ export const stopZoomSharingAfterMedia = () => {
  * answers nothing: it is sent after a short delay, as before).
  */
 export const startZoomSharingForMedia = async (): Promise<boolean> => {
-  const settings = getSettings();
-  if (
-    settings?.zoomMeetingManagerEnable &&
-    settings.zoomMeetingManagerAutomateMediaSharing
-  ) {
+  if (managerSharesMedia()) {
     return automateZoomMediaSharing(true);
   }
   triggerZoomScreenShare(true);
@@ -2160,7 +2157,6 @@ export const startZoomSharingForMedia = async (): Promise<boolean> => {
 // shortcut for a share its own start shortcut began (or calls off a start
 // still waiting to be sent).
 let shortcutShareTimer: ReturnType<typeof setTimeout> | undefined;
-let shortcutSharePending = false;
 let shortcutShareStartedByM3 = false;
 
 /**
@@ -2178,7 +2174,6 @@ export const triggerZoomScreenShare = (startSharing: boolean) => {
     if (!zoomEnable || !zoomScreenShareShortcut) {
       if (shortcutShareTimer) clearTimeout(shortcutShareTimer);
       shortcutShareTimer = undefined;
-      shortcutSharePending = false;
       shortcutShareStartedByM3 = false;
       return;
     }
@@ -2237,22 +2232,19 @@ export const triggerZoomScreenShare = (startSharing: boolean) => {
     if (startSharing) {
       // Already starting or sharing on M³'s word: one more shortcut would
       // stop it instead.
-      if (shortcutSharePending || shortcutShareStartedByM3) return;
-      shortcutSharePending = true;
+      if (shortcutShareTimer || shortcutShareStartedByM3) return;
       shortcutShareTimer = setTimeout(() => {
         shortcutShareTimer = undefined;
-        shortcutSharePending = false;
         shortcutShareStartedByM3 = true;
         performTrigger();
       }, 500);
       return;
     }
 
-    if (shortcutShareTimer) clearTimeout(shortcutShareTimer);
-    shortcutShareTimer = undefined;
-    shortcutSharePending = false;
     // A start still on its way never reached Zoom: cancelling it is enough.
     // And a share M³ didn't begin stays the user's: don't toggle it.
+    if (shortcutShareTimer) clearTimeout(shortcutShareTimer);
+    shortcutShareTimer = undefined;
     if (!shortcutShareStartedByM3) return;
     shortcutShareStartedByM3 = false;
     performTrigger();
