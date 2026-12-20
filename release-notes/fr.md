@@ -9,6 +9,7 @@ Pour la liste complète des changements entre les versions, consultez notre fich
 ### ✨ Nouvelles fonctionnalités
 
 - ✨ **Affichage à distance** : Un nouveau paramètre, **Toujours afficher les mains levées sous forme de liste**, garde en tout temps les participants Zoom qui ont levé la main dans la liste numérotée à côté du minuteur, au lieu de la grande main jaune et de la ligne de noms, même sans l'Affichage ciblé, ni image ou vidéo. Il est désactivé par défaut et se trouve dans les Paramètres, sous Affichage à distance.
+- ✨ **Local Language Variant**: Use the regional version of a video when the official website has one, such as Canadian French for a French congregation in Canada. M³ uses it when it's as long as the usual version, since it's then the same film with its own soundtrack. If the length differs, it's a different film: M³ keeps the usual version and marks the video in the media list. That button opens a side-by-side comparison of both versions, with pictures taken from both at the same moments, to choose the one to use. The new **Local language variant** setting, under the media language, picks the variant from the computer's time zone and regional settings, without looking up its location. It's on for new profiles. Existing profiles keep it off, and M³ suggests it when their region has a variant. The video browser also marks the videos available in the local variant.
 
 ## v26.12.3
 

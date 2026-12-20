@@ -9,6 +9,7 @@ Die vollständige Liste der Änderungen zwischen den Versionen finden Sie in uns
 ### ✨ Neue Funktionen
 
 - ✨ **Fernanzeige**: Mit einer neuen Einstellung, **Erhobene Hände immer als Liste anzeigen**, stehen die Zoom-Teilnehmer, die die Hand erhoben haben, jederzeit in der nummerierten Liste neben dem Timer, statt der großen gelben Hand und der Namenszeile, auch ohne Fokusansicht und ohne Bild oder Video. Die Einstellung ist standardmäßig ausgeschaltet und befindet sich in den Einstellungen unter Fernanzeige.
+- ✨ **Local Language Variant**: Use the regional version of a video when the official website has one, such as Canadian French for a French congregation in Canada. M³ uses it when it's as long as the usual version, since it's then the same film with its own soundtrack. If the length differs, it's a different film: M³ keeps the usual version and marks the video in the media list. That button opens a side-by-side comparison of both versions, with pictures taken from both at the same moments, to choose the one to use. The new **Local language variant** setting, under the media language, picks the variant from the computer's time zone and regional settings, without looking up its location. It's on for new profiles. Existing profiles keep it off, and M³ suggests it when their region has a variant. The video browser also marks the videos available in the local variant.
 
 ## v26.12.3
 
