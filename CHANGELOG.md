@@ -26,6 +26,13 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - 🐞 **Media Playback**: When a song or video stops because the computer's sound output keeps failing, say so, instead of ending it without a word.
 - 🐞 **Downloads**: When M³ can't write to a publication's folder, check it again on the next try, such as with **Refresh meeting media**, instead of refusing to download anything to it until M³ restarts. If the disk is full, say so.
 - 🐞 **Remote View**: Keep a long part name clear of the raised hands listed beside it in **Focus layout**, instead of letting it run over them and off the screen.
+- 🐞 **Shared Folder**: A cloud-synced folder such as Google Drive's **My Drive** no longer makes M³ report an error when the drive cancels a check of its folder mid-sync.
+- 🐞 **Zoom Meeting Manager**: When the host isn't joined to computer audio, M³ no longer says or reports that it couldn't switch the host microphone for media: Zoom's share toolbar shows its **Join audio** button instead of the microphone's then.
+- 🐞 **Zoom Meeting Manager**: When Zoom ignores the press of its share toolbar's microphone button even after M³ clicks it in the toolbar's window, M³ now clicks it once more with the mouse before giving up.
+
+### 🔧 Chores
+
+- 🔧 **Error Reporting**: When a Zoom action fails, or the Zoom check finds that Zoom doesn't work as learned, the report now lists every visible Zoom window with its visible controls and their text, and the share picker's test now sends what Zoom showed when it fails. Text inside lists (participants, chat, the windows offered for sharing) is left out, and long numbers such as meeting IDs, numeric passcodes and phone numbers are masked.
 
 ## v26.12.4
 

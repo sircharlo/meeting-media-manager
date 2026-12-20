@@ -201,6 +201,22 @@ describe('ZoomHelperProcess', () => {
     expect(fakes[0]?.exitCode).not.toBeNull();
   });
 
+  // MMM-V2-3NY: a helper that timed out said nothing about why.
+  it('gives up on a helper that never gets ready, with what PowerShell printed', async () => {
+    const onLog = vi.fn();
+    const { helper } = createHelper({ onLog, startTimeoutMs: 150 });
+    const started = helper.start();
+    await vi.waitFor(() => expect(fakes).toHaveLength(1));
+    fakes[0]?.print('El shell no se puede iniciar.');
+    await vi.waitFor(() => expect(onLog).toHaveBeenCalled());
+
+    expect(await started).toEqual({
+      detail: 'El shell no se puede iniciar.',
+      error: 'helper-start-timeout',
+      ok: false,
+    });
+  });
+
   it('sends each command with an id and returns the matching reply', async () => {
     const { helper } = createHelper();
     await startReady(helper);

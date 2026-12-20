@@ -2444,9 +2444,14 @@ describe('warning about an older Zoom', () => {
 describe('describing Zoom for error reports', () => {
   it('reads what Zoom shows, without the overlay', async () => {
     const snapshot = {
-      dialogs: { 'SomeZoomDialog 420x240': ['Join', 'Cancel'] },
       meeting: false,
       sharing: false,
+      windowControls: {
+        'SomeZoomDialog 420x240 shown, dialog': [
+          'button: Join',
+          'button: Cancel',
+        ],
+      },
       windows: ['SomeZoomDialog'],
       zoomVersion: '7.2.5.51704',
     };

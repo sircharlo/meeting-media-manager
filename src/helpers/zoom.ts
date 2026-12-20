@@ -530,7 +530,7 @@ export const getZoomMeetingState = async (
 };
 
 /**
- * What Zoom shows (its version, windows and dialogs' buttons, without
+ * What Zoom shows (its version, windows and their controls' names, without
  * changing anything), for an error report about something that didn't
  * happen rather than an action that failed, such as a meeting that never
  * opened. Null if the helper couldn't tell.

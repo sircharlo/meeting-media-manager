@@ -262,9 +262,17 @@ export const shouldIgnoreWatchFolderError = (
   // chokidar's internal path checks use both fs.stat() and fs.lstat(); a
   // cloud-sync/web drive (e.g. Google Drive "My Drive") can transiently fail
   // either with EINVAL/UNKNOWN while it swaps placeholders mid-sync.
+  const isStatCheck = error.syscall === 'stat' || error.syscall === 'lstat';
+  if (isStatCheck && WATCH_FOLDER_STAT_ERROR_CODES.has(error.code ?? '')) {
+    return true;
+  }
+  // A cloud-sync drive can also cancel a placeholder stat outright
+  // (ECANCELED, Google Drive's "My Drive" in MMM-V2-3QD). Only on a
+  // cloud-sync/network path: a plain local disk doesn't cancel stats.
   if (
-    (error.syscall === 'stat' || error.syscall === 'lstat') &&
-    WATCH_FOLDER_STAT_ERROR_CODES.has(error.code ?? '')
+    isStatCheck &&
+    error.code === 'ECANCELED' &&
+    isPossiblyNetworkFolderPath(folderPath, platform)
   ) {
     return true;
   }

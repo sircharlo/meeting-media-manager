@@ -128,7 +128,7 @@ interface ParticipantsRequest {
 // picked entry once it found the button (to close and reopen the panel).
 // Then looks for the Share button in each toolbar of $ShareIn.
 const NAMES_PROBE = String.raw`
-param([string]$Interop, [string]$Source, [string]$In, [string]$Out, [string]$ShareIn, [string]$ShareOut)
+param([string]$Interop, [string]$Source, [string]$In, [string]$Out, [string]$ShareIn, [string]$ShareOut, [string]$JoinIn, [string]$JoinOut)
 $ErrorActionPreference = 'Stop'
 [Reflection.Assembly]::LoadFrom($Interop) | Out-Null
 Add-Type -Path $Source -ReferencedAssemblies $Interop, 'System.Web.Extensions', 'WindowsBase'
@@ -175,6 +175,12 @@ foreach ($toolbar in $json.DeserializeObject([IO.File]::ReadAllText($ShareIn, [T
   [void]$shareButtons.Add([M3.ZoomHelper.Helper]::FindShareButton([string[]]$toolbar))
 }
 [IO.File]::WriteAllText($ShareOut, $json.Serialize($shareButtons), (New-Object Text.UTF8Encoding $false))
+$joinAudioShown = New-Object System.Collections.ArrayList
+foreach ($scenario in $json.DeserializeObject([IO.File]::ReadAllText($JoinIn, [Text.Encoding]::UTF8))) {
+  [M3.ZoomHelper.Known]::Load($json.DeserializeObject($json.Serialize(@{ titles = @{ joinAudio = $scenario['joinAudio'] } })))
+  [void]$joinAudioShown.Add([M3.ZoomHelper.Helper]::ShareToolbarShowsJoinAudio([string[]]$scenario['toolbar']))
+}
+[IO.File]::WriteAllText($JoinOut, $json.Serialize($joinAudioShown), (New-Object Text.UTF8Encoding $false))
 `;
 
 const PARTICIPANTS_SCENARIOS: {
@@ -390,6 +396,67 @@ const SHARE_SCENARIOS: { expected: number; name: string; toolbar: string[] }[] =
       toolbar: MOVED_SHORTCUTS_TOOLBAR,
     },
   ];
+
+// --- The host microphone on the share toolbar ------------------------------
+// Not joined to computer audio, the host can't be joined to it from the share
+// toolbar: Zoom shows "Join audio" in place of the microphone button, so
+// there's no microphone to mute or unmute for media (MMM-V2-3PQ).
+const SHARE_JOIN_AUDIO_SCENARIOS: {
+  expected: boolean;
+  joinAudio: null | string;
+  name: string;
+  toolbar: string[];
+}[] = [
+  {
+    expected: true,
+    joinAudio: 'Conectar áudio',
+    name: 'finds Join audio in place of the microphone in Portuguese Zoom 7.2.5, as MMM-V2-3PQ showed it',
+    toolbar: [
+      'Conectar áudio',
+      'Configurações de Áudio',
+      'Iniciar vídeo (Alt+V)',
+      'Opção de compartilhamento',
+      'Interromper compartilhamento (Alt+S)',
+    ],
+  },
+  {
+    expected: false,
+    joinAudio: 'Conectar áudio',
+    name: 'takes the microphone button for a microphone, not for Join audio',
+    toolbar: [
+      'Ativar som, som desativado no momento, Alt+A, Ativar meu áudio (Alt+A)',
+      'Configurações de Áudio',
+      'Iniciar vídeo (Alt+V)',
+    ],
+  },
+  {
+    expected: false,
+    joinAudio: null,
+    name: "doesn't guess Join audio when its name isn't learned",
+    toolbar: ['Conectar áudio', 'Configurações de Áudio'],
+  },
+];
+
+// --- Masking numbers in control texts -------------------------------------
+// A control's text can show the meeting's ID, its passcode or a dial-in
+// number: what M³ leaves out of its reports.
+const MASK_PROBE = String.raw`
+param([string]$Interop, [string]$Source, [string]$Out)
+$ErrorActionPreference = 'Stop'
+[Reflection.Assembly]::LoadFrom($Interop) | Out-Null
+Add-Type -Path $Source -ReferencedAssemblies $Interop, 'System.Web.Extensions', 'WindowsBase'
+$json = New-Object System.Web.Script.Serialization.JavaScriptSerializer
+$inputs = @(
+  'Meeting ID: 123 4567 8901',
+  'Passcode: 123456',
+  'Call +1 (555) 123-4567',
+  'Participants, open panel, 3 participants',
+  'Couper le son, Alt+A'
+)
+$outputs = New-Object System.Collections.ArrayList
+foreach ($text in $inputs) { [void]$outputs.Add([M3.ZoomHelper.Helper]::MaskNumbers($text)) }
+[IO.File]::WriteAllText($Out, $json.Serialize($outputs), (New-Object Text.UTF8Encoding $false))
+`;
 
 // --- Zoom's version --------------------------------------------------------
 const SUSPENDED_FAKE_ZOOMS = 5;
@@ -616,10 +683,32 @@ describe.runIf(process.platform === 'win32')(
         expect(result.ok).toBe(true);
         expect(result.snapshot?.error).toBeUndefined();
         expect(Array.isArray(result.snapshot?.windows)).toBe(true);
-        expect(typeof result.snapshot?.dialogs).toBe('object');
+        expect(typeof result.snapshot?.windowControls).toBe('object');
         expect(typeof result.snapshot?.meeting).toBe('boolean');
         expect(typeof result.snapshot?.sharing).toBe('boolean');
         helper.stop();
+      },
+      TIMEOUT,
+    );
+
+    // Every visible Zoom window's visible controls and their text, on a
+    // failed action's snapshot (MMM-V2-3NC, MMM-V2-3PT). Without Zoom open,
+    // no window has controls to report.
+    it(
+      "attaches every visible Zoom window's controls to a failed action's snapshot",
+      async () => {
+        const [, reply] = await rawSession(cacheDir, [
+          '{"id":1,"type":"set-mic","on":true,"onTitle":"Mute","offTitle":"Unmute"}',
+        ]);
+        const { error, ok, snapshot } = reply as {
+          error?: string;
+          ok?: boolean;
+          snapshot?: { windowControls?: Record<string, string[]> };
+        };
+
+        expect(error).toBe('meeting-not-found');
+        expect(ok).toBe(false);
+        expect(typeof snapshot?.windowControls).toBe('object');
       },
       TIMEOUT,
     );
@@ -769,9 +858,47 @@ describe.runIf(process.platform === 'win32')(
       TIMEOUT,
     );
 
+    it(
+      "masks meeting IDs, passcodes and phone numbers in controls' text",
+      async () => {
+        const interop = await findInterop();
+        const probeDir = mkdtempSync(join(tmpdir(), 'm3-zoom-helper-mask-'));
+        try {
+          const probe = join(probeDir, 'probe.ps1');
+          const output = join(probeDir, 'masked.json');
+          writeFileSync(probe, MASK_PROBE, 'utf8');
+          const { code, stderr } = await runPowerShell([
+            '-File',
+            probe,
+            '-Interop',
+            interop ?? '',
+            '-Source',
+            SOURCE,
+            '-Out',
+            output,
+          ]);
+          if (code !== 0) {
+            throw new Error(`The probe exited with ${code}: ${stderr}`);
+          }
+
+          expect(JSON.parse(readFileSync(output, 'utf8'))).toEqual([
+            'Meeting ID: [number]',
+            'Passcode: [number]',
+            'Call +[number]',
+            'Participants, open panel, 3 participants',
+            'Couper le son, Alt+A',
+          ]);
+        } finally {
+          await removeWhenReleased(probeDir);
+        }
+      },
+      TIMEOUT,
+    );
+
     describe("Zoom's toolbar names", () => {
       let replies: ParticipantsReply[][] = [];
       let shareButtons: number[] = [];
+      let joinAudioShown: boolean[] = [];
 
       // Compiles the helper's C# once for every scenario.
       beforeAll(async () => {
@@ -788,10 +915,22 @@ describe.runIf(process.platform === 'win32')(
           const output = join(probeDir, 'replies.json');
           const shareInput = join(probeDir, 'share-toolbars.json');
           const shareOutput = join(probeDir, 'share-buttons.json');
+          const joinInput = join(probeDir, 'join-audio-toolbars.json');
+          const joinOutput = join(probeDir, 'join-audio-shown.json');
           writeFileSync(probe, NAMES_PROBE, 'utf8');
           writeFileSync(
             shareInput,
             JSON.stringify(SHARE_SCENARIOS.map(({ toolbar }) => toolbar)),
+            'utf8',
+          );
+          writeFileSync(
+            joinInput,
+            JSON.stringify(
+              SHARE_JOIN_AUDIO_SCENARIOS.map(({ joinAudio, toolbar }) => ({
+                joinAudio,
+                toolbar,
+              })),
+            ),
             'utf8',
           );
           writeFileSync(
@@ -820,6 +959,10 @@ describe.runIf(process.platform === 'win32')(
             shareInput,
             '-ShareOut',
             shareOutput,
+            '-JoinIn',
+            joinInput,
+            '-JoinOut',
+            joinOutput,
           ]);
           if (code !== 0) {
             throw new Error(`The probe exited with ${code}: ${stderr}`);
@@ -830,6 +973,9 @@ describe.runIf(process.platform === 'win32')(
           shareButtons = JSON.parse(
             readFileSync(shareOutput, 'utf8'),
           ) as number[];
+          joinAudioShown = JSON.parse(
+            readFileSync(joinOutput, 'utf8'),
+          ) as boolean[];
         } finally {
           await removeWhenReleased(probeDir);
         }
@@ -851,6 +997,17 @@ describe.runIf(process.platform === 'win32')(
           SHARE_SCENARIOS.map((scenario, index) => ({ ...scenario, index })),
         )('$name', ({ expected, index }) => {
           expect(shareButtons[index]).toBe(expected);
+        });
+      });
+
+      describe('the host microphone on the share toolbar', () => {
+        it.each(
+          SHARE_JOIN_AUDIO_SCENARIOS.map((scenario, index) => ({
+            ...scenario,
+            index,
+          })),
+        )('$name', ({ expected, index }) => {
+          expect(joinAudioShown[index]).toBe(expected);
         });
       });
     });
