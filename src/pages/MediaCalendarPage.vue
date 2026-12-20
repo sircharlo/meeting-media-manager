@@ -283,6 +283,7 @@ import {
   getDisplayedMediaSections,
   getOrCreateMediaSection,
 } from 'src/helpers/media-sections';
+import { handleSplitZoomSharing } from 'src/helpers/media-sharing-transition';
 import { trackMediaListChange } from 'src/helpers/media-undo';
 import { toggleMediaWindowVisibility } from 'src/helpers/mediaPlayback';
 import { triggerMediaWindowAutoHide } from 'src/helpers/mediaWindowAutoHide';
@@ -333,6 +334,7 @@ import {
   isVideo,
   readPositionReport,
 } from 'src/utils/media';
+import { isMediaShownInObs } from 'src/utils/media-sharing';
 import { sendObsSceneEvent } from 'src/utils/obs';
 import {
   findDb,
@@ -2883,10 +2885,15 @@ const handleCustomMediaEvents = (
 const getTargetObsScene = (
   newMediaPlaying: MediaPlayingPausedState,
   newMediaPaused: MediaPlayingPausedState,
+  newMediaPlayingUrl: MediaPlayingPausedState,
 ) => {
   if (newMediaPaused) return 'camera';
-  if (newMediaPlaying) return 'media';
-  return 'camera';
+  if (!newMediaPlaying) return 'camera';
+  // With images via OBS Studio and other media via Zoom, OBS Studio keeps
+  // its camera scene for the media Zoom shares itself.
+  const url =
+    typeof newMediaPlayingUrl === 'string' ? newMediaPlayingUrl : undefined;
+  return isMediaShownInObs(currentSettings.value, url) ? 'media' : 'camera';
 };
 
 const shouldPostponeObsImageScene = (
@@ -2957,7 +2964,11 @@ const handleObsMediaSceneChange = (
     return;
   }
 
-  const targetScene = getTargetObsScene(newMediaPlaying, newMediaPaused);
+  const targetScene = getTargetObsScene(
+    newMediaPlaying,
+    newMediaPaused,
+    newMediaPlayingUrl,
+  );
   const wasPlayingBefore = !!oldMediaPlayingUrl;
 
   log('🔄 [MediaCalendarPage] OBS scene decision:', 'mediaCalendar', 'log', {
@@ -3360,6 +3371,13 @@ watch(
       newMediaPaused,
       newMediaPlayingUrl,
       oldMediaPlayingUrl,
+    );
+
+    handleSplitZoomSharing(
+      currentSettings.value,
+      oldMediaPlayingUrl,
+      newMediaPlayingUrl,
+      mediaPlaying.value.uniqueId,
     );
   },
 );

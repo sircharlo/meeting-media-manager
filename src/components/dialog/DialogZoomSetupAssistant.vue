@@ -698,6 +698,7 @@ import {
   type ZoomSelfTestStep,
 } from 'src/helpers/zoom-self-test';
 import { dismissFailedZoomCheckNotice } from 'src/helpers/zoom-startup-check';
+import { isMediaSplitOptionOn } from 'src/utils/media-sharing';
 import { isSettingInEffect } from 'src/utils/settings';
 import { parseZoomMeetingId } from 'src/utils/zoom';
 import { useAppSettingsStore } from 'stores/app-settings';
@@ -1186,11 +1187,16 @@ const tryShareEntry = async () => {
 
 // --- Automations -------------------------------------------------------------
 
-/** Whether OBS Studio has a media scene, so it shows the media in Zoom itself. */
+/**
+ * Whether OBS Studio has a media scene that shows the media in Zoom itself.
+ * Not when images go via OBS Studio and other media via Zoom: both then work
+ * together.
+ */
 const obsShowsMedia = computed(
   () =>
     !!currentSettings.value &&
-    isSettingInEffect(currentSettings.value, 'obsMediaScene'),
+    isSettingInEffect(currentSettings.value, 'obsMediaScene') &&
+    !isMediaSplitOptionOn(currentSettings.value),
 );
 
 const automations = computed(() => [
@@ -1208,7 +1214,8 @@ const automations = computed(() => [
   },
   {
     // OBS Studio already shows the media in Zoom (see obsMediaScene's
-    // disableWhen)
+    // disableWhen), unless the option splits images and other media between
+    // the two integrations (see obsShowsMedia).
     disabled: shareStatus.value !== 'passed' || obsShowsMedia.value,
     setting: 'zoomMeetingManagerAutomateMediaSharing' as const,
   },

@@ -298,6 +298,54 @@ describe('Settings Utilities', () => {
       ).toEqual(['obsMediaScene']);
     });
 
+    it('lets the OBS Studio media scene and Zoom media sharing work together with the media split option on', () => {
+      const split = { ...obsWithMediaScene, obsSplitMediaWithZoom: true };
+      expect(getBlockingSettings(split, 'zoomEnable')).toEqual([]);
+      expect(
+        getBlockingSettings(split, 'zoomMeetingManagerAutomateMediaSharing'),
+      ).toEqual([]);
+
+      // With no media scene chosen yet, the option lifts the blockers on it.
+      const zoomSharing = {
+        obsEnable: true,
+        obsPassword: 'secret',
+        obsPort: '4455',
+        obsSplitMediaWithZoom: true,
+        zoomEnable: true,
+        zoomMeetingManagerAutomateMediaSharing: true,
+        zoomMeetingManagerEnable: true,
+      };
+      expect(getBlockingSettings(zoomSharing, 'obsMediaScene')).toEqual([]);
+      // With the option off (the default), the conflict stays.
+      expect(
+        getBlockingSettings(
+          { ...zoomSharing, obsSplitMediaWithZoom: false },
+          'obsMediaScene',
+        ),
+      ).toEqual(['zoomEnable', 'zoomMeetingManagerAutomateMediaSharing']);
+      expect(
+        getBlockingSettings(
+          { ...obsWithMediaScene, obsSplitMediaWithZoom: false },
+          'zoomEnable',
+        ),
+      ).toEqual(['obsMediaScene']);
+      // The option only counts while OBS Studio is set up.
+      expect(
+        getBlockingSettings(
+          { ...zoomSharing, obsEnable: false },
+          'obsMediaScene',
+        ),
+      ).toEqual(['zoomEnable', 'zoomMeetingManagerAutomateMediaSharing']);
+
+      // The other Zoom integration still excludes the Meeting Manager.
+      expect(
+        getBlockingSettings(
+          { ...split, zoomEnable: true },
+          'zoomMeetingManagerEnable',
+        ),
+      ).toEqual(['zoomEnable']);
+    });
+
     it('lets OBS Studio without a media scene work alongside Zoom sharing', () => {
       const obsWithoutMediaScene = {
         ...obsWithMediaScene,

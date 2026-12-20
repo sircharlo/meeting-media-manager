@@ -160,13 +160,17 @@ beforeEach(() => {
   zoomState.runLabel = null;
   Object.assign(mediaPlaying, AT_REST);
   Object.assign(currentSettings, {
+    zoomAutoFocusMediaWindow: false,
+    zoomEnable: false,
     zoomMeetingManagerAutoLaunchMeeting: false,
+    zoomMeetingManagerAutomateMediaSharing: false,
     zoomMeetingManagerAutomateMeetingAudioSettings: false,
     zoomMeetingManagerAutomatePostMeetingAudioSettings: false,
     zoomMeetingManagerMuteHostMicDuringMedia: false,
     zoomMeetingManagerPostMeetingAskToUnmute: true,
     zoomMicOffTitle: 'Unmute',
     zoomMicOnTitle: 'Mute',
+    zoomScreenShareShortcut: null,
     zoomVideoOffTitle: 'Start Video',
     zoomVideoOnTitle: 'Stop Video',
   });
@@ -552,6 +556,33 @@ describe('automated media sharing', () => {
 
     expect(commandTypes()).toContain('stop-share');
     expect(zoomSharing).toBe(false);
+  });
+
+  it('starts sharing again after a stop that is still under way', async () => {
+    const { automateZoomMediaSharing } = await import('../zoom');
+    await automateZoomMediaSharing(true);
+
+    const respond = zoomCommandMock.getMockImplementation();
+    if (!respond) throw new Error('Missing Zoom command mock');
+    let releaseStop!: () => void;
+    const stopGate = new Promise<void>((resolve) => {
+      releaseStop = resolve;
+    });
+    zoomCommandMock.mockImplementation(async (command) => {
+      if (command.type === 'stop-share') await stopGate;
+      return respond(command);
+    });
+
+    const stopping = automateZoomMediaSharing(false);
+    await vi.waitFor(() => expect(commandTypes()).toContain('stop-share'));
+    const restarting = automateZoomMediaSharing(true);
+    releaseStop();
+    await Promise.all([stopping, restarting]);
+
+    expect(zoomSharing).toBe(true);
+    expect(
+      commandTypes().filter((type) => type === 'start-share'),
+    ).toHaveLength(2);
   });
 
   it('leaves a share the user started alone, then and after the media', async () => {
@@ -2182,6 +2213,85 @@ describe('stopping Zoom sharing after media', () => {
     stopZoomSharingAfterMedia();
     await Promise.resolve();
     expect(commandTypes()).not.toContain('stop-share');
+  });
+
+  it('sends the stop shortcut only for a share M³ started', async () => {
+    vi.useFakeTimers();
+    try {
+      Object.assign(currentSettings, {
+        zoomEnable: true,
+        zoomMeetingManagerAutomateMediaSharing: false,
+        zoomScreenShareShortcut: 'Ctrl+Alt+S',
+      });
+      const { sendKeyboardShortcut } =
+        await import('src/helpers/keyboard-shortcuts');
+      const sendShortcut = vi.mocked(sendKeyboardShortcut);
+      const { stopZoomSharingAfterMedia, triggerZoomScreenShare } =
+        await import('../zoom');
+
+      // Nothing was shared by M³ (an image, say): the toggle stays untouched.
+      stopZoomSharingAfterMedia();
+      expect(sendShortcut).not.toHaveBeenCalled();
+
+      // A start still on its way is called off, not toggled off.
+      triggerZoomScreenShare(true);
+      vi.advanceTimersByTime(200);
+      stopZoomSharingAfterMedia();
+      vi.advanceTimersByTime(500);
+      expect(sendShortcut).not.toHaveBeenCalled();
+
+      // A share M³ started is stopped, once.
+      triggerZoomScreenShare(true);
+      vi.advanceTimersByTime(500);
+      expect(sendShortcut).toHaveBeenCalledTimes(1);
+      stopZoomSharingAfterMedia();
+      expect(sendShortcut).toHaveBeenCalledTimes(2);
+      stopZoomSharingAfterMedia();
+      expect(sendShortcut).toHaveBeenCalledTimes(2);
+      expect(sendShortcut).toHaveBeenLastCalledWith('Ctrl+Alt+S', 'Zoom');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+describe('starting Zoom sharing for media', () => {
+  it('uses the keyboard shortcut when the Meeting Manager does not automate media sharing', async () => {
+    vi.useFakeTimers();
+    try {
+      Object.assign(currentSettings, {
+        zoomEnable: true,
+        zoomMeetingManagerAutomateMediaSharing: false,
+        zoomScreenShareShortcut: 'Ctrl+Alt+S',
+      });
+      const { sendKeyboardShortcut } =
+        await import('src/helpers/keyboard-shortcuts');
+      const sendShortcut = vi.mocked(sendKeyboardShortcut);
+      const { startZoomSharingForMedia } = await import('../zoom');
+
+      expect(await startZoomSharingForMedia()).toBe(true);
+      expect(sendShortcut).not.toHaveBeenCalled();
+      vi.advanceTimersByTime(500);
+      expect(sendShortcut).toHaveBeenCalledWith('Ctrl+Alt+S', 'Zoom');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('shares through the Meeting Manager when its media sharing is automated', async () => {
+    Object.assign(currentSettings, {
+      zoomEnable: true,
+      zoomMeetingManagerAutomateMediaSharing: true,
+      zoomScreenShareShortcut: 'Ctrl+Alt+S',
+    });
+    const { sendKeyboardShortcut } =
+      await import('src/helpers/keyboard-shortcuts');
+    const sendShortcut = vi.mocked(sendKeyboardShortcut);
+    const { startZoomSharingForMedia } = await import('../zoom');
+
+    expect(await startZoomSharingForMedia()).toBe(true);
+    expect(commandTypes()).toEqual(['meeting', 'start-share']);
+    expect(sendShortcut).not.toHaveBeenCalled();
   });
 });
 

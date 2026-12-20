@@ -843,6 +843,29 @@ describe('DialogZoomSetupAssistant', () => {
     expect(text()).not.toContain("Zoom can't share the media window");
   });
 
+  it('keeps the OBS Studio scenes and enables media sharing when images go via OBS Studio and videos via Zoom', async () => {
+    await mountAssistant({
+      obsCameraScene: 'Camera',
+      obsEnable: true,
+      obsImageScene: 'Images',
+      obsMediaScene: 'Media',
+      obsPassword: 'secret',
+      obsPort: '4455',
+      obsSplitMediaWithZoom: true,
+    });
+    await reachVideoStep();
+    await learnButtons();
+    await click('Check sharing');
+    await click('Continue');
+
+    expect(settings().zoomMeetingManagerAutomateMediaSharing).toBe(true);
+    expect(settings().obsMediaScene).toBe('Media');
+    expect(settings().obsImageScene).toBe('Images');
+    expect(text()).not.toContain(
+      "Zoom can't share the media window while OBS Studio has a media scene set",
+    );
+  });
+
   it('preselects media sharing when OBS Studio has no media scene', async () => {
     await mountAssistant({
       obsCameraScene: 'Camera',

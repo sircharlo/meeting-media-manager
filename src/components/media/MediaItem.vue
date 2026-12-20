@@ -1529,6 +1529,7 @@ import {
   isImage,
   isVideo,
 } from 'src/utils/media';
+import { isMediaSplitBetweenObsAndZoom } from 'src/utils/media-sharing';
 import { sendObsSceneEvent } from 'src/utils/obs';
 import { formatTime } from 'src/utils/time';
 import { useCurrentStateStore } from 'stores/current-state';
@@ -2484,7 +2485,12 @@ const setMediaPlaying = async (
   signLanguage = false,
   marker?: VideoMarker,
 ) => {
+  // With images via OBS Studio and other media via Zoom, the media calendar
+  // page starts and stops Zoom's share as the playing media changes (see
+  // handleSplitZoomSharing): here, Zoom is left alone.
+  const splittingMedia = isMediaSplitBetweenObsAndZoom(currentSettings.value);
   const shouldStartZoomManagerSharing =
+    !splittingMedia &&
     !mediaPlaying.value.url &&
     currentSettings.value?.zoomMeetingManagerEnable &&
     currentSettings.value?.zoomMeetingManagerAutomateMediaSharing;
@@ -2492,7 +2498,7 @@ const setMediaPlaying = async (
   if (!mediaPlaying.value.url) {
     // Start one-shot workflows when media starts playing and no media was playing before
     triggerMediaWindowAutoHide(true);
-    if (!shouldStartZoomManagerSharing) {
+    if (!splittingMedia && !shouldStartZoomManagerSharing) {
       triggerZoomScreenShare(true);
     }
   }
@@ -2554,7 +2560,9 @@ const playSlideshowVideo = async () => {
 
   if (!mediaPlaying.value.url) {
     triggerMediaWindowAutoHide(true);
-    triggerZoomScreenShare(true);
+    if (!isMediaSplitBetweenObsAndZoom(currentSettings.value)) {
+      triggerZoomScreenShare(true);
+    }
   }
 
   await updateLocalFile();
