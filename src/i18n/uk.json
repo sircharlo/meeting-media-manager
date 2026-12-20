@@ -804,6 +804,8 @@
   "obsQuickToggle-explain": "Якщо ввімкнено, наведення курсора на кнопку @:obsStudio відкриває перемикач сцен. Це зручно для швидкого перемикання сцен в @:{'obsStudio'}, особливо якщо налаштовано багато сцен.",
   "obsRememberPreviouslyUsedScene": "Повертатися до попередньої сцени після відтворення медіа",
   "obsRememberPreviouslyUsedScene-explain": "Якщо ввімкнено, M³ запам'ятовуватиме сцену, яка була активна до початку відтворення медіа, і повертатиметься до неї після завершення відтворення. Інакше M³ перемикатиметься на сцену камери за замовчуванням.",
+  "obsSplitMediaWithZoom": "Share images via @:obsStudio and videos via Zoom",
+  "obsSplitMediaWithZoom-explain": "When enabled, and @:obsStudio has a media scene and Zoom is set up to share media, @:obsStudio shows images in Zoom (in its image scene, or its media scene if no image scene is set). Videos and other media are then shared directly in Zoom, and @:obsStudio stays on its camera scene. When disabled, all media goes through one integration, as before.",
   "obsStudio": "OBS Studio",
   "obsSwitchSceneAfterMedia": "Затримка зміни сцен під час відтворення медіа",
   "obsSwitchSceneAfterMedia-explain": "Якщо ввімкнено, @:obsStudio відкладатиме зміну сцени, доки не завершиться відтворення поточних медіа. Примітка: якщо ввімкнути цю опцію, сцени медіа й зображень також буде прибрано з перемикача сцен.",
