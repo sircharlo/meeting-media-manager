@@ -804,6 +804,8 @@
   "obsQuickToggle-explain": "Ia vaihia, ia titihia te patene @:{'obsStudio'}, e iriti mai ïa i te tauiraa matini. E mea faufaa teie no te taui vitiviti i te mau matini i ni'a i @:{'obsStudio'}, oia hoi mai te peu e e rave rahi mau matini i fa'ahuru-maitihia.",
   "obsRememberPreviouslyUsedScene": "’A ha’amaura i te hōho’a ’āua i fa’ahorohia nā mua a’e i muri a’e i te ha’anara’a media",
   "obsRememberPreviouslyUsedScene-explain": "’Ia fa’atā’ihia, e ha’amaura o M³ i te hōho’a ’āua i tūrahihia nā mua a’e i te ha’anara’a media, a fa’aho’i atu ai i reira ’ia fa’aea te ha’anara’a media. ’Aita ana’e, e fāriu o M³ i ni’a i te hōho’a ’āua vīte’o tāmau.",
+  "obsSplitMediaWithZoom": "Share images via @:obsStudio and videos via Zoom",
+  "obsSplitMediaWithZoom-explain": "When enabled, and @:obsStudio has a media scene and Zoom is set up to share media, @:obsStudio shows images in Zoom (in its image scene, or its media scene if no image scene is set). Videos and other media are then shared directly in Zoom, and @:obsStudio stays on its camera scene. When disabled, all media goes through one integration, as before.",
   "obsStudio": "OBS Studio",
   "obsSwitchSceneAfterMedia": "’A fa’atōrea i te tauira’a hōho’a ’āua ’ia ha’ana ana’e te media",
   "obsSwitchSceneAfterMedia-explain": "’Ia fa’atā’ihia, e fa’atōrea o @:obsStudio i te mau tauira’a hōho’a ’āua ’ia oti roa te media e ha’ana hia ra. Tāpao : ’ia fa’atā’ihia teie mā’itira’a, e ’ūfau-ato’ahia te mau hōho’a media ’e te mau hōho’a FX i ni’a i te fa’ananeva hōho’a.",
