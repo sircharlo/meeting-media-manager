@@ -437,6 +437,27 @@ const SHARE_JOIN_AUDIO_SCENARIOS: {
   },
 ];
 
+// --- Masking numbers in control texts -------------------------------------
+// A control's text can show the meeting's ID, its passcode or a dial-in
+// number: what M³ leaves out of its reports.
+const MASK_PROBE = String.raw`
+param([string]$Interop, [string]$Source, [string]$Out)
+$ErrorActionPreference = 'Stop'
+[Reflection.Assembly]::LoadFrom($Interop) | Out-Null
+Add-Type -Path $Source -ReferencedAssemblies $Interop, 'System.Web.Extensions', 'WindowsBase'
+$json = New-Object System.Web.Script.Serialization.JavaScriptSerializer
+$inputs = @(
+  'Meeting ID: 123 4567 8901',
+  'Passcode: 123456',
+  'Call +1 (555) 123-4567',
+  'Participants, open panel, 3 participants',
+  'Couper le son, Alt+A'
+)
+$outputs = New-Object System.Collections.ArrayList
+foreach ($text in $inputs) { [void]$outputs.Add([M3.ZoomHelper.Helper]::MaskNumbers($text)) }
+[IO.File]::WriteAllText($Out, $json.Serialize($outputs), (New-Object Text.UTF8Encoding $false))
+`;
+
 // --- Zoom's version --------------------------------------------------------
 const SUSPENDED_FAKE_ZOOMS = 5;
 
@@ -663,9 +684,32 @@ describe.runIf(process.platform === 'win32')(
         expect(result.snapshot?.error).toBeUndefined();
         expect(Array.isArray(result.snapshot?.windows)).toBe(true);
         expect(typeof result.snapshot?.dialogs).toBe('object');
+        expect(typeof result.snapshot?.windowControls).toBe('object');
         expect(typeof result.snapshot?.meeting).toBe('boolean');
         expect(typeof result.snapshot?.sharing).toBe('boolean');
         helper.stop();
+      },
+      TIMEOUT,
+    );
+
+    // Every visible Zoom window's visible controls and their text, on a
+    // failed action's snapshot (MMM-V2-3NC, MMM-V2-3PT). Without Zoom open,
+    // no window has controls to report.
+    it(
+      "attaches every visible Zoom window's controls to a failed action's snapshot",
+      async () => {
+        const [, reply] = await rawSession(cacheDir, [
+          '{"id":1,"type":"set-mic","on":true,"onTitle":"Mute","offTitle":"Unmute"}',
+        ]);
+        const { error, ok, snapshot } = reply as {
+          error?: string;
+          ok?: boolean;
+          snapshot?: { windowControls?: Record<string, string[]> };
+        };
+
+        expect(error).toBe('meeting-not-found');
+        expect(ok).toBe(false);
+        expect(typeof snapshot?.windowControls).toBe('object');
       },
       TIMEOUT,
     );
@@ -808,6 +852,43 @@ describe.runIf(process.platform === 'win32')(
 
           expect(result.unreadable).toBe(SUSPENDED_FAKE_ZOOMS);
           expect(result.version).toMatch(/^\d+\.\d+/);
+        } finally {
+          await removeWhenReleased(probeDir);
+        }
+      },
+      TIMEOUT,
+    );
+
+    it(
+      "masks meeting IDs, passcodes and phone numbers in controls' text",
+      async () => {
+        const interop = await findInterop();
+        const probeDir = mkdtempSync(join(tmpdir(), 'm3-zoom-helper-mask-'));
+        try {
+          const probe = join(probeDir, 'probe.ps1');
+          const output = join(probeDir, 'masked.json');
+          writeFileSync(probe, MASK_PROBE, 'utf8');
+          const { code, stderr } = await runPowerShell([
+            '-File',
+            probe,
+            '-Interop',
+            interop ?? '',
+            '-Source',
+            SOURCE,
+            '-Out',
+            output,
+          ]);
+          if (code !== 0) {
+            throw new Error(`The probe exited with ${code}: ${stderr}`);
+          }
+
+          expect(JSON.parse(readFileSync(output, 'utf8'))).toEqual([
+            'Meeting ID: [number]',
+            'Passcode: [number]',
+            'Call +[number]',
+            'Participants, open panel, 3 participants',
+            'Couper le son, Alt+A',
+          ]);
         } finally {
           await removeWhenReleased(probeDir);
         }

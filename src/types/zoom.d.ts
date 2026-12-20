@@ -162,6 +162,15 @@ export interface ZoomFailureSnapshot {
   toolbar?: string[];
   toolbarMenus?: string[];
   toolbarVisible?: boolean;
+  /**
+   * Every visible Zoom window, its own included (the meeting, its toolbar
+   * and panels, sharing, the home window and dialogs in the way), keyed by
+   * class, size and state, with its visible controls and their text as
+   * "type: name". Nothing inside a list: Zoom lists people, chat messages
+   * and the windows offered for sharing there, which are left out. Long
+   * numbers such as a meeting ID, a passcode or a phone number are masked.
+   */
+  windowControls?: Record<string, string[]>;
   /** Classes of Zoom's visible windows. */
   windows?: string[];
   /**

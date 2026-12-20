@@ -30,6 +30,10 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - 🐞 **Zoom Meeting Manager**: When the host isn't joined to computer audio, M³ no longer says or reports that it couldn't switch the host microphone for media: Zoom's share toolbar shows its **Join audio** button instead of the microphone's then.
 - 🐞 **Zoom Meeting Manager**: When Zoom ignores the press of its share toolbar's microphone button even after M³ clicks it in the toolbar's window, M³ now clicks it once more with the mouse before giving up.
 
+### 🔧 Chores
+
+- 🔧 **Error Reporting**: When a Zoom action fails, or the Zoom check finds that Zoom doesn't work as learned, the report now lists every visible Zoom window with its visible controls and their text, and the share picker's test now sends what Zoom showed when it fails. Text inside lists (participants, chat, the windows offered for sharing) is left out, and long numbers such as meeting IDs, passcodes and phone numbers are masked.
+
 ## v26.12.4
 
 ### 🐞 Bug Fixes

@@ -242,6 +242,16 @@ namespace M3.ZoomHelper
         public const int TextType = 50020;
         public const int SplitButtonType = 50031;
         public const int PaneType = 50033;
+        public const int ComboBoxType = 50003;
+        public const int DataItemType = 50029;
+        public const int DocumentType = 50030;
+        public const int GroupType = 50026;
+        public const int HyperlinkType = 50005;
+        public const int ImageType = 50006;
+        public const int RadioButtonType = 50013;
+        public const int SliderType = 50016;
+        public const int ToolBarType = 50021;
+        public const int TreeItemType = 50024;
         public const int InvokePattern = 10000;
         public const int LegacyIAccessiblePattern = 10018;
         public const int ScrollItemPattern = 10017;
@@ -4074,12 +4084,16 @@ namespace M3.ZoomHelper
             }
             var problem = SelectShareWindow(picker, windowTitle);
             CloseSharePicker(picker);
-            return new Dictionary<string, object>
+            var result = new Dictionary<string, object>
             {
                 { "opened", true },
                 { "windowListed", problem != "window-to-share-not-found" },
                 { "windowSelected", problem == null },
             };
+            // What Zoom showed, picker included, for a report of the failure
+            // (MMM-V2-3NC).
+            if (problem != null) result["snapshot"] = Snapshot();
+            return result;
         }
 
         // --- Window layout -------------------------------------------------------------
@@ -4583,15 +4597,16 @@ namespace M3.ZoomHelper
 
         /// <summary>What Zoom showed when an action failed (or when M3 asks,
         /// with the snapshot command), for M3's error reports: Zoom's
-        /// version, its visible windows' classes, the names of its toolbar
-        /// and participants panel buttons, those of its other
+        /// version, its visible windows' classes, every visible window's
+        /// visible controls and their text (see AllWindowControls), the names
+        /// of its toolbar and participants panel buttons, those of its other
         /// windows (dialogs in the way) and of the share toolbar, and the
         /// names M3 knows. Nothing personal: no window titles, no participant
-        /// rows, nothing in a list. Reads only, without moving the mouse or
-        /// focus. After a failed action, also the windows Zoom showed as it
-        /// started (see WindowsBefore), so that one that came up meanwhile
-        /// shows; and, first, how quickly Zoom answers (see
-        /// ZoomAnswerMs).</summary>
+        /// rows, nothing in a list, and long numbers are masked. Reads only,
+        /// without moving the mouse or focus. After a failed action, also the
+        /// windows Zoom showed as it started (see WindowsBefore), so that one
+        /// that came up meanwhile shows; and, first, how quickly Zoom answers
+        /// (see ZoomAnswerMs).</summary>
         public static Dictionary<string, object> Snapshot(List<object> windowsBefore = null)
         {
             var watch = System.Diagnostics.Stopwatch.StartNew();
@@ -4606,6 +4621,7 @@ namespace M3.ZoomHelper
                 var shareToolbars = TopWindows(ShareToolbarClass, false);
                 snapshot["shareToolbarWindow"] = shareToolbars.Count > 0 ? WindowState(shareToolbars[0]) : "none";
                 snapshot["dialogs"] = DialogControlNames();
+                snapshot["windowControls"] = AllWindowControls();
                 var sharing = IsSharing();
                 snapshot["sharing"] = sharing;
                 if (sharing) snapshot["shareToolbar"] = ShareToolbarControlNames();
@@ -4801,6 +4817,107 @@ namespace M3.ZoomHelper
         static string CappedName(string name)
         {
             return name.Length > SnapshotMaxNameLength ? name.Substring(0, SnapshotMaxNameLength) + "..." : name;
+        }
+
+        // Every visible Zoom window's controls and text, for the snapshot: it
+        // stays small and quick whatever Zoom has open.
+        const int SnapshotMaxAllWindows = 12;
+        const int SnapshotMaxControlsPerWindow = 60;
+        const int SnapshotMaxControlsTotal = 300;
+        const int SnapshotAllWindowsBudgetMs = 2500;
+
+        /// <summary>Every visible Zoom window, its own included (the meeting,
+        /// its toolbar and panels, sharing, the home window, dialogs in the
+        /// way, notices), keyed by class, size and state, with its visible
+        /// controls and their text (see WindowControlTexts): what can be seen
+        /// and pressed when an action fails, to understand breakage in any
+        /// Zoom version or language.</summary>
+        static Dictionary<string, object> AllWindowControls()
+        {
+            var windows = new Dictionary<string, object>();
+            var elapsed = System.Diagnostics.Stopwatch.StartNew();
+            var total = 0;
+            foreach (var entry in ZoomWindows())
+            {
+                if (windows.Count >= SnapshotMaxAllWindows || total >= SnapshotMaxControlsTotal || elapsed.ElapsedMilliseconds > SnapshotAllWindowsBudgetMs) break;
+                Native.Rect rect;
+                if (!Native.GetWindowRect(entry.Key, out rect)) continue;
+                var kind = IsZoomMainWindow(entry.Value) ? "" : ", dialog";
+                var key = entry.Value + " " + (rect.Right - rect.Left) + "x" + (rect.Bottom - rect.Top) + " " + WindowState(entry.Key) + kind;
+                var unique = key;
+                for (int n = 2; windows.ContainsKey(unique); n++) unique = key + " #" + n;
+                var budget = Math.Min(SnapshotMaxControlsPerWindow, SnapshotMaxControlsTotal - total);
+                var controls = WindowControlTexts(entry.Key, rect, budget, elapsed);
+                total += controls.Count;
+                windows[unique] = controls;
+            }
+            return windows;
+        }
+
+        /// <summary>The visible controls of a window and their text, as
+        /// "type: name", capped. Nothing inside a list: Zoom lists people,
+        /// chat messages and the windows offered for sharing there, which M3
+        /// leaves out of its reports. Only what's on screen: a control with
+        /// no place, or outside its window, is left out. Long numbers, such
+        /// as a meeting ID, a passcode or a phone number, are masked.</summary>
+        static List<object> WindowControlTexts(IntPtr handle, Native.Rect windowRect, int budget, System.Diagnostics.Stopwatch elapsed)
+        {
+            var controls = new List<object>();
+            try
+            {
+                var window = Uia.FromHandle(handle);
+                var lists = Uia.Descendants(window, Uia.ListType);
+                foreach (var element in Uia.Descendants(window, 0))
+                {
+                    if (controls.Count >= budget || elapsed.ElapsedMilliseconds > SnapshotAllWindowsBudgetMs) break;
+                    if (element.Name.Length == 0 || element.Area == 0) continue;
+                    var r = element.Rect;
+                    if (r.right <= windowRect.Left || r.left >= windowRect.Right || r.bottom <= windowRect.Top || r.top >= windowRect.Bottom) continue;
+                    if (lists.Exists(list => Contains(list.Rect, element))) continue;
+                    var text = ControlTypeName(element.ControlType) + ": " + CappedName(MaskNumbers(element.Name));
+                    if (!controls.Contains(text)) controls.Add(text);
+                }
+            }
+            catch (Exception) { } // the window went away
+            return controls;
+        }
+
+        static string ControlTypeName(int controlType)
+        {
+            switch (controlType)
+            {
+                case Uia.ButtonType: return "button";
+                case Uia.CheckBoxType: return "checkbox";
+                case Uia.ComboBoxType: return "combo";
+                case Uia.DataItemType: return "data";
+                case Uia.DocumentType: return "document";
+                case Uia.EditType: return "edit";
+                case Uia.GroupType: return "group";
+                case Uia.HyperlinkType: return "link";
+                case Uia.ImageType: return "image";
+                case Uia.ListItemType: return "item";
+                case Uia.ListType: return "list";
+                case Uia.MenuItemType: return "menu";
+                case Uia.PaneType: return "pane";
+                case Uia.RadioButtonType: return "radio";
+                case Uia.SliderType: return "slider";
+                case Uia.SplitButtonType: return "split";
+                case Uia.TabItemType: return "tab";
+                case Uia.TextType: return "text";
+                case Uia.ToolBarType: return "toolbar";
+                case Uia.TreeItemType: return "tree";
+                default: return "control";
+            }
+        }
+
+        // Six digits or more, with spaces, dashes, dots or brackets between them.
+        static readonly Regex LongNumber = new Regex(@"(?<!\d)\d(?:[\s\-().]*\d){5,}(?!\d)");
+
+        /// <summary>A long number in a control's text, masked: a meeting ID, a
+        /// passcode or a phone number must not reach M3's reports.</summary>
+        public static string MaskNumbers(string text)
+        {
+            return string.IsNullOrEmpty(text) ? text : LongNumber.Replace(text, "[number]");
         }
 
         static string cachedZoomVersion;
