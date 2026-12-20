@@ -804,6 +804,8 @@
   "obsQuickToggle-explain": "Quando esta opção está ativada, passar o rato sobre o botão do @:obsStudio abre o alternador de cenas. Pode ser útil para mudar rapidamente de cena no @:{'obsStudio'}, sobretudo se houver muitas cenas configuradas.",
   "obsRememberPreviouslyUsedScene": "Lembrar a cena utilizada anteriormente após a reprodução de multimédia",
   "obsRememberPreviouslyUsedScene-explain": "Quando ativado, o M³ lembrará a cena que estava ativa antes de começar a reprodução de multimédia e regressará a ela quando a reprodução terminar. Caso contrário, o M³ mudará para a cena da câmara predefinida.",
+  "obsSplitMediaWithZoom": "Share images via @:obsStudio and videos via Zoom",
+  "obsSplitMediaWithZoom-explain": "When enabled, and @:obsStudio has a media scene and Zoom is set up to share media, @:obsStudio shows images in Zoom (in its image scene, or its media scene if no image scene is set). Videos and other media are then shared directly in Zoom, and @:obsStudio stays on its camera scene. When disabled, all media goes through one integration, as before.",
   "obsStudio": "OBS Studio",
   "obsSwitchSceneAfterMedia": "Atrasar mudanças de cena ao reproduzir multimédia",
   "obsSwitchSceneAfterMedia-explain": "Quando ativado, o @:obsStudio adiará as mudanças de cena até que o conteúdo multimédia em reprodução tenha terminado. Nota: ativar esta opção também removerá as cenas de conteúdo multimédia e de imagens do alternador de cenas.",
