@@ -9,6 +9,7 @@ No te tā’āto’ara’a o te mau fa’ahopura’a i rotopū i te mau nūmera 
 ### ✨ Te mau rave’a ‘āpī
 
 - ✨ **Hi’ora’a mai te ātea**: Nā roto i te hō’ē fa’anahora’a ’āpī, **’A fa’a’ite noa i te mau rima i fa’ateiteihia ’ei tāpura**, e vai noa te mau ta’ata o Zoom tei fa’ateitei i tō rātou rima i roto i te tāpura nūmerahia i te taha o te fa’atere-hora, eiaha te rima re’are’a rahi ’e te reni i’oa, noa atu ’aita te Fa’anahora’a fa’atāpū ’e ’aita e hōho’a ’aore rā e video. Ua tāpohehia te reira mai te mātāmua mai; tei roto ’oia i te mau fa’anahora’a, i raro a’e i te Hi’ora’a mai te ātea.
+- ✨ **Local Language Variant**: Use the regional version of a video when the official website has one, such as Canadian French for a French congregation in Canada. M³ uses it when it's as long as the usual version, since it's then the same film with its own soundtrack. If the length differs, it's a different film: M³ keeps the usual version and marks the video in the media list. That button opens a side-by-side comparison of both versions, with pictures taken from both at the same moments, to choose the one to use. The new **Local language variant** setting, under the media language, picks the variant from the computer's time zone and regional settings, without looking up its location. It's on for new profiles. Existing profiles keep it off, and M³ suggests it when their region has a variant. The video browser also marks the videos available in the local variant.
 
 ## v26.12.3
 
