@@ -246,6 +246,35 @@ describe('filesystem error helpers', () => {
     ).toBe(true);
   });
 
+  // Real-world case (MMM-V2-3QD): chokidar's stat check on a Google Drive
+  // "My Drive" folder (G:) cancelled mid-sync (ECANCELED), while the drive
+  // swaps placeholders. Ignored on cloud-sync/network paths only.
+  it('ignores a cancelled stat on cloud-sync watch folders', () => {
+    for (const syscall of ['stat', 'lstat']) {
+      expect(
+        shouldIgnoreWatchFolderError(
+          String.raw`G:\My Drive\Meeting Media`,
+          { code: 'ECANCELED', syscall },
+          'win32',
+        ),
+      ).toBe(true);
+    }
+    expect(
+      shouldIgnoreWatchFolderError(
+        'C:/Users/test/cache',
+        { code: 'ECANCELED', syscall: 'stat' },
+        'win32',
+      ),
+    ).toBe(false);
+    expect(
+      shouldIgnoreWatchFolderError(
+        String.raw`G:\My Drive\Meeting Media`,
+        { code: 'ECANCELED', syscall: 'watch' },
+        'win32',
+      ),
+    ).toBe(false);
+  });
+
   it('ignores transient scandir errors on cloud-sync/network paths', () => {
     expect(
       shouldIgnoreWatchFolderError(

@@ -26,6 +26,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - 🐞 **Media Playback**: When a song or video stops because the computer's sound output keeps failing, say so, instead of ending it without a word.
 - 🐞 **Downloads**: When M³ can't write to a publication's folder, check it again on the next try, such as with **Refresh meeting media**, instead of refusing to download anything to it until M³ restarts. If the disk is full, say so.
 - 🐞 **Remote View**: Keep a long part name clear of the raised hands listed beside it in **Focus layout**, instead of letting it run over them and off the screen.
+- 🐞 **Shared Folder**: A cloud-synced folder such as Google Drive's **My Drive** no longer makes M³ report an error when the drive cancels a check of its folder mid-sync.
 
 ## v26.12.4
 
