@@ -804,6 +804,8 @@
   "obsQuickToggle-explain": "有効にすると，@:{'obsStudio'}ボタンにカーソルを合わせたときにシーン切り替えツールが開きます。@:{'obsStudio'}でシーンをすばやく切り替えるのに便利で，特に多くのシーンが設定されている場合に役立ちます。",
   "obsRememberPreviouslyUsedScene": "メディア再生後に前回使用したシーンを記憶する",
   "obsRememberPreviouslyUsedScene-explain": "有効にすると，M³はメディアの再生開始前にアクティブだったシーンを記憶し，メディア再生終了時にそのシーンに戻ります。それ以外の場合は，デフォルトのカメラシーンに切り替えます。",
+  "obsSplitMediaWithZoom": "Share images via @:obsStudio and videos via Zoom",
+  "obsSplitMediaWithZoom-explain": "When enabled, and @:obsStudio has a media scene and Zoom is set up to share media, @:obsStudio shows images in Zoom (in its image scene, or its media scene if no image scene is set). Videos and other media are then shared directly in Zoom, and @:obsStudio stays on its camera scene. When disabled, all media goes through one integration, as before.",
   "obsStudio": "OBS Studio",
   "obsSwitchSceneAfterMedia": "メディア再生中のシーン変更を遅らせる",
   "obsSwitchSceneAfterMedia-explain": "有効にすると，@:obsStudio は再生中のメディアが終了するまでシーンの変更を遅らせます。注：このオプションを有効にすると，メディアシーンと画像シーンがシーン切り替えから削除されます。",

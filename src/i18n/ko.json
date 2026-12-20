@@ -804,6 +804,8 @@
   "obsQuickToggle-explain": "활성화하면 @:obsStudio 버튼 위에 마우스를 올릴 때 장면 전환기가 열립니다. 특히 많은 장면을 설정해 둔 경우 @:{'obsStudio'}의 장면을 빠르게 전환하는 데 유용합니다.",
   "obsRememberPreviouslyUsedScene": "미디어 재생 후 이전 장면으로 돌아가기",
   "obsRememberPreviouslyUsedScene-explain": "활성화하면 M³가 미디어 재생 전에 사용하던 장면을 기억했다가 미디어 재생이 끝나면 해당 장면으로 돌아갑니다. 비활성화하면 기본 카메라 장면으로 전환합니다.",
+  "obsSplitMediaWithZoom": "Share images via @:obsStudio and videos via Zoom",
+  "obsSplitMediaWithZoom-explain": "When enabled, and @:obsStudio has a media scene and Zoom is set up to share media, @:obsStudio shows images in Zoom (in its image scene, or its media scene if no image scene is set). Videos and other media are then shared directly in Zoom, and @:obsStudio stays on its camera scene. When disabled, all media goes through one integration, as before.",
   "obsStudio": "OBS Studio",
   "obsSwitchSceneAfterMedia": "미디어 재생 중일 때 장면 전환 지연",
   "obsSwitchSceneAfterMedia-explain": "활성화하면 현재 재생 중인 미디어가 끝날 때까지 @:obsStudio 장면 전환을 대기합니다. 이 옵션을 활성화하면 장면 전환기에서 미디어 및 이미지 장면도 제거됩니다.",

@@ -804,6 +804,8 @@
   "obsQuickToggle-explain": "Kapag naka-enable, bubukas ang scene switcher kapag itinapat ang mouse sa button ng @:{'obsStudio'}. Makakatulong ito para mabilis na makapagpalit ng scene sa @:{'obsStudio'}, lalo na kung maraming naka-configure na scene.",
   "obsRememberPreviouslyUsedScene": "Tandaan ang dating ginamit na scene pagkatapos ng playback ng media",
   "obsRememberPreviouslyUsedScene-explain": "Kapag naka-enable, tatandaan ng M³ ang scene na aktibo bago mag-play ang media at babalik ito roon kapag natapos ang playback ng media. Kung hindi, lilipat ang M³ sa default na camera scene.",
+  "obsSplitMediaWithZoom": "Share images via @:obsStudio and videos via Zoom",
+  "obsSplitMediaWithZoom-explain": "When enabled, and @:obsStudio has a media scene and Zoom is set up to share media, @:obsStudio shows images in Zoom (in its image scene, or its media scene if no image scene is set). Videos and other media are then shared directly in Zoom, and @:obsStudio stays on its camera scene. When disabled, all media goes through one integration, as before.",
   "obsStudio": "OBS Studio",
   "obsSwitchSceneAfterMedia": "I-delay ang pagpapalit ng scene kapag nagpe-play ng media",
   "obsSwitchSceneAfterMedia-explain": "Kapag naka-enable, ipagpapaliban ng @:obsStudio ang pagpapalit ng scene hanggang matapos ang anumang media na kasalukuyang nagpe-play. Paalala: kapag in-enable ang opsiyon na ito, aalisin din ang mga media at image scene sa scene switcher.",

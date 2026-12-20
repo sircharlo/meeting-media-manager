@@ -804,6 +804,8 @@
   "obsQuickToggle-explain": "Ha engedélyezve van, az @:obsStudio gomb fölé víve az egeret megnyílik a jelenetváltó. Ez hasznos lehet a jelenetek gyors váltásához az @:{'obsStudio'}-ban, különösen, ha sok jelenet van beállítva.",
   "obsRememberPreviouslyUsedScene": "A média lejátszása után emlékezzen a korábban használt jelenetre",
   "obsRememberPreviouslyUsedScene-explain": "Ha engedélyezve van, az M³ megjegyzi a média lejátszásának megkezdése előtt aktív jelenetet, és a média lejátszásának befejezése után visszatér ahhoz. Ellenkező esetben az M³ az alapértelmezett kamera jelenetre vált.",
+  "obsSplitMediaWithZoom": "Share images via @:obsStudio and videos via Zoom",
+  "obsSplitMediaWithZoom-explain": "When enabled, and @:obsStudio has a media scene and Zoom is set up to share media, @:obsStudio shows images in Zoom (in its image scene, or its media scene if no image scene is set). Videos and other media are then shared directly in Zoom, and @:obsStudio stays on its camera scene. When disabled, all media goes through one integration, as before.",
   "obsStudio": "OBS Studio",
   "obsSwitchSceneAfterMedia": "A jelenetváltások késleltetése média lejátszásakor",
   "obsSwitchSceneAfterMedia-explain": "Ha engedélyezve van, az @:obsStudio elhalasztja a jelenetváltásokat, amíg a jelenleg lejátszott média be nem fejeződik. Megjegyzés: ennek a beállításnak az engedélyezése a média- és képjeleneteket is eltávolítja a jelenetváltóból.",

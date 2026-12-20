@@ -804,6 +804,8 @@
   "obsQuickToggle-explain": "启用后，将鼠标悬停在 @:obsStudio 按钮上时会打开场景切换器。特别是在 @:{'obsStudio'} 中配置了许多场景时，这有助于快速切换。",
   "obsRememberPreviouslyUsedScene": "媒体播放后恢复之前使用的场景",
   "obsRememberPreviouslyUsedScene-explain": "启用后，M³ 会记住媒体开始播放前所使用的场景，并在媒体播放结束后返回该场景。否则，M³ 会切换到默认摄像机场景。",
+  "obsSplitMediaWithZoom": "Share images via @:obsStudio and videos via Zoom",
+  "obsSplitMediaWithZoom-explain": "When enabled, and @:obsStudio has a media scene and Zoom is set up to share media, @:obsStudio shows images in Zoom (in its image scene, or its media scene if no image scene is set). Videos and other media are then shared directly in Zoom, and @:obsStudio stays on its camera scene. When disabled, all media goes through one integration, as before.",
   "obsStudio": "OBS 工作室",
   "obsSwitchSceneAfterMedia": "媒体播放结束后再切换场景",
   "obsSwitchSceneAfterMedia-explain": "启用后，@:obsStudio 会等当前媒体播放完毕后再切换场景。注意：启用此选项后，媒体场景和图片场景不会显示在场景切换器中。",
