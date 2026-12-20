@@ -5975,6 +5975,18 @@ const getPublicationMediaItems = (
   );
 };
 
+/**
+ * Whether the links hold files from more than one track. Picking the best
+ * resolution across several tracks would guess which media item is meant.
+ */
+const hasMultipleTracks = (
+  mediaLinks: MediaItemsMediatorFile[] | MediaLink[] | undefined,
+) => {
+  if (!mediaLinks?.length) return false;
+  const tracks = new Set(mediaLinks.map((mediaLink) => mediaLink.track));
+  return tracks.size > 1;
+};
+
 const shouldDownloadLowPriority = (
   isMemorialMeeting: boolean,
   meetingDate: string | undefined,
@@ -6077,6 +6089,21 @@ const downloadMissingMedia = async (
       publication,
       responseObject,
     );
+    const requestedTrack = publication.track;
+    const trackWasRequested =
+      typeof requestedTrack === 'number' && requestedTrack > 0;
+    if (!trackWasRequested && hasMultipleTracks(mediaItemLinks)) {
+      log(
+        'Publication has more than one track and no track was requested; not guessing a media file',
+        'mediaFetching',
+        'warn',
+        {
+          publication,
+          tracks: [...new Set(mediaItemLinks.map((link) => link.track))],
+        },
+      );
+      return { FilePath: '' };
+    }
     const bestItem = findBestResolution(
       mediaItemLinks,
       useCurrentStateStore().currentSettings?.maxRes,
@@ -6292,6 +6319,19 @@ export const downloadAdditionalRemoteVideo = async (
   try {
     const currentStateStore = useCurrentStateStore();
     const currentSettings = currentStateStore.currentSettings;
+
+    if (hasMultipleTracks(mediaItemLinks)) {
+      log(
+        'More than one track was given for one media item; not guessing a media file',
+        'mediaFetching',
+        'warn',
+        {
+          title,
+          tracks: [...new Set(mediaItemLinks.map((link) => link.track))],
+        },
+      );
+      return undefined;
+    }
 
     const bestItem = findBestResolution(
       mediaItemLinks,
