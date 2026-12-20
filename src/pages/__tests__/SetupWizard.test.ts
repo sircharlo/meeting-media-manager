@@ -188,6 +188,29 @@ describe('SetupWizard, OBS Studio', () => {
     expect(settings().zoomMeetingManagerEnable).toBe(true);
   });
 
+  it('keeps Zoom media sharing with a media scene when images go via OBS Studio and videos via Zoom', async () => {
+    await mountWizard();
+    Object.assign(settings(), {
+      obsEnable: true,
+      obsPassword: 'secret',
+      obsPort: '4455',
+      obsSplitMediaWithZoom: true,
+      zoomMeetingManagerAutomateMediaSharing: true,
+      zoomMeetingManagerEnable: true,
+    });
+    await goToStep(OBS_STEP);
+    await click('Yes'); // uses OBS Studio
+
+    expect(text()).not.toContain(
+      "If you choose a media scene for OBS Studio, OBS Studio will show the media in Zoom instead, and Zoom's media sharing will be turned off.",
+    );
+    await click('Yes'); // integrate M³ with it
+    settings().obsMediaScene = 'Media'; // as picked on the scenes step
+    await flushPromises();
+
+    expect(settings().zoomMeetingManagerAutomateMediaSharing).toBe(true);
+  });
+
   it("doesn't mention Zoom when it isn't sharing the media", async () => {
     await mountWizard();
     await goToStep(OBS_STEP);

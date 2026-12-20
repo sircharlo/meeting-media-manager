@@ -165,6 +165,15 @@ export interface SettingsItem {
   /** Shown only while these settings have these values, e.g. a 12-hour clock. */
   dependsOnValue?: Partial<SettingsValues>;
   disableWhen?: (keyof SettingsValues)[] | keyof SettingsValues;
+  /**
+   * The setting that lifts each of these `disableWhen` blockers while it is
+   * in effect, e.g. the option to share images via OBS Studio and videos via
+   * Zoom lets OBS Studio's media scene and Zoom's media sharing work
+   * together.
+   */
+  disableWhenUnless?: Partial<
+    Record<keyof SettingsValues, keyof SettingsValues>
+  >;
   group: SettingsGroupKey;
   hidden?: boolean;
   icon?: string;
@@ -350,6 +359,7 @@ export interface SettingsValues {
   obsPostponeImages: boolean;
   obsQuickToggle: boolean;
   obsRememberPreviouslyUsedScene: boolean;
+  obsSplitMediaWithZoom: boolean;
   obsSwitchSceneAfterMedia: boolean;
   pinyinSongFolder: null | string;
   recordingEnable: boolean;

@@ -716,8 +716,11 @@ export const settingsDefinitions: SettingsItems = {
   },
   zoomEnable: {
     // With a media scene, OBS Studio shows media in Zoom itself, so letting
-    // Zoom share the media window as well would show it twice.
+    // Zoom share the media window as well would show it twice - unless
+    // images go via OBS Studio and other media via Zoom (see
+    // obsSplitMediaWithZoom).
     disableWhen: ['obsMediaScene', 'zoomMeetingManagerEnable'],
+    disableWhenUnless: { obsMediaScene: 'obsSplitMediaWithZoom' },
     group: 'integrations',
     subgroup: 'zoomIntegration',
     type: 'toggle',
@@ -853,6 +856,7 @@ export const settingsDefinitions: SettingsItems = {
   zoomMeetingManagerAutomateMediaSharing: {
     depends: 'zoomMeetingManagerEnable',
     disableWhen: 'obsMediaScene',
+    disableWhenUnless: { obsMediaScene: 'obsSplitMediaWithZoom' },
     group: 'integrations',
     platforms: ['win32'],
     subgroup: 'zoomMeetingManager',
@@ -1019,8 +1023,13 @@ export const settingsDefinitions: SettingsItems = {
     // Only the media scene conflicts with Zoom's media sharing (both would
     // show the media in Zoom). The rest of the OBS Studio integration
     // (camera scene, recording) and of the Zoom Meeting Manager still work
-    // together.
+    // together. The media split option lets them work together too: images
+    // through OBS Studio, other media through Zoom.
     disableWhen: ['zoomEnable', 'zoomMeetingManagerAutomateMediaSharing'],
+    disableWhenUnless: {
+      zoomEnable: 'obsSplitMediaWithZoom',
+      zoomMeetingManagerAutomateMediaSharing: 'obsSplitMediaWithZoom',
+    },
     group: 'integrations',
     list: 'obsAllScenes',
     subgroup: 'obsStudio',
@@ -1032,6 +1041,12 @@ export const settingsDefinitions: SettingsItems = {
     list: 'obsAllScenes',
     subgroup: 'obsStudio',
     type: 'list',
+  },
+  obsSplitMediaWithZoom: {
+    depends: ['obsEnable', 'obsPort', 'obsPassword'],
+    group: 'integrations',
+    subgroup: 'obsStudio',
+    type: 'toggle',
   },
   obsPostponeImages: {
     depends: ['obsEnable', 'obsPort', 'obsPassword', 'obsMediaScene'],
@@ -1463,6 +1478,7 @@ export const defaultSettings: SettingsValues = {
   obsPostponeImages: false,
   obsQuickToggle: false,
   obsRememberPreviouslyUsedScene: true,
+  obsSplitMediaWithZoom: false,
   obsSwitchSceneAfterMedia: false,
   pinyinSongFolder: null,
   recordingEnable: false,

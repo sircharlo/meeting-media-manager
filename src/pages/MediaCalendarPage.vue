@@ -299,7 +299,10 @@ import { createTemporaryNotification } from 'src/helpers/notifications';
 import { getPageBanners } from 'src/helpers/page-banners';
 import { withPendingSectionImport } from 'src/helpers/pending-section-imports';
 import { updateLastUsedDate } from 'src/helpers/usage';
-import { stopZoomSharingAfterMedia } from 'src/helpers/zoom';
+import {
+  startZoomSharingForMedia,
+  stopZoomSharingAfterMedia,
+} from 'src/helpers/zoom';
 import { isExpectedNetworkPathAccessError } from 'src/shared/filesystem-errors';
 import { log, uuid } from 'src/shared/vanilla';
 import { convertImageIfNeeded, convertPdfToImages } from 'src/utils/converters';
@@ -333,6 +336,7 @@ import {
   isVideo,
   readPositionReport,
 } from 'src/utils/media';
+import { getZoomShareChange, isMediaShownInObs } from 'src/utils/media-sharing';
 import { sendObsSceneEvent } from 'src/utils/obs';
 import {
   findDb,
@@ -2455,6 +2459,7 @@ const atRest: MediaPlayingState = {
 function stopSlideshowPlayback() {
   if (!mediaPlaying.value.slideshowAudioUrl) return;
 
+  stopZoomSharingAfterMedia();
   mediaPlaying.value = atRest;
 }
 
@@ -2883,10 +2888,15 @@ const handleCustomMediaEvents = (
 const getTargetObsScene = (
   newMediaPlaying: MediaPlayingPausedState,
   newMediaPaused: MediaPlayingPausedState,
+  newMediaPlayingUrl: MediaPlayingPausedState,
 ) => {
   if (newMediaPaused) return 'camera';
-  if (newMediaPlaying) return 'media';
-  return 'camera';
+  if (!newMediaPlaying) return 'camera';
+  // With images via OBS Studio and other media via Zoom, OBS Studio keeps
+  // its camera scene for the media Zoom shares itself.
+  const url =
+    typeof newMediaPlayingUrl === 'string' ? newMediaPlayingUrl : undefined;
+  return isMediaShownInObs(currentSettings.value, url) ? 'media' : 'camera';
 };
 
 const shouldPostponeObsImageScene = (
@@ -2957,7 +2967,11 @@ const handleObsMediaSceneChange = (
     return;
   }
 
-  const targetScene = getTargetObsScene(newMediaPlaying, newMediaPaused);
+  const targetScene = getTargetObsScene(
+    newMediaPlaying,
+    newMediaPaused,
+    newMediaPlayingUrl,
+  );
   const wasPlayingBefore = !!oldMediaPlayingUrl;
 
   log('🔄 [MediaCalendarPage] OBS scene decision:', 'mediaCalendar', 'log', {
@@ -2979,6 +2993,37 @@ const handleObsMediaSceneChange = (
     'log',
   );
   sendObsSceneEvent('camera');
+};
+
+/**
+ * Starts or stops Zoom's media sharing as the playing media changes, when
+ * images go through OBS Studio and other media through Zoom: a video after
+ * an image starts it, an image after a video stops it. Media stopping is
+ * handled where media stops (see stopZoomSharingAfterMedia). Does nothing
+ * otherwise.
+ */
+const handleSplitZoomSharing = (
+  oldMediaPlayingUrl: MediaPlayingPausedState,
+  newMediaPlayingUrl: MediaPlayingPausedState,
+) => {
+  if (typeof newMediaPlayingUrl !== 'string' || !newMediaPlayingUrl) return;
+  const change = getZoomShareChange(
+    currentSettings.value,
+    typeof oldMediaPlayingUrl === 'string' ? oldMediaPlayingUrl : undefined,
+    newMediaPlayingUrl,
+  );
+  if (change === 'stop') {
+    stopZoomSharingAfterMedia();
+    return;
+  }
+  if (change !== 'start') return;
+  void startZoomSharingForMedia().then((started) => {
+    if (!started) {
+      log('Zoom media sharing did not start', 'zoom', 'warn', {
+        uniqueId: mediaPlaying.value.uniqueId,
+      });
+    }
+  });
 };
 
 // Watch for banner column changes and manage visibility for transitions
@@ -3361,6 +3406,8 @@ watch(
       newMediaPlayingUrl,
       oldMediaPlayingUrl,
     );
+
+    handleSplitZoomSharing(oldMediaPlayingUrl, newMediaPlayingUrl);
   },
 );
 

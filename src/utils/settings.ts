@@ -98,13 +98,18 @@ export const getBlockingSettings = (
   settings: null | Partial<SettingsValues> | undefined,
   settingId: keyof SettingsValues,
 ): (keyof SettingsValues)[] => {
-  const { disableWhen } = settingsDefinitions[settingId] ?? {};
+  const { disableWhen, disableWhenUnless } =
+    settingsDefinitions[settingId] ?? {};
   if (!settings || !disableWhen) return [];
   // A setting that is on (or set, like a scene) can always be turned off
   // (or cleared), even if both ended up on.
   if (settings[settingId]) return [];
   const blockers = Array.isArray(disableWhen) ? disableWhen : [disableWhen];
-  return blockers.filter((blocker) => isSettingInEffect(settings, blocker));
+  return blockers.filter((blocker) => {
+    if (!isSettingInEffect(settings, blocker)) return false;
+    const unless = disableWhenUnless?.[blocker];
+    return !unless || !isSettingInEffect(settings, unless);
+  });
 };
 
 /**

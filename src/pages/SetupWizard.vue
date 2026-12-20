@@ -836,6 +836,7 @@ import { pageProfile } from 'src/helpers/setup-wizard';
 import { matchSystemLocale } from 'src/helpers/system-locale';
 import { localeOptions } from 'src/i18n';
 import { addToDate, formatDate, getLocalDate } from 'src/utils/date';
+import { isMediaSplitOptionOn } from 'src/utils/media-sharing';
 import { importProfileSettingsFromFile } from 'src/utils/profile-settings';
 import { areZoomButtonsLearned } from 'src/utils/zoom';
 import { useCongregationSettingsStore } from 'stores/congregation-settings';
@@ -1098,12 +1099,16 @@ const setZoomChosen = (chosen: boolean) => {
   }
 };
 
-/** Whether Zoom is set to share the media window, which OBS Studio would replace. */
+/**
+ * Whether Zoom is set to share the media window, which OBS Studio would
+ * replace - not when images go via OBS Studio and other media via Zoom.
+ */
 const zoomSharesMedia = computed(
   () =>
-    !!currentSettings.value?.zoomEnable ||
-    (!!currentSettings.value?.zoomMeetingManagerEnable &&
-      !!currentSettings.value.zoomMeetingManagerAutomateMediaSharing),
+    !isMediaSplitOptionOn(currentSettings.value) &&
+    (!!currentSettings.value?.zoomEnable ||
+      (!!currentSettings.value?.zoomMeetingManagerEnable &&
+        !!currentSettings.value.zoomMeetingManagerAutomateMediaSharing)),
 );
 
 /** Whether the Zoom setup assistant has learned what it needs from Zoom. */
@@ -1252,7 +1257,9 @@ watch(
   (mediaScene) => {
     if (!mediaScene || !currentSettings.value) return;
     // With a media scene, OBS Studio shows the media in Zoom, so Zoom
-    // mustn't share it too (see obsMediaScene's disableWhen).
+    // mustn't share it too (see obsMediaScene's disableWhen) - unless images
+    // go via OBS Studio and other media via Zoom.
+    if (isMediaSplitOptionOn(currentSettings.value)) return;
     currentSettings.value.zoomEnable = false;
     currentSettings.value.zoomMeetingManagerAutomateMediaSharing = false;
   },
