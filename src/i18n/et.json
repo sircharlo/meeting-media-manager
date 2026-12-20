@@ -804,6 +804,8 @@
   "obsQuickToggle-explain": "Kui on lubatud, siis peatudes hiirega @:obsStudio nupul, avaneb stseeni vahetamise aken. See on kasulik kiireks stseeni vahetamiseks @:{'obsStudio'}-s, kui on erinevad stseenid seadistatud.",
   "obsRememberPreviouslyUsedScene": "Pea meeles varem kasutatud stseeni pärast meedia taasesitamist",
   "obsRememberPreviouslyUsedScene-explain": "Kui see funktsioon on sisse lülitatud, mäletab M³ enne meedia esitamise algust aktiivse olnud stseeni ja naaseb sinna pärast meedia esitamise lõppu. Muidu lülitub M³ vaikimisi kaamera stseenile.",
+  "obsSplitMediaWithZoom": "Share images via @:obsStudio and videos via Zoom",
+  "obsSplitMediaWithZoom-explain": "When enabled, and @:obsStudio has a media scene and Zoom is set up to share media, @:obsStudio shows images in Zoom (in its image scene, or its media scene if no image scene is set). Videos and other media are then shared directly in Zoom, and @:obsStudio stays on its camera scene. When disabled, all media goes through one integration, as before.",
   "obsStudio": "OBS Studio",
   "obsSwitchSceneAfterMedia": "Viivita stseenide vahetamisega meedia mängimise ajal",
   "obsSwitchSceneAfterMedia-explain": "Kui see on aktiveeritud, lükkab @:obsStudio stseeni muutmise edasi, kuni mõni hetkel mängitav meedia on lõppenud. Märkus: selle suvandi lubamine eemaldab ka meedia- ja pildistseenid stseenivahetajast.",
