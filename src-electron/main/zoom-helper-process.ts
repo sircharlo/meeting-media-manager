@@ -226,8 +226,15 @@ export class ZoomHelperProcess {
       };
 
       // Only ever read by finishStart, which runs once the helper answers.
+      // What PowerShell printed meanwhile goes with the timeout, so a report
+      // says why it never answered (MMM-V2-3NY).
       const startTimer = setTimeout(
-        () => finishStart({ error: 'helper-start-timeout', ok: false }),
+        () =>
+          finishStart({
+            ...(startOutput.length ? { detail: startOutput.join(' | ') } : {}),
+            error: 'helper-start-timeout',
+            ok: false,
+          }),
         startTimeoutMs,
       );
 

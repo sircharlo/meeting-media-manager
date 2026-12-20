@@ -1027,6 +1027,14 @@ namespace M3.ZoomHelper
             return Native.PostMessage(target, Native.WmLButtonUp, IntPtr.Zero, point);
         }
 
+        /// <summary>Whether the control is on screen, where a real click
+        /// would land on it.</summary>
+        static bool IsOnScreen(El element)
+        {
+            try { return element.Raw.CurrentIsOffscreen == 0 && element.Area > 0; }
+            catch (Exception) { return false; } // the element went away
+        }
+
         /// <summary>A turn of the mouse wheel sent to a window, over a screen
         /// point (wheel messages carry screen coordinates).</summary>
         static void PostWheel(IntPtr window, int x, int y, int delta)
@@ -1804,7 +1812,19 @@ namespace M3.ZoomHelper
             var unchanged = find();
             if (unchanged != null && FirstSegment(unchanged.Name) == current)
             {
-                if (!repressPosted || !TryPostClick(unchanged)) Press(unchanged);
+                if (!repressPosted || !TryPostClick(unchanged))
+                {
+                    Press(unchanged);
+                }
+                else if (!WaitUntil(reachedWanted, RepressAfterMs))
+                {
+                    // The click sent to the toolbar went unanswered too
+                    // (MMM-V2-3PT): a real click, as the last resort, while
+                    // the button still reads as before and is on screen, so
+                    // it can't undo a slow press or click elsewhere.
+                    unchanged = find();
+                    if (unchanged != null && FirstSegment(unchanged.Name) == current && IsOnScreen(unchanged)) Click(unchanged);
+                }
             }
             if (!WaitUntil(reachedWanted, WaitTimeoutMs - RepressAfterMs)) throw new ZoomActionError(what + "-not-changed");
             return Changed(true);
@@ -1825,7 +1845,16 @@ namespace M3.ZoomHelper
         public static Dictionary<string, object> SetMic(bool on, string onTitle, string offTitle)
         {
             if (FindMeetingWindow() == null && IsSharing())
+            {
+                // Not joined to computer audio, the share toolbar shows "Join
+                // audio" in place of the microphone button: nothing to mute or
+                // unmute, as the meeting window's path says below (MMM-V2-3PQ).
+                var buttons = ShareToolbarButtons();
+                var names = new List<string>();
+                foreach (var button in buttons) names.Add(button.Name);
+                if (ShareToolbarShowsJoinAudio(names)) throw new ZoomActionError("audio-not-joined");
                 return SetButtonState(() => ShareToolbarMicButton(onTitle, offTitle), "share-toolbar-mic", on, onTitle, offTitle, true);
+            }
             var window = RequireMeetingWindow();
             if (!AudioJoined(window)) throw new ZoomActionError("audio-not-joined");
             return SetButtonState(() => MicButton(window), "mic", on, onTitle, offTitle);
@@ -3863,6 +3892,17 @@ namespace M3.ZoomHelper
         {
             var buttons = ShareToolbarButtons();
             return ByName(buttons, FirstSegment(onTitle ?? "")) ?? ByName(buttons, FirstSegment(offTitle ?? ""));
+        }
+
+        /// <summary>Whether a share toolbar shows Zoom's "Join audio" button in
+        /// place of the microphone's: the host isn't joined to computer audio,
+        /// so there's no microphone to mute or unmute (MMM-V2-3PQ). False when
+        /// its name isn't learned or isn't on the toolbar.</summary>
+        public static bool ShareToolbarShowsJoinAudio(IList<string> names)
+        {
+            if (string.IsNullOrEmpty(Known.JoinAudio)) return false;
+            foreach (var name in names) if (FirstSegment(name) == Known.JoinAudio) return true;
+            return false;
         }
 
         /// <summary>The share toolbar's buttons while sharing, for the user to
