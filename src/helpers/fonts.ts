@@ -292,7 +292,10 @@ const parseJwIconsGlyphMap = (buffer: Buffer) => {
   let unusedGlyphs = 0;
   for (let i = 0; i < font.numGlyphs; i++) {
     const glyph = font.getGlyph(i);
-    if (['.notdef', '.null', 'nonmarkingreturn'].includes(glyph.name)) {
+    if (
+      glyph.name &&
+      ['.notdef', '.null', 'nonmarkingreturn'].includes(glyph.name)
+    ) {
       unusedGlyphs++;
       continue;
     }
