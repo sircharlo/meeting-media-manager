@@ -122,6 +122,15 @@ export const settingsDefinitions: SettingsItems = {
     subgroup: 'language',
     type: 'list',
   },
+  // Only for a media language that has variants (see SettingsPage)
+  langVariant: {
+    group: 'congregationMeetings',
+    list: 'languageVariants',
+    rules: ['notEmpty'],
+    subgroup: 'language',
+    type: 'list',
+    unless: 'disableMediaFetching',
+  },
   mwDay: {
     group: 'congregationMeetings',
     list: 'days',
@@ -1344,6 +1353,7 @@ export const defaultSettings: SettingsValues = {
   lang: 'E',
   langFallback: null,
   langSubtitles: null,
+  langVariant: 'auto',
   localAppLang: 'en',
   localDateFormat: 'D MMMM YYYY',
   maxRes: '720p',

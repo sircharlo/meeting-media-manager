@@ -1,3 +1,5 @@
+import type { JwLangCode } from './jw/lang';
+import type { PublicationFetcher } from './jw/publications';
 import type { VideoMarker } from './jw/sqlite';
 
 export interface CacheAnalysis {
@@ -114,6 +116,11 @@ export interface MediaItem {
   title: string;
   type: 'divider' | 'media';
   uniqueId: string;
+  /**
+   * A video that the website also has in the profile's local language
+   * variant, such as Canadian French: both versions, and the one in use.
+   */
+  versions?: MediaVersions;
 }
 
 /**
@@ -151,6 +158,43 @@ export type MediaSectionIdentifier =
   | 'wt'
   | (Record<never, never> & string);
 
+/** A video as the website has it in one language. */
+export interface MediaVersion {
+  duration: number;
+  filesize?: number;
+  lang: JwLangCode;
+  /** When the website last changed its file. */
+  modified?: string;
+  /** A small copy, for comparing the pictures. */
+  previewUrl: string;
+  subtitled: boolean;
+  thumbnailUrl?: string;
+  title: string;
+  /** The file M³ plays, at the profile's resolution. */
+  url: string;
+}
+
+/** Which version of a video: the media language's, or the local variant's. */
+export type MediaVersionKind = 'local' | 'standard';
+
+/** A video's two versions: see MediaItem.versions. */
+export interface MediaVersions {
+  /** The website's ID for the video, the same in every language. */
+  key: string;
+  local: MediaVersion;
+  /** What it's fetched as, for a video from the meeting's publications. */
+  publication?: Omit<PublicationFetcher, 'langwritten'>;
+  /** Whether they run for as long: the same film, with its own soundtrack. */
+  sameFilm: boolean;
+  /**
+   * The start, end and clips that only fit the version not in use, when they
+   * aren't the same film.
+   */
+  setAside?: Pick<MediaItem, 'customDuration' | 'markers'>;
+  standard: MediaVersion;
+  using: MediaVersionKind;
+}
+
 export type MeetingCheckStatus = 'checking' | 'complete' | 'error';
 
 export type MeetingCheckStatuses = Record<string, MeetingCheckStatus>;
@@ -163,6 +207,16 @@ export type MeetingCheckStatuses = Record<string, MeetingCheckStatus>;
 export interface RelativeZoomPan {
   pan: { x: number; y: number };
   zoom: number;
+}
+
+/** What M³ keeps of a video's two versions, to know them offline too. */
+export interface SavedMediaVersions {
+  /** The version picked by hand, if any. */
+  chosen?: MediaVersionKind;
+  versions: Pick<
+    MediaVersions,
+    'key' | 'local' | 'publication' | 'sameFilm' | 'standard'
+  >;
 }
 
 /**

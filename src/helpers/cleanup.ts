@@ -9,6 +9,7 @@ import type {
 import { runCacheClear } from 'src/helpers/cache-clear-lock';
 import { updateLookupPeriod } from 'src/helpers/date';
 import { errorCatcher } from 'src/helpers/error-catcher';
+import { listLanguageVariants } from 'src/helpers/language-variants';
 import { getLastUsedDate, LAST_USED_FILENAME } from 'src/helpers/usage';
 import { log } from 'src/shared/vanilla';
 import { dateFromString, getSpecificWeekday, isInPast } from 'src/utils/date';
@@ -436,6 +437,11 @@ const collectAllCongregationLanguages = (): Set<JwLangCode> => {
   Object.values(congregationStore.congregations).forEach((congSettings) => {
     if (congSettings?.lang) {
       languages.add(congSettings.lang);
+      if (congSettings.langVariant !== 'none') {
+        listLanguageVariants(congSettings.lang).forEach((variant) =>
+          languages.add(variant.langcode),
+        );
+      }
     }
     if (congSettings?.langFallback) {
       languages.add(congSettings.langFallback);

@@ -198,6 +198,7 @@ export type SettingsItemListKey =
   | 'days'
   | 'fontSizes'
   | 'jwLanguages'
+  | 'languageVariants'
   | 'obsAllScenes'
   | 'obsScenes'
   | 'resolutions'
@@ -318,6 +319,11 @@ export interface SettingsValues {
   lang: JwLangCode;
   langFallback: JwLangCode | null;
   langSubtitles: JwLangCode | null;
+  /**
+   * The regional variant of the media language whose videos are preferred:
+   * the one of this computer's region ('auto'), one picked by hand, or none.
+   */
+  langVariant: 'auto' | 'none' | JwLangCode;
   localAppLang: LanguageValue;
   localDateFormat: string;
   maxRes: MaxRes;

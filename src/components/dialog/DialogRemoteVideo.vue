@@ -107,6 +107,20 @@
                     <q-icon class="q-mr-xs" color="white" name="mmm-play" />
                     {{ formatTime(video.duration) }}
                   </q-badge>
+                  <q-badge
+                    v-if="isInLocalVariant(video)"
+                    class="absolute-top-right q-mt-sm q-mr-sm bg-semi-black rounded-borders-sm"
+                    style="padding: 5px"
+                  >
+                    <q-icon color="white" name="mmm-media-language" />
+                    <q-tooltip :delay="500">
+                      {{
+                        t('media-also-in-language', {
+                          language: localVariantName,
+                        })
+                      }}
+                    </q-tooltip>
+                  </q-badge>
                   <div
                     class="absolute-bottom text-caption gradient-transparent-to-black"
                   >
@@ -159,8 +173,13 @@ import BaseDialog from 'components/dialog/BaseDialog.vue';
 import LiquidSpinner from 'components/ui/LiquidSpinner.vue';
 import { storeToRefs } from 'pinia';
 import { errorCatcher } from 'src/helpers/error-catcher';
-import { getBestImageUrl } from 'src/helpers/jw-media';
+import {
+  getLanguageName,
+  getPreferredVariant,
+  loadSystemRegion,
+} from 'src/helpers/language-variants';
 import { fetchJson } from 'src/utils/api';
+import { getBestImageUrl } from 'src/utils/jw-images';
 import { formatTime } from 'src/utils/time';
 import { keepValidVideos } from 'src/utils/website-data';
 import { useCurrentStateStore } from 'stores/current-state';
@@ -191,6 +210,7 @@ const emit = defineEmits<{
       mediaItemLinks: MediaItemsMediatorItem['files'];
       thumbnailUrl?: string;
       title?: string;
+      video?: MediaItemsMediatorItem;
     },
   ];
   ok: [];
@@ -235,6 +255,16 @@ const videosAreLoading = ref(false);
 const isProcessing = ref(false);
 const currentPage = ref(1);
 const videosPerPage = ref(24);
+
+// Videos the profile's local variant has too: the right version is picked
+// when one is added (see findVersionsOfVideo).
+const localVariant = computed(() => getPreferredVariant()?.langcode);
+const localVariantName = computed(() =>
+  localVariant.value ? getLanguageName(localVariant.value) : '',
+);
+const isInLocalVariant = (video: MediaItemsMediatorItem) =>
+  !!localVariant.value &&
+  !!video.availableLanguages?.includes(localVariant.value);
 
 const cancelDialog = () => {
   // Reset state when dialog is cancelled
@@ -331,6 +361,7 @@ const addVideo = (video: MediaItemsMediatorItem) => {
     mediaItemLinks: video.files,
     thumbnailUrl: getBestImageUrl(video.images, 'md'),
     title: video.title,
+    video,
   });
   dialogValue.value = false;
   emit('ok');
@@ -341,6 +372,7 @@ watch(
   () => dialogValue.value,
   (isOpen) => {
     if (isOpen) {
+      void loadSystemRegion();
       void getJwVideos();
     } else {
       // Reset state when dialog closes

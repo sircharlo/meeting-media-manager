@@ -10,6 +10,10 @@ import { FEATURE_NUDGES } from 'src/constants/feature-nudges';
 import { getMeetingStartToday } from 'src/helpers/date';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { getRendererPlatform } from 'src/helpers/fs';
+import {
+  detectLanguageVariant,
+  loadSystemRegion,
+} from 'src/helpers/language-variants';
 import { MEETING_SCHEDULED_DURATION_MINUTES } from 'src/helpers/meeting-parts';
 import { createTemporaryNotification } from 'src/helpers/notifications';
 import { correctDate } from 'src/utils/correct-time';
@@ -81,9 +85,11 @@ export const getFeatureNudgeContext = async (
   const [screens, lowDiskSpace] = await Promise.all([
     globalThis.electronApi.getAllScreens().catch(() => []),
     globalThis.electronApi.getLowDiskSpaceStatus().catch(() => false),
+    loadSystemRegion(),
   ]);
   return {
     congregationCount: useCongregationSettingsStore().congregationCount,
+    detectedLanguageVariant: detectLanguageVariant(settings.lang),
     lowDiskSpace,
     obsSceneCount:
       obsState.obsConnectionState === 'connected'

@@ -3,6 +3,7 @@ import type { DateInfo, MediaItem } from 'src/types';
 import type * as ApiModule from 'src/utils/api';
 
 import { jwLangs } from 'app/test/vitest/mocks/jw';
+import { createMediaVersions } from 'app/test/vitest/mocks/media-versions';
 import { createPinia, setActivePinia } from 'pinia';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { log } from 'src/shared/vanilla';
@@ -286,6 +287,62 @@ describe('JW Store', () => {
       replaceMissingMediaByPubMediaId(day, { tgw: [incoming] });
 
       expect(day.mediaSections[0]?.items?.[0]).toEqual(incoming);
+    });
+
+    it('replaces a video that now comes in its other version, or has one, keeping its note', () => {
+      const versions = createMediaVersions({ using: 'standard' });
+      const stored: Partial<MediaItem> = {
+        duration: 105,
+        fileUrl: 'file:///cache/whkh_F.mp4',
+        note: 'After the interview',
+        pubMediaId: 'pub-media-1',
+      };
+      const incoming = {
+        duration: 105,
+        fileUrl: 'file:///cache/whkh_FCA.mp4',
+        pubMediaId: 'pub-media-1',
+        source: 'dynamic',
+        title: 'Original title',
+        type: 'media',
+        uniqueId: 'existing-1',
+        versions: { ...versions, using: 'local' },
+      } as MediaItem;
+
+      for (const before of [undefined, versions]) {
+        const day = buildDay({ ...stored, versions: before });
+        replaceMissingMediaByPubMediaId(day, { tgw: [incoming] });
+        expect(day.mediaSections[0]?.items?.[0]).toMatchObject({
+          fileUrl: 'file:///cache/whkh_FCA.mp4',
+          note: 'After the interview',
+        });
+      }
+    });
+
+    it('keeps a stored video with versions when an incoming refresh item has none', () => {
+      const versions = createMediaVersions({ using: 'local' });
+      const day = buildDay({
+        duration: 105,
+        fileUrl: 'file:///cache/whkh_FCA.mp4',
+        pubMediaId: 'pub-media-1',
+        title: 'Original title',
+        versions,
+      });
+      const incoming = {
+        duration: 105,
+        fileUrl: 'file:///cache/whkh_F.mp4',
+        pubMediaId: 'pub-media-1',
+        source: 'dynamic',
+        title: 'Original title',
+        type: 'media',
+        uniqueId: 'existing-1',
+      } as MediaItem;
+
+      replaceMissingMediaByPubMediaId(day, { tgw: [incoming] });
+
+      expect(day.mediaSections[0]?.items?.[0]).toMatchObject({
+        fileUrl: 'file:///cache/whkh_FCA.mp4',
+        versions,
+      });
     });
 
     it('does not replace an already-resolved item when duration and title are unchanged', () => {

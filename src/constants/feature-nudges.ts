@@ -53,6 +53,19 @@ export const FEATURE_NUDGES: FeatureNudge[] = [
     title: 'feature-nudge-schedule-sync-title',
   },
   {
+    acceptLabel: 'feature-nudge-show-me',
+    action: { setting: 'langVariant', type: 'settings' },
+    getBody: () => 'feature-nudge-language-variant-body',
+    icon: 'mmm-media-language',
+    id: 'language-variant',
+    // Only where this computer's region has its own variant of the language.
+    isEligible: ({ detectedLanguageVariant, settings }) =>
+      !!detectedLanguageVariant &&
+      settings.langVariant === 'none' &&
+      !settings.disableMediaFetching,
+    title: 'feature-nudge-language-variant-title',
+  },
+  {
     acceptLabel: 'feature-nudge-set-it-up',
     action: { event: 'openZoomSetupAssistant', type: 'event' },
     beta: true,

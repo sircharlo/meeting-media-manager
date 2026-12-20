@@ -119,6 +119,8 @@ export interface MultimediaItem {
   VerseLabel?: string;
   VerseNumber?: null | number;
   VerseNumbers?: number[];
+  /** Its versions, when there's one in the local language variant too. */
+  Versions?: MediaVersions;
   VideoMarkers?: VideoMarker[];
   Width?: null | number;
 }

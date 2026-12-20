@@ -2,12 +2,14 @@ import type * as ApiUtils from 'src/utils/api';
 
 import { flushPromises, mount } from '@vue/test-utils';
 import { installQuasarPlugin } from 'app/test/vitest/helpers/install-quasar-plugin';
+import { LANGUAGES_WITH_VARIANT } from 'app/test/vitest/mocks/media-versions';
 import { createPinia, setActivePinia } from 'pinia';
 import { defaultSettings } from 'src/constants/settings';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { fetchJson } from 'src/utils/api';
 import { useCongregationSettingsStore } from 'stores/congregation-settings';
 import { useCurrentStateStore } from 'stores/current-state';
+import { useJwStore } from 'stores/jw';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import DialogRemoteVideo from '../DialogRemoteVideo.vue';
@@ -94,5 +96,42 @@ describe('DialogRemoteVideo', () => {
 
     expect(listedVideos()).toEqual(['Good Talk']);
     expect(errorCatcher).not.toHaveBeenCalled();
+  });
+
+  it('marks the videos that are also in the local variant, and hands the added one over', async () => {
+    useJwStore().jwLanguages = {
+      list: LANGUAGES_WITH_VARIANT,
+      updated: new Date(),
+    };
+    useCongregationSettingsStore().congregations = {
+      'cong-1': { ...defaultSettings, lang: 'F', langVariant: 'FCA' },
+    };
+    const inBoth = video('In both', { availableLanguages: ['F', 'FCA'] });
+    vi.mocked(fetchJson).mockImplementation(async (url: string) =>
+      url.endsWith('/LatestVideos')
+        ? {
+            category: {
+              media: [inBoth, video('In one', { availableLanguages: ['F'] })],
+            },
+          }
+        : null,
+    );
+    wrapper = mount(DialogRemoteVideo, {
+      props: { dialogId: 'videos', modelValue: false, section: undefined },
+    });
+    await wrapper.setProps({ modelValue: true });
+    await flushPromises();
+
+    const marked = [...document.querySelectorAll('.q-img')].filter((el) =>
+      el.querySelector('.absolute-top-right'),
+    );
+    expect(marked).toHaveLength(1);
+    expect(marked[0]?.textContent).toContain('In both');
+
+    marked[0]?.closest<HTMLElement>('.q-item')?.click();
+    expect(wrapper.emitted('import')?.[0]?.[0]).toMatchObject({
+      title: 'In both',
+      video: { guid: 'In both' },
+    });
   });
 });

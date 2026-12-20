@@ -12,6 +12,7 @@ import type {
   Publication,
   PublicationFetcher,
   PublicationFiles,
+  SavedMediaVersions,
   UrlVariables,
 } from 'src/types';
 
@@ -125,6 +126,14 @@ const restoreSavedState = (state: Store) => {
         });
       }
     },
+    mediaVersions: () => {
+      state.mediaVersions = Object.fromEntries(
+        Object.entries(state.mediaVersions ?? {}).filter(
+          ([, saved]) =>
+            saved?.versions?.local?.url && saved.versions.standard?.url,
+        ),
+      );
+    },
     memorials: () => {
       state.memorials = keepValidMemorials(state.memorials);
     },
@@ -192,6 +201,8 @@ interface Store {
   jwMepsLanguages: CacheList<JwMepsLanguage>;
   jwSongs: Partial<Record<JwLangCode, CacheList<MediaLink>>>;
   lookupPeriod: Partial<Record<string, DateInfo[]>>;
+  /** Videos that are also in a local language variant (see media-versions). */
+  mediaVersions: Partial<Record<string, SavedMediaVersions>>;
   memorials: Partial<Record<number, `${number}/${number}/${number}`>>;
   urlVariables: UrlVariables;
   yeartextFontUrls: Partial<Record<FontName, string>>;
@@ -481,7 +492,8 @@ async function discoverFromSiteCss(
  * per-fetch noise. This is intentionally conservative: it only compares
  * fields the app already treats as content identity elsewhere, rather than a
  * full field-by-field diff, so it can't misfire on user customizations like
- * `hidden`/`sortOrderOriginal`.
+ * `hidden`/`sortOrderOriginal`. A video that now comes in its other version,
+ * or has one, has changed too.
  * @param existing The already-stored media item
  * @param incoming The newly-fetched media item matched to it by pubMediaId
  */
@@ -490,7 +502,10 @@ function hasDynamicMediaContentChanged(
   incoming: MediaItem,
 ): boolean {
   return (
-    existing.duration !== incoming.duration || existing.title !== incoming.title
+    existing.duration !== incoming.duration ||
+    existing.title !== incoming.title ||
+    (!!incoming.versions &&
+      existing.versions?.using !== incoming.versions.using)
   );
 }
 
@@ -1147,6 +1162,7 @@ export const useJwStore = defineStore('jw-store', {
       jwMepsLanguages: { list: [], updated: oldDate },
       jwSongs: {},
       lookupPeriod: {},
+      mediaVersions: {},
       memorials: {},
       urlVariables: {
         base: 'jw.org',

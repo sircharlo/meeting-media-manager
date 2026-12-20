@@ -425,6 +425,7 @@ import type {
   DocumentItem,
   MediaItem,
   MediaItemsMediatorFile,
+  MediaItemsMediatorItem,
   MediaLink,
   MediaSectionIdentifier,
   MultimediaItem,
@@ -459,6 +460,7 @@ import {
   getPubMediaLinks,
 } from 'src/helpers/jw-media';
 import { trackMediaListChange } from 'src/helpers/media-undo';
+import { findVersionsOfVideo } from 'src/helpers/media-versions';
 import { withPendingSectionImport } from 'src/helpers/pending-section-imports';
 import { getSpecialWeek } from 'src/helpers/special-weeks';
 import { convertImageIfNeeded } from 'src/utils/converters';
@@ -553,6 +555,7 @@ type PendingImport =
         mediaItemLinks: MediaItemsMediatorFile[] | MediaLink[];
         thumbnailUrl?: string;
         title?: string;
+        video?: MediaItemsMediatorItem;
       };
       type: 'remote-video';
     }
@@ -1226,13 +1229,16 @@ const importRemoteVideo = async (
   importItem: Extract<PendingImport, { type: 'remote-video' }>,
   targetSection: MediaSectionIdentifier,
 ) => {
+  const { mediaItemLinks, thumbnailUrl, title, video } = importItem.data;
+  const versions = video && (await findVersionsOfVideo(video));
   await downloadAdditionalRemoteVideo({
-    mediaItemLinks: importItem.data.mediaItemLinks,
+    mediaItemLinks,
     meetingDate: selectedDate.value,
     section: targetSection,
     song: false,
-    thumbnailUrl: importItem.data.thumbnailUrl,
-    title: importItem.data.title,
+    thumbnailUrl: versions?.[versions.using].thumbnailUrl ?? thumbnailUrl,
+    title,
+    versions,
   });
 };
 

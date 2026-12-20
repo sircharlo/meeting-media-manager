@@ -6,46 +6,55 @@ Witnesses. It is an Electron app, not a web app: nearly every feature crosses
 the renderer ⇄ main-process boundary.
 
 This file holds the rules most tasks need. It complements `CONTRIBUTING.md`; it
-does not replace it. Read the detail files below when the task calls for them.
+does not replace it. To keep context small, read only the detail file that
+matches the task.
 
 If `AGENTS.local.md` exists in this repo root, it holds personal/local workflow
-notes (not committed). It is long: skim its headings and read only the sections
-that match the task.
+notes (not committed): git setup, Sentry/Sonar access, release practice and
+current project state. Read only the sections that match the task. Never commit
+it.
 
 ## Detail Files
 
-- [`agent-docs/architecture.md`](agent-docs/architecture.md): what the app
-  does, an annotated repo map, import aliases, the domain model and data flow
-  (congregation profiles, media sections, `MediaItem`, cache layout,
-  downloads), and a where-to-look cheat-sheet. Read it before touching media,
-  download, JW-data, settings or store code, or when you don't know where
+- [`agent-docs/architecture.md`](agent-docs/architecture.md): feature surface,
+  annotated repo map, import aliases, domain model and data flow (profiles,
+  media sections, `MediaItem`, cache layout, downloads, remote view), and a
+  where-to-look cheat-sheet. Read before touching media, download, JW-data,
+  settings, store, Zoom or remote-view code, or when you don't know where
   something lives.
-- [`agent-docs/electron.md`](agent-docs/electron.md): IPC channel types, the
-  checklist for adding or changing an Electron API, main-process validation,
-  Sentry PII scrubbing and grouping, and Electron runtime dependencies. Read it
-  before changing `src-electron/` or `window.electronApi`.
+- [`agent-docs/electron.md`](agent-docs/electron.md): IPC channels and the
+  checklist for adding or changing an Electron API, main-process modules and
+  security rules, Sentry PII scrubbing and grouping, utility processes and
+  packaging. Read before changing `src-electron/` or `window.electronApi`.
 - [`agent-docs/graphics-modes.md`](agent-docs/graphics-modes.md): the three
   graphics modes, the requested/forced state file, the crash-fallback ladder,
-  diagnostics and the manual QA matrix. Read it before changing graphics
-  startup, crash handling or the graphics setting.
+  diagnostics and the manual QA matrix. Read before changing graphics startup,
+  crash handling or the graphics setting.
 - [`agent-docs/tooling.md`](agent-docs/tooling.md): every `yarn` command and
-  env flag, generated assets and their generators, enabling a language, the
-  release workflow, and test-setup details.
+  env flag, generated assets, enabling a language, release/CI flow, and test
+  setup details.
 
 ## Stack and Commands
 
-- Quasar 2 (Vue 3), TypeScript, Electron 43+, Pinia (mostly persisted), Vue
-  I18n, VitePress, Vitest. Yarn 4 and Node `^24.14.0`; never use npm/pnpm.
-- `yarn dev` runs the app, `yarn lint` runs ESLint + `vue-tsc` (both must
-  pass), `yarn test:unit` runs renderer + Electron unit tests, `yarn format`
-  runs Prettier.
+- Quasar 2 (Vue 3, `<script setup lang="ts">` only), TypeScript 6, Electron 45+,
+  Pinia 4 (a few stores persisted with `pinia-plugin-persistedstate`), Vue I18n,
+  Vite 8, VitePress, Vitest 5, Playwright (screenshots only). Yarn 4.19 and Node
+  `^24.14.0`; never use npm/pnpm.
+- `yarn dev` runs the app; `yarn lint` runs ESLint + `vue-tsc` (both must
+  pass); `yarn test:unit` runs renderer + Electron unit tests; `yarn format`
+  writes Prettier (`yarn prettier --check <files>` checks it).
+- Focused test: `yarn vitest run --project quasar src/path/to/file.test.ts`
+  (use `--project electron` for `src-electron/` tests). Run the smallest useful
+  check first; run the full suite or `yarn lint` when the change warrants it.
+- Full command list and flags: [`agent-docs/tooling.md`](agent-docs/tooling.md).
 
 ## Process Boundaries
 
 - Renderer code in `src/` must not import from `src-electron/`. Electron
   main/preload may import only `src/types`, `src/constants` and `src/shared`
-  from `src/`, and main and preload must not import each other. ESLint enforces
-  all of this.
+  from `src/`, and main and preload must not import each other. ESLint and an
+  Electron unit test (`src-electron/main/__tests__/architecture.test.ts`)
+  enforce this.
 - The renderer reaches Electron only through the typed `window.electronApi`
   (`ElectronApi` in `src/types/electron.d.ts`). To add or change an Electron
   API, follow the checklist in `agent-docs/electron.md`.
@@ -56,7 +65,7 @@ that match the task.
 - Never use `console.*` in app code (`no-console` is an ESLint error).
 - **Renderer**: `errorCatcher(error, { contexts: { fn: { name: 'fnName', ... } } })`
   from `src/helpers/error-catcher.ts`. Always pass `contexts.fn.name` so Sentry
-  can group.
+  can group, and add ids/paths that identify what failed.
 - **Electron main/preload**: `captureElectronError(error, { contexts })` from
   `src-electron/main/utils.ts`, plus `addElectronBreadcrumb` for breadcrumbs.
 - **Logging**: `log(message, prefix, type, ...details)` from
@@ -72,7 +81,9 @@ that match the task.
 
 - Components use `<script setup lang="ts">` only; Vue attributes are
   alphabetized; place watchers (`watch`, `watchEffect`, `watchImmediate`,
-  `whenever`, VueUse watcher helpers) after all `const` declarations.
+  `whenever`, VueUse watcher helpers) after all `const` declarations they read
+  (directly or transitively; `local/no-watch-before-const` only catches direct
+  references).
 - Follow existing Quasar patterns and local components before adding new UI
   abstractions; prefer existing `mmm-*` icons (run `yarn generate:icons` if icon
   assets change).
@@ -91,12 +102,14 @@ that match the task.
   (`src-electron/**/*.test.ts`, node), `docs`. Run the smallest useful command
   first (one file), then `yarn test:unit` / `yarn lint` when warranted.
 - Reuse mocks in `test/vitest/mocks/` (`electronApi.ts` must track
-  `ElectronApi`; tests mock fetch via the msw handlers in `http.ts`).
+  `ElectronApi`; tests mock fetch via the msw handlers in `http.ts`; pinned
+  mocks exist for JW data, GitHub, Pinia and media versions).
 - Bug fixes get a focused regression test near the affected code; UI tests
   assert behavior and rendered state, not implementation details.
 - Never pair a bare `createPinia()` with `pinia.use()` in tests (the plugin
   silently no-ops); use `createPersistedPinia()` from
-  `app/test/vitest/mocks/pinia` or `createTestingPinia()`.
+  `app/test/vitest/mocks/pinia` or `createTestingPinia()`
+  (`local/no-bare-pinia-use` enforces this).
 
 ## Localization and Crowdin
 
