@@ -804,6 +804,8 @@
   "obsQuickToggle-explain": "Când este activată, trecerea cu cursorul peste butonul @:obsStudio va deschide comutatorul de scene. Acest lucru poate fi util pentru a schimba rapid scenele în @:{'obsStudio'}, mai ales dacă sunt configurate multe scene.",
   "obsRememberPreviouslyUsedScene": "Reține scena folosită anterior după redarea conținutului media",
   "obsRememberPreviouslyUsedScene-explain": "Când este activată, M³ va reține scena care era activă înainte de începerea redării conținutului media și va reveni la ea la sfârșitul redării. În caz contrar, M³ va trece la scena implicită a camerei.",
+  "obsSplitMediaWithZoom": "Share images via @:obsStudio and videos via Zoom",
+  "obsSplitMediaWithZoom-explain": "When enabled, and @:obsStudio has a media scene and Zoom is set up to share media, @:obsStudio shows images in Zoom (in its image scene, or its media scene if no image scene is set). Videos and other media are then shared directly in Zoom, and @:obsStudio stays on its camera scene. When disabled, all media goes through one integration, as before.",
   "obsStudio": "OBS Studio",
   "obsSwitchSceneAfterMedia": "Amână schimbarea scenelor în timpul redării conținutului media",
   "obsSwitchSceneAfterMedia-explain": "Când este activată, @:obsStudio va amâna schimbările de scenă până când se termină conținutul media redat în prezent. Notă: activarea acestei opțiuni va elimina și scenele media și de imagine din comutatorul de scene.",
