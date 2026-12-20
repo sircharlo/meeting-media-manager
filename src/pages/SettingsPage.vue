@@ -522,6 +522,7 @@ import {
 import { getSnapConnectCommand } from 'src/constants/snap';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { getRendererPlatform } from 'src/helpers/fs';
+import { listLanguageVariants } from 'src/helpers/language-variants';
 import { createTemporaryNotification } from 'src/helpers/notifications';
 import { localeOptions } from 'src/i18n';
 import {
@@ -1140,6 +1141,13 @@ const shouldShowSetting = (
   if (
     ['enablePinyinSongs', 'pinyinSongFolder'].includes(settingId) &&
     currentSettings.value?.lang !== 'CHS'
+  )
+    return false;
+
+  // Most languages have no regional variant
+  if (
+    settingId === 'langVariant' &&
+    !listLanguageVariants(currentSettings.value?.lang).length
   )
     return false;
 

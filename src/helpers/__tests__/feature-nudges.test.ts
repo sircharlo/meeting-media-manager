@@ -3,6 +3,7 @@ import type {
   FeatureNudgeContext,
   FeatureNudgeId,
   FeatureNudgeProfileState,
+  JwLanguage,
   SettingsValues,
 } from 'src/types';
 
@@ -35,6 +36,7 @@ const context = (
   settings: Partial<SettingsValues> = {},
 ): FeatureNudgeContext => ({
   congregationCount: 1,
+  detectedLanguageVariant: null,
   lowDiskSpace: false,
   obsSceneCount: null,
   online: true,
@@ -180,9 +182,26 @@ describe('FEATURE_NUDGES', () => {
     settings: Partial<SettingsValues> = {},
   ) => nudge(id).isEligible(context(overrides, settings));
 
+  it('suggests the local language variant only where the region has one', () => {
+    const detectedLanguageVariant = { langcode: 'FCA' } as JwLanguage;
+    const off: Partial<SettingsValues> = { langVariant: 'none' };
+    expect(eligible('language-variant', { detectedLanguageVariant }, off)).toBe(
+      true,
+    );
+    expect(eligible('language-variant', {}, off)).toBe(false);
+    expect(
+      eligible(
+        'language-variant',
+        { detectedLanguageVariant },
+        { langVariant: 'auto' },
+      ),
+    ).toBe(false);
+  });
+
   it('suggests features in the agreed order', () => {
     expect(FEATURE_NUDGES.map((n) => n.id)).toEqual([
       'schedule-sync',
+      'language-variant',
       'zoom',
       'zoom-window-layout',
       'shared-folder',

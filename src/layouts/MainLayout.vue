@@ -183,6 +183,7 @@ import {
   registerAllCustomShortcuts,
   unregisterAllCustomShortcuts,
 } from 'src/helpers/keyboardShortcuts';
+import { dropUnfitLanguageVariant } from 'src/helpers/language-variants';
 import {
   markUnplayable,
   removeOrphanedConversions,
@@ -1979,6 +1980,8 @@ watchImmediate(displayCameraId, (newCameraId) => {
   }
 });
 
+watch(() => currentSettings.value?.lang, dropUnfitLanguageVariant);
+
 watch(
   () => currentLangObject.value?.isSignLanguage,
   (newIsSignLanguage) => {
@@ -1994,6 +1997,8 @@ watch(
     currentSettings.value?.lang,
     currentSettings.value?.langFallback,
     currentSettings.value?.langSubtitles,
+    // Profiles from before this setting get 'none': that's no change
+    currentSettings.value?.langVariant ?? 'none',
     currentSettings.value?.enableSubtitles,
     currentSettings.value?.mwDay,
     currentSettings.value?.weDay,

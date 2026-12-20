@@ -1,3 +1,4 @@
+import type { JwLanguage } from './jw/lang';
 import type { SettingsValues } from './settings';
 
 export interface FeatureNudge {
@@ -24,6 +25,8 @@ export type FeatureNudgeAction =
 /** What a suggestion's eligibility rule can look at. */
 export interface FeatureNudgeContext {
   congregationCount: number;
+  /** The media language's variant for this computer's region, if any. */
+  detectedLanguageVariant: JwLanguage | null;
   /** Whether the disk holding the cache is nearly full. */
   lowDiskSpace: boolean;
   /** How many scenes OBS Studio reports, or null while not connected. */
@@ -39,6 +42,7 @@ export interface FeatureNudgeContext {
 /** A feature the "Did you know?" dialog can suggest (see constants/feature-nudges). */
 export type FeatureNudgeId =
   | 'auto-start'
+  | 'language-variant'
   | 'media-notes'
   | 'media-undo'
   | 'meeting-timer'

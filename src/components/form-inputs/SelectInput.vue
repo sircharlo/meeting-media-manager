@@ -53,6 +53,12 @@ import { useLocale } from 'src/composables/useLocale';
 import { SORTER } from 'src/constants/general';
 import { FILL_WINDOW_SIZE, RESOLUTIONS } from 'src/constants/settings';
 import { errorCatcher } from 'src/helpers/error-catcher';
+import {
+  detectLanguageVariant,
+  getLanguageName,
+  listLanguageVariants,
+  loadSystemRegion,
+} from 'src/helpers/language-variants';
 import { localeOptions } from 'src/i18n';
 import { getObsSceneField } from 'src/utils/obs-scene';
 import { getRules } from 'src/utils/settings';
@@ -122,7 +128,29 @@ const buildTimerHourFormats = () => [
   { label: t('12-hour'), value: '12h' },
 ];
 
+// The variant 'auto' stands for is named, so that it's clear what it does.
+const buildLanguageVariants = () => {
+  const lang = currentSettings.value?.lang;
+  const detected = detectLanguageVariant(lang);
+  return [
+    {
+      label: detected
+        ? t('lang-variant-automatic', {
+            language: getLanguageName(detected.langcode),
+          })
+        : t('lang-variant-automatic-none'),
+      value: 'auto',
+    },
+    ...listLanguageVariants(lang).map(({ langcode }) => ({
+      label: getLanguageName(langcode),
+      value: langcode,
+    })),
+    { label: t('none'), value: 'none' },
+  ];
+};
+
 const filteredJwLanguages = ref([...(jwLanguages.value?.list || [])]);
+const languageVariantFilter = ref('');
 const filteredLocaleAppLang = ref([...localeOptions]);
 const filteredResolutions = ref<string[]>([...RESOLUTIONS]);
 const filteredDays = ref(buildDays());
@@ -147,6 +175,7 @@ const filterFn = (val: string, update: (fn: () => void) => void) => {
   const noFilter = () => {
     update(() => {
       filteredJwLanguages.value = jwLanguages.value?.list || [];
+      languageVariantFilter.value = '';
       filteredLocaleAppLang.value = localeOptions;
       filteredResolutions.value = [...RESOLUTIONS];
       filteredDays.value = buildDays();
@@ -164,6 +193,8 @@ const filterFn = (val: string, update: (fn: () => void) => void) => {
     if (val) {
       update(() => {
         const needle = val.toLowerCase();
+
+        languageVariantFilter.value = needle;
 
         filteredJwLanguages.value = (jwLanguages.value?.list || []).filter(
           (v) =>
@@ -239,6 +270,12 @@ const listOptions = computed(
           label: String(language.vernacularName ?? ''),
           value: language.langcode,
         }));
+      } else if (props.list === 'languageVariants') {
+        const options = buildLanguageVariants();
+        if (!languageVariantFilter.value) return options;
+        return options.filter((option) =>
+          option.label.toLowerCase().includes(languageVariantFilter.value),
+        );
       } else if (props.list === 'appLanguages') {
         return [...filteredLocaleAppLang.value]
           .sort((a, b) => SORTER.compare(a.englishName, b.englishName))
@@ -292,6 +329,8 @@ const listOptions = computed(
     }
   },
 );
+
+if (props.list === 'languageVariants') void loadSystemRegion();
 
 // Keep the closed select's own displayed label (and any currently-open,
 // unfiltered dropdown) in sync when the app language changes - @filter only

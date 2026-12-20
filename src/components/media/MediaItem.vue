@@ -516,6 +516,15 @@
                   {{ t('locate-missing-media') }}
                 </q-tooltip>
               </q-btn>
+              <MediaVersionsButton
+                v-if="media.versions"
+                v-model="versionsOpen"
+                :locked="isCurrentlyPlaying"
+                :media="media"
+                :title="displayMediaTitle"
+                :versions="media.versions"
+                @relink="useOtherVersion"
+              />
               <q-icon
                 v-if="repeat || isSlideshowLooping"
                 color="warning"
@@ -916,6 +925,23 @@
                 <q-item-label>{{ t('media-prepare') }}</q-item-label>
                 <q-item-label caption>
                   {{ t('media-prepare-explain') }}
+                </q-item-label>
+              </q-item-section>
+            </q-item>
+            <q-item
+              v-if="media.versions"
+              v-close-popup
+              clickable
+              :disable="isCurrentlyPlaying"
+              @click="versionsOpen = true"
+            >
+              <q-item-section avatar>
+                <q-icon name="mmm-media-language" />
+              </q-item-section>
+              <q-item-section>
+                <q-item-label>{{ t('media-versions-compare') }}</q-item-label>
+                <q-item-label caption>
+                  {{ t('media-versions-compare-explain') }}
                 </q-item-label>
               </q-item-section>
             </q-item>
@@ -1448,6 +1474,7 @@ import ImagePanArrows from 'components/media/ImagePanArrows.vue';
 import MediaItemDownloadOverlay from 'components/media/MediaItemDownloadOverlay.vue';
 import MediaMoveMenuItem from 'components/media/MediaMoveMenuItem.vue';
 import MediaPrepareDialog from 'components/media/MediaPrepareDialog.vue';
+import MediaVersionsButton from 'components/media/MediaVersionsButton.vue';
 import LiquidSpinner from 'components/ui/LiquidSpinner.vue';
 import { storeToRefs } from 'pinia';
 import { type QBtn, type QImg, type QInput, QItem, useQuasar } from 'quasar';
@@ -2430,6 +2457,18 @@ const locateMissingFile = async () => {
       contexts: { fn: { name: 'MediaItem.locateMissingFile' } },
     });
   }
+};
+
+const versionsOpen = ref(false);
+
+// Its file and thumbnail are others from then on: look for them now, not at
+// the next check.
+const useOtherVersion = async (changes: Partial<MediaItem>) => {
+  emit('update:relink', changes);
+  await nextTick();
+  refreshThumbnailAfterFileRestored(props.media.fileUrl, props.media.isImage);
+  localFilePollAttempts = 0;
+  await updateLocalFile();
 };
 
 const markersPanelOpen = ref(false);

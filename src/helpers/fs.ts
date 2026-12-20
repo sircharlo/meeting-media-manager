@@ -4,9 +4,11 @@ import type {
   FileDownloader,
   FileItem,
   JwMediaInfo,
+  MediaVersions,
   MultimediaItem,
   PublicationFetcher,
   Release,
+  SettingsValues,
 } from 'src/types';
 
 import { Buffer } from 'buffer'; // NOSONAR: this is not nodejs Buffer, it's the browser one
@@ -387,59 +389,101 @@ export const getThumbnailUrl = async (
   }
 };
 
-export const getSubtitlesUrl = async (
-  multimediaItem: MultimediaItem,
+// The subtitles of a local version are its own ones, unless other subtitles
+// were chosen. Without any, those of the same film in the media language do.
+const getSubtitleLanguages = (
+  { lang, langSubtitles }: Pick<SettingsValues, 'lang' | 'langSubtitles'>,
+  versions: MediaVersions | undefined,
+) => {
+  const language = langSubtitles ?? lang;
+  return versions?.using === 'local' && language === versions.standard.lang
+    ? [versions.local.lang, language]
+    : [language];
+};
+
+const getSubtitlesUrlInLanguage = async (
+  publication: PublicationFetcher,
   comparisonDuration: number,
+  versions: MediaVersions | undefined,
+) => {
+  const { duration, subtitles } = await getJwMediaInfo(publication);
+  if (!subtitles) return '';
+  if (duration && Math.abs(duration - comparisonDuration) > 10) {
+    // Subtitles of another film than the local version
+    if (versions?.using === 'local') return '';
+    errorCatcher(new Error('Duration mismatch'), {
+      contexts: {
+        fn: { comparisonDuration, duration, publication, subtitles },
+      },
+    });
+  }
+
+  const subtitlesFilename = basename(subtitles);
+  const subDirectory = await getPublicationDirectory(publication);
+  await downloadFileIfNeeded({
+    dir: subDirectory,
+    filename: subtitlesFilename,
+    // Subtitles should not be a high priority download due to their small size
+    lowPriority: true,
+    url: subtitles,
+  });
+  const subtitlesPath = join(subDirectory, subtitlesFilename);
+  return (await pathExists(subtitlesPath)) ? pathToFileURL(subtitlesPath) : '';
+};
+
+/**
+ * Downloads the subtitles of a publication's video, if they're turned on.
+ * @param publication What the video is fetched as
+ * @param comparisonDuration How long the video runs, in seconds
+ * @param versions The video's versions, if it has two
+ * @returns The URL of the subtitles file, or '' without subtitles
+ */
+export const getSubtitlesUrlOfPublication = async (
+  publication: Omit<PublicationFetcher, 'langwritten'>,
+  comparisonDuration: number,
+  versions?: MediaVersions,
 ) => {
   try {
-    const currentState = useCurrentStateStore();
-    let subtitlesUrl = '';
-    if (currentState.currentSettings?.enableSubtitles) {
-      if (
-        isVideo(multimediaItem.FilePath) &&
-        multimediaItem.KeySymbol &&
-        multimediaItem.Track
-      ) {
-        let subtitlesPath = changeExt(multimediaItem.FilePath, '.vtt');
-        const subtitleLang = currentState.currentSettings?.langSubtitles;
-        const subtitleFetcher: PublicationFetcher = {
+    const { currentSettings } = useCurrentStateStore();
+    if (!currentSettings?.enableSubtitles) return '';
+    if (!publication.pub || !publication.track) return '';
+    for (const langwritten of getSubtitleLanguages(currentSettings, versions)) {
+      const subtitlesUrl = await getSubtitlesUrlInLanguage(
+        // NOSONAR: sequential - stops at the first subtitles
+        {
           fileformat: 'MP4',
-          issue: multimediaItem.IssueTagNumber,
-          langwritten: subtitleLang ?? currentState.currentSettings?.lang,
-          pub: multimediaItem.KeySymbol,
-          track: multimediaItem.Track,
-        };
-        const { duration, subtitles } = await getJwMediaInfo(subtitleFetcher);
-        if (!subtitles) return '';
-        if (duration && Math.abs(duration - comparisonDuration) > 10) {
-          errorCatcher(new Error('Duration mismatch'), {
-            contexts: {
-              fn: { comparisonDuration, duration, multimediaItem, subtitles },
-            },
-          });
-        }
-
-        const subtitlesFilename = basename(subtitles);
-        const subDirectory = await getPublicationDirectory(subtitleFetcher);
-        await downloadFileIfNeeded({
-          dir: subDirectory,
-          filename: subtitlesFilename,
-          // Subtitles should not be a high priority download due to their small size
-          lowPriority: true,
-          url: subtitles,
-        });
-        subtitlesPath = join(subDirectory, subtitlesFilename);
-        if (await pathExists(subtitlesPath)) {
-          subtitlesUrl = pathToFileURL(subtitlesPath);
-        }
-      }
+          issue: publication.issue,
+          langwritten,
+          pub: publication.pub,
+          track: publication.track,
+        },
+        comparisonDuration,
+        versions,
+      );
+      if (subtitlesUrl) return subtitlesUrl;
     }
-    return subtitlesUrl;
+    return '';
   } catch (error) {
     errorCatcher(error);
     return '';
   }
 };
+
+export const getSubtitlesUrl = async (
+  multimediaItem: MultimediaItem,
+  comparisonDuration: number,
+) =>
+  isVideo(multimediaItem.FilePath)
+    ? getSubtitlesUrlOfPublication(
+        {
+          issue: multimediaItem.IssueTagNumber,
+          pub: multimediaItem.KeySymbol,
+          track: multimediaItem.Track ?? undefined,
+        },
+        comparisonDuration,
+        multimediaItem.Versions,
+      )
+    : '';
 
 export const watchExternalFolder = async (folder?: string) => {
   try {

@@ -1,10 +1,14 @@
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils';
 import { installQuasarPlugin } from 'app/test/vitest/helpers/install-quasar-plugin';
+import { LANGUAGES_WITH_VARIANT } from 'app/test/vitest/mocks/media-versions';
 import { installPinia } from 'app/test/vitest/mocks/pinia';
 import { QSelect } from 'quasar';
-import { FILL_WINDOW_SIZE } from 'src/constants/settings';
+import { defaultSettings, FILL_WINDOW_SIZE } from 'src/constants/settings';
+import { resetSystemRegion } from 'src/helpers/language-variants';
+import { useCongregationSettingsStore } from 'stores/congregation-settings';
+import { useCurrentStateStore } from 'stores/current-state';
 import { useJwStore } from 'stores/jw';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import SelectInput from '../SelectInput.vue';
 
@@ -35,6 +39,53 @@ describe('SelectInput - the timer sizes', () => {
       { label: 'Fill the window', value: FILL_WINDOW_SIZE },
     ]);
     expect(select.text()).toContain('Fill the window');
+  });
+});
+
+describe('SelectInput - the local language variants', () => {
+  const getOptions = async (timeZone: string) => {
+    resetSystemRegion();
+    vi.spyOn(Intl.DateTimeFormat.prototype, 'resolvedOptions').mockReturnValue({
+      timeZone,
+    } as Intl.ResolvedDateTimeFormatOptions);
+    useJwStore().jwLanguages = {
+      list: LANGUAGES_WITH_VARIANT,
+      updated: new Date(),
+    };
+    useCongregationSettingsStore().congregations = {
+      test: { ...defaultSettings, lang: 'F' },
+    };
+    useCurrentStateStore().currentCongregation = 'test';
+    wrapper = mount(SelectInput, {
+      props: { list: 'languageVariants', modelValue: 'auto' },
+    });
+    await flushPromises();
+    vi.restoreAllMocks();
+    return wrapper.findComponent(QSelect).props('options');
+  };
+
+  it("names the one of this computer's region", async () => {
+    expect(await getOptions('America/Toronto')).toEqual([
+      { label: 'Français (Canada) · auto', value: 'auto' },
+      { label: 'Français (Canada)', value: 'FCA' },
+      { label: 'None', value: 'none' },
+    ]);
+  });
+
+  it('says so when there is none there', async () => {
+    expect((await getOptions('Europe/Paris'))?.[0]).toEqual({
+      label: "Auto: none for this computer's region",
+      value: 'auto',
+    });
+  });
+
+  it('filters the options when typing', async () => {
+    await getOptions('America/Toronto');
+    if (!wrapper) throw new Error('SelectInput was not mounted');
+    const select = wrapper.findComponent(QSelect);
+    select.vm.$emit('filter', 'none', (fn: () => void) => fn());
+    await flushPromises();
+    expect(select.props('options')).toEqual([{ label: 'None', value: 'none' }]);
   });
 });
 

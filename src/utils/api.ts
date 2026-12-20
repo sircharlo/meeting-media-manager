@@ -820,6 +820,29 @@ export const fetchPubMediaLinks = async (
 };
 
 /**
+ * Fetches a media item in a language, by its ID.
+ * @param lang The language's code.
+ * @param key The item's ID, the same in every language (as
+ * `languageAgnosticNaturalKey` has it).
+ * @param base The base domain to fetch the media items from.
+ * @param online Whether the application is online.
+ * @returns The media item, if it's available in that language.
+ */
+export const fetchMediaItem = async (
+  lang: JwLangCode,
+  key: string,
+  base: string,
+  online?: boolean,
+) => {
+  const response = await fetchJson<MediaItemsMediator>(
+    `${base}/v1/media-items/${lang}/${key}`,
+    undefined,
+    online,
+  );
+  return response?.media?.[0];
+};
+
+/**
  * Fetches the media items for the given publication.
  * @param publication The publication to fetch the media items for.
  * @param base The base domain to fetch the media items from.

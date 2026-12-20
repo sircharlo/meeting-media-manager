@@ -90,6 +90,9 @@ export const backfillQuickStartTourSeen = (
  * `defaultSettings` for every key, including these.
  */
 export const missingSettingsBackfillOverrides: Partial<SettingsValues> = {
+  // Their videos stay those of the media language: "Did you know?" suggests
+  // the local variant where there's one. New congregations get 'auto'.
+  langVariant: 'none',
   // Existing installs already relied on the whole row being draggable, with
   // no handle at all - keep that exact behavior instead of introducing new
   // UI chrome unasked for. New congregations get the real default (true).
