@@ -88,19 +88,19 @@ Dodatni jezik, ki se uporablja, kadar multimedijska vsebina ni na voljo v osnovn
 
 **Privzeto**: Prazno
 
-### Local Language Variant {#local-language-variant}
+### Lokalna jezikovna različica {#local-language-variant}
 
 <!-- **Setting**: `langVariant` -->
 
-Some videos are also available in a regional variant of the meeting language, such as Canadian French for French. This setting chooses that variant, and only shows when the meeting language has one.
+Nekateri videoposnetki so na voljo tudi v regionalni različici jezika shoda, na primer v kanadski francoščini namesto običajne francoščine. Ta nastavitev omogoča izbiro takšne različice in je prikazana samo, kadar je na voljo za jezik shoda.
 
-When a video is available in the variant, M³ uses that version if it's as long as the usual one: it's then the same film, with its own soundtrack. If the two aren't the same length, the variant's version may be an older or newer edition of the video, so M³ keeps the usual one and marks the video in the media list with an orange button. Click it to compare both versions side by side, with pictures taken from both at the same moments, and choose the one to use. M³ remembers that choice for the video.
+Ko je videoposnetek na voljo v regionalni različici, M³ uporabi to različico, če je enako dolga kot običajna: v tem primeru gre za isti videoposnetek z drugačnim zvokom. Če različici nista enako dolgi, je regionalna različica lahko starejša ali novejša izdaja videoposnetka. Klikni ga, da vzporedno primerjaš obe različici s sličicami, zajetimi v istih trenutkih, in izbereš želeno. M³ si tvojo izbiro za ta videoposnetek zapomni.
 
-When the local version is the same film (or chosen by hand), M³ looks for it first, then the meeting language, then the fallback language. Otherwise, M³ looks in the meeting language first, then the variant, then the fallback language.
+Kadar gre pri lokalni različici za isti videoposnetek (ali kadar jo izbereš ročno), M³ najprej išče v lokalni jezikovni različici, nato v jeziku shoda in nazadnje v nadomestnem jeziku. V nasprotnem primeru M³ najprej išče v jeziku shoda, nato v regionalni različici in nazadnje v nadomestnem jeziku.
 
-**Options**: Automatic, one of the meeting language's variants, or None. Automatic picks the variant of the computer's region, from its time zone and regional settings. The computer's location isn't looked up or sent anywhere.
+**Možnosti**: Samodejno, ena od regionalnih različic jezika shoda ali Brez. Možnost Samodejno izbere regionalno različico na podlagi časovnega pasu in regionalnih nastavitev računalnika. Lokacija računalnika se ne preverja in se nikamor ne pošilja.
 
-**Default**: Automatic for new profiles, None for profiles created before this setting existed
+**Privzeto**: Samodejno za nove profile, Brez za profile, ustvarjene pred uvedbo te nastavitve.
 
 ### Dan shoda med tednom {#midweek-meeting-day}
 
