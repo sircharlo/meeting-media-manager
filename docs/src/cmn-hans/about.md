@@ -98,7 +98,7 @@ M³ 是一套完整的聚会媒体管理工具，可以帮助你自动下载、�
 
 M³ 本身也已经由志愿者翻译成多种语言。你可以设置 M³ 界面显示的语言，它与媒体下载所用的语言相互独立。这意味着您可以使用首选语言操作 M³，同时下载任何其他支持语言的媒体。
 
-关于备用媒体语言和字幕语言的详细说明，请参阅 [FAQ](faq#language-support)。
+For details about the secondary media language and subtitles, see the [FAQ](faq#language-support).
 
 ## 系统要求 {#system-requirements}
 
