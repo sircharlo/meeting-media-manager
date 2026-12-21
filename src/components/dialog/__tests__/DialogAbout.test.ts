@@ -190,7 +190,9 @@ describe('DialogAbout release notes', () => {
       },
     });
 
-    globalThis.dispatchEvent(new Event('resize'));
+    // A scroll event, not a window resize: Quasar's Screen plugin answers a
+    // resize with a timer that can outlive the test environment.
+    text.dispatchEvent(new Event('scroll'));
     await flushPromises();
     expect(text.classList.contains('feature-spotlight__text--fade')).toBe(true);
 
