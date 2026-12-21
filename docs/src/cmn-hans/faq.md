@@ -35,7 +35,7 @@ M³ 支持 Windows、macOS 和 Linux：
 - **媒体**：可以下载耶和华见证人官方网站提供的数百种语言的媒体
 - **应用程序界面**：M³ 界面提供多种语言
 - **分别设置**：界面语言和媒体下载语言可以分别设置
-- **备用语言**：主要语言没有相应媒体时，可以使用备用媒体语言
+- **Secondary media language**: Choose a language to use when media isn't available in the media language
 - **字幕支持**：可以下载并显示多种语言的字幕
 
 ## 安装与设置 {#installation-setup}
@@ -262,7 +262,7 @@ M³ 在您的电脑上播放带有声音的媒体，但当使用 OBS Studio 时�
 1. **界面语言**：确认界面显示语言
 2. **媒体语言**：确认媒体下载语言
 3. **语言可用性**：确认该语言在耶和华见证人官方网站上有相应内容
-4. **备用语言**：可以尝试设置备用媒体语言
+4. **Secondary Media Language**: Try setting a secondary media language
 
 ### :wrench: M³ 更新后无法启动。我该怎么办？ {#faq-update-interrupted}
 
