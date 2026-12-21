@@ -68,7 +68,7 @@ Te i’oa o tō ’oe ’amuira’a. E fa’a’ohipahia teie nō te fa’anahor
 
 **Fa’anahora’a tumu**: ’Aita e mea (e tano ’ia fa’ata’ahia i te taime o te fa’anahora’a)
 
-### Reo o te putuputura’a {#meeting-language}
+### Media Language {#meeting-language}
 
 <!-- **Setting**: `lang` -->
 
@@ -78,7 +78,7 @@ Te reo tumu nō te tairi-mana’o-ra’a i te mau rorouira. E tano teie ia tu’
 
 **Fa’anahora’a tumu**: Reo Peretānia (E)
 
-### Reo nō te fa’aho’i-ra’a {#fallback-language}
+### Secondary Media Language {#fallback-language}
 
 <!-- **Setting**: `langFallback` -->
 
@@ -92,13 +92,13 @@ Hō’ē reo piti nō te fa’a’ohipa i te taime ’aita te rorouira i te reo 
 
 <!-- **Setting**: `langVariant` -->
 
-E vai ato’a te tahi mau video i roto i te hō’ē variant o te reo o te mau putuputura’a, mai te Farāni Kanata no te Farāni. E mā’iti teie fa’anahora’a i taua variant ra, ’e e fa’a’ite noa te reira mai te mea ē e vai te hō’ē variant o te reo o te mau putuputura’a.
+Some videos are also available in a regional variant of the media language, such as Canadian French for French. This setting chooses that variant, and only shows when the media language has one.
 
 Mai te mea ē e vai te hō’ē video i roto i te variant, e fa’a’ohipa M³ i taua version ra mai te mea ē ho’i te roa o te reira: e ho’i te video, ma tōna iho soundtrack. Mai te mea ē ’ere i te ho’i te roa o te piti, e tahito a’e paha, ’aore rā e ’āpī a’e i te video te version o te variant, nō reira e fa’a’ohipa noa M³ i te version e fa’a’ohipahia ma’a ’e e fa’a’ite i te video i roto i te tāpura media ma te hō’ē pati’a ’ānani. ’A pati i te reira nō te fa’aāite i te piti version pīha’i, ma te mau hōho’a no te piti i te ho’ē taime, ’e ’a mā’iti i te mea e fa’a’ohipahia. E ha’amana’o M³ i taua mā’itira’a ra no te video.
 
-Mai te mea ē ho’i te video o te version i tō ’oe region (’aore rā ua mā’itihia ma te rima), e imi mua M³ i te reira, i muri iho i te reo o te putuputura’a, i muri iho i te reo nō te fa’aho’i-ra’a. Mai te mea ē ’ere, e imi mua M³ i roto i te reo o te putuputura’a, i muri iho i roto i te variant, i muri iho i te reo nō te fa’aho’i-ra’a.
+When the local version is the same film (or chosen by hand), M³ looks for it first, then the media language, then the secondary media language. Otherwise, M³ looks in the media language first, then the variant, then the secondary media language.
 
-**Mau mā’itira’a**: ’A’ano noa, te hō’ē o te mau variant o te reo o te putuputura’a, ’aore rā ’Aita. E mā’iti te ’A’ano noa i te variant o te region o te roro uira, ’ia au i te vāhi hora ’e i te mau fa’anahora’a o te region. ’Aita te vāhi o te roro uira e imihia, e ’aita ato’a e vaiihohia i te tahi vāhi.
+**Options**: Automatic, one of the media language's variants, or None. E mā’iti te ’A’ano noa i te variant o te region o te roro uira, ’ia au i te vāhi hora ’e i te mau fa’anahora’a o te region. ’Aita te vāhi o te roro uira e imihia, e ’aita ato’a e vaiihohia i te tahi vāhi.
 
 **Fa’anahora’a tumu**: ’A’ano noa no te mau tōfati ’āpī, ’Aita no te mau tōfati i fa’atupu ’a fa’ata’ahia ai teie fa’anahora’a
 
