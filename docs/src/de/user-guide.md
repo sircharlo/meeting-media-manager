@@ -445,7 +445,7 @@ Konfigurieren Sie benutzerdefinierte Tastenkürzel für einen effizienten Betrie
 
 - Medienspracheinstellung prüfen
 - Sicherstellen, dass die Sprache auf JW.org verfügbar ist
-- Ausweichsprache ausprobieren
+- Try a secondary media language
 - Oberflächenspracheinstellung prüfen
 
 #### Einstellungs-PIN vergessen {#user-guide-forgotten-settings-pin}
