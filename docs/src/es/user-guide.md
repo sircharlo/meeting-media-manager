@@ -445,7 +445,7 @@ Configura atajos de teclado personalizados para trabajar con eficiencia:
 
 - Revisa la configuración del idioma de los archivos multimedia
 - Asegúrate de que el idioma esté disponible en JW.org
-- Prueba con un idioma alternativo
+- Try a secondary media language
 - Revisa la configuración del idioma de la interfaz
 
 #### PIN de configuración olvidado {#user-guide-forgotten-settings-pin}
