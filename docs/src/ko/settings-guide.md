@@ -88,19 +88,19 @@ M³의 화면 테마를 설정합니다.
 
 **기본값**: 없음
 
-### Local Language Variant {#local-language-variant}
+### 현지 언어 변형 {#local-language-variant}
 
 <!-- **Setting**: `langVariant` -->
 
-Some videos are also available in a regional variant of the meeting language, such as Canadian French for French. This setting chooses that variant, and only shows when the meeting language has one.
+일부 동영상은 캐나다 프랑스어처럼 집회 언어의 지역 변형으로도 제공됩니다. 이 설정은 해당 변형을 선택하며, 집회 언어에 변형이 있을 때만 표시됩니다.
 
-When a video is available in the variant, M³ uses that version if it's as long as the usual one: it's then the same film, with its own soundtrack. If the two aren't the same length, the variant's version may be an older or newer edition of the video, so M³ keeps the usual one and marks the video in the media list with an orange button. Click it to compare both versions side by side, with pictures taken from both at the same moments, and choose the one to use. M³ remembers that choice for the video.
+동영상이 변형으로 제공되는 경우, M³는 평소 버전과 길이가 같으면 그 버전을 사용합니다. 이때 같은 동영상에 자체 음성만 다릅니다. 두 버전의 길이가 다르면 변형 버전이 동영상의 이전 또는 이후 버전일 수 있으므로, M³는 평소 버전을 유지하고 미디어 목록에서 주황색 버튼으로 표시합니다. 그 버튼을 누르면 같은 순간의 사진을 사용하여 두 버전을 나란히 비교하고 사용할 버전을 선택할 수 있습니다. M³는 해당 동영상에 대해 그 선택을 기억합니다.
 
-When the local version is the same film (or chosen by hand), M³ looks for it first, then the meeting language, then the fallback language. Otherwise, M³ looks in the meeting language first, then the variant, then the fallback language.
+현지 버전이 같은 동영상이거나 직접 선택한 경우, M³는 현지 버전을 먼저 찾은 다음 집회 언어, 대체 언어 순으로 찾습니다. 그렇지 않으면 M³는 집회 언어, 변형, 대체 언어 순으로 찾습니다.
 
-**Options**: Automatic, one of the meeting language's variants, or None. Automatic picks the variant of the computer's region, from its time zone and regional settings. The computer's location isn't looked up or sent anywhere.
+**옵션**: 자동, 집회 언어의 변형 중 하나 또는 없음 자동은 컴퓨터의 시간대와 지역 설정을 바탕으로 컴퓨터 지역의 변형을 선택합니다. 컴퓨터의 위치는 조회하거나 어디에도 전송하지 않습니다.
 
-**Default**: Automatic for new profiles, None for profiles created before this setting existed
+**기본값**: 새 프로필은 자동, 이 설정이 생기기 전에 만든 프로필은 없음
 
 ### 평일 집회 요일 {#midweek-meeting-day}
 
