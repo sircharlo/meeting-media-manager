@@ -88,19 +88,19 @@ Lugha ya pili ya kutumia wakati media haipatikani kwa lugha kuu.
 
 **Chaguo-msingi**: Hakuna
 
-### Local Language Variant {#local-language-variant}
+### Lahaja ya kikanda ya lugha {#local-language-variant}
 
 <!-- **Setting**: `langVariant` -->
 
-Some videos are also available in a regional variant of the meeting language, such as Canadian French for French. This setting chooses that variant, and only shows when the meeting language has one.
+Baadhi ya video pia zinapatikana katika lahaja ya kikanda ya lugha ya mkutano, kama vile Kifaransa cha Kanada kwa Kifaransa. Mpangilio huu huchagua lahaja hiyo, na huonekana tu wakati lugha ya mkutano ina lahaja.
 
-When a video is available in the variant, M³ uses that version if it's as long as the usual one: it's then the same film, with its own soundtrack. If the two aren't the same length, the variant's version may be an older or newer edition of the video, so M³ keeps the usual one and marks the video in the media list with an orange button. Click it to compare both versions side by side, with pictures taken from both at the same moments, and choose the one to use. M³ remembers that choice for the video.
+Wakati video inapatikana katika lahaja, M³ hutumia toleo hilo ikiwa lina urefu sawa na toleo la kawaida: wakati huo ni filamu hiyo hiyo, yenye sauti yake mwenyewe. Ikiwa hizi mbili hazina urefu sawa, toleo la lahaja linaweza kuwa toleo la zamani au jipya la video, kwa hiyo M³ huweka toleo la kawaida na huonyesha video hiyo kwenye orodha ya media kwa kitufe cha rangi ya machungwa. Bofya kitufe hicho ili kulinganisha matoleo yote mawili kando kwa kando, na picha zilizochukuliwa kutoka yote mawili kwa wakati mmoja, na uchague toleo la kutumia. M³ hukumbuka chaguo hilo kwa ajili ya video hiyo.
 
-When the local version is the same film (or chosen by hand), M³ looks for it first, then the meeting language, then the fallback language. Otherwise, M³ looks in the meeting language first, then the variant, then the fallback language.
+Wakati toleo la eneo ni filamu hiyo hiyo (au limechaguliwa kwa mkono), M³ hulitafuta kwanza, kisha lugha ya mkutano, kisha lugha ya akiba. Vinginevyo, M³ hutafuta kwa lugha ya mkutano kwanza, kisha lahaja, kisha lugha ya akiba.
 
-**Options**: Automatic, one of the meeting language's variants, or None. Automatic picks the variant of the computer's region, from its time zone and regional settings. The computer's location isn't looked up or sent anywhere.
+**Chaguo**: Kiotomatiki, mojawapo ya lahaja za lugha ya mkutano, au Hakuna. Kiotomatiki huchagua lahaja ya eneo la kompyuta, kutoka eneo lake la saa na mipangilio ya kikanda. Mahali kompyuta ilipo hakutafutwi wala kutumwa mahali popote.
 
-**Default**: Automatic for new profiles, None for profiles created before this setting existed
+**Chaguo-msingi**: Kiotomatiki kwa wasifu mpya, Hakuna kwa wasifu ulioundwa kabla ya mpangilio huu kuwepo
 
 ### Siku ya Mkutano wa Katikati ya Juma {#midweek-meeting-day}
 
