@@ -8241,7 +8241,7 @@ __metadata:
     vue: "npm:^3.5.47"
     vue-eslint-parser: "npm:^10.5.1"
     vue-i18n: "npm:^11.5.1"
-    vue-router: "npm:^5.7.1"
+    vue-router: "npm:^5.7.5"
     vue-tsc: "npm:^3.4.1"
     vue-zoomable: "npm:^1.2.8"
     yauzl: "npm:^3.4.0"
@@ -12182,9 +12182,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vue-router@npm:^5.7.1":
-  version: 5.7.1
-  resolution: "vue-router@npm:5.7.1"
+"vue-router@npm:^5.7.5":
+  version: 5.7.5
+  resolution: "vue-router@npm:5.7.5"
   dependencies:
     "@vue-macros/common": "npm:^3.1.4"
     "@vue/devtools-api": "npm:^8.2.1"
@@ -12204,10 +12204,10 @@ __metadata:
     unplugin-utils: "npm:^0.3.2"
   peerDependencies:
     "@pinia/colada": ^2.0.2
-    "@vue/compiler-sfc": ^3.5.34 || ^3.6.0-0 || ^4.0.0
+    "@vue/compiler-sfc": ^3.5.34 || ^3.6.0-0 || ^4.0.0-0
     pinia: ^3.0.4 || ^4.0.2
     vite: ^7.3.0 || ^8.0.0
-    vue: ^3.5.34 || ^3.6.0-0 || ^4.0.0
+    vue: ^3.5.34 || ^3.6.0-0 || ^4.0.0-0
   peerDependenciesMeta:
     "@pinia/colada":
       optional: true
@@ -12217,7 +12217,7 @@ __metadata:
       optional: true
     vite:
       optional: true
-  checksum: 10c0/0490d8b4467645e83e945916cefad878a4e86f51239f993c9d17b0b37fa0e9596a73e69370de31e0748ad8154ff41d1a10d80dfffc0eb2569a31fcb5351778cd
+  checksum: 10c0/70b821cd1a4d65c259884d68caa362f1e7f05e39b64aac210d2de315be5e45e5eac0b69c0046ed97fe4c6fa043deed61d45e6c66d89c45841cce3d659ea1670b
   languageName: node
   linkType: hard
 
