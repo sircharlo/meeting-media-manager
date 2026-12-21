@@ -2149,14 +2149,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@pinia/testing@npm:^2.0.2":
-  version: 2.0.2
-  resolution: "@pinia/testing@npm:2.0.2"
+"@pinia/testing@npm:^2.0.3":
+  version: 2.0.3
+  resolution: "@pinia/testing@npm:2.0.3"
   dependencies:
-    nostics: "npm:^1.2.0"
+    nostics: "npm:^1.4.0"
   peerDependencies:
-    pinia: ">=4.1.0"
-  checksum: 10c0/53d679f645b41b6ff3adb352fbd2e1324a0d5a28bb77c304780b3182731e29f2edead2fbf850700610d1ffdc50cb90919d0ec7145538057ad3c6d56d272ef56b
+    pinia: ">=4.1.1"
+  checksum: 10c0/f7e2bf31fdaa59b6fefec4b31f98f47d89453d8e852b5f4108ecfd47709efc0affff59aef8fc646fb401c0f5dce2e1923f2e7b844415a3b47e8f2f921767a0ad
   languageName: node
   linkType: hard
 
@@ -8283,7 +8283,7 @@ __metadata:
     "@intlify/message-compiler": "npm:11.5.2"
     "@intlify/unplugin-vue-i18n": "npm:^11.2.9"
     "@numairawan/video-duration": "npm:^1.0.0"
-    "@pinia/testing": "npm:^2.0.2"
+    "@pinia/testing": "npm:^2.0.3"
     "@quasar/app-vite": "npm:^3.10.4"
     "@quasar/extras": "npm:^2.1.0"
     "@quasar/vite-plugin": "npm:^2.0.2"
@@ -9012,7 +9012,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"nostics@npm:^1.2.0, nostics@npm:^1.4.0":
+"nostics@npm:^1.4.0":
   version: 1.4.0
   resolution: "nostics@npm:1.4.0"
   checksum: 10c0/a1498d6e15d61c6d212f501eddbbdf2e72ebfe44a6b6d3823fefb13f365e8319b9756ecfb7a022da978766d65646e3a70fc8c05f60b312ef5981e482b4d73cc4
