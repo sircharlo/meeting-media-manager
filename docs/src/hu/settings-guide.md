@@ -88,19 +88,19 @@ Egy másodlagos nyelv, amelyet akkor kell használni, ha az elsődleges nyelven 
 
 **Alapértelmezett**: Nincs
 
-### Local Language Variant {#local-language-variant}
+### Helyi nyelvváltozat {#local-language-variant}
 
 <!-- **Setting**: `langVariant` -->
 
-Some videos are also available in a regional variant of the meeting language, such as Canadian French for French. This setting chooses that variant, and only shows when the meeting language has one.
+Néhány videó az összejövetel nyelvének egy regionális változatában is elérhető, például francia nyelvhez kanadai francia. Ez a beállítás választja ki ezt a változatot, és csak akkor látható, ha az összejövetel nyelvének van ilyen változata.
 
-When a video is available in the variant, M³ uses that version if it's as long as the usual one: it's then the same film, with its own soundtrack. If the two aren't the same length, the variant's version may be an older or newer edition of the video, so M³ keeps the usual one and marks the video in the media list with an orange button. Click it to compare both versions side by side, with pictures taken from both at the same moments, and choose the one to use. M³ remembers that choice for the video.
+Ha egy videó elérhető a változatban, az M³ akkor használja, ha olyan hosszú, mint a szokásos: ilyenkor ugyanaz a film, csak a saját hangsávjával. Ha a kettő nem egyforma hosszú, a változat verziója a videó régebbi vagy újabb kiadása lehet, ezért az M³ megtartja a szokásosat, és narancssárga gombbal jelöli meg a videót a médialistában. Kattintson rá a két változat egymás melletti összehasonlításához, mindkettőből ugyanazokból a pillanatokból származó képekkel, és válassza ki, melyiket használja. Az M³ megjegyzi ezt a választást a videóhoz.
 
-When the local version is the same film (or chosen by hand), M³ looks for it first, then the meeting language, then the fallback language. Otherwise, M³ looks in the meeting language first, then the variant, then the fallback language.
+Ha a helyi változat ugyanaz a film (vagy kézzel választotta), az M³ először azt keresi meg, majd az összejövetel nyelvét, majd a tartalék nyelvet. Ellenkező esetben az M³ először az összejövetel nyelvén, majd a változatban, majd a tartalék nyelven keres.
 
-**Options**: Automatic, one of the meeting language's variants, or None. Automatic picks the variant of the computer's region, from its time zone and regional settings. The computer's location isn't looked up or sent anywhere.
+**Opciók**: Automatikus, az összejövetel nyelvének egyik változata vagy Nincs. Az Automatikus a számítógép régiójának változatát választja ki, az időzónája és regionális beállításai alapján. A számítógép helyét az M³ nem kérdezi le, és nem küldi sehová.
 
-**Default**: Automatic for new profiles, None for profiles created before this setting existed
+**Alapértelmezett**: Automatikus az új profiloknál, Nincs a beállítás megjelenése előtt létrehozott profiloknál
 
 ### Hét közbeni összejövetel napja {#midweek-meeting-day}
 
