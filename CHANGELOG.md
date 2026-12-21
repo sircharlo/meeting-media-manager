@@ -12,6 +12,11 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - ✨ **Remote View**: A new setting, **Always show raised hands as a list**, keeps the Zoom participants whose hand is raised in the numbered list beside the timer at all times, instead of the large yellow hand and names line, even without Focus layout or a picture or video. It's off by default, under Remote View in Settings.
 - ✨ **Local Language Variant**: Use the regional version of a video when the official website has one, such as Canadian French for a French congregation in Canada. M³ uses it when it's as long as the usual version, since it's then the same film with its own soundtrack. If the length differs, it's a different film: M³ keeps the usual version and marks the video in the media list. That button opens a side-by-side comparison of both versions, with pictures taken from both at the same moments, to choose the one to use. The new **Local language variant** setting, under the media language, picks the variant from the computer's time zone and regional settings, without looking up its location. It's on for new profiles. Existing profiles keep it off, and M³ suggests it when their region has a variant. The video browser also marks the videos available in the local variant.
 
+### 🛠️ Improvements and Tweaks
+
+- 🛠️ **About**: Show the latest features in a cleaner, easier-to-read card that stays on each feature until you move to the next one, with bold text and code shown as such instead of their Markdown markers. Fade the bottom of a long description only while there's more to read, and shrink the card in a short window rather than scrolling the whole dialog.
+- 🛠️ **Feature Suggestions**: Give the "Did you know?" window the About dialog's card style, with the same badge and the app's usual buttons.
+
 ### 🐞 Bug Fixes
 
 - 🐞 **Media Fetching**: Keep a long meeting video that's played from the internet rather than downloaded in the media language when a secondary media language is set: its version in the secondary language could replace it. Keep a Bible passage's recording from being added twice in that case.
