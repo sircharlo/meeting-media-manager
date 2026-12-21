@@ -445,7 +445,7 @@ Te fa’anahora’a i te mau rāve’a pāpa’i-’āpee ta’a ’ē nō te �
 
 - ’A hi’o i te fa’anahora’a reo nō te mau ripene
 - ’A ha’apāpū ē, te vai ra te reo i roto i te pae nō te JW.org
-- ’A tamata i te tahi atu reo
+- Try a secondary media language
 - ’A hi’o i te fa’anahora’a reo nō te interface
 
 #### PIN o te mau fa’anahora’a i mo’ehia {#user-guide-forgotten-settings-pin}
