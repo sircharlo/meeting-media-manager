@@ -10,6 +10,7 @@ import { settingsDefinitions } from 'src/constants/settings';
 import { syncMeetingScheduleManually } from 'src/helpers/congregation-schedule';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { resetFeatureNudgesForCurrentProfile } from 'src/helpers/feature-nudges';
+import { keepMediaInOneIntegration } from 'src/helpers/media-sharing-transition';
 import { isZoomSetupNeeded } from 'src/helpers/zoom';
 import { getDateDiff, getSpecificWeekday, isInPast } from 'src/utils/date';
 import { parseZoomMeetingId } from 'src/utils/zoom';
@@ -182,6 +183,8 @@ export const performActions = (actions: SettingsItemAction[] | undefined) => {
         globalThis.dispatchEvent(new CustomEvent('openRemoteViewPairing'));
       } else if (action === 'resetFeatureNudges') {
         resetFeatureNudgesForCurrentProfile();
+      } else if (action === 'keepMediaInOneIntegration') {
+        keepMediaInOneIntegration();
       } else if (action === 'openZoomSetupAssistantIfNeeded') {
         // Turning the Zoom Meeting Manager on opens the assistant, unless
         // it was already set up (so finishing the assistant, which turns

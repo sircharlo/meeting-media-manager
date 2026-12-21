@@ -392,6 +392,35 @@ describe('isUsablePath', () => {
     await expect(inspectPath('/tmp/cache')).resolves.toEqual({ usable: true });
   });
 
+  it('reports a folder that keeps failing the same way once, checking it each time', async () => {
+    const error = Object.assign(
+      new Error("EROFS: read-only file system, mkdir '/media/usb/.cache-test'"),
+      { code: 'EROFS' },
+    );
+    mkdirMock.mockRejectedValue(error);
+
+    const { inspectPath } = await import('../fs');
+
+    for (let attempt = 0; attempt < 3; attempt++) {
+      await expect(inspectPath('/media/usb')).resolves.toMatchObject({
+        code: 'EROFS',
+        usable: false,
+      });
+    }
+
+    expect(mkdirMock).toHaveBeenCalledTimes(3);
+    expect(addElectronBreadcrumbMock).toHaveBeenCalledTimes(3);
+    expect(captureElectronErrorMock).toHaveBeenCalledOnce();
+
+    // Another folder, or another failure, is still reported.
+    await inspectPath('/media/other');
+    mkdirMock.mockRejectedValue(
+      Object.assign(new Error('EIO'), { code: 'EIO' }),
+    );
+    await inspectPath('/media/usb');
+    expect(captureElectronErrorMock).toHaveBeenCalledTimes(3);
+  });
+
   it('calls no folder at all unusable', async () => {
     const { inspectPath, isUsablePath } = await import('../fs');
 

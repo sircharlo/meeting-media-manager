@@ -184,6 +184,23 @@ describe("a meeting whose publication can't be read", () => {
     expect(database.picturesRead).toBe(2);
   });
 
+  it("doesn't count another meeting's failed reads against it", async () => {
+    // Another meeting, fetched alongside, fails a read while this one's are
+    // all fine: the app-wide count goes up during this fetch.
+    const answer = executeQuery.getMockImplementation();
+    executeQuery.mockImplementationOnce(async (db, query) => {
+      database.failedReads += 1;
+      return (await answer?.(db, query)) ?? [];
+    });
+
+    await fetchMedia();
+
+    expect(titles()).toEqual(['Picture 1', 'Picture 2', 'Picture 3']);
+    // Fetched again on its own, where the count stays put.
+    expect(meetingDay().status).toBe('complete');
+    expect(database.picturesRead).toBe(2);
+  });
+
   it('keeps the media it had, and shows an error, while the failure lasts', async () => {
     await fetchMedia();
     database.failures = Infinity;

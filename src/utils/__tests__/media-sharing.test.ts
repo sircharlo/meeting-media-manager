@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import {
+  getZoomMediaSharingInConflict,
   getZoomShareChange,
   isMediaShownInObs,
   isMediaSplitBetweenObsAndZoom,
@@ -136,6 +137,51 @@ describe('sharing media between OBS Studio and Zoom', () => {
           'picture.jpg',
         ),
       ).toBe('none');
+    });
+  });
+
+  describe('getZoomMediaSharingInConflict', () => {
+    const bothShare = {
+      ...obsWithShortcut,
+      obsSplitMediaWithZoom: false,
+      zoomMeetingManagerAutomateMediaSharing: true,
+      zoomMeetingManagerEnable: true,
+    };
+
+    it("lists Zoom's media sharing left on with the media scene once the option is off", () => {
+      expect(getZoomMediaSharingInConflict(bothShare)).toEqual([
+        'zoomEnable',
+        'zoomMeetingManagerAutomateMediaSharing',
+      ]);
+      expect(
+        getZoomMediaSharingInConflict({ ...bothShare, zoomEnable: false }),
+      ).toEqual(['zoomMeetingManagerAutomateMediaSharing']);
+    });
+
+    it('counts automated sharing that comes back once the Zoom Meeting Manager is on', () => {
+      expect(
+        getZoomMediaSharingInConflict({
+          ...bothShare,
+          zoomEnable: false,
+          zoomMeetingManagerEnable: false,
+        }),
+      ).toEqual(['zoomMeetingManagerAutomateMediaSharing']);
+    });
+
+    it('lists nothing while the option is on, or without a media scene', () => {
+      expect(
+        getZoomMediaSharingInConflict({
+          ...bothShare,
+          obsSplitMediaWithZoom: true,
+        }),
+      ).toEqual([]);
+      expect(
+        getZoomMediaSharingInConflict({ ...bothShare, obsMediaScene: null }),
+      ).toEqual([]);
+      expect(
+        getZoomMediaSharingInConflict({ ...bothShare, obsEnable: false }),
+      ).toEqual([]);
+      expect(getZoomMediaSharingInConflict(undefined)).toEqual([]);
     });
   });
 });

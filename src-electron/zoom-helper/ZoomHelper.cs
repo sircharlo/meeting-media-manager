@@ -4100,8 +4100,12 @@ namespace M3.ZoomHelper
             // Privacy-safe diagnostics for MMM-V2-3NC: how many entries the
             // picker showed, whether any matched M3's window title and whether
             // a visible media window existed. Entry names stay out of reports.
+            // Listed is what the lookup that waits for the entry found (see
+            // SelectShareWindow): a scan after the attempts to select it could
+            // miss an entry Zoom was redrawing, and say it isn't listed when
+            // it wasn't selected.
             var entryCount = SharePickerEntryCount(picker);
-            var windowListed = ShareItem(picker, windowTitle) != null;
+            var windowListed = problem != "window-to-share-not-found";
             var mediaWindowFound = !string.IsNullOrEmpty(windowTitle) && TopWindowsTitled(windowTitle).Count > 0;
             CloseSharePicker(picker);
             var result = new Dictionary<string, object>
@@ -4622,9 +4626,11 @@ namespace M3.ZoomHelper
         /// version, its visible windows' classes, every visible window's
         /// visible controls and their text (see AllWindowControls), the names
         /// of its toolbar and participants panel buttons, those of the share
-        /// toolbar, and the names M3 knows. Nothing personal: no window
-        /// titles, no participant rows, nothing in a list, and long numbers
-        /// are masked. Reads only, without moving the mouse or focus. After a
+        /// toolbar, and the names M3 knows. It leaves out what's personal as
+        /// far as it can tell: no window titles, no participant rows, nothing
+        /// in a list, and long numbers are masked; a name Zoom shows elsewhere,
+        /// such as in a notice, can still be read. Reads only, without moving
+        /// the mouse or focus. After a
         /// failed action, also the windows Zoom showed as it started (see
         /// WindowsBefore), so that one that came up meanwhile shows; and,
         /// first, how quickly Zoom answers (see ZoomAnswerMs).</summary>
@@ -5014,7 +5020,9 @@ namespace M3.ZoomHelper
         // mini view, its popped-out panels (such as the participants list),
         // sharing (the toolbar, the annotation layer and its button), Zoom's
         // home window, its menus' shadows, its notification toasts (one shows
-        // as sharing starts and stays briefly after it stops), its corner
+        // as sharing starts and stays briefly after it stops) and the shield
+        // that comes with one for a second or two as the meeting opens
+        // (DsToastShield, 7.2.5), its corner
         // notices (the "talking while muted" prompt, and the "note taking is
         // now available" notice that closes itself after 30 seconds) and its
         // meeting notices (the "your volume is low" strip, with its "Increase
@@ -5025,7 +5033,7 @@ namespace M3.ZoomHelper
         {
             MeetingWindowClass, FloatVideoClass, PoppedOutPanelClass, ShareToolbarClass, AnnotationLayerClass,
             AnnotateButtonClass, "ZPPTMainFrmWndClassEx", "ZPToolBarParentWndClass",
-            "ZoomShadowFrameClass", "VideoFrameWndClass", "DsToast", "CVoiceActivityDetectedDlgCls",
+            "ZoomShadowFrameClass", "VideoFrameWndClass", "DsToast", "DsToastShield", "CVoiceActivityDetectedDlgCls",
             "zMeetingNotificationWndClass", "ZPReactionAwarenessWndClass",
         };
 

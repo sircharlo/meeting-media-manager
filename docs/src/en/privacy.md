@@ -1,10 +1,10 @@
 # Privacy policy {#privacy-policy}
 
-Effective date: December 15, 2026
+Effective date: December 21, 2026
 
 Meeting Media Manager (M³) is a free, open-source app made by volunteers. This policy explains what data M³ handles and where it goes. It applies to every version of M³: the installers and portable version from this website, and the versions in the Microsoft Store and the Snap Store.
 
-**In short:** M³ has no accounts, no ads, and no advertising or marketing trackers. Your settings and media stay on your computer. To find and fix problems, M³ sends its developers diagnostic data: error reports, and information about each session and about how fast M³ runs. M³ leaves out of it what could identify you or your congregation, and your IP address isn't stored.
+**In short:** M³ has no accounts, no ads, and no advertising or marketing trackers. Your settings and media stay on your computer. To find and fix problems, M³ sends its developers diagnostic data: error reports, and information about each session and about how fast M³ runs. M³ makes every effort to leave out of it what could identify you or your congregation, and your IP address isn't stored.
 
 ## What stays on your computer {#on-your-computer}
 
@@ -47,6 +47,8 @@ Before sending its diagnostic data, M³ removes what could identify you or your 
 - the notes you add to media items;
 - the address in the Website setting, when it isn't the default one;
 - your user name, in the folder paths of its reports.
+
+There's one exception. When something goes wrong with Zoom, a report can also say what Zoom showed on screen, such as its windows and the names of its buttons, so that the problem can be understood. M³ makes every effort to leave out anything that could identify someone there: it leaves out what Zoom lists, such as participants, chat messages and the windows offered for sharing, and it hides long numbers, such as meeting IDs, passcodes and phone numbers. Zoom can show a name elsewhere too, such as in a notice that someone raised their hand, so M³ can't guarantee that no name is ever included in that part of a report.
 
 The data contains no name, email address or account, since M³ has none of these. M³ asks Sentry not to record your IP address, and Sentry is set not to store it.
 

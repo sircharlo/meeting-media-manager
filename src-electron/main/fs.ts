@@ -623,6 +623,23 @@ export async function getAppDataPath(): Promise<string> {
 
 const pathProbes = new Map<string, Promise<PathProbe>>();
 
+// The folder checks that failed and were reported this session: a folder
+// that keeps failing the same way (a drive that's gone, a read-only disk) is
+// checked again on each try, but reported once (the breadcrumbs still show
+// each failure).
+const reportedProbeFailures = new Set<string>();
+
+const isFirstProbeFailure = (
+  basePath: string,
+  code: string | undefined,
+  stage: PathProbeStage,
+) => {
+  const key = [basePath, code ?? '', stage].join('\n');
+  if (reportedProbeFailures.has(key)) return false;
+  reportedProbeFailures.add(key);
+  return true;
+};
+
 const getProbePathContext = (basePath: string) => {
   const resolvedBase = resolve(basePath);
   const testDir = join(resolvedBase, '.cache-test-' + uuid());
@@ -950,7 +967,11 @@ export function inspectPath(basePath?: string): Promise<PathProbe> {
           level: transientNetworkError ? 'warning' : 'error',
           message: '[isUsablePath] Probe failed',
         });
-        if (!PERMISSION_ERRORS.has(code ?? '') && !transientNetworkError) {
+        if (
+          !PERMISSION_ERRORS.has(code ?? '') &&
+          !transientNetworkError &&
+          isFirstProbeFailure(basePath, code, probeStage)
+        ) {
           captureElectronError(e, {
             contexts: {
               fn: {

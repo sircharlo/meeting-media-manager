@@ -636,28 +636,13 @@ describe('Zoom startup check', () => {
   });
 
   // MMM-V2-3MW: the meeting didn't open because Zoom showed its join error or
-  // its join preview instead of the meeting. The check stops waiting at once
-  // and says which one, instead of waiting 90 seconds.
-  it.each([
-    {
-      caption: "Zoom couldn't join it",
-      dialogs: ['zJoinMeetingFailedDlgClass'],
-      problem: 'zoom-check-problem-join-failed',
-      step: 'meeting: Zoom join failed dialog open (zjoinmeetingfaileddlgclass) after opening it, its ID typed as 999 999 9999',
-      windows: ['zJoinMeetingFailedDlgClass'],
-    },
-    {
-      caption: 'join preview',
-      dialogs: ['VideoPreviewWndClass', 'VideoPreviewFitPanelClass'],
-      problem: 'zoom-check-problem-join-preview',
-      step: 'meeting: Zoom join preview open (videopreviewwndclass or videopreviewfitpanelclass) after opening it, its ID typed as 999 999 9999',
-      windows: ['VideoPreviewWndClass', 'VideoPreviewFitPanelClass'],
-    },
-  ])(
-    'stops waiting when Zoom shows its join failure or preview, and says which ($caption)',
-    async ({ caption, dialogs, problem, step, windows }) => {
-      vi.useFakeTimers();
-      const { runZoomStartupCheck } = await import('../zoom-startup-check');
+  // its join preview instead of the meeting. The check says which one,
+  // instead of only that the meeting didn't open.
+  describe("when Zoom doesn't open the meeting", () => {
+    const JOIN_PREVIEW = ['VideoPreviewWndClass', 'VideoPreviewFitPanelClass'];
+
+    /** Zoom shows these windows instead of the meeting it was asked to open. */
+    const zoomShowsInstead = (dialogs: string[]) => {
       const launch = meetingClosedUntilLaunched();
       zoom.getZoomMeetingState.mockImplementation(async () => ({
         dialogs,
@@ -667,18 +652,18 @@ describe('Zoom startup check', () => {
       zoom.getZoomSnapshot.mockResolvedValue({
         meeting: false,
         sharing: false,
-        windows,
+        windows: dialogs,
         zoomVersion: '7.2.5.51704',
       });
+      return launch;
+    };
 
-      const outcome = runZoomStartupCheck();
-      await vi.advanceTimersByTimeAsync(3_100);
-
-      expect(await outcome).toBe('failed');
-      expect(launch).toHaveBeenCalledOnce();
-      // Two looks plan the check; the wait stopped on its first look instead
-      // of polling for 90 seconds.
-      expect(zoom.getZoomMeetingState).toHaveBeenCalledTimes(3);
+    const expectReported = async (
+      problem: string,
+      caption: string,
+      step: string,
+      windows: string[],
+    ) => {
       expect(useZoomStateStore().pause?.problems).toEqual([problem]);
       expect(failedCheck()?.caption).toContain(caption);
       await vi.waitFor(() =>
@@ -696,8 +681,77 @@ describe('Zoom startup check', () => {
           }),
         ),
       );
-    },
-  );
+    };
+
+    it('stops waiting at once when Zoom shows its join failure, and says so', async () => {
+      vi.useFakeTimers();
+      const { runZoomStartupCheck } = await import('../zoom-startup-check');
+      const launch = zoomShowsInstead(['zJoinMeetingFailedDlgClass']);
+
+      const outcome = runZoomStartupCheck();
+      await vi.advanceTimersByTimeAsync(3_100);
+
+      expect(await outcome).toBe('failed');
+      expect(launch).toHaveBeenCalledOnce();
+      // Two looks plan the check; the wait stopped on its first look instead
+      // of polling for 90 seconds.
+      expect(zoom.getZoomMeetingState).toHaveBeenCalledTimes(3);
+      await expectReported(
+        'zoom-check-problem-join-failed',
+        "Zoom couldn't join it",
+        'meeting: Zoom join failed dialog open (zjoinmeetingfaileddlgclass) after opening it, its ID typed as 999 999 9999',
+        ['zJoinMeetingFailedDlgClass'],
+      );
+    });
+
+    it('says Zoom waits at its join preview once it stays open for 30 seconds', async () => {
+      vi.useFakeTimers();
+      const { runZoomStartupCheck } = await import('../zoom-startup-check');
+      zoomShowsInstead(JOIN_PREVIEW);
+
+      let settled = false;
+      const outcome = runZoomStartupCheck().finally(() => {
+        settled = true;
+      });
+      // Time to press Join: not a failure yet.
+      await vi.advanceTimersByTimeAsync(30_000);
+      expect(settled).toBe(false);
+
+      await vi.advanceTimersByTimeAsync(3_100);
+
+      expect(await outcome).toBe('failed');
+      // Two looks plan the check, then a look every 3 seconds from the first
+      // sight of the preview until it had been open for 30 seconds.
+      expect(zoom.getZoomMeetingState).toHaveBeenCalledTimes(13);
+      await expectReported(
+        'zoom-check-problem-join-preview',
+        'join preview',
+        'meeting: Zoom join preview open (videopreviewwndclass or videopreviewfitpanelclass) after opening it, its ID typed as 999 999 9999',
+        JOIN_PREVIEW,
+      );
+    });
+
+    it('goes on with the check when someone joins from the join preview', async () => {
+      vi.useFakeTimers();
+      const { runZoomStartupCheck } = await import('../zoom-startup-check');
+      const launch = zoomShowsInstead(JOIN_PREVIEW);
+      let looksAtPreview = 0;
+      zoom.getZoomMeetingState.mockImplementation(async () => {
+        if (!launch.mock.calls.length) return { found: false, sharing: false };
+        looksAtPreview += 1;
+        // Join is pressed in the preview after three looks.
+        if (looksAtPreview > 3) return OPEN;
+        return { dialogs: JOIN_PREVIEW, found: false, sharing: false };
+      });
+
+      const outcome = runZoomStartupCheck();
+      await vi.runAllTimersAsync();
+
+      expect(await outcome).toBe('passed');
+      expect(useZoomStateStore().automationsPaused).toBe(false);
+      expect(zoom.runZoomSelfTest).toHaveBeenCalled();
+    });
+  });
 
   it('says there is no meeting ID when tested again with no meeting open, without reporting it', async () => {
     const { runZoomStartupCheck } = await import('../zoom-startup-check');
