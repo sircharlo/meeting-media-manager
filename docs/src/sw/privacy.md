@@ -1,10 +1,10 @@
 # Sera ya faragha {#privacy-policy}
 
-Tarehe ya kuanza kutumika: Desemba 15, 2026
+Tarehe ya kuanza kutumika: Desemba 21, 2026
 
 Meeting Media Manager (M³) ni programu ya bure na huria iliyoundwa na watu wa kujitolea. Sera hii inaeleza ni data gani M³ inashughulikia na inakwenda wapi. Inatumika kwa kila toleo la M³: visakinishi na toleo la kubebeka kutoka tovuti hii, na matoleo ya Microsoft Store na Snap Store.
 
-**Kwa ufupi:** M³ haina akaunti, haina matangazo, na haina vifuatiliaji vya matangazo au masoko. Mipangilio yako na media vinabaki kwenye kompyuta yako. Ili kupata na kurekebisha matatizo, M³ hutuma kwa wasanidi wake data ya utambuzi: ripoti za hitilafu, na taarifa kuhusu kila kipindi na kuhusu kasi ambayo M³ hufanya kazi. M³ huacha nje ya data hiyo kile kinachoweza kukutambulisha wewe au kutaniko lako, na anwani yako ya IP haihifadhiwi.
+**Kwa ufupi:** M³ haina akaunti, haina matangazo, na haina vifuatiliaji vya matangazo au masoko. Mipangilio yako na media vinabaki kwenye kompyuta yako. Ili kupata na kurekebisha matatizo, M³ hutuma kwa wasanidi wake data ya utambuzi: ripoti za hitilafu, na taarifa kuhusu kila kipindi na kuhusu kasi ambayo M³ hufanya kazi. M³ hufanya kila jitihada kuacha nje ya data hiyo kile kinachoweza kukutambulisha wewe au kutaniko lako, na anwani yako ya IP haihifadhiwi.
 
 ## Kinachobaki kwenye kompyuta yako {#on-your-computer}
 
@@ -47,6 +47,8 @@ Kabla ya kutuma data yake ya utambuzi, M³ huondoa kile kinachoweza kukutambulis
 - madokezo unayoongeza kwa vipengele vya media;
 - anwani iliyo katika mpangilio wa Tovuti, inapokuwa si chaguo-msingi;
 - jina lako la mtumiaji, katika njia za folda za ripoti zake.
+
+Kuna hali moja ya pekee. Tatizo linapotokea katika Zoom, ripoti inaweza pia kueleza kile ambacho Zoom ilionyesha kwenye skrini, kama vile madirisha yake na majina ya vitufe vyake, ili tatizo lieleweke. M³ hufanya kila jitihada kuacha nje kila kitu kinachoweza kumtambulisha mtu katika sehemu hiyo: huacha nje kile ambacho Zoom huorodhesha, kama vile washiriki, jumbe za gumzo na madirisha yanayotolewa kwa ajili ya kushirikisha, na huficha nambari ndefu, kama vile vitambulisho vya mikutano, nenosiri na nambari za simu. Zoom inaweza pia kuonyesha jina mahali pengine, kama vile katika arifa kwamba mtu fulani ameinua mkono, kwa hiyo M³ haiwezi kuhakikisha kwamba hakuna jina litakalojumuishwa kamwe katika sehemu hiyo ya ripoti.
 
 Data hiyo haina jina, anwani ya barua pepe au akaunti, kwa kuwa M³ haina yoyote kati ya hayo. M³ huomba Sentry kutorekodi anwani yako ya IP, na Sentry imewekwa kutohifadhi.
 

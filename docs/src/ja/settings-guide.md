@@ -88,19 +88,19 @@ M³の外観テーマを制御します。
 
 **デフォルト**: なし
 
-### Local Language Variant {#local-language-variant}
+### 地域の言語バリアント {#local-language-variant}
 
 <!-- **Setting**: `langVariant` -->
 
-Some videos are also available in a regional variant of the meeting language, such as Canadian French for French. This setting chooses that variant, and only shows when the meeting language has one.
+動画の中には，集会の言語の地域バリアントでも利用できるものがあります。例えば，フランス語に対するカナダフランス語です。この設定はそのバリアントを選ぶもので，集会の言語にバリアントがある場合にだけ表示されます。
 
-When a video is available in the variant, M³ uses that version if it's as long as the usual one: it's then the same film, with its own soundtrack. If the two aren't the same length, the variant's version may be an older or newer edition of the video, so M³ keeps the usual one and marks the video in the media list with an orange button. Click it to compare both versions side by side, with pictures taken from both at the same moments, and choose the one to use. M³ remembers that choice for the video.
+動画がバリアントで利用できる場合，通常のものと同じ長さであれば，M³はそのバージョンを使用します。同じ動画で，音声が異なるだけだからです。 2つの長さが異なる場合，バリアントのバージョンはこの動画の古い版または新しい版の可能性があるため，M³は通常のものを保持し，メディアリストでその動画にオレンジ色のボタンを付けます。それをクリックすると，両方のバージョンを同じ時点の画像で並べて比較し，使う方を選べます。 M³はその動画の選択を覚えています。
 
-When the local version is the same film (or chosen by hand), M³ looks for it first, then the meeting language, then the fallback language. Otherwise, M³ looks in the meeting language first, then the variant, then the fallback language.
+ローカルのバージョンが同じ動画の場合（または手動で選んだ場合），M³はそれを最初に探し，次に集会の言語，次に代替言語を探します。それ以外の場合は，M³は集会の言語，次にバリアント，次に代替言語の順に探します。
 
-**Options**: Automatic, one of the meeting language's variants, or None. Automatic picks the variant of the computer's region, from its time zone and regional settings. The computer's location isn't looked up or sent anywhere.
+**オプション**: 自動，集会の言語のバリアントの1つ，またはなし。自動は，コンピューターのタイムゾーンと地域設定から，その地域のバリアントを選びます。コンピューターの位置情報が調べられたり，どこかに送信されたりすることはありません。
 
-**Default**: Automatic for new profiles, None for profiles created before this setting existed
+**デフォルト**: 新しいプロフィールは自動，この設定ができる前に作成されたプロフィールはなし
 
 ### 週日の集会の日 {#midweek-meeting-day}
 

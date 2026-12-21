@@ -1,10 +1,10 @@
 # Pagannurotan iti Kinapribado {#privacy-policy}
 
-Petsa ti panagepekto: Disiembre 15, 2026
+Petsa ti panagepekto: Disiembre 21, 2026
 
 Ti Meeting Media Manager (M³) ket libre ken open-source nga app nga inaramid dagiti boluntario. Ilawlawag daytoy a pagannurotan no ania a data ti imanehoen ti M³ ken no sadino ti papananna. Agaplikar daytoy iti amin a bersion ti M³: dagiti installer ken ti portable a bersion manipud iti daytoy a website, ken dagiti bersion iti Microsoft Store ken Snap Store.
 
-**Iti ababa:** Awan ti account ti M³, awan ti anunsio, ken awan ti tracker para iti panangianunsio wenno marketing. Agtalinaed iti kompiutermo dagiti setting ken media-mo. Tapno masarakan ken masimpa dagiti problema, itulod ti M³ kadagiti developer-na ti diagnostic a data: dagiti report ti error, ken impormasion maipapan iti tunggal session ken iti kapartak ti panagandar ti M³. Saan nga iraman ti M³ iti dayta dagiti mabalin a makailasin kenka wenno iti kongregasionmo, ken saan a maidulin ti IP address-mo.
+**Iti ababa:** Awan ti account ti M³, awan ti anunsio, ken awan ti tracker para iti panangianunsio wenno marketing. Agtalinaed iti kompiutermo dagiti setting ken media-mo. Tapno masarakan ken masimpa dagiti problema, itulod ti M³ kadagiti developer-na ti diagnostic a data: dagiti report ti error, ken impormasion maipapan iti tunggal session ken iti kapartak ti panagandar ti M³. Aramiden ti M³ ti amin a kabaelanna tapno saanna nga iraman iti dayta dagiti mabalin a makailasin kenka wenno iti kongregasionmo, ken saan a maidulin ti IP address-mo.
 
 ## Dagiti agtalinaed iti kompiutermo {#on-your-computer}
 
@@ -47,6 +47,8 @@ Sakbay nga itulodna ti diagnostic a data-na, ikkaten ti M³ dagiti mabalin a mak
 - dagiti nota nga inayonmo kadagiti media;
 - ti address iti setting a "Address ti website", no saan a dayta ti default nga address;
 - ti user name-mo, kadagiti path ti folder kadagiti report-na.
+
+Adda maysa a laksid. No adda problema iti Zoom, mabalin met nga ibaga ti report no ania ti impakita ti Zoom iti iskrin, kas kadagiti window-na ken dagiti nagan dagiti button-na, tapno maawatan ti problema. Aramiden ti M³ ti amin a kabaelanna tapno saanna nga iraman sadiay ti aniaman a mabalin a makailasin iti maysa a tao: saanna nga iraman ti ilista ti Zoom, kas kadagiti participant, chat message, ken dagiti window a maidaton a mai-share, ket ilemmengna dagiti atiddog a numero, kas kadagiti meeting ID, passcode, ken numero ti telepono. Mabalin met nga ipakita ti Zoom ti nagan iti sabali a lugar, kas iti pakaammo nga adda nangingato iti imana, isu a saan a maigarantiya ti M³ nga awan ti nagan a mairaman iti dayta a paset ti report.
 
 Awan ti nagan, email address, wenno account a nairaman iti data, gapu ta awan ti aniaman kadagitoy ti M³. Kiddawen ti M³ iti Sentry a saanna nga i-record ti IP address-mo, ken naisaad ti Sentry a saan nga idulin dayta.
 

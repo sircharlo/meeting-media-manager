@@ -1,10 +1,10 @@
 # Pravilnik o zasebnosti {#privacy-policy}
 
-Datum začetka veljavnosti: 15. december 2026
+Datum začetka veljavnosti: 21. december 2026
 
 Meeting Media Manager (M³) je brezplačna odprtokodna aplikacija, ki so jo izdelali prostovoljci. Ta pravilnik pojasnjuje, katere podatke M³ obdeluje in kam gredo. Velja za vse različice M³: namestitvene programe in prenosno različico s tega spletnega mesta ter različici v trgovinah Microsoft Store in Snap Store.
 
-**Na kratko:** M³ nima uporabniških računov, nima oglasov in nima sledilnikov za oglaševanje ali trženje. Tvoje nastavitve in multimedijska vsebina ostanejo na tvojem računalniku. Za iskanje in odpravljanje težav M³ svojim razvijalcem pošilja diagnostične podatke: poročila o napakah ter podatke o vsaki seji in o tem, kako hitro M³ deluje. Iz njih M³ izpusti vse, kar bi lahko identificiralo tebe ali tvojo občino, tvoj naslov IP pa se ne shranjuje.
+**Na kratko:** M³ nima uporabniških računov, nima oglasov in nima sledilnikov za oglaševanje ali trženje. Tvoje nastavitve in multimedijska vsebina ostanejo na tvojem računalniku. Za iskanje in odpravljanje težav M³ svojim razvijalcem pošilja diagnostične podatke: poročila o napakah ter podatke o vsaki seji in o tem, kako hitro M³ deluje. M³ si na vso moč prizadeva, da iz njih izpusti vse, kar bi lahko identificiralo tebe ali tvojo občino, tvoj naslov IP pa se ne shranjuje.
 
 ## Kaj ostane na tvojem računalniku {#on-your-computer}
 
@@ -47,6 +47,8 @@ Preden M³ pošlje svoje diagnostične podatke, odstrani vse, kar bi lahko ident
 - opombe, ki jih dodaš multimedijskim datotekam;
 - naslov v nastavitvi »Naslov spletnega mesta«, kadar ni privzeti;
 - tvoje uporabniško ime v poteh do map v njegovih poročilih.
+
+Obstaja ena izjema. Ko gre pri Zoomu kaj narobe, lahko poročilo navede tudi, kaj je Zoom prikazoval na zaslonu, na primer njegova okna in imena njegovih gumbov, da je težavo mogoče razumeti. M³ si na vso moč prizadeva, da od tam izpusti vse, kar bi lahko koga identificiralo: izpusti, kar Zoom prikazuje v seznamih, na primer udeležence, sporočila v klepetu in okna, ponujena za deljenje, ter skrije dolge številke, na primer ID številke shodov, gesla in telefonske številke. Zoom lahko ime prikaže tudi drugje, na primer v obvestilu, da je nekdo dvignil roko, zato M³ ne more zagotoviti, da v ta del poročila nikoli ne bi prišlo nobeno ime.
 
 Podatki ne vsebujejo nobenega imena, e-poštnega naslova ali uporabniškega računa, saj M³ ničesar od tega nima. M³ prosi Sentry, naj ne beleži tvojega naslova IP, Sentry pa je nastavljen tako, da ga ne shranjuje.
 

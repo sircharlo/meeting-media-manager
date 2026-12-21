@@ -88,19 +88,19 @@ Hō’ē reo piti nō te fa’a’ohipa i te taime ’aita te rorouira i te reo 
 
 **Fa’anahora’a tumu**: ’Aita
 
-### Local Language Variant {#local-language-variant}
+### Variant o te Reo o te Region {#local-language-variant}
 
 <!-- **Setting**: `langVariant` -->
 
-Some videos are also available in a regional variant of the meeting language, such as Canadian French for French. This setting chooses that variant, and only shows when the meeting language has one.
+E vai ato’a te tahi mau video i roto i te hō’ē variant o te reo o te mau putuputura’a, mai te Farāni Kanata no te Farāni. E mā’iti teie fa’anahora’a i taua variant ra, ’e e fa’a’ite noa te reira mai te mea ē e vai te hō’ē variant o te reo o te mau putuputura’a.
 
-When a video is available in the variant, M³ uses that version if it's as long as the usual one: it's then the same film, with its own soundtrack. If the two aren't the same length, the variant's version may be an older or newer edition of the video, so M³ keeps the usual one and marks the video in the media list with an orange button. Click it to compare both versions side by side, with pictures taken from both at the same moments, and choose the one to use. M³ remembers that choice for the video.
+Mai te mea ē e vai te hō’ē video i roto i te variant, e fa’a’ohipa M³ i taua version ra mai te mea ē ho’i te roa o te reira: e ho’i te video, ma tōna iho soundtrack. Mai te mea ē ’ere i te ho’i te roa o te piti, e tahito a’e paha, ’aore rā e ’āpī a’e i te video te version o te variant, nō reira e fa’a’ohipa noa M³ i te version e fa’a’ohipahia ma’a ’e e fa’a’ite i te video i roto i te tāpura media ma te hō’ē pati’a ’ānani. ’A pati i te reira nō te fa’aāite i te piti version pīha’i, ma te mau hōho’a no te piti i te ho’ē taime, ’e ’a mā’iti i te mea e fa’a’ohipahia. E ha’amana’o M³ i taua mā’itira’a ra no te video.
 
-When the local version is the same film (or chosen by hand), M³ looks for it first, then the meeting language, then the fallback language. Otherwise, M³ looks in the meeting language first, then the variant, then the fallback language.
+Mai te mea ē ho’i te video o te version i tō ’oe region (’aore rā ua mā’itihia ma te rima), e imi mua M³ i te reira, i muri iho i te reo o te putuputura’a, i muri iho i te reo nō te fa’aho’i-ra’a. Mai te mea ē ’ere, e imi mua M³ i roto i te reo o te putuputura’a, i muri iho i roto i te variant, i muri iho i te reo nō te fa’aho’i-ra’a.
 
-**Options**: Automatic, one of the meeting language's variants, or None. Automatic picks the variant of the computer's region, from its time zone and regional settings. The computer's location isn't looked up or sent anywhere.
+**Mau mā’itira’a**: ’A’ano noa, te hō’ē o te mau variant o te reo o te putuputura’a, ’aore rā ’Aita. E mā’iti te ’A’ano noa i te variant o te region o te roro uira, ’ia au i te vāhi hora ’e i te mau fa’anahora’a o te region. ’Aita te vāhi o te roro uira e imihia, e ’aita ato’a e vaiihohia i te tahi vāhi.
 
-**Default**: Automatic for new profiles, None for profiles created before this setting existed
+**Fa’anahora’a tumu**: ’A’ano noa no te mau tōfati ’āpī, ’Aita no te mau tōfati i fa’atupu ’a fa’ata’ahia ai teie fa’anahora’a
 
 ### Mahana nō te Putuputura’a i te Mahana i rotopū i te hepetoma {#midweek-meeting-day}
 

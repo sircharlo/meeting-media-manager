@@ -1,10 +1,10 @@
 # Privacybeleid {#privacy-policy}
 
-Ingangsdatum: 15 december 2026
+Ingangsdatum: 21 december 2026
 
 Meeting Media Manager (M³) is een gratis opensource-app die door vrijwilligers is gemaakt. Dit beleid legt uit welke gegevens M³ verwerkt en waar ze naartoe gaan. Het geldt voor elke versie van M³: de installatieprogramma's en de portable versie van deze website, en de versies in de Microsoft Store en de Snap Store.
 
-**Kortom:** M³ heeft geen accounts, geen advertenties en geen trackers voor advertenties of marketing. Je instellingen en media blijven op je computer. Om problemen te vinden en op te lossen, stuurt M³ diagnostische gegevens naar zijn ontwikkelaars: foutrapporten, en informatie over elke sessie en over hoe snel M³ werkt. M³ laat daarin weg wat jou of je gemeente zou kunnen identificeren, en je IP-adres wordt niet opgeslagen.
+**Kortom:** M³ heeft geen accounts, geen advertenties en geen trackers voor advertenties of marketing. Je instellingen en media blijven op je computer. Om problemen te vinden en op te lossen, stuurt M³ diagnostische gegevens naar zijn ontwikkelaars: foutrapporten, en informatie over elke sessie en over hoe snel M³ werkt. M³ doet er alles aan om daarin weg te laten wat jou of je gemeente zou kunnen identificeren, en je IP-adres wordt niet opgeslagen.
 
 ## Wat er op je computer blijft {#on-your-computer}
 
@@ -47,6 +47,8 @@ Voordat M³ zijn diagnostische gegevens verstuurt, verwijdert het daaruit wat jo
 - de notities die je aan media-items toevoegt;
 - het adres in de instelling "Website domein", als het niet het standaardadres is;
 - je gebruikersnaam, in de mappaden van zijn rapporten.
+
+Er is één uitzondering. Als er iets misgaat met Zoom, kan een rapport ook vermelden wat Zoom op het scherm liet zien, zoals zijn vensters en de namen van zijn knoppen, zodat het probleem te begrijpen is. M³ doet er alles aan om daar alles weg te laten wat iemand zou kunnen identificeren: het laat weg wat Zoom in lijsten toont, zoals deelnemers, chatberichten en de vensters die worden aangeboden om te delen, en het verbergt lange getallen, zoals vergadering-ID's, toegangscodes en telefoonnummers. Zoom kan ook elders een naam tonen, bijvoorbeeld in een melding dat iemand zijn hand heeft opgestoken, dus M³ kan niet garanderen dat er nooit een naam in dat deel van een rapport terechtkomt.
 
 De gegevens bevatten geen naam, e-mailadres of account, omdat M³ daar niets van heeft. M³ vraagt Sentry om je IP-adres niet te registreren, en Sentry is zo ingesteld dat het dat niet opslaat.
 
