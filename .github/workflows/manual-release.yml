@@ -243,6 +243,28 @@ jobs:
       SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
+  # Rebuild macOS on Groundbox only when the called workflow finds a real
+  # GitHub macOS runner failure in this run's jobs and annotations. This runs
+  # after every release build attempt because needs.build.result can still be
+  # success when the macOS matrix leg was cancelled; always() is needed because
+  # a cancelled build makes cancelled() true for the jobs after it.
+  macos-fallback:
+    needs: [draft-release, build]
+    if: ${{ always() && needs.draft-release.result == 'success' }}
+    uses: ./.github/workflows/macos-fallback.yml
+    with:
+      ref: ${{ needs.draft-release.outputs.sha }}
+    secrets:
+      APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+      APPLE_ID: ${{ secrets.APPLE_ID }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+      MAC_CERTIFICATE_BASE64: ${{ secrets.MAC_CERTIFICATE_BASE64 }}
+      MAC_CERTIFICATE_PASSWORD: ${{ secrets.MAC_CERTIFICATE_PASSWORD }}
+      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+      SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
   # publish-release:
   #   name: 'Publish release'
   #   runs-on: ubuntu-latest

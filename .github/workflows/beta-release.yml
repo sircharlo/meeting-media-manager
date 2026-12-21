@@ -184,47 +184,130 @@ jobs:
       SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
-  # Reruns the failed builds once, and a build that no runner picked up
-  # (GitHub short of macOS runners). That build ends cancelled, not failed,
-  # and a cancelled build makes cancelled() true for the jobs after it, as a
-  # run someone cancelled does, so this job runs always() and tells the two
-  # apart by the cancelled build's annotation: "The job was not acquired by
-  # Runner of type hosted even after multiple attempts".
+  # Rebuild macOS on Groundbox only when the called workflow finds a real
+  # GitHub macOS runner failure in this run's jobs and annotations. This runs
+  # after every release build attempt because needs.build.result can still be
+  # success when the macOS matrix leg was cancelled; always() is needed because
+  # a cancelled build makes cancelled() true for the jobs after it.
+  macos-fallback:
+    needs: [draft-release, build]
+    if: ${{ always() && needs.draft-release.result == 'success' }}
+    uses: ./.github/workflows/macos-fallback.yml
+    with:
+      ref: ${{ needs.draft-release.outputs.sha }}
+    secrets:
+      APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+      APPLE_ID: ${{ secrets.APPLE_ID }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+      MAC_CERTIFICATE_BASE64: ${{ secrets.MAC_CERTIFICATE_BASE64 }}
+      MAC_CERTIFICATE_PASSWORD: ${{ secrets.MAC_CERTIFICATE_PASSWORD }}
+      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+      SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+  # Reruns failed builds once, inspecting this run's jobs and annotations
+  # instead of trusting needs.build.result, which can still be success when a
+  # cancelled macOS leg or failed Groundbox fallback stops the release. A build
+  # whose GitHub macOS runner failed is retried only when the Groundbox fallback
+  # did not produce macOS. A manually cancelled build is not retried: only a
+  # cancelled job whose annotation names a runner failure is.
   rerun-on-failure:
-    needs: [build]
-    if: ${{ always() && (needs.build.result == 'failure' || needs.build.result == 'cancelled') && fromJSON(github.run_attempt) < 2 }}
+    needs: [build, macos-fallback]
+    if: >-
+      always() &&
+      needs.macos-fallback.result != 'skipped' &&
+      needs.macos-fallback.outputs.ready != 'true' &&
+      fromJSON(github.run_attempt) < 2
     runs-on: ubuntu-latest
     permissions:
       actions: write
       checks: read
     steps:
-      - env:
-          BUILD_RESULT: ${{ needs.build.result }}
+      - shell: bash
+        env:
           GH_REPO: ${{ github.repository }}
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
         run: |
-          if [ "$BUILD_RESULT" = cancelled ]; then
-            cancelled_jobs=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/jobs?filter=latest&per_page=100" --jq '.jobs[] | select(.conclusion == "cancelled") | .id')
-            not_acquired=0
-            for job in $cancelled_jobs; do
-              annotations=$(gh api "repos/$GH_REPO/check-runs/$job/annotations" --jq '.[].message')
-              if grep -q 'was not acquired by Runner' <<< "$annotations"; then
-                echo "Job $job was cancelled because no runner picked it up."
-                not_acquired=1
+          set -euo pipefail
+
+          jobs=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/attempts/$RUN_ATTEMPT/jobs?per_page=100")
+          job_conclusion() {
+            local name="$1"
+            jq -r --arg name "$name" '[.jobs[] | select(.name == $name)][0].conclusion // ""' <<< "$jobs"
+          }
+          has_runner_annotation() {
+            local annotations check_run_id="$1"
+            annotations=$(gh api "repos/$GH_REPO/check-runs/$check_run_id/annotations" --jq '.[].message')
+            grep -qiE 'was not acquired by Runner|runner has received a shutdown signal|lost communication with the server' <<< "$annotations"
+          }
+          fallback_succeeded() {
+            local groundbox_results
+            groundbox_results=$(jq -r '.jobs[] | select(.name | endswith("build (groundbox-macos-6vcpu)")) | .conclusion // ""' <<< "$jobs")
+            [ -n "$groundbox_results" ] && ! grep -qv '^success$' <<< "$groundbox_results"
+          }
+          rerun_needed=false
+
+          # Required jobs that end failed stop the release. A cancelled required
+          # job is retried only when its annotation names a runner failure.
+          for required in \
+            "build / Lint and test" \
+            "build / build (ubuntu-latest)" \
+            "build / build (windows-latest)"; do
+            conclusion=$(job_conclusion "$required")
+            if [ "$conclusion" = "failure" ]; then
+              echo "$required failed; the build needs a rerun."
+              rerun_needed=true
+              continue
+            fi
+            if [ "$conclusion" = "cancelled" ]; then
+              job_id=$(jq -r --arg name "$required" '[.jobs[] | select(.name == $name)][0].id // ""' <<< "$jobs")
+              if [ -n "$job_id" ] && has_runner_annotation "$job_id"; then
+                echo "$required was cancelled because of a runner failure; the build needs a rerun."
+                rerun_needed=true
               fi
-            done
-            if [ "$not_acquired" -eq 0 ]; then
-              echo "The build was cancelled (cancelled jobs: ${cancelled_jobs:-none}), not left without a runner, so it isn't rerun."
-              exit 0
+            fi
+          done
+
+          macos_job=$(jq -c '.jobs[] | select(.name == "build / build (macos-latest)")' <<< "$jobs" | head -n 1)
+          if [ -n "$macos_job" ]; then
+            macos_id=$(jq -r '.id' <<< "$macos_job")
+            macos_conclusion=$(jq -r '.conclusion // ""' <<< "$macos_job")
+            if [ "$macos_conclusion" = "failure" ] || [ "$macos_conclusion" = "cancelled" ]; then
+              if has_runner_annotation "$macos_id"; then
+                if fallback_succeeded; then
+                  echo "GitHub's macOS runner failed, but the Groundbox macOS build succeeded."
+                else
+                  echo "GitHub's macOS runner failed and the Groundbox macOS build did not succeed; the build needs a rerun."
+                  rerun_needed=true
+                fi
+              elif [ "$macos_conclusion" = "failure" ]; then
+                echo "GitHub's macOS build failed; the build needs a rerun."
+                rerun_needed=true
+              fi
             fi
           fi
-          gh workflow run rerun.yml -F run_id="$RUN_ID"
+
+          if [ "$rerun_needed" = true ]; then
+            gh workflow run rerun.yml -F run_id="$RUN_ID"
+          else
+            echo "No failed build or unresolved runner failure was found, so it isn't rerun."
+          fi
 
   publish-release:
     name: 'Publish release'
     runs-on: ubuntu-latest
-    needs: [bump-version, draft-release, build]
+    needs: [bump-version, draft-release, macos-fallback]
+    # The fallback workflow inspected the run's jobs and annotations directly.
+    # ready means GitHub's macOS build or the Groundbox fallback succeeded.
+    # A cancelled GitHub macOS job makes cancelled() true after it, so the
+    # fallback path must not require !cancelled().
+    if: >-
+      needs.macos-fallback.result == 'success' &&
+      needs.macos-fallback.outputs.ready == 'true' &&
+      (!cancelled() || needs.macos-fallback.outputs.used_fallback == 'true')
     permissions:
       contents: write
     steps:

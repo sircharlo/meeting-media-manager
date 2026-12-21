@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/build.yml'
       - '.github/workflows/ci.yml'
+      - '.github/workflows/macos-fallback.yml'
       - 'build/**'
       - 'src/**'
       - 'src-electron/**'
@@ -20,6 +21,7 @@ on:
     paths:
       - '.github/workflows/build.yml'
       - '.github/workflows/ci.yml'
+      - '.github/workflows/macos-fallback.yml'
       - 'build/**'
       - 'src/**'
       - 'src-electron/**'
