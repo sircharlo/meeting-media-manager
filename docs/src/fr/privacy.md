@@ -1,10 +1,10 @@
 # Politique de confidentialité {#privacy-policy}
 
-Date d'entrée en vigueur : 15 décembre 2026
+Date d'entrée en vigueur : 21 décembre 2026
 
 Meeting Media Manager (M³) est une application gratuite à code source ouvert, créée par des bénévoles. Cette politique explique quelles données M³ traite et où elles vont. Elle s'applique à toutes les versions de M³ : les programmes d'installation et la version portable proposés sur ce site, ainsi que les versions du Microsoft Store et du Snap Store.
 
-**En bref :** M³ n'a ni comptes, ni publicités, ni traceurs publicitaires ou marketing. Vos paramètres et vos médias restent sur votre ordinateur. Pour repérer et corriger les problèmes, M³ envoie à ses développeurs des données de diagnostic : des rapports d'erreurs, ainsi que des informations sur chaque session et sur la rapidité de fonctionnement de M³. M³ en exclut ce qui pourrait vous identifier, vous ou votre assemblée, et votre adresse IP n'est pas conservée.
+**En bref :** M³ n'a ni comptes, ni publicités, ni traceurs publicitaires ou marketing. Vos paramètres et vos médias restent sur votre ordinateur. Pour repérer et corriger les problèmes, M³ envoie à ses développeurs des données de diagnostic : des rapports d'erreurs, ainsi que des informations sur chaque session et sur la rapidité de fonctionnement de M³. M³ fait tout son possible pour en exclure ce qui pourrait vous identifier, vous ou votre assemblée, et votre adresse IP n'est pas conservée.
 
 ## Ce qui reste sur votre ordinateur {#on-your-computer}
 
@@ -47,6 +47,8 @@ Avant d'envoyer ses données de diagnostic, M³ en retire ce qui pourrait vous i
 - les notes que vous ajoutez aux éléments multimédias ;
 - l'adresse indiquée dans le paramètre « Adresse du site web », lorsqu'il ne s'agit pas de l'adresse par défaut ;
 - votre nom d'utilisateur, dans les chemins de dossiers de ses rapports.
+
+Il y a une exception. Lorsqu'un problème survient avec Zoom, un rapport peut aussi indiquer ce que Zoom affichait à l'écran, comme ses fenêtres et les noms de ses boutons, afin que le problème puisse être compris. M³ fait tout son possible pour en exclure tout ce qui pourrait identifier quelqu'un : il exclut ce que Zoom présente sous forme de listes, comme les participants, les messages de la discussion et les fenêtres proposées pour le partage, et il masque les longs nombres, comme les identifiants de réunion, les codes secrets et les numéros de téléphone. Zoom peut aussi afficher un nom ailleurs, par exemple dans un avis indiquant que quelqu'un a levé la main : M³ ne peut donc pas garantir qu'aucun nom ne figure jamais dans cette partie d'un rapport.
 
 Ces données ne contiennent aucun nom, aucune adresse e-mail ni aucun compte, puisque M³ n'en a pas. M³ demande à Sentry de ne pas enregistrer votre adresse IP, et Sentry est configuré pour ne pas la conserver.
 
