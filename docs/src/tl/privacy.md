@@ -1,10 +1,10 @@
 # Patakaran sa privacy {#privacy-policy}
 
-Epektibo simula: Disyembre 15, 2026
+Epektibo simula: Disyembre 21, 2026
 
 Ang Meeting Media Manager (M³) ay isang libre at open-source na app na ginawa ng mga boluntaryo. Ipinapaliwanag ng patakarang ito kung anong data ang hinahawakan ng M³ at kung saan ito napupunta. Saklaw nito ang bawat bersiyon ng M³: ang mga installer at portable na bersiyon mula sa website na ito, at ang mga bersiyon sa Microsoft Store at Snap Store.
 
-**Sa madaling sabi:** Walang account, walang ad, at walang tracker para sa advertising o marketing ang M³. Nananatili sa computer mo ang mga setting at media mo. Para mahanap at maayos ang mga problema, nagpapadala ang M³ ng diagnostic data sa mga developer nito: mga error report, at impormasyon tungkol sa bawat session at kung gaano kabilis tumatakbo ang M³. Hindi isinasama ng M³ ang anumang puwedeng magpakilala sa iyo o sa kongregasyon mo, at hindi ini-store ang IP address mo.
+**Sa madaling sabi:** Walang account, walang ad, at walang tracker para sa advertising o marketing ang M³. Nananatili sa computer mo ang mga setting at media mo. Para mahanap at maayos ang mga problema, nagpapadala ang M³ ng diagnostic data sa mga developer nito: mga error report, at impormasyon tungkol sa bawat session at kung gaano kabilis tumatakbo ang M³. Ginagawa ng M³ ang lahat ng makakaya nito para hindi maisama ang anumang puwedeng magpakilala sa iyo o sa kongregasyon mo, at hindi ini-store ang IP address mo.
 
 ## Ano ang nananatili sa computer mo {#on-your-computer}
 
@@ -47,6 +47,8 @@ Bago ipadala ang diagnostic data nito, inaalis ng M³ ang anumang puwedeng magpa
 - ang mga note na idinadagdag mo sa mga media item;
 - ang address sa setting na "Address ng website", kapag hindi ito ang default;
 - ang user name mo, sa mga folder path ng mga report nito.
+
+May isang pagbubukod. Kapag may problema sa Zoom, puwede ring sabihin ng isang report kung ano ang ipinakita ng Zoom sa screen, gaya ng mga window nito at ng mga pangalan ng mga button nito, para maintindihan ang problema. Ginagawa ng M³ ang lahat ng makakaya nito para hindi maisama roon ang anumang puwedeng magpakilala sa isang tao: hindi nito isinasama ang inililista ng Zoom, gaya ng mga participant, mga chat message, at mga window na puwedeng i-share, at itinatago nito ang mahahabang numero, gaya ng mga meeting ID, passcode, at numero ng telepono. Puwede ring magpakita ang Zoom ng pangalan sa ibang lugar, gaya ng sa isang notice na may nagtaas ng kamay, kaya hindi magagarantiyahan ng M³ na hinding-hindi maisasama ang anumang pangalan sa bahaging iyon ng isang report.
 
 Walang pangalan, email address, o account sa data, dahil wala namang ganito ang M³. Hinihiling ng M³ sa Sentry na huwag i-record ang IP address mo, at naka-set ang Sentry na huwag itong i-store.
 

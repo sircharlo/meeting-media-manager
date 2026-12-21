@@ -88,19 +88,19 @@
 
 **За замовчуванням**: Немає
 
-### Local Language Variant {#local-language-variant}
+### Місцевий варіант мови {#local-language-variant}
 
 <!-- **Setting**: `langVariant` -->
 
-Some videos are also available in a regional variant of the meeting language, such as Canadian French for French. This setting chooses that variant, and only shows when the meeting language has one.
+Деякі відео також доступні в регіональному варіанті мови зібрань, наприклад канадська французька для французької. Ця настройка вибирає цей варіант і показується, лише коли мова зібрань має його.
 
-When a video is available in the variant, M³ uses that version if it's as long as the usual one: it's then the same film, with its own soundtrack. If the two aren't the same length, the variant's version may be an older or newer edition of the video, so M³ keeps the usual one and marks the video in the media list with an orange button. Click it to compare both versions side by side, with pictures taken from both at the same moments, and choose the one to use. M³ remembers that choice for the video.
+Коли відео доступне в цьому варіанті, M³ використовує цю версію, якщо вона такої самої тривалості, як звичайна: тоді це той самий фільм зі своєю звуковою доріжкою. Якщо обидві версії не однакової тривалості, версія з варіанту може бути старішою або новішою версією відео, тому M³ залишає звичайну версію і позначає відео в списку медіа оранжевою кнопкою. Натисніть на неї, щоб порівняти обидві версії поруч, із кадрами з обох у ті самі моменти, і вибрати, яку використовувати. M³ запам’ятовує цей вибір для відео.
 
-When the local version is the same film (or chosen by hand), M³ looks for it first, then the meeting language, then the fallback language. Otherwise, M³ looks in the meeting language first, then the variant, then the fallback language.
+Коли місцева версія — той самий фільм (або вибрана вручну), M³ шукає її насамперед, потім мовою зібрань, потім резервною мовою. Інакше M³ спочатку шукає мовою зібрань, потім у варіанті, потім резервною мовою.
 
-**Options**: Automatic, one of the meeting language's variants, or None. Automatic picks the variant of the computer's region, from its time zone and regional settings. The computer's location isn't looked up or sent anywhere.
+**Варіанти**: автоматично, один із варіантів мови зібрань або немає. Автоматично вибирає варіант регіону комп’ютера на основі його часового поясу та регіональних налаштувань. Місцеположення комп’ютера не визначається і нікуди не надсилається.
 
-**Default**: Automatic for new profiles, None for profiles created before this setting existed
+**За замовчуванням**: автоматично для нових профілів, немає для профілів, створених до появи цієї настройки
 
 ### День зібрання серед тижня {#midweek-meeting-day}
 

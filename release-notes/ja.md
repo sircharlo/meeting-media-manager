@@ -8,9 +8,9 @@
 
 ### ✨ 新機能
 
-- ✨ **OBS Studio and Zoom**: A new setting, **Share images via OBS Studio and videos via Zoom**, lets both integrations work together when both are set up: images are shown in Zoom through OBS Studio's image or media scene, while videos and other media are shared directly in Zoom and OBS Studio stays on its camera scene. It's off by default, under OBS Studio in Settings.
+- ✨ **OBS StudioとZoom**：新しい設定**画像はOBS Studioで共有し，動画はZoomで共有する**では，両方が設定されているときに2つの連携が連携して動作します。画像はOBS Studioの画像またはメディアのシーンを通じてZoomに表示され，動画やその他のメディアはZoomで直接共有され，OBS Studioはカメラのシーンのままです。これはデフォルトでオフで，設定のOBS Studioの下にあります。
 - ✨ **リモートビュー**：新しい設定「**挙手を常に一覧で表示**」では，フォーカスレイアウトや画像，動画がないときも，挙手しているZoomの参加者が，大きな黄色い手と名前の行の代わりに，常にタイマーの横の番号付きの一覧に表示されます。デフォルトではオフで，設定の「リモートビュー」の下にあります。
-- ✨ **Local Language Variant**: Use the regional version of a video when the official website has one, such as Canadian French for a French congregation in Canada. M³ uses it when it's as long as the usual version, since it's then the same film with its own soundtrack. If the length differs, it's a different film: M³ keeps the usual version and marks the video in the media list. That button opens a side-by-side comparison of both versions, with pictures taken from both at the same moments, to choose the one to use. The new **Local language variant** setting, under the media language, picks the variant from the computer's time zone and regional settings, without looking up its location. It's on for new profiles. Existing profiles keep it off, and M³ suggests it when their region has a variant. The video browser also marks the videos available in the local variant.
+- ✨ **地域の言語バリアント**：公式サイトに地域版がある場合，動画の地域版を使用します。例えば，カナダのフランス語会衆ならカナダフランス語です。通常のバージョンと同じ長さの場合は，同じ動画で音声が異なるだけなので，M³はそちらを使用します。長さが異なる場合は別の動画です。M³は通常のバージョンを保持し，メディアリストでその動画に印を付けます。そのボタンをクリックすると，両方のバージョンを同じ時点の画像で並べて比較する画面が開き，使う方を選べます。メディアの言語の下にある新しい**地域の言語バリアント**設定は，コンピューターの位置情報を調べることなく，タイムゾーンと地域設定からバリアントを選びます。新しいプロフィールではオンです。既存のプロフィールではオフのままで，地域にバリアントがある場合はM³が提案します。動画ブラウザーでも，地域バリアントで利用できる動画に印が付きます。
 
 ## v26.12.3
 

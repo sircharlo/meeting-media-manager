@@ -8,9 +8,9 @@
 
 ### ✨ 새로운 기능
 
-- ✨ **OBS Studio and Zoom**: A new setting, **Share images via OBS Studio and videos via Zoom**, lets both integrations work together when both are set up: images are shown in Zoom through OBS Studio's image or media scene, while videos and other media are shared directly in Zoom and OBS Studio stays on its camera scene. It's off by default, under OBS Studio in Settings.
+- ✨ **OBS Studio와 Zoom**: 새로운 설정인 **OBS Studio로 이미지를 공유하고 Zoom으로 동영상 공유**를 사용하면 두 통합이 모두 설정되어 있을 때 함께 작동합니다: 이미지는 OBS Studio의 이미지 또는 미디어 장면을 통해 Zoom에 표시되고, 동영상과 기타 미디어는 Zoom에서 직접 공유되며 OBS Studio는 카메라 장면에 머무릅니다. 기본적으로 꺼져 있으며, 설정의 OBS Studio에 있습니다.
 - ✨ **원격 화면**: 새로운 설정인 **손을 든 참여자를 항상 목록으로 표시**를 사용하면 집중 레이아웃이나 사진 또는 동영상이 없을 때도 손을 든 Zoom 참여자가 큰 노란색 손과 이름 줄 대신 항상 타이머 옆의 번호 목록에 표시됩니다. 기본적으로 꺼져 있으며, 설정의 원격 화면에 있습니다.
-- ✨ **Local Language Variant**: Use the regional version of a video when the official website has one, such as Canadian French for a French congregation in Canada. M³ uses it when it's as long as the usual version, since it's then the same film with its own soundtrack. If the length differs, it's a different film: M³ keeps the usual version and marks the video in the media list. That button opens a side-by-side comparison of both versions, with pictures taken from both at the same moments, to choose the one to use. The new **Local language variant** setting, under the media language, picks the variant from the computer's time zone and regional settings, without looking up its location. It's on for new profiles. Existing profiles keep it off, and M³ suggests it when their region has a variant. The video browser also marks the videos available in the local variant.
+- ✨ **현지 언어 변형**: 공식 웹사이트에 있는 경우 동영상의 지역 버전을 사용합니다. 예를 들어 캐나다에 있는 프랑스어 회중은 캐나다 프랑스어를 사용할 수 있습니다. 평소 버전과 길이가 같으면 같은 동영상에 자체 음성만 다르기 때문에 M³가 그 버전을 사용합니다. 길이가 다르면 다른 동영상입니다: M³는 평소 버전을 유지하고 미디어 목록에서 해당 동영상에 표시를 합니다. 그 버튼을 누르면 같은 순간의 사진을 사용하여 두 버전을 나란히 비교하고 사용할 버전을 선택할 수 있습니다. 미디어 언어 아래에 있는 새로운 **현지 언어 변형** 설정은 컴퓨터의 위치를 확인하지 않고 시간대와 지역 설정을 바탕으로 변형을 선택합니다. 새 프로필에서는 켜져 있습니다. 기존 프로필에서는 꺼져 있으며, 해당 지역에 변형이 있으면 M³가 제안합니다. 동영상 브라우저에서도 현지 변형으로 제공되는 동영상에 표시가 됩니다.
 
 ## v26.12.3
 

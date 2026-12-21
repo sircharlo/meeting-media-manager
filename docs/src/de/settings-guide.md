@@ -88,19 +88,19 @@ Eine sekundäre Sprache, die verwendet wird, wenn Medien in der primären Sprach
 
 **Standard**: Keine
 
-### Local Language Variant {#local-language-variant}
+### Regionale Sprachvariante {#local-language-variant}
 
 <!-- **Setting**: `langVariant` -->
 
-Some videos are also available in a regional variant of the meeting language, such as Canadian French for French. This setting chooses that variant, and only shows when the meeting language has one.
+Einige Videos gibt es auch in einer regionalen Variante der Sprache der Zusammenkunft, zum Beispiel kanadisches Französisch für Französisch. Diese Einstellung wählt diese Variante und wird nur angezeigt, wenn die Sprache der Zusammenkunft eine hat.
 
-When a video is available in the variant, M³ uses that version if it's as long as the usual one: it's then the same film, with its own soundtrack. If the two aren't the same length, the variant's version may be an older or newer edition of the video, so M³ keeps the usual one and marks the video in the media list with an orange button. Click it to compare both versions side by side, with pictures taken from both at the same moments, and choose the one to use. M³ remembers that choice for the video.
+Wenn ein Video in der Variante verfügbar ist, verwendet M³ diese Version, wenn sie genauso lang ist wie die übliche: Dann ist es derselbe Film mit eigener Tonspur. Wenn die beiden nicht gleich lang sind, ist die Version der Variante möglicherweise eine ältere oder neuere Ausgabe des Videos, daher behält M³ die übliche Version und markiert das Video in der Medienliste mit einer orangefarbenen Schaltfläche. Klicken Sie darauf, um beide Versionen nebeneinander zu vergleichen, mit Bildern aus beiden zur selben Zeit, und die zu verwendende Version zu wählen. M³ merkt sich diese Wahl für das Video.
 
-When the local version is the same film (or chosen by hand), M³ looks for it first, then the meeting language, then the fallback language. Otherwise, M³ looks in the meeting language first, then the variant, then the fallback language.
+Wenn die lokale Version derselbe Film ist (oder manuell gewählt wurde), sucht M³ zuerst nach ihr, dann in der Sprache der Zusammenkunft, dann in der Ausweichsprache. Andernfalls sucht M³ zuerst in der Sprache der Zusammenkunft, dann in der Variante, dann in der Ausweichsprache.
 
-**Options**: Automatic, one of the meeting language's variants, or None. Automatic picks the variant of the computer's region, from its time zone and regional settings. The computer's location isn't looked up or sent anywhere.
+**Optionen**: Automatisch, eine der Varianten der Sprache der Zusammenkunft, oder Keine. Automatisch wählt die Variante der Region des Computers anhand seiner Zeitzone und seiner regionalen Einstellungen. Der Standort des Computers wird nicht abgefragt und nicht weitergegeben.
 
-**Default**: Automatic for new profiles, None for profiles created before this setting existed
+**Standard**: Automatisch für neue Profile, Keine für Profile, die vor dieser Einstellung erstellt wurden
 
 ### Tag der Zusammenkunft unter der Woche {#midweek-meeting-day}
 

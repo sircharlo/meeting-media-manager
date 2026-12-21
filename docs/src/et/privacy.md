@@ -1,10 +1,10 @@
 # Privaatsuspoliitika {#privacy-policy}
 
-Jõustumise kuupäev: 15. detsember 2026
+Jõustumise kuupäev: 21. detsember 2026
 
 Meeting Media Manager (M³) on tasuta avatud lähtekoodiga rakendus, mille on loonud vabatahtlikud. Selles poliitikas selgitatakse, milliseid andmeid M³ töötleb ja kuhu need lähevad. See kehtib M³ kõigi versioonide kohta: sellelt veebisaidilt saadavad installifailid ja kaasaskantav versioon ning versioonid Microsoft Store'is ja Snap Store'is.
 
-**Lühidalt:** M³-l pole kontosid, reklaame ega reklaami- või turundusjälgijaid. Sinu seaded ja meedia jäävad sinu arvutisse. Probleemide leidmiseks ja parandamiseks saadab M³ oma arendajatele diagnostikaandmeid: veaaruandeid ning teavet iga seansi kohta ja selle kohta, kui kiiresti M³ töötab. Sealt jätab M³ välja selle, mis võiks tuvastada sind või sinu kogudust, ning sinu IP-aadressi ei säilitata.
+**Lühidalt:** M³-l pole kontosid, reklaame ega reklaami- või turundusjälgijaid. Sinu seaded ja meedia jäävad sinu arvutisse. Probleemide leidmiseks ja parandamiseks saadab M³ oma arendajatele diagnostikaandmeid: veaaruandeid ning teavet iga seansi kohta ja selle kohta, kui kiiresti M³ töötab. M³ teeb kõik endast oleneva, et jätta sealt välja see, mis võiks tuvastada sind või sinu kogudust, ning sinu IP-aadressi ei säilitata.
 
 ## Mis jääb sinu arvutisse {#on-your-computer}
 
@@ -47,6 +47,8 @@ Enne diagnostikaandmete saatmist eemaldab M³ neist selle, mis võiks tuvastada 
 - märkmed, mille sa meediaelementidele lisad;
 - seades „Veebisaidi aadress“ oleva aadressi, kui see pole vaikeaadress;
 - sinu kasutajanime selle aruannetes olevates kaustateedes.
+
+On üks erand. Kui Zoomiga läheb midagi valesti, võib aruanne öelda ka seda, mida Zoom ekraanil näitas, näiteks selle aknaid ja nuppude nimesid, et probleemist oleks võimalik aru saada. M³ teeb kõik endast oleneva, et jätta sealt välja kõik, mis võiks kedagi tuvastada: ta jätab välja selle, mida Zoom loendites näitab, näiteks osalejad, vestlussõnumid ja jagamiseks pakutud aknad, ning peidab pikad numbrid, näiteks koosolekute ID-d, pääsukoodid ja telefoninumbrid. Zoom võib nime näidata ka mujal, näiteks teates, et keegi tõstis käe, seega ei saa M³ tagada, et aruande sellesse ossa ei satu kunagi ühtegi nime.
 
 Andmed ei sisalda nime, e-posti aadressi ega kontot, sest M³-l pole ühtegi neist. M³ palub Sentryl sinu IP-aadressi mitte salvestada ning Sentry on seadistatud seda mitte säilitama.
 

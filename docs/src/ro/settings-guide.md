@@ -88,19 +88,19 @@ O limbă secundară folosită când fișierele media nu sunt disponibile în lim
 
 **Implicit**: Niciuna
 
-### Local Language Variant {#local-language-variant}
+### Varianta regională a limbii {#local-language-variant}
 
 <!-- **Setting**: `langVariant` -->
 
-Some videos are also available in a regional variant of the meeting language, such as Canadian French for French. This setting chooses that variant, and only shows when the meeting language has one.
+Unele videoclipuri sunt disponibile și într-o variantă regională a limbii întrunirilor, cum ar fi franceza canadiană pentru franceză. Această setare alege varianta respectivă și apare doar când limba întrunirilor are una.
 
-When a video is available in the variant, M³ uses that version if it's as long as the usual one: it's then the same film, with its own soundtrack. If the two aren't the same length, the variant's version may be an older or newer edition of the video, so M³ keeps the usual one and marks the video in the media list with an orange button. Click it to compare both versions side by side, with pictures taken from both at the same moments, and choose the one to use. M³ remembers that choice for the video.
+Când un videoclip este disponibil în variantă, M³ folosește acea versiune dacă este la fel de lungă ca cea obișnuită: atunci este același film, cu propria coloană sonoră. Dacă cele două nu au aceeași durată, versiunea variantei poate fi o ediție mai veche sau mai nouă a videoclipului, așa că M³ o păstrează pe cea obișnuită și marchează videoclipul în lista elementelor media cu un buton portocaliu. Fă clic pe el pentru a compara ambele versiuni una lângă alta, cu imagini preluate din ambele în aceleași momente, și alege versiunea de utilizat. M³ reține această alegere pentru videoclip.
 
-When the local version is the same film (or chosen by hand), M³ looks for it first, then the meeting language, then the fallback language. Otherwise, M³ looks in the meeting language first, then the variant, then the fallback language.
+Când versiunea regională este același film (sau este aleasă manual), M³ o caută mai întâi pe ea, apoi limba întrunirilor, apoi limba de rezervă. În caz contrar, M³ caută mai întâi în limba întrunirilor, apoi în variantă, apoi în limba de rezervă.
 
-**Options**: Automatic, one of the meeting language's variants, or None. Automatic picks the variant of the computer's region, from its time zone and regional settings. The computer's location isn't looked up or sent anywhere.
+**Opțiuni**: Automat, una dintre variantele limbii întrunirilor sau Niciuna. Automat alege varianta regiunii computerului, în funcție de fusul orar și setările regionale. Locația computerului nu este căutată și nu este trimisă nicăieri.
 
-**Default**: Automatic for new profiles, None for profiles created before this setting existed
+**Implicit**: Automat pentru profilurile noi, Niciuna pentru profilurile create înainte de a exista această setare
 
 ### Ziua întrunirii din timpul săptămânii {#midweek-meeting-day}
 
