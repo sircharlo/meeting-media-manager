@@ -22,6 +22,14 @@ function Write-StartupFailure([string]$reason, [string]$detail) {
   [Console]::Out.Flush()
 }
 
+# Startup stages on stderr, before the helper is ready: M3 keeps them for the
+# report of a helper that never gets ready, so its last line says where it
+# stopped (MMM-V2-3NY). Stderr is not the JSON protocol on stdout.
+function Write-StartupStage([string]$stage) {
+  [Console]::Error.WriteLine("[zoom-helper] $stage")
+  [Console]::Error.Flush()
+}
+
 # HRESULT 0x800711C7 (ERROR_SYSTEM_INTEGRITY_POLICY_VIOLATION, "An Application
 # Control policy has blocked this file"): Windows App Control (Smart App
 # Control, or an organization's App Control policy) refuses the files the
@@ -45,9 +53,11 @@ if ($ExecutionContext.SessionState.LanguageMode -ne 'FullLanguage') {
 }
 
 try {
+  Write-StartupStage 'starting'
   # The native COM UI Automation API is described by a type library inside
   # Windows' own UIAutomationCore.dll; .NET turns it into an interop assembly
   # once per Windows version, then reuses it.
+  Write-StartupStage 'reading UI Automation version'
   $core = Join-Path $env:SystemRoot 'System32\UIAutomationCore.dll'
   $version = ((Get-Item $core).VersionInfo.FileVersion -replace '[^\w.]', '_')
   # The file name is the assembly's identity, so it stays the same; the
@@ -55,6 +65,7 @@ try {
   $interop = Join-Path (Join-Path $CacheDir $version) 'Interop.UIAutomationClient.dll'
 
   if (-not (Test-Path $interop)) {
+    Write-StartupStage 'generating UI Automation interop'
     New-Item -ItemType Directory -Force (Split-Path $interop) | Out-Null
     Add-Type -TypeDefinition @'
 using System;
@@ -97,12 +108,15 @@ public static class M3TypeLibConverter
       Pop-Location
     }
     # Another M³ window may have generated it meanwhile; either copy works.
+    Write-StartupStage 'saving UI Automation interop'
     Move-Item -Force (Join-Path $staging (Split-Path $interop -Leaf)) $interop -ErrorAction SilentlyContinue
     Remove-Item -Recurse -Force $staging -ErrorAction SilentlyContinue
     if (-not (Test-Path $interop)) { throw "Could not save $interop" }
   }
 
+  Write-StartupStage 'loading UI Automation interop'
   [Reflection.Assembly]::LoadFrom($interop) | Out-Null
+  Write-StartupStage 'compiling Zoom helper'
   Add-Type -Path (Join-Path $PSScriptRoot 'ZoomHelper.cs') `
     -ReferencedAssemblies $interop, 'System.Web.Extensions', 'WindowsBase'
 } catch {
@@ -111,4 +125,5 @@ public static class M3TypeLibConverter
   exit 1
 }
 
+Write-StartupStage 'starting Zoom helper'
 [M3.ZoomHelper.Program]::Run()

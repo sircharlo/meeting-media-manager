@@ -911,7 +911,9 @@ describe('testing the share window', () => {
     const { testZoomShareEntry } = await import('../zoom');
 
     expect(await testZoomShareEntry('Share')).toEqual({
+      entryCount: undefined,
       error: undefined,
+      mediaWindowFound: undefined,
       opened: false,
       pickerError: 'share-picker-not-found',
       pressedVia: 'more',
@@ -921,6 +923,33 @@ describe('testing the share window', () => {
       windowSelected: false,
       windowsLeft: ['zBubbleBaseClass'],
       windowsOpened: ['zBubbleBaseClass', 'ZPMoreMenuClass'],
+    });
+  });
+
+  it('passes on the picker diagnostics when the picker opened', async () => {
+    zoomCommandMock.mockResolvedValue({
+      entryCount: 12,
+      mediaWindowFound: true,
+      ok: true,
+      opened: true,
+      windowListed: false,
+      windowSelected: false,
+    });
+    const { testZoomShareEntry } = await import('../zoom');
+
+    expect(await testZoomShareEntry('Share')).toEqual({
+      entryCount: 12,
+      error: undefined,
+      mediaWindowFound: true,
+      opened: true,
+      pickerError: undefined,
+      pressedVia: undefined,
+      presses: undefined,
+      snapshot: undefined,
+      windowListed: false,
+      windowSelected: false,
+      windowsLeft: undefined,
+      windowsOpened: undefined,
     });
   });
 });

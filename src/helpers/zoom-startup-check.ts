@@ -85,6 +85,8 @@ interface CheckPlan {
 interface Findings {
   /** What each failed step ran into, for the error report. */
   details: string[];
+  /** Extra Sentry fingerprint terms for a sub-case of a problem (MMM-V2-3NC). */
+  fingerprint?: string[];
   /** i18n keys of what doesn't work, to show the user. */
   problems: string[];
   /**
@@ -151,8 +153,37 @@ const LAST_QUESTION_MS =
 const ASK_AGAIN_AFTER_MS = 15 * 60_000;
 
 const HELPER_PROBLEM = 'zoom-check-problem-helper';
+const JOIN_FAILED_PROBLEM = 'zoom-check-problem-join-failed';
+const JOIN_PREVIEW_PROBLEM = 'zoom-check-problem-join-preview';
 const MEETING_PROBLEM = 'zoom-check-problem-meeting';
 const SHARE_PROBLEM = ZOOM_SELF_TEST_STEP_LABELS['share-start'];
+
+// Zoom's windows that say why its meeting didn't open (MMM-V2-3MW): its
+// "couldn't join" message, and the preview it waits at for the user to join.
+const JOIN_FAILED_DIALOG_CLASS = 'zjoinmeetingfaileddlgclass';
+const JOIN_PREVIEW_WINDOW_CLASS = 'videopreviewwndclass';
+const JOIN_PREVIEW_PANEL_CLASS = 'videopreviewfitpanelclass';
+
+type JoinFailure = 'join-failed' | 'join-preview';
+
+interface MeetingOpenResult {
+  failure?: JoinFailure;
+  opened: boolean;
+}
+
+const findJoinFailure = (
+  dialogs: string[] | undefined,
+): JoinFailure | undefined => {
+  const classes = new Set((dialogs ?? []).map((name) => name.toLowerCase()));
+  if (classes.has(JOIN_FAILED_DIALOG_CLASS)) return 'join-failed';
+  if (
+    classes.has(JOIN_PREVIEW_WINDOW_CLASS) ||
+    classes.has(JOIN_PREVIEW_PANEL_CLASS)
+  ) {
+    return 'join-preview';
+  }
+  return undefined;
+};
 
 const t = (key: string, named?: Record<string, unknown>) =>
   (i18n.global.t as (key: string, named?: Record<string, unknown>) => string)(
@@ -184,8 +215,11 @@ const getNeeds = () => {
  * Zoom's home window, or no Zoom at all (MMM-V2-3MW: these reports used to
  * say nothing but that the meeting wasn't there).
  */
-const meetingNotFound = async (detail: string): Promise<Findings> => ({
-  ...findings([MEETING_PROBLEM], [detail]),
+const meetingNotFound = async (
+  detail: string,
+  problem = MEETING_PROBLEM,
+): Promise<Findings> => ({
+  ...findings([problem], [detail]),
   snapshot: (await getZoomSnapshot()) ?? undefined,
 });
 
@@ -203,13 +237,33 @@ const missingControls = (
  * window didn't open, with what Zoom showed instead and the Zoom windows the
  * press left open (MMM-V2-3NC).
  */
+const getShareFailureFingerprint = (share: {
+  opened: boolean;
+  windowListed: boolean;
+}) => {
+  if (!share.opened) return 'share-picker-not-opened';
+  if (!share.windowListed) return 'share-window-not-listed';
+  return 'share-window-not-selected';
+};
+
 const checkSharePicker = async (): Promise<Findings | undefined> => {
   const { snapshot, ...share } = await testZoomShareEntry(
     getZoomTitlesFromSettings().shareButtonTitle,
   );
   if (share.opened && share.windowSelected) return undefined;
+  // MMM-V2-3NC: how many entries the picker showed, whether any matched M³'s
+  // window title and whether its media window was visible, without listing
+  // what the picker offered (participant and chat names stay private).
+  const diagnostics = {
+    ...share,
+    mediaWindowVisible: useCurrentStateStore().mediaWindowVisible,
+  };
   return {
-    ...findings([SHARE_PROBLEM], [`share-picker: ${JSON.stringify(share)}`]),
+    ...findings(
+      [SHARE_PROBLEM],
+      [`share-picker: ${JSON.stringify(diagnostics)}`],
+    ),
+    fingerprint: [getShareFailureFingerprint(share)],
     snapshot,
     windowsInTheWay: share.windowsLeft,
   };
@@ -351,30 +405,39 @@ const untilStopped = async <T>(
 };
 
 /**
- * Waits for the meeting M³ opened: false if it isn't open in time, or the
- * user stopped the check meanwhile, after which nothing more goes to Zoom.
+ * Waits for the meeting M³ opened: opened once it's there, or why it didn't
+ * open (a join error or join preview, which stop the wait at once), or not
+ * opened if it isn't open in time or the user stopped the check meanwhile,
+ * after which nothing more goes to Zoom.
  */
-const waitForMeeting = async (signal: AbortSignal) => {
+const waitForMeeting = async (
+  signal: AbortSignal,
+): Promise<MeetingOpenResult> => {
   const deadline = Date.now() + MEETING_OPEN_TIMEOUT_MS;
   while (Date.now() < deadline) {
     await sleep(MEETING_POLL_MS); // NOSONAR: sequential - polls until ready
-    if (signal.aborted) return false;
+    if (signal.aborted) return { opened: false };
     const meeting = await getZoomMeetingState(); // NOSONAR: sequential - polls until ready
-    if (meeting?.found) return true;
+    if (meeting?.found) return { opened: true };
+    const failure = findJoinFailure(meeting?.dialogs);
+    if (failure) return { failure, opened: false };
   }
-  return false;
+  return { opened: false };
 };
 
 /**
- * Opens the meeting and lets it settle: false if it isn't open in time, or
- * the user stopped the check meanwhile.
+ * Opens the meeting and lets it settle: opened once it's open, or why it
+ * didn't open, or not opened if the user stopped the check meanwhile.
  */
-const openMeeting = async (meetingId: string, signal: AbortSignal) => {
+const openMeeting = async (
+  meetingId: string,
+  signal: AbortSignal,
+): Promise<MeetingOpenResult> => {
   log('Zoom check: opening the meeting', 'zoom', 'info');
   globalThis.electronApi.launchZoomMeeting(meetingId);
-  if (!(await waitForMeeting(signal))) return false;
-  await sleep(MEETING_SETTLE_MS);
-  return true;
+  const wait = await waitForMeeting(signal);
+  if (wait.opened) await sleep(MEETING_SETTLE_MS);
+  return wait;
 };
 
 /** See checkMeeting. */
@@ -383,14 +446,27 @@ const checkMeetingUntilStopped = async (
   mayPress: boolean,
   signal: AbortSignal,
 ): Promise<Findings> => {
-  const open = !meetingToOpen || (await openMeeting(meetingToOpen, signal));
+  let open: MeetingOpenResult = { opened: true };
+  if (meetingToOpen) open = await openMeeting(meetingToOpen, signal);
   if (signal.aborted) return stopped();
-  if (!open) {
+  if (!open.opened) {
     // What was typed in the settings, without the ID: a meeting ID with
     // spaces, or an invitation link, can tell why (MMM-V2-3MW).
     const typed = describeZoomMeetingIdShape(
       useCurrentStateStore().currentSettings?.zoomMeetingManagerMeetingId,
     );
+    if (open.failure === 'join-failed') {
+      return meetingNotFound(
+        `meeting: Zoom join failed dialog open (${JOIN_FAILED_DIALOG_CLASS}) after opening it, its ID typed as ${typed}`,
+        JOIN_FAILED_PROBLEM,
+      );
+    }
+    if (open.failure === 'join-preview') {
+      return meetingNotFound(
+        `meeting: Zoom join preview open (${JOIN_PREVIEW_WINDOW_CLASS} or ${JOIN_PREVIEW_PANEL_CLASS}) after opening it, its ID typed as ${typed}`,
+        JOIN_PREVIEW_PROBLEM,
+      );
+    }
     return meetingNotFound(
       `meeting: not open ${MEETING_OPEN_TIMEOUT_MS / 1000} s after opening it, its ID typed as ${typed}`,
     );
@@ -538,7 +614,7 @@ const describeFailedAction = ({
  * own breadcrumb.
  */
 const reportFailedCheck = async (
-  { details, problems, snapshot }: Findings,
+  { details, fingerprint: subCase, problems, snapshot }: Findings,
   failures: ZoomActionFailure[],
   namesChanged: boolean,
 ) => {
@@ -578,7 +654,7 @@ const reportFailedCheck = async (
           useZoomStateStore().meeting?.zoomVersion ??
           null,
       },
-      fingerprint: ['zoom-check-failed', ...problems],
+      fingerprint: ['zoom-check-failed', ...problems, ...(subCase ?? [])],
       level: 'warning',
       tags: { feature: 'zoom-meeting-manager' },
     });

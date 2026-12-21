@@ -2089,7 +2089,9 @@ export const testZoomShareEntry = async (shareButtonTitle: null | string) => {
     windowTitle: MEDIA_WINDOW_TITLE,
   });
   return {
+    entryCount: result.entryCount,
     error: result.error,
+    mediaWindowFound: result.mediaWindowFound,
     opened: !!result.opened,
     pickerError: result.pickerError,
     pressedVia: result.pressedVia,
