@@ -445,7 +445,7 @@ Configura scorciatoie da tastiera personalizzate per lavorare in modo efficiente
 
 - Controlla l'impostazione della lingua dei media
 - Assicurati che la lingua sia disponibile su JW.org
-- Prova una lingua di riserva
+- Try a secondary media language
 - Verifica l'impostazione della lingua dell'interfaccia
 
 #### PIN delle impostazioni dimenticato {#user-guide-forgotten-settings-pin}

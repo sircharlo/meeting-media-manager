@@ -35,7 +35,7 @@ M³ acceptă Windows, macOS și Linux:
 - **Conținut media**: descarcă conținut media în oricare dintre sutele de limbi disponibile pe site-ul oficial al Martorilor lui Iehova
 - **Interfața aplicației**: folosește interfața M³ în multe limbi diferite
 - **Setări independente**: poți folosi interfața într-o limbă și descărca conținut media în alta
-- **Limbi de rezervă**: configurează limbi de rezervă pentru situațiile în care conținutul media nu este disponibil în limba principală
+- **Secondary media language**: Choose a language to use when media isn't available in the media language
 - **Suport pentru subtitrări**: descarcă și afișează subtitrări în diverse limbi
 
 ## Instalare și configurare {#installation-setup}
@@ -262,7 +262,7 @@ Verifică aceste setări de limbă:
 1. **Limba interfeței**: verifică setarea limbii de afișare
 2. **Limba conținutului media**: verifică limba de descărcare a conținutului media
 3. **Disponibilitatea limbii**: asigură-te că limba conținutului media este disponibilă pe site-ul oficial al Martorilor lui Iehova
-4. **Limba de rezervă**: încearcă să setezi o limbă de rezervă
+4. **Secondary Media Language**: Try setting a secondary media language
 
 ### :wrench: M³ nu se mai deschide după o actualizare. Ce trebuie să fac? {#faq-update-interrupted}
 

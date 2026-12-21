@@ -35,7 +35,7 @@ M³ es compatible con Windows, macOS y Linux:
 - **Archivos multimedia**: Descarga archivos multimedia en cualquiera de los cientos de idiomas disponibles en el sitio web oficial de los testigos de Jehová
 - **Interfaz de la aplicación**: Usa la interfaz de M³ en muchos idiomas diferentes
 - **Configuración independiente**: Puedes usar la interfaz en un idioma y descargar archivos multimedia en otro
-- **Idiomas alternativos**: Configura idiomas alternativos para cuando los archivos multimedia no estén disponibles en el idioma principal
+- **Secondary media language**: Choose a language to use when media isn't available in the media language
 - **Compatibilidad con subtítulos**: Descarga y muestra subtítulos en varios idiomas
 
 ## Instalación y configuración {#installation-setup}
@@ -262,7 +262,7 @@ Comprueba estas opciones de idioma:
 1. **Idioma de la interfaz**: Revisa la configuración del idioma de la interfaz
 2. **Idioma de los archivos multimedia**: Comprueba el idioma de descarga de los archivos multimedia
 3. **Disponibilidad del idioma**: Asegúrate de que el idioma de los archivos multimedia esté disponible en el sitio web oficial de los testigos de Jehová
-4. **Idioma alternativo**: Prueba a configurar un idioma alternativo
+4. **Secondary Media Language**: Try setting a secondary media language
 
 ### :wrench: M³ no se abre después de una actualización. ¿Qué debería hacer? {#faq-update-interrupted}
 

@@ -445,7 +445,7 @@ M³ 可以帮助控制聚会录制，但本身没有内置录制功能。
 
 - 检查媒体语言设置
 - 确认该语言在耶和华见证人官方网站有相应内容
-- 尝试设置后备语言
+- Try a secondary media language
 - 检查界面语言
 
 #### 忘记设置 PIN 码 {#user-guide-forgotten-settings-pin}

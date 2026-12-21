@@ -35,7 +35,7 @@ Te tauturu nei M³ i te Windows, macOS, e te Linux:
 - **Te mau ha’apararura’a**: E tātari i te mau ha’apararura’a nā roto i te hō’ē o te mau rau hānere reo e vai nei i ni’a i te tahua natirara mana a te Ite nō Iehova
 - **Huru fā’ari’ira’a o te fa’anahora’a**: E fa’a’ohipa i te huru fā’ari’ira’a o M³ nā roto i te mau reo ta’a ’ē e rave rahi
 - **Mau fa’anahora’a ta’a ’ē**: E nehenehe tā ’oe e fa’a’ohipa i te huru fā’ari’ira’a nā roto i te hō’ē reo, ’a tātari ai i te mau ha’apararura’a nā roto i te tahi atu reo ta’a ’ē
-- **Mau reo mono**: E fa’anaho i te mau reo mono nō te taime ’aore te ha’apararura’a e vai nei nā roto i te reo mātāmua
+- **Secondary media language**: Choose a language to use when media isn't available in the media language
 - **Tauturu nō te mau pāpa’ira’a i raro**: E tātari e e fa’a’ite i te mau pāpa’ira’a i raro nā roto i te mau reo ta’a ’ē e rave rahi
 
 ## Te fa’atā’atira’a e te fa’anaho ra’a {#installation-setup}
@@ -262,7 +262,7 @@ E ha’uti M³ i te media ma te reo i ni’a i tō ’oe roro uira, terā rā, �
 1. **Reo o te Ha’ahua mātāmua**: ’A hi’opo’a i te fa’anahora’a o tō ’outou reo fa’a’itera’a
 2. **Reo o te Pāpāho**: ’A hi’opo’a i te reo nō tā ’outou tōtōra’a pāpāho
 3. **Te vai-roa-ra’a o te Reo**: ’A ha’apāpū ē tē vai ra te reo o te pāpāho i ni’a i te tahua natirara mana a te Ite o Iehova
-4. **Reo mono**: ’A tāmata i te mā’iti i te hō’ē reo mono
+4. **Secondary Media Language**: Try setting a secondary media language
 
 ### :wrench: ’Aita M³ e matara nei i muri a’e i te hō’ē fa’ahoura’a. E aha te mea tā’u e rave? {#faq-update-interrupted}
 

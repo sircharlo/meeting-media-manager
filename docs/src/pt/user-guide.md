@@ -30,7 +30,7 @@ A interface principal do M³ é formada por várias áreas importantes:
 
 - **Gaveta de navegação** - Acesse diferentes seções e configurações
 - **Visualização do calendário** - Navegue pela mídia por data
-- **Lista de mídia** - Veja e gerencie a mídia das datas selecionadas
+- **Lista de mídias** - Veja e gerencie a mídia das datas selecionadas
 - **Barra de ferramentas** - Acesso rápido às funções mais usadas
 - **Barra de status** - Mostra o progresso dos downloads e o status dos cânticos de fundo e da conexão com o OBS Studio
 
@@ -58,9 +58,9 @@ O M³ organiza automaticamente a mídia por tipo de reunião e por seção:
 
 ### Mídia oculta e ausente {#hidden-and-missing-media}
 
-A mídia pode ser ocultada da lista de mídia da reunião sem excluir os arquivos baixados automaticamente. Se alguma mídia for ocultada por engano, use **Mostrar mídia oculta** no dia selecionado, ou desfaça a ação na hora se a opção **Desfazer alterações na lista de mídias** estiver ativada.
+A mídia pode ser ocultada da lista de mídias da reunião sem excluir os arquivos baixados automaticamente. Se alguma mídia for ocultada por engano, use **Mostrar mídia oculta** no dia selecionado, ou desfaça a ação na hora se a opção **Desfazer alterações na lista de mídias** estiver ativada.
 
-Se o M³ informar que há mídia faltando, primeiro verifique se o item deve ficar disponível mais perto da data da reunião. Você também pode adicionar o item que falta manualmente usando o menu **Adicionar mídia** ou arrastando-o para a lista de mídia.
+Se o M³ informar que há mídia faltando, primeiro verifique se o item deve ficar disponível mais perto da data da reunião. Você também pode adicionar o item que falta manualmente usando o menu **Adicionar mídia** ou arrastando-o para a lista de mídias.
 
 ## Apresentação de mídia {#media-presentation}
 
@@ -136,7 +136,7 @@ Em imagens, aplique zoom com a roda do mouse, com o gesto de pinça no touchpad 
 
 Configure atalhos de teclado personalizados para ter acesso rápido. Observe que nenhum atalho de teclado vem definido por padrão.
 
-**Controles de mídia integrados** (quando a janela principal está em foco e mostrando a lista de mídia):
+**Controles de mídia integrados** (quando a janela principal está em foco e mostrando a lista de mídias):
 
 - **Tab/Shift+Tab** - Navega entre os itens de mídia
 - **Seta para cima/para baixo** - Navega entre os itens de mídia
@@ -350,7 +350,7 @@ Adicione mídia de uma pasta sincronizada por um aplicativo de armazenamento em 
 1. **Ative o recurso** - Responda "Sim" quando o assistente de configuração inicial perguntar sobre aplicativos de armazenamento em nuvem, ou vá em **Configurações** > **Integrações** > **Pasta compartilhada** e ative **Adicionar mídia de uma pasta compartilhada**
 2. **Escolha a pasta** - Selecione uma pasta dentro do aplicativo de armazenamento em nuvem, de preferência uma nova, usada só para isso
 3. **Pastas com data** - O M³ cria dentro dela uma pasta para cada reunião futura, com a data da reunião no formato ano-mês-dia (por exemplo, `2026-03-25`)
-4. **Adicione arquivos** - Coloque fotos, vídeos, arquivos de áudio ou listas de reprodução do JW Library na pasta de uma reunião, e eles serão adicionados automaticamente à lista de mídia dessa reunião. Para outro dia, crie uma pasta com o nome no mesmo formato
+4. **Adicione arquivos** - Coloque fotos, vídeos, arquivos de áudio ou listas de reprodução do JW Library na pasta de uma reunião, e eles serão adicionados automaticamente à lista de mídias dessa reunião. Para outro dia, crie uma pasta com o nome no mesmo formato
 5. **Pastas antigas** - Quando uma semana termina, o M³ exclui as pastas dessa semana e os arquivos dentro delas, para todos que usam a pasta compartilhada. Desative **Excluir pastas de reuniões passadas** para mantê-las
 
 ### Exportação de mídia {#user-guide-media-export}
@@ -380,7 +380,7 @@ Compartilhe o site oficial em telas externas:
 - **Navegação** - Controles de navegação padrão do navegador
 - **Atualizar** - Recarrega a página atual
 - **Fechar** - Sai do modo de apresentação de site
-- **Retorno automático** - Se desejar, volta automaticamente à lista de mídia ao parar o espelhamento do site
+- **Retorno automático** - Se desejar, volta automaticamente à lista de mídias ao parar o espelhamento do site
 
 ## Gravações de reuniões {#meeting-recordings}
 
@@ -445,7 +445,7 @@ Configure atalhos de teclado personalizados para trabalhar com mais eficiência:
 
 - Verifique a configuração do idioma da mídia
 - Verifique se o idioma está disponível no JW.org
-- Tente um idioma secundário
+- Try a secondary media language
 - Verifique a configuração do idioma da interface
 
 #### PIN das configurações esquecido {#user-guide-forgotten-settings-pin}

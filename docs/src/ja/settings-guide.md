@@ -68,7 +68,7 @@ M³の外観テーマを制御します。
 
 **デフォルト**: 空（セットアップ時に設定が必要）
 
-### 集会の言語 {#meeting-language}
+### Media Language {#meeting-language}
 
 <!-- **Setting**: `lang` -->
 
@@ -78,7 +78,7 @@ M³の外観テーマを制御します。
 
 **デフォルト**: 英語（E）
 
-### 代替言語 {#fallback-language}
+### Secondary Media Language {#fallback-language}
 
 <!-- **Setting**: `langFallback` -->
 
@@ -92,13 +92,13 @@ M³の外観テーマを制御します。
 
 <!-- **Setting**: `langVariant` -->
 
-動画の中には，集会の言語の地域バリアントでも利用できるものがあります。例えば，フランス語に対するカナダフランス語です。この設定はそのバリアントを選ぶもので，集会の言語にバリアントがある場合にだけ表示されます。
+Some videos are also available in a regional variant of the media language, such as Canadian French for French. This setting chooses that variant, and only shows when the media language has one.
 
 動画がバリアントで利用できる場合，通常のものと同じ長さであれば，M³はそのバージョンを使用します。同じ動画で，音声が異なるだけだからです。 2つの長さが異なる場合，バリアントのバージョンはこの動画の古い版または新しい版の可能性があるため，M³は通常のものを保持し，メディアリストでその動画にオレンジ色のボタンを付けます。それをクリックすると，両方のバージョンを同じ時点の画像で並べて比較し，使う方を選べます。 M³はその動画の選択を覚えています。
 
-ローカルのバージョンが同じ動画の場合（または手動で選んだ場合），M³はそれを最初に探し，次に集会の言語，次に代替言語を探します。それ以外の場合は，M³は集会の言語，次にバリアント，次に代替言語の順に探します。
+When the local version is the same film (or chosen by hand), M³ looks for it first, then the media language, then the secondary media language. Otherwise, M³ looks in the media language first, then the variant, then the secondary media language.
 
-**オプション**: 自動，集会の言語のバリアントの1つ，またはなし。自動は，コンピューターのタイムゾーンと地域設定から，その地域のバリアントを選びます。コンピューターの位置情報が調べられたり，どこかに送信されたりすることはありません。
+**Options**: Automatic, one of the media language's variants, or None. 自動は，コンピューターのタイムゾーンと地域設定から，その地域のバリアントを選びます。コンピューターの位置情報が調べられたり，どこかに送信されたりすることはありません。
 
 **デフォルト**: 新しいプロフィールは自動，この設定ができる前に作成されたプロフィールはなし
 

@@ -35,7 +35,7 @@ Sinusuportahan ng M³ ang Windows, macOS, at Linux:
 - **Media**: Mag-download ng media sa alinman sa daan-daang wikang available sa opisyal na website ng mga Saksi ni Jehova
 - **Interface ng app**: Gamitin ang interface ng M³ sa maraming iba’t ibang wika
 - **Hiwalay na mga setting**: Puwede mong gamitin ang interface sa isang wika habang nagda-download ng media sa ibang wika
-- **Mga fallback na wika**: Mag-set ng mga fallback na wika para kapag walang available na media sa pangunahing wika
+- **Secondary media language**: Choose a language to use when media isn't available in the media language
 - **Suporta sa subtitle**: Mag-download at magpakita ng mga subtitle sa iba’t ibang wika
 
 ## Pag-install at Pag-set Up {#installation-setup}
@@ -262,7 +262,7 @@ Suriin ang mga setting na ito para sa wika:
 1. **Wika ng interface**: Suriin ang setting mo para sa wika ng app
 2. **Wika ng media**: Suriin ang wikang ginagamit mo sa pagda-download ng media
 3. **Availability sa wika**: Tiyaking available ang wika ng media sa opisyal na website ng mga Saksi ni Jehova
-4. **Fallback na wika**: Subukang mag-set ng fallback na wika
+4. **Secondary Media Language**: Try setting a secondary media language
 
 ### :wrench: Hindi na nagbubukas ang M³ pagkatapos ng update. Ano ang dapat kong gawin? {#faq-update-interrupted}
 

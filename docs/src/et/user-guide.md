@@ -444,7 +444,7 @@ Loo endale sobivad kiirklahvid sujuvaks kasutuseks:
 
 - Kontrolli meedia keelesätet
 - Veendu, et keel on JW.org-is saadaval
-- Proovi varukeelt
+- Try a secondary media language
 - Kontrolli kasutajaliidese keelt
 
 #### Seadete PIN-kood ununes {#user-guide-forgotten-settings-pin}

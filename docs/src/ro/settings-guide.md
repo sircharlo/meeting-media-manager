@@ -68,7 +68,7 @@ Numele congregației tale. Acesta este folosit pentru organizare și afișare.
 
 **Implicit**: Gol (trebuie setat în timpul configurării)
 
-### Limba întrunirilor {#meeting-language}
+### Media Language {#meeting-language}
 
 <!-- **Setting**: `lang` -->
 
@@ -78,7 +78,7 @@ Limba principală pentru descărcarea fișierelor media. Aceasta ar trebui să c
 
 **Implicit**: Engleză (E)
 
-### Limba de rezervă {#fallback-language}
+### Secondary Media Language {#fallback-language}
 
 <!-- **Setting**: `langFallback` -->
 
@@ -92,13 +92,13 @@ O limbă secundară folosită când fișierele media nu sunt disponibile în lim
 
 <!-- **Setting**: `langVariant` -->
 
-Unele videoclipuri sunt disponibile și într-o variantă regională a limbii întrunirilor, cum ar fi franceza canadiană pentru franceză. Această setare alege varianta respectivă și apare doar când limba întrunirilor are una.
+Some videos are also available in a regional variant of the media language, such as Canadian French for French. This setting chooses that variant, and only shows when the media language has one.
 
 Când un videoclip este disponibil în variantă, M³ folosește acea versiune dacă este la fel de lungă ca cea obișnuită: atunci este același film, cu propria coloană sonoră. Dacă cele două nu au aceeași durată, versiunea variantei poate fi o ediție mai veche sau mai nouă a videoclipului, așa că M³ o păstrează pe cea obișnuită și marchează videoclipul în lista elementelor media cu un buton portocaliu. Fă clic pe el pentru a compara ambele versiuni una lângă alta, cu imagini preluate din ambele în aceleași momente, și alege versiunea de utilizat. M³ reține această alegere pentru videoclip.
 
-Când versiunea regională este același film (sau este aleasă manual), M³ o caută mai întâi pe ea, apoi limba întrunirilor, apoi limba de rezervă. În caz contrar, M³ caută mai întâi în limba întrunirilor, apoi în variantă, apoi în limba de rezervă.
+When the local version is the same film (or chosen by hand), M³ looks for it first, then the media language, then the secondary media language. Otherwise, M³ looks in the media language first, then the variant, then the secondary media language.
 
-**Opțiuni**: Automat, una dintre variantele limbii întrunirilor sau Niciuna. Automat alege varianta regiunii computerului, în funcție de fusul orar și setările regionale. Locația computerului nu este căutată și nu este trimisă nicăieri.
+**Options**: Automatic, one of the media language's variants, or None. Automat alege varianta regiunii computerului, în funcție de fusul orar și setările regionale. Locația computerului nu este căutată și nu este trimisă nicăieri.
 
 **Implicit**: Automat pentru profilurile noi, Niciuna pentru profilurile create înainte de a exista această setare
 

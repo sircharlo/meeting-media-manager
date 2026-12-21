@@ -446,7 +446,7 @@ Nastavi lastne bližnjice na tipkovnici za učinkovitejše upravljanje:
 
 - Preveri nastavitev jezika za multimedijsko vsebino
 - Preveri, ali je jezik na voljo na jw.org
-- Poskusi z nadomestnim jezikom
+- Try a secondary media language
 - Preveri nastavitev jezika vmesnika
 
 #### Pozabljena koda PIN za nastavitve {#user-guide-forgotten-settings-pin}

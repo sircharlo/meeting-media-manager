@@ -35,7 +35,7 @@ M³ unterstützt Windows, macOS und Linux:
 - **Medien**: Laden Sie Medien in einer von Hunderten von Sprachen herunter, die auf der offiziellen Website der Zeugen Jehovas verfügbar sind
 - **App-Oberfläche**: Verwenden Sie die M³-Oberfläche in vielen verschiedenen Sprachen
 - **Unabhängige Einstellungen**: Sie können die Oberfläche in einer Sprache verwenden, während Sie Medien in einer anderen herunterladen
-- **Ausweichsprachen**: Konfigurieren Sie Ausweichsprachen für den Fall, dass Medien in der primären Sprache nicht verfügbar sind
+- **Secondary media language**: Choose a language to use when media isn't available in the media language
 - **Untertitelunterstützung**: Laden Sie Untertitel in verschiedenen Sprachen herunter und zeigen Sie sie an
 
 ## Installation und Einrichtung {#installation-setup}
@@ -262,7 +262,7 @@ Versuchen Sie diese Leistungsoptimierungen:
 1. **Oberflächensprache**: Überprüfen Sie Ihre Einstellung für die Anzeigesprache
 2. **Mediensprache**: Überprüfen Sie Ihre Download-Sprache für Medien
 3. **Sprachverfügbarkeit**: Stellen Sie sicher, dass die Mediensprache auf der offiziellen Website der Zeugen Jehovas verfügbar ist
-4. **Ausweichsprache**: Versuchen Sie, eine Ausweichsprache einzustellen
+4. **Secondary Media Language**: Try setting a secondary media language
 
 ### :wrench: M³ lässt sich nach einem Update nicht mehr öffnen. Was soll ich tun? {#faq-update-interrupted}
 

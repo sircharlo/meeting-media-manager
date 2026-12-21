@@ -68,7 +68,7 @@ Ang pangalan ng kongregasyon mo. Ginagamit ito para sa pag-oorganisa at pagpapak
 
 **Default**: Walang laman (kailangang itakda habang nagse-set up)
 
-### Wika ng Media {#meeting-language}
+### Media Language {#meeting-language}
 
 <!-- **Setting**: `lang` -->
 
@@ -78,7 +78,7 @@ Ang pangunahing wika para sa pag-download ng media. Dapat itong tugma sa wikang 
 
 **Default**: Ingles (E)
 
-### Ikalawang Wika ng Media {#fallback-language}
+### Secondary Media Language {#fallback-language}
 
 <!-- **Setting**: `langFallback` -->
 
@@ -92,13 +92,13 @@ Isa pang wika na gagamitin kapag hindi available ang media sa pangunahing wika.
 
 <!-- **Setting**: `langVariant` -->
 
-May ilang video na available din sa regional na variant ng wika ng pulong, gaya ng Canadian French para sa French. Pinipili ng setting na ito ang variant na iyon, at lumalabas lang ito kapag may variant ang wika ng pulong.
+Some videos are also available in a regional variant of the media language, such as Canadian French for French. This setting chooses that variant, and only shows when the media language has one.
 
 Kapag available ang isang video sa variant, ginagamit ng M³ ang version na iyon kung kasinghaba ito ng karaniwang version: pareho noon ang film na ito, na may sarili nitong soundtrack. Kung hindi pareho ang haba ng dalawa, baka mas lumang o mas bagong edisyon ng video ang version ng variant, kaya pinapanatili ng M³ ang karaniwang version at minamarkahan ang video sa listahan ng media ng orange na button. I-click ito para ihambing nang side by side ang dalawang version, na may mga larawan mula sa dalawa sa parehong mga sandali, at piliin ang gagamitin. Tinatandaan ng M³ ang pagpiling iyon para sa video.
 
-Kapag parehong film ang lokal na version (o pinili nang manwal), hinahanap muna ito ng M³, pagkatapos ang wika ng pulong, at pagkatapos ang fallback language. Kung hindi, hinahanap muna ng M³ sa wika ng pulong, pagkatapos sa variant, at pagkatapos sa fallback language.
+When the local version is the same film (or chosen by hand), M³ looks for it first, then the media language, then the secondary media language. Otherwise, M³ looks in the media language first, then the variant, then the secondary media language.
 
-**Mga opsiyon**: Awtomatiko, isa sa mga variant ng wika ng pulong, o Wala. Pinipili ng Awtomatiko ang variant ng rehiyon ng computer, batay sa time zone at regional settings nito. Hindi hinahanap o ipinapadala saanman ang lokasyon ng computer.
+**Options**: Automatic, one of the media language's variants, or None. Pinipili ng Awtomatiko ang variant ng rehiyon ng computer, batay sa time zone at regional settings nito. Hindi hinahanap o ipinapadala saanman ang lokasyon ng computer.
 
 **Default**: Awtomatiko para sa mga bagong profile, Wala para sa mga profile na ginawa bago pa umiral ang setting na ito
 

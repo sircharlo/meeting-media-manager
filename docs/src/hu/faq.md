@@ -35,7 +35,7 @@ Az M³ támogatja a Windows, macOS és Linux operációs rendszereket:
 - **Média**: Médiaanyagok letöltése a Jehova Tanúi hivatalos honlapján elérhető több száz nyelv bármelyikén
 - **Alkalmazásfelület**: Használja az M³ felületét számos különböző nyelven
 - **Független beállítások**: A felületet használhatja egy nyelven, miközben a médiát egy másik nyelven tölti le
-- **Tartalék nyelvek**: Konfigurálja a tartalék nyelveket arra az esetre, ha a média nem érhető el az elsődleges nyelven
+- **Secondary media language**: Choose a language to use when media isn't available in the media language
 - **Feliratok támogatása**: Feliratok letöltése és megjelenítése különböző nyelveken
 
 ## Telepítés és beállítás {#installation-setup}
@@ -262,7 +262,7 @@ Ellenőrizze a következő nyelvi beállításokat:
 1. **Felület nyelve**: Ellenőrizze a megjelenítési nyelv beállításait
 2. **Média nyelve**: Ellenőrizze a média letöltésének nyelvét
 3. **Nyelvi elérhetőség**: Győződjön meg arról, hogy a média nyelve elérhető Jehova Tanúi hivatalos honlapján
-4. **Tartalék nyelv**: Próbáljon meg beállítani egy tartalék nyelvet
+4. **Secondary Media Language**: Try setting a secondary media language
 
 ### :wrench: Az M³ egy frissítés után nem nyílik meg. Mit kell tennem? {#faq-update-interrupted}
 

@@ -98,7 +98,7 @@ Medien für Zusammenkünfte der Zeugen Jehovas können automatisch in jeder der 
 
 M³ selbst wurde von Freiwilligen in viele Sprachen übersetzt. Sie können die Sprache, die in der M³-Oberfläche angezeigt werden soll, unabhängig von der für Medien-Downloads verwendeten Sprache konfigurieren. Das bedeutet, dass Sie M³ in Ihrer bevorzugten Sprache verwenden können, während Sie Medien in jeder anderen unterstützten Sprache herunterladen.
 
-Details zu Ausweichsprachen und Untertiteln finden Sie in den [FAQ](faq#language-support).
+For details about the secondary media language and subtitles, see the [FAQ](faq#language-support).
 
 ## Systemanforderungen {#system-requirements}
 

@@ -35,7 +35,7 @@ M³ prend en charge Windows, macOS et Linux :
 - **Médias** : Téléchargez des médias dans l'une des centaines de langues disponibles sur le site officiel des Témoins de Jéhovah
 - **Interface de l'application** : Utilisez l'interface de M³ dans de nombreuses langues différentes
 - **Paramètres indépendants** : Vous pouvez utiliser l'interface dans une langue tout en téléchargeant des médias dans une autre
-- **Langues de secours** : Configurez les langues de secours lorsque les médias ne sont pas disponibles dans la langue principale
+- **Secondary media language**: Choose a language to use when media isn't available in the media language
 - **Prise en charge des sous-titres** : Téléchargez et affichez les sous-titres dans différentes langues
 
 ## Installation et configuration {#installation-setup}
@@ -262,7 +262,7 @@ Vérifiez ces paramètres de langue :
 1. **Langue de l'interface** : Vérifiez votre paramètre de langue d'affichage
 2. **Langue des médias** : Vérifiez la langue de téléchargement de vos médias
 3. **Disponibilité de la langue** : Assurez-vous que la langue est disponible sur le site officiel des Témoins de Jéhovah
-4. **Langue de secours** : Essayez de définir une langue de secours
+4. **Secondary Media Language**: Try setting a secondary media language
 
 ### :wrench: M³ ne s'ouvre plus après une mise à jour. Que dois-je faire ? {#faq-update-interrupted}
 
