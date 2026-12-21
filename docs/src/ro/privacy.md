@@ -1,10 +1,10 @@
 # Politica de confidențialitate {#privacy-policy}
 
-Data intrării în vigoare: 15 decembrie 2026
+Data intrării în vigoare: 21 decembrie 2026
 
 Meeting Media Manager (M³) este o aplicație gratuită și cu cod sursă deschis, creată de voluntari. Această politică explică ce date prelucrează M³ și unde ajung acestea. Se aplică tuturor versiunilor M³: instalatoarelor și versiunii portabile de pe acest site web, precum și versiunilor din Microsoft Store și Snap Store.
 
-**Pe scurt:** M³ nu are conturi, reclamă și nici instrumente de urmărire publicitară sau de marketing. Setările și media dumneavoastră rămân pe computer. Pentru a găsi și rezolva problemele, M³ le trimite dezvoltatorilor săi date de diagnosticare: rapoarte de eroare și informații despre fiecare sesiune și despre cât de repede rulează M³. M³ omite din acestea tot ce ar putea să vă identifice pe dumneavoastră sau congregația, iar adresa dumneavoastră IP nu este stocată.
+**Pe scurt:** M³ nu are conturi, reclamă și nici instrumente de urmărire publicitară sau de marketing. Setările și media dumneavoastră rămân pe computer. Pentru a găsi și rezolva problemele, M³ le trimite dezvoltatorilor săi date de diagnosticare: rapoarte de eroare și informații despre fiecare sesiune și despre cât de repede rulează M³. M³ face tot posibilul să omită din acestea tot ce ar putea să vă identifice pe dumneavoastră sau congregația, iar adresa dumneavoastră IP nu este stocată.
 
 ## Ce rămâne pe computerul dumneavoastră {#on-your-computer}
 
@@ -47,6 +47,8 @@ M³ trimite date de diagnosticare către [Sentry](https://sentry.io), serviciul 
 - notele pe care le adăugați elementelor media;
 - adresa din setarea Site web, când nu este cea implicită;
 - numele dumneavoastră de utilizator, din căile dosarelor din rapoarte.
+
+Există o excepție. Când apare o problemă cu Zoom, un raport poate arăta și ce afișa Zoom pe ecran, cum ar fi ferestrele și numele butoanelor sale, pentru ca problema să poată fi înțeleasă. M³ face tot posibilul să omită de acolo tot ce ar putea identifica pe cineva: omite ce afișează Zoom în liste, cum ar fi participanții, mesajele din chat și ferestrele oferite pentru partajare, și ascunde numerele lungi, cum ar fi ID-urile întrunirilor, codurile de acces și numerele de telefon. Zoom poate afișa un nume și în alte locuri, de exemplu într-o notificare că cineva a ridicat mâna, așa că M³ nu poate garanta că niciun nume nu va fi inclus vreodată în acea parte a unui raport.
 
 Datele nu conțin niciun nume, adresă de e-mail sau cont, deoarece M³ nu are niciunul dintre acestea. M³ cere Sentry să nu vă înregistreze adresa IP, iar Sentry este configurat să nu o stocheze.
 
