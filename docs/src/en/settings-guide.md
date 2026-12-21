@@ -68,7 +68,7 @@ The name of your congregation. This is used for organization and display purpose
 
 **Default**: Empty (must be set during setup)
 
-### Meeting Language {#meeting-language}
+### Media Language {#meeting-language}
 
 <!-- **Setting**: `lang` -->
 
@@ -78,7 +78,7 @@ The primary language for media downloads. This should match the language used in
 
 **Default**: English (E)
 
-### Fallback Language {#fallback-language}
+### Secondary Media Language {#fallback-language}
 
 <!-- **Setting**: `langFallback` -->
 
@@ -92,13 +92,13 @@ A secondary language to use when media isn't available in the primary language.
 
 <!-- **Setting**: `langVariant` -->
 
-Some videos are also available in a regional variant of the meeting language, such as Canadian French for French. This setting chooses that variant, and only shows when the meeting language has one.
+Some videos are also available in a regional variant of the media language, such as Canadian French for French. This setting chooses that variant, and only shows when the media language has one.
 
 When a video is available in the variant, M³ uses that version if it's as long as the usual one: it's then the same film, with its own soundtrack. If the two aren't the same length, the variant's version may be an older or newer edition of the video, so M³ keeps the usual one and marks the video in the media list with an orange button. Click it to compare both versions side by side, with pictures taken from both at the same moments, and choose the one to use. M³ remembers that choice for the video.
 
-When the local version is the same film (or chosen by hand), M³ looks for it first, then the meeting language, then the fallback language. Otherwise, M³ looks in the meeting language first, then the variant, then the fallback language.
+When the local version is the same film (or chosen by hand), M³ looks for it first, then the media language, then the secondary media language. Otherwise, M³ looks in the media language first, then the variant, then the secondary media language.
 
-**Options**: Automatic, one of the meeting language's variants, or None. Automatic picks the variant of the computer's region, from its time zone and regional settings. The computer's location isn't looked up or sent anywhere.
+**Options**: Automatic, one of the media language's variants, or None. Automatic picks the variant of the computer's region, from its time zone and regional settings. The computer's location isn't looked up or sent anywhere.
 
 **Default**: Automatic for new profiles, None for profiles created before this setting existed
 

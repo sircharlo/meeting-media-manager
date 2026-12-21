@@ -98,7 +98,7 @@ Media for meetings of Jehovah's Witnesses can be automatically downloaded in any
 
 M³ itself has been translated into many languages by volunteers. You can configure the language you would like to be displayed in M³'s interface, independent of the language used for media downloads. This means you can use M³ in your preferred language while downloading media in any other supported language.
 
-For details about fallback languages and subtitles, see the [FAQ](faq#language-support).
+For details about the secondary media language and subtitles, see the [FAQ](faq#language-support).
 
 ## System Requirements {#system-requirements}
 
