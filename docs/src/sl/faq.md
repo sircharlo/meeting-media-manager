@@ -35,7 +35,7 @@ M³ deluje na Windows, macOS in Linux:
 - **Multimedijska vsebina**: Prenesi multimedijsko vsebino v katerem koli od več sto jezikov, ki so na voljo na uradnem spletnem mestu Jehovovih prič
 - **Vmesnik aplikacije**: Uporabi vmesnik M³ v več različnih jezikih
 - **Neodvisne nastavitve**: Vmesnik lahko uporabljaš v enem jeziku, medtem ko preneseš multimedijsko vsebino v drugem jeziku
-- **Nadomestni jeziki**: Nastavi nadomestne jezike za primere, ko multimedijska vsebina ni na voljo v glavnem jeziku
+- **Secondary media language**: Choose a language to use when media isn't available in the media language
 - **Podpora za podnapise**: Prenesi in prikaži podnapise v različnih jezikih
 
 ## Namestitev in nastavitev {#installation-setup}
@@ -262,7 +262,7 @@ Preveri naslednje jezikovne nastavitve:
 1. **Jezik vmesnika**: preveri nastavitev jezika prikaza
 2. **Jezik multimedijske vsebine**: preveri, kateri jezik je nastavljen za prenos multimedijske vsebine
 3. **Razpoložljivost jezika**: preveri, ali je izbrani jezik multimedijske vsebine na voljo na uradnem spletnem mestu Jehovovih prič
-4. **Nadomestni jezik**: poskusi nastaviti nadomestni jezik
+4. **Secondary Media Language**: Try setting a secondary media language
 
 ### :wrench: M³ se po posodobitvi ne odpre. Kaj naj storim? {#faq-update-interrupted}
 
