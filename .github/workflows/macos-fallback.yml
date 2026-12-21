@@ -1,0 +1,186 @@
+name: macOS Groundbox fallback
+
+# Called by beta-release.yml and manual-release.yml after the release build.
+# It inspects the run's jobs and annotations directly. When GitHub's macOS job
+# succeeded, it reports the release ready. When the macOS job failed because of
+# the GitHub runner, it rebuilds just macOS on Groundbox's smallest runner.
+# It uses no Groundbox minutes when GitHub's macOS build worked.
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: 'Commit to build instead of the latest master'
+        type: string
+        required: true
+    secrets:
+      APPLE_APP_SPECIFIC_PASSWORD:
+        required: true
+      APPLE_ID:
+        required: true
+      APPLE_TEAM_ID:
+        required: true
+      KEYCHAIN_PASSWORD:
+        required: true
+      MAC_CERTIFICATE_BASE64:
+        required: true
+      MAC_CERTIFICATE_PASSWORD:
+        required: true
+      SENTRY_AUTH_TOKEN:
+        required: true
+      SENTRY_DSN:
+        required: true
+      SONAR_TOKEN:
+        required: true
+    outputs:
+      ready:
+        description: 'Whether the release has a successful macOS build'
+        value: ${{ jobs.check.outputs.github_ready == 'true' || jobs.verify.outputs.ready == 'true' }}
+      used_fallback:
+        description: 'Whether the successful macOS build came from Groundbox'
+        value: ${{ jobs.verify.outputs.used_fallback == 'true' }}
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    name: Check macOS build
+    runs-on: ubuntu-latest
+    # Runs even when a cancelled GitHub macOS job makes cancelled() true
+    # for the jobs after it.
+    if: ${{ always() }}
+    permissions:
+      actions: read
+      checks: read
+    outputs:
+      github_ready: ${{ steps.inspect.outputs.github_ready }}
+      should_run: ${{ steps.inspect.outputs.should_run }}
+    steps:
+      - name: Inspect the run's build jobs and annotations
+        id: inspect
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+
+          finish() {
+            echo "github_ready=$1" >> "$GITHUB_OUTPUT"
+            echo "should_run=$2" >> "$GITHUB_OUTPUT"
+          }
+
+          jobs=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/attempts/$RUN_ATTEMPT/jobs?per_page=100")
+
+          # The arm64, snap and MSIX jobs are continue-on-error (best effort).
+          for required in \
+            "build / Lint and test" \
+            "build / build (ubuntu-latest)" \
+            "build / build (windows-latest)"; do
+            conclusion=$(jq -r --arg name "$required" '[.jobs[] | select(.name == $name)][0].conclusion // ""' <<< "$jobs")
+            if [ "$conclusion" != "success" ]; then
+              echo "Required build job did not succeed: $required (${conclusion:-missing})."
+              finish false false
+              exit 0
+            fi
+          done
+
+          macos_job=$(jq -c '.jobs[] | select(.name == "build / build (macos-latest)")' <<< "$jobs" | head -n 1)
+          if [ -z "$macos_job" ]; then
+            echo "No GitHub macOS build job was found."
+            finish false false
+            exit 0
+          fi
+
+          macos_id=$(jq -r '.id' <<< "$macos_job")
+          macos_conclusion=$(jq -r '.conclusion // ""' <<< "$macos_job")
+          if [ "$macos_conclusion" = "success" ]; then
+            echo "GitHub's macOS build succeeded."
+            finish true false
+            exit 0
+          fi
+          if [ "$macos_conclusion" != "failure" ] && [ "$macos_conclusion" != "cancelled" ]; then
+            echo "GitHub's macOS job ended as '${macos_conclusion:-running}'."
+            finish false false
+            exit 0
+          fi
+
+          annotations=$(gh api "repos/$GH_REPO/check-runs/$macos_id/annotations")
+          if ! jq -e 'any(.[]; (.message // "") | test("was not acquired by Runner|runner has received a shutdown signal|lost communication with the server"; "i"))' <<< "$annotations" > /dev/null; then
+            echo "GitHub's macOS build failed for a non-runner reason."
+            finish false false
+            exit 0
+          fi
+
+          echo "GitHub's macOS runner failed; rebuilding macOS on Groundbox."
+          finish false true
+
+  macos:
+    name: macOS (Groundbox fallback)
+    needs: check
+    if: ${{ needs.check.outputs.should_run == 'true' }}
+    uses: ./.github/workflows/build.yml
+    with:
+      checkout-latest: true
+      macos-only: true
+      macos-runner: groundbox-macos-6vcpu
+      publish-release: true
+      ref: ${{ inputs.ref }}
+    secrets:
+      APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+      APPLE_ID: ${{ secrets.APPLE_ID }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+      MAC_CERTIFICATE_BASE64: ${{ secrets.MAC_CERTIFICATE_BASE64 }}
+      MAC_CERTIFICATE_PASSWORD: ${{ secrets.MAC_CERTIFICATE_PASSWORD }}
+      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+      SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+  verify:
+    name: Verify Groundbox macOS build
+    runs-on: ubuntu-latest
+    needs: [check, macos]
+    if: ${{ always() && needs.check.outputs.should_run == 'true' }}
+    permissions:
+      actions: read
+    outputs:
+      ready: ${{ steps.verify.outputs.ready }}
+      used_fallback: ${{ steps.verify.outputs.used_fallback }}
+    steps:
+      - name: Verify the Groundbox job succeeded
+        id: verify
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          MACOS_RESULT: ${{ needs.macos.result }}
+        run: |
+          set -euo pipefail
+
+          finish() {
+            echo "ready=$1" >> "$GITHUB_OUTPUT"
+            echo "used_fallback=${2:-false}" >> "$GITHUB_OUTPUT"
+          }
+
+          if [ "$MACOS_RESULT" != "success" ]; then
+            echo "The Groundbox macOS build did not succeed (${MACOS_RESULT:-missing})."
+            finish false
+            exit 0
+          fi
+
+          jobs=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/attempts/$RUN_ATTEMPT/jobs?per_page=100")
+          groundbox_results=$(jq -r '.jobs[] | select(.name | endswith("build (groundbox-macos-6vcpu)")) | .conclusion // ""' <<< "$jobs")
+          if [ -z "$groundbox_results" ] || grep -qv '^success$' <<< "$groundbox_results"; then
+            echo "No successful Groundbox macOS build job was found."
+            finish false
+            exit 0
+          fi
+
+          echo "The Groundbox macOS build succeeded."
+          finish true true
