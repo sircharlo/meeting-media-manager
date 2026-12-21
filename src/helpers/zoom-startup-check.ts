@@ -174,11 +174,11 @@ interface MeetingOpenResult {
 const findJoinFailure = (
   dialogs: string[] | undefined,
 ): JoinFailure | undefined => {
-  const classes = (dialogs ?? []).map((name) => name.toLowerCase());
-  if (classes.includes(JOIN_FAILED_DIALOG_CLASS)) return 'join-failed';
+  const classes = new Set((dialogs ?? []).map((name) => name.toLowerCase()));
+  if (classes.has(JOIN_FAILED_DIALOG_CLASS)) return 'join-failed';
   if (
-    classes.includes(JOIN_PREVIEW_WINDOW_CLASS) ||
-    classes.includes(JOIN_PREVIEW_PANEL_CLASS)
+    classes.has(JOIN_PREVIEW_WINDOW_CLASS) ||
+    classes.has(JOIN_PREVIEW_PANEL_CLASS)
   ) {
     return 'join-preview';
   }
@@ -436,8 +436,7 @@ const openMeeting = async (
   log('Zoom check: opening the meeting', 'zoom', 'info');
   globalThis.electronApi.launchZoomMeeting(meetingId);
   const wait = await waitForMeeting(signal);
-  if (!wait.opened) return wait;
-  await sleep(MEETING_SETTLE_MS);
+  if (wait.opened) await sleep(MEETING_SETTLE_MS);
   return wait;
 };
 

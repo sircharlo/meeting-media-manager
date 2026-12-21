@@ -1142,6 +1142,77 @@ const reportJwpubIdentifyFailure = async (
   });
 };
 
+interface JwpubIdentifySource {
+  dbPath?: string;
+  failure?: JwpubIdentifyFailure;
+  zipEntries?: ZipEntriesDiagnostic;
+}
+
+/** Peek at a JWPUB and extract its publication database to the temp folder. */
+const locateJwpubIdentificationDb = async (
+  jwpubPath: string,
+  tempExplodePath: string,
+): Promise<JwpubIdentifySource> => {
+  // 1. Peek at JWPUB to find 'contents'
+  let jwpubEntries: Record<string, number>;
+  try {
+    jwpubEntries = await getZipEntries(jwpubPath);
+  } catch (error) {
+    log(
+      `[identifyJwpub] Error reading JWPUB entries for ${jwpubPath}:`,
+      'mediaPlayback',
+      'error',
+      error,
+    );
+    if (isPermissionError(error)) invalidateCustomCachePath(error);
+    warnCloudJwpubUnavailable(jwpubPath, error);
+    return {
+      failure: {
+        error,
+        errorCode: getJwpubErrorCode(error),
+        stage: 'zip-entries',
+      },
+    };
+  }
+
+  const zipEntries = summarizeZipEntries(jwpubEntries);
+  const contentsSize = jwpubEntries['contents'];
+  if (!contentsSize) {
+    return {
+      failure: { stage: 'contents-missing', zipEntries },
+      zipEntries,
+    };
+  }
+
+  // 2. For small publications, read 'contents' in memory and write only the inner .db file to temp.
+  // Huge publications fall back to streamed disk extraction to avoid RAM spikes.
+  try {
+    const dbPath = await extractIdentificationDb(
+      jwpubPath,
+      tempExplodePath,
+      contentsSize,
+    );
+    if (!dbPath) {
+      return {
+        failure: { stage: 'db-missing', zipEntries },
+        zipEntries,
+      };
+    }
+    return { dbPath, zipEntries };
+  } catch (error) {
+    if (isPermissionError(error)) invalidateCustomCachePath(error);
+    return {
+      failure: {
+        error,
+        errorCode: getJwpubErrorCode(error),
+        stage: 'db-extract',
+        zipEntries,
+      },
+      zipEntries,
+    };
+  }
+};
+
 /**
  * Efficiently identifies a JWPUB file by peeking into its metadata
  * without full extraction. `sourcePath` is the file the user picked, when
@@ -1161,62 +1232,17 @@ export async function identifyJwpub(jwpubPath: string, sourcePath = jwpubPath) {
   // Hoisted so the finally block can release the throwaway identification db
   // even when extraction fails before reaching the query below.
   let dbPath: string | undefined;
-  let failure: JwpubIdentifyFailure | undefined;
   let zipEntries: undefined | ZipEntriesDiagnostic;
 
   try {
-    // 1. Peek at JWPUB to find 'contents'
-    let jwpubEntries: Record<string, number> | undefined;
-    try {
-      jwpubEntries = await getZipEntries(jwpubPath);
-    } catch (error) {
-      log(
-        `[identifyJwpub] Error reading JWPUB entries for ${jwpubPath}:`,
-        'mediaPlayback',
-        'error',
-        error,
-      );
-      if (isPermissionError(error)) invalidateCustomCachePath(error);
-      warnCloudJwpubUnavailable(jwpubPath, error);
-      failure = {
-        error,
-        errorCode: getJwpubErrorCode(error),
-        stage: 'zip-entries',
-      };
-    }
-    const contentsSize = jwpubEntries?.['contents'];
-    if (jwpubEntries) {
-      zipEntries = summarizeZipEntries(jwpubEntries);
-      if (!contentsSize) {
-        failure = { stage: 'contents-missing', zipEntries };
-      }
-    }
-
-    // 2. For small publications, read 'contents' in memory and write only the inner .db file to temp.
-    // Huge publications fall back to streamed disk extraction to avoid RAM spikes.
-    if (!failure && jwpubEntries && contentsSize) {
-      try {
-        dbPath = await extractIdentificationDb(
-          jwpubPath,
-          tempExplodePath,
-          contentsSize,
-        );
-      } catch (error) {
-        if (isPermissionError(error)) invalidateCustomCachePath(error);
-        failure = {
-          error,
-          errorCode: getJwpubErrorCode(error),
-          stage: 'db-extract',
-          zipEntries,
-        };
-      }
-      if (!failure && !dbPath) {
-        failure = { stage: 'db-missing', zipEntries };
-      }
-    }
-
-    if (failure) {
-      await reportJwpubIdentifyFailure(jwpubPath, sourcePath, failure);
+    const source = await locateJwpubIdentificationDb(
+      jwpubPath,
+      tempExplodePath,
+    );
+    dbPath = source.dbPath;
+    zipEntries = source.zipEntries;
+    if (source.failure) {
+      await reportJwpubIdentifyFailure(jwpubPath, sourcePath, source.failure);
       return;
     }
     if (!dbPath) return;
