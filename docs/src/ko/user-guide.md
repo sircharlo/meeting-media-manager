@@ -445,7 +445,7 @@ M³는 집회 녹화를 제어하는 데 도움을 줄 수 있지만 자체 녹�
 
 - 미디어 언어 설정을 확인합니다.
 - JW.org에서 해당 언어를 사용할 수 있는지 확인합니다.
-- 대체 언어를 설정해 봅니다.
+- Try a secondary media language
 - 인터페이스 언어 설정을 확인합니다.
 
 #### 설정 PIN을 잊어버린 경우 {#user-guide-forgotten-settings-pin}
