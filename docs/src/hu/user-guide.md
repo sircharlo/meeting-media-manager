@@ -445,7 +445,7 @@ Konfiguráljon egyéni billentyűparancsokat a hatékony működés érdekében:
 
 - Ellenőrizze a média nyelvének beállítását
 - Győződjön meg arról, hogy a nyelv elérhető a JW.org oldalon
-- Próbáljon ki egy tartalék nyelvet
+- Try a secondary media language
 - Ellenőrizze a kezelőfelület nyelvi beállítását
 
 #### Elfelejtett beállítási PIN-kód {#user-guide-forgotten-settings-pin}
