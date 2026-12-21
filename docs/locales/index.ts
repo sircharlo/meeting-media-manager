@@ -13,7 +13,7 @@ export const enabled: LanguageValue[] = baseEnabled.filter((l) => l !== 'en');
 // 100.0% translated as of 2026-12-21
 import en from './en.json' with { type: 'json' };
 
-// 98.9% translated as of 2026-12-21
+// 99.1% translated as of 2026-12-21
 import sl from './sl.json' with { type: 'json' };
 
 // 97.6% translated as of 2026-12-21
