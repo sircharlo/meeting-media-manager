@@ -445,7 +445,7 @@ Configureer aangepaste sneltoetsen voor een efficiënte werking:
 
 - Controleer de instelling voor de mediataal
 - Zorg ervoor dat de taal beschikbaar is op JW.org
-- Probeer een reservetaal
+- Try a secondary media language
 - Controleer de instelling voor de interfacetaal
 
 #### Pincode van de instellingen vergeten {#user-guide-forgotten-settings-pin}

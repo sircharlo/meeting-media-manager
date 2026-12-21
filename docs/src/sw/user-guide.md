@@ -445,7 +445,7 @@ Sanidi njia maalum za mkato za kibodi kwa utendaji bora:
 
 - Hakikisha mpangilio wa lugha ya media
 - Hakikisha lugha inapatikana kwenye JW.org
-- Jaribu lugha ya akiba
+- Try a secondary media language
 - Hakikisha mpangilio wa lugha ya kiolesura
 
 #### PIN ya Mipangilio Iliyosahaulika {#user-guide-forgotten-settings-pin}

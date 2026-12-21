@@ -68,7 +68,7 @@ Jina la kutaniko lako. Hili hutumika kwa madhumuni ya upangaji na uonyeshaji.
 
 **Chaguo-msingi**: Tupu (lazima liwekwe wakati wa usanidi)
 
-### Lugha ya Mkutano {#meeting-language}
+### Media Language {#meeting-language}
 
 <!-- **Setting**: `lang` -->
 
@@ -78,7 +78,7 @@ Lugha kuu ya upakuaji wa media. Hii inapaswa kuendana na lugha inayotumiwa kweny
 
 **Chaguo-msingi**: Kiingereza (E)
 
-### Lugha ya Akiba {#fallback-language}
+### Secondary Media Language {#fallback-language}
 
 <!-- **Setting**: `langFallback` -->
 
@@ -92,13 +92,13 @@ Lugha ya pili ya kutumia wakati media haipatikani kwa lugha kuu.
 
 <!-- **Setting**: `langVariant` -->
 
-Baadhi ya video pia zinapatikana katika lahaja ya kikanda ya lugha ya mkutano, kama vile Kifaransa cha Kanada kwa Kifaransa. Mpangilio huu huchagua lahaja hiyo, na huonekana tu wakati lugha ya mkutano ina lahaja.
+Some videos are also available in a regional variant of the media language, such as Canadian French for French. This setting chooses that variant, and only shows when the media language has one.
 
 Wakati video inapatikana katika lahaja, M³ hutumia toleo hilo ikiwa lina urefu sawa na toleo la kawaida: wakati huo ni filamu hiyo hiyo, yenye sauti yake mwenyewe. Ikiwa hizi mbili hazina urefu sawa, toleo la lahaja linaweza kuwa toleo la zamani au jipya la video, kwa hiyo M³ huweka toleo la kawaida na huonyesha video hiyo kwenye orodha ya media kwa kitufe cha rangi ya machungwa. Bofya kitufe hicho ili kulinganisha matoleo yote mawili kando kwa kando, na picha zilizochukuliwa kutoka yote mawili kwa wakati mmoja, na uchague toleo la kutumia. M³ hukumbuka chaguo hilo kwa ajili ya video hiyo.
 
-Wakati toleo la eneo ni filamu hiyo hiyo (au limechaguliwa kwa mkono), M³ hulitafuta kwanza, kisha lugha ya mkutano, kisha lugha ya akiba. Vinginevyo, M³ hutafuta kwa lugha ya mkutano kwanza, kisha lahaja, kisha lugha ya akiba.
+When the local version is the same film (or chosen by hand), M³ looks for it first, then the media language, then the secondary media language. Otherwise, M³ looks in the media language first, then the variant, then the secondary media language.
 
-**Chaguo**: Kiotomatiki, mojawapo ya lahaja za lugha ya mkutano, au Hakuna. Kiotomatiki huchagua lahaja ya eneo la kompyuta, kutoka eneo lake la saa na mipangilio ya kikanda. Mahali kompyuta ilipo hakutafutwi wala kutumwa mahali popote.
+**Options**: Automatic, one of the media language's variants, or None. Kiotomatiki huchagua lahaja ya eneo la kompyuta, kutoka eneo lake la saa na mipangilio ya kikanda. Mahali kompyuta ilipo hakutafutwi wala kutumwa mahali popote.
 
 **Chaguo-msingi**: Kiotomatiki kwa wasifu mpya, Hakuna kwa wasifu ulioundwa kabla ya mpangilio huu kuwepo
 

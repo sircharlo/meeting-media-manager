@@ -68,7 +68,7 @@ Il nome della tua congregazione. Viene usato a scopo di organizzazione e visuali
 
 **Predefinito**: vuoto (deve essere impostato durante la configurazione)
 
-### Lingua delle adunanze {#meeting-language}
+### Media Language {#meeting-language}
 
 <!-- **Setting**: `lang` -->
 
@@ -78,7 +78,7 @@ La lingua principale per il download dei media. Dovrebbe corrispondere alla ling
 
 **Predefinito**: inglese (E)
 
-### Lingua di ripiego {#fallback-language}
+### Secondary Media Language {#fallback-language}
 
 <!-- **Setting**: `langFallback` -->
 
@@ -92,13 +92,13 @@ Una lingua secondaria da usare quando i media non sono disponibili nella lingua 
 
 <!-- **Setting**: `langVariant` -->
 
-Alcuni video sono disponibili anche in una variante regionale della lingua delle adunanze, come il francese canadese per il francese. Questa impostazione sceglie quella variante e compare solo quando la lingua delle adunanze ne ha una.
+Some videos are also available in a regional variant of the media language, such as Canadian French for French. This setting chooses that variant, and only shows when the media language has one.
 
 Quando un video è disponibile nella variante, M³ usa quella versione se è lunga come quella abituale: è allora lo stesso film, con la propria colonna sonora. Se le due non hanno la stessa durata, la versione della variante potrebbe essere un'edizione più vecchia o più recente del video, quindi M³ tiene quella abituale e segnala il video nell'elenco dei media con un pulsante arancione. Fai clic per confrontare affiancate entrambe le versioni, con immagini prese da entrambe negli stessi momenti, e scegli quella da usare. M³ ricorda quella scelta per il video.
 
-Quando la versione locale è lo stesso film (o scelta a mano), M³ la cerca per prima, poi cerca nella lingua delle adunanze, poi nella lingua di ripiego. Altrimenti, M³ cerca prima nella lingua delle adunanze, poi nella variante, poi nella lingua di ripiego.
+When the local version is the same film (or chosen by hand), M³ looks for it first, then the media language, then the secondary media language. Otherwise, M³ looks in the media language first, then the variant, then the secondary media language.
 
-**Opzioni**: Automatico, una delle varianti della lingua delle adunanze o Nessuna. Automatico sceglie la variante della regione del computer, in base al fuso orario e alle impostazioni regionali. La posizione del computer non viene cercata né inviata da nessuna parte.
+**Options**: Automatic, one of the media language's variants, or None. Automatico sceglie la variante della regione del computer, in base al fuso orario e alle impostazioni regionali. La posizione del computer non viene cercata né inviata da nessuna parte.
 
 **Predefinito**: Automatico per i nuovi profili, Nessuna per i profili creati prima dell'esistenza di questa impostazione
 

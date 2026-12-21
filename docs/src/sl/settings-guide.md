@@ -68,7 +68,7 @@ Ime vaše občine. To se uporablja za organizacijske in predstavitvene namene.
 
 **Privzeto**: Prazno (treba nastaviti med nastavitvijo)
 
-### Jezik shoda {#meeting-language}
+### Media Language {#meeting-language}
 
 <!-- **Setting**: `lang` -->
 
@@ -78,7 +78,7 @@ Glavni jezik za prenos multimedijske vsebine. To bi moralo ustrezati jeziku, ki 
 
 **Privzeto**: angleščina (E)
 
-### Nadomestni jezik {#fallback-language}
+### Secondary Media Language {#fallback-language}
 
 <!-- **Setting**: `langFallback` -->
 
@@ -92,13 +92,13 @@ Dodatni jezik, ki se uporablja, kadar multimedijska vsebina ni na voljo v osnovn
 
 <!-- **Setting**: `langVariant` -->
 
-Nekateri videoposnetki so na voljo tudi v regionalni različici jezika shoda, na primer v kanadski francoščini namesto običajne francoščine. Ta nastavitev omogoča izbiro takšne različice in je prikazana samo, kadar je na voljo za jezik shoda.
+Some videos are also available in a regional variant of the media language, such as Canadian French for French. This setting chooses that variant, and only shows when the media language has one.
 
 Ko je videoposnetek na voljo v regionalni različici, M³ uporabi to različico, če je enako dolga kot običajna: v tem primeru gre za isti videoposnetek z drugačnim zvokom. Če različici nista enako dolgi, je regionalna različica lahko starejša ali novejša izdaja videoposnetka. Klikni ga, da vzporedno primerjaš obe različici s sličicami, zajetimi v istih trenutkih, in izbereš želeno. M³ si tvojo izbiro za ta videoposnetek zapomni.
 
-Kadar gre pri lokalni različici za isti videoposnetek (ali kadar jo izbereš ročno), M³ najprej išče v lokalni jezikovni različici, nato v jeziku shoda in nazadnje v nadomestnem jeziku. V nasprotnem primeru M³ najprej išče v jeziku shoda, nato v regionalni različici in nazadnje v nadomestnem jeziku.
+When the local version is the same film (or chosen by hand), M³ looks for it first, then the media language, then the secondary media language. Otherwise, M³ looks in the media language first, then the variant, then the secondary media language.
 
-**Možnosti**: Samodejno, ena od regionalnih različic jezika shoda ali Brez. Možnost Samodejno izbere regionalno različico na podlagi časovnega pasu in regionalnih nastavitev računalnika. Lokacija računalnika se ne preverja in se nikamor ne pošilja.
+**Options**: Automatic, one of the media language's variants, or None. Možnost Samodejno izbere regionalno različico na podlagi časovnega pasu in regionalnih nastavitev računalnika. Lokacija računalnika se ne preverja in se nikamor ne pošilja.
 
 **Privzeto**: Samodejno za nove profile, Brez za profile, ustvarjene pred uvedbo te nastavitve.
 

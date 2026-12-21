@@ -35,7 +35,7 @@ M³ inaunga mkono Windows, macOS, na Linux:
 - **Media**: Pakua media kwa lugha yoyote kati ya mamia yanayopatikana kwenye tovuti rasmi ya Mashahidi wa Yehova
 - **Kiolesura cha Programu**: Tumia kiolesura cha M³ kwa lugha nyingi tofauti
 - **Mipangilio Huru**: Unaweza kutumia kiolesura kwa lugha moja huku ukipakua media kwa lugha nyingine
-- **Lugha za Akiba**: Weka lugha za akiba wakati media haipatikani kwa lugha kuu
+- **Secondary media language**: Choose a language to use when media isn't available in the media language
 - **Usaidizi wa Manukuu**: Pakua na uonyeshe manukuu kwa lugha mbalimbali
 
 ## Usanidi na Ufungaji {#installation-setup}
@@ -262,7 +262,7 @@ Thibitisha mipangilio hii ya lugha:
 1. **Lugha ya Kiolesura**: Kagua mpangilio wako wa lugha ya onyesho
 2. **Lugha ya Media**: Thibitisha lugha yako ya kupakua media
 3. **Upatikanaji wa Lugha**: Hakikisha lugha ya media inapatikana kwenye tovuti rasmi ya Mashahidi wa Yehova
-4. **Lugha ya Akiba**: Jaribu kuweka lugha ya akiba
+4. **Secondary Media Language**: Try setting a secondary media language
 
 ### :wrench: M³ haifunguki baada ya sasisho. Nifanye nini? {#faq-update-interrupted}
 

@@ -98,7 +98,7 @@ I media per le adunanze dei Testimoni di Geova possono essere scaricati automati
 
 M³ è stato tradotto in molte lingue da volontari. Puoi impostare la lingua dell'interfaccia di M³ che preferisci, indipendentemente dalla lingua usata per scaricare i media. Questo significa che puoi usare M³ nella tua lingua preferita e scaricare i media in qualsiasi altra lingua supportata.
 
-Per dettagli sulle lingue di ripiego e i sottotitoli, consulta le [FAQ](faq#language-support).
+For details about the secondary media language and subtitles, see the [FAQ](faq#language-support).
 
 ## Requisiti di sistema {#system-requirements}
 

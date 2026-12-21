@@ -10,7 +10,7 @@ Para obter a lista completa das mudanças entre versões, consulte nosso arquivo
 
 - ✨ **OBS Studio e Zoom**: Uma nova configuração, **Compartilhar imagens pelo OBS Studio e vídeos pelo Zoom**, permite que as duas integrações trabalhem juntas quando ambas estão configuradas: as imagens são exibidas no Zoom pela cena de imagens ou de mídia do OBS Studio, enquanto os vídeos e as outras mídias são compartilhados diretamente no Zoom e o OBS Studio permanece na sua cena de câmera. Ela vem desativada por padrão, em OBS Studio, nas Configurações.
 - ✨ **Visualização remota**: Uma nova configuração, **Sempre mostrar as mãos levantadas em uma lista**, mantém o tempo todo os participantes do Zoom que estão com a mão levantada na lista numerada ao lado do temporizador, em vez da mão amarela grande e da linha de nomes, mesmo sem o Layout de foco e sem uma imagem ou um vídeo. Ela vem desativada por padrão, em Configurações, em Visualização remota.
-- ✨ **Variante local do idioma**: Use a versão regional de um vídeo quando o site oficial tiver uma, como o francês canadense para uma congregação francesa no Canadá. O M³ a usa quando tem a mesma duração da versão habitual, já que então é o mesmo filme com sua própria trilha sonora. Se a duração for diferente, é um filme diferente: o M³ mantém a versão habitual e marca o vídeo na lista de mídia. Esse botão abre uma comparação lado a lado das duas versões, com imagens dos dois nos mesmos momentos, para escolher qual usar. A nova configuração **Variante local do idioma**, abaixo do idioma de mídia, escolhe a variante a partir do fuso horário e das configurações regionais do computador, sem consultar a localização. Ela vem ativada para novos perfis. Os perfis existentes a mantêm desativada, e o M³ a sugere quando a região deles tem uma variante. O navegador de vídeos também marca os vídeos disponíveis na variante local.
+- ✨ **Variante local do idioma**: Use a versão regional de um vídeo quando o site oficial tiver uma, como o francês canadense para uma congregação francesa no Canadá. O M³ a usa quando tem a mesma duração da versão habitual, já que então é o mesmo filme com sua própria trilha sonora. Se a duração for diferente, é um filme diferente: o M³ mantém a versão habitual e marca o vídeo na lista de mídias. Esse botão abre uma comparação lado a lado das duas versões, com imagens dos dois nos mesmos momentos, para escolher qual usar. A nova configuração **Variante local do idioma**, abaixo do idioma de mídia, escolhe a variante a partir do fuso horário e das configurações regionais do computador, sem consultar a localização. Ela vem ativada para novos perfis. Os perfis existentes a mantêm desativada, e o M³ a sugere quando a região deles tem uma variante. O navegador de vídeos também marca os vídeos disponíveis na variante local.
 
 ## v26.12.3
 
@@ -113,10 +113,10 @@ Para obter a lista completa das mudanças entre versões, consulte nosso arquivo
 
 ### ✨ Novos Recursos
 
-- ✨ **Redesenho de todo o aplicativo**: Uma ampla renovação visual e de interação nas caixas de diálogo, na lista de mídia e no cabeçalho, nas Configurações e no assistente de configuração inicial. O assistente de configuração inicial agora mostra uma pergunta por tela, com uma barra de progresso. Todos os avisos foram substituídos por uma caixa de diálogo padronizada com a identidade visual do aplicativo, e a seleção de intervalos de páginas de PDF (nas importações de publicações e por arrastar e soltar) agora usa uma grade de miniaturas em vez de um campo de texto livre. Adicionado um novo tour de início rápido, que aparece depois que o assistente de configuração inicial é concluído. Também inclui um novo estilo para cartões e cabeçalhos, com sombras adaptadas ao modo escuro, e várias correções de contraste no modo escuro (rótulos de campos em foco, porcentagens do progresso de download).
+- ✨ **Redesenho de todo o aplicativo**: Uma ampla renovação visual e de interação nas caixas de diálogo, na lista de mídias e no cabeçalho, nas Configurações e no assistente de configuração inicial. O assistente de configuração inicial agora mostra uma pergunta por tela, com uma barra de progresso. Todos os avisos foram substituídos por uma caixa de diálogo padronizada com a identidade visual do aplicativo, e a seleção de intervalos de páginas de PDF (nas importações de publicações e por arrastar e soltar) agora usa uma grade de miniaturas em vez de um campo de texto livre. Adicionado um novo tour de início rápido, que aparece depois que o assistente de configuração inicial é concluído. Também inclui um novo estilo para cartões e cabeçalhos, com sombras adaptadas ao modo escuro, e várias correções de contraste no modo escuro (rótulos de campos em foco, porcentagens do progresso de download).
 - ✨ **Página de configurações**: Reorganizada em um layout de dois painéis, com uma nova seção "Preferências globais" para as opções de atualização automática e de atualizações beta, que saíram da caixa de diálogo "Sobre este aplicativo" (agora apenas informativa).
 - ✨ **Botão "Adicionar mais mídia"**: Adicionada uma configuração para escolher exatamente quais seções da reunião mostram o botão de atalho "Adicionar mais mídia", além de uma configuração para um modo compacto (só com ícone).
-- ✨ **Lista de mídia**: Agora os itens mostram um indicador de carregamento enquanto são adicionados, em vez de aparecerem vazios; os grupos de mídia mostram no selo a quantidade de itens ocultos (por exemplo, "9 itens (2 ocultos)"); os itens dentro de um grupo podem ser reordenados arrastando e soltando; e, em janelas muito estreitas, os itens se recolhem em chips compactos com dica de ferramenta, em vez de lotar a linha.
+- ✨ **Lista de mídias**: Agora os itens mostram um indicador de carregamento enquanto são adicionados, em vez de aparecerem vazios; os grupos de mídia mostram no selo a quantidade de itens ocultos (por exemplo, "9 itens (2 ocultos)"); os itens dentro de um grupo podem ser reordenados arrastando e soltando; e, em janelas muito estreitas, os itens se recolhem em chips compactos com dica de ferramenta, em vez de lotar a linha.
 
 ## v26.7.7
 
@@ -143,14 +143,14 @@ Para obter a lista completa das mudanças entre versões, consulte nosso arquivo
 ### ✨ Novos Recursos
 
 - ✨ **Reprodução de áudio vinculada**: Adicionado suporte para reproduzir áudio de um arquivo junto com vídeo de outro arquivo. Isso pode ser útil para reproduzir apresentações de slides em vídeo com música de acompanhamento.
-- ✨ **Layout das mídias da pasta compartilhada**: Agora a ordem dos itens de mídia e das seções vindos das pastas compartilhadas é mantida. Isso garante que a lista de mídia seja exibida da mesma forma, mesmo quando a pasta compartilhada é sincronizada entre dispositivos.
+- ✨ **Layout das mídias da pasta compartilhada**: Agora a ordem dos itens de mídia e das seções vindos das pastas compartilhadas é mantida. Isso garante que a lista de mídias seja exibida da mesma forma, mesmo quando a pasta compartilhada é sincronizada entre dispositivos.
 
 ## v26.6.1
 
 ### ✨ Novos Recursos
 
 - ✨ **Pré-visualização de mídia**: Adicionada uma sobreposição com a pré-visualização ao vivo da mídia, que pode ser ativada ou desativada nas configurações ou no pop-up de exibição.
-- ✨ **Pesquisar mídia**: Adicionada uma caixa de pesquisa rápida na lista de mídia que permite encontrar rapidamente a mídia pelo título. Para usá-la, basta usar o atalho de teclado padrão de pesquisa (Ctrl+F ou Cmd+F).
+- ✨ **Pesquisar mídia**: Adicionada uma caixa de pesquisa rápida na lista de mídias que permite encontrar rapidamente a mídia pelo título. Para usá-la, basta usar o atalho de teclado padrão de pesquisa (Ctrl+F ou Cmd+F).
 - ✨ **Filtrar configurações**: Adicionada uma caixa de filtro na página de configurações que permite encontrar configurações por palavra-chave ou categoria. Para usá-la, basta clicar no botão Procurar no canto superior direito da página de configurações ou usar o atalho de teclado padrão de pesquisa (Ctrl+F ou Cmd+F).
 - ✨ **Aviso de sobreposição dos cânticos de fundo**: Adicionada uma notificação de aviso quando uma mídia é iniciada enquanto os cânticos de fundo estão tocando. Os usuários podem parar os cânticos de fundo pela própria notificação.
 
@@ -358,7 +358,7 @@ Para obter a lista completa das mudanças entre versões, consulte nosso arquivo
 - 📅 **Abrir datas anteriores**: Permite abrir datas anteriores da semana atual, o que é útil quando o dia da reunião é mudado para mais tarde na semana.
 - 🛑 **Banner de erro para o OBS Studio**: Adicionar um banner de erro quando o OBS Studio não estiver conectado em um dia de reunião, garantindo que os usuários sejam alertados.
 - 📚 **Agrupar mídia por publicação**: Agrupa a mídia da mesma publicação referenciada para uma visão geral da mídia mais limpa e organizada.
-- 🎵 **Aviso de cântico duplicado**: Mostra um aviso se algum cântico aparecer mais de uma vez na lista de mídia das reuniões do fim de semana.
+- 🎵 **Aviso de cântico duplicado**: Mostra um aviso se algum cântico aparecer mais de uma vez na lista de mídias das reuniões do fim de semana.
 - 🔄 **Planejamento de programações futuras**: Permite planejar mudanças futuras na programação das reuniões, o que é útil para as mudanças anuais de horário ou para a visita do superintendente de circuito a uma congregação vizinha.
 
 ## 24.11.0

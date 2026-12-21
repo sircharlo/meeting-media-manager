@@ -98,7 +98,7 @@ Media pentru întrunirile Martorilor lui Iehova poate fi descărcată automat î
 
 M³ în sine a fost tradus în multe limbi de către voluntari. Poți configura limba în care dorești să fie afișată interfața M³, independent de limba folosită pentru descărcarea media. Aceasta înseamnă că poți folosi M³ în limba ta preferată în timp ce descarci media în orice altă limbă acceptată.
 
-Pentru detalii despre limbile de rezervă și subtitrări, vezi [Întrebările frecvente](faq#language-support).
+For details about the secondary media language and subtitles, see the [FAQ](faq#language-support).
 
 ## Cerințe de sistem {#system-requirements}
 

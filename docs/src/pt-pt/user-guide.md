@@ -445,7 +445,7 @@ Configure atalhos de teclado personalizados para trabalhar de forma mais eficien
 
 - Verifique a definição da língua da multimédia
 - Certifique-se de que a língua está disponível no JW.org
-- Experimente uma língua alternativa
+- Try a secondary media language
 - Verifique a definição da língua da interface
 
 #### Esqueceu-se do PIN das Definições {#user-guide-forgotten-settings-pin}

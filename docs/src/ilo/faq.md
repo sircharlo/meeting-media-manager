@@ -35,7 +35,7 @@ Suportaran ti M³ ti Windows, macOS, ken Linux:
 - **Media**: I-download ti media iti aniaman kadagiti ginasut a lengguahe nga adda iti opisial a website dagiti Saksi ni Jehova
 - **Interface ti App**: Usarem ti interface ti M³ iti adu a nadumaduma a lengguahe
 - **Naisalumina a Setting**: Mabalinmo nga usaren ti interface iti maysa a lengguahe bayat nga agi-download-ka iti media iti sabali a lengguahe
-- **Dagiti maikadua a lengguahe**: I-set dagiti maikadua a lengguahe a mausar no awan ti media iti kangrunaan a lengguahe
+- **Secondary media language**: Choose a language to use when media isn't available in the media language
 - **Suporta para kadagiti subtitle**: I-download ken ipakita dagiti subtitle iti nadumaduma a lengguahe
 
 ## Panangi-install ken Setup {#installation-setup}
@@ -262,7 +262,7 @@ Sukimatem dagitoy a setting ti lengguahe:
 1. **Lengguahe ti App**: Sukimatem ti setting ti lengguahe ti app
 2. **Lengguahe ti Media**: Sukimatem ti lengguahe a pangi-download-mo iti media
 3. **Kaadda iti Lengguahe**: Siguraduem a magun-od ti lengguahe ti media iti opisial a website dagiti Saksi ni Jehova
-4. **Maikadua a Lengguahe ti Media**: Padasem ti agpili iti maikadua a lengguahe ti media
+4. **Secondary Media Language**: Try setting a secondary media language
 
 ### :wrench: Saan a mailukat ti M³ kalpasan ti update. Ania ti rumbeng nga aramidek? {#faq-update-interrupted}
 

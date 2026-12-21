@@ -445,7 +445,7 @@ Mag-configure ng sarili mong mga keyboard shortcut para mas mabilis at maayos an
 
 - Suriin ang setting para sa wika ng media
 - Tiyaking available ang wika sa JW.org
-- Subukan ang isang fallback na wika
+- Try a secondary media language
 - Suriin ang setting para sa wika ng interface
 
 #### Nakalimutang PIN ng mga Setting {#user-guide-forgotten-settings-pin}

@@ -35,7 +35,7 @@ M³ supporta Windows, macOS e Linux:
 - **Media**: scarica i media in una qualsiasi delle centinaia di lingue disponibili sul sito ufficiale dei Testimoni di Geova
 - **Interfaccia dell'app**: usa l'interfaccia di M³ in molte lingue diverse
 - **Impostazioni indipendenti**: puoi usare l'interfaccia in una lingua mentre scarichi i media in un'altra
-- **Lingue di ripiego**: configura lingue di ripiego per quando i media non sono disponibili nella lingua principale
+- **Secondary media language**: Choose a language to use when media isn't available in the media language
 - **Supporto per i sottotitoli**: scarica e mostra i sottotitoli in varie lingue
 
 ## Installazione e configurazione {#installation-setup}
@@ -262,7 +262,7 @@ Verifica queste impostazioni della lingua:
 1. **Lingua dell'interfaccia**: controlla l'impostazione della lingua di visualizzazione
 2. **Lingua dei media**: verifica la lingua di download dei media
 3. **Disponibilità della lingua**: assicurati che la lingua dei media sia disponibile sul sito ufficiale dei Testimoni di Geova
-4. **Lingua di ripiego**: prova a impostare una lingua di ripiego
+4. **Secondary Media Language**: Try setting a secondary media language
 
 ### :wrench: M³ non si apre dopo un aggiornamento. Cosa dovrei fare? {#faq-update-interrupted}
 

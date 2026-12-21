@@ -445,7 +445,7 @@ Configurează scurtături de tastatură personalizate pentru o utilizare eficien
 
 - Verifică setarea limbii pentru media
 - Asigură-te că limba este disponibilă pe JW.org
-- Încearcă o limbă de rezervă
+- Try a secondary media language
 - Verifică setarea limbii interfeței
 
 #### PIN uitat pentru setări {#user-guide-forgotten-settings-pin}

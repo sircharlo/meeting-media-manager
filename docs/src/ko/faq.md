@@ -35,7 +35,7 @@ M³는 Windows, macOS, Linux를 지원합니다.
 - **미디어**: 여호와의 증인 공식 웹사이트에서 제공하는 수백 가지 언어로 미디어를 다운로드할 수 있습니다.
 - **프로그램 인터페이스**: M³의 인터페이스를 다양한 언어로 사용할 수 있습니다.
 - **독립적인 언어 설정**: 프로그램 인터페이스는 한 언어로 사용하면서 미디어는 다른 언어로 다운로드할 수 있습니다.
-- **대체 언어**: 기본 언어로 미디어가 제공되지 않을 경우 사용할 대체 언어를 설정할 수 있습니다.
+- **Secondary media language**: Choose a language to use when media isn't available in the media language
 - **자막 지원**: 다양한 언어의 자막을 다운로드하고 표시할 수 있습니다.
 
 ## 설치 및 초기 설정 {#installation-setup}
@@ -262,7 +262,7 @@ M³는 컴퓨터에서 소리와 함께 미디어를 재생하지만, OBS Studio
 1. **인터페이스 언어**: 프로그램의 표시 언어 설정을 확인합니다.
 2. **미디어 언어**: 미디어 다운로드 언어가 올바르게 설정되어 있는지 확인합니다.
 3. **언어 지원 여부**: 선택한 미디어 언어가 여호와의 증인 공식 웹사이트에서 제공되는지 확인합니다.
-4. **대체 언어**: 대체 언어를 설정해 보세요.
+4. **Secondary Media Language**: Try setting a secondary media language
 
 ### :wrench: 업데이트 후 M³가 실행되지 않습니다. 어떻게 해야 하나요? {#faq-update-interrupted}
 

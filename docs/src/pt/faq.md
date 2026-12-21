@@ -35,7 +35,7 @@ O M³ funciona no Windows, macOS e Linux:
 - **Mídias**: Baixe mídias em qualquer uma das centenas de idiomas disponíveis no site oficial das Testemunhas de Jeová
 - **Interface do aplicativo**: Use a interface do M³ em vários idiomas diferentes
 - **Configurações independentes**: Você pode usar a interface em um idioma e baixar as mídias em outro
-- **Idiomas alternativos**: Configure idiomas alternativos para quando a mídia não estiver disponível no idioma principal
+- **Secondary media language**: Choose a language to use when media isn't available in the media language
 - **Suporte a legendas**: Baixe e exiba legendas em vários idiomas
 
 ## Instalação e configuração {#installation-setup}
@@ -262,7 +262,7 @@ Verifique estas configurações de idioma:
 1. **Idioma da interface**: Verifique a configuração do idioma de exibição
 2. **Idioma da mídia**: Verifique o idioma de download da mídia
 3. **Disponibilidade do idioma**: Certifique-se de que o idioma da mídia está disponível no site oficial das Testemunhas de Jeová
-4. **Idioma alternativo**: Tente configurar um idioma alternativo
+4. **Secondary Media Language**: Try setting a secondary media language
 
 ### :wrench: O M³ não abre depois de uma atualização. O que devo fazer? {#faq-update-interrupted}
 

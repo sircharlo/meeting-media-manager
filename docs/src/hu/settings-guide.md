@@ -68,7 +68,7 @@ A gyülekezet neve. Ez szervezési és megjelenítési célt szolgál.
 
 **Alapértelmezett**: Üres (a beállítás során kell megadni)
 
-### Összejövetel nyelve {#meeting-language}
+### Media Language {#meeting-language}
 
 <!-- **Setting**: `lang` -->
 
@@ -78,7 +78,7 @@ A média letöltéséhez használt elsődleges nyelv. Ennek meg kell felelnie a 
 
 **Alapértelmezett**: angol (E)
 
-### Tartalék nyelv {#fallback-language}
+### Secondary Media Language {#fallback-language}
 
 <!-- **Setting**: `langFallback` -->
 
@@ -92,13 +92,13 @@ Egy másodlagos nyelv, amelyet akkor kell használni, ha az elsődleges nyelven 
 
 <!-- **Setting**: `langVariant` -->
 
-Néhány videó az összejövetel nyelvének egy regionális változatában is elérhető, például francia nyelvhez kanadai francia. Ez a beállítás választja ki ezt a változatot, és csak akkor látható, ha az összejövetel nyelvének van ilyen változata.
+Some videos are also available in a regional variant of the media language, such as Canadian French for French. This setting chooses that variant, and only shows when the media language has one.
 
 Ha egy videó elérhető a változatban, az M³ akkor használja, ha olyan hosszú, mint a szokásos: ilyenkor ugyanaz a film, csak a saját hangsávjával. Ha a kettő nem egyforma hosszú, a változat verziója a videó régebbi vagy újabb kiadása lehet, ezért az M³ megtartja a szokásosat, és narancssárga gombbal jelöli meg a videót a médialistában. Kattintson rá a két változat egymás melletti összehasonlításához, mindkettőből ugyanazokból a pillanatokból származó képekkel, és válassza ki, melyiket használja. Az M³ megjegyzi ezt a választást a videóhoz.
 
-Ha a helyi változat ugyanaz a film (vagy kézzel választotta), az M³ először azt keresi meg, majd az összejövetel nyelvét, majd a tartalék nyelvet. Ellenkező esetben az M³ először az összejövetel nyelvén, majd a változatban, majd a tartalék nyelven keres.
+When the local version is the same film (or chosen by hand), M³ looks for it first, then the media language, then the secondary media language. Otherwise, M³ looks in the media language first, then the variant, then the secondary media language.
 
-**Opciók**: Automatikus, az összejövetel nyelvének egyik változata vagy Nincs. Az Automatikus a számítógép régiójának változatát választja ki, az időzónája és regionális beállításai alapján. A számítógép helyét az M³ nem kérdezi le, és nem küldi sehová.
+**Options**: Automatic, one of the media language's variants, or None. Az Automatikus a számítógép régiójának változatát választja ki, az időzónája és regionális beállításai alapján. A számítógép helyét az M³ nem kérdezi le, és nem küldi sehová.
 
 **Alapértelmezett**: Automatikus az új profiloknál, Nincs a beállítás megjelenése előtt létrehozott profiloknál
 

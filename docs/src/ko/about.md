@@ -98,7 +98,7 @@ M³는 집회에 필요한 모든 미디어를 손쉽게 자동으로 다운로�
 
 M³는 자원봉사자들의 도움으로 여러 언어로 번역되었습니다. 미디어를 다운로드할 때 사용하는 언어와 관계없이 M³의 인터페이스 언어를 별도로 설정할 수 있습니다. 따라서 M³는 자신에게 익숙한 언어로 사용하면서 집회 미디어는 다른 언어로 다운로드할 수 있습니다.
 
-대체 언어와 자막에 관한 자세한 내용은 [자주 묻는 질문](faq#language-support)을 참조하세요.
+For details about the secondary media language and subtitles, see the [FAQ](faq#language-support).
 
 ## 시스템 요구 사항 {#system-requirements}
 

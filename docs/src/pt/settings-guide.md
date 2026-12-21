@@ -68,7 +68,7 @@ O nome da sua congregação. Isto é usado para fins de organização e exibiç�
 
 **Padrão**: Vazio (deve ser definido durante a configuração)
 
-### Idioma da reunião {#meeting-language}
+### Media Language {#meeting-language}
 
 <!-- **Setting**: `lang` -->
 
@@ -78,7 +78,7 @@ O idioma principal para downloads de mídia. Isto deve corresponder ao idioma us
 
 **Padrão**: Inglês (E)
 
-### Idioma secundário {#fallback-language}
+### Secondary Media Language {#fallback-language}
 
 <!-- **Setting**: `langFallback` -->
 
@@ -92,13 +92,13 @@ Um idioma secundário a ser usado quando a mídia não está disponível no idio
 
 <!-- **Setting**: `langVariant` -->
 
-Alguns vídeos também estão disponíveis em uma variante regional do idioma da reunião, como o francês canadense para o francês. Esta configuração escolhe essa variante e só aparece quando o idioma da reunião tem uma.
+Some videos are also available in a regional variant of the media language, such as Canadian French for French. This setting chooses that variant, and only shows when the media language has one.
 
-Quando um vídeo está disponível na variante, o M³ usa essa versão se ela tiver a mesma duração da habitual: é então o mesmo filme, com sua própria trilha sonora. Se as duas não tiverem a mesma duração, a versão da variante pode ser uma edição mais antiga ou mais recente do vídeo, por isso o M³ mantém a habitual e marca o vídeo na lista de mídia com um botão laranja. Clique nele para comparar as duas versões lado a lado, com imagens dos dois nos mesmos momentos, e escolher qual usar. O M³ se lembra dessa escolha para o vídeo.
+Quando um vídeo está disponível na variante, o M³ usa essa versão se ela tiver a mesma duração da habitual: é então o mesmo filme, com sua própria trilha sonora. Se as duas não tiverem a mesma duração, a versão da variante pode ser uma edição mais antiga ou mais recente do vídeo, por isso o M³ mantém a habitual e marca o vídeo na lista de mídias com um botão laranja. Clique nele para comparar as duas versões lado a lado, com imagens dos dois nos mesmos momentos, e escolher qual usar. O M³ se lembra dessa escolha para o vídeo.
 
-Quando a versão local é o mesmo filme (ou foi escolhida manualmente), o M³ procura por ela primeiro, depois pelo idioma da reunião e depois pelo idioma secundário. Caso contrário, o M³ procura primeiro no idioma da reunião, depois na variante e depois no idioma secundário.
+When the local version is the same film (or chosen by hand), M³ looks for it first, then the media language, then the secondary media language. Otherwise, M³ looks in the media language first, then the variant, then the secondary media language.
 
-**Opções**: Automático, uma das variantes do idioma da reunião ou Nenhum. Automático escolhe a variante da região do computador, a partir do fuso horário e das configurações regionais. A localização do computador não é consultada nem enviada para lugar nenhum.
+**Options**: Automatic, one of the media language's variants, or None. Automático escolhe a variante da região do computador, a partir do fuso horário e das configurações regionais. A localização do computador não é consultada nem enviada para lugar nenhum.
 
 **Padrão**: Automático para novos perfis, Nenhum para perfis criados antes de esta configuração existir
 
@@ -452,7 +452,7 @@ Estas configurações ficam na categoria **Integrações**.
 
 O M³ pode adicionar mídia às suas reuniões a partir de uma pasta sincronizada por um aplicativo de armazenamento em nuvem, como Dropbox, OneDrive, iCloud Drive ou Google Drive. Isso é útil quando outras pessoas preparam a mídia das suas partes e compartilham com você, ou quando o M³ é usado em mais de um computador. Uma pasta neste computador ou na sua rede também funciona.
 
-O M³ cria dentro da pasta compartilhada uma pasta para cada reunião futura, com a data da reunião no formato ano-mês-dia (por exemplo, `2026-03-25`). Coloque fotos, vídeos, arquivos de áudio ou listas de reprodução do JW Library na pasta de uma reunião, e eles serão adicionados automaticamente à lista de mídia dessa reunião. Para adicionar arquivos para outro dia, crie uma pasta para ele, com o nome no mesmo formato. Qualquer outra coisa na pasta compartilhada é ignorada.
+O M³ cria dentro da pasta compartilhada uma pasta para cada reunião futura, com a data da reunião no formato ano-mês-dia (por exemplo, `2026-03-25`). Coloque fotos, vídeos, arquivos de áudio ou listas de reprodução do JW Library na pasta de uma reunião, e eles serão adicionados automaticamente à lista de mídias dessa reunião. Para adicionar arquivos para outro dia, crie uma pasta para ele, com o nome no mesmo formato. Qualquer outra coisa na pasta compartilhada é ignorada.
 
 :::tip Dica
 
