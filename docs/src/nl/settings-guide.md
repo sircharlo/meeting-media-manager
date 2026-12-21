@@ -68,7 +68,7 @@ De naam van je gemeente. Dit wordt gebruikt voor organisatie en weergave.
 
 **Standaard**: Leeg (moet tijdens de installatie worden ingesteld)
 
-### Vergadertaal {#meeting-language}
+### Media Language {#meeting-language}
 
 <!-- **Setting**: `lang` -->
 
@@ -78,7 +78,7 @@ De primaire taal voor mediadownloads. Dit moet overeenkomen met de taal die in j
 
 **Standaard**: Engels (E)
 
-### Reservetaal {#fallback-language}
+### Secondary Media Language {#fallback-language}
 
 <!-- **Setting**: `langFallback` -->
 
@@ -92,13 +92,13 @@ Een secundaire taal die wordt gebruikt wanneer media niet beschikbaar is in de p
 
 <!-- **Setting**: `langVariant` -->
 
-Sommige video's zijn ook beschikbaar in een regionale variant van de vergadertaal, zoals Canadees-Frans voor Frans. Deze instelling kiest die variant en wordt alleen getoond wanneer de vergadertaal er een heeft.
+Some videos are also available in a regional variant of the media language, such as Canadian French for French. This setting chooses that variant, and only shows when the media language has one.
 
 Wanneer een video beschikbaar is in de variant, gebruikt M³ die versie als ze even lang is als de gebruikelijke: dan is het dezelfde film, met een eigen soundtrack. Als de twee niet even lang zijn, kan de versie van de variant een oudere of nieuwere uitgave van de video zijn, dus houdt M³ de gebruikelijke en markeert de video in de medialijst met een oranje knop. Klik erop om beide versies naast elkaar te vergelijken, met beelden uit beide op dezelfde momenten, en kies welke je gebruikt. M³ onthoudt die keuze voor de video.
 
-Wanneer de lokale versie dezelfde film is (of met de hand gekozen), zoekt M³ er eerst naar, dan naar de vergadertaal en dan naar de reservetaal. Anders zoekt M³ eerst in de vergadertaal, dan in de variant en dan in de reservetaal.
+When the local version is the same film (or chosen by hand), M³ looks for it first, then the media language, then the secondary media language. Otherwise, M³ looks in the media language first, then the variant, then the secondary media language.
 
-**Opties**: Automatisch, een van de varianten van de vergadertaal, of Geen. Automatisch kiest de variant van de regio van de computer, op basis van de tijdzone en de regionale instellingen. De locatie van de computer wordt niet opgezocht of ergens naartoe gestuurd.
+**Options**: Automatic, one of the media language's variants, or None. Automatisch kiest de variant van de regio van de computer, op basis van de tijdzone en de regionale instellingen. De locatie van de computer wordt niet opgezocht of ergens naartoe gestuurd.
 
 **Standaard**: Automatisch voor nieuwe profielen, Geen voor profielen die zijn gemaakt voordat deze instelling bestond
 
