@@ -35,7 +35,7 @@ M³ toetab Windowsit, macOS-i ja Linuxit:
 - **Meedia**: Lae alla meedia sadades keeltes, mis on saadaval Jehoova tunnistajate ametlikul veebisaidil
 - **Rakenduse liides**: Kasutage M³ liidest paljudes erinevates keeltes
 - **Sõltumatud seaded**: saate kasutada liidest ühes keeles, samal ajal kui meedia alla laadite teises keeles
-- **Varukeeled**: konfigureerige varukeeled juhuks, kui meedia ei ole saadaval esimeses keeles
+- **Secondary media language**: Choose a language to use when media isn't available in the media language
 - **Subtiitrite tugi**: erinevates keeltes subtiitrite allalaadimine ja kuvamine
 
 ## Paigaldamine ja seadistamine {#installation-setup}
@@ -262,7 +262,7 @@ Kontrolli neid keelesätteid:
 1. Kasutajaliidese keel: Kontrolli oma ekraani keele seadeid
 2. **Meedia keel**: Kontrolli meedia allalaadimise keelt
 3. **Keelte kättesaadavus**: Veendu, et meedia keel on kättesaadav Jehoova tunnistajate ametlikul veebisaidil
-4. **Varukeel**: proovi määrata varukeel
+4. **Secondary Media Language**: Try setting a secondary media language
 
 ### :wrench: M³ ei avane pärast uuendust. Mida peaksin tegema? {#faq-update-interrupted}
 
