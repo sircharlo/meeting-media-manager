@@ -445,7 +445,7 @@ M³は集会の録画を制御するのに役立ちますが，内蔵のレコ�
 
 - メディア言語の設定を確認します
 - JW.orgでその言語が利用可能か確認します
-- 代替言語を試します
+- Try a secondary media language
 - 表示言語の設定を確認します
 
 #### 設定PINを忘れた場合 {#user-guide-forgotten-settings-pin}
