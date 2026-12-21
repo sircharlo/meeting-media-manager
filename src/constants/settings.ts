@@ -1052,6 +1052,10 @@ export const settingsDefinitions: SettingsItems = {
     type: 'list',
   },
   obsSplitMediaWithZoom: {
+    // Turned off while both integrations share media, it leaves Zoom's media
+    // sharing on with the media scene: that goes off (see
+    // keepMediaInOneIntegration).
+    actions: ['keepMediaInOneIntegration'],
     depends: ['obsEnable', 'obsPort', 'obsPassword'],
     group: 'integrations',
     subgroup: 'obsStudio',

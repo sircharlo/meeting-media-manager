@@ -132,6 +132,9 @@ const stopped = () => findings([]);
 
 const MEETING_OPEN_TIMEOUT_MS = 90_000;
 const MEETING_POLL_MS = 3000;
+// How long Zoom's join preview may stay open before the check says the
+// meeting is waiting at it (see waitForMeeting): time to press Join.
+const JOIN_PREVIEW_GRACE_MS = 30_000;
 // Lets a meeting that just opened finish setting up its window.
 const MEETING_SETTLE_MS = 5000;
 // Ample time to test everything in a meeting that's open.
@@ -406,21 +409,37 @@ const untilStopped = async <T>(
 
 /**
  * Waits for the meeting M³ opened: opened once it's there, or why it didn't
- * open (a join error or join preview, which stop the wait at once), or not
- * opened if it isn't open in time or the user stopped the check meanwhile,
- * after which nothing more goes to Zoom.
+ * open, or not opened if it isn't open in time or the user stopped the check
+ * meanwhile, after which nothing more goes to Zoom. A join error stops the
+ * wait at once. The join preview only does once it stays open for
+ * JOIN_PREVIEW_GRACE_MS: Zoom shows it on every join when set to, and
+ * whoever answered the check's question can still press Join in it.
  */
 const waitForMeeting = async (
   signal: AbortSignal,
 ): Promise<MeetingOpenResult> => {
   const deadline = Date.now() + MEETING_OPEN_TIMEOUT_MS;
+  let previewSince: number | undefined;
   while (Date.now() < deadline) {
     await sleep(MEETING_POLL_MS); // NOSONAR: sequential - polls until ready
     if (signal.aborted) return { opened: false };
     const meeting = await getZoomMeetingState(); // NOSONAR: sequential - polls until ready
     if (meeting?.found) return { opened: true };
     const failure = findJoinFailure(meeting?.dialogs);
-    if (failure) return { failure, opened: false };
+    if (failure === 'join-failed') return { failure, opened: false };
+    if (failure === 'join-preview') {
+      previewSince ??= Date.now();
+      if (Date.now() - previewSince >= JOIN_PREVIEW_GRACE_MS) {
+        return { failure, opened: false };
+      }
+    } else {
+      previewSince = undefined;
+    }
+  }
+  // Still at the preview when time ran out: say so rather than only that
+  // the meeting didn't open.
+  if (previewSince !== undefined) {
+    return { failure: 'join-preview', opened: false };
   }
   return { opened: false };
 };

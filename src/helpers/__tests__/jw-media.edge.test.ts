@@ -689,13 +689,28 @@ describe('jw-media edge cases', () => {
     };
 
     it('is checked again on the next try', async () => {
+      vi.useFakeTimers({ toFake: ['Date'] });
       inspectPathMock.mockResolvedValueOnce(FULL_DISK);
 
       await expect(download()).resolves.toMatchObject({ error: true });
+      vi.setSystemTime(Date.now() + 30_000);
       await expect(download()).resolves.toEqual({
         new: false,
         path: '/dir/file.mp4',
       });
+    });
+
+    // A refresh queues many files to the same folder: they don't each write a
+    // test file to it, or wait for a network drive that's gone to answer.
+    it('is not checked again for each file queued with the one that found it', async () => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      inspectPathMock.mockResolvedValue(FULL_DISK);
+
+      await expect(download()).resolves.toMatchObject({ error: true });
+      vi.setSystemTime(Date.now() + 29_000);
+      await expect(download()).resolves.toMatchObject({ error: true });
+
+      expect(inspectPathMock).toHaveBeenCalledExactlyOnceWith('/dir');
     });
 
     it('is not checked again for each file once it can be used', async () => {

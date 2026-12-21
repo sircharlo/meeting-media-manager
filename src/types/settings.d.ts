@@ -191,6 +191,7 @@ export interface SettingsItem {
 }
 
 export type SettingsItemAction =
+  | 'keepMediaInOneIntegration'
   | 'obsConnect'
   | 'openCongregationLookup'
   | 'openRemoteViewPairing'

@@ -112,7 +112,7 @@ import {
   isSong,
   isVideo,
 } from 'src/utils/media';
-import { createQueue } from 'src/utils/queue';
+import { createQueue, createSharedLock } from 'src/utils/queue';
 import {
   addFullFilePathToMultimediaItem,
   dedupeLinkedMultimedia,
@@ -403,15 +403,28 @@ const getValidLocalSongPath = async (song: SongItem): Promise<string> => {
 
 // The folders that could be written to this session, so each file of a
 // publication doesn't check its folder again. A folder that couldn't be
-// isn't kept: it may be fine the next time (a full disk with space again, a
-// drive that's back), and remembering it made M³ refuse every download to
-// it until it restarted (MMM-V2-3QB).
+// isn't kept for long: it may be fine the next time (a full disk with space
+// again, a drive that's back), and remembering it for the whole session made
+// M³ refuse every download to it until it restarted (MMM-V2-3QB). It's kept
+// for the downloads queued with it, though, so they don't each check it
+// again (writing a file, or waiting for a network drive to answer).
 const usableFolders = new Set<string>();
+const unusableFolders = new Map<string, { at: number; probe: PathProbe }>();
+const UNUSABLE_FOLDER_RECHECK_MS = 30_000;
 
 const probeDownloadFolder = async (dir: string): Promise<PathProbe> => {
   if (usableFolders.has(dir)) return { usable: true };
+  const unusable = unusableFolders.get(dir);
+  if (unusable && Date.now() - unusable.at < UNUSABLE_FOLDER_RECHECK_MS) {
+    return unusable.probe;
+  }
   const probe = await inspectPath(dir);
-  if (probe.usable) usableFolders.add(dir);
+  if (probe.usable) {
+    usableFolders.add(dir);
+    unusableFolders.delete(dir);
+  } else {
+    unusableFolders.set(dir, { at: Date.now(), probe });
+  }
   return probe;
 };
 
@@ -2193,6 +2206,12 @@ const checkMissingDynamicMediaFile = async (
   return isMissing;
 };
 
+// The failed reads are counted for the whole app (see countFailedSqliteReads),
+// and meetings are fetched two at a time: another meeting's failed reads can
+// fall into this one's count. So a meeting is fetched again alone, once the
+// others being fetched are done, and only that fetch can say it failed.
+const meetingReads = createSharedLock();
+
 /**
  * Fetches a meeting's media again if a database couldn't be read meanwhile: a
  * failed query looks like one without results, so the meeting would come back
@@ -2203,9 +2222,15 @@ const fetchUntilRead = async (
   getMedia: () => Promise<MeetingMediaFetchResult>,
   attemptsLeft = 1,
 ): Promise<MeetingMediaFetchResult> => {
-  const failedBefore = await countFailedSqliteReads();
-  const result = await getMedia();
-  const failedReads = (await countFailedSqliteReads()) - failedBefore;
+  const fetchCounted = async () => {
+    const failedBefore = await countFailedSqliteReads();
+    const result = await getMedia();
+    const failedReads = (await countFailedSqliteReads()) - failedBefore;
+    return { failedReads, result };
+  };
+  const { failedReads, result } = attemptsLeft
+    ? await meetingReads.shared(fetchCounted)
+    : await meetingReads.exclusive(fetchCounted);
   if (!failedReads) return result;
 
   log(

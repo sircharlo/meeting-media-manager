@@ -30,6 +30,28 @@ const isInEffect = (
 export const isMediaSplitOptionOn = (settings: PartialSettings) =>
   isInEffect(settings, 'obsSplitMediaWithZoom');
 
+/** The Zoom settings that share media, as obsMediaScene's disableWhen lists them. */
+const ZOOM_MEDIA_SHARING_SETTINGS = [
+  'zoomEnable',
+  'zoomMeetingManagerAutomateMediaSharing',
+] as const;
+
+/**
+ * The Zoom settings that share media while OBS Studio's media scene shows it
+ * in Zoom too, with the media split option off: both integrations would put
+ * the same media into Zoom. They can only be on together while the option
+ * is on (see `disableWhenUnless`), so this is what turning it off leaves. A
+ * setting that's on counts even while what it depends on is off (the Zoom
+ * Meeting Manager), since it shares media again once that's turned on.
+ */
+export const getZoomMediaSharingInConflict = (
+  settings: PartialSettings,
+): (typeof ZOOM_MEDIA_SHARING_SETTINGS)[number][] => {
+  if (isMediaSplitOptionOn(settings)) return [];
+  if (!isInEffect(settings, 'obsMediaScene')) return [];
+  return ZOOM_MEDIA_SHARING_SETTINGS.filter((setting) => !!settings?.[setting]);
+};
+
 /**
  * Whether media is split between the integrations right now: the option is
  * on, OBS Studio has a media scene to show images, and Zoom actually shares
