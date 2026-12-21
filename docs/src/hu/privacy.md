@@ -1,10 +1,10 @@
 # Adatvédelmi szabályzat {#privacy-policy}
 
-Hatálybalépés napja: 2026. december 15.
+Hatálybalépés napja: 2026. december 21.
 
 A Meeting Media Manager (M³) egy ingyenes, nyílt forráskódú alkalmazás, amelyet önkéntesek készítettek. Ez a szabályzat elmagyarázza, milyen adatokat kezel az M³, és hová kerülnek ezek. Az M³ minden verziójára vonatkozik: az erről a weboldalról letölthető telepítőkre és hordozható verzióra, valamint a Microsoft Store-ban és a Snap Store-ban elérhető verziókra.
 
-**Röviden:** Az M³-ban nincsenek fiókok, nincsenek hirdetések, és nincsenek reklám- vagy marketingcélú nyomkövetők. A beállításai és a médiafájljai a számítógépén maradnak. A problémák felderítése és javítása érdekében az M³ diagnosztikai adatokat küld a fejlesztőinek: hibajelentéseket, valamint információkat az egyes munkamenetekről és arról, hogy milyen gyorsan fut az M³. Az M³ kihagyja belőlük azt, ami alapján Önt vagy a gyülekezetét azonosítani lehetne, és az IP-címét nem tárolják.
+**Röviden:** Az M³-ban nincsenek fiókok, nincsenek hirdetések, és nincsenek reklám- vagy marketingcélú nyomkövetők. A beállításai és a médiafájljai a számítógépén maradnak. A problémák felderítése és javítása érdekében az M³ diagnosztikai adatokat küld a fejlesztőinek: hibajelentéseket, valamint információkat az egyes munkamenetekről és arról, hogy milyen gyorsan fut az M³. Az M³ mindent megtesz, hogy kihagyja belőlük azt, ami alapján Önt vagy a gyülekezetét azonosítani lehetne, és az IP-címét nem tárolják.
 
 ## Ami a számítógépén marad {#on-your-computer}
 
@@ -47,6 +47,8 @@ A diagnosztikai adatai elküldése előtt az M³ eltávolítja belőlük mindazt
 - a médiaelemekhez hozzáadott jegyzetei;
 - a „Weboldal címe” beállításban megadott cím, ha az nem az alapértelmezett;
 - a felhasználóneve a jelentésekben szereplő mappaútvonalakban.
+
+Egy kivétel van. Ha valami nem működik a Zoommal, egy jelentés azt is leírhatja, mit mutatott a Zoom a képernyőn, például az ablakait és a gombjai nevét, hogy a probléma érthető legyen. Az M³ mindent megtesz, hogy kihagyja onnan mindazt, ami alapján valakit azonosítani lehetne: kihagyja, amit a Zoom listában jelenít meg, például a résztvevőket, a csevegőüzeneteket és a megosztásra felkínált ablakokat, és elrejti a hosszú számokat, például az értekezlet-azonosítókat, a jelkódokat és a telefonszámokat. A Zoom máshol is megjeleníthet egy nevet, például egy értesítésben arról, hogy valaki felemelte a kezét, ezért az M³ nem tudja garantálni, hogy a jelentés ezen részébe soha ne kerüljön név.
 
 Az adatok nem tartalmaznak nevet, e-mail-címet vagy fiókot, mivel az M³-ban ezek egyike sincs. Az M³ arra kéri a Sentryt, hogy ne rögzítse az IP-címét, és a Sentry úgy van beállítva, hogy ne tárolja.
 
