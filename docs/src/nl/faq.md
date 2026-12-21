@@ -35,7 +35,7 @@ M³ ondersteunt Windows, macOS en Linux:
 - **Media**: Download media in een van de honderden talen die beschikbaar zijn op de officiële website van Jehovah's Getuigen
 - **App-interface**: Gebruik de interface van M³ in veel verschillende talen
 - **Onafhankelijke instellingen**: Je kunt de interface in de ene taal gebruiken terwijl je media in een andere taal downloadt
-- **Reservetalen**: Configureer reservetalen voor gevallen waarin media niet beschikbaar is in de hoofdtaal
+- **Secondary media language**: Choose a language to use when media isn't available in the media language
 - **Ondertiteling**: Download en toon ondertiteling in verschillende talen
 
 ## Installatie en instellen {#installation-setup}
@@ -262,7 +262,7 @@ Controleer deze taalinstellingen:
 1. **Interfacetaal**: Controleer de taalinstelling voor de weergave
 2. **Mediataal**: Controleer de taal voor het downloaden van media
 3. **Taalbeschikbaarheid**: Zorg ervoor dat de mediataal beschikbaar is op de officiële website van Jehovah's Getuigen
-4. **Reservetaal**: Probeer een reservetaal in te stellen
+4. **Secondary Media Language**: Try setting a secondary media language
 
 ### :wrench: M³ opent niet meer na een update. Wat moet ik doen? {#faq-update-interrupted}
 
