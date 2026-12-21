@@ -68,7 +68,7 @@ Ti nagan ti kongregasionmo. Maus-usar daytoy para iti panangurnos ken panangipak
 
 **Default**: Blanko (masapul a maikabil bayat ti setup)
 
-### Lengguahe ti Gimong {#meeting-language}
+### Media Language {#meeting-language}
 
 <!-- **Setting**: `lang` -->
 
@@ -78,7 +78,7 @@ Ti kangrunaan a lengguahe para iti panangi-download iti media. Rumbeng a daytoy 
 
 **Default**: Ingles (E)
 
-### Maikadua a Lengguahe {#fallback-language}
+### Secondary Media Language {#fallback-language}
 
 <!-- **Setting**: `langFallback` -->
 
@@ -92,13 +92,13 @@ Maikadua a lengguahe a mausar no awan ti media iti kangrunaan a lengguahe.
 
 <!-- **Setting**: `langVariant` -->
 
-Adda met dagiti video a magun-od iti rehional a variant ti lengguahe ti gimong, kas iti Canadian French para iti Pranses. Pilien daytoy a setting dayta a variant, ket agparang laeng dayta no adda variant ti lengguahe ti gimong.
+Some videos are also available in a regional variant of the media language, such as Canadian French for French. This setting chooses that variant, and only shows when the media language has one.
 
 No adda video a magun-od iti variant, us-usaren ti M³ dayta a bersion no agpada ti kabayagna iti kadawyan: isu met laeng a film, nga addaan iti bukodna a soundtrack. No saan nga agpada ti kabayag dagiti dua, mabalin nga daan wenno baro a bersion ti video ti bersion ti variant, isu a taginayonen ti M³ ti kadawyan ken markaanna ti video iti listaan ti media iti orange a button. I-click dayta tapno agabay a maiyasping dagiti dua a bersion, nga addaan kadagiti ladawan manipud iti dua iti agpada a momento, ken pilien ti usaren. Malagip ti M³ dayta a pili para iti video.
 
-No isu met laeng a film ti lokal a bersion (wenno napili a manual), sukimaten ti M³ dayta a damo, sa ti lengguahe ti gimong, sa ti maikadua a lengguahe. No saan, sukimaten ti M³ iti lengguahe ti gimong a damo, sa ti variant, sa ti maikadua a lengguahe.
+When the local version is the same film (or chosen by hand), M³ looks for it first, then the media language, then the secondary media language. Otherwise, M³ looks in the media language first, then the variant, then the secondary media language.
 
-**Dagiti opsion**: Automatiko, maysa kadagiti variant ti lengguahe ti gimong, wenno Awan. Pilien ti Automatiko ti variant ti rehion ti kompiuter, babaen ti time zone ken regional settings-na. Saan a sukimaten wenno ipatulod iti uray sadino ti lokasion ti kompiuter.
+**Options**: Automatic, one of the media language's variants, or None. Pilien ti Automatiko ti variant ti rehion ti kompiuter, babaen ti time zone ken regional settings-na. Saan a sukimaten wenno ipatulod iti uray sadino ti lokasion ti kompiuter.
 
 **Default**: Automatiko para kadagiti baro a profile, Awan para kadagiti profile a naaramid sakbay nga adda daytoy a setting
 
