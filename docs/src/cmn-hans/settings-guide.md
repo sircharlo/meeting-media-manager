@@ -88,19 +88,19 @@
 
 **默认**：无
 
-### Local Language Variant {#local-language-variant}
+### 本地语言变体 {#local-language-variant}
 
 <!-- **Setting**: `langVariant` -->
 
-Some videos are also available in a regional variant of the meeting language, such as Canadian French for French. This setting chooses that variant, and only shows when the meeting language has one.
+有些视频还提供聚会语言的区域变体，例如法语的加拿大法语版本。此设置用于选择该变体，并且只在聚会语言有变体时显示。
 
-When a video is available in the variant, M³ uses that version if it's as long as the usual one: it's then the same film, with its own soundtrack. If the two aren't the same length, the variant's version may be an older or newer edition of the video, so M³ keeps the usual one and marks the video in the media list with an orange button. Click it to compare both versions side by side, with pictures taken from both at the same moments, and choose the one to use. M³ remembers that choice for the video.
+当视频有变体版本时，如果该版本与常规版本时长相同，M³ 会使用该版本：这时它是同一部影片，只是音轨不同。如果两者时长不同，变体版本可能是该视频的较旧或较新版本，因此 M³ 会保留常规版本，并在媒体列表中用橙色按钮标记该视频。点击它可并排比较两个版本，画面取自两个版本的同一时刻，从而选择要使用的版本。 M³ 会记住该视频的这个选择。
 
-When the local version is the same film (or chosen by hand), M³ looks for it first, then the meeting language, then the fallback language. Otherwise, M³ looks in the meeting language first, then the variant, then the fallback language.
+当本地版本是同一部影片（或由你手动选择）时，M³ 会先查找它，然后查找聚会语言，再查找备用语言。否则，M³ 会先查找聚会语言，然后查找变体，再查找备用语言。
 
-**Options**: Automatic, one of the meeting language's variants, or None. Automatic picks the variant of the computer's region, from its time zone and regional settings. The computer's location isn't looked up or sent anywhere.
+**选项**：自动、聚会语言的某个变体，或无。自动会根据这台计算机的时区和区域设置选择其所在地区的变体。不会查询这台计算机的位置，也不会将其发送到任何地方。
 
-**Default**: Automatic for new profiles, None for profiles created before this setting existed
+**默认**：新配置为自动；在此设置出现之前创建的配置为无
 
 ### 周中聚会日 {#midweek-meeting-day}
 
