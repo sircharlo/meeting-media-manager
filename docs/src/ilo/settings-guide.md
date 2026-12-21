@@ -88,19 +88,19 @@ Maikadua a lengguahe a mausar no awan ti media iti kangrunaan a lengguahe.
 
 **Default**: Awan
 
-### Local Language Variant {#local-language-variant}
+### Lokal a Variant ti Lengguahe {#local-language-variant}
 
 <!-- **Setting**: `langVariant` -->
 
-Some videos are also available in a regional variant of the meeting language, such as Canadian French for French. This setting chooses that variant, and only shows when the meeting language has one.
+Adda met dagiti video a magun-od iti rehional a variant ti lengguahe ti gimong, kas iti Canadian French para iti Pranses. Pilien daytoy a setting dayta a variant, ket agparang laeng dayta no adda variant ti lengguahe ti gimong.
 
-When a video is available in the variant, M³ uses that version if it's as long as the usual one: it's then the same film, with its own soundtrack. If the two aren't the same length, the variant's version may be an older or newer edition of the video, so M³ keeps the usual one and marks the video in the media list with an orange button. Click it to compare both versions side by side, with pictures taken from both at the same moments, and choose the one to use. M³ remembers that choice for the video.
+No adda video a magun-od iti variant, us-usaren ti M³ dayta a bersion no agpada ti kabayagna iti kadawyan: isu met laeng a film, nga addaan iti bukodna a soundtrack. No saan nga agpada ti kabayag dagiti dua, mabalin nga daan wenno baro a bersion ti video ti bersion ti variant, isu a taginayonen ti M³ ti kadawyan ken markaanna ti video iti listaan ti media iti orange a button. I-click dayta tapno agabay a maiyasping dagiti dua a bersion, nga addaan kadagiti ladawan manipud iti dua iti agpada a momento, ken pilien ti usaren. Malagip ti M³ dayta a pili para iti video.
 
-When the local version is the same film (or chosen by hand), M³ looks for it first, then the meeting language, then the fallback language. Otherwise, M³ looks in the meeting language first, then the variant, then the fallback language.
+No isu met laeng a film ti lokal a bersion (wenno napili a manual), sukimaten ti M³ dayta a damo, sa ti lengguahe ti gimong, sa ti maikadua a lengguahe. No saan, sukimaten ti M³ iti lengguahe ti gimong a damo, sa ti variant, sa ti maikadua a lengguahe.
 
-**Options**: Automatic, one of the meeting language's variants, or None. Automatic picks the variant of the computer's region, from its time zone and regional settings. The computer's location isn't looked up or sent anywhere.
+**Dagiti opsion**: Automatiko, maysa kadagiti variant ti lengguahe ti gimong, wenno Awan. Pilien ti Automatiko ti variant ti rehion ti kompiuter, babaen ti time zone ken regional settings-na. Saan a sukimaten wenno ipatulod iti uray sadino ti lokasion ti kompiuter.
 
-**Default**: Automatic for new profiles, None for profiles created before this setting existed
+**Default**: Automatiko para kadagiti baro a profile, Awan para kadagiti profile a naaramid sakbay nga adda daytoy a setting
 
 ### Aldaw ti Gimong iti Tengnga ti Lawas {#midweek-meeting-day}
 
