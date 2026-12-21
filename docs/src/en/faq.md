@@ -35,7 +35,7 @@ M³ supports Windows, macOS, and Linux:
 - **Media**: Download media in any of hundreds of languages available on the official website of Jehovah's Witnesses
 - **App Interface**: Use M³'s interface in many different languages
 - **Independent Settings**: You can use the interface in one language while downloading media in another
-- **Fallback languages**: Configure fallback languages for when media isn't available in the primary language
+- **Secondary media language**: Choose a language to use when media isn't available in the media language
 - **Subtitle support**: Download and display subtitles in various languages
 
 ## Installation and Setup {#installation-setup}
@@ -260,7 +260,7 @@ Verify these language settings:
 1. **Interface Language**: Check your display language setting
 2. **Media Language**: Verify your media download language
 3. **Language Availability**: Ensure the media language is available on the official website of Jehovah's Witnesses
-4. **Fallback Language**: Try setting a fallback language
+4. **Secondary Media Language**: Try setting a secondary media language
 
 ### :wrench: M³ won't open after an update. What should I do? {#faq-update-interrupted}
 

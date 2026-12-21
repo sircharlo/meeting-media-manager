@@ -442,7 +442,7 @@ Configure custom keyboard shortcuts for efficient operation:
 
 - Check media language setting
 - Ensure language is available on JW.org
-- Try a fallback language
+- Try a secondary media language
 - Verify interface language setting
 
 #### Forgotten Settings PIN {#user-guide-forgotten-settings-pin}
