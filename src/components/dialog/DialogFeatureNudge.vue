@@ -1,10 +1,8 @@
 <template>
   <BaseDialog v-model="open" dialog-id="feature-nudge" @hide="handleHide">
-    <q-card v-if="nudge" class="round-card feature-nudge">
-      <q-card-section class="row items-center no-wrap q-pb-none">
-        <div
-          class="col row items-center no-wrap text-primary text-semibold feature-nudge__overline"
-        >
+    <q-card v-if="nudge" class="feature-nudge round-card">
+      <div class="feature-nudge__header">
+        <div class="feature-nudge__overline text-semibold">
           <q-icon class="q-mr-xs" name="mmm-shimmer" size="14px" />
           {{ t('feature-nudge-overline') }}
         </div>
@@ -16,28 +14,33 @@
           round
           size="sm"
           @click="open = false"
-        />
-      </q-card-section>
+        >
+          <q-tooltip :delay="500">{{ t('close') }}</q-tooltip>
+        </q-btn>
+      </div>
 
-      <q-card-section class="row no-wrap items-start">
-        <div class="icon-chip feature-nudge__icon text-primary q-mr-md">
-          <q-icon :name="nudge.icon" />
-        </div>
-        <div class="col">
-          <div class="text-h6 feature-nudge__title">
-            {{ t(nudge.title) }}
-            <q-badge v-if="nudge.beta" align="top" class="q-ml-xs">
-              {{ t('beta') }}
-            </q-badge>
+      <div class="feature-nudge__content">
+        <div class="feature-card">
+          <div class="feature-nudge__spotlight-header">
+            <div class="icon-chip feature-nudge__icon text-primary-emphasis">
+              <q-icon :name="nudge.icon" size="20px" />
+            </div>
+            <div class="feature-nudge__title text-semibold text-subtitle1">
+              <span>{{ t(nudge.title) }}</span>
+              <span v-if="nudge.beta" class="feature-tag">
+                {{ t('beta') }}
+              </span>
+            </div>
           </div>
-          <p class="text-dark-grey q-mb-none feature-nudge__body">
+          <p class="feature-nudge__body">
             {{ t(body) }}
           </p>
         </div>
-      </q-card-section>
+      </div>
 
-      <q-card-section class="column q-gutter-y-sm q-pt-none">
+      <div class="feature-nudge__actions">
         <q-btn
+          class="feature-nudge__accept"
           color="primary"
           :label="t(nudge.acceptLabel)"
           no-caps
@@ -46,7 +49,7 @@
         />
         <div class="row no-wrap q-gutter-x-sm">
           <q-btn
-            class="col btn-tonal"
+            class="btn-tonal col"
             color="primary"
             flat
             :label="t('remind-me-later')"
@@ -61,11 +64,8 @@
             @click="decline"
           />
         </div>
-      </q-card-section>
-
-      <q-card-section class="row justify-center q-pt-none">
         <q-btn
-          class="text-dark-grey feature-nudge__stop"
+          class="feature-nudge__stop text-dark-grey"
           dense
           flat
           :label="t('feature-nudge-stop')"
@@ -73,7 +73,7 @@
           size="sm"
           @click="stopSuggesting"
         />
-      </q-card-section>
+      </div>
     </q-card>
   </BaseDialog>
 </template>
@@ -316,32 +316,83 @@ watchImmediate(currentCongregation, (congId) => {
 
 <style scoped lang="scss">
 .feature-nudge {
-  max-width: 450px;
-  width: 90vw;
+  display: flex;
+  flex-direction: column;
+  max-height: 75vh;
+  max-width: 480px;
+  width: min(92vw, 480px);
+}
+
+.feature-nudge__header {
+  align-items: center;
+  display: flex;
+  flex: 0 0 auto;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 18px 20px 12px;
 }
 
 .feature-nudge__overline {
-  font-size: 12px;
+  align-items: center;
+  color: $notice-info-light;
+  display: flex;
+  font-size: 0.78rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
+body.body--dark .feature-nudge__overline {
+  color: $notice-info-dark;
+}
+
+.feature-nudge__content {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 20px 2px;
+}
+
+.feature-nudge__spotlight-header {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+}
+
 .feature-nudge__icon {
-  font-size: 24px;
-  height: 2em;
-  width: 2em;
+  flex: 0 0 auto;
+  font-size: 18px;
 }
 
 .feature-nudge__title {
+  align-items: center;
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: 6px;
   line-height: 1.3;
-  margin-bottom: 6px;
+  min-width: 0;
 }
 
 .feature-nudge__body {
-  line-height: 1.55;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 10px 0 0;
+}
+
+.feature-nudge__actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 20px 18px;
+}
+
+.feature-nudge__accept {
+  font-weight: 600;
 }
 
 .feature-nudge__stop {
+  align-self: center;
   text-decoration: underline;
   text-underline-offset: 2px;
 }

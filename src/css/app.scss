@@ -15,7 +15,9 @@
 
 .app-main-scroll,
 .action-popup__scroll,
-.feature-carousel__scroll {
+.about-dialog__content,
+.feature-carousel__scroll,
+.feature-nudge__content {
   scrollbar-width: thin;
 
   &::-webkit-scrollbar {
@@ -47,7 +49,9 @@
 
 body.body--light .app-main-scroll,
 body.body--light .action-popup__scroll,
-body.body--light .feature-carousel__scroll {
+body.body--light .about-dialog__content,
+body.body--light .feature-carousel__scroll,
+body.body--light .feature-nudge__content {
   scrollbar-color: rgba($primary, 0.45) transparent;
 
   &::-webkit-scrollbar-thumb {
@@ -61,7 +65,9 @@ body.body--light .feature-carousel__scroll {
 
 body.body--dark .app-main-scroll,
 body.body--dark .action-popup__scroll,
-body.body--dark .feature-carousel__scroll {
+body.body--dark .about-dialog__content,
+body.body--dark .feature-carousel__scroll,
+body.body--dark .feature-nudge__content {
   scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
 
   &::-webkit-scrollbar-thumb {
@@ -927,6 +933,37 @@ a {
 // works everywhere without needing a variant per color.
 .btn-tonal {
   background: color-mix(in srgb, currentColor 16%, transparent);
+}
+
+// The tinted card and small pill shared by the two new-feature surfaces
+// (DialogAbout's feature slides and DialogFeatureNudge's suggestions), so
+// both read the same in light and dark themes.
+.feature-card {
+  background: color-mix(in srgb, $primary 5%, white);
+  border: 1px solid color-mix(in srgb, $primary 15%, transparent);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+body.body--dark .feature-card {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+.feature-tag {
+  background: color-mix(in srgb, $primary 12%, transparent);
+  border-radius: 999px;
+  color: $notice-info-light;
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 3px 9px;
+}
+
+body.body--dark .feature-tag {
+  background: color-mix(in srgb, $primary 24%, transparent);
+  color: $notice-info-dark;
 }
 
 // A small tinted circle for a leading icon in a dialog header, colored via

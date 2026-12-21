@@ -109,4 +109,97 @@ describe('DialogAbout release notes', () => {
       { text: '****: empty title', title: '', version: 'v1.0.0' },
     ]);
   });
+
+  it('renders inline bold text without markdown markers', async () => {
+    fetchReleaseNotesMock.mockResolvedValue(
+      ['## v1.0.0', '- ✨ **Title**: Use **this setting** now.'].join('\n'),
+    );
+    const wrapper = mount(DialogAbout, {
+      attachTo: document.body,
+      props: { dialogId: 'about', modelValue: true },
+    });
+    await flushPromises();
+
+    const text = document.body.querySelector('.feature-spotlight__text');
+    expect(text?.textContent).toBe('Use this setting now.');
+    expect(
+      Array.from(text?.querySelectorAll('strong') ?? []).map(
+        (bold) => bold.textContent,
+      ),
+    ).toEqual(['this setting']);
+    expect(document.body.textContent).not.toContain('**');
+    wrapper.unmount();
+  });
+
+  it('shows code as code and links as their text, in titles too', async () => {
+    fetchReleaseNotesMock.mockResolvedValue(
+      [
+        '## v1.0.0',
+        '- ✨ **Support for `.m4a`**: Play `.m4a` files, as [the guide](https://example.com/guide) says. A [bracket] stays.',
+      ].join('\n'),
+    );
+    const wrapper = mount(DialogAbout, {
+      attachTo: document.body,
+      props: { dialogId: 'about', modelValue: true },
+    });
+    await flushPromises();
+
+    expect(
+      document.body.querySelector('.feature-spotlight__title')?.textContent,
+    ).toBe('Support for .m4a');
+    const text = document.body.querySelector('.feature-spotlight__text');
+    expect(text?.textContent).toBe(
+      'Play .m4a files, as the guide says. A [bracket] stays.',
+    );
+    expect(
+      Array.from(text?.querySelectorAll('code') ?? []).map(
+        (code) => code.textContent,
+      ),
+    ).toEqual(['.m4a']);
+    wrapper.unmount();
+  });
+
+  it('shows the bottom fade only while more text is below', async () => {
+    fetchReleaseNotesMock.mockResolvedValue(
+      ['## v1.0.0', '- ✨ **Title**: A long feature description.'].join('\n'),
+    );
+    const wrapper = mount(DialogAbout, {
+      attachTo: document.body,
+      props: { dialogId: 'about', modelValue: true },
+    });
+    await flushPromises();
+
+    const text = document.body.querySelector<HTMLElement>(
+      '.feature-spotlight__text',
+    );
+    if (!text) throw new Error('Feature text not rendered');
+    let scrollTop = 0;
+    Object.defineProperty(text, 'clientHeight', {
+      configurable: true,
+      value: 200,
+    });
+    Object.defineProperty(text, 'scrollHeight', {
+      configurable: true,
+      value: 500,
+    });
+    Object.defineProperty(text, 'scrollTop', {
+      configurable: true,
+      get: () => scrollTop,
+      set: (value: number) => {
+        scrollTop = value;
+      },
+    });
+
+    globalThis.dispatchEvent(new Event('resize'));
+    await flushPromises();
+    expect(text.classList.contains('feature-spotlight__text--fade')).toBe(true);
+
+    scrollTop = 300;
+    text.dispatchEvent(new Event('scroll'));
+    await flushPromises();
+    expect(text.classList.contains('feature-spotlight__text--fade')).toBe(
+      false,
+    );
+    wrapper.unmount();
+  });
 });
