@@ -68,7 +68,7 @@ Le nom de votre assemblée locale. Ceci est utilisé à des fins d'organisation 
 
 **Par défaut** : Vide (doit être défini lors de la configuration)
 
-### Langue des réunions {#meeting-language}
+### Media Language {#meeting-language}
 
 <!-- **Setting**: `lang` -->
 
@@ -78,7 +78,7 @@ La langue principale pour les téléchargements de médias. Ceci doit correspond
 
 **Par défaut** : Anglais (E)
 
-### Langue secondaire {#fallback-language}
+### Secondary Media Language {#fallback-language}
 
 <!-- **Setting**: `langFallback` -->
 
@@ -92,13 +92,13 @@ Une langue secondaire à utiliser lorsque les médias ne sont pas disponibles da
 
 <!-- **Setting**: `langVariant` -->
 
-Certaines vidéos sont aussi disponibles dans une variante régionale de la langue des réunions, comme le français canadien pour le français. Ce paramètre choisit cette variante et ne s'affiche que lorsque la langue des réunions en a une.
+Some videos are also available in a regional variant of the media language, such as Canadian French for French. This setting chooses that variant, and only shows when the media language has one.
 
 Lorsqu'une vidéo est disponible dans la variante, M³ utilise cette version si elle a la même durée que la version habituelle : il s'agit alors du même film, avec sa propre bande-son. Si les deux versions n'ont pas la même durée, la version de la variante est peut-être une édition plus ancienne ou plus récente de la vidéo, donc M³ conserve la version habituelle et signale la vidéo dans la liste des médias par un bouton orange. Cliquez dessus pour comparer les deux versions côte à côte, avec des images tirées des deux aux mêmes moments, et choisir celle à utiliser. M³ retient ce choix pour la vidéo.
 
-Lorsque la version locale est le même film (ou qu'elle a été choisie manuellement), M³ la recherche en premier, puis dans la langue des réunions, puis dans la langue secondaire. Sinon, M³ recherche d'abord dans la langue des réunions, puis dans la variante, puis dans la langue secondaire.
+When the local version is the same film (or chosen by hand), M³ looks for it first, then the media language, then the secondary media language. Otherwise, M³ looks in the media language first, then the variant, then the secondary media language.
 
-**Options** : Automatique, une des variantes de la langue des réunions, ou Aucun. Automatique choisit la variante de la région de l'ordinateur, d'après son fuseau horaire et ses paramètres régionaux. La position de l'ordinateur n'est pas recherchée ni envoyée où que ce soit.
+**Options**: Automatic, one of the media language's variants, or None. Automatique choisit la variante de la région de l'ordinateur, d'après son fuseau horaire et ses paramètres régionaux. La position de l'ordinateur n'est pas recherchée ni envoyée où que ce soit.
 
 **Par défaut** : Automatique pour les nouveaux profils, Aucun pour les profils créés avant l'existence de ce paramètre
 
