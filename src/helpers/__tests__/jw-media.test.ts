@@ -981,6 +981,132 @@ describe('jw-media helpers', () => {
     expect(closeCallOrder ?? 0).toBeLessThan(removeCallOrder ?? 0);
   });
 
+  // MMM-V2-3QF: a JWPUB that isn't a valid archive only said that it couldn't
+  // be identified, with the reason hidden in a breadcrumb, and the user was
+  // told nothing.
+  it('reports why a JWPUB archive could not be read, with file details, and tells the user', async () => {
+    const zipError = new Error(
+      "Error invoking remote method 'getZipEntries': Error: End of central directory record signature not found. Either not a zip file, or file is truncated.",
+    );
+    getZipEntriesMock.mockRejectedValueOnce(zipError);
+    statMock.mockResolvedValueOnce({ size: 2048 });
+    const { identifyJwpub } = await import('../jw-media');
+
+    await expect(
+      identifyJwpub('/tmp/staged.jwpub', '/tmp/Downloads/publication.jwpub'),
+    ).resolves.toBeUndefined();
+
+    expect(errorCatcherMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        message:
+          'Could not identify JWPUB file: the JWPUB archive could not be read',
+      }),
+      expect.objectContaining({
+        contexts: expect.objectContaining({
+          fn: expect.objectContaining({
+            args: expect.objectContaining({
+              errorText: zipError.message,
+              file: { exists: true, size: 2048 },
+              filepath: '/tmp/Downloads/publication.jwpub',
+              stage: 'zip-entries',
+            }),
+            name: 'identifyJwpub',
+          }),
+        }),
+        fingerprint: ['jwpub-identify-failed', 'zip-entries', 'invalid-zip'],
+      }),
+    );
+    expect(createTemporaryNotificationMock).toHaveBeenCalledWith({
+      caption: 'jwpub-file-invalid-caption',
+      group: 'jwpubIdentifyFailed',
+      message: 'jwpub-file-invalid-message',
+      timeout: 15_000,
+      type: 'negative',
+    });
+  });
+
+  it('reports a JWPUB without publication contents, with its archive listing, and tells the user', async () => {
+    getZipEntriesMock.mockResolvedValueOnce({ 'META-INF/MANIFEST.MF': 10 });
+    statMock.mockResolvedValueOnce({ size: 512 });
+    const { identifyJwpub } = await import('../jw-media');
+
+    await expect(
+      identifyJwpub('/tmp/staged.jwpub', '/tmp/Downloads/publication.jwpub'),
+    ).resolves.toBeUndefined();
+
+    expect(errorCatcherMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        message:
+          'Could not identify JWPUB file: the JWPUB archive has no contents entry',
+      }),
+      expect.objectContaining({
+        contexts: expect.objectContaining({
+          fn: expect.objectContaining({
+            args: expect.objectContaining({
+              file: { exists: true, size: 512 },
+              filepath: '/tmp/Downloads/publication.jwpub',
+              stage: 'contents-missing',
+              zipEntries: {
+                contentsSize: undefined,
+                entryCount: 1,
+                sampleEntries: ['META-INF/MANIFEST.MF'],
+                totalUncompressedSize: 10,
+              },
+            }),
+            name: 'identifyJwpub',
+          }),
+        }),
+        fingerprint: ['jwpub-identify-failed', 'contents-missing'],
+      }),
+    );
+    expect(createTemporaryNotificationMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        caption: 'jwpub-file-invalid-caption-contents',
+        group: 'jwpubIdentifyFailed',
+        type: 'negative',
+      }),
+    );
+  });
+
+  it('reports a JWPUB without a publication database, and tells the user', async () => {
+    getZipEntriesMock.mockResolvedValueOnce({ contents: 100 });
+    extractNestedZipEntryMock.mockResolvedValueOnce({ path: undefined });
+    statMock.mockResolvedValueOnce({ size: 1024 });
+    const { identifyJwpub } = await import('../jw-media');
+
+    await expect(
+      identifyJwpub('/tmp/staged.jwpub', '/tmp/Downloads/publication.jwpub'),
+    ).resolves.toBeUndefined();
+
+    expect(errorCatcherMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        message:
+          'Could not identify JWPUB file: the JWPUB file has no publication database',
+      }),
+      expect.objectContaining({
+        contexts: expect.objectContaining({
+          fn: expect.objectContaining({
+            args: expect.objectContaining({
+              file: { exists: true, size: 1024 },
+              filepath: '/tmp/Downloads/publication.jwpub',
+              stage: 'db-missing',
+              zipEntries: expect.objectContaining({ contentsSize: 100 }),
+            }),
+            name: 'identifyJwpub',
+          }),
+        }),
+        fingerprint: ['jwpub-identify-failed', 'db-missing'],
+      }),
+    );
+    expect(createTemporaryNotificationMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        caption: 'jwpub-file-invalid-caption-database',
+        group: 'jwpubIdentifyFailed',
+        type: 'negative',
+      }),
+    );
+  });
+
   it('captures diagnostics when a jwpub is missing the contents entry', async () => {
     const { unzipJwpub } = await import('../jw-media');
 

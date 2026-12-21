@@ -231,7 +231,9 @@ export class ZoomHelperProcess {
       const startTimer = setTimeout(
         () =>
           finishStart({
-            ...(startOutput.length ? { detail: startOutput.join(' | ') } : {}),
+            detail: startOutput.length
+              ? startOutput.join(' | ')
+              : `no output in ${startTimeoutMs} ms`,
             error: 'helper-start-timeout',
             ok: false,
           }),

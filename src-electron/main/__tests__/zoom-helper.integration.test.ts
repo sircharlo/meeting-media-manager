@@ -12,7 +12,7 @@ import { rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { ZoomHelperProcess } from '../zoom-helper-process';
 
@@ -565,8 +565,14 @@ describe.runIf(process.platform === 'win32')(
     const cacheDir = mkdtempSync(join(tmpdir(), 'm3-zoom-helper-test-'));
     const helpers: ZoomHelperProcess[] = [];
 
-    const newHelper = () => {
-      const helper = new ZoomHelperProcess({ cacheDir, scriptPath: SCRIPT });
+    const newHelper = (
+      options: Partial<ConstructorParameters<typeof ZoomHelperProcess>[0]> = {},
+    ) => {
+      const helper = new ZoomHelperProcess({
+        cacheDir,
+        scriptPath: SCRIPT,
+        ...options,
+      });
       helpers.push(helper);
       return helper;
     };
@@ -592,7 +598,8 @@ describe.runIf(process.platform === 'win32')(
     it(
       'starts on a fresh computer, generating its UI Automation interop',
       async () => {
-        const helper = newHelper();
+        const stages: string[] = [];
+        const helper = newHelper({ onLog: (line) => stages.push(line) });
         const started = await helper.start();
 
         expect(started).toEqual({ ok: true });
@@ -606,6 +613,22 @@ describe.runIf(process.platform === 'win32')(
           'Interop.UIAutomationClient.dll',
         );
         interopWrittenAt = statSync(interopPath).mtimeMs;
+        // MMM-V2-3NY: each startup stage is logged, so one that hangs shows
+        // where it stopped.
+        await vi.waitFor(() =>
+          expect(stages).toContain('[zoom-helper] starting Zoom helper'),
+        );
+        expect(stages).toEqual(
+          expect.arrayContaining([
+            '[zoom-helper] starting',
+            '[zoom-helper] reading UI Automation version',
+            '[zoom-helper] generating UI Automation interop',
+            '[zoom-helper] saving UI Automation interop',
+            '[zoom-helper] loading UI Automation interop',
+            '[zoom-helper] compiling Zoom helper',
+            '[zoom-helper] starting Zoom helper',
+          ]),
+        );
         helper.stop();
       },
       TIMEOUT,

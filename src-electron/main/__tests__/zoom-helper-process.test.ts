@@ -191,13 +191,17 @@ describe('ZoomHelperProcess', () => {
     });
   });
 
-  it('gives up on a helper that never gets ready', async () => {
+  it('gives up on a helper that never gets ready, saying it printed nothing', async () => {
     vi.useFakeTimers();
     const { helper } = createHelper({ startTimeoutMs: 1000 });
     const started = helper.start();
     await vi.advanceTimersByTimeAsync(1001);
 
-    expect(await started).toEqual({ error: 'helper-start-timeout', ok: false });
+    expect(await started).toEqual({
+      detail: 'no output in 1000 ms',
+      error: 'helper-start-timeout',
+      ok: false,
+    });
     expect(fakes[0]?.exitCode).not.toBeNull();
   });
 
@@ -212,6 +216,22 @@ describe('ZoomHelperProcess', () => {
 
     expect(await started).toEqual({
       detail: 'El shell no se puede iniciar.',
+      error: 'helper-start-timeout',
+      ok: false,
+    });
+  });
+
+  // MMM-V2-3NY: the helper's startup stages stay in its output for a timeout
+  // report, so the last stage says where it stopped.
+  it('keeps the startup stages the helper printed before a timeout', async () => {
+    const { helper } = createHelper({ startTimeoutMs: 150 });
+    const started = helper.start();
+    await vi.waitFor(() => expect(fakes).toHaveLength(1));
+    fakes[0]?.print('[zoom-helper] starting', 'stderr');
+    fakes[0]?.print('[zoom-helper] compiling Zoom helper', 'stderr');
+
+    expect(await started).toEqual({
+      detail: '[zoom-helper] starting | [zoom-helper] compiling Zoom helper',
       error: 'helper-start-timeout',
       ok: false,
     });

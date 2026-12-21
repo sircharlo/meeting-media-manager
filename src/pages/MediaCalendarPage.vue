@@ -1643,26 +1643,14 @@ const processJwpubFile = async (filepath: string) => {
   const stagedJwpubPath = await stageUserJwpubForRead(filepath);
   if (!stagedJwpubPath) return;
 
-  const publication = await identifyJwpub(stagedJwpubPath);
+  const publication = await identifyJwpub(stagedJwpubPath, filepath);
   log(
     '[addToFiles] Publication identified:',
     'mediaCalendar',
     'log',
     publication,
   );
-  if (!publication) {
-    errorCatcher('Could not identify JWPUB file', {
-      contexts: {
-        fn: {
-          args: {
-            filepath,
-          },
-          name: 'addToFiles (JWPUB identifyJwpub)',
-        },
-      },
-    });
-    return;
-  }
+  if (!publication) return;
 
   const publicationDirectory = await getPublicationDirectory(publication);
   log(

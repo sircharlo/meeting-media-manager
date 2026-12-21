@@ -37,6 +37,8 @@ export interface ZoomCommandResult {
   elapsedMs?: number;
   /** `share-entries`, `panel-entries`, `share-toolbar-entries`: the buttons to pick from. */
   entries?: string[];
+  /** `test-share-picker`: how many entries the share picker showed. */
+  entryCount?: number;
   /** A short machine-readable reason, e.g. `meeting-not-found`. */
   error?: string;
   /**
@@ -53,6 +55,11 @@ export interface ZoomCommandResult {
   learned?: ZoomKnownTitles;
   /** `set-participant-mic`/`lower-participant-hand`: the "Lower hand" button's name, seen on that row. */
   lowerHandTitle?: null | string;
+  /**
+   * `test-share-picker`: whether a visible window titled M³'s media window
+   * existed while the picker was open.
+   */
+  mediaWindowFound?: boolean;
   meeting?: ZoomMeetingState;
   /** `share-entries`: Share candidates from the toolbar's "More" menu. */
   moreEntries?: string[];
@@ -186,8 +193,9 @@ export interface ZoomFailureSnapshot {
 
 export interface ZoomHelperStartResult {
   /**
-   * Technical detail for logs, e.g. a compiler error, or the exit code and
-   * what PowerShell printed before it stopped.
+   * Technical detail for logs, e.g. a compiler error, the exit code and what
+   * PowerShell printed before it stopped, or that it printed nothing before a
+   * startup timeout.
    */
   detail?: string;
   /**
@@ -297,7 +305,11 @@ export interface ZoomLayoutTargets {
 export interface ZoomMeetingState {
   /** Unknown (null) when Zoom's toolbar can't be read (in its mini view). */
   audioJoined?: boolean | null;
-  /** Classes of Zoom's other open windows: dialogs that may be in the way. */
+  /**
+   * Classes of Zoom's other open windows: dialogs that may be in the way.
+   * Read whether or not a meeting window is found, so dialogs shown instead
+   * of a meeting (a join error, its join preview) show in the check's report.
+   */
   dialogs?: string[];
   found: boolean;
   handle?: number;

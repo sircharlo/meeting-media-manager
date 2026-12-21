@@ -1566,9 +1566,17 @@ namespace M3.ZoomHelper
             {
                 // While sharing, Zoom hides the meeting window behind its share
                 // toolbar, and in its mini view behind a thumbnail: still in a
-                // meeting.
+                // meeting. Dialogs are read either way, so the check sees a
+                // join error or join preview instead of waiting 90 seconds
+                // (MMM-V2-3MW).
                 var miniView = InMiniView();
-                return new Dictionary<string, object> { { "found", sharing || miniView }, { "miniView", miniView }, { "sharing", sharing } };
+                return new Dictionary<string, object>
+                {
+                    { "dialogs", ZoomDialogClasses() },
+                    { "found", sharing || miniView },
+                    { "miniView", miniView },
+                    { "sharing", sharing },
+                };
             }
             var toolbarVisible = Uia.FirstByClass(window, ControlPanelClass) != null;
             var toolbarRead = toolbarVisible || ToolbarWindow(window) != null;
@@ -3597,6 +3605,12 @@ namespace M3.ZoomHelper
             return found;
         }
 
+        static int SharePickerEntryCount(El picker)
+        {
+            try { return Uia.Descendants(picker, Uia.ListItemType).Count; }
+            catch (Exception) { return 0; }
+        }
+
         static string ShareItemsLayout(El picker)
         {
             var layout = new StringBuilder();
@@ -4083,11 +4097,19 @@ namespace M3.ZoomHelper
                 };
             }
             var problem = SelectShareWindow(picker, windowTitle);
+            // Privacy-safe diagnostics for MMM-V2-3NC: how many entries the
+            // picker showed, whether any matched M3's window title and whether
+            // a visible media window existed. Entry names stay out of reports.
+            var entryCount = SharePickerEntryCount(picker);
+            var windowListed = ShareItem(picker, windowTitle) != null;
+            var mediaWindowFound = !string.IsNullOrEmpty(windowTitle) && TopWindowsTitled(windowTitle).Count > 0;
             CloseSharePicker(picker);
             var result = new Dictionary<string, object>
             {
+                { "entryCount", entryCount },
+                { "mediaWindowFound", mediaWindowFound },
                 { "opened", true },
-                { "windowListed", problem != "window-to-share-not-found" },
+                { "windowListed", windowListed },
                 { "windowSelected", problem == null },
             };
             // What Zoom showed, picker included, for a report of the failure

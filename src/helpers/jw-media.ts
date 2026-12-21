@@ -1039,23 +1039,134 @@ const extractIdentificationDb = async (
   return join(tempExplodePath, dbName);
 };
 
+interface JwpubIdentifyFailure {
+  error?: unknown;
+  errorCode?: string;
+  stage: JwpubIdentifyFailureStage;
+  zipEntries?: ZipEntriesDiagnostic;
+}
+
+type JwpubIdentifyFailureStage =
+  | 'contents-missing'
+  | 'db-extract'
+  | 'db-missing'
+  | 'publication-info'
+  | 'temp-unavailable'
+  | 'unexpected'
+  | 'zip-entries';
+
+const getJwpubErrorCode = (error: unknown) =>
+  getFilesystemErrorCode(error) ?? getErrorCode(error);
+
+const getZipFailureReason = (error: unknown) => {
+  const errorCode = getJwpubErrorCode(error);
+  if (errorCode) return errorCode;
+  const message = error === undefined ? '' : getErrorText(error);
+  return /end of central directory|not a zip file|truncated/i.test(message)
+    ? 'invalid-zip'
+    : 'zip-error';
+};
+
+const JW_PUB_FAILURE_SUMMARIES: Record<JwpubIdentifyFailureStage, string> = {
+  'contents-missing': 'the JWPUB archive has no contents entry',
+  'db-extract': 'the publication contents could not be extracted',
+  'db-missing': 'the JWPUB file has no publication database',
+  'publication-info': 'the publication information could not be read',
+  'temp-unavailable': 'the temporary folder is unavailable',
+  unexpected: 'an unexpected error occurred',
+  'zip-entries': 'the JWPUB archive could not be read',
+};
+
+const getJwpubFailureFingerprint = (failure: JwpubIdentifyFailure) => {
+  const fingerprint = ['jwpub-identify-failed', failure.stage];
+  if (failure.stage === 'zip-entries') {
+    fingerprint.push(getZipFailureReason(failure.error));
+  } else if (failure.stage === 'db-extract') {
+    fingerprint.push(failure.errorCode ?? 'extract-error');
+  }
+  return fingerprint;
+};
+
+const getJwpubFailureCaptionKey = (stage: JwpubIdentifyFailureStage) => {
+  if (stage === 'contents-missing')
+    return 'jwpub-file-invalid-caption-contents';
+  if (stage === 'db-missing') return 'jwpub-file-invalid-caption-database';
+  if (stage === 'temp-unavailable') {
+    return 'jwpub-file-invalid-caption-temporary';
+  }
+  return 'jwpub-file-invalid-caption';
+};
+
+/**
+ * Reports a JWPUB file that couldn't be identified (MMM-V2-3QF): why and
+ * where it failed, the file's details, and its archive listing when it could
+ * be read. The user is also told, instead of the file being silently
+ * skipped.
+ */
+const reportJwpubIdentifyFailure = async (
+  stagedPath: string,
+  sourcePath: string,
+  failure: JwpubIdentifyFailure,
+) => {
+  const file = await getPathDiagnostic(stagedPath);
+  const errorCode = failure.errorCode ?? getJwpubErrorCode(failure.error);
+  const errorText =
+    failure.error === undefined ? undefined : getErrorText(failure.error);
+  errorCatcher(
+    new Error(
+      `Could not identify JWPUB file: ${JW_PUB_FAILURE_SUMMARIES[failure.stage]}`,
+    ),
+    {
+      contexts: {
+        fn: {
+          args: {
+            errorCode,
+            errorText,
+            file,
+            filepath: sourcePath,
+            stage: failure.stage,
+            zipEntries: failure.zipEntries,
+          },
+          name: 'identifyJwpub',
+        },
+      },
+      fingerprint: getJwpubFailureFingerprint(failure),
+    },
+  );
+  createTemporaryNotification({
+    caption: i18n.global.t(getJwpubFailureCaptionKey(failure.stage)),
+    group: 'jwpubIdentifyFailed',
+    message: i18n.global.t('jwpub-file-invalid-message'),
+    timeout: 15_000,
+    type: 'negative',
+  });
+};
+
 /**
  * Efficiently identifies a JWPUB file by peeking into its metadata
- * without full extraction.
+ * without full extraction. `sourcePath` is the file the user picked, when
+ * `jwpubPath` is M³'s staged copy of it, for the report.
  */
-export async function identifyJwpub(jwpubPath: string) {
+export async function identifyJwpub(jwpubPath: string, sourcePath = jwpubPath) {
   const tempDir = await getTempPath();
-  if (!tempDir) return;
+  if (!tempDir) {
+    await reportJwpubIdentifyFailure(jwpubPath, sourcePath, {
+      stage: 'temp-unavailable',
+    });
+    return;
+  }
 
   const extractionId = uuid();
   const tempExplodePath = join(tempDir, `identify-${extractionId}`);
   // Hoisted so the finally block can release the throwaway identification db
   // even when extraction fails before reaching the query below.
   let dbPath: string | undefined;
+  let failure: JwpubIdentifyFailure | undefined;
+  let zipEntries: undefined | ZipEntriesDiagnostic;
 
   try {
     // 1. Peek at JWPUB to find 'contents'
-    let jwpubEntries: Record<string, number>;
+    let jwpubEntries: Record<string, number> | undefined;
     try {
       jwpubEntries = await getZipEntries(jwpubPath);
     } catch (error) {
@@ -1067,31 +1178,58 @@ export async function identifyJwpub(jwpubPath: string) {
       );
       if (isPermissionError(error)) invalidateCustomCachePath(error);
       warnCloudJwpubUnavailable(jwpubPath, error);
-      return;
+      failure = {
+        error,
+        errorCode: getJwpubErrorCode(error),
+        stage: 'zip-entries',
+      };
     }
-    if (!jwpubEntries['contents']) return;
+    const contentsSize = jwpubEntries?.['contents'];
+    if (jwpubEntries) {
+      zipEntries = summarizeZipEntries(jwpubEntries);
+      if (!contentsSize) {
+        failure = { stage: 'contents-missing', zipEntries };
+      }
+    }
 
     // 2. For small publications, read 'contents' in memory and write only the inner .db file to temp.
     // Huge publications fall back to streamed disk extraction to avoid RAM spikes.
-    dbPath = await extractIdentificationDb(
-      jwpubPath,
-      tempExplodePath,
-      jwpubEntries.contents,
-    );
+    if (!failure && jwpubEntries && contentsSize) {
+      try {
+        dbPath = await extractIdentificationDb(
+          jwpubPath,
+          tempExplodePath,
+          contentsSize,
+        );
+      } catch (error) {
+        if (isPermissionError(error)) invalidateCustomCachePath(error);
+        failure = {
+          error,
+          errorCode: getJwpubErrorCode(error),
+          stage: 'db-extract',
+          zipEntries,
+        };
+      }
+      if (!failure && !dbPath) {
+        failure = { stage: 'db-missing', zipEntries };
+      }
+    }
+
+    if (failure) {
+      await reportJwpubIdentifyFailure(jwpubPath, sourcePath, failure);
+      return;
+    }
     if (!dbPath) return;
 
     // 3. Get publication info
     return await getPublicationInfoFromDb(dbPath);
   } catch (error) {
     if (isPermissionError(error)) invalidateCustomCachePath(error);
-
-    errorCatcher(error, {
-      contexts: {
-        fn: {
-          args: { jwpubPath },
-          name: 'identifyJwpub',
-        },
-      },
+    await reportJwpubIdentifyFailure(jwpubPath, sourcePath, {
+      error,
+      errorCode: getErrorCode(error),
+      stage: 'unexpected',
+      zipEntries,
     });
     return undefined;
   } finally {
