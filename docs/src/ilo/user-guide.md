@@ -445,7 +445,7 @@ I-set up dagiti custom a keyboard shortcut para iti epektibo a panagusar:
 
 - Sukimatem ti setting ti lengguahe ti media
 - Siguraduem nga adda ti lengguahe iti JW.org
-- Padasem ti maikadua a lengguahe ti media
+- Try a secondary media language
 - Sukimatem ti setting ti lengguahe ti app
 
 #### Nalipatan a PIN ti Setting {#user-guide-forgotten-settings-pin}
