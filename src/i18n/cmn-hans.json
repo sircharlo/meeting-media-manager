@@ -811,7 +811,7 @@
   "obsRememberPreviouslyUsedScene-explain": "启用后，M³ 会记住媒体开始播放前所使用的场景，并在媒体播放结束后返回该场景。否则，M³ 会切换到默认摄像机场景。",
   "obsSplitMediaWithZoom": "通过 @:obsStudio 共享图片，通过 Zoom 共享视频",
   "obsSplitMediaWithZoom-explain": "启用后，如果 @:obsStudio 设置了媒体场景，并且 Zoom 已设置为共享媒体，@:obsStudio 会在 Zoom 中显示图片（在图片场景中；如果未设置图片场景，则在媒体场景中）。视频和其他媒体则直接在 Zoom 中共享，@:obsStudio 保持在摄像头场景。禁用后，所有媒体都像以前一样通过一个集成共享。",
-  "obsStudio": "OBS 工作室",
+  "obsStudio": "OBS Studio",
   "obsSwitchSceneAfterMedia": "媒体播放结束后再切换场景",
   "obsSwitchSceneAfterMedia-explain": "启用后，@:obsStudio 会等当前媒体播放完毕后再切换场景。注意：启用此选项后，媒体场景和图片场景不会显示在场景切换器中。",
   "obsWebSocket": "WebSocket",
