@@ -69,8 +69,9 @@ jobs:
           set -euo pipefail
 
           finish() {
-            echo "github_ready=$1" >> "$GITHUB_OUTPUT"
-            echo "should_run=$2" >> "$GITHUB_OUTPUT"
+            local github_ready="$1" should_run="$2"
+            echo "github_ready=$github_ready" >> "$GITHUB_OUTPUT"
+            echo "should_run=$should_run" >> "$GITHUB_OUTPUT"
           }
 
           jobs=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/attempts/$RUN_ATTEMPT/jobs?per_page=100")
@@ -164,8 +165,9 @@ jobs:
           set -euo pipefail
 
           finish() {
-            echo "ready=$1" >> "$GITHUB_OUTPUT"
-            echo "used_fallback=${2:-false}" >> "$GITHUB_OUTPUT"
+            local ready="$1" used_fallback="${2:-false}"
+            echo "ready=$ready" >> "$GITHUB_OUTPUT"
+            echo "used_fallback=$used_fallback" >> "$GITHUB_OUTPUT"
           }
 
           if [ "$MACOS_RESULT" != "success" ]; then

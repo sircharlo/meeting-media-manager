@@ -235,11 +235,12 @@ jobs:
 
           jobs=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/attempts/$RUN_ATTEMPT/jobs?per_page=100")
           job_conclusion() {
-            jq -r --arg name "$1" '[.jobs[] | select(.name == $name)][0].conclusion // ""' <<< "$jobs"
+            local name="$1"
+            jq -r --arg name "$name" '[.jobs[] | select(.name == $name)][0].conclusion // ""' <<< "$jobs"
           }
           has_runner_annotation() {
-            local annotations
-            annotations=$(gh api "repos/$GH_REPO/check-runs/$1/annotations" --jq '.[].message')
+            local annotations check_run_id="$1"
+            annotations=$(gh api "repos/$GH_REPO/check-runs/$check_run_id/annotations" --jq '.[].message')
             grep -qiE 'was not acquired by Runner|runner has received a shutdown signal|lost communication with the server' <<< "$annotations"
           }
           fallback_succeeded() {
