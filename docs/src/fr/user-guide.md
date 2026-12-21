@@ -445,7 +445,7 @@ Configurez des raccourcis clavier personnalisés pour une utilisation efficace :
 
 - Vérifiez le paramètre de langue des médias
 - Assurez-vous que la langue est disponible sur JW.org
-- Essayez une langue secondaire
+- Try a secondary media language
 - Vérifiez le paramètre de langue de l'interface
 
 #### Code PIN des paramètres oublié {#user-guide-forgotten-settings-pin}
