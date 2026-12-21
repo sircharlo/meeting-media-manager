@@ -88,19 +88,19 @@ Teine keel, mida kasutatakse, kui meedia ei ole kättesaadav esimeses keeles.
 
 **Vaikimisi**: Tühi
 
-### Local Language Variant {#local-language-variant}
+### Kohalik keelevariant {#local-language-variant}
 
 <!-- **Setting**: `langVariant` -->
 
-Some videos are also available in a regional variant of the meeting language, such as Canadian French for French. This setting chooses that variant, and only shows when the meeting language has one.
+Mõned videod on saadaval ka koosoleku keele piirkondlikus variandis, näiteks Kanada prantsuse keeles prantsuse keele jaoks. See seade valib selle variandi ja kuvatakse ainult siis, kui koosoleku keelel on variant olemas.
 
-When a video is available in the variant, M³ uses that version if it's as long as the usual one: it's then the same film, with its own soundtrack. If the two aren't the same length, the variant's version may be an older or newer edition of the video, so M³ keeps the usual one and marks the video in the media list with an orange button. Click it to compare both versions side by side, with pictures taken from both at the same moments, and choose the one to use. M³ remembers that choice for the video.
+Kui video on variandis saadaval, kasutab M³ seda versiooni, kui see on tavalisest versioonist sama pikk: siis on see sama film, oma heliribaga. Kui need kaks pole sama pikad, võib variandi versioon olla video vanem või uuem väljaanne, seega jätab M³ tavalise versiooni alles ja märgib video meedialoendis oranži nupuga. Klõpsa sellel, et võrrelda mõlemat versiooni kõrvuti, mõlemast samadel hetkedel võetud piltidega, ja valida, millist kasutada. M³ jätab selle valiku selle video jaoks meelde.
 
-When the local version is the same film (or chosen by hand), M³ looks for it first, then the meeting language, then the fallback language. Otherwise, M³ looks in the meeting language first, then the variant, then the fallback language.
+Kui kohalik versioon on sama film (või valitud käsitsi), otsib M³ esmalt seda, seejärel koosoleku keelt ja seejärel varukeelt. Vastasel juhul otsib M³ esmalt koosoleku keelest, seejärel variandist ja seejärel varukeelest.
 
-**Options**: Automatic, one of the meeting language's variants, or None. Automatic picks the variant of the computer's region, from its time zone and regional settings. The computer's location isn't looked up or sent anywhere.
+**Valikud**: Automaatne, üks koosoleku keele variantidest või Mitte ükski. Automaatne valib arvuti piirkonna variandi selle ajavööndi ja piirkondlike seadete järgi. Arvuti asukohta ei otsita ega saadeta kuhugi.
 
-**Default**: Automatic for new profiles, None for profiles created before this setting existed
+**Vaikimisi**: uutes profiilides automaatne, enne selle seade olemasolu loodud profiilides mitte ükski
 
 ### Nädalasisene koosoleku päev {#midweek-meeting-day}
 
