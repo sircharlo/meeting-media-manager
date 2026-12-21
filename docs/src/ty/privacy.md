@@ -1,10 +1,10 @@
 # Fa’aturera’a o te mau ha’amāramaramara’a nō ni’a iā ’oe {#privacy-policy}
 
-Taio mahana e mana ai: 15 nō Titema 2026
+Taio mahana e mana ai: 21 nō Titema 2026
 
 E porotarama tāmoni ’ore ’e puna matara te Meeting Media Manager (M³), tei hāmanihia e te mau rima tauturu. Te fa’ata’a nei teie fa’aturera’a e aha te mau ha’amāramaramara’a tā M³ e ha’apa’o ’e i hea te reira e haere ai. E mana teie fa’aturera’a i ni’a i te mau version ato’a o M³: te mau porotarama fa’atā’atira’a ’e te version Portable nō ni’a mai i teie reni natirara, ’e te mau version i roto i te Microsoft Store ’e te Snap Store.
 
-**Ma te poto:** ’Aita tō M³ e pāpa’ira’a i’oa, ’aita e poro’i ho’ora’a, ’e ’aita e porotarama e pe’e i tā ’oe mau ’ohipa nō te poro’i ho’ora’a ’aore rā nō te ho’ora’a. E vai noa tā ’oe mau fa’anahora’a ’e tā ’oe mau media i ni’a i tō ’oe roro uira. Nō te ’imi ’e nō te tātā’i i te mau fifi, e hāpono M³ i te mau ha’amāramaramara’a hi’opo’ara’a i tōna feiā hāmani: te mau parau nō te hapa, ’e te mau ha’amāramaramara’a nō ni’a i te taime fa’a’ohipara’a tā’itahi ’e nō ni’a i te vitiviti o M³. E vaiiho M³ i rapae i te mau mea e nehenehe e fa’a’ite ’o vai ’oe ’aore rā ’o fea tā ’oe amuira’a, ’e ’aita tō ’oe vāhi noho IP e ha’aputuhia.
+**Ma te poto:** ’Aita tō M³ e pāpa’ira’a i’oa, ’aita e poro’i ho’ora’a, ’e ’aita e porotarama e pe’e i tā ’oe mau ’ohipa nō te poro’i ho’ora’a ’aore rā nō te ho’ora’a. E vai noa tā ’oe mau fa’anahora’a ’e tā ’oe mau media i ni’a i tō ’oe roro uira. Nō te ’imi ’e nō te tātā’i i te mau fifi, e hāpono M³ i te mau ha’amāramaramara’a hi’opo’ara’a i tōna feiā hāmani: te mau parau nō te hapa, ’e te mau ha’amāramaramara’a nō ni’a i te taime fa’a’ohipara’a tā’itahi ’e nō ni’a i te vitiviti o M³. E rave M³ i te mea ato’a e ti’a iāna nō te vaiiho i rapae i te mau mea e nehenehe e fa’a’ite ’o vai ’oe ’aore rā ’o fea tā ’oe amuira’a, ’e ’aita tō ’oe vāhi noho IP e ha’aputuhia.
 
 ## Te mau mea e vai noa i ni’a i tō ’oe roro uira {#on-your-computer}
 
@@ -47,6 +47,8 @@ Hou M³ e hāpono ai i tāna mau ha’amāramaramara’a hi’opo’ara’a, e t
 - te mau nota tā ’oe e pāpa’i nō te mau media;
 - te vāhi noho i roto i te fa’anahora’a "Vāhi noho tahua natirara", ’ia ’ere te reira i te vāhi noho tumu;
 - tō ’oe i’oa ta’ata fa’a’ohipa, i roto i te mau ’ē’a fā’ari parau o tāna mau parau.
+
+Te vai ra hō’ē mea ta’a ’ē. ’Ia tupu te hō’ē fifi i ni’a ia Zoom, e nehenehe te hō’ē parau e fa’a’ite ato’a i te mea tā Zoom i fa’a’ite i ni’a i te hōho’a, mai tōna mau ha’amāramarama ’e te mau i’oa o tōna mau pata, ’ia ta’ahia te fifi. E rave M³ i te mea ato’a e ti’a iāna nō te vaiiho i rapae i te mau mea ato’a e nehenehe e fa’a’ite ’o vai te hō’ē ta’ata i reira: e vaiiho ’oia i rapae i tā Zoom e tāpura, mai te mau ta’ata i roto i te putuputura’a, te mau poro’i paraparaura’a ’e te mau ha’amāramarama e pūpūhia nō te ’ōpere, ’e e huna ’oia i te mau numera roroa, mai te mau numera o te putuputura’a, te mau parau huna ’e te mau numera niuniu. E nehenehe ato’a Zoom e fa’a’ite i te hō’ē i’oa i te tahi atu vāhi, mai roto i te hō’ē poro’i e ua fa’ateitei te hō’ē ta’ata i tōna rima, nō reira ’aita e nehenehe tā M³ e ha’apāpū e ’aita roa e i’oa e tu’uhia i roto i terā tuha’a o te hō’ē parau.
 
 ’Aita e i’oa, e vāhi noho rata uira ’aore rā e pāpa’ira’a i’oa i roto i teie mau ha’amāramaramara’a, nō te mea ’aita tō M³ te hō’ē a’e o teie mau mea. E ani M³ iā Sentry ’ia ’ore e pāpa’i i tō ’oe vāhi noho IP, ’e ’ua fa’anahohia Sentry ’ia ’ore e ha’aputu i te reira.
 
