@@ -88,19 +88,19 @@
 
 **По умолчанию**: нет
 
-### Local Language Variant {#local-language-variant}
+### Местный вариант языка {#local-language-variant}
 
 <!-- **Setting**: `langVariant` -->
 
-Some videos are also available in a regional variant of the meeting language, such as Canadian French for French. This setting chooses that variant, and only shows when the meeting language has one.
+Некоторые видео также доступны в региональном варианте языка встреч, например канадский французский для французского. Эта настройка выбирает этот вариант и показывается, только когда у языка встреч он есть.
 
-When a video is available in the variant, M³ uses that version if it's as long as the usual one: it's then the same film, with its own soundtrack. If the two aren't the same length, the variant's version may be an older or newer edition of the video, so M³ keeps the usual one and marks the video in the media list with an orange button. Click it to compare both versions side by side, with pictures taken from both at the same moments, and choose the one to use. M³ remembers that choice for the video.
+Когда видео доступно в этом варианте, M³ использует эту версию, если она такой же длительности, как обычная: тогда это тот же фильм со своей звуковой дорожкой. Если две версии разной длительности, версия в варианте может быть более старой или более новой версией видео, поэтому M³ оставляет обычную версию и отмечает видео в списке медиа оранжевой кнопкой. Нажмите на нее, чтобы сравнить обе версии рядом, с кадрами из обеих в одни и те же моменты, и выбрать, какую использовать. M³ запоминает этот выбор для видео.
 
-When the local version is the same film (or chosen by hand), M³ looks for it first, then the meeting language, then the fallback language. Otherwise, M³ looks in the meeting language first, then the variant, then the fallback language.
+Когда местная версия — тот же фильм (или выбрана вручную), M³ ищет ее в первую очередь, затем на языке встреч, затем на вторичном языке. В противном случае M³ сначала ищет на языке встреч, затем в этом варианте, затем на вторичном языке.
 
-**Options**: Automatic, one of the meeting language's variants, or None. Automatic picks the variant of the computer's region, from its time zone and regional settings. The computer's location isn't looked up or sent anywhere.
+**Варианты**: автоматически, один из вариантов языка встреч или нет. Автоматически выбирает вариант по региону компьютера, на основе его часового пояса и региональных настроек. Местоположение компьютера не определяется и никуда не отправляется.
 
-**Default**: Automatic for new profiles, None for profiles created before this setting existed
+**По умолчанию**: автоматически для новых профилей, нет для профилей, созданных до появления этой настройки
 
 ### День встречи в будние дни {#midweek-meeting-day}
 
