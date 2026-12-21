@@ -88,19 +88,19 @@ Een secundaire taal die wordt gebruikt wanneer media niet beschikbaar is in de p
 
 **Standaard**: Geen
 
-### Local Language Variant {#local-language-variant}
+### Lokale taalvariant {#local-language-variant}
 
 <!-- **Setting**: `langVariant` -->
 
-Some videos are also available in a regional variant of the meeting language, such as Canadian French for French. This setting chooses that variant, and only shows when the meeting language has one.
+Sommige video's zijn ook beschikbaar in een regionale variant van de vergadertaal, zoals Canadees-Frans voor Frans. Deze instelling kiest die variant en wordt alleen getoond wanneer de vergadertaal er een heeft.
 
-When a video is available in the variant, M³ uses that version if it's as long as the usual one: it's then the same film, with its own soundtrack. If the two aren't the same length, the variant's version may be an older or newer edition of the video, so M³ keeps the usual one and marks the video in the media list with an orange button. Click it to compare both versions side by side, with pictures taken from both at the same moments, and choose the one to use. M³ remembers that choice for the video.
+Wanneer een video beschikbaar is in de variant, gebruikt M³ die versie als ze even lang is als de gebruikelijke: dan is het dezelfde film, met een eigen soundtrack. Als de twee niet even lang zijn, kan de versie van de variant een oudere of nieuwere uitgave van de video zijn, dus houdt M³ de gebruikelijke en markeert de video in de medialijst met een oranje knop. Klik erop om beide versies naast elkaar te vergelijken, met beelden uit beide op dezelfde momenten, en kies welke je gebruikt. M³ onthoudt die keuze voor de video.
 
-When the local version is the same film (or chosen by hand), M³ looks for it first, then the meeting language, then the fallback language. Otherwise, M³ looks in the meeting language first, then the variant, then the fallback language.
+Wanneer de lokale versie dezelfde film is (of met de hand gekozen), zoekt M³ er eerst naar, dan naar de vergadertaal en dan naar de reservetaal. Anders zoekt M³ eerst in de vergadertaal, dan in de variant en dan in de reservetaal.
 
-**Options**: Automatic, one of the meeting language's variants, or None. Automatic picks the variant of the computer's region, from its time zone and regional settings. The computer's location isn't looked up or sent anywhere.
+**Opties**: Automatisch, een van de varianten van de vergadertaal, of Geen. Automatisch kiest de variant van de regio van de computer, op basis van de tijdzone en de regionale instellingen. De locatie van de computer wordt niet opgezocht of ergens naartoe gestuurd.
 
-**Default**: Automatic for new profiles, None for profiles created before this setting existed
+**Standaard**: Automatisch voor nieuwe profielen, Geen voor profielen die zijn gemaakt voordat deze instelling bestond
 
 ### Doordeweekse vergaderdag {#midweek-meeting-day}
 
