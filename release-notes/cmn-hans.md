@@ -8,9 +8,9 @@
 
 ### ✨ 新功能
 
-- ✨ **OBS Studio and Zoom**: A new setting, **Share images via OBS Studio and videos via Zoom**, lets both integrations work together when both are set up: images are shown in Zoom through OBS Studio's image or media scene, while videos and other media are shared directly in Zoom and OBS Studio stays on its camera scene. It's off by default, under OBS Studio in Settings.
+- ✨ **OBS Studio 和 Zoom**：新设置**通过 OBS Studio 共享图片，通过 Zoom 共享视频**让两个集成在都设置好时协同工作：图片通过 OBS Studio 的图片场景或媒体场景在 Zoom 中显示，而视频和其他媒体直接在 Zoom 中共享，OBS Studio 保持在摄像头场景。此设置默认关闭，位于“设置”的 OBS Studio 下。
 - ✨ **远程显示**：新设置 **始终以列表显示举手的参与者** 会让已举手的 Zoom 参与者始终显示在计时器旁的编号列表中，而不是显示黄色大手和姓名行，即使没有使用聚焦布局，也没有显示图片或视频。此设置默认关闭，位于“设置”的“远程显示”下。
-- ✨ **Local Language Variant**: Use the regional version of a video when the official website has one, such as Canadian French for a French congregation in Canada. M³ uses it when it's as long as the usual version, since it's then the same film with its own soundtrack. If the length differs, it's a different film: M³ keeps the usual version and marks the video in the media list. That button opens a side-by-side comparison of both versions, with pictures taken from both at the same moments, to choose the one to use. The new **Local language variant** setting, under the media language, picks the variant from the computer's time zone and regional settings, without looking up its location. It's on for new profiles. Existing profiles keep it off, and M³ suggests it when their region has a variant. The video browser also marks the videos available in the local variant.
+- ✨ **本地语言变体**：如果官方网站提供视频的区域版本，可以使用该版本，例如加拿大的法语会众可以使用加拿大法语版本。如果该版本与常规版本时长相同，M³ 会使用它，因为这时它是同一部影片，只是音轨不同。如果时长不同，就是不同的影片：M³ 会保留常规版本，并在媒体列表中标记该视频。点击该按钮会打开两个版本的并排比较，画面取自两个版本的同一时刻，供你选择要使用的版本。媒体语言下方的**本地语言变体**新设置会根据这台计算机的时区和区域设置选择变体，不会查询其位置。新配置默认开启此设置。现有配置保持关闭，当所在地区有变体时，M³ 会给出建议。视频浏览器也会标出有本地变体的视频。
 
 ## v26.12.3
 
