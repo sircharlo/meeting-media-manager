@@ -29,11 +29,12 @@ updates:
         patterns:
           - '@sentry/*-plugin'
     ignore:
-      # TypeScript 7.0 ships no JS API, which typescript-eslint and vue-tsc
-      # both load TypeScript through (typescript-eslint will never support
-      # 7.0). Revisit once 7.1 is out and both tools support it.
+      # TypeScript 7.x is ignored for now: 7.0 ships no JS API, which
+      # typescript-eslint and vue-tsc load TypeScript through, and Quasar/Vue
+      # tooling is not ready for 7.1 yet (closed Dependabot PR #11573).
+      # Revisit once both tools and Quasar/Vue support TypeScript 7.
       - dependency-name: 'typescript'
-        versions: ['7.0.x']
+        versions: ['7.x']
       # 11.12.0 uploads source maps with the new `sentry` CLI 0.49, which
       # injects a second debug ID snippet as a new first line into the copies
       # it uploads (and shifts their maps to match), while the app ships the
