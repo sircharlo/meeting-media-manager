@@ -28,7 +28,7 @@ O M³ é a ferramenta mais completa para gerenciar as mídias das reuniões, ofe
 
 - **Desempenho otimizado em várias plataformas**: Desfrute de uma experiência suave e responsiva no Windows, macOS e Linux, mesmo em sistemas antigos ou computadores com recursos limitados.
 
-- **Confiável e estável**: Feito para funcionar bem quando você mais precisa. Encontrou um problema? Reporte-o e ele será tratado rapidamente.
+- **Confiável e estável**: Feito para funcionar bem quando você mais precisa. Encontrou um problema? Relate-o e ele será tratado rapidamente.
 
 - **Ferramentas avançadas de apresentação**: Controles avançados de mídia, recursos de zoom e movimentação, temporização personalizada e integração perfeita com Zoom e OBS Studio.
 

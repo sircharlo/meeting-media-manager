@@ -215,11 +215,11 @@ Activa esta opción si tienes una conexión de datos limitada para reducir el us
 
 **Predeterminado**: `false`
 
-### Presentación de archivos multimedia {#media-display-button}
+### Ventana de archivos multimedia {#media-display-button}
 
 <!-- **Setting**: `enableMediaDisplayButton` -->
 
-Activa la función de presentación de archivos multimedia. Esto es necesario para presentar archivos multimedia en un segundo monitor.
+Activa la función de la ventana de archivos multimedia. Esto es necesario para presentar archivos multimedia en un segundo monitor.
 
 **Predeterminado**: `false`
 
@@ -548,7 +548,7 @@ El formato de cuenta regresiva **Reloj analógico con arco de tiempo** muestra e
 
 <!-- **Settings**: `timerEnableMeetingCountdown`, `timerMeetingCountdownMinutes`, `timerEnableMeetingAheadBehind` -->
 
-Muestra una cuenta regresiva antes de las reuniones programadas y, si quieres, indica si la reunión va adelantada o atrasada con respecto al programa. La cuenta regresiva de la reunión aparece solo en la pantalla del cronómetro, no en la pantalla principal de archivos multimedia.
+Muestra una cuenta regresiva antes de las reuniones programadas y, si quieres, indica si la reunión va adelantada o atrasada con respecto al programa. La cuenta regresiva de la reunión aparece solo en la pantalla del cronómetro, no en la ventana de archivos multimedia principal.
 
 ### Apariencia del cronómetro y tiempo excedido {#timer-appearance-and-overtime}
 
@@ -572,19 +572,19 @@ Cada cosa que muestra tiene su propio ajuste:
 - **Mostrar la cuenta regresiva para la reunión**: antes de la reunión, una cuenta regresiva hasta su hora de inicio, según el horario de las reuniones. **Empezar la cuenta regresiva estos minutos antes** indica cuándo aparece.
 - **Mostrar las manos levantadas en Zoom**: los participantes de Zoom que tienen la mano levantada, en el orden en que la levantaron. Solo se ofrece cuando el ayudante para manos levantadas del Administrador de reuniones de Zoom está activado (Windows).
 - **Mostrar siempre las manos levantadas en una lista**: muestra esas manos levantadas en la lista numerada junto al cronómetro, incluso sin la **Vista enfocada** ni una imagen o un video, en lugar de la mano amarilla grande y la línea de nombres. Está desactivada de forma predeterminada. Solo se ofrece cuando **Mostrar las manos levantadas en Zoom** está activada y la **Vista enfocada**, que siempre las muestra en una lista, está desactivada.
-- **Mostrar la ventana de multimedia** (beta): las imágenes y los videos que muestra la ventana de multimedia (consulta [Ventana de multimedia](#remote-view-media)).
+- **Mostrar la ventana de archivos multimedia** (beta): las imágenes y los videos que muestra la ventana de archivos multimedia (consulta [Ventana de archivos multimedia](#remote-view-media)).
 
 Cuando no hay nada más que mostrar, la pantalla muestra la hora. Con **Mantener la pantalla encendida** (activado de forma predeterminada), la página mantiene encendida la pantalla del dispositivo mientras está abierta, para que una tableta en el atril no se bloquee ni se atenúe a mitad de una parte. Se configura aquí, en M³, no en el dispositivo. Cuando el navegador no lo permite en la dirección HTTP simple de la página, reproduce un vídeo silencioso para mantener la pantalla encendida.
 
 **Predeterminado**: `false`; al activarse, se muestran el cronómetro, la cuenta regresiva (desde 10 minutos antes) y las manos levantadas.
 
-### Ventana de multimedia (beta) {#remote-view-media}
+### Ventana de archivos multimedia (beta) {#remote-view-media}
 
 <!-- **Settings**: `remoteViewShowMedia` -->
 
-Muestra la imagen o el video que muestra la ventana de multimedia, para que el discursante vea lo mismo que la congregación, con el tiempo restante de un video. En el caso de una canción, muestra su título y el tiempo restante. El cronómetro pasa a una tarjeta al lado, con las manos levantadas debajo, y en un teléfono en vertical todo se apila. Cuando no se muestra nada más, el archivo multimedia ocupa toda la pantalla.
+Muestra la imagen o el video que muestra la ventana de archivos multimedia, para que el discursante vea lo mismo que la congregación, con el tiempo restante de un video. En el caso de una canción, muestra su título y el tiempo restante. El cronómetro pasa a una tarjeta al lado, con las manos levantadas debajo, y en un teléfono en vertical todo se apila. Cuando no se muestra nada más, el archivo multimedia ocupa toda la pantalla.
 
-El dispositivo reproduce el archivo por sí mismo, sin sonido, así que esta computadora no hace trabajo adicional: una imagen sigue a M³ cuando se amplía o se mueve, y un video empieza en cuanto se reproduce de verdad en la ventana de multimedia y luego sigue la posición y la velocidad de M³. El dispositivo se ajusta al reloj de M³ midiendo el retraso de la red, así que un video no va atrasado por el tiempo que tarda en llegar; una diferencia pequeña se compensa reproduciendo un poco más rápido o más lento, y una de más de medio segundo, con un salto. M³ solo avisa al dispositivo cuando algo cambia (reproducir, pausar, detener, velocidad, un salto a otro punto) y comprueba la posición del video cada 5 segundos. Un sitio web que se muestre en la ventana de multimedia no aparece en el dispositivo. Cada archivo solo está disponible para los dispositivos vinculados, en una dirección creada para él que deja de funcionar en cuanto deja de mostrarse. Un dispositivo que no puede reproducir el formato de un video muestra en su lugar el título y el tiempo restante.
+El dispositivo reproduce el archivo por sí mismo, sin sonido, así que esta computadora no hace trabajo adicional: una imagen sigue a M³ cuando se amplía o se mueve, y un video empieza en cuanto se reproduce de verdad en la ventana de archivos multimedia y luego sigue la posición y la velocidad de M³. El dispositivo se ajusta al reloj de M³ midiendo el retraso de la red, así que un video no va atrasado por el tiempo que tarda en llegar; una diferencia pequeña se compensa reproduciendo un poco más rápido o más lento, y una de más de medio segundo, con un salto. M³ solo avisa al dispositivo cuando algo cambia (reproducir, pausar, detener, velocidad, un salto a otro punto) y comprueba la posición del video cada 5 segundos. Un sitio web que se muestre en la ventana de archivos multimedia no aparece en el dispositivo. Cada archivo solo está disponible para los dispositivos vinculados, en una dirección creada para él que deja de funcionar en cuanto deja de mostrarse. Un dispositivo que no puede reproducir el formato de un video muestra en su lugar el título y el tiempo restante.
 
 **Predeterminado**: `false`.
 
@@ -683,14 +683,14 @@ Zoom marca las manos levantadas en su propio idioma, así que M³ necesita prime
 
 M³ puede colocar la ventana de la reunión de Zoom, y también su propia ventana principal, donde quieras en tus pantallas. El asistente de configuración te pregunta dónde en dos pasos, que el botón **Elegir la disposición** de aquí vuelve a abrir en cualquier momento:
 
-1. En un mapa de tus pantallas tal como están colocadas, elige la pantalla para la reunión de Zoom. La pantalla que ocupa la ventana de multimedia nunca aparece como opción. Si la pantalla de Zoom no es la de M³, elige si Zoom la tiene para él solo o la comparte con M³ (entonces M³ también se mueve allí).
+1. En un mapa de tus pantallas tal como están colocadas, elige la pantalla para la reunión de Zoom. La pantalla que ocupa la ventana de archivos multimedia nunca aparece como opción. Si la pantalla de Zoom no es la de M³, elige si Zoom la tiene para él solo o la comparte con M³ (entonces M³ también se mueve allí).
 2. En un dibujo de esa pantalla con su forma real, arrastra el divisor para repartirla entre M³ y Zoom. Se ajusta a las proporciones habituales (la mitad, un tercio, un cuarto, etc.); mantén pulsada la tecla `Alt` para arrastrarlo libremente. El divisor nunca deja una ventana por debajo de su tamaño mínimo: Zoom necesita más espacio mientras su lista de participantes está abierta. En una pantalla vertical, las dos ventanas se colocan una encima de la otra.
 
 En cuanto se abre la reunión, M³ abre la lista de participantes de Zoom si se lo pediste y luego coloca las dos ventanas. A partir de entonces, mantiene Zoom en su sitio: cuando Zoom mueve o cambia el tamaño de su ventana por sí solo, después de compartir pantalla o al abrirse o cerrarse su lista de participantes, M³ lo vuelve a poner en su sitio. Si mueves Zoom o cambias su tamaño tú mismo, M³ lo deja donde lo pusiste hasta la próxima reunión. Cada vez que M³ mueve Zoom por su cuenta, una notificación te lo indica, con dos botones por si eso estorba: **Dejar Zoom como está** lo detiene hasta que M³ se reinicie, y **Desactivar** desactiva la disposición de ventanas hasta que vuelvas a activarla aquí. Cuando se conectan o se desconectan pantallas, M³ vuelve a organizar las ventanas; si la pantalla de Zoom ya no está, Zoom comparte la pantalla de M³ y M³ te lo indica.
 
-Mientras Zoom comparte la ventana de multimedia, oculta su propia ventana de la reunión, incluida la lista de participantes. Con **Mostrar la lista de participantes al compartir** activada, M³ abre entonces la lista de participantes de Zoom en una ventana aparte, en el lugar de Zoom, para que sigas viendo quién levanta la mano para comentar. Si la cierras, se queda cerrada hasta la próxima vez que se comparta; Zoom la cierra por sí solo cuando se deja de compartir, y su ventana de la reunión vuelve a su sitio.
+Mientras Zoom comparte la ventana de archivos multimedia, oculta su propia ventana de la reunión, incluida la lista de participantes. Con **Mostrar la lista de participantes al compartir** activada, M³ abre entonces la lista de participantes de Zoom en una ventana aparte, en el lugar de Zoom, para que sigas viendo quién levanta la mano para comentar. Si la cierras, se queda cerrada hasta la próxima vez que se comparta; Zoom la cierra por sí solo cuando se deja de compartir, y su ventana de la reunión vuelve a su sitio.
 
-Cuando la opción **Meeting window view** de Zoom está en **Dual window** (**Use dual monitors** en versiones anteriores de Zoom), Zoom abre una segunda ventana (que muestra la pantalla compartida o al orador). M³ la pone en pantalla completa en la pantalla de la ventana de multimedia, detrás de la ventana de multimedia: oculta la ventana de multimedia para verla, por ejemplo, para ver a los participantes.
+Cuando la opción **Meeting window view** de Zoom está en **Dual window** (**Use dual monitors** en versiones anteriores de Zoom), Zoom abre una segunda ventana (que muestra la pantalla compartida o al orador). M³ la pone en pantalla completa en la pantalla de la ventana de archivos multimedia, detrás de la ventana de archivos multimedia: oculta la ventana de archivos multimedia para verla, por ejemplo, para ver a los participantes.
 
 Cuando **Ajustarlas con Windows** está activado, M³ ajusta las dos ventanas una al lado de la otra con la función de ajuste del propio Windows, como si las hubieras arrastrado a los bordes de la pantalla, así que al arrastrar el borde que las separa se cambia el tamaño de las dos. Para ello, M³ pone cada ventana en primer plano un momento.
 

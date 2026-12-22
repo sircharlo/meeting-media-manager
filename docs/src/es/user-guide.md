@@ -70,7 +70,7 @@ Para presentar archivos multimedia durante una reunión:
 
 1. Selecciona la fecha y el archivo multimedia que quieres presentar
 2. Haz clic en el botón de reproducción o usa el atajo de teclado
-3. Los archivos multimedia empezarán a reproducirse en la pantalla de presentación
+3. Los archivos multimedia empezarán a reproducirse en la ventana de archivos multimedia
 4. Usa los controles para reproducir, pausar o navegar por los archivos multimedia
 
 ### Controles del reproductor multimedia {#media-player-controls}
@@ -155,13 +155,13 @@ Configura atajos de teclado personalizados para acceder rápidamente a las funci
 
 ## Herramientas de pantalla {#display-tools}
 
-### Ventana de presentación de archivos multimedia {#media-display-window}
+### Ventana de archivos multimedia {#media-display-window}
 
-La ventana de presentación de archivos multimedia es la que ve el auditorio. Puede colocarse en una pantalla externa o usarse en modo ventana, según tu equipo.
+La ventana de archivos multimedia es la que ve el auditorio. Puede colocarse en una pantalla externa o usarse en modo ventana, según tu equipo.
 
 Usa la ventana emergente de pantalla para:
 
-- Mostrar u ocultar la presentación de archivos multimedia
+- Mostrar u ocultar la ventana de archivos multimedia
 - Elegir la pantalla o el tipo de ventana
 - Seleccionar un fondo personalizado temporal en lugar del texto del año
 - Usar una cámara disponible como fondo. Esto se usa principalmente en congregaciones de lenguaje de señas.
@@ -192,7 +192,7 @@ El botón **Aviso de mano levantada** en la ventana emergente del cronómetro mu
 
 #### El cronómetro en una tableta {#user-guide-timer-remote}
 
-La [vista remota](/settings-guide#remote-view) opcional muestra en una tableta o teléfono en el atril el cronómetro, la cuenta regresiva para la reunión, las manos levantadas en Zoom y, en beta, las imágenes y los videos que muestra la ventana de multimedia, para que el discursante vea el tiempo restante de forma privada mientras todos los controles permanecen en M³. Vincula el dispositivo una sola vez escaneando el código QR que muestra M³ o escribiendo el código que aparece: el botón de la vista remota en la isla de acciones abre su ventana emergente, y M³ la abre por sí solo antes de las reuniones hasta que se conecte un dispositivo vinculado. Su vista enfocada muestra el tiempo en un anillo de progreso, con los nombres de los participantes de Zoom que han levantado la mano enumerados al lado; una opción permite mantener siempre esos nombres en la lista. La página también mantiene encendida la pantalla de la tableta mientras está abierta, para que no se bloquee a mitad de una parte.
+La [vista remota](/settings-guide#remote-view) opcional muestra en una tableta o teléfono en el atril el cronómetro, la cuenta regresiva para la reunión, las manos levantadas en Zoom y, en beta, las imágenes y los videos que muestra la ventana de archivos multimedia, para que el discursante vea el tiempo restante de forma privada mientras todos los controles permanecen en M³. Vincula el dispositivo una sola vez escaneando el código QR que muestra M³ o escribiendo el código que aparece: el botón de la vista remota en la isla de acciones abre su ventana emergente, y M³ la abre por sí solo antes de las reuniones hasta que se conecte un dispositivo vinculado. Su vista enfocada muestra el tiempo en un anillo de progreso, con los nombres de los participantes de Zoom que han levantado la mano enumerados al lado; una opción permite mantener siempre esos nombres en la lista. La página también mantiene encendida la pantalla de la tableta mientras está abierta, para que no se bloquee a mitad de una parte.
 
 #### Acceso rápido {#user-guide-timer-quick-access}
 
@@ -375,8 +375,8 @@ Comparte el sitio web oficial en pantallas externas:
 ### Controles del sitio web {#website-controls}
 
 - **Abrir sitio web** - Abre una ventana aparte del sitio web
-- **Iniciar duplicación** - Muestra la ventana del sitio web en la pantalla de archivos multimedia para el auditorio
-- **Detener duplicación** - Deja de mostrar el sitio web y vuelve al texto del año o al fondo de la pantalla de archivos multimedia
+- **Iniciar duplicación** - Muestra la ventana del sitio web en la ventana de archivos multimedia para el auditorio
+- **Detener duplicación** - Deja de mostrar el sitio web y vuelve al texto del año o al fondo de la ventana de archivos multimedia
 - **Navegación** - Controles de navegación estándar del navegador
 - **Actualizar** - Vuelve a cargar la página actual
 - **Cerrar** - Sale del modo de presentación del sitio web

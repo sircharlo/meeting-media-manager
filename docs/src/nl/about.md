@@ -41,7 +41,7 @@ M³ is een uitgebreide mediabeheeroplossing waarmee je eenvoudig en automatisch 
 - **Automatische mediadownloads**: Haalt automatisch alle benodigde media op en downloadt deze voor aankomende vergaderingen
 - **Ondersteuning voor meerdere talen**: Download media in een van de honderden beschikbare talen
 - **Slimme caching**: Intelligent cachesysteem dat media georganiseerd en up-to-date houdt
-- **Mediaorganisatie**: Organiseert media automatisch op datum en vergaderonderdeel
+- **Mediaorganisatie**: Organiseert media automatisch op datum en vergadersectie
 
 ### Presentatiefuncties voor media {#about-presentation-features}
 

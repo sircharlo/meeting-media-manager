@@ -106,7 +106,7 @@ onMounted(async () => {
 
 ## 最新リリース
 
-- **バージョン**: {{ downloads.version }} <span v-if="daysAgoText">({{ daysAgoText }})</span>
+- **バージョン**：{{ downloads.version }} <span v-if="daysAgoText">（{{ daysAgoText }}）</span>
 
 <div v-if="recommended" style="margin: 1rem 0; padding: 1rem; border: 1px solid var(--vp-c-brand-1); border-radius: 8px; background: var(--vp-c-brand-soft);"><strong>{{ msg.recommendedFor }} {{ recommended.label }}</strong>
   <div style="margin-top: .5rem;"><a :href="recommended.href" style="display:inline-block; padding:.5rem 1rem; border-radius:6px; background: var(--vp-c-brand-1); color: white; text-decoration:none;">{{ msg.download }}</a>
@@ -116,17 +116,17 @@ onMounted(async () => {
 
 ## Windows
 
-- **Windows 64-bit (.exe)**: <a :href="downloads.win64">ダウンロード</a>
-- **Windows 32-bit (.exe)**，32-bit Windows向けの最終バージョン（{{ downloads.legacyVersion }}）: <a :href="downloads.win32">ダウンロード</a>
-- **Windows Portable (.exe)**: <a :href="downloads.winPortable">ダウンロード</a>
+- **Windows 64-bit (.exe)**：<a :href="downloads.win64">ダウンロード</a>
+- **Windows 32-bit (.exe)**，32-bit Windows向けの最終バージョン（{{ downloads.legacyVersion }}）：<a :href="downloads.win32">ダウンロード</a>
+- **Windows Portable (.exe)**：<a :href="downloads.winPortable">ダウンロード</a>
 
 ## macOS
 
-- **macOS (Universal) (.dmg)**: <a :href="downloads.macUniversal">ダウンロード</a>
-- **macOS 12 (Monterey) (.dmg)**，macOS 12向けの最終バージョン（{{ downloads.legacyVersion }}）: <a :href="downloads.macLegacy">ダウンロード</a>
+- **macOS (Universal) (.dmg)**：<a :href="downloads.macUniversal">ダウンロード</a>
+- **macOS 12 (Monterey) (.dmg)**，macOS 12向けの最終バージョン（{{ downloads.legacyVersion }}）：<a :href="downloads.macLegacy">ダウンロード</a>
 
 ## Linux
 
-- **x86_64 (AppImage)**: <a :href="downloads.linux">ダウンロード</a>
+- **x86_64 (AppImage)**：<a :href="downloads.linux">ダウンロード</a>
 
-<ul v-if="downloads.linuxArm64" style="margin-top: -8px;"><li><strong>arm64 (AppImage)</strong>: <a :href="downloads.linuxArm64">ダウンロード</a></li></ul>
+<ul v-if="downloads.linuxArm64" style="margin-top: -8px;"><li><strong>arm64 (AppImage)</strong>：<a :href="downloads.linuxArm64">ダウンロード</a></li></ul>

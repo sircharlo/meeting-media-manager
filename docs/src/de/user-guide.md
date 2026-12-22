@@ -182,7 +182,7 @@ Ist die Anzahl der Programmpunkte noch nicht gewählt, wenn ein Programmpunkt de
 
 Ist [**Rat separat messen**](/settings-guide#timer-separate-counsel) eingeschaltet, wird die Minute für den Rat nach der Bibellesung und jedem Programmpunkt in "Uns im Dienst verbessern" unter diesem Programmpunkt aufgeführt und separat gemessen, damit der Vorsitzende sieht, wie viel davon noch übrig ist.
 
-**Benutzerdefinierte Programmpunkte** können an jedem Tag hinzugefügt werden, etwa für Berichte der leitenden Körperschaft, Sonderprogramme oder alles andere, was nicht im regulären Programm steht. An Tagen ohne Zusammenkunft beginnt der Timer mit einem benutzerdefinierten Programmpunkt pro benutzerdefinierter Mediensektion.
+**Benutzerdefinierte Programmpunkte** können an jedem Tag hinzugefügt werden, etwa für Berichte der leitenden Körperschaft, Sonderprogramme oder alles andere, was nicht im regulären Programm steht. An Tagen ohne Zusammenkunft beginnt der Timer mit einem benutzerdefinierten Programmpunkt pro benutzerdefiniertem Medienabschnitt.
 
 Anzahl der Programmpunkte, geänderte Dauern, benutzerdefinierte Programmpunkte und erfasste Zeiten werden für jeden Tag gespeichert, sodass sie einen Neustart von M³ überstehen und die Zeiten einer Zusammenkunft nie mit denen einer anderen vermischt werden. Die erfassten Zeiten eines Tages lassen sich mit **Alle Zeiten für diesen Tag zurücksetzen** auf einmal löschen, und ein Zeitbericht als PDF kann jederzeit exportiert werden.
 

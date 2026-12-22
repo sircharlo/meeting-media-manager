@@ -219,7 +219,7 @@ To možnost vklopite, če imate omejeno podatkovno povezavo, da zmanjšate porab
 
 <!-- **Setting**: `enableMediaDisplayButton` -->
 
-Omogoči funkcijo prikazovanja multimedijske vsebine. To je potrebno za prikazovanje multimedijske vsebine na drugem zaslonu.
+Omogoči funkcijo multimedijskega zaslona. To je potrebno za prikazovanje multimedijske vsebine na drugem zaslonu.
 
 **Privzeto**: `false`
 
@@ -286,7 +286,7 @@ whether the media window feature is enabled at all). -->
 
 <!-- **Setting**: `enableMediaWindowFadeTransitions` -->
 
-Omogoči postopne prehode (fade-in/fade-out) pri prikazu ali skrivanju okna za multimedijsko vsebino.
+Omogoči postopne prehode (fade-in/fade-out) pri prikazu ali skrivanju multimedijskega okna.
 
 **Privzeto**: `true`
 
@@ -302,7 +302,7 @@ Dovoli prilagajanje hitrosti predvajanja zvoka in videa iz kontekstnega menija m
 
 <!-- **Setting**: `hideMediaLogo` -->
 
-Skrij logotip v oknu z multimedijsko vsebino.
+Skrij logotip v multimedijskem oknu.
 
 **Privzeto**: `false`
 
@@ -645,11 +645,11 @@ Bližnjica na tipkovnici za sprožitev deljenja zaslona prek Zooma.
 
 **Privzeto**: Prazno
 
-#### Samodejno postavi v ospredje okno z multimedijsko vsebino {#zoom-auto-focus-media-window}
+#### Samodejno postavi v ospredje multimedijsko okno {#zoom-auto-focus-media-window}
 
 <!-- **Setting**: `zoomAutoFocusMediaWindow` -->
 
-Ko se začne deljenje zaslona v Zoomu, se okno z multimedijsko vsebino samodejno postavi v ospredje. To običajno ni potrebno, lahko pa pomaga na nekaterih sistemih, če se pogosto zgodi, da okno z multimedijsko vsebino po začetku deljenja zaslona ni v ospredju.
+Ko se začne deljenje zaslona v Zoomu, se multimedijsko okno samodejno postavi v ospredje. To običajno ni potrebno, lahko pa pomaga na nekaterih sistemih, če se pogosto zgodi, da multimedijsko okno po začetku deljenja zaslona ni v ospredju.
 
 **Privzeto**: `false`
 
@@ -835,7 +835,7 @@ Omogoči prilagodljive bližnjice na tipkovnici za nadzor multimedijske vsebine.
 
 Nastavite bližnjice za predvajanje multimedijske vsebine:
 
-- **Multimedijsko okno** - Odpri/zapri multimedijsko okno
+- **Multimedijsko okno**: Odpri/zapri multimedijsko okno
 - **Prejšnja multimedijska datoteka**: Pojdi na prejšnjo multimedijsko datoteko
 - **Naslednja multimedijska datoteka**: Pojdi na naslednjo multimedijsko datoteko
 - **Premor/Nadaljuj**: Začasno ustavi ali nadaljuj predvajanje

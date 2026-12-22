@@ -966,13 +966,13 @@ Domínio base utilizado para descarregar as publicações e a multimédia.
 
 <!-- **Setting**: `graphicsMode` -->
 
-Escolher a forma como o M³ utiliza a GPU neste computador. Esta é uma definição para todo o computador, e não por perfil, e a sua alteração requer um reinício. É seguro alterá-la: escolher o modo que funciona melhor neste computador.
+Escolha a forma como o M³ utiliza a GPU neste computador. Esta é uma definição para todo o computador, e não por perfil, e a sua alteração requer um reinício. É seguro alterá-la: escolha o modo que funciona melhor neste computador.
 
 **Opções**:
 
-- **Aceleração total**: tudo é desenhado e descodificado pela GPU. O melhor desempenho; utilizar esta opção, a menos que surjam problemas gráficos.
+- **Aceleração total**: tudo é desenhado e descodificado pela GPU. O melhor desempenho; utilize esta opção, a menos que surjam problemas gráficos.
 - **Interface de software, vídeo por hardware**: a interface é desenhada pela CPU, enquanto a descodificação e a apresentação de vídeo permanecem na GPU. Mantém o vídeo fluido, mas o deslocamento e a movimentação de janelas podem ficar mais lentos. É a solução recomendada para falhas gráficas, cintilação ou ecrãs pretos.
-- **Tudo em software**: nenhuma utilização da GPU. A opção mais lenta para vídeo; utilizá-la apenas se os outros modos continuarem a mostrar problemas.
+- **Tudo em software**: nenhuma utilização da GPU. A opção mais lenta para vídeo; utilize-a apenas se os outros modos continuarem a mostrar problemas.
 
 **Predefinição**: Aceleração total
 

@@ -14,9 +14,9 @@ M³ păstrează următoarele în dosarul său de date de pe computerul dumneavoa
 - media și publicațiile pe care le descarcă, precum și media pe care o adăugați;
 - parola pentru OBS Studio, dacă îl folosiți. M³ o criptează cu stocarea de parole a sistemului dumneavoastră de operare atunci când aceasta este disponibilă; când nu este, M³ o stochează ca text simplu și vă spune acest lucru;
 - setările integrării Zoom, dacă o folosiți;
-- un jurnal cu ce a făcut M³ în ultimele 5 sesiuni, pentru pachetele de depanare (vezi mai jos). M³ omite din acesta numele dosarelor și fișierelor dumneavoastră, adresele web pe care nu le folosește el însuși, precum și numele computerului și numele dumneavoastră de utilizator.
+- un jurnal cu ce a făcut M³ în ultimele 5 sesiuni, pentru pachetele de depanare (vedeți mai jos). M³ omite din acesta numele dosarelor și fișierelor dumneavoastră, adresele web pe care nu le folosește el însuși, precum și numele computerului și numele dumneavoastră de utilizator.
 
-Rapoartele de eroare includ unele dintre aceste setări (vezi mai jos), dar niciodată pe cele care ar putea să vă identifice pe dumneavoastră sau congregația.
+Rapoartele de eroare includ unele dintre aceste setări (vedeți mai jos), dar niciodată pe cele care ar putea să vă identifice pe dumneavoastră sau congregația.
 
 Dacă afișați imaginea de la o cameră în fereastra media (o opțiune pentru congregațiile cu limbajul semnelor), aceasta este doar afișată: M³ nu o înregistrează, nu o salvează și nu o trimite. Previzualizarea ferestrei media pe care M³ v-o arată este capturată pe computerul dumneavoastră și nici nu este salvată, nici trimisă.
 
@@ -29,7 +29,7 @@ M³ trimite date de diagnosticare către [Sentry](https://sentry.io), serviciul 
 **Rapoarte de eroare**, când ceva nu funcționează corect în M³. Un raport poate conține:
 
 - eroarea și locul din codul M³ unde a apărut;
-- Versiunea M³ și modul în care ați instalat-o, sistemul dumneavoastră de operare și versiunea acestuia, limba și fusul orar și informații de bază despre hardware, cum ar fi placa grafică;
+- versiunea M³ și modul în care ați instalat-o, sistemul dumneavoastră de operare și versiunea acestuia, limba și fusul orar și informații de bază despre hardware, cum ar fi placa grafică;
 - pașii care au dus la eroare, cum ar fi paginile deschise în M³ și fișierele pe care le descărca;
 - starea M³ la momentul respectiv: setările sale și ce făcea, cum ar fi media care se reda sau întrunirea pe care o pregătea;
 - când o parte din M³ se blochează, un raport de eroare al acelei părți, care poate include o parte din memoria ei în momentul blocării.

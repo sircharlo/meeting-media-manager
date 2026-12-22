@@ -1,6 +1,6 @@
 # 개인정보 처리방침 {#privacy-policy}
 
-Effective date: December 22, 2026
+시행일: 2026년 12월 22일
 
 Meeting Media Manager(M³)는 자원봉사자들이 만든 무료 오픈 소스 프로그램입니다. 이 방침은 M³가 어떤 데이터를 처리하며 그 데이터가 어디로 가는지 설명합니다. 이 방침은 이 웹사이트의 설치 프로그램과 포터블 버전은 물론 Microsoft Store와 Snap Store의 버전까지 M³의 모든 버전에 적용됩니다.
 
@@ -13,8 +13,8 @@ M³는 사용자의 컴퓨터에 있는 자체 데이터 폴더에 다음 정보
 - 각 회중 또는 그룹의 설정(예: 이름, 집회 일정, 언어, 연동 기능)
 - M³가 다운로드하는 미디어와 출판물, 그리고 사용자가 추가하는 미디어
 - OBS Studio 비밀번호(OBS Studio를 사용하는 경우). M³는 운영 체제의 비밀번호 저장소를 사용할 수 있으면 이를 사용해 비밀번호를 암호화하고, 사용할 수 없으면 비밀번호를 평문으로 저장하고 그 사실을 알려 줍니다.
-- your Zoom integration settings, if you use it;
-- a log of what M³ did during its last 5 sessions, for debug packages (see below). M³ leaves out of it the names of your folders and files, the web addresses it doesn't use itself, and your computer's and your user's names.
+- Zoom 연동 설정(Zoom 연동을 사용하는 경우)
+- 디버그 패키지에 사용되는, 최근 5개 세션 동안 M³가 수행한 작업의 로그(아래 참조). M³는 이 로그에서 폴더 및 파일 이름, M³가 직접 사용하지 않는 웹 주소, 컴퓨터 이름과 사용자 이름을 제외합니다.
 
 오류 보고서에는 이 설정 중 일부가 포함되지만(아래 참조), 사용자나 사용자의 회중을 식별할 수 있는 설정은 절대 포함되지 않습니다.
 
@@ -38,7 +38,7 @@ M³는 개발자들이 버그를 찾아 수정하는 데 사용하는 서비스�
 
 **성능 정보**는 모든 세션에서 전송되며, M³의 페이지가 열리는 데 걸리는 시간과 M³가 아래 서버로 보내는 요청에 걸리는 시간이 해당 서버 주소와 함께 포함됩니다.
 
-**Debug packages**, only when you send one, with **Send a debug package** in M³'s About window. A package can hold information about your system, its screens and its graphics, M³'s log of its last 5 sessions, its settings and what it was doing; you choose which of these to send, and M³ shows you exactly what each one holds before you send it. Besides what's listed below, M³ leaves out of a package what you named or wrote in M³: the names of custom sections, dividers and checklist items, the titles of the media you add, your notes, the names of paired devices, and the names of OBS Studio scenes, which become "scene 1", "scene 2" and so on. A package gets a short code, which you can give when you report a problem so that the developers can find it. Only M³'s maintainers can see it: it isn't posted anywhere public.
+**디버그 패키지**는 사용자가 M³의 애플리케이션 정보 창에서 **디버그 패키지 보내기**를 사용해 보낼 때만 전송됩니다. 패키지에는 시스템과 그 화면 및 그래픽에 관한 정보, 최근 5개 세션의 M³ 로그, M³의 설정, M³가 하고 있던 작업이 포함될 수 있습니다. 이 중 무엇을 보낼지는 사용자가 선택하며, M³는 보내기 전에 각 항목에 담긴 내용을 정확히 보여 줍니다. 아래에 나열된 정보 외에도, M³는 사용자가 M³에서 이름을 붙이거나 작성한 내용을 패키지에서 제외합니다. 즉 사용자 지정 섹션, 구분선, 체크리스트 항목의 이름, 추가한 미디어의 제목, 메모, 페어링된 기기의 이름, 그리고 OBS Studio 장면의 이름이 제외되며, 장면 이름은 "scene 1", "scene 2" 등으로 바뀝니다. 패키지에는 짧은 코드가 부여되며, 문제를 신고할 때 이 코드를 알려 주면 개발자가 패키지를 찾을 수 있습니다. M³ 개발진만 패키지를 볼 수 있으며, 어디에도 공개되지 않습니다.
 
 ### M³가 제외하는 정보 {#left-out}
 

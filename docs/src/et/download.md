@@ -6,7 +6,7 @@ title: Allalaadimised
 
 # Allalaadimised
 
-Kasutage allpool olevaid linke, et alla laadida oma operatsioonisüsteemi jaoks uusim versioon Meeting Media Manager. Need lingid viitavad alati uusimale stabiilsele versioonile.
+Kasuta allpool olevaid linke, et alla laadida oma operatsioonisüsteemi jaoks uusim versioon Meeting Media Manager. Need lingid viitavad alati uusimale stabiilsele versioonile.
 
 <script setup lang="ts">
 import { data as downloads } from '../../data/version.data.mts'

@@ -1,6 +1,6 @@
 # Politique de confidentialité {#privacy-policy}
 
-Effective date: December 22, 2026
+Date d'entrée en vigueur : 22 décembre 2026
 
 Meeting Media Manager (M³) est une application gratuite à code source ouvert, créée par des bénévoles. Cette politique explique quelles données M³ traite et où elles vont. Elle s'applique à toutes les versions de M³ : les programmes d'installation et la version portable proposés sur ce site, ainsi que les versions du Microsoft Store et du Snap Store.
 
@@ -13,8 +13,8 @@ M³ conserve les éléments suivants dans son dossier de données, sur votre ord
 - les paramètres de chaque assemblée ou groupe, comme son nom, son horaire des réunions, sa langue et ses intégrations ;
 - les médias et les publications qu'il télécharge, et les médias que vous ajoutez ;
 - le mot de passe d'OBS Studio, si vous utilisez ce logiciel. M³ chiffre ce mot de passe à l'aide du stockage de mots de passe de votre système d'exploitation lorsque ce stockage est disponible ; lorsqu'il ne l'est pas, M³ le stocke en clair et vous le signale ;
-- your Zoom integration settings, if you use it;
-- a log of what M³ did during its last 5 sessions, for debug packages (see below). M³ leaves out of it the names of your folders and files, the web addresses it doesn't use itself, and your computer's and your user's names.
+- les paramètres de votre intégration à Zoom, si vous l'utilisez ;
+- un journal de ce que M³ a fait au cours de ses 5 dernières sessions, pour les paquets de diagnostic (voir ci-dessous). M³ en exclut les noms de vos dossiers et fichiers, les adresses web qu'il n'utilise pas lui-même, ainsi que le nom de votre ordinateur et votre nom d'utilisateur.
 
 Les rapports d'erreurs contiennent certains de ces paramètres (voir ci-dessous), mais jamais ceux qui pourraient vous identifier, vous ou votre assemblée.
 
@@ -38,7 +38,7 @@ M³ envoie des données de diagnostic à [Sentry](https://sentry.io), le service
 
 **Informations de performances**, à chaque session : le temps que mettent les pages de M³ à s'ouvrir, et la durée de ses requêtes vers les serveurs ci-dessous, avec leurs adresses.
 
-**Debug packages**, only when you send one, with **Send a debug package** in M³'s About window. A package can hold information about your system, its screens and its graphics, M³'s log of its last 5 sessions, its settings and what it was doing; you choose which of these to send, and M³ shows you exactly what each one holds before you send it. Besides what's listed below, M³ leaves out of a package what you named or wrote in M³: the names of custom sections, dividers and checklist items, the titles of the media you add, your notes, the names of paired devices, and the names of OBS Studio scenes, which become "scene 1", "scene 2" and so on. A package gets a short code, which you can give when you report a problem so that the developers can find it. Only M³'s maintainers can see it: it isn't posted anywhere public.
+**Paquets de diagnostic**, uniquement lorsque vous en envoyez un, à l'aide du bouton **Envoyer un paquet de diagnostic** de la fenêtre « À propos » de M³. Un paquet peut contenir des informations sur votre système, vos écrans et votre carte graphique, le journal des 5 dernières sessions de M³, ses paramètres et ce qu'il faisait ; vous choisissez lesquels de ces éléments envoyer, et M³ vous montre exactement ce que contient chacun d'eux avant l'envoi. En plus de ce qui est énuméré ci-dessous, M³ exclut d'un paquet les noms et les textes que vous avez saisis dans M³ : les noms des sections personnalisées, des séparateurs et des éléments des listes de contrôle, les titres des médias que vous ajoutez, vos notes, les noms des appareils associés, et les noms des scènes d'OBS Studio, qui deviennent « scene 1 », « scene 2 » et ainsi de suite. Un paquet reçoit un code court, que vous pouvez indiquer lorsque vous signalez un problème afin que les développeurs puissent le retrouver. Seuls les responsables de M³ peuvent le voir : il n'est jamais rendu public.
 
 ### Ce que M³ exclut {#left-out}
 

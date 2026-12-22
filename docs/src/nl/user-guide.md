@@ -78,7 +78,7 @@ Om media te presenteren tijdens een vergadering:
 De mediaspeler biedt uitgebreide bedieningselementen:
 
 - **Afspelen/Pauzeren** - Start of pauzeer het afspelen van media
-- **Stop** - Stop het afspelen
+- **Stoppen** - Stop het afspelen
 
 <!-- - **Previous/Next** - Navigate between media items
 - **Volume** - Adjust playback volume -->
@@ -97,7 +97,7 @@ Stel aangepaste start- en eindtijden in voor video's en audiobestanden, zodat ma
 
 1. Klik op de tijdsduur linksboven op de miniatuur van het item, of kies **Voorbereiden** in het menu ervan
 2. Stel de start en het einde in: sleep de grepen van de groene balk, typ de tijden, of ga naar het juiste frame en klik op **Start hier** of **Einde hier**
-3. Sluit de weergave. Wijzigingen worden meteen toegepast: **Wijzigingen ongedaan maken** zet terug wat het item had toen de weergave openging, en **Reset** speelt weer het hele bestand af
+3. Sluit de weergave. Wijzigingen worden meteen toegepast: **Wijzigingen ongedaan maken** zet terug wat het item had toen de weergave openging, en **Resetten** speelt weer het hele bestand af
 
 De tijdsduur op de miniatuur toont dan de start- en eindtijd.
 
@@ -123,7 +123,7 @@ Voor video's en audiobestanden:
 - **Groene balk** - Het deel dat op het scherm wordt afgespeeld. Sleep de grepen om de start of het einde te verschuiven, en de media toont waar ze staan. Een greep met de focus verschuift één frame met **←** en **→** (één seconde met **Shift**)
 - **Start hier / Einde hier** - Maak van de huidige positie het punt waar de media op het scherm begint of stopt
 - **Velden Start / Einde** - Typ een exacte tijd, zoals `1:05.5` (of `65.5` seconden), en druk dan op **Enter**. Een start na het einde speelt tot het einde van het bestand, en een einde vóór de start speelt vanaf het begin. Een tijd die de media niet kan hebben, wordt teruggezet
-- **Duur** - Hoe lang de media op het scherm wordt afgespeeld. **Reset** speelt weer het hele bestand af
+- **Duur** - Hoe lang de media op het scherm wordt afgespeeld. **Resetten** speelt weer het hele bestand af
 - **Framesnelheid** - Totdat een video even in deze weergave is afgespeeld, gaat M³ uit van 24 frames per seconde. Speel hem kort af, dan verspringen de frameknoppen precies één eigen frame per keer
 
 Wijzigingen worden meteen toegepast, en de tijdsduur op de miniatuur past zich aan. **Wijzigingen ongedaan maken** zet de start, het einde, de zoom en de verschuiving terug die het item had toen de weergave openging. Als een bestand ontbreekt, kun je de start en het einde toch instellen, door ze te typen of met de groene balk.
@@ -196,7 +196,7 @@ De optionele [weergave op afstand](/settings-guide#remote-view) toont de timer, 
 
 #### Snelle toegang {#user-guide-timer-quick-access}
 
-Als je de muisaanwijzer op de timerknop op de actiebalk houdt, zie je het onderdeel dat getimed wordt, met de knoppen Starten, Pauzeren, Stop en Volgend onderdeel. Met een instelling kun je ook een timerpaneel aan de rechterkant van het hoofdvenster vastzetten, met de hele lijst van onderdelen en de timerbediening, altijd in beeld. Zie de [Instellingengids](/settings-guide#timer-quick-access).
+Als je de muisaanwijzer op de timerknop op de actiebalk houdt, zie je het onderdeel dat getimed wordt, met de knoppen Starten, Pauzeren, Stoppen en Volgend onderdeel. Met een instelling kun je ook een timerpaneel aan de rechterkant van het hoofdvenster vastzetten, met de hele lijst van onderdelen en de timerbediening, altijd in beeld. Zie de [Instellingengids](/settings-guide#timer-quick-access).
 
 ## Achtergrondmuziek {#user-guide-background-music}
 
@@ -248,7 +248,7 @@ M³ schakelt automatisch tussen OBS-scènes tijdens presentaties:
 Schakel deze optie in om het delen van afbeeldingen naar OBS uit te stellen tot het handmatig wordt geactiveerd:
 
 1. Schakel "Deel afbeeldingen niet automatisch" in bij de OBS-instellingen
-2. Afbeeldingen worden pas gedeeld als je bij de afbeelding die wordt getoond op de knop **Toon plaatje voor de Zoom-deelnemers** klikt. Dit is handig om afbeeldingen eerst aan het aanwezige publiek te tonen.
+2. Afbeeldingen worden pas gedeeld als je bij de afbeelding die wordt getoond op de knop **Plaatje tonen voor de Zoom-deelnemers** klikt. Dit is handig om afbeeldingen eerst aan het aanwezige publiek te tonen.
 
 #### Gedrag bij scènewisselingen {#user-guide-scene-switching}
 
@@ -375,8 +375,8 @@ Deel de officiële website op externe schermen:
 ### Bediening van de website {#website-controls}
 
 - **Open website** - Open een apart websitevenster
-- **Begin met presenteren** - Toon het websitevenster in het mediavenster voor het publiek
-- **Stop met presenteren** - Stop met het tonen van de website en ga terug naar de jaartekst of de achtergrond van het mediavenster
+- **Beginnen met presenteren** - Toon het websitevenster in het mediavenster voor het publiek
+- **Stoppen met presenteren** - Stop met het tonen van de website en ga terug naar de jaartekst of de achtergrond van het mediavenster
 - **Navigatie** - Standaard navigatieknoppen van een browser
 - **Vernieuwen** - Laad de huidige pagina opnieuw
 - **Sluiten** - Sluit de modus voor websitepresentatie af
@@ -435,7 +435,7 @@ Configureer aangepaste sneltoetsen voor een efficiënte werking:
 
 #### Prestatieproblemen {#user-guide-performance-issues}
 
-- Download alle koninkrijksliederen
+- Sla alle koninkrijksliederen op in de cache
 - Verlaag de maximale resolutie
 - Wis oude bestanden uit de cache
 - Controleer de beschikbare schijfruimte

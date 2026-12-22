@@ -64,7 +64,7 @@ O M³ baixa automaticamente as mídias das próximas reuniões ao:
 2. Determinar quais mídias são necessárias
 3. Baixar do site oficial das Testemunhas de Jeová no idioma selecionado
 4. Organizar as mídias por data e tipo de reunião
-5. Armazenar arquivos em cache para uso offline
+5. Armazenar arquivos em cache para uso off-line
 
 ### :calendar: Posso baixar mídias para datas específicas? {#specific-dates}
 
@@ -281,16 +281,16 @@ Para evitar isso, no Windows, o M³ instala uma atualização baixada na próxim
 
 ### :radioactive: Como faço para relatar um problema? {#how-do-i-report-an-issue}
 
-1. Click the M³ logo at the top left of M³ to open the About window.
-2. Click **Send a debug package**. A debug package tells M³'s developers what M³ was doing, without anything that could identify you or your congregation. You can see exactly what it holds before you send it, and only the developers can see it. When it's sent, M³ gives you a short code.
-3. Click **Report the problem on GitHub**. This opens the bug report form on GitHub with your M³ version, your operating system and the code already filled in. If you report the problem later, click **Report a problem** in the About window, or [file an issue](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) and paste the code in the **Debug package code** field.
-4. Describe what happened and how to make it happen again, and add screenshots or error messages if you have any.
+1. Clique no logotipo do M³, no canto superior esquerdo do aplicativo, para abrir a janela Sobre.
+2. Clique em **Enviar um pacote de depuração**. Um pacote de depuração mostra aos desenvolvedores do M³ o que o M³ estava fazendo, sem nada que possa identificar você ou sua congregação. Você pode ver exatamente o que ele contém antes de enviá-lo, e só os desenvolvedores podem vê-lo. Depois do envio, o M³ fornece um código curto.
+3. Clique em **Relatar o problema no GitHub**. Isso abre o formulário para relatar bugs no GitHub, com a versão do M³, o seu sistema operacional e o código já preenchidos. Se você relatar o problema mais tarde, clique em **Relatar um problema** na janela Sobre ou [abra uma issue](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) e cole o código no campo **Debug package code**.
+4. Descreva o que aconteceu e como reproduzir o problema, e adicione capturas de tela ou mensagens de erro, se tiver.
 
 ### :new: Como posso solicitar um novo recurso ou melhoria? {#how-can-i-request-a-new-feature-or-enhancement}
 
-If you know what you'd like M³ to do, [request a feature](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml) on GitHub. Describe the problem it would solve and how you'd like it to work.
+Se você sabe o que gostaria que o M³ fizesse, [solicite um recurso](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml) no GitHub. Descreva o problema que esse recurso resolveria e como você gostaria que ele funcionasse.
 
-If you have an idea you'd like to talk over first, [start an idea discussion](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas). A rough idea is fine: others can help shape it.
+Se você tem uma ideia que gostaria de discutir antes, [abra uma discussão sobre a sua ideia](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas). Não precisa ser uma ideia pronta: outras pessoas podem ajudar a dar forma a ela.
 
 ### :handshake: Como posso contribuir com código? {#how-can-i-contribute-some-code}
 

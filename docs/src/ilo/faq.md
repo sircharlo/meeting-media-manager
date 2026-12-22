@@ -281,16 +281,16 @@ Tapno maliklikan daytoy, iti Windows, i-install ti M³ ti nai-download nga updat
 
 ### :radioactive: Kasano nga i-report ti problema? {#how-do-i-report-an-issue}
 
-1. Click the M³ logo at the top left of M³ to open the About window.
-2. Click **Send a debug package**. A debug package tells M³'s developers what M³ was doing, without anything that could identify you or your congregation. You can see exactly what it holds before you send it, and only the developers can see it. When it's sent, M³ gives you a short code.
-3. Click **Report the problem on GitHub**. This opens the bug report form on GitHub with your M³ version, your operating system and the code already filled in. If you report the problem later, click **Report a problem** in the About window, or [file an issue](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) and paste the code in the **Debug package code** field.
-4. Describe what happened and how to make it happen again, and add screenshots or error messages if you have any.
+1. I-click-mo ti logo ti M³ iti ngato a kannigid ti M³ tapno malukatan ti window a "Maipapan iti daytoy nga app".
+2. I-click-mo ti **Itulod ti debug package**. Ibaga ti debug package kadagiti developer ti M³ no ania ti ar-aramiden ti M³, nga awan ti aniaman a mabalin a makailasin kenka wenno iti kongregasionmo. Makitam no ania a talaga ti linaonna sakbay nga itulodmo, ken dagiti developer laeng ti makakita iti dayta. Kalpasan a maitulod dayta, ikkannaka ti M³ iti ababa a code.
+3. I-click-mo ti **I-report ti problema iti GitHub**. Manglukat daytoy iti porma ti bug report iti GitHub, a nakasuraten ti bersion ti M³, ti operating system-mo, ken ti code. No madamdama nga i-report-mo ti problema, i-click-mo ti **I-report ti problema** iti window a "Maipapan iti daytoy nga app", wenno [agaramid iti issue](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) ket i-paste-mo ti code iti field a **Debug package code**.
+4. Iladawam no ania ti napasamak ken no kasano a mapasamak manen dayta, ken iramanmo dagiti screenshot wenno mensahe ti error no adda.
 
 ### :new: Kasano a kiddawek ti baro a feature wenno pannakapasayaat? {#how-can-i-request-a-new-feature-or-enhancement}
 
-If you know what you'd like M³ to do, [request a feature](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml) on GitHub. Describe the problem it would solve and how you'd like it to work.
+No ammom ti kayatmo nga aramiden ti M³, [agkiddawka iti feature](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml) iti GitHub. Iladawam ti problema a masolbar daytoy ken no kasano ti kayatmo a panagandarna.
 
-If you have an idea you'd like to talk over first, [start an idea discussion](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas). A rough idea is fine: others can help shape it.
+No adda kapanunotam a kayatmo nga umuna a pagsaritaan, [irugim ti discussion para iti kapanunotam](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas). Mayat latta uray no saan pay a naan-anay ti kapanunotam: makatulong dagiti dadduma a mangbukel iti dayta.
 
 ### :handshake: Kasano a makaipaayak iti code? {#how-can-i-contribute-some-code}
 

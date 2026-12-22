@@ -41,7 +41,7 @@ Az M³ egy átfogó médiakezelő megoldás, amely lehetővé teszi az összes �
 - **Automatikus médialetöltés**: Automatikusan letölti a következő összejövetelekhez szükséges összes médiát
 - **Többnyelvű támogatás**: Több száz nyelven letölthető médiafájlok
 - **Intelligens gyorsítótár**: Intelligens gyorsítótár-rendszer, amely a médiát rendezett és naprakész állapotban tartja
-- **Médiarendezés**: A médiát automatikusan dátum és összejöveteli programrész szerint rendezi
+- **Médiarendezés**: A médiát automatikusan dátum és összejöveteli szakasz szerint rendezi
 
 ### Médiaprezentációs funkciók {#about-presentation-features}
 

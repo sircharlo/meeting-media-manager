@@ -844,19 +844,19 @@ Konfigurieren Sie Kürzel für die Medienwiedergabe:
 
 ### Schaltfläche "Mehr Medien hinzufügen" {#add-more-media-button}
 
-#### Bereiche mit "Mehr Medien hinzufügen"-Schaltfläche {#add-media-button-sections}
+#### Abschnitte mit "Mehr Medien hinzufügen"-Schaltfläche {#add-media-button-sections}
 
 <!-- **Setting**: `addMediaButtonSections` -->
 
-Wählen Sie, welche Bereiche der Zusammenkunft eine eigene Schaltfläche zum Hinzufügen eigener Medien anzeigen, zusätzlich zur Schaltfläche "Medien hinzufügen" in der oberen Symbolleiste, die immer für alle Bereiche funktioniert.
+Wählen Sie, welche Abschnitte der Zusammenkunft eine eigene Schaltfläche zum Hinzufügen eigener Medien anzeigen, zusätzlich zur Schaltfläche "Medien hinzufügen" in der oberen Symbolleiste, die immer für alle Abschnitte funktioniert.
 
-**Standard**: Öffentlicher Vortrag, Unser Leben als Christ, Besuch des Kreisaufsehers und benutzerdefinierte Bereiche
+**Standard**: Öffentlicher Vortrag, Unser Leben als Christ, Besuch des Kreisaufsehers und benutzerdefinierte Abschnitte
 
 #### Kompaktmodus für die Schaltfläche „Medien hinzufügen“ {#compact-add-media-button}
 
 <!-- **Setting**: `compactAddMediaButton` -->
 
-Für die Schaltfläche "Mehr Medien hinzufügen"/"Lied hinzufügen" in den Bereichsüberschriften nur ein Symbol anzeigen. Wenn deaktiviert, zeigt die Schaltfläche bei genügend Platz neben dem Symbol auch Text an.
+Für die Schaltfläche "Mehr Medien hinzufügen"/"Lied hinzufügen" in den Abschnittsüberschriften nur ein Symbol anzeigen. Wenn deaktiviert, zeigt die Schaltfläche bei genügend Platz neben dem Symbol auch Text an.
 
 **Standard**: `true`
 
@@ -924,7 +924,7 @@ Zeigt je ein Bedienfeld vor und nach der Zusammenkunft mit nützlichen Steuerele
 
 **Standard**: `true`
 
-Die Kategorien und Aufgaben der Checklisten für beide Bedienfelder, vor und nach der Zusammenkunft, werden in demselben Einstellungsbereich verwaltet: Fügen Sie Kategorien und Aufgaben hinzu, benennen Sie sie um, ordnen Sie sie neu an oder löschen Sie sie, ganz wie es Ihre Versammlung benötigt.
+Die Kategorien und Aufgaben der Checklisten für beide Bedienfelder, vor und nach der Zusammenkunft, werden in demselben Einstellungsabschnitt verwaltet: Fügen Sie Kategorien und Aufgaben hinzu, benennen Sie sie um, ordnen Sie sie neu an oder löschen Sie sie, ganz wie es Ihre Versammlung benötigt.
 
 ## Erweitert {#advanced-settings}
 

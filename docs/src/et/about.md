@@ -20,21 +20,21 @@ M³ on parim vahend koosolekute meedia haldamiseks, pakkudes sujuvat, usaldusvä
 
 ### Olulisemad eelised {#key-benefits}
 
-- **Mugav meediafailide esitlus**: Lihtsalt avage M³ ja kõik toimib. Ei vaja keerulisi seadistusi ega täiendavaid samme.
+- **Mugav meediafailide esitlus**: Lihtsalt ava M³ ja kõik toimib. Ei vaja keerulisi seadistusi ega täiendavaid samme.
 
 - **Mitme koguduse toetus**: Haldae mitme koguduse või grupi seadeid hõlpsasti ühes rakenduses.
 
-- **Täiustatud funktsioonid**: Lisage hõlpsasti lisameediat, importige kohandatud sisu ja jagage automaatselt Zoomis osalejatega teavet selle kohta, mis toimub kuningriigisaalis.
+- **Täiustatud funktsioonid**: Lisa hõlpsasti lisameediat, impordi kohandatud sisu ja jaga automaatselt Zoomis osalejatega teavet selle kohta, mis toimub kuningriigisaalis.
 
-- **Optimeeritud platvormidevaheline jõudlus**: Nautige sujuvat ja maugavat kasutuskogemust Windowsis, macOSis ja Linuxis - isegi vanemates süsteemides või piiratud ressurssidega arvutites.
+- **Optimeeritud platvormidevaheline jõudlus**: Naudi sujuvat ja maugavat kasutuskogemust Windowsis, macOSis ja Linuxis - isegi vanemates süsteemides või piiratud ressurssidega arvutites.
 
-- **Usaldusväärne ja stabiilne**: Loodud töötama siis, kui seda kõige rohkem vajate. Koged probleemi? Teata sellest ja sellega tegeletakse kohe.
+- **Usaldusväärne ja stabiilne**: Loodud töötama siis, kui seda kõige rohkem vajad. Koged probleemi? Teata sellest ja sellega tegeletakse kohe.
 
 - **Täiustatud esitlusvahendid**: täiustatud meediajuhtimisfunktsioonid, suumimis-/panorameerimisvõimalused, kohandatav ajastus ning sujuv koostöö Zoomiga ja OBS Studioga.
 
 ## Mida saab M³-ga teha? {#what-can-m3-do}
 
-M³, terviklik meediahalduslahendus, võimaldab teil lihtsalt ja automaatselt alla laadida, sünkroonida, jagada ja esitleda kogu koosolekute meediat. M³-e teeb võimsaks tööriistaks:
+M³, terviklik meediahalduslahendus, võimaldab sul lihtsalt ja automaatselt alla laadida, sünkroonida, jagada ja esitleda kogu koosolekute meediat. M³-e teeb võimsaks tööriistaks:
 
 ### Põhimeedia haldus {#core-media-management}
 
@@ -48,7 +48,7 @@ M³, terviklik meediahalduslahendus, võimaldab teil lihtsalt ja automaatselt al
 **Hübriidsete** või **kohapealsete** koguduse koosolekute puhul hõlmab integreeritud meedia esitlusrežiim järgmist:
 
 - **Täiustatud meediajuhtimisfunktsioonid**: meedia pisipildid koos suumimis- ja nihutamisvõimalustega
-- **Kohandatud ajastus**: seadke meedia taasesituse algus- ja lõppkellaajad
+- **Kohandatud ajastus**: sea meedia taasesituse algus- ja lõppkellaajad
 - **Esitusfunktsioonid**: lihtsalt kasutatavad pausi-/esitus-/peatamisnupud koos kiirklahvidega
 - **Reaalajas eelvaade ja kiiruse reguleerimine**: vaata eelvaadet ekraanil kuvatavast pildist ning reguleeri soovi korral heli või video taasesituskiirust
 - **Mitme monitori tugi**: välise monitori automaatne tuvastamine ja haldamine
@@ -62,7 +62,7 @@ M³, terviklik meediahalduslahendus, võimaldab teil lihtsalt ja automaatselt al
 
 ### Koostöö Zoomiga {#about-zoom-integration}
 
-- **Automaatne ekraani jagamine**: alusta ja lõpeta Zoom ekraani jagamine automaatselt, kui mängid või peatad meediat
+- **Automaatne ekraani jagamine**: alusta ja lõpeta Zoomi ekraani jagamine automaatselt, kui mängid või peatad meediat
 
 ### Koostöö OBS Studioga {#about-obs-integration}
 
@@ -76,7 +76,7 @@ M³, terviklik meediahalduslahendus, võimaldab teil lihtsalt ja automaatselt al
 - **JWLPLAYLIST-failid**: JW Library esitusloendi failide tugi
 - **Kohandatud meedia**: impordi videod, pildid, helifailid ja PDF-failid
 - **Piibli materjalid**: Õppepiibli materjalid, viipekeelne piiblimaterjal ja „Uue Maailma Tõlke“ helisalvestised
-- **Avalikud kõned**: hoidke alati valmis avaliku kõnede meedia esitusloend, mida saab kasutada koos S-34 importijaga
+- **Avalikud kõned**: hoia alati valmis avaliku kõnede meedia esitusloend, mida saab kasutada koos S-34 importijaga
 
 ### Lisasätted {#about-advanced-features}
 
@@ -98,12 +98,12 @@ Jehoova tunnistajate koosolekute meediat saab alla laadida sadades keeltes, mis 
 
 M³ ise on vabatahtlike poolt tõlgitud paljudesse keeltesse. Saad valida keele, mida soovid M³ kasutajaliideses kuvada, sõltumata meedia allalaadimiseks kasutatavast keelest. See tähendab, et saad kasutada M³-i oma eelistatud keeles, samal ajal alla laadides meediat mis tahes muus toetatud keeles.
 
-Lisateavet teisese meedia keele ja subtiitrite kohta leiate [KKK-st](faq#language-support).
+Lisateavet teisese meedia keele ja subtiitrite kohta leiad [KKK-st](faq#language-support).
 
 ## Süsteemi nõuded {#system-requirements}
 
 Toetatud operatsioonisüsteemide ja nõuete kohta vaata vastuseid [KKK-s](faq#technical-questions).
 
-**Proovige M³ juba täna ja veendu ise, mida see suudab! Meedia esitlemine koguduse koosolekutel ei ole kunagi varem olnud nii lihtne.**
+**Proovi M³ juba täna ja veendu ise, mida see suudab! Meedia esitlemine koguduse koosolekutel ei ole kunagi varem olnud nii lihtne.**
 
 ![M³ preview](./../assets/m3-preview.png)

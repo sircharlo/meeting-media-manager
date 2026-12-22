@@ -1,6 +1,6 @@
 # プライバシーポリシー {#privacy-policy}
 
-Effective date: December 22, 2026
+施行日：2026年12月22日
 
 Meeting Media Manager（M³）は，ボランティアによって作られた無料のオープンソースアプリです。このポリシーは，M³がどのようなデータを扱い，そのデータがどこに行くのかを説明します。これはM³のすべてのバージョン（このウェブサイトのインストーラーとポータブル版，Microsoft StoreとSnap Storeのバージョン）に適用されます。
 
@@ -13,8 +13,8 @@ M³は，お使いのコンピューター上のデータフォルダーに次�
 - 各会衆またはグループの設定（名前，集会のスケジュール，言語，連携など）
 - ダウンロードしたメディアや出版物，および追加したメディア
 - OBS Studioを使用している場合のそのパスワード。利用可能な場合は，オペレーティングシステムのパスワード保存機能を使って暗号化します。利用できない場合，M³は平文で保存し，そのことを通知します。
-- your Zoom integration settings, if you use it;
-- a log of what M³ did during its last 5 sessions, for debug packages (see below). M³ leaves out of it the names of your folders and files, the web addresses it doesn't use itself, and your computer's and your user's names.
+- Zoom連携を使用している場合のその設定
+- デバッグパッケージ用の，直近5回のセッションでM³が行ったことのログ（以下を参照）。 M³はそこから，フォルダーとファイルの名前，M³自身が使用しないウェブアドレス，コンピューター名とユーザー名を除外します。
 
 エラーレポートにはこれらの設定の一部が含まれます（以下を参照）が，あなたや会衆を特定できるものは決して含まれません。
 
@@ -32,13 +32,13 @@ M³で何か問題が発生したときの**エラーレポート**。レポー�
 - M³のバージョンとインストール方法，オペレーティングシステムとそのバージョン，言語とタイムゾーン，グラフィックカードなどのハードウェアに関する基本情報
 - エラーに至るまでの手順（M³で開いたページやダウンロード中のファイルなど）
 - その時点でのM³の状態（設定や，再生中のメディア，準備中の集会など，行っていたこと）
-- M³の一部がクラッシュしたときのその部分のクラッシュレポート（クラッシュ時のメモリの一部を含むことがあります）。
+- M³の一部がクラッシュしたときのその部分のクラッシュレポート（クラッシュ時のメモリの一部を含むことがあります）
 
 M³が実行されるたびに送られる**セッション情報**：開始時刻，正常終了かクラッシュかを，M³のバージョンとお使いのオペレーティングシステムとともに。
 
 すべてのセッションで送られる**パフォーマンス情報**：M³のページを開くのにかかる時間と，以下のサーバーへのリクエストにかかる時間（そのアドレスを含む）。
 
-**Debug packages**, only when you send one, with **Send a debug package** in M³'s About window. A package can hold information about your system, its screens and its graphics, M³'s log of its last 5 sessions, its settings and what it was doing; you choose which of these to send, and M³ shows you exactly what each one holds before you send it. Besides what's listed below, M³ leaves out of a package what you named or wrote in M³: the names of custom sections, dividers and checklist items, the titles of the media you add, your notes, the names of paired devices, and the names of OBS Studio scenes, which become "scene 1", "scene 2" and so on. A package gets a short code, which you can give when you report a problem so that the developers can find it. Only M³'s maintainers can see it: it isn't posted anywhere public.
+M³の「このアプリについて」ウィンドウにある**デバッグパッケージを送信**で，あなたが送信したときにのみ送られる**デバッグパッケージ**。パッケージには，システムとその画面およびグラフィックに関する情報，直近5回のセッションのM³のログ，M³の設定，M³が行っていたことを含めることができます。どれを送信するかはあなたが選び，M³は送信する前にそれぞれの内容を正確に表示します。以下に挙げるもののほか，M³はあなたがM³で名前を付けたり書いたりしたものもパッケージから除外します：カスタムセクション，区切り線，チェックリストの項目の名前，追加したメディアのタイトル，メモ，ペアリング済みのデバイスの名前，OBS Studioのシーンの名前（「scene 1」「scene 2」などになります）。パッケージには短いコードが付けられ，問題を報告するときにそのコードを伝えると，開発者がパッケージを見つけられます。パッケージを見ることができるのはM³のメンテナーだけで，どこにも公開されません。
 
 ### M³が除外するもの {#left-out}
 
@@ -49,7 +49,7 @@ M³が実行されるたびに送られる**セッション情報**：開始時�
 - コンピューター上のフォルダーとファイルの名前（フォルダーのドライブまたは最上位フォルダー，およびファイルの種類のみが残ります）
 - メディア項目に追加したメモ
 - ウェブサイト設定のアドレス（デフォルトでない場合）
-- レポートのフォルダーパスに含まれるユーザー名。
+- レポートのフォルダーパスに含まれるユーザー名
 
 例外が一つあります。 Zoomで問題が起きた場合，問題を理解できるよう，レポートにはZoomが画面に表示していた内容（ウィンドウやボタンの名前など）も含まれることがあります。 M³は，そこから誰かを特定できる可能性のある情報を除外するよう最大限努めています：参加者，チャットメッセージ，共有用に表示されるウィンドウなど，Zoomが一覧表示する内容を除外し，ミーティングID，パスコード，電話番号などの長い数字を隠します。 Zoomは，誰かが手を挙げたという通知など，ほかの場所にも名前を表示することがあるため，レポートのその部分に名前が一切含まれないことをM³は保証できません。
 

@@ -281,16 +281,16 @@ Ili kuzuia hili, M³ kwenye Windows husakinisha sasisho lililopakuliwa mara ijay
 
 ### :radioactive: Niripoti tatizo vipi? {#how-do-i-report-an-issue}
 
-1. Click the M³ logo at the top left of M³ to open the About window.
-2. Click **Send a debug package**. A debug package tells M³'s developers what M³ was doing, without anything that could identify you or your congregation. You can see exactly what it holds before you send it, and only the developers can see it. When it's sent, M³ gives you a short code.
-3. Click **Report the problem on GitHub**. This opens the bug report form on GitHub with your M³ version, your operating system and the code already filled in. If you report the problem later, click **Report a problem** in the About window, or [file an issue](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) and paste the code in the **Debug package code** field.
-4. Describe what happened and how to make it happen again, and add screenshots or error messages if you have any.
+1. Bofya nembo ya M³ iliyo juu kushoto kwenye M³ ili kufungua dirisha la “Kuhusu programu hii”.
+2. Bofya **Tuma kifurushi cha utatuzi**. Kifurushi cha utatuzi huwaeleza wasanidi wa M³ kile ambacho M³ ilikuwa ikifanya, bila chochote kinachoweza kukutambulisha wewe au kutaniko lako. Unaweza kuona hasa kilichomo kabla hujakituma, na ni wasanidi tu wanaoweza kukiona. Kikishatumwa, M³ hukupa msimbo mfupi.
+3. Bofya **Ripoti tatizo kwenye GitHub**. Hii hufungua fomu ya kuripoti hitilafu kwenye GitHub, ambayo tayari ina toleo lako la M³, mfumo wako wa uendeshaji na msimbo. Ukiripoti tatizo baadaye, bofya **Ripoti tatizo** kwenye dirisha la “Kuhusu programu hii”, au [wasilisha hoja](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) na ubandike msimbo kwenye sehemu ya **Debug package code**.
+4. Eleza kilichotokea na jinsi ya kukifanya kitokee tena, na uongeze picha za skrini au ujumbe wa hitilafu ikiwa unazo.
 
 ### :new: Ninawezaje kuomba kipengele kipya au uboreshaji? {#how-can-i-request-a-new-feature-or-enhancement}
 
-If you know what you'd like M³ to do, [request a feature](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml) on GitHub. Describe the problem it would solve and how you'd like it to work.
+Ikiwa unajua kile ambacho ungependa M³ ifanye, [omba kipengele](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml) kwenye GitHub. Eleza tatizo ambalo kingetatua na jinsi ambavyo ungependa kifanye kazi.
 
-If you have an idea you'd like to talk over first, [start an idea discussion](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas). A rough idea is fine: others can help shape it.
+Ikiwa una wazo ambalo ungependa kulijadili kwanza, [fungua mjadala wa wazo](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas). Hata wazo ambalo bado si kamili linafaa: wengine wanaweza kusaidia kuliboresha.
 
 ### :handshake: Ninawezaje kuchangia msimbo? {#how-can-i-contribute-some-code}
 

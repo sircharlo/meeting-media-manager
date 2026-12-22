@@ -378,7 +378,7 @@ Taal voor ondertiteling (kan verschillen van de mediataal).
 
 ### Cachebeheer {#cache-management}
 
-#### Download alle koninkrijksliederen {#enable-extra-cache}
+#### Videobestanden van koninkrijksliederen cachen {#enable-extra-cache}
 
 <!-- **Setting**: `enableExtraCache` -->
 
@@ -519,7 +519,7 @@ Als de seconden worden getoond, maakt **Seconden kleiner tonen** ze kleiner en m
 
 Kies hoe je de timer vanuit het hoofdvenster bereikt:
 
-- **Snelle bediening bij aanwijzen van de timerknop**: als je de muisaanwijzer op de timerknop op de actiebalk houdt, zie je het onderdeel dat getimed wordt, met de knoppen Starten, Pauzeren, Stop en Volgend onderdeel, zonder het volledige pop-upvenster van de timer te openen. Standaard ingeschakeld.
+- **Snelle bediening bij aanwijzen van de timerknop**: als je de muisaanwijzer op de timerknop op de actiebalk houdt, zie je het onderdeel dat getimed wordt, met de knoppen Starten, Pauzeren, Stoppen en Volgend onderdeel, zonder het volledige pop-upvenster van de timer te openen. Standaard ingeschakeld.
 - **Een timerpaneel tonen in het hoofdvenster**: houdt de hele lijst met vergaderonderdelen en de timerbediening altijd in beeld, in een paneel dat rechts in het hoofdvenster is vastgezet. Het volledige pop-upvenster blijft via de actiebalk beschikbaar voor de instellingen van het venster en de weergave.
 
 ### Raad apart timen {#timer-separate-counsel}
@@ -534,7 +534,7 @@ De raad duurt altijd één minuut. Het schema van de vergadering, de geplande be
 
 ### Timer op afstand {#timer-remote}
 
-De timer op afstand is nu de [weergave op afstand](#remote-view), met een eigen onderdeel in Instellingen: naast de timer kan die het aftellen tot de vergadering en de opgestoken handen in Zoom tonen. Profielen waarin de timer op afstand aan stond, hebben de weergave op afstand aan, met de timer, op dezelfde poort. De tablet wordt één keer met een code gekoppeld (zie [Apparaten koppelen](#remote-view-pairing)).
+De timer op afstand is nu de [weergave op afstand](#remote-view), met een eigen sectie in Instellingen: naast de timer kan die het aftellen tot de vergadering en de opgestoken handen in Zoom tonen. Profielen waarin de timer op afstand aan stond, hebben de weergave op afstand aan, met de timer, op dezelfde poort. De tablet wordt één keer met een code gekoppeld (zie [Apparaten koppelen](#remote-view-pairing)).
 
 ### Weergaveformaten van de timer {#timer-display-formats}
 
@@ -906,7 +906,7 @@ Houd tijdens het slepen van de miniatuur van een ingezoomde afbeelding Shift ing
 
 <!-- **Setting**: `enableMediaListUndo` -->
 
-Nadat je media-items hebt verborgen, verwijderd of verplaatst, toont M³ een paar seconden een melding met de knop **Ongedaan maken**. Onder verplaatsen valt ook het slepen van items naar een nieuwe volgorde of naar een andere sectie, **Naar sectie verplaatsen**, **Naar boven verplaatsen**/**Naar beneden verplaatsen** en **Reset volgorde**.
+Nadat je media-items hebt verborgen, verwijderd of verplaatst, toont M³ een paar seconden een melding met de knop **Ongedaan maken**. Onder verplaatsen valt ook het slepen van items naar een nieuwe volgorde of naar een andere sectie, **Naar sectie verplaatsen**, **Naar boven verplaatsen**/**Naar beneden verplaatsen** en **Volgorde resetten**.
 
 Je kunt in de medialijst ook op Ctrl+Z (Cmd+Z op een Mac) drukken om je recente wijzigingen één voor één ongedaan te maken, tot de laatste 20. Wijzigingen kunnen ongedaan worden gemaakt totdat je naar een andere dag gaat of van profiel wisselt. In een tekstveld maakt Ctrl+Z zoals gewoonlijk je typwerk ongedaan. Als je Ctrl+Z aan een van de [sneltoetsen](#settings-guide-keyboard-shortcuts) van M³ hebt toegewezen, gaat die sneltoets voor: gebruik dan de knop **Ongedaan maken**.
 
@@ -924,7 +924,7 @@ Toon een paneel vóór de vergadering en een paneel na de vergadering, met handi
 
 **Standaard**: `true`
 
-De categorieën en taken van de checklists voor zowel het paneel vóór als het paneel na de vergadering beheer je in ditzelfde gedeelte van de instellingen: voeg categorieën en taken toe, wijzig hun naam, verander de volgorde of verwijder ze, al naargelang wat je gemeente nodig heeft.
+De categorieën en taken van de checklists voor zowel het paneel vóór als het paneel na de vergadering beheer je in dezelfde sectie van de instellingen: voeg categorieën en taken toe, wijzig hun naam, verander de volgorde of verwijder ze, al naargelang wat je gemeente nodig heeft.
 
 ## Geavanceerd {#advanced-settings}
 
@@ -1010,7 +1010,7 @@ Schakel het automatisch downloaden van media volledig uit. Gebruik dit alleen vo
 
 ### Prestatie-optimalisatie {#performance-optimization}
 
-1. Download alle koninkrijksliederen voor betere prestaties
+1. Sla alle koninkrijksliederen op in de cache voor betere prestaties
 2. Gebruik een maximale resolutie die past bij je behoeften
 3. Configureer het automatisch legen van de cache om schijfruimte te beheren
 4. Overweeg de instelling voor een beperkte dataverbinding als je weinig bandbreedte hebt

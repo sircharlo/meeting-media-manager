@@ -548,7 +548,7 @@ Az **Analóg óra időívvel** visszaszámlálási formátum a programrészből 
 
 <!-- **Settings**: `timerEnableMeetingCountdown`, `timerMeetingCountdownMinutes`, `timerEnableMeetingAheadBehind` -->
 
-Visszaszámlálás megjelenítése a tervezett összejövetelek előtt, és igény szerint annak jelzése, hogy az összejövetel előrébb jár-e vagy le van-e maradva az ütemtervhez képest. Az összejöveteli visszaszámlálás csak az időzítő kijelzőjén jelenik meg, a médiaablakban nem.
+Visszaszámlálás megjelenítése a tervezett összejövetelek előtt, és igény szerint annak jelzése, hogy az összejövetel előrébb jár-e vagy le van-e maradva az ütemtervhez képest. Az összejöveteli visszaszámlálás csak az időzítő kijelzőjén jelenik meg, a médiamegjelenítésen nem.
 
 ### Az időzítő megjelenése és az időtúllépés {#timer-appearance-and-overtime}
 
