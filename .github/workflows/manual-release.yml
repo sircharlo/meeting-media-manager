@@ -265,6 +265,35 @@ jobs:
       SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
+  # The run's own result. GitHub's macOS job is best-effort (build.yml),
+  # because the Groundbox fallback stands in when its runner fails, so this
+  # job is what turns the run red when the draft isn't complete. `ready` is
+  # the fallback's own verdict: the required builds (lint and test, Linux,
+  # Windows) succeeded, and macOS came from GitHub or from Groundbox.
+  release-status:
+    name: 'Release status'
+    runs-on: ubuntu-latest
+    needs: [draft-release, build, macos-fallback]
+    if: ${{ always() && needs.draft-release.result == 'success' }}
+    steps:
+      - name: Check that the draft has every build
+        shell: bash
+        env:
+          BUILD_RESULT: ${{ needs.build.result }}
+          MACOS_READY: ${{ needs.macos-fallback.outputs.ready }}
+          USED_FALLBACK: ${{ needs.macos-fallback.outputs.used_fallback }}
+        run: |
+          if [ "$MACOS_READY" = "true" ]; then
+            if [ "$USED_FALLBACK" = "true" ]; then
+              echo "The draft is complete, with macOS built by the Groundbox fallback."
+            else
+              echo "The draft is complete."
+            fi
+            exit 0
+          fi
+          echo "::error::The draft release is missing builds (build: ${BUILD_RESULT:-missing}; macOS ready: ${MACOS_READY:-missing}). See the build and macOS fallback jobs."
+          exit 1
+
   # publish-release:
   #   name: 'Publish release'
   #   runs-on: ubuntu-latest
