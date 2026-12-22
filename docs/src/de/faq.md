@@ -183,7 +183,7 @@ M³ verfügt über keine integrierte Aufnahmefunktion, kann aber auf zwei Arten 
 Wenn Sie Dateien für die Zusammenkünfte in einer Cloudspeicher-App wie Dropbox, OneDrive, iCloud Drive oder Google Drive aufbewahren, kann M³ sie automatisch der richtigen Zusammenkunft hinzufügen:
 
 1. Wählen Sie im Einrichtungsassistenten oder unter **Einstellungen** > **Integrationen** > **Geteilter Ordner** einen Ordner in Ihrer Cloudspeicher-App aus. Am besten eignet sich ein neuer Ordner, der nur dafür verwendet wird.
-2. M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`).
+2. M³ erstellt darin für jede bevorstehende Zusammenkunft einen Ordner, der nach dem Datum der Zusammenkunft im Format Jahr-Monat-Tag und dem Wochentag benannt ist (zum Beispiel `2026-03-25 Mittwoch`).
 3. Legen Sie bei Bedarf jederzeit Fotos, Videos, Audiodateien oder JW Library-Wiedergabelisten in den Ordner einer Zusammenkunft. Sie werden der Medienliste dieser Zusammenkunft hinzugefügt – auf jedem Computer, der denselben Ordner verwendet.
 4. Um Dateien für einen anderen Tag hinzuzufügen, erstellen Sie dafür einen Ordner, der auf die gleiche Weise benannt ist.
 
