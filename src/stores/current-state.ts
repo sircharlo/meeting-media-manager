@@ -25,7 +25,10 @@ import { isMwMeetingDay, isWeMeetingDay } from 'src/helpers/date';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { getRendererPlatform } from 'src/helpers/fs';
 import { getHiddenMediaNames } from 'src/helpers/hidden-media';
-import { dismissAllTemporaryNotifications } from 'src/helpers/notifications';
+import {
+  createTemporaryNotification,
+  dismissAllTemporaryNotifications,
+} from 'src/helpers/notifications';
 import { log } from 'src/shared/vanilla';
 import { correctDate } from 'src/utils/correct-time';
 import { datesAreSame, formatDate } from 'src/utils/date';
@@ -439,8 +442,6 @@ export const useCurrentStateStore = defineStore('current-state', {
         const result = await startZoomHelper();
         if (!result.ok) {
           log('Zoom helper did not start', 'zoom', 'error', result);
-          const { createTemporaryNotification } =
-            await import('src/helpers/notifications');
           const t = i18n.global.t as (key: string) => string;
           dismissHelperStartFailed = createTemporaryNotification({
             caption: t(getZoomHelperErrorMessageKey(result.error)),
