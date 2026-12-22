@@ -13,6 +13,9 @@ export const enabled: LanguageValue[] = baseEnabled.filter((l) => l !== 'en');
 // 100.0% translated as of 2026-12-22
 import en from './en.json' with { type: 'json' };
 
+// 99.2% translated as of 2026-12-22
+import it from './it.json' with { type: 'json' };
+
 // 97.9% translated as of 2026-12-22
 import cmnHans from './cmn-hans.json' with { type: 'json' };
 
@@ -51,9 +54,6 @@ import ptPt from './pt-pt.json' with { type: 'json' };
 
 // 97.4% translated as of 2026-12-22
 import ty from './ty.json' with { type: 'json' };
-
-// 97.3% translated as of 2026-12-22
-import it from './it.json' with { type: 'json' };
 
 // 97.3% translated as of 2026-12-22
 import nl from './nl.json' with { type: 'json' };
