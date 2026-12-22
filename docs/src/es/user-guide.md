@@ -188,7 +188,7 @@ El número de partes, las duraciones modificadas, las partes personalizadas y lo
 
 #### Aviso de mano levantada {#user-guide-timer-hand-alert}
 
-El botón **Aviso de mano levantada** en la ventana emergente del cronómetro muestra una mano grande en la pantalla del cronómetro para llamar la atención del presidente, por ejemplo, cuando alguien en Zoom levanta la mano. Con el [ayudante para manos levantadas de Zoom Meeting Manager](/settings-guide#zoom-meeting-manager-hand-alert), M³ la muestra automáticamente cada vez que alguien levanta la mano en Zoom, junto con su nombre, y te permite activar su micrófono, y luego volver a silenciarlo y bajarle la mano con un solo clic en cada caso.
+El botón **Aviso de mano levantada** en la ventana emergente del cronómetro muestra una mano grande en la pantalla del cronómetro para llamar la atención del presidente, por ejemplo, cuando alguien en Zoom levanta la mano. Con el [ayudante para manos levantadas del Administrador de reuniones de Zoom](/settings-guide#zoom-meeting-manager-hand-alert), M³ la muestra automáticamente cada vez que alguien levanta la mano en Zoom, junto con su nombre, y te permite activar su micrófono, y luego volver a silenciarlo y bajarle la mano con un solo clic en cada caso.
 
 #### El cronómetro en una tableta {#user-guide-timer-remote}
 
