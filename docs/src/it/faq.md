@@ -183,7 +183,7 @@ M³ non include un registratore integrato, ma può aiutare a controllare la regi
 Se conservi i file per le adunanze in un'app di archiviazione cloud come Dropbox, OneDrive, iCloud Drive o Google Drive, M³ può aggiungerli automaticamente all'adunanza giusta:
 
 1. Scegli una cartella nella tua app di archiviazione cloud, nella configurazione guidata oppure in **Impostazioni** > **Integrazioni** > **Cartella condivisa**. È preferibile una nuova cartella usata solo per questo scopo.
-2. M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`).
+2. M³ crea al suo interno una cartella per ogni adunanza in programma, con il nome della data dell'adunanza scritta come anno-mese-giorno, seguita dal giorno della settimana (ad esempio, `2026-03-25 Mercoledì`).
 3. Inserisci foto, video, file audio o playlist di JW Library nella cartella di un'adunanza ogni volta che serve. Vengono aggiunti all'elenco dei media di quell'adunanza, su ogni computer che usa la stessa cartella.
 4. Per aggiungere file per un altro giorno, crea una cartella anche per quel giorno, con un nome nello stesso formato.
 

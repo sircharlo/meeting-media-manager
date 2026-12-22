@@ -452,7 +452,7 @@ Ezek a beállítások az **Integrációk** kategóriában találhatók.
 
 Az M³ egy felhőtárhely-alkalmazás, például a Dropbox, a OneDrive, az iCloud Drive vagy a Google Drive által szinkronizált mappából is hozzá tud adni médiát az összejövetelekhez. Ez akkor hasznos, ha mások készítik elő a programrészeikhez tartozó médiát, és megosztják Önnel, vagy ha az M³-at több számítógépen is használják. Egy ezen a számítógépen vagy a hálózaton lévő mappa is megfelel.
 
-M³ creates a folder inside the shared folder for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`). Tegyen fényképeket, videókat, hangfájlokat vagy JW Library lejátszási listákat egy összejövetel mappájába, és ezek automatikusan bekerülnek az adott összejövetel médialistájába. Ha egy másik napra szeretne fájlokat hozzáadni, hozzon létre neki egy ugyanígy elnevezett mappát. A megosztott mappában lévő minden más tartalmat az M³ figyelmen kívül hagy.
+Az M³ a megosztott mappán belül minden közelgő összejövetelhez létrehoz egy mappát, amelynek neve az összejövetel dátuma év-hónap-nap formában, majd a hét napja (például `2026-03-25 szerda`). Tegyen fényképeket, videókat, hangfájlokat vagy JW Library lejátszási listákat egy összejövetel mappájába, és ezek automatikusan bekerülnek az adott összejövetel médialistájába. Ha egy másik napra szeretne fájlokat hozzáadni, hozzon létre neki egy ugyanígy elnevezett mappát. A megosztott mappában lévő minden más tartalmat az M³ figyelmen kívül hagy.
 
 :::tip Tipp
 

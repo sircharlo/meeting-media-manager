@@ -183,7 +183,7 @@ Awan ti naikabil a recorder iti M³, ngem makatulong dayta a mangkontrol iti pan
 No idulinmo dagiti file para kadagiti gimong iti cloud storage nga app a kas iti Dropbox, OneDrive, iCloud Drive wenno Google Drive, mabalin nga automatiko nga inayon ti M³ dagitoy iti husto a gimong:
 
 1. Pumilika iti folder iti cloud storage nga app-mo, iti setup wizard wenno iti **Dagiti Setting** > **Dagiti Integration** > **Nai-share a folder**. Nasaysayaat no baro a folder a para laeng iti daytoy.
-2. M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`).
+2. Agaramid ti M³ iti folder iti uneg dayta para iti tunggal sumaruno a gimong, a nanaganan iti petsa ti gimong a naisurat kas tawen-bulan-aldaw, sa ti aldaw ti lawas (kas pagarigan, `2026-03-25 Miercoles`).
 3. Ikabilmo dagiti ladawan, video, audio file wenno playlist ti JW Library iti folder ti maysa a gimong no kasapulam. Mainayon dagitoy iti listaan ti media dayta a gimong, iti tunggal kompiuter nga agus-usar iti isu met laeng a folder.
 4. Tapno agnayon iti file para iti sabali nga aldaw, agaramidka iti folder para iti dayta, a nanaganan iti isu met laeng a wagas.
 

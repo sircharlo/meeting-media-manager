@@ -452,7 +452,7 @@ Estos ajustes están en la categoría **Integraciones**.
 
 M³ puede añadir archivos multimedia a tus reuniones desde una carpeta sincronizada con una aplicación de almacenamiento en la nube, como Dropbox, OneDrive, iCloud Drive o Google Drive. Esto resulta útil cuando otros preparan archivos multimedia para sus partes y los comparten contigo, o cuando M³ se usa en más de una computadora. Una carpeta en esta computadora o en tu red también sirve.
 
-M³ creates a folder inside the shared folder for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`). Pon fotos, videos, archivos de audio o listas de reproducción de JW Library en la carpeta de una reunión y se añadirán automáticamente a la lista de multimedia de esa reunión. Para añadir archivos para otro día, crea una carpeta para ese día, nombrada de la misma manera. Todo lo demás en la carpeta compartida se ignorará.
+M³ crea una carpeta dentro de la carpeta compartida para cada próxima reunión, nombrada con la fecha de la reunión escrita como año-mes-día, seguida del día de la semana (por ejemplo, `2026-03-25 Miércoles`). Pon fotos, videos, archivos de audio o listas de reproducción de JW Library en la carpeta de una reunión y se añadirán automáticamente a la lista de multimedia de esa reunión. Para añadir archivos para otro día, crea una carpeta para ese día, nombrada de la misma manera. Todo lo demás en la carpeta compartida se ignorará.
 
 :::tip Consejo
 

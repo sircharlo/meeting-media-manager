@@ -349,7 +349,7 @@ E nehenehe te mau fa’anahora’a o te mau ’ite-mata tāta’itahi e tono-hia
 
 1. **’A fa’atupu** - ’A pāhono "’Ē" ’ia ani te tauturu fa’aineinera’a nō ni’a i te mau porotarama vaira’a nā ni’a i te itenati, ’aore rā ’a haere i **Te mau fa’anahora’a** > **Te mau tū’atira’a fa’anahora’a** > **Pu'e 'ite tufahia** ’e ’a fa’atupu i **A amui mai i te mau hōho'a pehe fāro'o no roto mai i te hoê pu'e 'ite tufahia**
 2. **’A mā’iti i te fā’ari parau** - ’A mā’iti i te hō’ē fā’ari parau i roto i tā ’oe porotarama vaira’a, e mea maita’i a’e te hō’ē ’āpī nō teie ana’e ohipa
-3. **Dated Folders** - M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`)
+3. **Te mau fā’ari parau ma te mahana** - E hāmani M³ i roto i te reira i te hō’ē fā’ari parau nō te putuputura’a tā’itahi e tae mai, ma te i’oa o te mahana o te putuputura’a i pāpa’ihia mai teie te huru: matahiti-’āva’e-mahana, e i muri iho te mahana o te hepetoma (ei hi’ora’a, `2026-03-25 Mahana toru`)
 4. **’A ’āmui i te mau dosie** - ’A tu’u i te mau hōho’a, te mau video, te mau dosie reo ’aore rā te mau tāpura ha’uti JW Library i roto i te fā’ari parau o te hō’ē putuputura’a, ’e e ’āmui otometihia te reira i roto i te tāpura media o taua putuputura’a ra. Nō te tahi atu mahana, ’a hāmani i te hō’ē fā’ari parau ma te i’oa i pāpa’ihia mai te reira ato’a te huru
 5. **Te mau fā’ari parau tahito** - ’Ia oti te hō’ē hepetoma, e fa’a’ore M³ i te mau fā’ari parau o taua hepetoma ra ’e tō rātou mau dosie, nō te feiā ato’a e fa’a’ohipa ra i te pu'e 'ite tufahia. ’A tāpū i **A faaore i te mau pu'e 'ite o te mau taro'oraa i ma'iri** nō te vaiiho i te reira
 

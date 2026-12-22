@@ -452,7 +452,7 @@ Estas configurações ficam na categoria **Integrações**.
 
 O M³ pode adicionar mídia às suas reuniões a partir de uma pasta sincronizada por um aplicativo de armazenamento em nuvem, como Dropbox, OneDrive, iCloud Drive ou Google Drive. Isso é útil quando outras pessoas preparam a mídia das suas partes e compartilham com você, ou quando o M³ é usado em mais de um computador. Uma pasta neste computador ou na sua rede também funciona.
 
-M³ creates a folder inside the shared folder for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`). Coloque fotos, vídeos, arquivos de áudio ou listas de reprodução do JW Library na pasta de uma reunião, e eles serão adicionados automaticamente à lista de mídias dessa reunião. Para adicionar arquivos para outro dia, crie uma pasta para ele, com o nome no mesmo formato. Qualquer outra coisa na pasta compartilhada é ignorada.
+O M³ cria dentro da pasta compartilhada uma pasta para cada reunião futura, com a data da reunião no formato ano-mês-dia, seguida do dia da semana (por exemplo, `2026-03-25 Quarta-feira`). Coloque fotos, vídeos, arquivos de áudio ou listas de reprodução do JW Library na pasta de uma reunião, e eles serão adicionados automaticamente à lista de mídias dessa reunião. Para adicionar arquivos para outro dia, crie uma pasta para ele, com o nome no mesmo formato. Qualquer outra coisa na pasta compartilhada é ignorada.
 
 :::tip Dica
 

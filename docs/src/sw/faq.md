@@ -183,7 +183,7 @@ M³ haina kirekodi kilichojengwa ndani, lakini inaweza kusaidia kudhibiti kureko
 Ikiwa unaweka faili za mikutano kwenye programu ya uhifadhi wa wingu kama Dropbox, OneDrive, iCloud Drive au Google Drive, M³ inaweza kuziongeza kwenye mkutano unaofaa kiotomatiki:
 
 1. Chagua folda kwenye programu yako ya uhifadhi wa wingu, kwenye mwongozo wa usanidi au kwenye **Mipangilio** > **Miunganisho** > **Folda inayoshirikiwa**. Folda mpya inayotumika kwa hili tu ndiyo bora zaidi.
-2. M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`).
+2. M³ huunda folda ndani yake kwa kila mkutano ujao, iliyopewa jina la tarehe ya mkutano iliyoandikwa kama mwaka-mwezi-siku, ikifuatwa na siku ya juma (kwa mfano, `2026-03-25 Jumatano`).
 3. Weka picha, video, faili za sauti au orodha za kucheza za JW Library kwenye folda ya mkutano wakati wowote unapohitaji. Zinaongezwa kwenye orodha ya media ya mkutano huo, kwenye kila kompyuta inayotumia folda hiyo hiyo.
 4. Ili kuongeza faili za siku nyingine, unda folda kwa ajili yake, iliyopewa jina kwa njia hiyo hiyo.
 

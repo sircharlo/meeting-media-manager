@@ -183,7 +183,7 @@ M³-l pole sisseehitatud salvestusseadet, kuid see aitab salvestamist juhtida ka
 Kui hoiad koosolekute faile pilvesalvestusrakenduses, nagu Dropbox, OneDrive, iCloud Drive või Google Drive, saab M³ need automaatselt õige koosoleku juurde lisada:
 
 1. Vali pilvesalvestusrakenduses kaust – seadistusviisardis või jaotises **Seaded** > **Koostöö** > **Jagatud kaust**. Kõige parem on kasutada uut kausta, mis on ainult selleks mõeldud.
-2. M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`).
+2. M³ loob selle sisse iga eesseisva koosoleku jaoks kausta, mille nimi on koosoleku kuupäev kujul aasta-kuu-päev, millele järgneb nädalapäev (näiteks `2026-03-25 Kolmapäev`).
 3. Pane fotod, videod, helifailid või JW Library esitusloendid koosoleku kausta alati, kui vaja. Need lisatakse selle koosoleku meedialoendisse igas arvutis, mis kasutab sama kausta.
 4. Mõne muu päeva jaoks failide lisamiseks loo selle jaoks samamoodi nimetatud kaust.
 

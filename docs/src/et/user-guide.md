@@ -348,7 +348,7 @@ Lisa meediat kaustast, mida hoiab sünkroonis pilvesalvestusrakendus, näiteks D
 
 1. **Lülita sisse** - Vasta „Jah“, kui seadistusviisard küsib pilvesalvestusrakenduste kohta, või ava **Seaded** > **Koostöö** > **Jagatud kaust** ja lülita sisse **Lisa meediat jagatud kaustast**
 2. **Vali kaust** - Vali kaust oma pilvesalvestusrakenduses, eelistatavalt uus kaust, mida kasutad ainult selleks
-3. **Dated Folders** - M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`)
+3. **Kuupäevaga kaustad** - M³ loob selle sisse iga eesseisva koosoleku jaoks kausta, mille nimi on koosoleku kuupäev kujul aasta-kuu-päev, millele järgneb nädalapäev (näiteks `2026-03-25 Kolmapäev`)
 4. **Lisa failid** - Pane fotod, videod, helifailid või JW Library esitusloendid koosoleku kausta ja need lisatakse automaatselt selle koosoleku meedialoendisse. Mõne muu päeva jaoks loo samamoodi nimetatud kaust
 5. **Möödunud kaustad** - Kui nädal on läbi, kustutab M³ selle nädala kaustad ja neis olevad failid kõigi jaoks, kes jagatud kausta kasutavad. Kui soovid need alles jätta, lülita välja **Kustuta möödunud koosolekute kaustad**
 

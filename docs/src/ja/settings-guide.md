@@ -452,7 +452,7 @@ whether the media window feature is enabled at all). -->
 
 M³は，Dropbox，OneDrive，iCloud Drive，Google Driveなどのクラウドストレージアプリで同期されているフォルダーから，集会にメディアを追加できます。これは，他の人が自分のパート用のメディアを準備してあなたと共有する場合や，複数のコンピューターでM³を使用する場合に便利です。このコンピューター上またはネットワーク上のフォルダーでも機能します。
 
-M³ creates a folder inside the shared folder for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`). 写真，動画，音声ファイル，またはJW Libraryのプレイリストを集会のフォルダーに入れると，その集会のメディアリストに自動的に追加されます。別の日のファイルを追加するには，同じ形式で名前を付けたフォルダーを作成します。共有フォルダー内のその他のものは無視されます。
+M³は，予定されている集会ごとに共有フォルダー内にフォルダーを作成し，その名前は集会の日付を年月日で表して，その後に曜日を付けたもの（例: `2026-03-25 水曜日`）になります。写真，動画，音声ファイル，またはJW Libraryのプレイリストを集会のフォルダーに入れると，その集会のメディアリストに自動的に追加されます。別の日のファイルを追加するには，同じ形式で名前を付けたフォルダーを作成します。共有フォルダー内のその他のものは無視されます。
 
 :::tip ヒント
 

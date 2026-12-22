@@ -452,7 +452,7 @@ Need seaded on kategoorias **Koostöö**.
 
 M³ saab lisada sinu koosolekutele meediat kaustast, mida hoiab sünkroonis pilvesalvestusrakendus, näiteks Dropbox, OneDrive, iCloud Drive või Google Drive. See on kasulik, kui teised valmistavad oma osade jaoks meediat ette ja jagavad seda sinuga või kui M³ on kasutusel rohkem kui ühes arvutis. Sobib ka kaust selles arvutis või sinu võrgus.
 
-M³ creates a folder inside the shared folder for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`). Pane fotod, videod, helifailid või JW Library esitusloendid koosoleku kausta ja need lisatakse automaatselt selle koosoleku meedialoendisse. Mõne muu päeva jaoks failide lisamiseks loo selle jaoks samamoodi nimetatud kaust. Kõike muud jagatud kaustas eiratakse.
+M³ loob jagatud kausta sisse iga eesseisva koosoleku jaoks kausta, mille nimi on koosoleku kuupäev kujul aasta-kuu-päev, millele järgneb nädalapäev (näiteks `2026-03-25 Kolmapäev`). Pane fotod, videod, helifailid või JW Library esitusloendid koosoleku kausta ja need lisatakse automaatselt selle koosoleku meedialoendisse. Mõne muu päeva jaoks failide lisamiseks loo selle jaoks samamoodi nimetatud kaust. Kõike muud jagatud kaustas eiratakse.
 
 :::tip Nõuanne
 

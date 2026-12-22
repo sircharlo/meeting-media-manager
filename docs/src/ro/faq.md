@@ -183,7 +183,7 @@ M³ nu include un înregistrator integrat, dar poate ajuta la controlarea înreg
 Dacă păstrezi fișiere pentru întruniri într-o aplicație de stocare în cloud precum Dropbox, OneDrive, iCloud Drive sau Google Drive, M³ le poate adăuga automat la întrunirea potrivită:
 
 1. Alege un dosar în aplicația ta de stocare în cloud, în asistentul de configurare sau în **Setări** > **Integrări** > **Dosar partajat**. Cel mai bine este să folosești un dosar nou, dedicat doar acestui scop.
-2. M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`).
+2. M³ creează în interiorul lui câte un dosar pentru fiecare întrunire viitoare, numit după data întrunirii în formatul an-lună-zi, urmată de ziua săptămânii (de exemplu, `2026-03-25 miercuri`).
 3. Pune fotografii, videoclipuri, fișiere audio sau liste de redare JW Library în dosarul unei întruniri oricând ai nevoie. Acestea sunt adăugate în lista elementelor media a acelei întruniri, pe fiecare computer care folosește același dosar.
 4. Pentru a adăuga fișiere pentru altă zi, creează un dosar pentru acea zi, numit la fel.
 

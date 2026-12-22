@@ -349,7 +349,7 @@ Dodajaj multimedijsko vsebino iz mape, ki je sinhronizirana z aplikacijo za shra
 
 1. **Vklopi možnost** – Odgovori »Da«, ko te čarovnik za nastavitev vpraša o aplikacijah za shranjevanje v oblaku, ali pa pojdi v **Nastavitve** > **Povezovanje** > **Mapa v skupni rabi** in vklopi možnost **Dodajanje multimedijske vsebine iz mape v skupni rabi**.
 2. **Izberi mapo** – Izberi mapo znotraj svoje aplikacije za shranjevanje v oblaku, najbolje novo, ki se uporablja samo za to.
-3. **Dated Folders** - M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`)
+3. **Datumske mape** – M³ v njej ustvari mapo za vsak prihajajoči shod, poimenovano z datumom shoda, zapisanim kot leto-mesec-dan, ki mu sledi dan v tednu (na primer `2026-03-25 sreda`)
 4. **Dodaj datoteke** – Daj fotografije, videoposnetke, avdiodatoteke ali sezname predvajanja iz JW Library v mapo posameznega shoda in samodejno bodo dodani na seznam multimedijske vsebine za ta shod. Za kak drug dan ustvari mapo, poimenovano na enak način.
 5. **Pretekle mape** – Ko je teden mimo, M³ izbriše mape tega tedna in datoteke v njih za vse, ki uporabljajo mapo v skupni rabi.
    Če želiš datoteke ohraniti, izklopi možnost **Izbriši mape preteklih shodov**.

@@ -349,7 +349,7 @@ Voeg media toe uit een map die gesynchroniseerd wordt door een cloudopslag-app, 
 
 1. **Inschakelen** - Antwoord "Ja" als de installatiewizard naar cloudopslag-apps vraagt, of ga naar **Instellingen** > **Integraties** > **Gedeelde map** en schakel **Media toevoegen uit een gedeelde map** in
 2. **Kies de map** - Kies een map in je cloudopslag-app, het liefst een nieuwe die je alleen hiervoor gebruikt
-3. **Dated Folders** - M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`)
+3. **Gedateerde mappen** - M³ maakt daarin een map aan voor elke komende vergadering, met de datum van de vergadering als naam in de vorm jaar-maand-dag, gevolgd door de dag van de week (bijvoorbeeld `2026-03-25 Woensdag`)
 4. **Bestanden toevoegen** - Zet foto's, video's, audiobestanden of JW Library-afspeellijsten in de map van een vergadering, en ze worden automatisch toegevoegd aan de medialijst van die vergadering. Maak voor een andere dag een map aan met een naam in dezelfde vorm
 5. **Eerdere mappen** - Als een week voorbij is, verwijdert M³ de mappen van die week en de bestanden erin, voor iedereen die de gedeelde map gebruikt. Schakel **Mappen van eerdere vergaderingen verwijderen** uit om ze te bewaren
 
