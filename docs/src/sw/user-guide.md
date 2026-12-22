@@ -41,7 +41,7 @@ Kiolesura kikuu cha M³ kina sehemu kadhaa muhimu:
 Bofya tarehe iliyo juu ya dirisha ili kufungua kalenda. Inaonyesha kila wiki ambayo M³ huandaa media kwayo, kuanzia wiki ya sasa:
 
 - **Wiki** - Kila mstari ni wiki moja kuanzia Jumatatu hadi Jumapili, ukiwa na jina “Wiki hii”, “Wiki ijayo”, “Baada ya wiki 2” na kadhalika, pamoja na tarehe zake
-- **Siku za Mikutano** - Siku za mikutano hupewa rangi kulingana na hali yake: kijani media zake zikiwa tayari, machungwa zikiwa haziko tayari bado, na nyekundu ikiwa hazikuweza kupatikana. Siku zenye media uliyoiongeza mwenyewe ni za rangi ya zambarau. Ufafanuzi chini ya kalenda unaeleza rangi
+- **Siku za Mikutano** - Siku za mikutano hupewa rangi kulingana na hali yake: kijani media yake ikiwa tayari, machungwa ikiwa haiko tayari bado, na nyekundu ikiwa haikuweza kupatikana. Siku zenye media uliyoiongeza mwenyewe ni za rangi ya zambarau. Ufafanuzi chini ya kalenda unaeleza rangi
 - **Wiki Maalum** - Wakati wa ziara ya mwangalizi wa mzunguko na wiki ya Ukumbusho, siku za mikutano za wiki hiyo huchukua rangi ya wiki hiyo na wiki hiyo hutajwa chini ya tarehe zake. Lebo iliyo karibu na tarehe iliyo juu ya dirisha hueleza kilichotofautiana katika siku iliyochaguliwa
 - **Kibodi** - Tumia vitufe vya mishale kusogea kati ya siku, na Enter kuchagua siku
 
@@ -49,18 +49,18 @@ Bofya tarehe iliyo juu ya dirisha ili kufungua kalenda. Inaonyesha kila wiki amb
 
 M³ hupanga media kiotomatiki kwa aina ya mkutano na sehemu:
 
-- **Sehemu za Mkutano** - Media zimewekwa vikundi kwa sehemu za mkutano (Hotuba ya Watu Wote, Hazina za Neno la Mungu, n.k.)
-- **Sehemu Maalum** - Unaweza kuunda sehemu maalum kwa media za ziada ikiwa hakuna mkutano uliopangwa siku hiyo mahususi
-- **Kupanga kwa Mkono** - Vuta vipengele vya media kwenye mpangilio unaohitaji, au rudisha mpangilio unapohitaji
+- **Sehemu za Mkutano** - Media imewekwa vikundi kwa sehemu za mkutano (Hotuba ya Watu Wote, Hazina za Neno la Mungu, n.k.)
+- **Sehemu Maalum** - Unaweza kuunda sehemu maalum kwa media ya ziada ikiwa hakuna mkutano uliopangwa siku hiyo mahususi
+- **Kupanga kwa Mkono** - Buruta vipengele vya media kwenye mpangilio unaohitaji, au rudisha mpangilio unapohitaji
 - **Tendua** - Washa **Tendua mabadiliko kwenye orodha ya media** kwenye mipangilio ili kutendua kuficha, kufuta au kusogeza media, kwa kitufe cha **Tendua** ambacho M³ huonyesha kwa sekunde chache au kwa Ctrl+Z (Cmd+Z kwenye Mac)
 - **Kucheza Mara kwa Mara** - Rudia kipengele kimoja cha media au rudia kila kipengele katika sehemu hadi kucheza kusimamishwe kwa mkono
 - **Maelezo kwa Mhudumu** - Ukiwa umewasha **Maelezo kwenye vipengele vya media** kwenye Mipangilio, ongeza maelezo mafupi kwenye kipengele cha media kutoka kwenye menyu yake, kama vile neno ambalo mzungumzaji atasema wakati wa kuionyesha. Maelezo huonekana chini ya jina la kipengele, kwenye M³ tu: hadhira haiwaoni kamwe
 
-### Media Zilizofichwa na Zinazokosekana {#hidden-and-missing-media}
+### Media Iliyofichwa na Inayokosekana {#hidden-and-missing-media}
 
-Media inaweza kufichwa kutoka kwenye orodha ya mkutano bila kufuta faili zilizopakuliwa kiotomatiki. Ikiwa media imefichwa kwa bahati mbaya, tumia **Onyesha media zilizofichwa** kwa siku iliyochaguliwa, au tendua mara moja ikiwa **Tendua mabadiliko kwenye orodha ya media** imewashwa.
+Media inaweza kufichwa kutoka kwenye orodha ya mkutano bila kufuta faili zilizopakuliwa kiotomatiki. Ikiwa media imefichwa kwa bahati mbaya, tumia **Onyesha media iliyofichwa** kwa siku iliyochaguliwa, au tendua mara moja ikiwa **Tendua mabadiliko kwenye orodha ya media** imewashwa.
 
-Ikiwa M³ itaripoti media inayokosekana, kwanza angalia kama kipengele hicho kinatarajiwa kupatikana karibu na tarehe ya mkutano. Unaweza pia kuongeza kipengele kinachokosekana kwa mkono kupitia menyu ya **Ongeza media** au kwa kukivuta kwenye orodha ya media.
+Ikiwa M³ itaripoti media inayokosekana, kwanza angalia kama kipengele hicho kinatarajiwa kupatikana karibu na tarehe ya mkutano. Unaweza pia kuongeza kipengele kinachokosekana kwa mkono kupitia menyu ya **Ongeza media** au kwa kukiburuta kwenye orodha ya media.
 
 ## Uwasilishaji wa Media {#media-presentation}
 
@@ -85,7 +85,7 @@ Kicheza cha media kinatoa vidhibiti vya kina:
 
 <!-- - **Fullscreen** - Toggle fullscreen mode -->
 
-- **Kuza/Sogeza** - Shikilia Ctrl au Shift na utumie gurudumu la kipanya, au finya kwenye touchpad, ili kukuza, kisha vuta ili kusogeza (kwa picha; ona [Kukuza na Kusogeza](#zoom-pan) kwa kusogeza kwa mstari mnyoofu)
+- **Kuza/Sogeza** - Shikilia Ctrl au Shift na utumie gurudumu la kipanya, au finya kwenye touchpad, ili kukuza, kisha buruta ili kusogeza (kwa picha; ona [Kukuza na Kusogeza](#zoom-pan) kwa kusogeza kwa mstari mnyoofu)
 - **Onyesho la Moja kwa Moja** - Ikiwashwa, onyesha hakiki ya dirisha la media la hadhira katika programu kuu
 - **Kasi ya Kucheza** - Ikiwashwa kwenye mipangilio, rekebisha kasi ya sauti na video kupitia menyu ya muktadha ya kipengele cha media
 
@@ -96,7 +96,7 @@ Kicheza cha media kinatoa vidhibiti vya kina:
 Weka muda maalum wa kuanza na wa kuisha kwa video na faili za sauti, ili sehemu yake tu ichezwe kwenye skrini. Hii hufanyika katika onyesho la Tayarisha (ona [Tayarisha Media Kabla ya Kuionyesha](#prepare-media)):
 
 1. Bofya muda ulio juu kushoto kwenye kijipicha cha kipengele, au chagua **Tayarisha** kwenye menyu yake
-2. Weka mwanzo na mwisho: vuta vipini vya upau wa kijani, andika nyakati, au nenda kwenye fremu sahihi na ubofye **Mwanzo hapa** au **Mwisho hapa**
+2. Weka mwanzo na mwisho: buruta vipini vya upau wa kijani, andika nyakati, au nenda kwenye fremu sahihi na ubofye **Mwanzo hapa** au **Mwisho hapa**
 3. Funga onyesho. Mabadiliko hutumika unapoyafanya: **Tendua mabadiliko** hurudisha kile kipengele kilichokuwa nacho onyesho lilipofunguka, na **Weka upya** hucheza faili zima tena
 
 Kisha muda kwenye kijipicha huonyesha nyakati za kuanza na kuisha.
@@ -106,9 +106,9 @@ Kisha muda kwenye kijipicha huonyesha nyakati za kuanza na kuisha.
 Kwa picha:
 
 - **Kuza/Punguza** - Shikilia Ctrl au Shift na utumie gurudumu la kipanya, finya kwenye touchpad, au tumia vidhibiti vya kukuza kwenye kijipicha
-- **Sogeza** - Ukisha kukuza, bofya na uvute kijipicha ili kusogeza picha (vuta sehemu nyingine ya mstari ili kupanga upya kipengele)
+- **Sogeza** - Ukisha kukuza, bofya na uburute kijipicha ili kusogeza picha (buruta sehemu nyingine ya mstari ili kupanga upya kipengele)
 - **Sogeza kwa Mstari Mnyoofu** - Ili kusogeza picha iliyokuzwa hasa kando au juu na chini, washa mpangilio mmoja au yote mawili kati ya haya, chini ya Kiolesura na Njia za Mkato:
-  - [**Shikilia Shift ili kusogeza picha zilizokuzwa kwa mstari mnyoofu**](/settings-guide#enable-image-pan-axis-lock): shikilia Shift unapovuta kijipicha, na picha husogea tu kwa mwelekeo unaoivuta zaidi
+  - [**Shikilia Shift ili kusogeza picha zilizokuzwa kwa mstari mnyoofu**](/settings-guide#enable-image-pan-axis-lock): shikilia Shift unapoburuta kijipicha, na picha husogea tu kwa mwelekeo unaoiburuta zaidi
   - [**Onyesha mishale kwenye picha zilizokuzwa**](/settings-guide#show-image-pan-buttons): mishale huonekana juu kulia kwa kijipicha unapoelekeza kipanya juu yake. Bofya mmoja ili kusogeza kidogo kuelekea upande huo, au ushikilie ili kuendelea kusogea
 - **Weka upya ukubwa** - Bofya ili kurudi kwenye ukubwa wa awali
 
@@ -118,9 +118,9 @@ Video, faili la sauti au picha inaweza kutayarishwa kwenye dirisha kuu kabla ya 
 
 Kwa video na faili za sauti:
 
-- **Upau wa muda** - Uvute ili kupata wakati fulani ndani ya media
+- **Upau wa muda** - Uburute ili kupata wakati fulani ndani ya media
 - **Fremu Iliyopita/Ijayo** - Rudi nyuma au kwenda mbele fremu moja kwa wakati mmoja kwa vitufe vya mishale, au kwa vitufe vya **←** na **→** (shikilia **Shift** ili kusogeza sekunde moja). Faili za sauti husogea kidogo kidogo badala yake
-- **Upau wa kijani** - Sehemu inayochezwa kwenye skrini. Vuta vipini vyake ili kusogeza mwanzo au mwisho, na media huonyesha vilipo. Kipini kilicho na kipimo husogeza fremu moja kwa **←** na **→** (sekunde moja kwa **Shift**)
+- **Upau wa kijani** - Sehemu inayochezwa kwenye skrini. Buruta vipini vyake ili kusogeza mwanzo au mwisho, na media huonyesha vilipo. Kipini kilicho na kipimo husogeza fremu moja kwa **←** na **→** (sekunde moja kwa **Shift**)
 - **Mwanzo hapa / Mwisho hapa** - Fanya nafasi ya sasa iwe mahali media inapoanza au kusimama kwenye skrini
 - **Sehemu za Mwanzo / Mwisho** - Andika muda kamili, kama vile `1:05.5` (au sekunde `65.5`), kisha bonyeza **Enter**. Mwanzo ulio baada ya mwisho hucheza hadi mwisho wa faili, na mwisho ulio kabla ya mwanzo hucheza kuanzia mwanzo. Muda ambao media haiwezi kuwa nao hurudishwa
 - **Urefu** - Muda ambao media hucheza kwenye skrini. **Weka upya** hucheza faili zima tena
@@ -128,7 +128,7 @@ Kwa video na faili za sauti:
 
 Mabadiliko hutumika unapoyafanya, na muda kwenye kijipicha hufuata. **Tendua mabadiliko** hurudisha mwanzo, mwisho, kukuza na kusogeza yaliyokuwa ya kipengele onyesho lilipofunguka. Ikiwa faili haipo, mwanzo na mwisho wake bado vinaweza kuwekwa, kwa kuviandika au kwa upau wa kijani.
 
-Kwa picha, kuza kwa gurudumu la kipanya, kwa kufinya kwenye touchpad au kwa vitufe vya kukuza, na uvute picha ili kuisogeza. Kijipicha cha picha hufuata, na kadhalika skrini ya media picha hiyo ikiwa imeonyeshwa. Mipangilio ya kusogeza picha zilizokuzwa kwa mstari mnyoofu ikiwa imewashwa (ona [Kukuza na Kusogeza](#zoom-pan)), mishale huonekana juu kulia kwa picha iliyokuzwa hapa pia, na kushikilia Shift unapovuta huiweka ikisogea kando au juu na chini.
+Kwa picha, kuza kwa gurudumu la kipanya, kwa kufinya kwenye touchpad au kwa vitufe vya kukuza, na uburute picha ili kuisogeza. Kijipicha cha picha hufuata, na kadhalika skrini ya media picha hiyo ikiwa imeonyeshwa. Mipangilio ya kusogeza picha zilizokuzwa kwa mstari mnyoofu ikiwa imewashwa (ona [Kukuza na Kusogeza](#zoom-pan)), mishale huonekana juu kulia kwa picha iliyokuzwa hapa pia, na kushikilia Shift unapoburuta huiweka ikisogea kando au juu na chini.
 
 **Onyesha kwenye skrini** hufunga onyesho na huonyesha kipengele, kama tu kitufe chake cha kucheza kinavyofanya. Haipatikani wakati video au faili la sauti linacheza: lisimamishe kwanza. Kipengele kilicho kwenye skrini kwa sasa hakiwezi kutayarishwa, kwa kuwa mabadiliko yake yangeonekana mara moja.
 
@@ -316,13 +316,13 @@ Ongeza faili zako za media kwenye M³:
 2. **Buruta na udondoshe** - Buruta faili moja kwa moja ndani ya M³
 3. **Folda Inayoshirikiwa** - Ongeza media kiotomatiki kutoka folda inayosawazishwa na Dropbox, OneDrive, iCloud Drive au Google Drive
 4. **Faili za JWPUB na Orodha za Kucheza** - Ingiza machapisho na orodha za kucheza
-5. **Media za Hotuba ya Watu Wote (S-34 / S-34mp)** - Ingiza media za hotuba ya watu wote kwa kutumia faili za JWPUB za S‑34 au S‑34mp
+5. **Media ya Hotuba ya Watu Wote (S-34 / S-34mp)** - Ingiza media ya hotuba ya watu wote kwa kutumia faili za JWPUB za S‑34 au S‑34mp
 6. **Video kutoka tovuti rasmi** - Tafuta video na ziongeze kwenye tarehe iliyochaguliwa
 7. **Media ya Biblia ya Uchunguzi na Biblia ya lugha ya ishara** - Ongeza picha, video, ramani, marejeleo ya kihistoria, au video za Biblia za lugha ya ishara kwa ajili ya mistari iliyochaguliwa
 
-### Kusimamia Media Zilizoingizwa {#managing-imported-media}
+### Kusimamia Media Iliyoingizwa {#managing-imported-media}
 
-- **Panga kwa Tarehe** - Weka media zilizoingizwa kwa tarehe mahususi
+- **Panga kwa Tarehe** - Weka media iliyoingizwa kwa tarehe mahususi
 - **Sehemu Maalum** - Unda sehemu maalum kwa ajili ya kupanga
 - **Hariri Sifa** - Rekebisha vichwa vya habari, maelezo, na muda
 - **Ondoa Media** - Futa vipengele vya media usivyotaka
@@ -398,7 +398,7 @@ Simamia makutaniko au vikundi vingi:
 
 1. **Unda Wasifu** - Weka wasifu tofauti kwa makutaniko tofauti
 2. **Badilisha Wasifu** - Tumia kichaguzi cha kutaniko kubadilisha kati ya wasifu
-3. **Mipangilio Tofauti** - Kila wasifu una mipangilio na media zake
+3. **Mipangilio Tofauti** - Kila wasifu una mipangilio na media yake
 4. **Rasilimali Zinazoshirikiwa** - Faili za media hushirikiwa kati ya wasifu inapowezekana
 
 ### Njia za Mkato za Kibodi {#keyboard-shortcuts-guide}
