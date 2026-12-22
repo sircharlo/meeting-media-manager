@@ -1,6 +1,6 @@
 # Pagannurotan iti Kinapribado {#privacy-policy}
 
-Effective date: December 22, 2026
+Petsa ti panagepekto: Disiembre 22, 2026
 
 Ti Meeting Media Manager (M³) ket libre ken open-source nga app nga inaramid dagiti boluntario. Ilawlawag daytoy a pagannurotan no ania a data ti imanehoen ti M³ ken no sadino ti papananna. Agaplikar daytoy iti amin a bersion ti M³: dagiti installer ken ti portable a bersion manipud iti daytoy a website, ken dagiti bersion iti Microsoft Store ken Snap Store.
 
@@ -13,8 +13,8 @@ Idulin ti M³ dagiti sumaganad iti folder ti data-na iti kompiutermo:
 - dagiti setting ti tunggal kongregasion wenno grupo, kas iti naganna, eskediul ti gimong, lengguahe, ken dagiti integration;
 - dagiti media ken publikasion nga i-download-na, ken dagiti media nga inayonmo;
 - ti password para iti OBS Studio, no us-usarem dayta. I-encrypt ti M³ dayta a password babaen ti pagidulinan ti password ti operating system-mo, no adda; no awan, idulin ti M³ ti password kas plain text ken ipakaammona dayta kenka;
-- your Zoom integration settings, if you use it;
-- a log of what M³ did during its last 5 sessions, for debug packages (see below). M³ leaves out of it the names of your folders and files, the web addresses it doesn't use itself, and your computer's and your user's names.
+- dagiti setting ti integration-mo iti Zoom, no us-usarem dayta;
+- ti log ti inaramid ti M³ kadagiti maudi a 5 a session-na, para kadagiti debug package (kitaem iti baba). Saan nga iraman ti M³ iti dayta dagiti nagan dagiti folder ken file-mo, dagiti address ti website a saan nga us-usaren ti M³ a mismo, ken ti nagan ti kompiutermo ken ti user name-mo.
 
 Mairaman ti dadduma kadagitoy a setting kadagiti report ti error (kitaem iti baba), ngem pulos a saan a mairaman dagiti setting a mabalin a makailasin kenka wenno iti kongregasionmo.
 
@@ -38,7 +38,7 @@ Itulod ti M³ ti diagnostic a data iti [Sentry](https://sentry.io), ti serbisio 
 
 **Impormasion maipapan iti performance**, iti tunggal session: no kasano kabayag a malukatan dagiti panid ti M³, ken no kasano kabayag dagiti kiddawna kadagiti server iti baba, agraman dagiti address-da.
 
-**Debug packages**, only when you send one, with **Send a debug package** in M³'s About window. A package can hold information about your system, its screens and its graphics, M³'s log of its last 5 sessions, its settings and what it was doing; you choose which of these to send, and M³ shows you exactly what each one holds before you send it. Besides what's listed below, M³ leaves out of a package what you named or wrote in M³: the names of custom sections, dividers and checklist items, the titles of the media you add, your notes, the names of paired devices, and the names of OBS Studio scenes, which become "scene 1", "scene 2" and so on. A package gets a short code, which you can give when you report a problem so that the developers can find it. Only M³'s maintainers can see it: it isn't posted anywhere public.
+**Dagiti debug package**, no laeng agitulodka iti maysa, babaen ti **Itulod ti debug package** iti window a "Maipapan iti daytoy nga app" ti M³. Mabalin a mairaman iti maysa a package ti impormasion maipapan iti sistema-mo, dagiti iskrin ken graphics-na, ti log ti M³ kadagiti maudi a 5 a session-na, dagiti setting-na, ken ti ar-aramidenna; sika ti mangpili no ania kadagitoy ti itulod, ket ipakita ti M³ kenka no ania a talaga ti linaon ti tunggal maysa sakbay nga itulodmo. Malaksid kadagiti nailista iti baba, saan nga iraman ti M³ iti package dagiti pinanagananmo wenno insuratmo iti M³: dagiti nagan dagiti custom a seksion, divider, ken aramiden kadagiti checklist, dagiti titulo ti media nga inayonmo, dagiti notam, dagiti nagan dagiti naka-pair a device, ken dagiti nagan dagiti scene iti OBS Studio, nga agbalin a "scene 1", "scene 2", ken dadduma pay. Maaddaan ti package iti ababa a code, a mabalinmo nga ited no i-report-mo ti problema, tapno masarakan dayta dagiti developer. Dagiti mangmantener laeng iti M³ ti makakita iti dayta: saan a maipablaak iti publiko.
 
 ### Dagiti saan nga iraman ti M³ {#left-out}
 
