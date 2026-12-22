@@ -11,7 +11,7 @@ Kwa orodha kamili ya mabadiliko kati ya matoleo, angalia faili letu la CHANGELOG
 - ✨ **OBS Studio na Zoom**: mpangilio mpya, **Shiriki picha kupitia OBS Studio na video kupitia Zoom**, huwezesha muunganisho wote miwili kufanya kazi pamoja wakati yote mawili yamesanidiwa: picha huonyeshwa katika Zoom kupitia scene ya picha au scene ya media ya OBS Studio, wakati video na media nyingine hushirikiwa moja kwa moja katika Zoom na OBS Studio hubaki kwenye scene yake ya kamera. Imezimwa kwa chaguo-msingi, chini ya OBS Studio katika Mipangilio.
 - ✨ **Mwonekano wa Mbali**: Mpangilio mpya, **Onyesha mikono iliyoinuliwa kama orodha kila wakati**, huwaweka washiriki wa Zoom ambao mkono wao umeinuliwa kwenye orodha yenye nambari kando ya kipima muda kila wakati, badala ya mkono mkubwa wa njano na mstari wa majina, hata bila Mpangilio wa umakini na bila picha au video. Imezimwa kwa chaguo-msingi, chini ya Mwonekano wa Mbali kwenye Mipangilio.
 - ✨ **Lahaja ya kikanda ya lugha**: tumia toleo la kikanda la video wakati tovuti rasmi ina moja, kama vile Kifaransa cha Kanada kwa kutaniko la Kifaransa nchini Kanada. M³ hutumia toleo hilo wakati lina urefu sawa na toleo la kawaida, kwa kuwa wakati huo ni filamu hiyo hiyo yenye sauti yake mwenyewe. Ikiwa urefu unatofautiana, ni filamu tofauti: M³ huweka toleo la kawaida na huonyesha video hiyo kwenye orodha ya media. Kitufe hicho hufungua ulinganisho wa kando kwa kando wa matoleo yote mawili, na picha zilizochukuliwa kutoka yote mawili kwa wakati mmoja, ili kuchagua toleo la kutumia. Mpangilio mpya **Lahaja ya kikanda ya lugha**, chini ya lugha ya media, huchagua lahaja kutoka eneo la saa na mipangilio ya kikanda ya kompyuta, bila kutafuta mahali ilipo. Imewashwa kwa wasifu mpya. Wasifu uliopo huibakiza imezimwa, na M³ huipendekeza ikiwa eneo lao lina lahaja. Dirisha la kuongeza video pia huonyesha video zinazopatikana katika lahaja ya kikanda.
-- ✨ **Debug Packages**: When something goes wrong, send M³'s developers a debug package from the About window: information about your system, M³'s log of its last 5 sessions, its settings and what it was doing. Choose which of these to send, and see exactly what each one holds first. M³ leaves out what could identify you or your congregation, such as names, notes, passwords and the names of your folders and files, and only the developers can see it. The package gets a short code: **Report the problem on GitHub** opens the bug report form with that code, M³'s version and your operating system already filled in. **Report a problem**, also in the About window, suggests sending a package first, once per session.
+- ✨ **Vifurushi vya Utatuzi**: Kitu kinapokwenda vibaya, watumie wasanidi wa M³ kifurushi cha utatuzi kutoka kwenye dirisha la “Kuhusu programu hii”: taarifa kuhusu mfumo wako, kumbukumbu ya M³ ya vipindi vyake 5 vya mwisho, mipangilio yake na kile ilichokuwa ikifanya. Chagua ni vipi kati ya hivi vitumwe, na uone kwanza hasa kile ambacho kila kimoja kina. M³ huacha nje kile kinachoweza kukutambulisha wewe au kutaniko lako, kama vile majina, madokezo, manenosiri na majina ya folda na faili zako, na ni wasanidi tu wanaoweza kukiona. Kifurushi hupewa msimbo mfupi: kitufe cha **Ripoti tatizo kwenye GitHub** hufungua fomu ya kuripoti hitilafu ambayo tayari ina msimbo huo, toleo la M³ na mfumo wako wa uendeshaji. Kitufe cha **Ripoti tatizo**, ambacho pia kiko kwenye dirisha la “Kuhusu programu hii”, hupendekeza kutuma kifurushi kwanza, mara moja kwa kila kipindi.
 
 ## v26.12.3
 
@@ -25,9 +25,9 @@ Kwa orodha kamili ya mabadiliko kati ya matoleo, angalia faili letu la CHANGELOG
 ### ✨ Vipengele Vipya
 
 - ✨ **Maelezo ya Media**: Mpangilio mpya, **Maelezo kwenye vipengele vya media**, hukuruhusu kuongeza maelezo mafupi kwenye kipengele chochote cha media kutoka menyu yake, kama neno au kifungu ambacho mzungumzaji atatumia kama ishara ya kuonyesha picha au video wakati wa hotuba ya watu wote. Maelezo yanaonekana chini ya jina la kipengele, kwa maandishi madogo yaliyoelekezwa, na maelezo yote ukiielekeza, na utafutaji wa orodha ya media pia unaipata. Ni kwa ajili yako tu, ndani ya M³: hayaonyeshwi kamwe kwenye onyesho la media au mwonekano wa mbali, hayatumiki kamwe kwa majina ya faili zilizohamishwa, na hayajumuishwi kamwe kwenye ripoti za hitilafu, na kipengele kinabaki na jina lake. Maelezo yanabaki na vipengele vyake vinapohamishwa, vinapopangwa, au vinapopatikana tena, na kuzima mpangilio kunayaficha tu. Imezimwa kwa chaguo-msingi, chini ya Kiolesura na Njia za Mkato kwenye Mipangilio.
-- ✨ **Kukuza/Kusogeza**: Mipangilio miwili mipya husaidia kusogeza picha iliyokuzwa hasa kwa pembeni au juu na chini, jambo ambalo huweza kukosekana kwa urahisi unapovuta picha ndogo yake, hasa picha inapokuzwa sana. **Onyesha mishale kwenye picha zilizokuzwa** hurudisha mishale juu ya picha ndogo ya picha iliyokuzwa, pamoja na kuvuta: bofya mmoja kusogeza kidogo, au uishikilie kusogeza kuendelea, kwa kipanya au kidole. Pamoja na **Shikilia Shift ili kusogeza picha zilizokuzwa kwa mstari mnyoofu**, kushikilia Shift unapovuta picha ndogo husogeza picha tu kwa mwelekeo unaoivuta zaidi. Shift + kubofya bado huchagua kundi la vipengele vya media, na Shift + gurudumu la kipanya bado hukuza. Zote mbili zimezimwa kwa chaguo-msingi, chini ya Kiolesura na Njia za Mkato kwenye Mipangilio.
-- ✨ **Tendua kwenye Orodha ya Media**: Mpangilio mpya, **Tendua mabadiliko kwenye orodha ya media**, hurahisisha kurudisha nyuma kuficha, kufuta na kuhamisha vipengele vya media, kwa mfano baada ya kubofya vibaya wakati wa mkutano. Baada ya kila moja ya mabadiliko haya, M³ huonyesha kitufe cha **Tendua** kwa sekunde chache, na Ctrl+Z (Cmd+Z kwenye Mac) hutendua mabadiliko ya hivi karibuni moja baada ya jingine, hadi 20 ya mwisho, hadi siku nyingine au wasifu mwingine uonyeshwe. Kuhamisha kunajumuisha mpangilio mpya, kwa kuvuta au kwa kutumia **Sogeza juu**/**Sogeza chini**, **Sogeza hadi sehemu** na **Weka upya mpangilio**. Kwenye sehemu za maandishi, Ctrl+Z bado hutendua kuandika. Imezimwa kwa chaguo-msingi, chini ya Kiolesura na Njia za Mkato kwenye Mipangilio.
-- ✨ **Andaa Media**: Kipengele cha media sasa kinaweza kuandaliwa kwenye dirisha kuu la M³ kabla ya mtu yeyote kukiona. **Tayarisha**, kwenye menyu ya kila video, faili ya sauti na picha, na muda kwenye picha ndogo ya video au faili ya sauti hufungua mwonekano wake wenyewe, uliowekwa alama ya kutokuwa hewani kwa fremu ya kijani yenye mistari iliyokatwa-katwa, ambapo hakuna kitu kinachofika kwenye onyesho la media. Inachukua nafasi ya dirisha la kuweka muda maalum wa kuanza na kumaliza. Video hucheza hapo bila sauti, ikiwa na upau wa muda na vitufe (au funguo za ← na →) za kurudi nyuma au kwenda mbele fremu moja kwa wakati mmoja. Mwanzo na mwisho wake huwekwa kwa kuvuta vishikio vya upau wa kijani (picha hufuata), kwa **Mwanzo hapa** na **Mwisho hapa**, au kwa kuandika muda kamili, na mwonekano unaonyesha muda ambao inacheza kwenye skrini. Picha inaweza kukuzwa na kusogezwa hapo, kwa ukubwa kuliko kwenye picha ndogo yake, ambayo hufuata, kwa kutumia mishale ya kusogeza na kuvuta kwa Shift ya mipangilio mipya ya Kukuza/Kusogeza ikiwa imewashwa. Mabadiliko yanatumika mara moja, na **Tendua mabadiliko** hurudisha kile kipengele kilichokuwa nacho wakati mwonekano ulifunguliwa. **Onyesha kwenye skrini** kisha huonyesha kipengele, kama kitufe chake cha kucheza kinavyofanya.
+- ✨ **Kukuza/Kusogeza**: Mipangilio miwili mipya husaidia kusogeza picha iliyokuzwa hasa kwa pembeni au juu na chini, jambo ambalo huweza kukosekana kwa urahisi unapoburuta picha ndogo yake, hasa picha inapokuzwa sana. **Onyesha mishale kwenye picha zilizokuzwa** hurudisha mishale juu ya picha ndogo ya picha iliyokuzwa, pamoja na kuburuta: bofya mmoja kusogeza kidogo, au uishikilie kusogeza kuendelea, kwa kipanya au kidole. Pamoja na **Shikilia Shift ili kusogeza picha zilizokuzwa kwa mstari mnyoofu**, kushikilia Shift unapoburuta picha ndogo husogeza picha tu kwa mwelekeo unaoiburuta zaidi. Shift + kubofya bado huchagua kundi la vipengele vya media, na Shift + gurudumu la kipanya bado hukuza. Zote mbili zimezimwa kwa chaguo-msingi, chini ya Kiolesura na Njia za Mkato kwenye Mipangilio.
+- ✨ **Tendua kwenye Orodha ya Media**: Mpangilio mpya, **Tendua mabadiliko kwenye orodha ya media**, hurahisisha kurudisha nyuma kuficha, kufuta na kuhamisha vipengele vya media, kwa mfano baada ya kubofya vibaya wakati wa mkutano. Baada ya kila moja ya mabadiliko haya, M³ huonyesha kitufe cha **Tendua** kwa sekunde chache, na Ctrl+Z (Cmd+Z kwenye Mac) hutendua mabadiliko ya hivi karibuni moja baada ya jingine, hadi 20 ya mwisho, hadi siku nyingine au wasifu mwingine uonyeshwe. Kuhamisha kunajumuisha mpangilio mpya, kwa kuburuta au kwa kutumia **Sogeza juu**/**Sogeza chini**, **Sogeza hadi sehemu** na **Weka upya mpangilio**. Kwenye sehemu za maandishi, Ctrl+Z bado hutendua kuandika. Imezimwa kwa chaguo-msingi, chini ya Kiolesura na Njia za Mkato kwenye Mipangilio.
+- ✨ **Andaa Media**: Kipengele cha media sasa kinaweza kuandaliwa kwenye dirisha kuu la M³ kabla ya mtu yeyote kukiona. **Tayarisha**, kwenye menyu ya kila video, faili ya sauti na picha, na muda kwenye picha ndogo ya video au faili ya sauti hufungua mwonekano wake wenyewe, uliowekwa alama ya kutokuwa hewani kwa fremu ya kijani yenye mistari iliyokatwa-katwa, ambapo hakuna kitu kinachofika kwenye onyesho la media. Inachukua nafasi ya dirisha la kuweka muda maalum wa kuanza na kumaliza. Video hucheza hapo bila sauti, ikiwa na upau wa muda na vitufe (au funguo za ← na →) za kurudi nyuma au kwenda mbele fremu moja kwa wakati mmoja. Mwanzo na mwisho wake huwekwa kwa kuburuta vishikio vya upau wa kijani (picha hufuata), kwa **Mwanzo hapa** na **Mwisho hapa**, au kwa kuandika muda kamili, na mwonekano unaonyesha muda ambao inacheza kwenye skrini. Picha inaweza kukuzwa na kusogezwa hapo, kwa ukubwa kuliko kwenye picha ndogo yake, ambayo hufuata, kwa kutumia mishale ya kusogeza na kuburuta kwa Shift ya mipangilio mipya ya Kukuza/Kusogeza ikiwa imewashwa. Mabadiliko yanatumika mara moja, na **Tendua mabadiliko** hurudisha kile kipengele kilichokuwa nacho wakati mwonekano ulifunguliwa. **Onyesha kwenye skrini** kisha huonyesha kipengele, kama kitufe chake cha kucheza kinavyofanya.
 
 ## v26.12.0
 
@@ -40,21 +40,21 @@ Kwa orodha kamili ya mabadiliko kati ya matoleo, angalia faili letu la CHANGELOG
 ### ✨ Vipengele Vipya
 
 - ✨ **Zoom kwenye TV**: Kabla ya kila mkutano, M³ sasa inauliza ikiwa sehemu yoyote ya siku hiyo itawasilishwa na mtu kwenye Zoom (kwenye Mkutano wa Watu Wote, ikiwa mzungumzaji atakuwa kwenye Zoom). Ikiwa ndivyo, inakusaidia kuandaa dirisha la Zoom kwenye TV, ili kila mtu kwenye ukumbi amwone wakati wa sehemu yake: huficha onyesho la media kwa muda ili uweze kuhakikisha dirisha la Zoom liko kwenye TV na linajaza skrini nzima, linasema jinsi ya kulifanya liwe skrini nzima ikiwa haliko, linaonyesha tena onyesho la media juu ya dirisha la Zoom, linaonyesha vitufe vinavyolificha na kulionyesha wakati wa kuonyesha dirisha la Zoom, kisha linakuambia kila kitu kikiwa tayari. Pamoja na Kidhibiti cha Mikutano cha Zoom kuwashwa, M³ pia huhamishia dirisha la pili la Zoom kwenye TV na kulifanya liwe skrini nzima yenyewe. Ili kusimamisha swali hilo, chagua **Usiniulize tena**, au zima **Saidia kusanidi Zoom kwa washiriki wa mbali** kwenye Mipangilio, chini ya Mikutano ya Kutaniko.
-- ✨ **Ukaguzi wa Nyimbo Kabla ya Mkutano**: Siku ya mkutano, M³ sasa hukagua nyimbo za siku hiyo mara media zake zinapoingia, na tena kila zinapobadilika, hadi mkutano uanze. Ikiwa wimbo uko kwenye mkutano zaidi ya mara moja, ikiwa Mkutano wa Watu Wote hauna wimbo wa hotuba ya watu wote bado, au ikiwa, wakati wa ziara ya mwangalizi wa mzunguko, wimbo baada ya hotuba yake haujaongezwa bado, inasema hivyo kwenye skrini inayofunika dirisha lote. Kutoka hapo, **Nionyeshe** huenda kwenye wimbo, **Ni kwa makusudi** na **Hakuna hotuba ya watu wote wiki hii** huacha kuliuliza kuhusu hilo kwa siku hiyo, na **Ongeza wimbo** hufungua kichagua wimbo kwa sehemu hiyo ya mkutano. Skrini hiyo inabaki hadi uijibu, hata mkutano ukianza. Baada ya **Baadaye**, inauliza tena mara moja dakika 5 kabla ya mkutano ikiwa bado kuna kitu hakijarekebishwa. Kuongeza wimbo ambao tayari uko kwenye mkutano sasa huuliza kwanza, na onyo kuhusu nyimbo zinazojitokeza zaidi ya mara moja sasa linaonekana pia kwenye mkutano wa katikati ya juma.
+- ✨ **Ukaguzi wa Nyimbo Kabla ya Mkutano**: Siku ya mkutano, M³ sasa hukagua nyimbo za siku hiyo mara media yake inapoingia, na tena kila inapobadilika, hadi mkutano uanze. Ikiwa wimbo uko kwenye mkutano zaidi ya mara moja, ikiwa Mkutano wa Watu Wote hauna wimbo wa hotuba ya watu wote bado, au ikiwa, wakati wa ziara ya mwangalizi wa mzunguko, wimbo baada ya hotuba yake haujaongezwa bado, inasema hivyo kwenye skrini inayofunika dirisha lote. Kutoka hapo, **Nionyeshe** huenda kwenye wimbo, **Ni kwa makusudi** na **Hakuna hotuba ya watu wote wiki hii** huacha kuliuliza kuhusu hilo kwa siku hiyo, na **Ongeza wimbo** hufungua kichagua wimbo kwa sehemu hiyo ya mkutano. Skrini hiyo inabaki hadi uijibu, hata mkutano ukianza. Baada ya **Baadaye**, inauliza tena mara moja dakika 5 kabla ya mkutano ikiwa bado kuna kitu hakijarekebishwa. Kuongeza wimbo ambao tayari uko kwenye mkutano sasa huuliza kwanza, na onyo kuhusu nyimbo zinazojitokeza zaidi ya mara moja sasa linaonekana pia kwenye mkutano wa katikati ya juma.
 - ✨ **Kipima Muda cha Ushauri**: Mpangilio mpya, **Pima ushauri kivyake**, hupima muda wa dakika ya ushauri baada ya usomaji wa Biblia na kila sehemu ya Boresha Huduma Yako kama sehemu yake yenyewe, iliyoorodheshwa chini ya sehemu inayoifuata. **Sehemu inayofuata** hutoka kwenye sehemu ya mwanafunzi hadi ushauri, kisha kuendelea hadi sehemu inayofuata, ili mwenyekiti aone ni muda gani wa dakika hiyo uliobaki, ilhali muda wa mwanafunzi wenyewe bado unarekodiwa kwa ripoti ya muda, ambapo ushauri hupata mstari wake wenyewe. Ratiba ya mkutano, muda uliopangwa wa kuanza na kionyeshi cha kuwa mbele/nyuma vinabaki vilevile. Imezimwa kwa chaguo-msingi, chini ya Kipima Muda cha Mkutano kwenye Mipangilio.
 
 ## v26.11.5
 
 ### ✨ Vipengele Vipya
 
-- ✨ **Ziara ya Mwangalizi wa Mzunguko na Wiki ya Ukumbusho**: Wakati wa ziara ya mwangalizi wa mzunguko na wiki ya Ukumbusho, lebo karibu na tarehe juu ya dirisha inasema hivyo. Ielekeze ili kuona kilicho tofauti siku iliyochaguliwa, kama mkutano wa katikati ya juma kuhamia Jumanne, media ambazo M³ huzificha wakati huo, au mkutano ambao Ukumbusho unachukua nafasi yake. Kwenye siku ya kawaida ya katikati ya juma ya ziara hiyo, au siku ya mkutano ambayo Ukumbusho unachukua nafasi yake, ukurasa tupu sasa unaeleza kwa nini hakuna mkutano, ukiwa na kitufe kinachoelekea Jumanne au Ukumbusho. Kwenye kalenda, siku za mkutano za wiki hiyo huchukua rangi ya wiki hiyo, na wiki hiyo hutajwa chini ya tarehe zake.
+- ✨ **Ziara ya Mwangalizi wa Mzunguko na Wiki ya Ukumbusho**: Wakati wa ziara ya mwangalizi wa mzunguko na wiki ya Ukumbusho, lebo karibu na tarehe juu ya dirisha inasema hivyo. Ielekeze ili kuona kilicho tofauti siku iliyochaguliwa, kama mkutano wa katikati ya juma kuhamia Jumanne, media ambayo M³ huificha wakati huo, au mkutano ambao Ukumbusho unachukua nafasi yake. Kwenye siku ya kawaida ya katikati ya juma ya ziara hiyo, au siku ya mkutano ambayo Ukumbusho unachukua nafasi yake, ukurasa tupu sasa unaeleza kwa nini hakuna mkutano, ukiwa na kitufe kinachoelekea Jumanne au Ukumbusho. Kwenye kalenda, siku za mkutano za wiki hiyo huchukua rangi ya wiki hiyo, na wiki hiyo hutajwa chini ya tarehe zake.
 - ✨ **Linux kwenye ARM**: M³ sasa inakuja pia kwa kompyuta za Linux zenye kichakataji cha ARM cha biti 64 (arm64), kama Raspberry Pi 4 au 5 yenye mfumo wake wa biti 64, au kompyuta ndogo yenye kichakataji cha Snapdragon inayoendesha Linux: kama AppImage, inayojisasisha yenyewe kama ile ya x86_64, na kwenye Snap Store. Ni kipya, kwa hivyo tafadhali ripoti kitu chochote kisichofanya kazi kwenye yako.
 
 ## v26.11.4
 
 ### ✨ Vipengele Vipya
 
-- ✨ **Sogeza hadi Sehemu Nyingine**: Menyu ya kipengele cha media sasa ina menyu ndogo ya **Sogeza** yenye Sogeza juu, Sogeza chini na sehemu nyingine za siku hiyo, ili kutuma kipengele kwenye sehemu nyingine kwa kubofya mara moja badala ya kukivuta huko. Vipengele kadhaa vinapochaguliwa, **Hamishia kwenye sehemu** huviweka vyote mwishoni wa sehemu unayochagua; sehemu ambayo vyote tayari viko ndani yake haitolewi.
+- ✨ **Sogeza hadi Sehemu Nyingine**: Menyu ya kipengele cha media sasa ina menyu ndogo ya **Sogeza** yenye Sogeza juu, Sogeza chini na sehemu nyingine za siku hiyo, ili kutuma kipengele kwenye sehemu nyingine kwa kubofya mara moja badala ya kukiburuta huko. Vipengele kadhaa vinapochaguliwa, **Hamishia kwenye sehemu** huviweka vyote mwishoni wa sehemu unayochagua; sehemu ambayo vyote tayari viko ndani yake haitolewi.
 
 ## v26.11.3
 
@@ -80,7 +80,7 @@ Kwa orodha kamili ya mabadiliko kati ya matoleo, angalia faili letu la CHANGELOG
 ### ✨ Vipengele Vipya
 
 - ✨ **Mapendekezo ya Vipengele**: Mara kwa mara, M³ hupendekeza kipengele ambacho wasifu haujakitumia bado, kwenye dirisha fupi la “Ulijua?” linaloeleza kinafanya nini. Inaonyesha pendekezo moja tu kila mara wasifu unapofunguliwa, kamwe kuanzia dakika 15 kabla ya mkutano hadi unapoisha, na hukumbuka kila jibu: “Nikumbushe baadaye” huhamisha pendekezo mwisho wa foleni, “Hapana asante” hulificha kabisa, na “Acha kupendekeza vipengele” huzima yote kwa wasifu huo. “Hapana” kwenye mwongozo wa usanidi pia inahesabiwa, na majibu yanaweza kuwekwa upya kwenye Mipangilio, chini ya Hali ya Juu.
-- ✨ **Kidhibiti cha Mikutano cha Zoom (beta, Windows)**: M³ sasa inaweza kupanga dirisha lake mwenyewe na dirisha la mkutano la Zoom kwenye skrini zako. Hatua mbili mpya kwenye msaidizi wa usanidi wa Zoom zinauliza mkutano wa Zoom unapaswa kwenda wapi. Kwenye ramani ya skrini zako, unachagua skrini ya Zoom (kamwe si ile dirisha la media linayoijaza) na ikiwa Zoom inayo yenyewe au inaishiriki na M³. Kisha, kwenye mchoro wa skrini hiyo kwa umbo lake halisi, unavuta kigawanyaji ili kuishiriki kati ya madirisha hayo mawili; kinashikilia uwiano wa kawaida. Mkutano unapofunguka mara moja, M³ hufungua orodha ya washiriki ya Zoom ikiwa umeiomba, kisha huweka madirisha yote mawili mahali pake, na kuanzia hapo huweka Zoom hapo: Zoom inaposogeza au kubadilisha ukubwa wa dirisha lake yenyewe (baada ya kushiriki skrini, au orodha ya washiriki inapofunguka au kufungwa), M³ huirudisha, ilhali dirisha unalolisogeza mwenyewe linabaki mahali ulipoliiweka hadi mkutano ujao. Kila mara M³ inaposogeza Zoom yenyewe, taarifa inasema hivyo na kukuruhusu kusimamisha mara moja, hadi M³ ianzishwe upya au kwa kudumu. Wakati Zoom inashiriki dirisha la media, jambo linaloficha dirisha la mkutano la Zoom, M³ hufungua orodha ya washiriki ya Zoom mahali pake, ili uendelee kuona nani anainua mkono ili kutoa maoni. Pamoja na “Meeting window view” ya Zoom iweke “Dual window” (“Use dual monitors” kwenye matoleo ya zamani ya Zoom), dirisha la pili la Zoom linaenda skrini nzima nyuma ya dirisha la media, hivyo kuficha dirisha la media huonyesha hilo. M³ pia inaweza kushikiza madirisha hayo mawili kando kwa kutumia uwezo wa kushikiza wa Windows yenyewe, ili kuvuta mpaka kati yao kubadilishe ukubwa wa yote mawili. Kitufe cha “Panga madirisha” kwenye kidirisha cha Zoom hurudisha kila kitu mahali pake wakati wowote, na mpangilio unaweza kubadilishwa baadaye kutoka Mipangilio, chini ya Kidhibiti cha Mikutano cha Zoom. Inahifadhiwa kwa kila kompyuta, kwa kuwa inategemea skrini zake.
+- ✨ **Kidhibiti cha Mikutano cha Zoom (beta, Windows)**: M³ sasa inaweza kupanga dirisha lake mwenyewe na dirisha la mkutano la Zoom kwenye skrini zako. Hatua mbili mpya kwenye msaidizi wa usanidi wa Zoom zinauliza mkutano wa Zoom unapaswa kwenda wapi. Kwenye ramani ya skrini zako, unachagua skrini ya Zoom (kamwe si ile dirisha la media linayoijaza) na ikiwa Zoom inayo yenyewe au inaishiriki na M³. Kisha, kwenye mchoro wa skrini hiyo kwa umbo lake halisi, unaburuta kigawanyaji ili kuishiriki kati ya madirisha hayo mawili; kinashikilia uwiano wa kawaida. Mkutano unapofunguka mara moja, M³ hufungua orodha ya washiriki ya Zoom ikiwa umeiomba, kisha huweka madirisha yote mawili mahali pake, na kuanzia hapo huweka Zoom hapo: Zoom inaposogeza au kubadilisha ukubwa wa dirisha lake yenyewe (baada ya kushiriki skrini, au orodha ya washiriki inapofunguka au kufungwa), M³ huirudisha, ilhali dirisha unalolisogeza mwenyewe linabaki mahali ulipoliiweka hadi mkutano ujao. Kila mara M³ inaposogeza Zoom yenyewe, taarifa inasema hivyo na kukuruhusu kusimamisha mara moja, hadi M³ ianzishwe upya au kwa kudumu. Wakati Zoom inashiriki dirisha la media, jambo linaloficha dirisha la mkutano la Zoom, M³ hufungua orodha ya washiriki ya Zoom mahali pake, ili uendelee kuona nani anainua mkono ili kutoa maoni. Pamoja na “Meeting window view” ya Zoom iweke “Dual window” (“Use dual monitors” kwenye matoleo ya zamani ya Zoom), dirisha la pili la Zoom linaenda skrini nzima nyuma ya dirisha la media, hivyo kuficha dirisha la media huonyesha hilo. M³ pia inaweza kushikiza madirisha hayo mawili kando kwa kutumia uwezo wa kushikiza wa Windows yenyewe, ili kuburuta mpaka kati yao kubadilishe ukubwa wa yote mawili. Kitufe cha “Panga madirisha” kwenye kidirisha cha Zoom hurudisha kila kitu mahali pake wakati wowote, na mpangilio unaweza kubadilishwa baadaye kutoka Mipangilio, chini ya Kidhibiti cha Mikutano cha Zoom. Inahifadhiwa kwa kila kompyuta, kwa kuwa inategemea skrini zake.
 
 ## v26.10.1
 
@@ -114,10 +114,10 @@ Kwa orodha kamili ya mabadiliko kati ya matoleo, angalia faili letu la CHANGELOG
 
 ### ✨ Vipengele Vipya
 
-- ✨ **Usanifu Mpya wa Programu Nzima**: Uboreshaji mpana wa kuonekana na mwingiliano kwenye vidirisha, orodha/kichwa cha media, Mipangilio, na Mwongozo wa Usanidi. Mwongozo wa Usanidi sasa ni mchakato wa swali moja kwa kila skrini wenye upau wa maendeleo. Vidokezo vyote vilibadilishwa na kidirisha chenye chapa thabiti, na uteuzi wa safu za kurasa za PDF (kwa uingizaji wa machapisho na kuvuta na kuachia) sasa unatumia kichagua cha gridi ya picha ndogo badala ya kidokezo cha maandishi huru. Ongeza ziara mpya ya Mwongozo wa Kuanza Haraka baada ya Mwongozo wa Usanidi kukamilika. Pia inajumuisha muundo mpya wa kadi/kichwa wenye vivuli vinavyozingatia hali ya giza na marekebisho kadhaa ya utofautishaji katika hali ya giza (lebo za sehemu zinazolengwa, asilimia za maendeleo ya kupakua).
+- ✨ **Usanifu Mpya wa Programu Nzima**: Uboreshaji mpana wa kuonekana na mwingiliano kwenye vidirisha, orodha/kichwa cha media, Mipangilio, na Mwongozo wa Usanidi. Mwongozo wa Usanidi sasa ni mchakato wa swali moja kwa kila skrini wenye upau wa maendeleo. Vidokezo vyote vilibadilishwa na kidirisha chenye chapa thabiti, na uteuzi wa safu za kurasa za PDF (kwa uingizaji wa machapisho na kuburuta na kuachia) sasa unatumia kichagua cha gridi ya picha ndogo badala ya kidokezo cha maandishi huru. Ongeza ziara mpya ya Mwongozo wa Kuanza Haraka baada ya Mwongozo wa Usanidi kukamilika. Pia inajumuisha muundo mpya wa kadi/kichwa wenye vivuli vinavyozingatia hali ya giza na marekebisho kadhaa ya utofautishaji katika hali ya giza (lebo za sehemu zinazolengwa, asilimia za maendeleo ya kupakua).
 - ✨ **Ukurasa wa Mipangilio**: Umefanyiwa kazi upya katika mpangilio wa sehemu mbili, ukiwa na sehemu mpya ya Mapendeleo ya jumla kwa vibadilishi vya masasisho ya kiotomatiki/beta vilivyohamishwa kutoka kwenye kidirisha cha Kuhusu (ambacho sasa kina habari tu).
 - ✨ **Kitufe cha Kuongeza Media Zaidi**: Ongeza mpangilio wa kuchagua hasa sehemu zipi za mkutano zinaonyesha kitufe cha njia ya mkato cha “ongeza media zaidi”, pamoja na mpangilio wa hali ya kushikana (aikoni peke yake).
-- ✨ **Orodha ya Media**: Vipengele sasa vinaonyesha miundo ya kupakia inapokuwa inaongezwa badala ya kuonekana vitu tupu, vikundi vya media vinaonyesha idadi ya vipengele vilivyofichwa kwenye beji yao (k.m. “vipengele 9 (2 vimefichwa)”), vipengele vilivyo ndani ya kikundi vinaweza kupangwa upya kwa kuvuta na kuachia, na wakati upana wa dirisha ni mdogo sana vipengele vinajikunja kuwa chipu fupi zenye vidokezo badala ya kujazana kwenye mstari.
+- ✨ **Orodha ya Media**: Vipengele sasa vinaonyesha miundo ya kupakia inapokuwa inaongezwa badala ya kuonekana vitu tupu, vikundi vya media vinaonyesha idadi ya vipengele vilivyofichwa kwenye beji yao (k.m. “vipengele 9 (2 vimefichwa)”), vipengele vilivyo ndani ya kikundi vinaweza kupangwa upya kwa kuburuta na kuachia, na wakati upana wa dirisha ni mdogo sana vipengele vinajikunja kuwa chipu fupi zenye vidokezo badala ya kujazana kwenye mstari.
 
 ## v26.7.7
 
@@ -130,13 +130,13 @@ Kwa orodha kamili ya mabadiliko kati ya matoleo, angalia faili letu la CHANGELOG
 ### ✨ Vipengele Vipya
 
 - ✨ **Kuzuia Video za Funzo la Biblia la Kutaniko**: Ongeza mpangilio wa kuzuia video za Funzo la Biblia la Kutaniko kutoka machapisho mahususi (chaguo-msingi ni kitabu **Tembea kwa Ujasiri Pamoja na Mungu**), chenye kichagua chapisho kinachoweza kutafutwa.
-- ✨ **Namba za Kurasa za Hati**: Orodha za Media za Machapisho na uingizaji wa JWPUB sasa zinaonyesha namba ya ukurasa wa hati (au namba kadhaa ikiwa kuna kurasa nyingi) baada ya kichwa chake. Hii inaweza kukusaidia kupata media mahususi haraka unapojua namba ya ukurasa inapopatikana.
+- ✨ **Namba za Kurasa za Hati**: Orodha za Media ya Machapisho na uingizaji wa JWPUB sasa zinaonyesha namba ya ukurasa wa hati (au namba kadhaa ikiwa kuna kurasa nyingi) baada ya kichwa chake. Hii inaweza kukusaidia kupata media mahususi haraka unapojua namba ya ukurasa inapopatikana.
 
 ## v26.7.4
 
 ### ✨ Vipengele Vipya
 
-- ✨ **Kurejesha Media Zinazokosekana**: Vipengele vya media ambavyo faili yao ya ndani ilipotea (k.m. kufutwa na kusafisha kache kiotomatiki, au kuondolewa kwa mkono) sasa vinaonyesha kitufe cha kucheza kilichozimwa, maelezo “haipatikani” yanayotaja faili ya kutafuta, na kitendo kipya “Tafuta faili” ili kuunganisha tena kipengele hicho na faili kwenye diski.
+- ✨ **Kurejesha Media Inayokosekana**: Vipengele vya media ambavyo faili yao ya ndani ilipotea (k.m. kufutwa na kusafisha kache kiotomatiki, au kuondolewa kwa mkono) sasa vinaonyesha kitufe cha kucheza kilichozimwa, maelezo “haipatikani” yanayotaja faili ya kutafuta, na kitendo kipya “Tafuta faili” ili kuunganisha tena kipengele hicho na faili kwenye diski.
 - ✨ **Onyo la Uoanifu**: Ongeza bango linaloweza kufungwa linalowaonya watumiaji walio kwenye mifumo ya uendeshaji na usanifu ambao hivi karibuni hautasaidiwa (macOS 12 Monterey na Windows 32-bit) wapandishe toleo kabla masasisho ya baadaye ya programu hayajahitaji msaada wa mfumo mpya zaidi.
 
 ## v26.7.0
@@ -167,7 +167,7 @@ Kwa orodha kamili ya mabadiliko kati ya matoleo, angalia faili letu la CHANGELOG
 
 ### ✨ Vipengele Vipya
 
-- ✨ **Kuingiza PDF**: Ongeza mchakato mpya wa kuingiza PDF kwenye kidirisha cha Media za Machapisho, unaoruhusu toleo la PDF la chapisho kuingizwa kiotomatiki kama picha moja moja inapohitajika.
+- ✨ **Kuingiza PDF**: Ongeza mchakato mpya wa kuingiza PDF kwenye kidirisha cha Media ya Machapisho, unaoruhusu toleo la PDF la chapisho kuingizwa kiotomatiki kama picha moja moja inapohitajika.
 
 ## v26.4.8
 
@@ -185,7 +185,7 @@ Kwa orodha kamili ya mabadiliko kati ya matoleo, angalia faili letu la CHANGELOG
 
 ### ✨ Vipengele Vipya
 
-- ✨ **Media za Ukumbusho**: Kupata media za Ukumbusho kiotomatiki sasa kumetoka kwenye beta! Programu itapakua kiotomatiki Video ya Karibu ya Ukumbusho na picha ya kuonyesha wakati wa Ukumbusho, ikiwa inapatikana katika lugha iliyosanidiwa.
+- ✨ **Media ya Ukumbusho**: Kupata media ya Ukumbusho kiotomatiki sasa kumetoka kwenye beta! Programu itapakua kiotomatiki Video ya Karibu ya Ukumbusho na picha ya kuonyesha wakati wa Ukumbusho, ikiwa inapatikana katika lugha iliyosanidiwa.
 - ✨ **Kasi ya Kucheza**: Ongeza udhibiti wa kasi ya kucheza wenye kionyeshi kinachoonekana, na uwezo wa kuweka upya kwa mkono. Kipengele hiki kinaonekana tu ikiwa kimewashwa kwenye mipangilio ya hali ya juu.
 - ✨ **Nyimbo za Pinyin**: Ongeza kitufe cha kubadilisha nyimbo za pinyin kwa mikutano inayofanyika kwa Kichina.
 
@@ -199,7 +199,7 @@ Kwa orodha kamili ya mabadiliko kati ya matoleo, angalia faili letu la CHANGELOG
 
 ### ✨ Vipengele Vipya
 
-- ✨ **Media za Ukumbusho**: Pata kiotomatiki bango la Ukumbusho na video ya utangulizi katika lugha zinazosaidiwa tarehe ya Ukumbusho inapochaguliwa.
+- ✨ **Media ya Ukumbusho**: Pata kiotomatiki bango la Ukumbusho na video ya utangulizi katika lugha zinazosaidiwa tarehe ya Ukumbusho inapochaguliwa.
 
 ## v26.1.0
 
@@ -220,7 +220,7 @@ Kwa orodha kamili ya mabadiliko kati ya matoleo, angalia faili letu la CHANGELOG
 ### ✨ Vipengele Vipya
 
 - ✨ **Menyu ya Muktadha ya Uteuzi wa Vipengele Vingi**: Ongeza msaada wa vitendo vya menyu ya kubofya kwa kitufe cha kulia vipengele vingi vya media vinapochaguliwa.
-- ✨ **Njia za Mkato za Kibodi**: Ongeza `Ctrl/Cmd+A` kuchagua media zote, `H` kuficha media zilizochaguliwa, na `Shift+Up/Down` kwa urambazaji wa uteuzi wa kibodi.
+- ✨ **Njia za Mkato za Kibodi**: Ongeza `Ctrl/Cmd+A` kuchagua media yote, `H` kuficha media iliyochaguliwa, na `Shift+Up/Down` kwa urambazaji wa uteuzi wa kibodi.
 - ✨ **Mipangilio ya Video za Funzo la Mnara wa Mlinzi**: Ongeza mpangilio wa kuzuia video za ziada za funzo la Mnara wa Mlinzi.
 - ✨ **Sehemu Zinazoweza Kukunjwa**: Ongeza uwezo wa kukunja sehemu katika siku zisizo za mkutano ili mwonekano uwe safi zaidi.
 - ✨ **Tovuti ya JW Events**: Ongeza uwezo wa kuwasilisha tovuti ya JW Events pamoja na tovuti kuu rasmi.
@@ -235,7 +235,7 @@ Kwa orodha kamili ya mabadiliko kati ya matoleo, angalia faili letu la CHANGELOG
 
 ### ✨ Vipengele Vipya
 
-- ✨ **Uteuzi wa Media za JWPUB**: Ongeza njia ya kuchagua media moja moja kutoka faili za JWPUB.
+- ✨ **Uteuzi wa Media ya JWPUB**: Ongeza njia ya kuchagua media moja moja kutoka faili za JWPUB.
 - ✨ **Kulenga Dirisha la Media Kiotomatiki**: Ongeza mpangilio wa hiari wa kulenga dirisha la media kiotomatiki baada ya kushiriki skrini kwenye Zoom.
 - ✨ **Kifuniko cha Kielekezi kwa Skrini ya TV**: Boresha kifuniko cha kielekezi kwenye dirisha la tovuti ili kielekezi cha kipanya kionekane vizuri zaidi kwenye skrini za TV.
 - ✨ **Kurekodi Mkutano**: Ongeza kipengele kipya cha kurekodi mkutano, ili kudhibiti programu ya nje ya kurekodi.
@@ -289,8 +289,8 @@ Kwa orodha kamili ya mabadiliko kati ya matoleo, angalia faili letu la CHANGELOG
 
 ### ✨ Vipengele Vipya
 
-- ✨ **Sehemu Maalum za Media**: Mfumo kamili wa kuunda, kuhariri, na kusimamia sehemu maalum za media zenye kubinafsisha rangi na kupanga upya kwa kuvuta na kuachia.
-- ✨ **Vigawaji vya Media**: Ongeza vigawaji vyenye vichwa ndani ya orodha za media kwa upangaji bora, vyenye chaguo za kuiweka juu au chini.
+- ✨ **Sehemu Maalum za Media**: Mfumo kamili wa kuunda, kuhariri, na kusimamia sehemu maalum za media zenye kubinafsisha rangi na kupanga upya kwa kuburuta na kuachia.
+- ✨ **Vigawanyaji vya Media**: Ongeza vigawanyaji vyenye vichwa ndani ya orodha za media kwa upangaji bora, vyenye chaguo za kuiweka juu au chini.
 - ✨ **Hali ya Kurudia kwa Sehemu**: Wezesha kucheza mfululizo ndani ya sehemu mahususi kwa kurudia media bila kukatika.
 - ✨ **Muunganisho wa Zoom**: Uratibu wa kiotomatiki wa kuanza na kusimamisha kushiriki skrini pamoja na kucheza media.
 
@@ -305,7 +305,7 @@ Kwa orodha kamili ya mabadiliko kati ya matoleo, angalia faili letu la CHANGELOG
 ### ✨ Vipengele Vipya
 
 - ✨ **Mpangilio wa muunganisho wenye kikomo cha data**: Ongeza mpangilio mpya wa kupunguza matumizi ya kasi ya kupakua kwenye miunganisho yenye kikomo cha data.
-- ✨ **Utunzaji bora wa media zinazotiririka**: Msaada bora kwa media zinazotiririka, kupunguza matatizo yanayohusiana na kuchelewa.
+- ✨ **Utunzaji bora wa media inayotiririka**: Msaada bora kwa media inayotiririka, kupunguza matatizo yanayohusiana na kuchelewa.
 
 ## 25.5.0
 
@@ -332,7 +332,7 @@ Kwa orodha kamili ya mabadiliko kati ya matoleo, angalia faili letu la CHANGELOG
 ### ✨ Vipengele Vipya
 
 - 🎵 **Rudia Muziki wa Chinichini Ukiwa na Video**: Ruhusu muziki wa chinichini uendelee kucheza video zinapotazamwa.
-- 🎥 **Picha ya Kamera kwa Media za Lugha ya Ishara**: Ongeza uwezo wa kuonyesha picha ya kamera kwenye dirisha la media hasa kwa ajili ya watumiaji wa lugha ya ishara.
+- 🎥 **Picha ya Kamera kwa Media ya Lugha ya Ishara**: Ongeza uwezo wa kuonyesha picha ya kamera kwenye dirisha la media hasa kwa ajili ya watumiaji wa lugha ya ishara.
 - 📅 **Tarehe na Mandhari ya Ukumbusho Kiotomatiki**: Tambua na weka tarehe ya Ukumbusho kiotomatiki na andaa picha ya mandhari ya Ukumbusho.
 - 📜 **Onyesha Maelezo ya Toleo Ndani ya Programu**: Onyesha maelezo ya toleo moja kwa moja ndani ya programu ili watumiaji waweze kuona mabadiliko kwa urahisi baada ya sasisho.
 
@@ -348,7 +348,7 @@ Kwa orodha kamili ya mabadiliko kati ya matoleo, angalia faili letu la CHANGELOG
 ### ✨ Vipengele Vipya
 
 - 🌍 **Tumia Lugha ya Mfumo kwa Chaguo-Msingi**: Tambua na tumia lugha ya mfumo kiotomatiki kwa uzoefu uliobinafsishwa zaidi.
-- 🏷 **Msaada wa Lebo kwa Media Zilizohamishwa**: Ongeza lebo za metadata kwa faili za media zilizohamishwa kwa upangaji bora.
+- 🏷 **Msaada wa Lebo kwa Media Iliyohamishwa**: Ongeza lebo za metadata kwa faili za media zilizohamishwa kwa upangaji bora.
 - 🔄 **Kushusha Kutoka Beta Hadi Toleo Thabiti Kiotomatiki**: Ruhusu kushusha kiotomatiki kutoka matoleo ya beta hadi matoleo thabiti inapohitajika.
 - 🌐 **Pata Fahirisi za Lugha za MEPS za Hivi Karibuni**: Pata fahirisi za lugha za MEPS za hivi karibuni moja kwa moja kutoka tovuti rasmi, kuhakikisha msaada wa lugha uliosasishwa.
 
@@ -384,4 +384,4 @@ Kwa orodha kamili ya mabadiliko kati ya matoleo, angalia faili letu la CHANGELOG
 
 ### ✨ Vipengele Vipya
 
-- 🗑️ **Futa Media Zaidi za Siku**: Ongeza chaguo la kufuta faili zote za media za ziada kwa siku iliyochaguliwa sasa
+- 🗑️ **Futa Media ya Ziada ya Siku**: Ongeza chaguo la kufuta faili zote za media za ziada kwa siku iliyochaguliwa sasa
