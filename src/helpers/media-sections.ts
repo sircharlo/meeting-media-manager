@@ -642,6 +642,25 @@ const withSectionOrderLock = (
   return next;
 };
 
+// A write or rename that still fails after the lock retry (e.g. a cloud-sync
+// client holding the file longer, MMM-V2-3QG) would otherwise leave its temp
+// file in the shared folder, synced to everyone. The temp name belongs to
+// that one write, and the target file is untouched when the rename fails, so
+// removing it can't lose anything. A failed removal is only logged, so the
+// write's own error is still the one reported.
+const removeSectionOrderTempFile = async (tempPath: string) => {
+  try {
+    await withLockRetry(() => globalThis.electronApi.fs.remove(tempPath));
+  } catch (error) {
+    log(
+      `Could not remove a section-order temp file: ${tempPath}`,
+      'mediaSections',
+      'warn',
+      error,
+    );
+  }
+};
+
 const writeWatchedMediaSectionOrder = async (
   sectionOrderFilePath: string,
   data: WatchedMediaSectionOrder,
@@ -666,10 +685,15 @@ const writeWatchedMediaSectionOrder = async (
   // sync client can also hold a transient lock on the temp/target file
   // during that same window, so both steps get the Windows lock retry.
   const tempPath = `${sectionOrderFilePath}.${Date.now()}.tmp`;
-  await withLockRetry(() =>
-    writeFile(tempPath, JSON.stringify(data, null, 2), 'utf-8'),
-  );
-  await withLockRetry(() => rename(tempPath, sectionOrderFilePath));
+  try {
+    await withLockRetry(() =>
+      writeFile(tempPath, JSON.stringify(data, null, 2), 'utf-8'),
+    );
+    await withLockRetry(() => rename(tempPath, sectionOrderFilePath));
+  } catch (error) {
+    await removeSectionOrderTempFile(tempPath);
+    throw error;
+  }
   await hideFileOnWindows(sectionOrderFilePath);
 };
 

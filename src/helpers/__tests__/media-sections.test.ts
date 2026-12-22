@@ -7,6 +7,7 @@ const writes = new Map<string, string>();
 const pathExistsMock = vi.fn();
 const hideFileOnWindowsMock = vi.fn();
 const readJsonMock = vi.fn();
+const removeMock = vi.fn();
 const renameMock = vi.fn();
 const showFileOnWindowsMock = vi.fn();
 const writeFileMock = vi.fn();
@@ -126,6 +127,9 @@ describe('watched media layout persistence', () => {
     readJsonMock.mockImplementation(async (path: string) =>
       JSON.parse(files.get(path) ?? '{}'),
     );
+    removeMock.mockImplementation(async (path: string) => {
+      files.delete(path);
+    });
     showFileOnWindowsMock.mockResolvedValue(undefined);
     writeFileMock.mockImplementation(async (path: string, content: string) => {
       files.set(path, content);
@@ -144,6 +148,7 @@ describe('watched media layout persistence', () => {
       fs: {
         pathExists: pathExistsMock,
         readJSON: readJsonMock,
+        remove: removeMock,
         rename: renameMock,
         writeFile: writeFileMock,
       },
@@ -452,5 +457,76 @@ describe('watched media layout persistence', () => {
 
     expect(info).toBeNull();
     expect(errorCatcherMock).not.toHaveBeenCalled();
+  });
+
+  // MMM-V2-3QG: a Dropbox lock outlasted the retry, the rename failed, and
+  // the temp file stayed in the shared folder for everyone who syncs it.
+  const watchedVideoSections = (): MediaSectionWithConfig[] => [
+    {
+      config: { uniqueId: 'tgw' },
+      items: [
+        {
+          fileUrl: 'file:///watched/2026-06-11/local-video.mp4',
+          sortOrderOriginal: Number.MAX_SAFE_INTEGER,
+          source: 'watched',
+          title: 'Local video',
+          type: 'media',
+          uniqueId: 'watched-1',
+        },
+      ],
+    },
+  ];
+
+  const renameLockError = () =>
+    Object.assign(
+      new Error(
+        "EPERM: operation not permitted, rename '/watched/2026-06-11/.section-order.json.1.tmp' -> '/watched/2026-06-11/.section-order.json'",
+      ),
+      { code: 'EPERM', syscall: 'rename' },
+    );
+
+  it('removes its temp file and keeps the old file when the rename fails', async () => {
+    const sectionOrderFilePath = '/watched/2026-06-11/.section-order.json';
+    const oldContent = JSON.stringify({
+      'existing.png': { order: 2, section: 'pt' },
+    });
+    files.set(sectionOrderFilePath, oldContent);
+    const error = renameLockError();
+    renameMock.mockRejectedValue(error);
+
+    const { saveWatchedMediaLayout } = await import('../media-sections');
+    await saveWatchedMediaLayout(watchedVideoSections());
+
+    const tempPath = writeFileMock.mock.calls[0]?.[0];
+    expect(tempPath).toMatch(
+      /^\/watched\/2026-06-11\/\.section-order\.json\.\d+\.tmp$/,
+    );
+    expect(removeMock).toHaveBeenCalledExactlyOnceWith(tempPath);
+    expect([...files.keys()]).toEqual([sectionOrderFilePath]);
+    expect(files.get(sectionOrderFilePath)).toBe(oldContent);
+    expect(errorCatcherMock).toHaveBeenCalledExactlyOnceWith(error, {
+      contexts: {
+        fn: { name: 'saveWatchedMediaLayout', sectionOrderFilePath },
+      },
+    });
+  });
+
+  it('still reports the rename error when the temp file cannot be removed', async () => {
+    const error = renameLockError();
+    renameMock.mockRejectedValue(error);
+    removeMock.mockRejectedValue(
+      Object.assign(new Error('EBUSY: resource busy or locked, unlink'), {
+        code: 'EBUSY',
+      }),
+    );
+
+    const { saveWatchedMediaLayout } = await import('../media-sections');
+    await saveWatchedMediaLayout(watchedVideoSections());
+
+    expect(removeMock).toHaveBeenCalledOnce();
+    expect(errorCatcherMock).toHaveBeenCalledExactlyOnceWith(
+      error,
+      expect.anything(),
+    );
   });
 });
