@@ -183,7 +183,7 @@ M³ 本身没有内置录制功能，但可以通过两种方式帮助控制录�
 如果您将聚会用的文件保存在 Dropbox、OneDrive、iCloud Drive 或 Google Drive 等云存储应用中，M³ 可以自动将它们添加到对应的聚会：
 
 1. 在云存储应用中选择一个文件夹，可以在设置向导中选择，也可以在 **设置** > **集成** > **共享文件夹** 中选择。最好使用一个专门用于此用途的新文件夹。
-2. M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`).
+2. M³ 会在其中为每个即将举行的聚会创建一个文件夹，并以聚会日期按“年-月-日”的格式加上星期几命名（例如 `2026-03-25 周三`）。
 3. 需要时，可以随时将照片、视频、音频文件或 JW Library 播放列表放入聚会的文件夹。这些文件会被添加到该聚会的媒体列表中，所有使用同一文件夹的电脑都是如此。
 4. 如需为其他日期添加文件，请为该日期创建一个按相同方式命名的文件夹。
 
