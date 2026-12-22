@@ -11,6 +11,7 @@
 - ✨ **OBS StudioとZoom**：新しい設定**画像はOBS Studioで共有し，動画はZoomで共有する**では，両方が設定されているときに2つの連携が連携して動作します。画像はOBS Studioの画像またはメディアのシーンを通じてZoomに表示され，動画やその他のメディアはZoomで直接共有され，OBS Studioはカメラのシーンのままです。これはデフォルトでオフで，設定のOBS Studioの下にあります。
 - ✨ **リモートビュー**：新しい設定「**挙手を常に一覧で表示**」では，フォーカスレイアウトや画像，動画がないときも，挙手しているZoomの参加者が，大きな黄色い手と名前の行の代わりに，常にタイマーの横の番号付きの一覧に表示されます。デフォルトではオフで，設定の「リモートビュー」の下にあります。
 - ✨ **地域の言語バリアント**：公式サイトに地域版がある場合，動画の地域版を使用します。例えば，カナダのフランス語会衆ならカナダフランス語です。通常のバージョンと同じ長さの場合は，同じ動画で音声が異なるだけなので，M³はそちらを使用します。長さが異なる場合は別の動画です。M³は通常のバージョンを保持し，メディアリストでその動画に印を付けます。そのボタンをクリックすると，両方のバージョンを同じ時点の画像で並べて比較する画面が開き，使う方を選べます。メディアの言語の下にある新しい**地域の言語バリアント**設定は，コンピューターの位置情報を調べることなく，タイムゾーンと地域設定からバリアントを選びます。新しいプロフィールではオンです。既存のプロフィールではオフのままで，地域にバリアントがある場合はM³が提案します。動画ブラウザーでも，地域バリアントで利用できる動画に印が付きます。
+- ✨ **Debug Packages**: When something goes wrong, send M³'s developers a debug package from the About window: information about your system, M³'s log of its last 5 sessions, its settings and what it was doing. Choose which of these to send, and see exactly what each one holds first. M³ leaves out what could identify you or your congregation, such as names, notes, passwords and the names of your folders and files, and only the developers can see it. The package gets a short code: **Report the problem on GitHub** opens the bug report form with that code, M³'s version and your operating system already filled in. **Report a problem**, also in the About window, suggests sending a package first, once per session.
 
 ## v26.12.3
 
