@@ -187,9 +187,9 @@ const getWindowInfo = async () => ({
  */
 export const collectDebugPackageData =
   async (): Promise<DebugPackageRendererData> => {
-    const raw = JSON.parse(
-      JSON.stringify(getActivePinia()?.state.value ?? {}),
-    ) as State;
+    // The live state, as Sentry's Pinia plugin reads it: nothing here
+    // changes it, and it's all written out before the first await.
+    const raw = (getActivePinia()?.state.value ?? {}) as State;
     const redacted = redactStateForSentry(raw);
     const nameScene = createSceneNamer();
     const settings: State = {};
