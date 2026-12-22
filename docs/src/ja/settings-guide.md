@@ -68,7 +68,7 @@ M³の外観テーマを制御します。
 
 **デフォルト**: 空（セットアップ時に設定が必要）
 
-### Media Language {#meeting-language}
+### メディアの言語 {#meeting-language}
 
 <!-- **Setting**: `lang` -->
 
@@ -78,7 +78,7 @@ M³の外観テーマを制御します。
 
 **デフォルト**: 英語（E）
 
-### Secondary Media Language {#fallback-language}
+### 代替メディア言語 {#fallback-language}
 
 <!-- **Setting**: `langFallback` -->
 
@@ -92,13 +92,13 @@ M³の外観テーマを制御します。
 
 <!-- **Setting**: `langVariant` -->
 
-Some videos are also available in a regional variant of the media language, such as Canadian French for French. This setting chooses that variant, and only shows when the media language has one.
+動画の中には，メディアの言語の地域バリアントでも利用できるものがあります。例えば，フランス語に対するカナダフランス語です。この設定はそのバリアントを選ぶもので，メディアの言語にバリアントがある場合にだけ表示されます。
 
 動画がバリアントで利用できる場合，通常のものと同じ長さであれば，M³はそのバージョンを使用します。同じ動画で，音声が異なるだけだからです。 2つの長さが異なる場合，バリアントのバージョンはこの動画の古い版または新しい版の可能性があるため，M³は通常のものを保持し，メディアリストでその動画にオレンジ色のボタンを付けます。それをクリックすると，両方のバージョンを同じ時点の画像で並べて比較し，使う方を選べます。 M³はその動画の選択を覚えています。
 
-When the local version is the same film (or chosen by hand), M³ looks for it first, then the media language, then the secondary media language. Otherwise, M³ looks in the media language first, then the variant, then the secondary media language.
+ローカルのバージョンが同じ動画の場合（または手動で選んだ場合），M³はそれを最初に探し，次にメディアの言語，次に代替メディア言語を探します。それ以外の場合は，M³はメディアの言語，次にバリアント，次に代替メディア言語の順に探します。
 
-**Options**: Automatic, one of the media language's variants, or None. 自動は，コンピューターのタイムゾーンと地域設定から，その地域のバリアントを選びます。コンピューターの位置情報が調べられたり，どこかに送信されたりすることはありません。
+**オプション**: 自動，メディアの言語のバリアントの1つ，またはなし。自動は，コンピューターのタイムゾーンと地域設定から，その地域のバリアントを選びます。コンピューターの位置情報が調べられたり，どこかに送信されたりすることはありません。
 
 **デフォルト**: 新しいプロフィールは自動，この設定ができる前に作成されたプロフィールはなし
 
@@ -452,7 +452,7 @@ whether the media window feature is enabled at all). -->
 
 M³は，Dropbox，OneDrive，iCloud Drive，Google Driveなどのクラウドストレージアプリで同期されているフォルダーから，集会にメディアを追加できます。これは，他の人が自分のパート用のメディアを準備してあなたと共有する場合や，複数のコンピューターでM³を使用する場合に便利です。このコンピューター上またはネットワーク上のフォルダーでも機能します。
 
-M³は，予定されている集会ごとに共有フォルダー内にフォルダーを作成し，その名前は集会の日付を年月日で表したもの（例: `2026-03-25`）になります。写真，動画，音声ファイル，またはJW Libraryのプレイリストを集会のフォルダーに入れると，その集会のメディアリストに自動的に追加されます。別の日のファイルを追加するには，同じ形式で名前を付けたフォルダーを作成します。共有フォルダー内のその他のものは無視されます。
+M³ creates a folder inside the shared folder for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`). 写真，動画，音声ファイル，またはJW Libraryのプレイリストを集会のフォルダーに入れると，その集会のメディアリストに自動的に追加されます。別の日のファイルを追加するには，同じ形式で名前を付けたフォルダーを作成します。共有フォルダー内のその他のものは無視されます。
 
 :::tip ヒント
 
