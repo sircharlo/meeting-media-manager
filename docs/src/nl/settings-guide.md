@@ -68,7 +68,7 @@ De naam van je gemeente. Dit wordt gebruikt voor organisatie en weergave.
 
 **Standaard**: Leeg (moet tijdens de installatie worden ingesteld)
 
-### Media Language {#meeting-language}
+### Mediataal {#meeting-language}
 
 <!-- **Setting**: `lang` -->
 
@@ -78,7 +78,7 @@ De primaire taal voor mediadownloads. Dit moet overeenkomen met de taal die in j
 
 **Standaard**: Engels (E)
 
-### Secondary Media Language {#fallback-language}
+### Tweede mediataal {#fallback-language}
 
 <!-- **Setting**: `langFallback` -->
 
@@ -92,13 +92,13 @@ Een secundaire taal die wordt gebruikt wanneer media niet beschikbaar is in de p
 
 <!-- **Setting**: `langVariant` -->
 
-Some videos are also available in a regional variant of the media language, such as Canadian French for French. This setting chooses that variant, and only shows when the media language has one.
+Sommige video's zijn ook beschikbaar in een regionale variant van de mediataal, zoals Canadees-Frans voor Frans. Deze instelling kiest die variant en wordt alleen getoond wanneer de mediataal er een heeft.
 
 Wanneer een video beschikbaar is in de variant, gebruikt M³ die versie als ze even lang is als de gebruikelijke: dan is het dezelfde film, met een eigen soundtrack. Als de twee niet even lang zijn, kan de versie van de variant een oudere of nieuwere uitgave van de video zijn, dus houdt M³ de gebruikelijke en markeert de video in de medialijst met een oranje knop. Klik erop om beide versies naast elkaar te vergelijken, met beelden uit beide op dezelfde momenten, en kies welke je gebruikt. M³ onthoudt die keuze voor de video.
 
-When the local version is the same film (or chosen by hand), M³ looks for it first, then the media language, then the secondary media language. Otherwise, M³ looks in the media language first, then the variant, then the secondary media language.
+Wanneer de lokale versie dezelfde film is (of met de hand gekozen), zoekt M³ er eerst naar, dan naar de mediataal en dan naar de tweede mediataal. Anders zoekt M³ eerst in de mediataal, dan in de variant en dan in de tweede mediataal.
 
-**Options**: Automatic, one of the media language's variants, or None. Automatisch kiest de variant van de regio van de computer, op basis van de tijdzone en de regionale instellingen. De locatie van de computer wordt niet opgezocht of ergens naartoe gestuurd.
+**Opties**: Automatisch, een van de varianten van de mediataal, of Geen. Automatisch kiest de variant van de regio van de computer, op basis van de tijdzone en de regionale instellingen. De locatie van de computer wordt niet opgezocht of ergens naartoe gestuurd.
 
 **Standaard**: Automatisch voor nieuwe profielen, Geen voor profielen die zijn gemaakt voordat deze instelling bestond
 
@@ -452,7 +452,7 @@ Deze instellingen staan in de categorie **Integraties**.
 
 M³ kan media aan je vergaderingen toevoegen vanuit een map die gesynchroniseerd wordt door een cloudopslag-app, zoals Dropbox, OneDrive, iCloud Drive of Google Drive. Dit is handig als anderen media voor hun onderdelen voorbereiden en met je delen, of als M³ op meer dan één computer wordt gebruikt. Een map op deze computer of op je netwerk werkt ook.
 
-M³ maakt in de gedeelde map een map aan voor elke komende vergadering, met de datum van de vergadering als naam in de vorm jaar-maand-dag (bijvoorbeeld `2026-03-25`). Zet foto's, video's, audiobestanden of JW Library-afspeellijsten in de map van een vergadering, en ze worden automatisch toegevoegd aan de medialijst van die vergadering. Wil je bestanden voor een andere dag toevoegen, maak dan een map voor die dag aan met een naam in dezelfde vorm. Al het andere in de gedeelde map wordt genegeerd.
+M³ creates a folder inside the shared folder for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`). Zet foto's, video's, audiobestanden of JW Library-afspeellijsten in de map van een vergadering, en ze worden automatisch toegevoegd aan de medialijst van die vergadering. Wil je bestanden voor een andere dag toevoegen, maak dan een map voor die dag aan met een naam in dezelfde vorm. Al het andere in de gedeelde map wordt genegeerd.
 
 :::tip Tip
 
