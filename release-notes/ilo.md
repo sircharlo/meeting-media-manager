@@ -332,7 +332,7 @@ Para iti kompleto a listaan dagiti nabaliwan iti nagbaetan dagiti bersion, kitae
 ### ✨ Dagiti Baro a Feature
 
 - 🎵 **I-play ti Background Music Bayat Dagiti Video**: Mabalinen nga agtuloy nga agtokar ti background music bayat a mabuybuya dagiti video.
-- 🎥 **Video ti Kamera para iti Media iti Sign Language**: Mabalinen nga ipakita ti live a video ti kamera iti window ti media, nangnangruna para kadagiti agus-usar iti sign language.
+- 🎥 **Video ti Kamera para iti Media iti Sign Language**: Mabalinen nga ipakita ti live a video ti kamera iti window ti media, nangnangruna para kadagiti agar-aramat iti sign language.
 - 📅 **Automatiko a Petsa ken Background ti Memorial**: Automatiko a birokan ken i-set ti petsa ti Memorial, ken isagana ti background a ladawan para iti Memorial.
 - 📜 **Ipakita ti Release Notes iti App**: Maipakitan ti release notes iti mismo nga app tapno nalaka a makita dagiti agar-aramat dagiti nabaliwan kalpasan ti update.
 
