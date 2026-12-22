@@ -183,7 +183,7 @@ M³ nima vgrajenega snemalnika, lahko pa pomaga pri nadzoru snemanja na dva nač
 Če shranjuješ datoteke za shode v aplikaciji za shranjevanje v oblaku, kot je Dropbox, OneDrive, iCloud Drive ali Google Drive, lahko M³ samodejno doda datoteke k ustreznemu shodu:
 
 1. Izberi mapo v svoji aplikaciji za shranjevanje v oblaku, v čarovniku za nastavitev ali v **Nastavitve** > **Povezovanje** > **Mapa v skupni rabi**. Najboljša je nova mapa, ki se uporablja samo za to.
-2. M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`).
+2. M³ v njej ustvari mapo za vsak prihajajoči shod, poimenovano z datumom shoda, zapisanim kot leto-mesec-dan, ki mu sledi dan v tednu (na primer `2026-03-25 sreda`).
 3. Kadar koli je potrebno, daj fotografije, videoposnetke, avdioposnetke ali sezname predvajanja iz JW Library v mapo posameznega shoda. Samodejno bodo dodani na seznam multimedijske vsebine za ta shod na vsakem računalniku, ki uporablja isto mapo.
 4. Če želiš dodati datoteke za drug dan, ustvari zanj mapo, poimenovano na enak način.
 
