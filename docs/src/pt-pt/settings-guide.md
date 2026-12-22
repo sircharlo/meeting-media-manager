@@ -68,7 +68,7 @@ O nome da sua congregação. É utilizado para organização e apresentação.
 
 **Predefinição**: Vazio (a definir durante a configuração)
 
-### Media Language {#meeting-language}
+### Língua da Multimédia {#meeting-language}
 
 <!-- **Setting**: `lang` -->
 
@@ -78,7 +78,7 @@ A língua principal para descarregar a multimédia. Deve corresponder à língua
 
 **Predefinição**: Inglês (E)
 
-### Secondary Media Language {#fallback-language}
+### Língua Secundária da Multimédia {#fallback-language}
 
 <!-- **Setting**: `langFallback` -->
 
@@ -92,13 +92,13 @@ Uma segunda língua a utilizar quando a multimédia não estiver disponível na 
 
 <!-- **Setting**: `langVariant` -->
 
-Some videos are also available in a regional variant of the media language, such as Canadian French for French. This setting chooses that variant, and only shows when the media language has one.
+Alguns vídeos também estão disponíveis numa variante regional da língua da multimédia, como o francês canadiano para o francês. Esta definição escolhe essa variante e só aparece quando a língua da multimédia tem uma.
 
 Quando um vídeo está disponível na variante, o M³ usa essa versão se tiver a mesma duração da habitual: é então o mesmo filme, com a sua própria banda sonora. Se as duas não tiverem a mesma duração, a versão da variante pode ser uma edição mais antiga ou mais recente do vídeo, por isso o M³ mantém a habitual e assinala o vídeo na lista de multimédia com um botão laranja. Clique nele para comparar ambas as versões lado a lado, com imagens retiradas de ambas nos mesmos momentos, e escolher a que usar. O M³ lembra-se dessa escolha para o vídeo.
 
-When the local version is the same film (or chosen by hand), M³ looks for it first, then the media language, then the secondary media language. Otherwise, M³ looks in the media language first, then the variant, then the secondary media language.
+Quando a versão local é o mesmo filme (ou escolhida manualmente), o M³ procura-a primeiro, depois a língua da multimédia e depois a língua secundária da multimédia. Caso contrário, o M³ procura primeiro na língua da multimédia, depois na variante e depois na língua secundária da multimédia.
 
-**Options**: Automatic, one of the media language's variants, or None. Automático escolhe a variante da região do computador, a partir do fuso horário e das definições regionais. A localização do computador não é procurada nem enviada para nenhum lugar.
+**Opções**: Automático, uma das variantes da língua da multimédia ou Nenhum. Automático escolhe a variante da região do computador, a partir do fuso horário e das definições regionais. A localização do computador não é procurada nem enviada para nenhum lugar.
 
 **Predefinição**: Automático para novos perfis, Nenhum para perfis criados antes de esta definição existir
 
@@ -452,7 +452,7 @@ Estas definições estão na categoria **Integrações**.
 
 O M³ pode adicionar multimédia às suas reuniões a partir de uma pasta mantida sincronizada por uma aplicação de armazenamento na nuvem, como o Dropbox, OneDrive, iCloud Drive ou Google Drive. Isto é útil quando outras pessoas preparam a multimédia para as suas partes e a partilham consigo, ou quando o M³ é utilizado em mais do que um computador. Também funciona com uma pasta neste computador ou na sua rede.
 
-O M³ cria dentro da pasta partilhada uma pasta para cada reunião futura, com a data da reunião como nome, no formato ano-mês-dia (por exemplo, `2026-03-25`). Coloque fotografias, vídeos, ficheiros de áudio ou listas de reprodução da JW Library na pasta de uma reunião, e serão adicionados automaticamente à lista de multimédia dessa reunião. Para adicionar ficheiros para outro dia, crie uma pasta para esse dia, com o nome no mesmo formato. Tudo o resto que estiver na pasta partilhada é ignorado.
+M³ creates a folder inside the shared folder for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`). Coloque fotografias, vídeos, ficheiros de áudio ou listas de reprodução da JW Library na pasta de uma reunião, e serão adicionados automaticamente à lista de multimédia dessa reunião. Para adicionar ficheiros para outro dia, crie uma pasta para esse dia, com o nome no mesmo formato. Tudo o resto que estiver na pasta partilhada é ignorado.
 
 :::tip Dica
 
