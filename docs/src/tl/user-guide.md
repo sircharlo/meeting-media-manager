@@ -349,7 +349,7 @@ Magdagdag ng media mula sa isang folder na naka-sync sa isang cloud storage app,
 
 1. **I-on ito** - Sumagot ng "Oo" kapag nagtanong ang setup wizard tungkol sa mga cloud storage app, o pumunta sa **Mga Setting** > **Mga Integration** > **Naka-share na folder** at i-on ang **Magdagdag ng media mula sa naka-share na folder**
 2. **Pumili ng folder** - Pumili ng folder sa loob ng cloud storage app mo, mas mabuti kung bagong folder na para lang dito
-3. **Dated Folders** - M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`)
+3. **Mga folder na may petsa** - Gumagawa ang M³ ng folder sa loob nito para sa bawat darating na pulong, na ang pangalan ay ang petsa ng pulong sa ayos na taon-buwan-araw, kasunod ang araw ng linggo (halimbawa, `2026-03-25 Miyerkules`)
 4. **Magdagdag ng mga file** - Maglagay ng mga larawan, video, audio file, o JW Library playlist sa folder ng isang pulong, at awtomatikong idadagdag ang mga ito sa listahan ng media ng pulong na iyon. Para sa ibang araw, gumawa ng folder na pinangalanan sa ganoon ding paraan
 5. **Mga nakaraang folder** - Kapag tapos na ang isang linggo, dine-delete ng M³ ang mga folder ng linggong iyon at ang mga file sa loob nito, para sa lahat ng gumagamit ng naka-share na folder. I-off ang **I-delete ang mga folder ng nakaraang mga pulong** para maitabi ang mga ito
 
