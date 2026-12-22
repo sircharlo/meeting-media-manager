@@ -316,11 +316,11 @@ Azimio la juu zaidi kwa faili za media zilizopakuliwa.
 
 **Chaguo-msingi**: 720p
 
-#### Jumuisha Media za Machapisho {#include-printed-media}
+#### Jumuisha Media ya Machapisho {#include-printed-media}
 
 <!-- **Setting**: `includePrinted` -->
 
-Jumuisha media za machapisho yaliyochapishwa kwenye upakuaji wa media.
+Jumuisha media ya machapisho yaliyochapishwa kwenye upakuaji wa media.
 
 **Chaguo-msingi**: `true`
 
@@ -548,7 +548,7 @@ Muundo wa hesabu kushuka wa **Saa ya analojia yenye upinde wa muda** huonyesha m
 
 <!-- **Settings**: `timerEnableMeetingCountdown`, `timerMeetingCountdownMinutes`, `timerEnableMeetingAheadBehind` -->
 
-Onyesha hesabu kushuka kabla ya mikutano iliyoratibiwa na, kwa hiari, onyesha kama mkutano uko mbele au nyuma ya ratiba. Hesabu kushuka ya mkutano huonekana tu kwenye onyesho la kipima muda, si kwenye onyesho kuu la media.
+Onyesha hesabu kushuka kabla ya mikutano iliyoratibiwa na, kwa hiari, onyesha kama mkutano uko mbele au nyuma ya ratiba. Hesabu kushuka ya mkutano huonekana tu kwenye onyesho la kipima muda, si kwenye skrini kuu ya media.
 
 ### Mwonekano wa Kipima Muda na Muda wa Ziada {#timer-appearance-and-overtime}
 
@@ -684,7 +684,7 @@ Zoom huweka alama ya mikono iliyoinuliwa kwa lugha yake, kwa hiyo M³ kwanza ina
 M³ inaweza kuweka dirisha la mkutano la Zoom, na dirisha lake kuu mwenyewe, mahali unapotaka kwenye skrini zako. Msaidizi wa usanidi huuliza mahali kwa hatua mbili, ambazo kitufe cha **Chagua mpangilio** hapa hufungua tena wakati wowote:
 
 1. Kwenye ramani ya skrini zako jinsi zilivyopangwa, chagua skrini kwa ajili ya mkutano wa Zoom. Skrini ambayo dirisha la media huijaza haitolewi kamwe. Ikiwa skrini ya Zoom si ile ambayo M³ ipo, chagua kama Zoom inayo yenyewe au inaishiriki na M³ (M³ basi huhamia huko pia).
-2. Kwenye mchoro wa skrini hiyo kwa umbo lake halisi, kokota kitenganishi ili kuishiriki kati ya M³ na Zoom. Inashikilia uwiano wa kawaida (nusu, theluthi, robo na kadhalika); shikilia `Alt` ili kuikokota kwa uhuru. Kigawanyaji hakiweki dirisha kuwa dogo kuliko kiasi kinachowezekana: Zoom huhitaji nafasi zaidi wakati orodha yake ya washiriki ikiwa wazi. Kwenye skrini ya wima, madirisha mawili huwekwa moja juu ya jingine.
+2. Kwenye mchoro wa skrini hiyo kwa umbo lake halisi, buruta kigawanyaji ili kuishiriki kati ya M³ na Zoom. Inashikilia uwiano wa kawaida (nusu, theluthi, robo na kadhalika); shikilia `Alt` ili kuiburuta kwa uhuru. Kigawanyaji hakiweki dirisha kuwa dogo kuliko kiasi kinachowezekana: Zoom huhitaji nafasi zaidi wakati orodha yake ya washiriki ikiwa wazi. Kwenye skrini ya wima, madirisha mawili huwekwa moja juu ya jingine.
 
 Mara mkutano unapoanza, M³ hufungua orodha ya washiriki wa Zoom ikiwa uliomba hivyo, kisha huweka madirisha yote mawili mahali pake. Tangu hapo, huweka Zoom mahali inapostahili: Zoom inaposogeza au kubadilisha ukubwa wa dirisha lake lenyewe, baada ya kushiriki skrini au orodha yake ya washiriki inapofungwa au kufunguliwa, M³ hurudisha mahali pake. Ikiwa wewe mwenyewe unasogeza au kubadilisha ukubwa wa Zoom, M³ huiacha mahali ulipo iweka hadi mkutano unaofuata. Kila mara M³ inaposogeza Zoom yenyewe, arifa hufahamisha hivyo, ikiwa na vitufe viwili ikiwa hilo linaweza kukusumbua: **Acha Zoom kama ilivyo** huacha kufanya hivyo hadi M³ ianzishwe upya, na **Zima hili** huzima mpangilio wa madirisha hadi uiwashwe tena hapa. Skrini zinapounganishwa au kuondolewa, M³ hupanga madirisha tena; ikiwa skrini ya Zoom haipo tena, Zoom hushiriki skrini ya M³ na M³ hukujulisha hivyo.
 
@@ -710,7 +710,7 @@ Wezesha miunganisho ya OBS Studio kwa kubadilisha scene kiotomatiki.
 
 :::warning Dokezo Muhimu
 
-**Usanidi wa Sauti Unahitajika**: Miunganisho ya OBS Studio hushughulikia kushiriki skrini tu. Sauti kutoka media za M³ **haisambazwi kiotomatiki** kwa washiriki wa Zoom unapotumia OBS Studio. Lazima usanidi mipangilio ya Sauti Asili ya Zoom au utumie “Share Computer Sound” ili kuhakikisha washiriki wa mkutano wanaweza kusikia media. Tazama [Mwongozo wa Mtumiaji](/user-guide#audio-configuration) kwa maelekezo ya kina ya usanidi wa sauti.
+**Usanidi wa Sauti Unahitajika**: Miunganisho ya OBS Studio hushughulikia kushiriki skrini tu. Sauti kutoka media ya M³ **haisambazwi kiotomatiki** kwa washiriki wa Zoom unapotumia OBS Studio. Lazima usanidi mipangilio ya Sauti Asili ya Zoom au utumie “Share Computer Sound” ili kuhakikisha washiriki wa mkutano wanaweza kusikia media. Tazama [Mwongozo wa Mtumiaji](/user-guide#audio-configuration) kwa maelekezo ya kina ya usanidi wa sauti.
 
 **Dokezo**: Miunganisho ya Zoom hutumia kushiriki skrini asili ya Zoom, ambayo hushughulikia sauti kwa urahisi zaidi kuliko miunganisho ya OBS Studio.
 
@@ -751,7 +751,7 @@ Sanidi ni scene zipi za OBS za kutumia kwa madhumuni tofauti:
 
 :::warning Dokezo Muhimu
 
-**Usanidi wa Sauti Unahitajika**: Miunganisho ya OBS Studio hushughulikia kubadilisha video/scene tu. Sauti kutoka media za M³ **haisambazwi kiotomatiki** kwa Zoom au OBS. Mtiririko wa video hufanya kazi kama kamera pepe isiyo na sauti, kama vile webcam. Lazima usanidi mipangilio ya Sauti Asili ya Zoom au utumie “Share Computer Sound” ili kuhakikisha washiriki wa mkutano wanaweza kusikia media. Tazama [Mwongozo wa Mtumiaji](/user-guide#audio-configuration) kwa maelekezo ya kina ya usanidi wa sauti.
+**Usanidi wa Sauti Unahitajika**: Miunganisho ya OBS Studio hushughulikia kubadilisha video/scene tu. Sauti kutoka media ya M³ **haisambazwi kiotomatiki** kwa Zoom au OBS. Mtiririko wa video hufanya kazi kama kamera pepe isiyo na sauti, kama vile webcam. Lazima usanidi mipangilio ya Sauti Asili ya Zoom au utumie “Share Computer Sound” ili kuhakikisha washiriki wa mkutano wanaweza kusikia media. Tazama [Mwongozo wa Mtumiaji](/user-guide#audio-configuration) kwa maelekezo ya kina ya usanidi wa sauti.
 
 **Njia Mbadala**: Fikiria kutumia miunganisho ya Zoom badala yake, kwa kuwa hutumia kushiriki skrini asili ya Zoom, ambayo hushughulikia sauti kwa urahisi zaidi.
 
@@ -860,13 +860,13 @@ Onyesha aikoni tu kwa kitufe cha “Ongeza media zaidi”/“Ongeza wimbo” kwe
 
 **Chaguo-msingi**: `true`
 
-### Kishikio cha Kukokota Media {#media-drag-handle}
+### Kishikio cha Kuburuta Media {#media-drag-handle}
 
-#### Onyesha Kishikio cha Kukokota {#show-media-drag-handle}
+#### Onyesha Kishikio cha Kuburuta {#show-media-drag-handle}
 
 <!-- **Setting**: `showMediaDragHandle` -->
 
-Onyesha kishikio kidogo kwenye kila kipengele cha media ili kukikokota ukipange upya. Vipengele vya media vinaweza kupangwa upya kila wakati kwa kuvikokota popote vilipo; hii huathiri tu kama aikoni ya kishikio yenyewe inaonyeshwa.
+Onyesha kishikio kidogo kwenye kila kipengele cha media ili kukiburuta ukipange upya. Vipengele vya media vinaweza kupangwa upya kila wakati kwa kuviburuta popote vilipo; hii huathiri tu kama aikoni ya kishikio yenyewe inaonyeshwa.
 
 **Chaguo-msingi**: `true`
 
@@ -971,7 +971,7 @@ Chagua jinsi M³ inavyotumia GPU kwenye kompyuta hii. Huu ni mpangilio wa kompyu
 **Chaguo**:
 
 - **Uharakishaji kamili**: kila kitu huchorwa na kusimbuliwa na GPU. Utendaji bora; tumia hii usipoona hitilafu za picha.
-- **Kiolesura cha programu, video kwa maunzi**: kiolesura huchorwa kwenye CPU huku usimbuaji na uonyeshaji wa video vikibaki kwenye GPU. Huifanya video iende laini, lakini kuburuta na kusogeza madirisha kunaweza kuwa polepole zaidi. Hili ndilo suluhisho linalopendekezwa kwa hitilafu za picha, kumeremeta au skrini nyeusi.
+- **Kiolesura cha programu, video kwa maunzi**: kiolesura huchorwa kwenye CPU huku usimbuaji na uonyeshaji wa video vikibaki kwenye GPU. Huifanya video iende laini, lakini kusogeza ukurasa na kuhamisha madirisha kunaweza kuwa polepole zaidi. Hili ndilo suluhisho linalopendekezwa kwa hitilafu za picha, kumeremeta au skrini nyeusi.
 - **Kwa programu tu**: haitumii GPU kabisa. Chaguo la polepole zaidi kwa video; litumie tu ikiwa hali nyingine bado zinaonyesha matatizo.
 
 **Chaguo-msingi**: Uharakishaji kamili
