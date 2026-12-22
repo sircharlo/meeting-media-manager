@@ -592,7 +592,7 @@ Il dispositivo riproduce il file da sé, senza audio, quindi questo computer non
 
 <!-- **Settings**: `remoteViewFocusLayout` -->
 
-Mostra il tempo in un grande anello di avanzamento al posto del tempo semplice: verde acqua finché c'è tempo in abbondanza, giallo nell'ultimo minuto, poi rosso con il tempo di superamento (`+02:18`). Accanto sono elencate le mani alzate, nell'ordine in cui sono state alzate, le prime quattro con il nome e le altre con un numero, e ogni nuova mano fa comparire per qualche secondo un banner “Mano alzata”.
+Mostra il tempo in un grande anello di avanzamento al posto del tempo semplice: verde acqua finché c'è tempo in abbondanza, giallo nell'ultimo minuto, poi rosso con il tempo di superamento (`+02:18`). Accanto sono elencate le mani alzate, nell'ordine in cui sono state alzate, le prime quattro con il nome e le altre con un numero, e ogni nuova mano fa comparire per qualche secondo un banner "Mano alzata".
 
 **Predefinito**: `true`
 
@@ -710,7 +710,7 @@ Abilita l'integrazione con OBS Studio per il cambio automatico di scena.
 
 :::warning Nota importante
 
-**Configurazione audio necessaria**: l'integrazione con OBS Studio gestisce solo la condivisione dello schermo. L'audio dei media di M³ **non viene trasmesso automaticamente** ai partecipanti su Zoom quando si usa OBS Studio. Devi configurare le impostazioni dell'Audio originale di Zoom o usare «Condividi audio del computer» per garantire che i partecipanti all'adunanza possano sentire i media. Consulta la [Guida utente](/user-guide#audio-configuration) per istruzioni dettagliate sulla configurazione dell'audio.
+**Configurazione audio necessaria**: l'integrazione con OBS Studio gestisce solo la condivisione dello schermo. L'audio dei media di M³ **non viene trasmesso automaticamente** ai partecipanti su Zoom quando si usa OBS Studio. Devi configurare le impostazioni dell'Audio originale di Zoom o usare "Condividi audio del computer" per garantire che i partecipanti all'adunanza possano sentire i media. Consulta la [Guida utente](/user-guide#audio-configuration) per istruzioni dettagliate sulla configurazione dell'audio.
 
 **Nota**: l'integrazione con Zoom usa la condivisione dello schermo nativa di Zoom, che gestisce l'audio in modo più fluido rispetto all'integrazione con OBS Studio.
 
@@ -751,7 +751,7 @@ Configura quali scene di OBS usare per scopi diversi:
 
 :::warning Nota importante
 
-**Configurazione audio necessaria**: l'integrazione con OBS Studio gestisce solo il video/il cambio di scena. L'audio dei media di M³ **non viene trasmesso automaticamente** a Zoom o OBS. Il flusso video funziona come una videocamera virtuale senza audio, proprio come una webcam. Devi configurare le impostazioni dell'Audio originale di Zoom o usare «Condividi audio del computer» per garantire che i partecipanti all'adunanza possano sentire i media. Consulta la [Guida utente](/user-guide#audio-configuration) per istruzioni dettagliate sulla configurazione dell'audio.
+**Configurazione audio necessaria**: l'integrazione con OBS Studio gestisce solo il video/il cambio di scena. L'audio dei media di M³ **non viene trasmesso automaticamente** a Zoom o OBS. Il flusso video funziona come una videocamera virtuale senza audio, proprio come una webcam. Devi configurare le impostazioni dell'Audio originale di Zoom o usare "Condividi audio del computer" per garantire che i partecipanti all'adunanza possano sentire i media. Consulta la [Guida utente](/user-guide#audio-configuration) per istruzioni dettagliate sulla configurazione dell'audio.
 
 **Alternativa**: valuta di usare invece l'integrazione con Zoom, poiché usa la condivisione dello schermo nativa di Zoom che gestisce l'audio in modo più fluido.
 
@@ -1021,5 +1021,5 @@ Disabilita completamente i download automatici dei media. Usa questa opzione sol
 - Se l'integrazione con OBS non funziona, verifica le impostazioni della porta e della password
 - Se le prestazioni sono lente, prova ad abilitare la cache extra o a ridurre la risoluzione
 - Se hai problemi con le lingue, controlla le impostazioni della lingua sia dell'interfaccia sia dei media
-- Se i partecipanti su Zoom non riescono a sentire l'audio dei media, configura le impostazioni dell'Audio originale di Zoom o usa «Condividi audio del computer»
+- Se i partecipanti su Zoom non riescono a sentire l'audio dei media, configura le impostazioni dell'Audio originale di Zoom o usa "Condividi audio del computer"
 - **Suggerimento**: valuta di usare l'integrazione con Zoom invece di OBS Studio per una gestione dell'audio più semplice
