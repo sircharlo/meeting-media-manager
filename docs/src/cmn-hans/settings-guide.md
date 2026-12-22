@@ -68,7 +68,7 @@
 
 **默认**：空（需要在初始设置期间设置）
 
-### Media Language {#meeting-language}
+### 媒体语言 {#meeting-language}
 
 <!-- **Setting**: `lang` -->
 
@@ -78,7 +78,7 @@
 
 **默认**：英语
 
-### Secondary Media Language {#fallback-language}
+### 备用媒体语言 {#fallback-language}
 
 <!-- **Setting**: `langFallback` -->
 
@@ -92,13 +92,13 @@
 
 <!-- **Setting**: `langVariant` -->
 
-Some videos are also available in a regional variant of the media language, such as Canadian French for French. This setting chooses that variant, and only shows when the media language has one.
+有些视频还提供媒体语言的区域变体，例如法语的加拿大法语版本。此设置用于选择该变体，并且只在媒体语言有变体时显示。
 
 当视频有变体版本时，如果该版本与常规版本时长相同，M³ 会使用该版本：这时它是同一部影片，只是音轨不同。如果两者时长不同，变体版本可能是该视频的较旧或较新版本，因此 M³ 会保留常规版本，并在媒体列表中用橙色按钮标记该视频。点击它可并排比较两个版本，画面取自两个版本的同一时刻，从而选择要使用的版本。 M³ 会记住该视频的这个选择。
 
-When the local version is the same film (or chosen by hand), M³ looks for it first, then the media language, then the secondary media language. Otherwise, M³ looks in the media language first, then the variant, then the secondary media language.
+当本地版本是同一部影片（或由你手动选择）时，M³ 会先查找它，然后查找媒体语言，再查找备用媒体语言。否则，M³ 会先查找媒体语言，然后查找变体，再查找备用媒体语言。
 
-**Options**: Automatic, one of the media language's variants, or None. 自动会根据这台计算机的时区和区域设置选择其所在地区的变体。不会查询这台计算机的位置，也不会将其发送到任何地方。
+**选项**：自动、媒体语言的某个变体，或无。自动会根据这台计算机的时区和区域设置选择其所在地区的变体。不会查询这台计算机的位置，也不会将其发送到任何地方。
 
 **默认**：新配置为自动；在此设置出现之前创建的配置为无
 
@@ -452,7 +452,7 @@ whether the media window feature is enabled at all). -->
 
 M³ 可以从由云存储应用（例如 Dropbox、OneDrive、iCloud Drive 或 Google Drive）同步的文件夹中，将媒体添加到您的聚会。当其他人为自己的节目准备媒体并共享给您，或在多台电脑上使用 M³ 时，这项功能非常有用。也可以使用这台电脑上或网络上的文件夹。
 
-M³ 会在共享文件夹中为每个即将举行的聚会创建一个文件夹，并以聚会日期按“年-月-日”的格式命名（例如 `2026-03-25`）。将照片、视频、音频文件或 JW Library 播放列表放入聚会的文件夹，它们就会自动添加到该聚会的媒体列表中。如需为其他日期添加文件，请为该日期创建一个按相同方式命名的文件夹。共享文件夹中的其他内容都会被忽略。
+M³ creates a folder inside the shared folder for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`). 将照片、视频、音频文件或 JW Library 播放列表放入聚会的文件夹，它们就会自动添加到该聚会的媒体列表中。如需为其他日期添加文件，请为该日期创建一个按相同方式命名的文件夹。共享文件夹中的其他内容都会被忽略。
 
 :::tip 小贴士
 
