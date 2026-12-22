@@ -68,7 +68,7 @@ Der Name Ihrer Versammlung. Dieser wird zu Organisations- und Anzeigezwecken ver
 
 **Standard**: Leer (muss während der Einrichtung festgelegt werden)
 
-### Media Language {#meeting-language}
+### Mediensprache {#meeting-language}
 
 <!-- **Setting**: `lang` -->
 
@@ -78,7 +78,7 @@ Die primäre Sprache für Medien-Downloads. Dies sollte der Sprache entsprechen,
 
 **Standard**: Englisch
 
-### Secondary Media Language {#fallback-language}
+### Sekundäre Mediensprache {#fallback-language}
 
 <!-- **Setting**: `langFallback` -->
 
@@ -92,13 +92,13 @@ Eine sekundäre Sprache, die verwendet wird, wenn Medien in der primären Sprach
 
 <!-- **Setting**: `langVariant` -->
 
-Some videos are also available in a regional variant of the media language, such as Canadian French for French. This setting chooses that variant, and only shows when the media language has one.
+Einige Videos gibt es auch in einer regionalen Variante der Mediensprache, zum Beispiel kanadisches Französisch für Französisch. Diese Einstellung wählt diese Variante und wird nur angezeigt, wenn die Mediensprache eine hat.
 
 Wenn ein Video in der Variante verfügbar ist, verwendet M³ diese Version, wenn sie genauso lang ist wie die übliche: Dann ist es derselbe Film mit eigener Tonspur. Wenn die beiden nicht gleich lang sind, ist die Version der Variante möglicherweise eine ältere oder neuere Ausgabe des Videos, daher behält M³ die übliche Version und markiert das Video in der Medienliste mit einer orangefarbenen Schaltfläche. Klicken Sie darauf, um beide Versionen nebeneinander zu vergleichen, mit Bildern aus beiden zur selben Zeit, und die zu verwendende Version zu wählen. M³ merkt sich diese Wahl für das Video.
 
-When the local version is the same film (or chosen by hand), M³ looks for it first, then the media language, then the secondary media language. Otherwise, M³ looks in the media language first, then the variant, then the secondary media language.
+Wenn die lokale Version derselbe Film ist (oder manuell gewählt wurde), sucht M³ zuerst nach ihr, dann in der Mediensprache, dann in der sekundären Mediensprache. Andernfalls sucht M³ zuerst in der Mediensprache, dann in der Variante, dann in der sekundären Mediensprache.
 
-**Options**: Automatic, one of the media language's variants, or None. Automatisch wählt die Variante der Region des Computers anhand seiner Zeitzone und seiner regionalen Einstellungen. Der Standort des Computers wird nicht abgefragt und nicht weitergegeben.
+**Optionen**: Automatisch, eine der Varianten der Mediensprache, oder Keine. Automatisch wählt die Variante der Region des Computers anhand seiner Zeitzone und seiner regionalen Einstellungen. Der Standort des Computers wird nicht abgefragt und nicht weitergegeben.
 
 **Standard**: Automatisch für neue Profile, Keine für Profile, die vor dieser Einstellung erstellt wurden
 
@@ -452,7 +452,7 @@ Diese Einstellungen befinden sich in der Kategorie **Integrationen**.
 
 M³ kann Ihren Zusammenkünften Medien aus einem Ordner hinzufügen, der von einer Cloud-Speicher-App wie Dropbox, OneDrive, iCloud Drive oder Google Drive synchronisiert wird. Das ist nützlich, wenn andere Medien für ihre Programmpunkte vorbereiten und mit Ihnen teilen oder wenn M³ auf mehreren Computern verwendet wird. Ein Ordner auf diesem Computer oder in Ihrem Netzwerk funktioniert ebenfalls.
 
-M³ legt im geteilten Ordner für jede anstehende Zusammenkunft einen Ordner an, der nach ihrem Datum im Format Jahr-Monat-Tag benannt ist (zum Beispiel `2026-03-25`). Legen Sie Fotos, Videos, Audiodateien oder JW Library-Wiedergabelisten in den Ordner einer Zusammenkunft, und sie werden automatisch zur Medienliste dieser Zusammenkunft hinzugefügt. Um Dateien für einen anderen Tag hinzuzufügen, erstellen Sie dafür einen Ordner, der auf die gleiche Weise benannt ist. Alles andere im geteilten Ordner wird ignoriert.
+M³ creates a folder inside the shared folder for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`). Legen Sie Fotos, Videos, Audiodateien oder JW Library-Wiedergabelisten in den Ordner einer Zusammenkunft, und sie werden automatisch zur Medienliste dieser Zusammenkunft hinzugefügt. Um Dateien für einen anderen Tag hinzuzufügen, erstellen Sie dafür einen Ordner, der auf die gleiche Weise benannt ist. Alles andere im geteilten Ordner wird ignoriert.
 
 :::tip Tipp
 
