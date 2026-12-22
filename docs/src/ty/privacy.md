@@ -1,6 +1,6 @@
 # Fa’aturera’a o te mau ha’amāramaramara’a nō ni’a iā ’oe {#privacy-policy}
 
-Effective date: December 22, 2026
+Taio mahana e mana ai: 22 nō Titema 2026
 
 E porotarama tāmoni ’ore ’e puna matara te Meeting Media Manager (M³), tei hāmanihia e te mau rima tauturu. Te fa’ata’a nei teie fa’aturera’a e aha te mau ha’amāramaramara’a tā M³ e ha’apa’o ’e i hea te reira e haere ai. E mana teie fa’aturera’a i ni’a i te mau version ato’a o M³: te mau porotarama fa’atā’atira’a ’e te version Portable nō ni’a mai i teie reni natirara, ’e te mau version i roto i te Microsoft Store ’e te Snap Store.
 
@@ -13,8 +13,8 @@ E vaiiho M³ i teie mau mea i roto i tōna fā’ari parau ha’amāramaramara�
 - te mau fa’anahora’a o te amuira’a ’aore rā o te pupu tā’itahi, mai tōna i’oa, te mau mahana ’e te mau hora o te mau putuputura’a, te reo ’e te mau tū’atira’a;
 - te mau media ’e te mau papai tāna e tātari, ’e te mau media tā ’oe e ’āmui;
 - te parau huna nō OBS Studio, mai te peu e fa’a’ohipa ’oe i te reira. E fa’ahuna M³ i taua parau huna ra nā roto i te vaira’a parau huna o tā ’oe fa’anahora’a tōna’o (OS) ’ia vai ana te reira; ’ia ’ore, e ha’aputu M³ i taua parau huna ra ei pāpa’ira’a matara noa ’e e fa’a’ite ’oia iā ’oe i te reira;
-- your Zoom integration settings, if you use it;
-- a log of what M³ did during its last 5 sessions, for debug packages (see below). M³ leaves out of it the names of your folders and files, the web addresses it doesn't use itself, and your computer's and your user's names.
+- tā ’oe mau fa’anahora’a nō te tū’atira’a iā Zoom, mai te peu e fa’a’ohipa ’oe i te reira;
+- te hō’ē pāpa’ira’a ’ohipa o te mau mea tā M³ i rave i roto i nā taime fa’a’ohipara’a hope’a e 5, nō te mau pū’ohu hi’opo’ara’a (’a hi’o i raro nei). E vaiiho M³ i rapae i te reira i te mau i’oa o tā ’oe mau fā’ari parau ’e mau dosie, te mau vāhi noho tahua natirara ’aita ’oia iho e fa’a’ohipa, ’e te i’oa o tō ’oe roro uira ’e tō ’oe i’oa ta’ata fa’a’ohipa.
 
 Tē vai ra te tahi o teie mau fa’anahora’a i roto i te mau parau nō te hapa (’a hi’o i raro nei), ’aita roa rā te mau fa’anahora’a e nehenehe e fa’a’ite ’o vai ’oe ’aore rā ’o fea tā ’oe amuira’a.
 
@@ -38,7 +38,7 @@ E hāpono M³ i te mau ha’amāramaramara’a hi’opo’ara’a iā [Sentry](h
 
 **Te mau ha’amāramaramara’a nō te vitiviti**, i roto i te mau taime fa’a’ohipara’a ato’a: e hia te maoro ’ia matara te mau ’api o M³, ’e e hia te maoro o tāna mau anira’a i te mau roro uira tāvini i raro nei, ’e tō rātou vāhi noho.
 
-**Debug packages**, only when you send one, with **Send a debug package** in M³'s About window. A package can hold information about your system, its screens and its graphics, M³'s log of its last 5 sessions, its settings and what it was doing; you choose which of these to send, and M³ shows you exactly what each one holds before you send it. Besides what's listed below, M³ leaves out of a package what you named or wrote in M³: the names of custom sections, dividers and checklist items, the titles of the media you add, your notes, the names of paired devices, and the names of OBS Studio scenes, which become "scene 1", "scene 2" and so on. A package gets a short code, which you can give when you report a problem so that the developers can find it. Only M³'s maintainers can see it: it isn't posted anywhere public.
+**Te mau pū’ohu hi’opo’ara’a**, ’ia hāpono ana’e ’oe i te hō’ē, nā roto i te pitopito **’A hāpono i te hō’ē pū’ohu hi’opo’ara’a** i roto i te ha’amāramarama "Nō ni’a i teie apli" o M³. I roto i te hō’ē pū’ohu, e nehenehe e vai te mau ha’amāramaramara’a nō ni’a i tō ’oe roro uira, tōna mau paruai ’e tōna kāta hōho’a, te pāpa’ira’a ’ohipa a M³ nō nā taime fa’a’ohipara’a hope’a e 5, tōna mau fa’anahora’a ’e te ’ohipa tāna e rave ra; nā ’oe e mā’iti i te mau mea e hāponohia, ’e e fa’a’ite pāpū M³ iā ’oe i te mea i roto i te mea tā’itahi hou ’oe e hāpono ai. Hau atu i te mau mea i tāpura-hia i raro nei, e vaiiho M³ i rapae i te hō’ē pū’ohu i te mau i’oa ’e te mau parau tā ’oe i pāpa’i i roto iā M³: te mau i’oa o te mau tuha’a ta’a ’ē, o te mau rēni fa’ata’a ’e o te mau ’ohipa o te mau tāpura hi’opo’ara’a, te mau i’oa o te mau media tā ’oe e ’āmui, tā ’oe mau nota, te mau i’oa o te mau mātini i tā’amuhia, ’e te mau i’oa o te mau hōho’a ’āua OBS Studio, o te riro ’ei "scene 1", "scene 2" ’e te vai atu ra. E fāri’i te hō’ē pū’ohu i te hō’ē tāpa’o poto, tā ’oe e nehenehe e hōro’a ’ia fa’a’ite ’oe i te hō’ē fifi, ’ia ’ite mai te feiā hāmani i te reira. ’O te feiā e ha’apa’o ra iā M³ ana’e te ’ite i te reira: ’aita te reira e tu’uhia i te hō’ē vāhi matara i te ta’ata ato’a.
 
 ### Te mau mea tā M³ e vaiiho i rapae {#left-out}
 
