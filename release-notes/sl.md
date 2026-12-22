@@ -11,7 +11,7 @@ Za celoten seznam sprememb med različicami si oglejte našo datoteko CHANGELOG.
 - ✨ **OBS Studio in Zoom**: Nova nastavitev **Deli slike prek OBS Studia, videoposnetke pa prek Zooma** omogoča, da obe povezavi delujeta skupaj, kadar sta obe nastavljeni. Slike se v Zoomu prikazujejo prek OBS Studia, in sicer v prizoru za slike ali multimedijsko vsebino, medtem ko se videoposnetki in druga multimedijska vsebina delijo neposredno v Zoomu, OBS Studio pa ostane na prizoru kamere. Ta možnost je privzeto izklopljena in je na voljo v nastavitvah OBS Studia.
 - ✨ **Oddaljeni prikaz**: Z novo nastavitvijo **Dvignjene roke vedno prikaži kot seznam** so udeleženci Zooma, ki imajo dvignjeno roko, vedno na oštevilčenem seznamu ob časovniku, namesto velike rumene roke in vrstice z imeni, tudi brez osrednjega prikaza in brez slike ali videoposnetka. Privzeto je izklopljena, najdeš pa jo v Nastavitvah, pod Oddaljeni prikaz.
 - ✨ **Lokalna jezikovna različica**: Uporabi regionalno različico videoposnetka, kadar je na voljo na uradnem spletnem mestu, na primer kanadsko francoščino za francosko govorečo občino v Kanadi. M³ jo uporabi, če je enako dolga kot običajna različica, saj gre v tem primeru za isti videoposnetek z drugačnim zvokom. Če se dolžina razlikuje, gre za drug videoposnetek: M³ obdrži običajno različico in označi videoposnetek na seznamu multimedijske vsebine. Ta gumb odpre vzporedno primerjavo obeh različic s sličicami, zajetimi v istih trenutkih, da lahko izbereš želeno različico. Nova nastavitev **Lokalna jezikovna različica**, ki je na voljo pod jezikom multimedijske vsebine, izbere različico na podlagi časovnega pasu in regionalnih nastavitev računalnika, ne da bi preverjala njegovo lokacijo. Pri novih profilih je privzeto vklopljena. Pri obstoječih profilih ostane izklopljena, M³ pa predlaga njen vklop, kadar je za njihovo regijo na voljo ustrezna različica. Tudi brskalnik videoposnetkov označuje videoposnetke, ki so na voljo v lokalni jezikovni različici.
-- ✨ **Debug Packages**: When something goes wrong, send M³'s developers a debug package from the About window: information about your system, M³'s log of its last 5 sessions, its settings and what it was doing. Choose which of these to send, and see exactly what each one holds first. M³ leaves out what could identify you or your congregation, such as names, notes, passwords and the names of your folders and files, and only the developers can see it. The package gets a short code: **Report the problem on GitHub** opens the bug report form with that code, M³'s version and your operating system already filled in. **Report a problem**, also in the About window, suggests sending a package first, once per session.
+- ✨ **Diagnostični paketi**: Ko gre kaj narobe, razvijalcem M³ pošlji diagnostični paket iz okna »O tej aplikaciji«: podatke o tvojem sistemu, dnevnik M³ za zadnjih 5 sej, njegove nastavitve in to, kar je počel. Izberi, kaj od tega boš poslal, in si najprej natančno oglej, kaj vsebuje posamezen del. M³ izpusti vse, kar bi lahko identificiralo tebe ali tvojo občino, na primer imena, opombe, gesla ter imena tvojih map in datotek, paket pa lahko vidijo samo razvijalci. Paket dobi kratko kodo: gumb **Prijavi težavo na GitHubu** odpre obrazec za prijavo napake, v katerem so ta koda, različica M³ in tvoj operacijski sistem že vneseni. Gumb **Prijavi težavo**, ki je prav tako v oknu »O tej aplikaciji«, enkrat na sejo predlaga, da najprej pošlješ paket.
 
 ## v26.12.3
 
@@ -250,8 +250,8 @@ Za celoten seznam sprememb med različicami si oglejte našo datoteko CHANGELOG.
 ### ✨ Nove funkcije
 
 - ✨ **Čarovnik za nastavitev – korak za Zoom**: V čarovniku za nastavitev je bil dodan korak za povezovanje z Zoomom, kar omogoča lažjo začetno nastavitev.
-- ✨ **Izboljšave izbirnika zaslona**: V pojavnem oknu za prikaz se zdaj prikaže natančna vizualna predstavitev vseh zaslonov ter trenutna velikost in položaj glavnega okna. To olajša izbiro ustreznega zaslona za prikaz okna z multimedijsko vsebino.
-- ✨ **Prednostni zaslon za multimedijsko vsebino**: Aplikacija si bo zdaj zapomnila prednostni zaslon za prikaz okna z multimedijsko vsebino, če ga uporabnik določi.
+- ✨ **Izboljšave izbirnika zaslona**: V pojavnem oknu za prikaz se zdaj prikaže natančna vizualna predstavitev vseh zaslonov ter trenutna velikost in položaj glavnega okna. To olajša izbiro ustreznega zaslona za prikaz multimedijskega okna.
+- ✨ **Prednostni zaslon za multimedijsko vsebino**: Aplikacija si bo zdaj zapomnila prednostni zaslon za prikaz multimedijskega okna, če ga uporabnik določi.
 
 ## v25.10.0
 
@@ -269,7 +269,7 @@ Za celoten seznam sprememb med različicami si oglejte našo datoteko CHANGELOG.
 - ✨ **Nastavitev formata prikaza datuma**: Dodana je bila uporabniška nastavitev za konfiguracijo formata prikaza datuma.
 - ✨ **Prehod med multimedijsko vsebino**: Namesto ostrega prehoda v črno se zdaj uporablja prelivanje za bolj prijeten vizualni učinek.
 - ✨ **Samodejno ustavljanje glasbe**: Optimizirano delovanje samodejnega ustavljanja glasbe v ozadju, da se obnaša enako, ne glede na to, ali je bila glasba samodejno zagnana ali ne.
-- ✨ \*\*Podpora za klike skozi neaktivna okna v macOS \*\*: Glavno okno aplikacije zdaj sprejema miškine klike tudi, ko ni aktivno, kar omogoča bolj tekoče upravljanje.
+- ✨ **Podpora za klike skozi neaktivna okna v macOS**: Glavno okno aplikacije zdaj sprejema miškine klike tudi, ko ni aktivno, kar omogoča bolj tekoče upravljanje.
 
 ## v25.9.0
 
@@ -332,7 +332,7 @@ Za celoten seznam sprememb med različicami si oglejte našo datoteko CHANGELOG.
 ### ✨ Nove funkcije
 
 - 🎵 **Predvajanje glasbe v ozadju z videoposnetki**: Omogoči, da se glasba v ozadju predvaja tudi med ogledom videoposnetkov.
-- 🎥 **Signal od kamere za multimedijsko vsebino znakovnega jezika**: Dodaj možnost, da je za uporabnike znakovnega jezika v oknu multimedijske vsebine prikazan signal od kamere.
+- 🎥 **Signal od kamere za multimedijsko vsebino znakovnega jezika**: Dodaj možnost, da je za uporabnike znakovnega jezika v multimedijskem oknu prikazan signal od kamere.
 - 📅 **Samodejni datum spominske slovesnosti in ozadje**: Samodejno zaznavanje in nastavitev datuma spominske slovesnosti ter priprava slike za prikaz na zaslonu med spominsko slovenostjo.
 - 📜 **V aplikaciji prikaži opombe ob izdaji**: Prikaz opomb ob izdaji neposredno v aplikaciji, tako da lahko uporabniki po posodobitvi enostavno pregledajo spremembe.
 
