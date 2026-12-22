@@ -13,64 +13,64 @@ export const enabled: LanguageValue[] = baseEnabled.filter((l) => l !== 'en');
 // 100.0% translated as of 2026-12-22
 import en from './en.json' with { type: 'json' };
 
+// 99.8% translated as of 2026-12-22
+import cmnHans from './cmn-hans.json' with { type: 'json' };
+
+// 99.7% translated as of 2026-12-22
+import ko from './ko.json' with { type: 'json' };
+
+// 99.7% translated as of 2026-12-22
+import ru from './ru.json' with { type: 'json' };
+
+// 99.7% translated as of 2026-12-22
+import uk from './uk.json' with { type: 'json' };
+
+// 99.6% translated as of 2026-12-22
+import ja from './ja.json' with { type: 'json' };
+
+// 99.5% translated as of 2026-12-22
+import et from './et.json' with { type: 'json' };
+
+// 99.5% translated as of 2026-12-22
+import hu from './hu.json' with { type: 'json' };
+
+// 99.5% translated as of 2026-12-22
+import sl from './sl.json' with { type: 'json' };
+
+// 99.5% translated as of 2026-12-22
+import sw from './sw.json' with { type: 'json' };
+
+// 99.3% translated as of 2026-12-22
+import fr from './fr.json' with { type: 'json' };
+
+// 99.3% translated as of 2026-12-22
+import ptPt from './pt-pt.json' with { type: 'json' };
+
+// 99.3% translated as of 2026-12-22
+import ty from './ty.json' with { type: 'json' };
+
 // 99.2% translated as of 2026-12-22
 import it from './it.json' with { type: 'json' };
 
-// 97.9% translated as of 2026-12-22
-import cmnHans from './cmn-hans.json' with { type: 'json' };
-
-// 97.9% translated as of 2026-12-22
-import ru from './ru.json' with { type: 'json' };
-
-// 97.9% translated as of 2026-12-22
-import uk from './uk.json' with { type: 'json' };
-
-// 97.8% translated as of 2026-12-22
-import ja from './ja.json' with { type: 'json' };
-
-// 97.8% translated as of 2026-12-22
-import ko from './ko.json' with { type: 'json' };
-
-// 97.6% translated as of 2026-12-22
-import et from './et.json' with { type: 'json' };
-
-// 97.6% translated as of 2026-12-22
-import hu from './hu.json' with { type: 'json' };
-
-// 97.6% translated as of 2026-12-22
-import sl from './sl.json' with { type: 'json' };
-
-// 97.6% translated as of 2026-12-22
-import sw from './sw.json' with { type: 'json' };
-
-// 97.4% translated as of 2026-12-22
-import fr from './fr.json' with { type: 'json' };
-
-// 97.4% translated as of 2026-12-22
-import pt from './pt.json' with { type: 'json' };
-
-// 97.4% translated as of 2026-12-22
-import ptPt from './pt-pt.json' with { type: 'json' };
-
-// 97.4% translated as of 2026-12-22
-import ty from './ty.json' with { type: 'json' };
-
-// 97.3% translated as of 2026-12-22
+// 99.2% translated as of 2026-12-22
 import nl from './nl.json' with { type: 'json' };
 
-// 97.2% translated as of 2026-12-22
-import ro from './ro.json' with { type: 'json' };
+// 99.2% translated as of 2026-12-22
+import pt from './pt.json' with { type: 'json' };
 
-// 97.1% translated as of 2026-12-22
+// 99.0% translated as of 2026-12-22
 import es from './es.json' with { type: 'json' };
 
-// 96.9% translated as of 2026-12-22
+// 99.0% translated as of 2026-12-22
+import ro from './ro.json' with { type: 'json' };
+
+// 98.7% translated as of 2026-12-22
 import de from './de.json' with { type: 'json' };
 
-// 96.1% translated as of 2026-12-22
+// 98.0% translated as of 2026-12-22
 import ilo from './ilo.json' with { type: 'json' };
 
-// 95.8% translated as of 2026-12-22
+// 97.6% translated as of 2026-12-22
 import tl from './tl.json' with { type: 'json' };
 
 // 1.2% translated as of 2026-12-22
