@@ -183,7 +183,7 @@ M³ heeft geen ingebouwde recorder, maar kan op twee manieren helpen om de opnam
 Als je bestanden voor vergaderingen bewaart in een cloudopslag-app zoals Dropbox, OneDrive, iCloud Drive of Google Drive, kan M³ ze automatisch aan de juiste vergadering toevoegen:
 
 1. Kies een map in je cloudopslag-app, in de installatiewizard of via **Instellingen** > **Integraties** > **Gedeelde map**. Een nieuwe map die je alleen hiervoor gebruikt, werkt het best.
-2. M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`).
+2. M³ maakt daarin een map aan voor elke komende vergadering, met de datum van de vergadering als naam in de vorm jaar-maand-dag, gevolgd door de dag van de week (bijvoorbeeld `2026-03-25 Woensdag`).
 3. Zet foto's, video's, audiobestanden of JW Library-afspeellijsten in de map van een vergadering wanneer je maar wilt. Ze worden toegevoegd aan de medialijst van die vergadering, op elke computer die dezelfde map gebruikt.
 4. Wil je bestanden voor een andere dag toevoegen, maak dan een map voor die dag aan met een naam in dezelfde vorm.
 
