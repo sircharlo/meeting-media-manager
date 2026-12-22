@@ -1,25 +1,24 @@
-title: 'New translation in <language>'
-labels: translations
+title: 'New language: '
+labels: ['translations']
 body:
   - type: markdown
     attributes:
       value: |
-        ### Please read the following:
-        Thanks for taking the time to fill out this translations form!
-        Please change the title of this discussion to reflect your language and fill out the fields below.
+        Thanks for offering to help translate M³!
+
+        M³ is translated on [Crowdin](https://crowdin.com/project/meeting-media-manager). **If your language is already listed there, you don't need this form**: join the Crowdin project, choose your language and start translating.
+
+        Use this form to ask for a language that isn't on Crowdin yet. Give it a title above, such as "New language: Tagalog", then fill in the form below.
   - type: textarea
     id: language
     attributes:
-      label: What language do you speak?
-      description: |
-        Try to include the native name, English name, JW language code and language symbol. [See full list of JW languages](https://www.jw.org/en/languages).
-        For example: Nederlands/Dutch - O/nl or Español/Spanish - S/es
-      placeholder: I would like to help translate M³ into ...
-      value: I would like to help translate M³ into ...
+      label: Which language?
+      description: Its name in the language itself and in English, and its code or symbol on the [official website](https://www.jw.org/en/languages) if you know them.
+      placeholder: Nederlands / Dutch (O, nl)
     validations:
       required: true
   - type: textarea
-    id: additional-context
+    id: more
     attributes:
-      label: Additional context
-      description: Anything else you'd like to add?
+      label: Anything else?
+      description: For example, whether others in your language can help translate or review.

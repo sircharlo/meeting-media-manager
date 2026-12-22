@@ -2,19 +2,16 @@ body:
   - type: markdown
     attributes:
       value: |
-        ### Please read the following:
-        Thanks for taking the time to open a discussion!
+        Thanks for starting a discussion! Is this the right place?
 
-        Please make sure that you're using the correct discussion category:
-         - If you have a question, please [use the "Q&A" category](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=q-a). 
-         - If you have an idea or suggestion, please [use the "Ideas" category](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas). 
-         - If you have a problem, please [create an issue](https://github.com/sircharlo/meeting-media-manager/issues/new/choose).
+        - Something doesn't work as it should: [report a bug](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml).
+        - A question about using M³: [ask in Q&A](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=q-a).
+        - An idea or a suggestion: [share it in Ideas](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas).
 
-        If you want to discuss something else, you're in the right place! Please fill out the title and the fields below.
+        For anything else, such as thanks, tips or news, you're in the right place: give it a title above and write below.
   - type: textarea
     id: discussion
     attributes:
-      label: What do you want to discuss?
-      description: Show appreciation, share something interesting or talk about anything else.
+      label: What would you like to talk about?
     validations:
       required: true

@@ -1,8 +1,17 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Have you tried our documentation?
-    url: https://sircharlo.github.io/meeting-media-manager/
-    about: Please check our documentation before opening an issue.
-  - name: Just have a question?
-    url: https://github.com/sircharlo/meeting-media-manager/discussions
-    about: Please ask and answer questions in the discussions section.
+  - name: 💬 Ask a question
+    url: https://github.com/sircharlo/meeting-media-manager/discussions/new?category=q-a
+    about: Not sure how something works? Ask in Q&A, where other users can help too.
+  - name: 💡 Discuss an idea
+    url: https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas
+    about: Want opinions on an idea first, or not sure yet how it should work? Start an Idea discussion.
+  - name: 🌐 Help translate M³
+    url: https://crowdin.com/project/meeting-media-manager
+    about: M³ is translated on Crowdin. Join the project there and choose your language.
+  - name: 🔒 Report a security problem
+    url: https://github.com/sircharlo/meeting-media-manager/security/advisories/new
+    about: Please report security problems privately rather than in a public issue.
+  - name: 📖 Read the user guide and FAQ
+    url: https://sircharlo.github.io/meeting-media-manager/faq
+    about: Many questions are already answered there.

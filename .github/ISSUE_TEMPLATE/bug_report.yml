@@ -1,6 +1,6 @@
-name: Bug Report
-description: Create a report to help us improve
-title: '[Bug]: <title>'
+name: Bug report
+description: Something in M³ doesn't work as it should.
+title: '[Bug]: '
 labels: ['bug']
 assignees:
   - sircharlo
@@ -8,93 +8,103 @@ body:
   - type: markdown
     attributes:
       value: |
-        ### Please read the following:
-        Thanks for taking the time to fill out this bug report!
+        Thanks for helping make M³ better! Before you start:
 
-        Before submitting a bug report, please make sure you have read the [documentation website](https://sircharlo.github.io/meeting-media-manager/) and searched through the existing [issues](https://github.com/sircharlo/meeting-media-manager/issues?q=is%3Aissue+label%3Abug) and [discussions](https://github.com/sircharlo/meeting-media-manager/discussions?discussions_q=label%3Abug) to make sure your bug report is not a duplicate.
+        - Make sure you have the [latest version](https://sircharlo.github.io/meeting-media-manager/download): the problem may already be fixed.
+        - Check the [FAQ](https://sircharlo.github.io/meeting-media-manager/faq) and the [existing issues](https://github.com/sircharlo/meeting-media-manager/issues?q=is%3Aissue%20label%3Abug) to see if it's already known.
+        - Found a security problem? Please [report it privately](https://github.com/sircharlo/meeting-media-manager/security/advisories/new) instead.
 
-        If you're using macOS, please also make sure you have executed the Terminal commands found in the [macOS only: Additional installation steps](https://sircharlo.github.io/meeting-media-manager/using-at-a-kingdom-hall#additional-steps-for-macos-users) section the documentation website.
-
-        If your bug report is still valid, please change the title of this issue to reflect your bug report and fill out the fields below.
+        Give the issue a short title above, then fill in the form below.
   - type: textarea
     id: what-happened
     attributes:
       label: What happened?
-      description: Describe the bug.
-      placeholder: When you do this, this happens...
+      description: What went wrong, and what did you expect to happen instead?
+      placeholder: When I click Play on the second video, the media window stays black. I expected the video to play.
     validations:
       required: true
   - type: textarea
-    id: to-reproduce
+    id: steps
     attributes:
-      label: To Reproduce
-      description: Steps to reproduce the behavior.
+      label: How can we make it happen?
+      description: The steps that lead to the problem, as precisely as you can.
       placeholder: |
-        1. Go to '...'
-        2. Click on '....'
-        3. Do '....'
-        4. See error
-      value: |
-        1. Go to '...'
-        2. Click on '....'
-        3. Do '....'
-        4. See error
-    validations:
-      required: true
-  - type: textarea
-    id: whats-expected
-    attributes:
-      label: What did you expect to happen?
-      description: Describe what you expected to happen.
-      placeholder: I expected this to happen...
-    validations:
-      required: true
-  - type: input
-    id: version
-    attributes:
-      label: Version
-      description: |
-        What version of M³ are you running?
-        Click on the M³ logo in the top left corner of the app.
-      placeholder: vXX.X.X
+        1. Open the media for Wednesday's meeting.
+        2. Click Play on the second video.
+        3. The media window stays black.
     validations:
       required: true
   - type: dropdown
-    id: platform
+    id: frequency
     attributes:
-      label: What platform are you seeing the problem on?
+      label: How often does it happen?
       options:
-        - Windows
-        - macOS
-        - Linux
+        - Every time
+        - Sometimes
+        - It happened once
     validations:
       required: true
-  - type: textarea
-    id: logs
+  - type: dropdown
+    id: area
     attributes:
-      label: Relevant log output
+      label: Which parts of M³ are affected?
+      multiple: true
+      options:
+        - Downloading or adding media
+        - Presenting media (media window)
+        - Meeting timer
+        - Remote view
+        - Zoom integration
+        - OBS Studio integration
+        - Background music
+        - Presenting a website
+        - Settings or setup
+        - Updates or installation
+        - Something else
+  - type: input
+    id: version
+    attributes:
+      label: M³ version
+      description: Click the M³ logo at the top left of M³ to see it.
+      placeholder: 26.12.5
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install M³?
+      options:
+        - 'Windows: installer from the website'
+        - 'Windows: portable version'
+        - 'Windows: Microsoft Store'
+        - 'macOS: from the website'
+        - 'Linux: AppImage'
+        - 'Linux: Snap Store'
+        - Something else, or not sure
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and version
+      description: If you know it.
+      placeholder: Windows 11, macOS 15, Ubuntu 24.04…
+  - type: input
+    id: debug-package
+    attributes:
+      label: Debug package code
       description: |
-        Please copy and paste any relevant log output.
-        To open the inspector, hit <kbd>Ctrl</kbd> <kbd>⇧ Shift</kbd> <kbd>I</kbd> (<kbd>⌘ Command</kbd> <kbd>⌥ Option</kbd> <kbd>I</kbd> for macOS) when the app is starting up.
-      render: shell
+        A debug package shows the developers what M³ was doing, without anything that could identify you or your congregation, and only they can see it. To send one, click the M³ logo at the top left of M³, then **Send a debug package**, and paste the code it gives you here. If your version of M³ doesn't have this button yet, leave this empty.
+      placeholder: K7M2QX
   - type: textarea
-    id: screenshots
+    id: more
     attributes:
-      label: Screenshots
-      description: If applicable, add screenshots to help explain your problem.
-  - type: textarea
-    id: additional-context
-    attributes:
-      label: Additional context
-      description: Add any other context about the problem here.
+      label: Screenshots, error messages or anything else
+      description: Drag screenshots or a short screen recording here. The exact text of an error message helps a lot.
   - type: checkboxes
     id: confirmation
     attributes:
-      label: Confirmations
+      label: Confirmation
       options:
-        - label: I confirm that I have read the documentation website.
-          required: true
-        - label: I confirm that I have searched through the existing issues to make sure my bug report is not a duplicate.
-          required: true
-        - label: I confirm that I have searched through the existing discussions to make sure my bug report is not a duplicate.
+        - label: I searched the existing issues and discussions, and this problem hasn't been reported yet.
           required: true

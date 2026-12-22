@@ -1,52 +1,42 @@
-title: '[Idea]: <title>'
+title: '[Idea]: '
 labels: ['enhancement']
 body:
   - type: markdown
     attributes:
       value: |
-        ### Please read the following:
-        Thanks for taking the time to fill out this idea form!
+        Thanks for sharing an idea! Ideas are a place to talk a suggestion through with others before it becomes a plan.
 
-        Before submitting an idea, please make sure you have read the [documentation website](https://sircharlo.github.io/meeting-media-manager/) and searched through the existing [issues](https://github.com/sircharlo/meeting-media-manager/issues?q=is%3Aissue+label%3Aenhancement) and [discussions](https://github.com/sircharlo/meeting-media-manager/discussions/categories/ideas?discussions_q=) to make sure your idea is not a duplicate.
+        If you already know exactly what you'd like M³ to do, you can [open a feature request](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml) instead. Before you start, check the [existing ideas](https://github.com/sircharlo/meeting-media-manager/discussions/categories/ideas) and [feature requests](https://github.com/sircharlo/meeting-media-manager/issues?q=is%3Aissue%20label%3Aenhancement): if it's already there, add a 👍 or a comment there.
 
-        If your idea is still valid, please change the title of this discussion to reflect your idea and fill out the fields below.
+        Give your idea a short title above, then fill in the form below.
   - type: textarea
-    id: related-problem
+    id: problem
     attributes:
-      label: Is your idea related to a problem?
-      description: Please describe.
-      placeholder: I'm always frustrated when ...
+      label: What problem would it solve?
+      description: What are you trying to do, and what makes it hard today?
+      placeholder: Before each meeting, I have to… It takes time because…
     validations:
       required: true
   - type: textarea
-    id: solution
+    id: idea
     attributes:
-      label: Describe your idea
-      description: A clear and concise description of what you want
-      placeholder: I want this to be possible...
+      label: What's your idea?
+      description: A rough idea is fine. Others can help shape it.
     validations:
       required: true
   - type: textarea
     id: alternatives
     attributes:
-      label: Describe alternatives you've considered
-      description: Describe any alternative solutions or features you've considered.
-      placeholder: I tried this, but it didn't work because...
-    validations:
-      required: true
+      label: What have you tried or considered?
+      description: Workarounds you use today, or other ways it could work.
   - type: textarea
-    id: additional-context
+    id: more
     attributes:
-      label: Additional context
-      description: Add any other context or screenshots about your idea here.
+      label: Screenshots, mockups or anything else
   - type: checkboxes
     id: confirmation
     attributes:
-      label: Confirmations
+      label: Confirmation
       options:
-        - label: I confirm that I have read the documentation website.
-          required: true
-        - label: I confirm that I have searched through the existing issues to make sure my idea is not a duplicate.
-          required: true
-        - label: I confirm that I have searched through the existing discussions to make sure my idea is not a duplicate.
+        - label: I searched the existing ideas and feature requests, and this hasn't been suggested yet.
           required: true
