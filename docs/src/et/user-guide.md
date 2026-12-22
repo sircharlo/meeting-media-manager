@@ -6,21 +6,21 @@ See põhjalik kasutusjuhend aitab sul omandada kõik M³ funktsioonid, alates p�
 
 ### Lae alla ja installi {#download-and-install}
 
-Laadi uusim versioon alla [allalaadimise lehelt](download). See soovitab teie seadmele parima versiooni ja näitab viimast versiooni.
+Laadi uusim versioon alla [allalaadimise lehelt](download). See soovitab sinu seadmele parima versiooni ja näitab viimast versiooni.
 
 ### Esimene käivitus {#first-launch}
 
 Kui käivitad M³ esimest korda, juhendab sind seadistusviisard, mis konfigureerib sinu koguduse jaoks olulised seaded:
 
 1. **Vali oma kasutajaliidese keel** – see määrab, millises keeles kuvatakse M³ menüüd ja nupud
-2. **Vali profiili tüüp** – vali „Tavaline” tavapäraseks koguduse kasutamiseks või „Muu” erakorraliste sündmuste jaoks
+2. **Vali profiili tüüp** – vali „Regulaarne“ tavapäraseks koguduse kasutamiseks või „Muu“ erakorraliste sündmuste jaoks
 3. **Koguduse andmete konfigureerimine** – Sisesta oma koguduse andmed või kasuta automaatset otsingufunktsiooni
 4. **Koosolekute ajakava seadistamine** – seadista oma nädala keskel ja nädalavahetusel toimuvate koosolekute ajad
 5. **Valikulised funktsioonid** – OBS-i koostöö, taustamuusika ja muude täiustatud funktsioonide konfigureerimine
 
 :::tip Nõuanne
 
-Võta seadistamiseks aega - kuid saad seadeid alati hiljem menüüs „Seaded” muuta.
+Võta seadistamiseks aega - kuid saad seadeid alati hiljem menüüs „Seaded“ muuta.
 
 :::
 
@@ -60,7 +60,7 @@ M³ korraldab meedia automaatselt koosoleku tüübi ja sektsiooni järgi:
 
 Meediafailid saab koosolekute nimekirjast peita, ilma et automaatselt alla laaditud faile kustutataks. Kui meedia on kogemata peidetud, kasuta valitud päeva puhul funktsiooni **Näita peidetud meediafaile** või võta peitmine kohe tagasi, kui **Meedialoendi muudatuste tagasivõtmine** on sisse lülitatud.
 
-Kui M³ teatab puuduvatest materjalidest, kontrollige esmalt, kas need peaksid saadaval olema lähemalt koosoleku kuupäevale. Võid puuduva elemendi lisada ka käsitsi menüüvaliku **Lisa meedia** kaudu või lohistades selle meedianimekirja.
+Kui M³ teatab puuduvatest materjalidest, kontrolli esmalt, kas need peaksid saadaval olema lähemalt koosoleku kuupäevale. Võid puuduva elemendi lisada ka käsitsi menüüvaliku **Lisa meedia** kaudu või lohistades selle meedianimekirja.
 
 ## Meedia esitlemine {#media-presentation}
 
@@ -69,7 +69,7 @@ Kui M³ teatab puuduvatest materjalidest, kontrollige esmalt, kas need peaksid s
 Meedia esitamine koosoleku ajal:
 
 1. Vali kuupäev ja meedia, mida soovid esitada
-2. Klõpsa nuppu „Esita” või kasuta klaviatuuril kiirklahvi
+2. Klõpsa nuppu „Esita“ või kasuta klaviatuuril kiirklahvi
 3. Meedia hakkab mängima meediaekraanil
 4. Kasuta juhtnuppe meedia esitamiseks, peatamiseks või navigeerimiseks
 
@@ -157,7 +157,7 @@ Määra endale sobivad klaviatuuri otseteed. Pane tähele, et vaikimisi otseteed
 
 ### Meedia kuvamisaken {#media-display-window}
 
-Meediaekraani aken on vaatajale suunatud aken. Sõltuvalt teie seadmetest saab seda kuvada välisel ekraanil või kasutada akna režiimis.
+Meediaekraani aken on vaatajale suunatud aken. Sõltuvalt sinu seadmetest saab seda kuvada välisel ekraanil või kasutada akna režiimis.
 
 Kasuta ekraanil kuvatavat hüpikakent, et:
 
@@ -180,7 +180,7 @@ Tegevussaare taimeri hüpikaken loetleb valitud päeva koosoleku osad. Nädalasi
 
 Kui nädalasisese koosoleku osa käivitamisel pole osade arvu veel valitud, küsib M³ seda kõigepealt, iga koosoleku kohta üks kord. Osa aega mõõdetakse alates selle käivitamise hetkest, ka siis, kui M³ küsib.
 
-Kui [**Ajasta nõuanded eraldi**](/settings-guide#timer-separate-counsel) on sisse lülitatud, on Piibli lugemise ja iga „Valmistume kuulutustööks” osa järel antavate nõuannete minut loetletud selle osa all ja seda ajastatakse eraldi, et juhataja näeks, kui palju on veel jäänud.
+Kui [**Ajasta nõuanded eraldi**](/settings-guide#timer-separate-counsel) on sisse lülitatud, on Piibli lugemise ja iga „Valmistume kuulutustööks“ osa järel antavate nõuannete minut loetletud selle osa all ja seda ajastatakse eraldi, et juhataja näeks, kui palju on veel jäänud.
 
 **Kohandatud osi** saab lisada igal päeval – juhtiva kogu teadeteks, eriprogrammideks või millekski muuks, mida tavapärases ajakavas pole. Päevadel, mil koosolekut pole, alustab taimer iga kohandatud meediajaotise kohta ühe kohandatud osaga.
 
@@ -206,7 +206,7 @@ Taustamuusika mängib automaatselt enne koosolekuid ja peatutab end õigel ajal:
 
 1. **Luba muusika** – Lülita taustamuusika seadetes sisse
 2. **Auto-start** – M³ käivitudes alustab muusika automaatselt, kui tingimused on täidetud
-3. \*\*Koosoleku algus \*\*– Muusika peatub automaatselt enne koosoleku algust
+3. **Koosoleku algus** – Muusika peatub automaatselt enne koosoleku algust
 4. **Käsijuhtimine** – Kasuta olekuribal nuppu muusika käsitsi käivitamiseks/peatamiseks
 5. **Taasesituse jätkamine** – Pärast koosolekut taaskäivita muusika ühe vajutusega
 
@@ -215,7 +215,7 @@ Taustamuusika mängib automaatselt enne koosolekuid ja peatutab end õigel ajal:
 M³ saab Zoomiga ühilduda automaatseks ekraani jagamiseks:
 
 1. **Luba koostöö** – Lülita seadetes Zoomi koostöö sisse
-2. **Seadista otsetee** – Määra Zoomis ekraani jagamise klaviatuuri otsetee. Veendu, et „globaalne” märkeruut on Zoomis märgitud.
+2. **Seadista otsetee** – Määra Zoomis ekraani jagamise klaviatuuri otsetee. Veendu, et „globaalne“ märkeruut on Zoomis märgitud.
 3. **Automaatne juhtimine** – M³ lülitab Zoomis ekraani jagamise vajadusel automaatselt sisse/välja
 4. **Käsijuhtimise võimalus** – Vajadusel saad Zoomis ekraanijagamist endiselt käsitsi juhtida
 
@@ -227,7 +227,7 @@ M³ kasutamine OBS Studioga hübriidkoosolekutel:
 
 1. **Paigalda OBS Studio** – Laadi alla ja installi OBS Studio
 2. **Luba WebSocket** – Paigalda OBS-i WebSocketi plugin, kui see pole veel olemas
-3. **Seadista M³** – Sisesta M³ seadetes OBS-i port ja parool
+3. **Seadista M³** – Sisesta M³ seadetes OBS-i port ja salasõna
 4. **Seadista stseenid** – Loo stseenid kaamerale, meediale ja muule sisule
 5. **Test** - Kontrolli, et taasesitus toimib korrektselt
 
@@ -267,19 +267,19 @@ Kui kasutad M³ OBS Studioga hübriidkoosolekutel (kohapeal + Zoom), tuleb seada
 
 1. **Ava Zoom** ja mine Sätted
 2. **Audio** → **Advanced seadistus**
-3. **Luba „Show in-meeting option to ‘Enable Original Sound’”**
-4. \*\*Märgi „Disable echo cancellation” \*\*(esimene märkeruut)
-5. **Märgi „Disable noise suppression”** (teine märkeruut)
-6. **Eemalda märge „Disable high-fidelity music mode”** (kolmas märkeruut)
-7. **Enne koosolekut klõpsa** „Original Audio” nuppu koosoleku juhtnuppudes
+3. **Luba „Show in-meeting option to ‘Enable Original Sound’“**
+4. **Märgi „Disable echo cancellation“** (esimene märkeruut)
+5. **Märgi „Disable noise suppression“** (teine märkeruut)
+6. **Eemalda märge „Disable high-fidelity music mode“** (kolmas märkeruut)
+7. **Enne koosolekut klõpsa** „Original Audio“ nuppu koosoleku juhtnuppudes
 
 **Alternatiiv: Jaga arvuti heli** Kui Original Audio ei toimi sinu seadistuses hästi:
 
 1. **Enne esitust ava Zoomis ekraanijagamine** → Advanced
-2. **Märgi „Share computer sound”**
+2. **Märgi „Share computer sound“**
 3. **Märkus:** Seda valikut tuleb iga uue Zoomi seansi korral uuesti lubada
 
-\*\*Parim alternatiiv: \*\*Kaalu M³ Zoomi integratsiooni kasutamist OBS-i asemel; see kasutab Zoomi enda ekraanijagamist, mis käsitleb heli sujuvamalt ega vaja keerukat heliseadistust.
+**Parim alternatiiv:** Kaalu M³ Zoomi integratsiooni kasutamist OBS-i asemel; see kasutab Zoomi enda ekraanijagamist, mis käsitleb heli sujuvamalt ega vaja keerukat heliseadistust.
 
 #### Miks heli tuleb eraldi seadistada {#why-audio-config}
 
@@ -287,7 +287,7 @@ M³ mängib meediaheli sinu arvutis, kuid seda **ei edastata automaatselt** OBS 
 
 **Probleem pole M³-s** – see tuleneb viisist, kuidas OBS Studio Zoomiga videot voogedastab. Videovoog toimib kui helita virtuaalkaamera, seega tuleb Zoomis arvuti heli selgesõnaliselt püüda. See eeldab kahte helikaarti; kui seda pole, ei pruugi OBS-i integratsioon sul hästi toimida.
 
-\*\*Soovituslik: \*\*Mine üle Zoomi integratsioonile, mis lahendab heli voogedastuse loomulikult.
+**Soovituslik:** Mine üle Zoomi integratsioonile, mis lahendab heli voogedastuse loomulikult.
 
 #### Heliprobleemide tõrkeotsing {#audio-troubleshooting}
 
@@ -301,7 +301,7 @@ M³ mängib meediaheli sinu arvutis, kuid seda **ei edastata automaatselt** OBS 
 
 - Testi heli seadistust ja jagamist enne koosolekut
 - Koosta helisätte kontrollnimekiri
-- Kasuta varuplaanina „Share Computer Sound”
+- Kasuta varuplaanina „Share Computer Sound“
 - **Kaalu Zoomi koostöö kasutamist** OBS-i asemel lihtsama helihalduse nimel
 - Veendu, et kõik AV-vennad tunneksid neid sätteid
 
@@ -323,14 +323,14 @@ Lisa oma meediafailid M³-sse:
 
 - **Korralda kuupäeva järgi** - Seo imporditud meedia kindlate kuupäevadega
 - **Kohandatud jaotised** - Loo kohandatud jaotised korrastamiseks
-- \*\*Muuda omadusi \*\* - Muuda nimetusi, kirjeldusi, ajastusi
-- \*\*Kustutamine \*\* - Kustuta soovimatud üksused
+- **Muuda omadusi** - Muuda nimetusi, kirjeldusi, ajastusi
+- **Kustutamine** - Kustuta soovimatud üksused
 
 ### Audiopiibli lisamine {#audio-bible-import}
 
 Impordi Piibli salmide helisalvestised:
 
-1. Klõpsa „Audio Bible” nuppu
+1. Klõpsa „Audio Bible“ nuppu
 2. Vali Piibli raamat ja peatükk
 3. Valida konkreetseid salme või salmide hulka
 4. Laadi helifailid alla
@@ -338,7 +338,7 @@ Impordi Piibli salmide helisalvestised:
 
 ### Profiili seadete import ja eksport {#profile-settings-import-export}
 
-Iga profiili seaded saab menüüst „Seaded” eksportida JSON-failina. Profiili seadete faili importimine asendab praeguse profiili seaded, mis on kasulik seadistuse teisele arvutile üleviimisel või teadaoleva konfiguratsiooni taastamisel.
+Iga profiili seaded saab menüüst „Seaded“ eksportida JSON-failina. Profiili seadete faili importimine asendab praeguse profiili seaded, mis on kasulik seadistuse teisele arvutile üleviimisel või teadaoleva konfiguratsiooni taastamisel.
 
 ## Jagatud kaust ja eksport {#user-guide-folder-monitoring}
 
@@ -369,7 +369,7 @@ Ametliku veebisaidi näitamine välistel ekraanidel:
 
 1. **Käivita veebiesitlus** - Klõpsa veebiesitluse nuppu
 2. **Teine ekraan** - Veebileht avaneb uues aknas
-3. \*\*Navigeerimine \*\* - Kasuta brauseri juhtnuppe liikumiseks
+3. **Navigeerimine** - Kasuta brauseri juhtnuppe liikumiseks
 
 ### Brauseri juhtnupud {#website-controls}
 
@@ -377,8 +377,8 @@ Ametliku veebisaidi näitamine välistel ekraanidel:
 - **Peegeldamise alustamine** – veebilehe akna kuvamine publikule meediaekraanil
 - **Peegeldamise lõpetamine** – Lõpeta veebilehe kuvamine ja naase aastateksti või meedia taustapildi juurde
 - **Navigeerimine** - Tavalised brauseri liikumisnupud
-- \*\*Värskenda \*\* - Laadi praegune leht uuesti
-- \*\*Sulge \*\* - Välju veebiesitluse režiimist
+- **Värskenda** - Laadi praegune leht uuesti
+- **Sulge** - Välju veebiesitluse režiimist
 - **Automaatne tagasipöördumine** – soovi korral naaseb pärast veebilehe peegeldamise lõpetamist automaatselt meedianimekirja
 
 ## Koosolekute salvestused {#meeting-recordings}
@@ -406,8 +406,8 @@ Loo endale sobivad kiirklahvid sujuvaks kasutuseks:
 
 1. **Luba otseteed** - Lülita klaviatuuri otseteed seadetes sisse
 2. **Seadista otseteed** - Pane paika levinud toimingute kiirklahvid
-3. \*\*Harjuta \*\* - Õpi oma otseteed selgeks
-4. \*\*Kohanda \*\* - Sea otseteed oma eelistustele vastavaks
+3. **Harjuta** - Õpi oma otseteed selgeks
+4. **Kohanda** - Sea otseteed oma eelistustele vastavaks
 
 ## Probleemide lahendamine {#troubleshooting-guide}
 
@@ -422,15 +422,15 @@ Loo endale sobivad kiirklahvid sujuvaks kasutuseks:
 #### OBS ei ühildu {#user-guide-obs-not-working}
 
 - Kontrolli, kas OBS WebSocket plugin on paigaldatud
-- Kontrolli pordi ja parooli sätteid
+- Kontrolli pordi ja salasõna sätteid
 - Veendu, et OBS töötab
 
 #### Heliprobleemid Zoomis/OBS-is {#audio-issues}
 
 - **Zoomis pole heli:** luba Original Audio Zoomi sätetes ja enne iga koosolekut
-- \*\*Kehv kvaliteet: \*\*kontrolli kolme Original Audio ruutu (2 sees, 3 väljas)
-- \*\*Pärast taaskäivitust ei tööta: \*\*Original Audio tuleb igal Zoomi sessioonil uuesti lubada
-- **Alternatiiv**: kasuta Zoomis „Share Computer Sound” ekraanijagamisel
+- **Kehv kvaliteet:** kontrolli kolme Original Audio ruutu (2 sees, 3 väljas)
+- **Pärast taaskäivitust ei tööta:** Original Audio tuleb igal Zoomi sessioonil uuesti lubada
+- **Alternatiiv**: kasuta Zoomis „Share Computer Sound“ ekraanijagamisel
 
 #### Jõudlusprobleemid {#user-guide-performance-issues}
 
@@ -473,7 +473,7 @@ Kui tekib probleeme:
 1. **Kontrolli allalaadimisi** - Veendu, et kogu meedia on alla laetud
 2. **Testi seadmeid** - Veendu ekraanide/heli toimimises
 3. **Valmista meedia** - Korrasta sisu – et ükski fail ei puuduks
-4. **Seadista heli** - Hübriidkoosolekute puhul luba Zoomis Original Audio või „Share Computer Sound”
+4. **Seadista heli** - Hübriidkoosolekute puhul luba Zoomis Original Audio või „Share Computer Sound“
 
 ### Koosolekute ajal {#during-meetings}
 

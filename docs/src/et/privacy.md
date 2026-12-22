@@ -1,6 +1,6 @@
 # Privaatsuspoliitika {#privacy-policy}
 
-Effective date: December 22, 2026
+Jõustumise kuupäev: 22. detsember 2026
 
 Meeting Media Manager (M³) on tasuta avatud lähtekoodiga rakendus, mille on loonud vabatahtlikud. Selles poliitikas selgitatakse, milliseid andmeid M³ töötleb ja kuhu need lähevad. See kehtib M³ kõigi versioonide kohta: sellelt veebisaidilt saadavad installifailid ja kaasaskantav versioon ning versioonid Microsoft Store'is ja Snap Store'is.
 
@@ -13,8 +13,8 @@ M³ hoiab sinu arvutis oma andmekaustas järgmist:
 - iga koguduse või grupi seaded, näiteks selle nimi, koosolekute ajakava, keel ja integratsioonid;
 - meedia ja väljaanded, mille M³ alla laadib, ning meedia, mille sina lisad;
 - OBS Studio salasõna, kui kasutad OBS Studiot. M³ krüpteerib selle sinu operatsioonisüsteemi salasõnahoidla abil, kui see on saadaval; kui ei ole, salvestab M³ selle lihttekstina ja annab sulle sellest teada;
-- your Zoom integration settings, if you use it;
-- a log of what M³ did during its last 5 sessions, for debug packages (see below). M³ leaves out of it the names of your folders and files, the web addresses it doesn't use itself, and your computer's and your user's names.
+- sinu Zoomi integratsiooni seaded, kui sa seda kasutad;
+- logi sellest, mida M³ oma viimase 5 seansi jooksul tegi, diagnostikapakettide jaoks (vt allpool). M³ jätab logist välja sinu kaustade ja failide nimed, veebiaadressid, mida M³ ise ei kasuta, ning sinu arvuti nime ja kasutajanime.
 
 Veaaruanded sisaldavad osa neist seadetest (vt allpool), kuid mitte kunagi neid, mis võiksid tuvastada sind või sinu kogudust.
 
@@ -38,7 +38,7 @@ M³ saadab diagnostikaandmeid teenusele [Sentry](https://sentry.io), mida M³ ar
 
 **Jõudlusteave**, igas seansis: kui kaua võtab aega M³ lehtede avamine ja kui kaua võtavad aega selle päringud allpool loetletud serveritele, koos nende aadressidega.
 
-**Debug packages**, only when you send one, with **Send a debug package** in M³'s About window. A package can hold information about your system, its screens and its graphics, M³'s log of its last 5 sessions, its settings and what it was doing; you choose which of these to send, and M³ shows you exactly what each one holds before you send it. Besides what's listed below, M³ leaves out of a package what you named or wrote in M³: the names of custom sections, dividers and checklist items, the titles of the media you add, your notes, the names of paired devices, and the names of OBS Studio scenes, which become "scene 1", "scene 2" and so on. A package gets a short code, which you can give when you report a problem so that the developers can find it. Only M³'s maintainers can see it: it isn't posted anywhere public.
+**Diagnostikapaketid**, ainult siis, kui sa paketi saadad, klõpsates M³ aknas „Sellest rakendusest“ nuppu **Saada diagnostikapakett**. Pakett võib sisaldada teavet sinu süsteemi, selle ekraanide ja graafika kohta, M³ logi viimase 5 seansi kohta, M³ seadeid ja seda, mida M³ parajasti tegi; sina valid, milliseid neist saata, ja M³ näitab sulle enne saatmist täpselt, mida igaüks neist sisaldab. Lisaks allpool loetletule jätab M³ paketist välja selle, mida oled M³-s ise nimetanud või kirjutanud: kohandatud jaotiste, eraldajate ja kontrollnimekirjade punktide nimed, sinu lisatud meedia pealkirjad, sinu märkmed, seotud seadmete nimed ning OBS Studio stseenide nimed, millest saavad „scene 1“, „scene 2“ ja nii edasi. Pakett saab lühikese koodi, mille saad probleemist teatades anda, et arendajad selle üles leiaksid. Seda näevad ainult M³ hooldajad: seda ei avaldata kusagil avalikult.
 
 ### Mida M³ välja jätab {#left-out}
 

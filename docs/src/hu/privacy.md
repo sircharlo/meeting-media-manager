@@ -1,6 +1,6 @@
 # Adatvédelmi szabályzat {#privacy-policy}
 
-Effective date: December 22, 2026
+Hatálybalépés napja: 2026. december 22.
 
 A Meeting Media Manager (M³) egy ingyenes, nyílt forráskódú alkalmazás, amelyet önkéntesek készítettek. Ez a szabályzat elmagyarázza, milyen adatokat kezel az M³, és hová kerülnek ezek. Az M³ minden verziójára vonatkozik: az erről a weboldalról letölthető telepítőkre és hordozható verzióra, valamint a Microsoft Store-ban és a Snap Store-ban elérhető verziókra.
 
@@ -13,8 +13,8 @@ Az M³ a következőket tárolja a számítógépén lévő adatmappájában:
 - minden gyülekezet vagy csoport beállításai, például a neve, az összejöveteli időpontjai, a nyelve és az integrációi;
 - az általa letöltött média és kiadványok, valamint az Ön által hozzáadott média;
 - az OBS Studio jelszava, ha használja. Az M³ az operációs rendszerének jelszótárolójával titkosítja, ha az elérhető; ha nem, az M³ egyszerű szövegként tárolja, és ezt jelzi is Önnek;
-- your Zoom integration settings, if you use it;
-- a log of what M³ did during its last 5 sessions, for debug packages (see below). M³ leaves out of it the names of your folders and files, the web addresses it doesn't use itself, and your computer's and your user's names.
+- a Zoom-integráció beállításai, ha használja;
+- egy napló arról, mit csinált az M³ az utolsó 5 munkamenetében, a diagnosztikai csomagokhoz (lásd alább). Az M³ kihagyja belőle a mappái és fájljai nevét, azokat a webcímeket, amelyeket nem maga használ, valamint a számítógépe nevét és a felhasználónevét.
 
 A hibajelentések tartalmazzák e beállítások némelyikét (lásd alább), de soha nem azokat, amelyek alapján Önt vagy a gyülekezetét azonosítani lehetne.
 
@@ -38,7 +38,7 @@ Az M³ diagnosztikai adatokat küld a [Sentry](https://sentry.io) szolgáltatás
 
 **Teljesítményadatok**, minden munkamenetben: mennyi idő alatt nyílnak meg az M³ oldalai, és mennyi ideig tartanak a lent felsorolt szerverekhez intézett kérései, a címükkel együtt.
 
-**Debug packages**, only when you send one, with **Send a debug package** in M³'s About window. A package can hold information about your system, its screens and its graphics, M³'s log of its last 5 sessions, its settings and what it was doing; you choose which of these to send, and M³ shows you exactly what each one holds before you send it. Besides what's listed below, M³ leaves out of a package what you named or wrote in M³: the names of custom sections, dividers and checklist items, the titles of the media you add, your notes, the names of paired devices, and the names of OBS Studio scenes, which become "scene 1", "scene 2" and so on. A package gets a short code, which you can give when you report a problem so that the developers can find it. Only M³'s maintainers can see it: it isn't posted anywhere public.
+**Diagnosztikai csomagok**, csak ha Ön küld egyet, az M³ „Az alkalmazás névjegye” ablakában található **Diagnosztikai csomag küldése** gombbal. Egy csomag tartalmazhat információkat a rendszeréről, annak képernyőiről és videokártyájáról, az M³ utolsó 5 munkamenetének naplóját, a beállításait, valamint azt, hogy éppen mit csinált; Ön választja ki, ezek közül mit küld el, és az M³ elküldés előtt pontosan megmutatja, mit tartalmaz mindegyik. Az alább felsoroltakon kívül az M³ kihagyja a csomagból azt, amit Ön nevezett el vagy írt az M³-ban: az egyéni szakaszok, elválasztók és ellenőrzőlista-elemek nevét, az Ön által hozzáadott média címét, a jegyzeteit, a párosított eszközök nevét, valamint az OBS Studio jeleneteinek nevét, amelyekből „scene 1”, „scene 2” és így tovább lesz. A csomag egy rövid kódot kap, amelyet megadhat, amikor problémát jelent be, hogy a fejlesztők megtalálják. Csak az M³ karbantartói láthatják: sehol sem kerül nyilvánosságra.
 
 ### Amit az M³ kihagy {#left-out}
 

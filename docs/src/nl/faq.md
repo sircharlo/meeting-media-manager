@@ -250,7 +250,7 @@ M³ speelt media af met geluid op je computer, maar deze audio wordt niet automa
 
 Probeer deze prestatie-optimalisaties:
 
-1. **Download alle koninkrijksliederen**: Sla via de instellingen alle liedvideo's vooraf op in de cache
+1. **Videobestanden van koninkrijksliederen cachen**: Sla via de instellingen alle liedvideo's vooraf op in de cache
 2. **Andere apps sluiten**: Sluit onnodige applicaties
 3. **Schijfruimte controleren**: Zorg ervoor dat je voldoende vrije schijfruimte hebt
 4. **Resolutie verlagen**: Verlaag de instelling voor de maximale resolutie
@@ -281,16 +281,16 @@ Om te voorkomen dat een installatie zo halverwege stopt, installeert M³ op Wind
 
 ### :radioactive: Hoe meld ik een probleem? {#how-do-i-report-an-issue}
 
-1. Click the M³ logo at the top left of M³ to open the About window.
-2. Click **Send a debug package**. A debug package tells M³'s developers what M³ was doing, without anything that could identify you or your congregation. You can see exactly what it holds before you send it, and only the developers can see it. When it's sent, M³ gives you a short code.
-3. Click **Report the problem on GitHub**. This opens the bug report form on GitHub with your M³ version, your operating system and the code already filled in. If you report the problem later, click **Report a problem** in the About window, or [file an issue](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) and paste the code in the **Debug package code** field.
-4. Describe what happened and how to make it happen again, and add screenshots or error messages if you have any.
+1. Klik linksboven in M³ op het M³-logo om het venster "Over deze app" te openen.
+2. Klik op **Diagnosepakket versturen**. Een diagnosepakket laat de ontwikkelaars van M³ zien waar M³ mee bezig was, zonder iets wat jou of je gemeente zou kunnen identificeren. Je kunt precies zien wat het bevat voordat je het verstuurt, en alleen de ontwikkelaars kunnen het zien. Als het is verstuurd, geeft M³ je een korte code.
+3. Klik op **Probleem op GitHub melden**. Dit opent het formulier voor bugmeldingen op GitHub, waarin je versie van M³, je besturingssysteem en de code al zijn ingevuld. Als je het probleem later meldt, klik dan op **Probleem melden** in het venster "Over deze app", of [maak een issue aan](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) en plak de code in het veld **Debug package code**.
+4. Beschrijf wat er gebeurde en hoe je het opnieuw kunt laten gebeuren, en voeg schermafbeeldingen of foutmeldingen toe als je die hebt.
 
 ### :new: Hoe kan ik een nieuwe functie of verbetering aanvragen? {#how-can-i-request-a-new-feature-or-enhancement}
 
-If you know what you'd like M³ to do, [request a feature](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml) on GitHub. Describe the problem it would solve and how you'd like it to work.
+Als je weet wat je wilt dat M³ doet, [vraag dan een functie aan](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml) op GitHub. Beschrijf welk probleem de functie zou oplossen en hoe je zou willen dat ze werkt.
 
-If you have an idea you'd like to talk over first, [start an idea discussion](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas). A rough idea is fine: others can help shape it.
+Als je een idee hebt waarover je eerst wilt praten, [start dan een discussie over je idee](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas). Een ruw idee is prima: anderen kunnen helpen het vorm te geven.
 
 ### :handshake: Hoe kan ik bijdragen aan de code? {#how-can-i-contribute-some-code}
 

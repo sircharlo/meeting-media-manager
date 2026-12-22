@@ -281,16 +281,16 @@ M³가 업데이트를 설치하는 도중에 컴퓨터가 꺼졌거나 다시 �
 
 ### :radioactive: 문제를 어떻게 신고하나요? {#how-do-i-report-an-issue}
 
-1. Click the M³ logo at the top left of M³ to open the About window.
-2. Click **Send a debug package**. A debug package tells M³'s developers what M³ was doing, without anything that could identify you or your congregation. You can see exactly what it holds before you send it, and only the developers can see it. When it's sent, M³ gives you a short code.
-3. Click **Report the problem on GitHub**. This opens the bug report form on GitHub with your M³ version, your operating system and the code already filled in. If you report the problem later, click **Report a problem** in the About window, or [file an issue](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) and paste the code in the **Debug package code** field.
-4. Describe what happened and how to make it happen again, and add screenshots or error messages if you have any.
+1. M³ 왼쪽 위에 있는 M³ 로고를 클릭하여 애플리케이션 정보 창을 엽니다.
+2. **디버그 패키지 보내기**를 클릭합니다. 디버그 패키지는 사용자나 사용자의 회중을 식별할 수 있는 정보 없이, M³가 하고 있던 작업을 M³ 개발자에게 알려 줍니다. 보내기 전에 패키지에 담긴 내용을 정확히 확인할 수 있으며, 개발자만 패키지를 볼 수 있습니다. 패키지를 보내면 M³가 짧은 코드를 알려 줍니다.
+3. **GitHub에서 문제 신고**를 클릭합니다. 그러면 M³ 버전, 운영 체제, 코드가 미리 입력된 GitHub의 버그 신고 양식이 열립니다. 나중에 문제를 신고하는 경우, 애플리케이션 정보 창에서 **문제 신고**를 클릭하거나 [이슈를 등록](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml)하고 **Debug package code** 필드에 코드를 붙여 넣습니다.
+4. 무슨 일이 있었는지, 어떻게 하면 문제가 다시 발생하는지 설명하고, 스크린샷이나 오류 메시지가 있으면 함께 첨부합니다.
 
 ### :new: 새로운 기능이나 개선 사항을 어떻게 제안하나요? {#how-can-i-request-a-new-feature-or-enhancement}
 
-If you know what you'd like M³ to do, [request a feature](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml) on GitHub. Describe the problem it would solve and how you'd like it to work.
+M³에 원하는 기능이 분명하다면 GitHub에서 [기능을 요청](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml)해 주세요. 그 기능으로 해결하려는 문제와 원하는 작동 방식을 설명해 주세요.
 
-If you have an idea you'd like to talk over first, [start an idea discussion](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas). A rough idea is fine: others can help shape it.
+먼저 의견을 나눠 보고 싶은 아이디어가 있다면 [아이디어 토론을 시작](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas)해 주세요. 대략적인 아이디어여도 괜찮습니다. 다른 사람들이 아이디어를 구체화하도록 도와줄 수 있습니다.
 
 ### :handshake: 프로그램 개발에 어떻게 기여할 수 있나요? {#how-can-i-contribute-some-code}
 

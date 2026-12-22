@@ -137,7 +137,7 @@ Il timer è una funzione beta e dovrebbe essere abilitato solo se approvato loca
 Per l'integrazione con Zoom:
 
 1. Abilita l'integrazione con Zoom nelle impostazioni di M³
-2. Configura la scorciatoia per la condivisione dello schermo impostata in Zoom. Assicurati che quella scorciatoia sia «globale» nelle impostazioni di Zoom.
+2. Configura la scorciatoia per la condivisione dello schermo impostata in Zoom. Assicurati che quella scorciatoia sia "globale" nelle impostazioni di Zoom.
 3. M³ avvierà e fermerà automaticamente la condivisione dello schermo di Zoom durante le presentazioni dei media
 
 ## Integrazione con OBS Studio {#faq-obs-integration}
@@ -233,14 +233,14 @@ Controlla questi problemi relativi a OBS:
 
 ### :speaker: Meeting Media Manager invia automaticamente l'audio dei media a Zoom quando si usa OBS Studio? {#audio-to-zoom}
 
-**No.** M³ non invia automaticamente l'audio dei media a Zoom o OBS Studio. Il flusso video funziona come una videocamera virtuale senza audio, proprio come una webcam. Per avere automaticamente l'audio della musica/dei video disponibile in Zoom, devi assicurarti che Zoom «senta» il feed audio proveniente dal computer, e poi dovresti abilitare l'impostazione **Audio originale** in Zoom.
+**No.** M³ non invia automaticamente l'audio dei media a Zoom o OBS Studio. Il flusso video funziona come una videocamera virtuale senza audio, proprio come una webcam. Per avere automaticamente l'audio della musica/dei video disponibile in Zoom, devi assicurarti che Zoom "senta" il feed audio proveniente dal computer, e poi dovresti abilitare l'impostazione **Audio originale** in Zoom.
 
 **Note importanti:**
 
 - Devi attivare l'Audio originale **ogni volta** prima di avviare un'adunanza Zoom
 - Questa impostazione non riguarda M³: avresti lo stesso problema audio usando qualsiasi altro lettore multimediale e non usando le funzioni di condivisione dello schermo e dell'audio di Zoom
 - L'impostazione Audio originale ha tre sotto-opzioni: di solito le prime due dovrebbero essere abilitate e la terza disabilitata per una qualità audio ottimale
-- Se hai ancora problemi audio, potrebbe essere necessario usare invece l'opzione «Condividi audio del computer» di Zoom
+- Se hai ancora problemi audio, potrebbe essere necessario usare invece l'opzione "Condividi audio del computer" di Zoom
 - In alternativa, valuta di usare l'integrazione con Zoom, poiché usa la condivisione dello schermo nativa di Zoom.
 
 **Perché è necessario?**
@@ -281,16 +281,16 @@ Per evitare questo problema, su Windows M³ installa un aggiornamento scaricato 
 
 ### :radioactive: Come segnalo un problema? {#how-do-i-report-an-issue}
 
-1. Fare clic sul logo M3 in alto a sinistra di M3 per aprire la finestra Informazioni.
-2. Clicca su **Invia un pacchetto di debug**. Un pacchetto di debug dice agli sviluppatori di M3 cosa stava facendo, senza nulla che potesse identificare te o la tua congregazione. È possibile vedere esattamente ciò che detiene prima di inviarlo, e solo gli sviluppatori possono vederlo. Quando è inviato, M3 ti dà un breve codice.
-3. Clicca su **Segnala il problema su GitHub**. Questo apre il modulo di segnalazione di bug su GitHub con la tua versione M3, il tuo sistema operativo e il codice già compilato. Se segnalate il problema più tardi, cliccate su **Segnala un problema** nella finestra Informazioni, o [filtra un problema](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) e incolla il codice nel campo **Debug del pacchetto**.
-4. Descrivere cosa è successo e come farlo accadere di nuovo, e aggiungere screenshot o messaggi di errore se ce ne sono.
+1. Fai clic sul logo di M³ in alto a sinistra per aprire la finestra Informazioni.
+2. Fai clic su **Invia un pacchetto diagnostico**. Un pacchetto diagnostico indica agli sviluppatori di M³ cosa stava facendo M³, senza nulla che possa identificare te o la tua congregazione. Puoi vedere esattamente cosa contiene prima di inviarlo, e solo gli sviluppatori possono vederlo. Una volta inviato il pacchetto, M³ ti fornisce un breve codice.
+3. Fai clic su **Segnala il problema su GitHub**. Si apre così il modulo di segnalazione dei bug su GitHub, con la tua versione di M³, il tuo sistema operativo e il codice già compilati. Se segnali il problema in un secondo momento, fai clic su **Segnala un problema** nella finestra Informazioni, oppure [apri una segnalazione](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) e incolla il codice nel campo **Debug package code**.
+4. Descrivi cosa è successo e come riprodurlo, e aggiungi screenshot o messaggi di errore se ne hai.
 
 ### :new: Come posso richiedere una nuova funzione o un miglioramento? {#how-can-i-request-a-new-feature-or-enhancement}
 
-Se sai cosa vuoi fare M3, [richiedi una funzionalità](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml) su GitHub. Descrivi il problema che risolverebbe e come vorresti che funzionasse.
+Se sai cosa vorresti che facesse M³, [richiedi una funzione](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml) su GitHub. Descrivi il problema che risolverebbe e come vorresti che funzionasse.
 
-Se hai un'idea che vuoi parlare per primo, [inizia una discussione di idea](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas). Un'idea ruvida è bene: altri possono aiutarla a formarla.
+Se hai un'idea di cui vorresti prima parlare, [apri una discussione sulla tua idea](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas). Va bene anche un'idea approssimativa: altri possono aiutarti a definirla.
 
 ### :handshake: Come posso contribuire con del codice? {#how-can-i-contribute-some-code}
 
@@ -311,7 +311,7 @@ Grazie per il tuo interesse a sostenere il progetto! Tuttavia, nello spirito di 
 
 :::tip :book: Matteo 10:8
 
-«Avete ricevuto gratuitamente, date gratuitamente.»
+"Avete ricevuto gratuitamente, date gratuitamente."
 
 :::
 

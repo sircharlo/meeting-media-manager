@@ -1,6 +1,6 @@
 # Sera ya faragha {#privacy-policy}
 
-Effective date: December 22, 2026
+Tarehe ya kuanza kutumika: Desemba 22, 2026
 
 Meeting Media Manager (M³) ni programu ya bure na huria iliyoundwa na watu wa kujitolea. Sera hii inaeleza ni data gani M³ inashughulikia na inakwenda wapi. Inatumika kwa kila toleo la M³: visakinishi na toleo la kubebeka kutoka tovuti hii, na matoleo ya Microsoft Store na Snap Store.
 
@@ -13,8 +13,8 @@ M³ huweka yafuatayo kwenye folda yake ya data kwenye kompyuta yako:
 - mipangilio ya kila kutaniko au kikundi, kama vile jina lake, ratiba ya mikutano, lugha na miunganisho;
 - media na machapisho inayopakua, na media unayoongeza;
 - nenosiri la OBS Studio, ikiwa unaitumia. M³ huificha kwa usimbaji fiche kwa kutumia hifadhi ya manenosiri ya mfumo wako wa uendeshaji inapopatikana; isipopatikana, M³ huihifadhi kama maandishi ya wazi na kukujulisha;
-- your Zoom integration settings, if you use it;
-- a log of what M³ did during its last 5 sessions, for debug packages (see below). M³ leaves out of it the names of your folders and files, the web addresses it doesn't use itself, and your computer's and your user's names.
+- mipangilio yako ya muunganisho wa Zoom, ikiwa unaitumia;
+- kumbukumbu ya kile ambacho M³ ilifanya katika vipindi vyake 5 vya mwisho, kwa ajili ya vifurushi vya utatuzi (ona hapa chini). M³ huacha nje ya kumbukumbu hiyo majina ya folda na faili zako, anwani za wavuti ambazo haizitumii yenyewe, na jina la kompyuta yako na jina lako la mtumiaji.
 
 Ripoti za hitilafu hujumuisha baadhi ya mipangilio hii (ona hapa chini), lakini kamwe zile zinazoweza kukutambulisha wewe au kutaniko lako.
 
@@ -38,7 +38,7 @@ M³ hutuma data ya utambuzi kwa [Sentry](https://sentry.io), huduma ambayo wasan
 
 **Taarifa za utendaji**, katika kila kipindi: kurasa za M³ huchukua muda gani kufunguka, na maombi yake kwa seva zilizo hapa chini huchukua muda gani, pamoja na anwani zao.
 
-**Debug packages**, only when you send one, with **Send a debug package** in M³'s About window. A package can hold information about your system, its screens and its graphics, M³'s log of its last 5 sessions, its settings and what it was doing; you choose which of these to send, and M³ shows you exactly what each one holds before you send it. Besides what's listed below, M³ leaves out of a package what you named or wrote in M³: the names of custom sections, dividers and checklist items, the titles of the media you add, your notes, the names of paired devices, and the names of OBS Studio scenes, which become "scene 1", "scene 2" and so on. A package gets a short code, which you can give when you report a problem so that the developers can find it. Only M³'s maintainers can see it: it isn't posted anywhere public.
+**Vifurushi vya utatuzi**, pale tu unapotuma kimoja, kwa kutumia **Tuma kifurushi cha utatuzi** katika dirisha la “Kuhusu programu hii” la M³. Kifurushi kinaweza kuwa na taarifa kuhusu mfumo wako, skrini zake na michoro yake, kumbukumbu ya M³ ya vipindi vyake 5 vya mwisho, mipangilio yake na kile ilichokuwa ikifanya; wewe huchagua ni vipi kati ya hivi vitumwe, na M³ hukuonyesha hasa kile ambacho kila kimoja kina kabla hujakituma. Mbali na yale yaliyoorodheshwa hapa chini, M³ huacha nje ya kifurushi kile ulichokipa jina au ulichokiandika katika M³: majina ya sehemu maalum, vigawanyaji na vipengele vya orodha za ukaguzi, vichwa vya media unayoongeza, madokezo yako, majina ya vifaa vilivyooanishwa, na majina ya scene za OBS Studio, ambayo huwa “scene 1”, “scene 2” na kadhalika. Kifurushi hupewa msimbo mfupi, ambao unaweza kuutoa unaporipoti tatizo ili wasanidi waweze kukipata. Ni watunzaji wa M³ tu wanaoweza kukiona: hakichapishwi mahali popote pa umma.
 
 ### M³ huacha nini nje {#left-out}
 
@@ -61,7 +61,7 @@ Watunzaji wa M³ hutumia data hii tu kupata na kurekebisha matatizo. Sentry huih
 
 Ili kufanya kazi yake, M³ huunganisha na seva zilizo hapa chini. Kama ilivyo kwa tovuti yoyote unayotembelea, seva hizi zinaweza kuona anwani ya IP ya kompyuta yako.
 
-- **Tovuti rasmi ya Mashahidi wa Yehova** na seva zake za upakuaji, ili kupakua media za mikutano na machapisho, na taarifa zake. Sera ya faragha ya tovuti hiyo yenyewe inatumika kwa kile inachopokea.
+- **Tovuti rasmi ya Mashahidi wa Yehova** na seva zake za upakuaji, ili kupakua media ya mikutano na machapisho, na taarifa zake. Sera ya faragha ya tovuti hiyo yenyewe inatumika kwa kile inachopokea.
 - **GitHub**, ambapo M³ inachapishwa, ili kuangalia na kupakua masasisho ya M³ na kuonyesha mambo mapya ndani yake. Matoleo ya Microsoft Store na Snap Store hupata masasisho yake kutoka dukani mwake badala yake.
 - **jsDelivr**, ili kupakua fonti ambazo lugha fulani zinahitaji, na kipengele ambacho M³ hutumia kusoma faili za PDF.
 - **Apple, Cloudflare, icanhazip.com na ipify.org**, ili kuangalia kama kompyuta yako imeunganishwa kwenye intaneti.

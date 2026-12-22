@@ -100,7 +100,7 @@ M³ автоматически загружает медиа для предст
 Чтобы демонстрировать медиа:
 
 1. Выберите дату
-2. Нажмите кнопку воспроизведения на медиа-элементе, который вы хотите представить, или используйте сочетания клавиш
+2. Нажмите кнопку воспроизведения на медиафайле, который вы хотите представить, или используйте сочетания клавиш
 3. Используйте элементы управления медиаплеером, чтобы приостановить, перемещаться или остановить воспроизведение
 4. Используйте функции масштабирования/панорамирования для изображений
 5. Установите пользовательское время, если необходимо
@@ -193,10 +193,10 @@ M³ автоматически переключает сцены OBS на осн
 
 Автоэкспорт медиа автоматически:
 
-1. Экспортирует медиа-файлы в указанную папку
+1. Экспортирует медиафайлы в указанную папку
 2. Организует файлы по дате и разделу
 3. Конвертирует файлы в формат MP4 (опционально)
-4. Поддерживает организованную резервную копию медиа-файлов встречи
+4. Поддерживает организованную резервную копию медиафайлов встречи
 
 ### :family: Могу ли я управлять несколькими собраниями? {#faq-multiple-congregations}
 
@@ -217,7 +217,7 @@ M³ автоматически переключает сцены OBS на осн
 
 1. **Расписание встреч**: Убедитесь, что дни и время ваших встреч указаны верно
 2. **Языковые настройки**: Убедитесь, что язык медиа выбран правильно
-3. **Подключение к Интернету**: Проверьте ваше интернет-соединение
+3. **Подключение к интернету**: Проверьте ваше интернет-соединение
 4. **Доступность на языке**: Проверьте, доступны ли медиа на выбранном вами языке
 
 <!-- 5. **Manual Refresh**: Try manually refreshing to check for new media -->
@@ -273,7 +273,7 @@ M³ воспроизводит медиа со звуком на вашем ко
 
 **Не удаляйте M³ перед установкой**: вместе с ним удаляются и его настройки.
 
-Если компьютер не может подключиться к Интернету, установщик, который M³ уже загрузил, обычно все еще на месте: нажмите `Win+R`, введите `%LOCALAPPDATA%\meeting-media-manager-updater\pending`, а затем запустите установщик в открывшейся папке.
+Если компьютер не может подключиться к интернету, установщик, который M³ уже загрузил, обычно все еще на месте: нажмите `Win+R`, введите `%LOCALAPPDATA%\meeting-media-manager-updater\pending`, а затем запустите установщик в открывшейся папке.
 
 Чтобы этого не происходило, M³ в Windows устанавливает загруженное обновление при следующем запуске, а не при закрытии. Если M³ установлен для всех пользователей компьютера, Windows сначала запрашивает разрешение, поэтому M³ ждет, пока вы не решите установить обновление.
 
@@ -281,16 +281,16 @@ M³ воспроизводит медиа со звуком на вашем ко
 
 ### :radioactive: Как мне сообщить о проблеме? {#how-do-i-report-an-issue}
 
-1. Click the M³ logo at the top left of M³ to open the About window.
-2. Click **Send a debug package**. A debug package tells M³'s developers what M³ was doing, without anything that could identify you or your congregation. You can see exactly what it holds before you send it, and only the developers can see it. When it's sent, M³ gives you a short code.
-3. Click **Report the problem on GitHub**. This opens the bug report form on GitHub with your M³ version, your operating system and the code already filled in. If you report the problem later, click **Report a problem** in the About window, or [file an issue](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) and paste the code in the **Debug package code** field.
-4. Describe what happened and how to make it happen again, and add screenshots or error messages if you have any.
+1. Нажмите на логотип M³ в левом верхнем углу M³, чтобы открыть окно «Об этом приложении».
+2. Нажмите **Отправить диагностический пакет**. Диагностический пакет сообщает разработчикам M³, что делал M³, и не содержит ничего, по чему можно определить вас или ваше собрание. Перед отправкой вы можете точно увидеть, что в нем содержится, а видеть его могут только разработчики. После отправки M³ покажет вам короткий код.
+3. Нажмите **Сообщить о проблеме на GitHub**. Откроется форма отчета об ошибке на GitHub, в которой уже будут указаны ваша версия M³, ваша операционная система и код. Если вы будете сообщать о проблеме позже, нажмите **Сообщить о проблеме** в окне «Об этом приложении» или [создайте обращение](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) и вставьте код в поле **Debug package code**.
+4. Опишите, что произошло и как это повторить, и приложите скриншоты или сообщения об ошибках, если они у вас есть.
 
 ### :new: Как я могу запросить новую функцию или улучшение? {#how-can-i-request-a-new-feature-or-enhancement}
 
-If you know what you'd like M³ to do, [request a feature](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml) on GitHub. Describe the problem it would solve and how you'd like it to work.
+Если вы знаете, чего хотите от M³, [запросите новую функцию](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml) на GitHub. Опишите, какую проблему она решит и как, по-вашему, она должна работать.
 
-If you have an idea you'd like to talk over first, [start an idea discussion](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas). A rough idea is fine: others can help shape it.
+Если у вас есть идея, которую вы хотели бы сначала обсудить, [откройте обсуждение идеи](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas). Подойдет и приблизительная идея: другие помогут ее доработать.
 
 ### :handshake: Как я могу внести свой вклад в код? {#how-can-i-contribute-some-code}
 

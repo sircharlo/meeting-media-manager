@@ -1,6 +1,6 @@
 # Політика конфіденційності {#privacy-policy}
 
-Effective date: December 22, 2026
+Дата набрання чинності: 22 грудня 2026 р.
 
 Meeting Media Manager (M³) — це безкоштовна програма з відкритим кодом, створена волонтерами. Ця політика пояснює, які дані обробляє M³ і куди вони потрапляють. Вона стосується всіх версій M³: інсталяторів і портативної версії з цього веб-сайту, а також версій у Microsoft Store і Snap Store.
 
@@ -13,8 +13,8 @@ M³ зберігає у своїй папці даних на вашому ко�
 - налаштування кожного збору чи групи, наприклад назву, розклад зібрань, мову та інтеграції;
 - медіа й публікації, які він завантажує, а також медіа, які додаєте ви;
 - пароль OBS Studio, якщо ви користуєтеся цією програмою. M³ шифрує його за допомогою сховища паролів вашої операційної системи, якщо воно доступне; якщо ні, M³ зберігає його як звичайний текст і повідомляє вам про це;
-- your Zoom integration settings, if you use it;
-- a log of what M³ did during its last 5 sessions, for debug packages (see below). M³ leaves out of it the names of your folders and files, the web addresses it doesn't use itself, and your computer's and your user's names.
+- ваші налаштування інтеграції із Zoom, якщо ви нею користуєтеся;
+- журнал того, що M³ робив під час останніх 5 сеансів, для діагностичних пакетів (див. нижче). M³ вилучає з нього назви ваших папок і файлів, веб-адреси, якими він сам не користується, а також ім’я вашого комп’ютера та ваше ім’я користувача.
 
 Звіти про помилки містять деякі з цих налаштувань (див. нижче), але ніколи — ті, за якими можна ідентифікувати вас або ваш збір.
 
@@ -38,7 +38,7 @@ M³ надсилає діагностичні дані до [Sentry](https://sen
 
 **Відомості про продуктивність** — у кожному сеансі: скільки часу відкриваються сторінки M³ і скільки тривають його запити до наведених нижче серверів, разом з їхніми адресами.
 
-**Debug packages**, only when you send one, with **Send a debug package** in M³'s About window. A package can hold information about your system, its screens and its graphics, M³'s log of its last 5 sessions, its settings and what it was doing; you choose which of these to send, and M³ shows you exactly what each one holds before you send it. Besides what's listed below, M³ leaves out of a package what you named or wrote in M³: the names of custom sections, dividers and checklist items, the titles of the media you add, your notes, the names of paired devices, and the names of OBS Studio scenes, which become "scene 1", "scene 2" and so on. A package gets a short code, which you can give when you report a problem so that the developers can find it. Only M³'s maintainers can see it: it isn't posted anywhere public.
+**Діагностичні пакети** — лише коли ви самі надсилаєте пакет кнопкою **Надіслати діагностичний пакет** у вікні M³ «Про програму». Пакет може містити відомості про вашу систему, її екрани та графіку, журнал M³ за останні 5 сеансів, його налаштування й те, що він робив; ви самі вибираєте, що з цього надіслати, і перед надсиланням M³ показує, що саме містить кожна частина. Крім того, що перелічено нижче, M³ вилучає з пакета те, що ви назвали чи написали в M³: назви власних розділів, роздільників і пунктів контрольних списків, назви медіа, які ви додаєте, ваші нотатки, назви прив’язаних пристроїв, а також назви сцен OBS Studio, які замінюються на «scene 1», «scene 2» і так далі. Пакет отримує короткий код, який можна вказати, повідомляючи про проблему, щоб розробники могли його знайти. Його бачать лише розробники M³: він ніде не публікується у відкритому доступі.
 
 ### Що M³ вилучає {#left-out}
 

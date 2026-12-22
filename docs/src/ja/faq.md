@@ -233,7 +233,7 @@ Dropbox，OneDrive，iCloud Drive，Google Driveなどのクラウドストレ�
 
 ### :speaker: OBS Studioを使用しているとき，Meeting Media Managerはメディアの音声をZoomに自動的に送信しますか？ {#audio-to-zoom}
 
-**いいえ。** M³はメディアの音声をZoomやOBS Studioに自動的に送信しません。映像ストリームは音声のない仮想カメラとして機能し，ウェブカメラと同じように動作します。音楽／動画の音声をZoomで自動的に利用できるようにするには，Zoomがコンピューターから送られる音声を聞き取れるようにしてから，Zoomの\*\*「Original Audio」\*\*設定を有効にする必要があります。
+**いいえ。** M³はメディアの音声をZoomやOBS Studioに自動的に送信しません。映像ストリームは音声のない仮想カメラとして機能し，ウェブカメラと同じように動作します。音楽／動画の音声をZoomで自動的に利用できるようにするには，Zoomがコンピューターから送られる音声を聞き取れるようにしてから，Zoomの「**Original Audio**」設定を有効にする必要があります。
 
 **重要な注意事項：**
 
@@ -281,16 +281,16 @@ M³がアップデートをインストールしている最中にコンピュ�
 
 ### :radioactive: 問題を報告するにはどうすればよいですか？ {#how-do-i-report-an-issue}
 
-1. Click the M³ logo at the top left of M³ to open the About window.
-2. Click **Send a debug package**. A debug package tells M³'s developers what M³ was doing, without anything that could identify you or your congregation. You can see exactly what it holds before you send it, and only the developers can see it. When it's sent, M³ gives you a short code.
-3. Click **Report the problem on GitHub**. This opens the bug report form on GitHub with your M³ version, your operating system and the code already filled in. If you report the problem later, click **Report a problem** in the About window, or [file an issue](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) and paste the code in the **Debug package code** field.
-4. Describe what happened and how to make it happen again, and add screenshots or error messages if you have any.
+1. M³の左上にあるM³のロゴをクリックして，「このアプリについて」ウィンドウを開きます。
+2. **デバッグパッケージを送信**をクリックします。デバッグパッケージは，あなたや会衆を特定できる可能性のある情報を含めずに，M³が何をしていたかをM³の開発者に伝えます。送信する前に内容を正確に確認でき，見ることができるのは開発者だけです。送信すると，M³が短いコードを表示します。
+3. **GitHubで問題を報告**をクリックします。 GitHubのバグ報告フォームが開き，M³のバージョン，オペレーティングシステム，コードがすでに入力されています。後で問題を報告する場合は，「このアプリについて」ウィンドウで**問題を報告**をクリックするか，[Issueを作成](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml)し，**Debug package code**欄にコードを貼り付けます。
+4. 何が起きたか，どうすれば再現できるかを説明し，スクリーンショットやエラーメッセージがあれば追加します。
 
 ### :new: 新機能や機能改善をリクエストするにはどうすればよいですか？ {#how-can-i-request-a-new-feature-or-enhancement}
 
-If you know what you'd like M³ to do, [request a feature](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml) on GitHub. Describe the problem it would solve and how you'd like it to work.
+M³にしてほしいことがはっきりしている場合は，GitHubで[機能をリクエスト](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml)してください。それによって解決される問題と，どのように動作してほしいかを説明してください。
 
-If you have an idea you'd like to talk over first, [start an idea discussion](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas). A rough idea is fine: others can help shape it.
+まず話し合いたいアイデアがある場合は，[アイデアのディスカッションを開いて](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas)ください。おおまかなアイデアでも構いません。ほかの人たちが形にするのを手伝ってくれます。
 
 ### :handshake: コードに貢献するにはどうすればよいですか？ {#how-can-i-contribute-some-code}
 

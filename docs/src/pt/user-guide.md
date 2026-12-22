@@ -465,7 +465,7 @@ Se você tiver problemas:
 
 1. **Consulte a documentação** - Leia este manual e o restante da documentação disponível
 2. **Pesquise problemas relatados** - Procure problemas semelhantes no GitHub
-3. **Relate problemas** - Crie um novo relato de problema com informações detalhadas
+3. **Relate problemas** - Crie uma nova issue com informações detalhadas
 
 ## Boas práticas {#best-practices}
 

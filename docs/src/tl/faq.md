@@ -279,18 +279,18 @@ Para maiwasan ito, sa Windows, ini-install ng M³ ang na-download na update sa s
 
 ## Suporta at Komunidad {#support-community}
 
-### :radioactive: Paano ako mag-uulat ng isyu? {#how-do-i-report-an-issue}
+### :radioactive: Paano ako magre-report ng isyu? {#how-do-i-report-an-issue}
 
-1. Click the M³ logo at the top left of M³ to open the About window.
-2. Click **Send a debug package**. A debug package tells M³'s developers what M³ was doing, without anything that could identify you or your congregation. You can see exactly what it holds before you send it, and only the developers can see it. When it's sent, M³ gives you a short code.
-3. Click **Report the problem on GitHub**. This opens the bug report form on GitHub with your M³ version, your operating system and the code already filled in. If you report the problem later, click **Report a problem** in the About window, or [file an issue](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) and paste the code in the **Debug package code** field.
-4. Describe what happened and how to make it happen again, and add screenshots or error messages if you have any.
+1. I-click ang logo ng M³ sa kaliwang itaas ng M³ para buksan ang window na "Tungkol sa app na ito".
+2. I-click ang **Magpadala ng debug package**. Sinasabi ng debug package sa mga developer ng M³ kung ano ang ginagawa ng M³, nang walang anumang puwedeng magpakilala sa iyo o sa kongregasyon mo. Makikita mo kung ano mismo ang laman nito bago mo ito ipadala, at ang mga developer lang ang makakakita nito. Kapag naipadala na ito, bibigyan ka ng M³ ng maikling code.
+3. I-click ang **I-report ang problema sa GitHub**. Bubuksan nito ang form para sa bug report sa GitHub, at nakalagay na roon ang bersiyon ng M³, ang operating system mo, at ang code. Kung sa ibang pagkakataon mo ire-report ang problema, i-click ang **Mag-report ng problema** sa window na "Tungkol sa app na ito", o [mag-report ng isyu](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) at i-paste ang code sa field na **Debug package code**.
+4. Ilarawan kung ano ang nangyari at kung paano ito mauulit, at magdagdag ng mga screenshot o error message kung mayroon ka.
 
 ### :new: Paano ako makakahiling ng bagong feature o pagpapahusay? {#how-can-i-request-a-new-feature-or-enhancement}
 
-If you know what you'd like M³ to do, [request a feature](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml) on GitHub. Describe the problem it would solve and how you'd like it to work.
+Kung alam mo kung ano ang gusto mong gawin ng M³, [humiling ng feature](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml) sa GitHub. Ilarawan ang problemang malulutas nito at kung paano mo gustong gumana ito.
 
-If you have an idea you'd like to talk over first, [start an idea discussion](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas). A rough idea is fine: others can help shape it.
+Kung may ideya kang gusto mo munang pag-usapan, [magsimula ng discussion para sa ideya](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas). Ayos lang kahit hindi pa buo ang ideya: puwedeng tumulong ang iba para mahubog ito.
 
 ### :handshake: Paano ako makakapag-ambag ng code? {#how-can-i-contribute-some-code}
 
@@ -354,7 +354,7 @@ Oo! Ginawa ang M³ nang isinasaalang-alang ang seguridad at privacy:
 - **Lokal na storage**: Naka-store sa computer mo mismo ang lahat ng data ng pulong
 - **Direktang pagda-download**: Direktang dina-download ang media mula sa opisyal na website ng mga Saksi ni Jehova
 - **Open source**: Puwedeng suriin at i-verify ng sinuman ang code
-- **Mga bug report**: Puwedeng mangolekta ng limitadong data para sa pag-uulat ng mga bug
+- **Mga bug report**: Puwedeng mangolekta ng limitadong data para sa pagre-report ng mga bug
 
 Para sa mga detalye, basahin ang [privacy policy](privacy) ng M³.
 

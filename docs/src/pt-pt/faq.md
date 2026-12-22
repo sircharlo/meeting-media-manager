@@ -281,16 +281,16 @@ Para evitar isto, no Windows, o M³ instala uma atualização descarregada da pr
 
 ### :radioactive: Como posso comunicar um problema? {#how-do-i-report-an-issue}
 
-1. Click the M³ logo at the top left of M³ to open the About window.
-2. Click **Send a debug package**. A debug package tells M³'s developers what M³ was doing, without anything that could identify you or your congregation. You can see exactly what it holds before you send it, and only the developers can see it. When it's sent, M³ gives you a short code.
-3. Click **Report the problem on GitHub**. This opens the bug report form on GitHub with your M³ version, your operating system and the code already filled in. If you report the problem later, click **Report a problem** in the About window, or [file an issue](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) and paste the code in the **Debug package code** field.
-4. Describe what happened and how to make it happen again, and add screenshots or error messages if you have any.
+1. Clique no logótipo do M³, no canto superior esquerdo da aplicação, para abrir a janela Sobre.
+2. Clique em **Enviar um pacote de depuração**. Um pacote de depuração mostra aos programadores do M³ o que o M³ estava a fazer, sem nada que o possa identificar a si ou à sua congregação. Pode ver exatamente o que contém antes de o enviar, e só os programadores o podem ver. Depois de enviado o pacote, o M³ dá-lhe um código curto.
+3. Clique em **Comunicar o problema no GitHub**. Isto abre o formulário para comunicar erros no GitHub, com a versão do M³, o seu sistema operativo e o código já preenchidos. Se comunicar o problema mais tarde, clique em **Comunicar um problema** na janela Sobre, ou [abra um issue](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) e cole o código no campo **Debug package code**.
+4. Descreva o que aconteceu e como reproduzir o problema, e adicione capturas de ecrã ou mensagens de erro, se as tiver.
 
 ### :new: Como posso pedir uma nova funcionalidade ou uma melhoria? {#how-can-i-request-a-new-feature-or-enhancement}
 
-If you know what you'd like M³ to do, [request a feature](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml) on GitHub. Describe the problem it would solve and how you'd like it to work.
+Se souber o que gostaria que o M³ fizesse, [peça uma funcionalidade](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml) no GitHub. Descreva o problema que essa funcionalidade resolveria e como gostaria que funcionasse.
 
-If you have an idea you'd like to talk over first, [start an idea discussion](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas). A rough idea is fine: others can help shape it.
+Se tiver uma ideia que gostaria de discutir primeiro, [abra uma discussão sobre a sua ideia](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas). Não precisa de ser uma ideia acabada: outras pessoas podem ajudar a dar-lhe forma.
 
 ### :handshake: Como posso contribuir com código? {#how-can-i-contribute-some-code}
 

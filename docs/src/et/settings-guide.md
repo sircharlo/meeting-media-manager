@@ -1,6 +1,6 @@
 # Sättete juhend {#settings-guide}
 
-See põhjalik juhend selgitab kõiki M³-s saadaval olevaid sätteid, mis on järjestatud kategooriate kaupa. Nende sättete mõistmine aitab sul M³ seadistada nii, et see vastaks täielikult teie koguduse vajadustele.
+See põhjalik juhend selgitab kõiki M³-s saadaval olevaid sätteid, mis on järjestatud kategooriate kaupa. Nende sättete mõistmine aitab sul M³ seadistada nii, et see vastaks täielikult sinu koguduse vajadustele.
 
 Enamik sätteid kuulub profiilile, mida parajasti kasutad. Need vähesed sätted, mis on M³ seadetes märgitud kui **Kõik profiilid**, on kõigil profiilidel ühised: kui muudad neist ühte, muutub see kõigis profiilides.
 
@@ -348,11 +348,11 @@ Vali väljaanded, mille viidatud videoid koguduse piibliuurimise ajal ei näidat
 
 **Vaikimisi**: Walk Courageously With God (`wcg`)
 
-#### Ära kaasa meediat "Õpeta armastusega" brošüürist {#exclude-theocratic-ministry-school}
+#### Ära kaasa meediat „Keskendu ettelugemisele ja õpetamisele“ brošüürist {#exclude-theocratic-ministry-school}
 
 <!-- **Setting**: `excludeTh` -->
 
-Ära kaasa meediafaile "Õpeta armastusega" (th) brošüürist allalaadimiste hulka.
+Ära kaasa meediafaile „Keskendu ettelugemisele ja õpetamisele“ (th) brošüürist allalaadimiste hulka.
 
 **Vaikimisi**: `lubatud`
 
@@ -498,7 +498,7 @@ Luba eraldi taimeri akna kasutamine koosoleku osade ajastamiseks. Taimer on beet
 
 <!-- **Settings**: `timerAutoOpen`, `timerMode`, `timerHourFormat`, `timerShowOnActionIsland` -->
 
-Määrake, kas ajastuse aken avatakse automaatselt, kas osalejate taimerid loevad vaikimisi üles või alla, kas kell kasutab 12- või 24-tunnist ajavormingut ning kas ajastuse hetkeväärtus kuvatakse tegevusala ajastuse nupul.
+Määra, kas ajastuse aken avatakse automaatselt, kas osalejate taimerid loevad vaikimisi üles või alla, kas kell kasutab 12- või 24-tunnist ajavormingut ning kas ajastuse hetkeväärtus kuvatakse tegevusala ajastuse nupul.
 
 ### Kell {#timer-clock}
 
@@ -526,7 +526,7 @@ Vali, kuidas põhiaknast taimerini jõuda:
 
 <!-- **Setting**: `timerSeparateCounsel` -->
 
-Ajasta Piibli lugemise ja iga „Valmistume kuulutustööks” osa järel antavate nõuannete minut eraldi osana. Nõuanded on loetletud selle osa all, millele need järgnevad, ning **Järgmine osa** liigub õpilase osalt nõuannetele ja siis järgmise osa juurde. Nii näeb juhataja, kui palju minutist on veel jäänud, samal ajal kui õpilase enda aeg salvestatakse endiselt ajaarvestuse aruande jaoks, kus nõuanded on eraldi real.
+Ajasta Piibli lugemise ja iga „Valmistume kuulutustööks“ osa järel antavate nõuannete minut eraldi osana. Nõuanded on loetletud selle osa all, millele need järgnevad, ning **Järgmine osa** liigub õpilase osalt nõuannetele ja siis järgmise osa juurde. Nii näeb juhataja, kui palju minutist on veel jäänud, samal ajal kui õpilase enda aeg salvestatakse endiselt ajaarvestuse aruande jaoks, kus nõuanded on eraldi real.
 
 Nõuanded kestavad alati ühe minuti. Koosoleku ajakava, planeeritud algusajad ja graafikust ees või maas olemise näidik jäävad samaks nagu siis, kui see seade on välja lülitatud.
 
@@ -542,7 +542,7 @@ Taimeri kaugkuva on nüüd [kaugkuva](#remote-view), millel on seadetes oma jaot
 
 Vali kellaaja ja tagasilugemistimeri jaoks analoog- või digitaalne kuvamisviis. Tagasilugemise hoiatusnäidik võib viimasel minutil muuta analoogse tagasilugemise ringi hoiatusvärviks.
 
-Loendurivorming **Analoogkell ajakaarega** näitab osa järelejäänud aega analoogkella sihverplaadil sektorina minutiosutist kuni kavandatud lõpuni, nii et ühe pilguga näed nii kellaaega kui ka järelejäänud aega. Ületatud aeg kuvatakse teise sektorina ajaületuse värviga. See kehtib ka koosoleku-eelse loenduse kohta ja töötab ka ülespoole loendamise režiimis.
+Loendurivorming **Analoogkell ajakaarega** näitab osa järelejäänud aega analoogkella sihverplaadil sektorina minutiosutist kuni kavandatud lõpuni, nii et ühe pilguga näed nii kellaaega kui ka järelejäänud aega. Ületatud aeg kuvatakse teise sektorina ajaületuse värviga. See kehtib ka koosolekueelse loenduse kohta ja töötab ka ülespoole loendamise režiimis.
 
 ### Koosoleku taimer ja ajakava staatus {#meeting-countdown-and-schedule-status}
 
@@ -554,7 +554,7 @@ Näita enne planeeritud koosolekuid tagasiarvestust ja vajaduse korral ka seda, 
 
 <!-- **Settings**: `timerBackgroundColor`, `timerTextColor`, `timerTextSize`, `timerOvertimeIndicator`, `timerOvertimeBackgroundColor`, `timerOvertimeTextColor`, `timerOvertimeAnimation`, `timerOvertimeShowAmountOnly` -->
 
-Saate kohandada taimeri teksti suurust ja värve ning seadistada üle aja näitajaid, nagu näiteks vahelduvad värvid, vilkumine ja ainult möödunud üle aja kuvamine loendamisrežiimis.
+Saad kohandada taimeri teksti suurust ja värve ning seadistada üle aja näitajaid, nagu näiteks vahelduvad värvid, vilkumine ja ainult möödunud üle aja kuvamine loendamisrežiimis.
 
 Võimalikult suurte numbrite jaoks vali sätte **Taimeri suurus** väärtuseks **Täida aken**. Kellaaeg, osade taimer ja loendur on siis nii suured, kui taimeri aken võimaldab, olenemata akna suurusest.
 
@@ -641,7 +641,7 @@ Luba Zoom-koosolekute koostöö funktsioonid.
 
 <!-- **Setting**: `zoomScreenShareShortcut` -->
 
-Klaviatuuri kiirklahv Zoom ekraani jagamise käivitamiseks.
+Klaviatuuri kiirklahv Zoomi ekraani jagamise käivitamiseks.
 
 **Vaikimisi**: Tühi
 
@@ -710,9 +710,9 @@ Luba OBS Studio koostöö automaatseks stseenide vahetamiseks.
 
 :::warning Oluline märkus
 
-**Audio seadistamine vajalik**: OBS Studio koostöö toetab ainult ekraani jagamist. M³ meediafailide heli **ei edastata automaatselt** Zoom osalejatele, kui kasutatakse OBS Studio. Sul on vaja seadistada Zoom'i originaalheli seaded või kasuta funktsiooni „Jaga arvuti heli”, tagamaks, et koosoleku osalejad kuuleksid meedia heli. Täpsed heliseadete juhised leiate [kasutusjuhendist](/user-guide#audio-configuration).
+**Audio seadistamine vajalik**: OBS Studio koostöö toetab ainult ekraani jagamist. M³ meediafailide heli **ei edastata automaatselt** Zoomi osalejatele, kui kasutatakse OBS Studio. Sul on vaja seadistada Zoomi originaalheli seaded või kasuta funktsiooni „Jaga arvuti heli“, tagamaks, et koosoleku osalejad kuuleksid meedia heli. Täpsed heliseadete juhised leiad [kasutusjuhendist](/user-guide#audio-configuration).
 
-**Märkus**: Zoom-koostöö kasutab Zoom-i enda ekraani jagamise funktsiooni, mis töötleb heli sujuvamalt kui OBS Studio koostöö.
+**Märkus**: Zoom-koostöö kasutab Zoomi enda ekraani jagamise funktsiooni, mis töötleb heli sujuvamalt kui OBS Studio koostöö.
 
 :::
 
@@ -751,9 +751,9 @@ Määra, milliseid OBS-stseene kasutada erinevateks eesmärkideks:
 
 :::warning Oluline märkus
 
-**Audio seadistamine vajalik**: OBS Studio koostöö toetab ainult meedia ja stseenide vahetamist. M³ meediafailide heli **ei edastata automaatselt** Zoomi või OBS Studiosse. Videovoog töötab nagu virtuaalne kaamera ilma helita, täpselt nagu veebikaamera. Sul on vaja seadistada Zoom'i originaalheli seaded või kasuta funktsiooni „Jaga arvuti heli”, tagamaks, et koosoleku osalejad kuuleksid meedia heli. Täpsed heliseadete juhised leiate [kasutusjuhendist](/user-guide#audio-configuration).
+**Audio seadistamine vajalik**: OBS Studio koostöö toetab ainult meedia ja stseenide vahetamist. M³ meediafailide heli **ei edastata automaatselt** Zoomi või OBS Studiosse. Videovoog töötab nagu virtuaalne kaamera ilma helita, täpselt nagu veebikaamera. Sul on vaja seadistada Zoomi originaalheli seaded või kasuta funktsiooni „Jaga arvuti heli“, tagamaks, et koosoleku osalejad kuuleksid meedia heli. Täpsed heliseadete juhised leiad [kasutusjuhendist](/user-guide#audio-configuration).
 
-**Alternatiiv**: Kaaluge Zoom-koostöö kasutamist, kuna see kasutab Zoom-i enda ekraani jagamise funktsiooni, mis töötab heliga sujuvamalt.
+**Alternatiiv**: Kaalu Zoom-koostöö kasutamist, kuna see kasutab Zoomi enda ekraani jagamise funktsiooni, mis töötab heliga sujuvamalt.
 
 :::
 
@@ -1018,8 +1018,8 @@ Lülita automaatne meedia allalaadimine täielikult välja. Kasuta seda ainult p
 ### Probleemide lahendamine {#settings-guide-troubleshooting}
 
 - Kui meedia ei lae alla, kontrolli koosoleku ajakava seadeid
-- Kui OBS Studio koostöö ei tööta, kontrolli porti ja parooli seadeid
+- Kui OBS Studio koostöö ei tööta, kontrolli porti ja salasõna seadeid
 - Kui programmi jõudlus on aeglane, proovi lisada täiendavat vahemälu või vähendada resolutsiooni
 - Kui on keelega probleeme, kontrolli nii kasutajaliidese kui ka meedia keelesätteid
-- Kui Zoom osalejad ei kuule meediaheli, vaata üle Zoom'i originaalheli seaded või kasutage funktsiooni „Jaga arvuti heli”
-- **Nipp**: Kaalu OBS Studio asemel Zoom-i koostöö kasutamist, et heliga oleks lihtsam töötada
+- Kui Zoomi osalejad ei kuule meediaheli, vaata üle Zoomi originaalheli seaded või kasuta funktsiooni „Jaga arvuti heli“
+- **Nipp**: Kaalu OBS Studio asemel Zoomi koostöö kasutamist, et heliga oleks lihtsam töötada

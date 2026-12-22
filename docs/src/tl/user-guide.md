@@ -465,7 +465,7 @@ Kung may problema ka:
 
 1. **Tingnan ang dokumentasyon** - Basahin ang gabay na ito at ang iba pang available na dokumentasyon
 2. **Maghanap sa mga isyu** - Maghanap ng katulad na mga isyu sa GitHub
-3. **Mag-ulat ng problema** - Gumawa ng bagong isyu na may detalyadong impormasyon
+3. **Mag-report ng problema** - Gumawa ng bagong isyu na may detalyadong impormasyon
 
 ## Mga Inirerekomendang Gawin {#best-practices}
 

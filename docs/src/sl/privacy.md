@@ -1,6 +1,6 @@
 # Pravilnik o zasebnosti {#privacy-policy}
 
-Effective date: December 22, 2026
+Datum začetka veljavnosti: 22. december 2026
 
 Meeting Media Manager (M³) je brezplačna odprtokodna aplikacija, ki so jo izdelali prostovoljci. Ta pravilnik pojasnjuje, katere podatke M³ obdeluje in kam gredo. Velja za vse različice M³: namestitvene programe in prenosno različico s tega spletnega mesta ter različici v trgovinah Microsoft Store in Snap Store.
 
@@ -13,8 +13,8 @@ M³ v svoji podatkovni mapi na tvojem računalniku hrani naslednje:
 - nastavitve vsake občine ali skupine, na primer njeno ime, razpored shodov, jezik in integracije;
 - multimedijsko vsebino in publikacije, ki jih prenese, ter multimedijsko vsebino, ki jo dodaš;
 - geslo za OBS Studio, če ga uporabljaš. M³ geslo šifrira s shrambo gesel tvojega operacijskega sistema, kadar je ta na voljo; kadar ni, ga M³ shrani kot navadno besedilo in te o tem obvesti;
-- your Zoom integration settings, if you use it;
-- a log of what M³ did during its last 5 sessions, for debug packages (see below). M³ leaves out of it the names of your folders and files, the web addresses it doesn't use itself, and your computer's and your user's names.
+- tvoje nastavitve integracije z Zoomom, če jo uporabljaš;
+- dnevnik tega, kar je M³ počel v zadnjih 5 sejah, za diagnostične pakete (glej spodaj). M³ iz njega izpusti imena tvojih map in datotek, spletne naslove, ki jih sam ne uporablja, ter ime tvojega računalnika in tvoje uporabniško ime.
 
 Poročila o napakah vsebujejo nekatere od teh nastavitev (glej spodaj), nikoli pa ne tistih, ki bi lahko identificirale tebe ali tvojo občino.
 
@@ -38,7 +38,7 @@ M³ pošilja diagnostične podatke storitvi [Sentry](https://sentry.io), ki jo n
 
 **Podatki o zmogljivosti**, v vsaki seji: koliko časa potrebujejo strani M³, da se odprejo, in koliko časa trajajo njegove zahteve do spodaj navedenih strežnikov, skupaj z njihovimi naslovi.
 
-**Debug packages**, only when you send one, with **Send a debug package** in M³'s About window. A package can hold information about your system, its screens and its graphics, M³'s log of its last 5 sessions, its settings and what it was doing; you choose which of these to send, and M³ shows you exactly what each one holds before you send it. Besides what's listed below, M³ leaves out of a package what you named or wrote in M³: the names of custom sections, dividers and checklist items, the titles of the media you add, your notes, the names of paired devices, and the names of OBS Studio scenes, which become "scene 1", "scene 2" and so on. A package gets a short code, which you can give when you report a problem so that the developers can find it. Only M³'s maintainers can see it: it isn't posted anywhere public.
+**Diagnostični paketi**, samo kadar paket pošlješ, in sicer z gumbom **Pošlji diagnostični paket** v oknu »O tej aplikaciji« v M³. Paket lahko vsebuje podatke o tvojem sistemu, njegovih zaslonih in grafiki, dnevnik M³ za zadnjih 5 sej, njegove nastavitve in to, kar je počel; sam izbereš, kaj od tega boš poslal, M³ pa ti pred pošiljanjem natančno pokaže, kaj vsebuje posamezen del. Poleg tega, kar je navedeno spodaj, M³ iz paketa izpusti tisto, kar si v M³ sam poimenoval ali napisal: imena razdelkov po meri, razdelilnikov in postavk kontrolnih seznamov, naslove multimedijske vsebine, ki jo dodaš, tvoje opombe, imena seznanjenih naprav in imena prizorov v programu OBS Studio, ki se zamenjajo z »scene 1«, »scene 2« in tako naprej. Paket dobi kratko kodo, ki jo lahko navedeš, ko prijaviš težavo, da ga razvijalci lahko najdejo. Vidijo ga lahko samo vzdrževalci M³: nikjer ni javno objavljen.
 
 ### Kaj M³ izpusti {#left-out}
 

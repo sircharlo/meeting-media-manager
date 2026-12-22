@@ -673,7 +673,7 @@ Zoom nu oferă o interfață adecvată de automatizare, așa că M³ controleaz�
 
 Dacă [cronometrul întrunirii](#meeting-timer) este activat, pe ecranul cronometrului pentru președinte apare și o mână mare cu numele participantului, iar un buton **Alertă mână ridicată** din ferestrele pop-up ale cronometrului și Zoom o afișează manual. Această parte necesită afișajul cronometrului; notificările și butoanele funcționează și fără el.
 
-Zoom marchează mâinile ridicate în limba sa, așa că M³ trebuie mai întâi să învețe cum: cu întrunirea deschisă în Zoom, apasă **Învață cum marchează Zoom mâinile ridicate**. M³ îți ridică propria mână, citește cum o marchează Zoom în lista participanților și ce intrare din meniu o coboară, apoi o coboară din nou. Asistentul de configurare oferă și acest pas.
+Zoom marchează mâinile ridicate în limba sa, așa că M³ trebuie mai întâi să învețe cum: cu întrunirea deschisă în Zoom, fă clic pe **Învață cum marchează Zoom mâinile ridicate**. M³ îți ridică propria mână, citește cum o marchează Zoom în lista participanților și ce intrare din meniu o coboară, apoi o coboară din nou. Asistentul de configurare oferă și acest pas.
 
 **Implicit**: `false`
 
@@ -888,7 +888,7 @@ Odată ce o imagine este mărită, tragerea miniaturii acesteia mută imaginea. 
 
 <!-- **Setting**: `showImagePanButtons` -->
 
-Afișează butoane cu săgeți în colțul din dreapta sus al miniaturii unei imagini mărite, când indici spre ea, pentru a te deplasa în imagine în linie dreaptă: sus, jos, stânga sau dreapta. Apasă o săgeată pentru a te mișca puțin sau ține-o apăsată pentru a continua să te miști. Și tragerea miniaturii funcționează în continuare. Săgețile apar și peste o imagine mărită în [Vizualizarea de pregătire](/user-guide#prepare-media).
+Afișează butoane cu săgeți în colțul din dreapta sus al miniaturii unei imagini mărite, când indici spre ea, pentru a te deplasa în imagine în linie dreaptă: sus, jos, stânga sau dreapta. Fă clic pe o săgeată pentru a te mișca puțin sau ține-o apăsată pentru a continua să te miști. Și tragerea miniaturii funcționează în continuare. Săgețile apar și peste o imagine mărită în [Vizualizarea de pregătire](/user-guide#prepare-media).
 
 **Implicit**: `false`
 
