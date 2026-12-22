@@ -73,7 +73,7 @@ Täielik nimekiri versioonide vahelistest muudatustest on esitatud failis CHANGE
 ### ✨ Uued funktsioonid
 
 - ✨ **Taimeri kaugkuva**: Kõnepuldi tahvelarvuti taimerilehel on valikuline fookusvaade, mille saad sisse lülitada seadetes. See näitab aega suures edenemisrõngas, mis muutub viimasel minutil kollaseks ja seejärel üleaja korral punaseks koos üleaja näiduga (+02:18), ning loetleb selle kõrval Zoomi osalejad, kes on käe tõstnud, selles järjekorras, nagu nad seda tegid: esimesed neli nimepidi, ülejäänud arvuna. Iga uus käsi vilgub kolm sekundit tekstiga „Käsi tõstetud“ ja loend uueneb, kui käed tõusevad ja langevad. Praegune vaade jääb vaikeväärtuseks.
-- ✨ **Zoom Meeting Manager (beeta, Windows)**: Nüüd on võimalik tõstetud käsi märkida ilma osalejate üle kontrolli omamata. Kui valik „Näita ainult käe tõstmisi“ on sisse lülitatud (seadete jaotises „Käe tõstmise abivahend“), märkab M³ endiselt, kes tõstab käe – nii teavituses kui ka juhatajale mõeldud ajamõõturi ekraanil –, kuid ei näita nuppe, millega osaleja mikrofoni sisse lülitada või käsi alla lasta: need ülesanded jäävad Zoomis endas audio-video operaatori ülesandeks. See on kasulik juhul, kui Zoom ei kuva M³-le vajalikke osalejate juhtnuppe või kui operaator eelistab ise juhtimist enda käes hoida.
+- ✨ **Zoomi koosolekuhaldur (beeta, Windows)**: Nüüd on võimalik tõstetud käsi märkida ilma osalejate üle kontrolli omamata. Kui valik „Näita ainult käe tõstmisi“ on sisse lülitatud (seadete jaotises „Käe tõstmise abivahend“), märkab M³ endiselt, kes tõstab käe – nii teavituses kui ka juhatajale mõeldud ajamõõturi ekraanil –, kuid ei näita nuppe, millega osaleja mikrofoni sisse lülitada või käsi alla lasta: need ülesanded jäävad Zoomis endas audio-video operaatori ülesandeks. See on kasulik juhul, kui Zoom ei kuva M³-le vajalikke osalejate juhtnuppe või kui operaator eelistab ise juhtimist enda käes hoida.
 
 ## v26.10.2
 
@@ -243,7 +243,7 @@ Täielik nimekiri versioonide vahelistest muudatustest on esitatud failis CHANGE
 - ✨ **Lihtne väljaannete käsitsi importimine**: Lisati võimalus importida hõlpsalt väljaandeid ametlikult veebisaidilt, näiteks ajakirju, raamatuid, kavasid ja kutseid.
 - ✨ **Viipekeele parandused**: Lisatud kinnitus enne viipekeele failide terviklikku esitamist ja tugi mitme klippi valimiseks, näiteks kui mitu lõiku tuleb järjest lugeda.
 - ✨ **Klipi navigeerimine**: Lisati klippide loendi elementidele kestuse kuvamine ja parandati klippide navigeerimist.
-- 🛠️ **Meedia kuvamine**: tagab, et meedia kuvatakse taasesituse alguses, isegi kui see oli varem peidetud.
+- 🛠️ **Meediaaken**: tagab, et meedia kuvatakse taasesituse alguses, isegi kui see oli varem peidetud.
 
 ## v25.10.1
 
@@ -267,7 +267,7 @@ Täielik nimekiri versioonide vahelistest muudatustest on esitatud failis CHANGE
 
 - ✨ **Meediaaken alati esikohal ja täisekraani režiim**: parandatud ja täiustatud meediaakna alati esikohal olemise funktsioon, mis kohandub dünaamiliselt vastavalt täisekraani režiimile.
 - ✨ **Kuupäeva kuvamise formaadi seadistus**: Lisatud seadistus kuupäeva kuvamise formaadi määramiseks.
-- ✨ **Meedia üleminekud**: Rakendatud on meedia kuvamise üleminekud, mis asendavad varem kasutatud järsemaid üleminekuid mustaks.
+- ✨ **Meedia üleminekud**: Rakendatud on meediaakna üleminekud, mis asendavad varem kasutatud järsemaid üleminekuid mustaks.
 - ✨ **Muusika automaatne peatamine**: Optimeeritud taustamuusika automaatse peatamise toimimine, et see toimiks ühtmoodi olenemata sellest, kas muusika käivitati automaatselt või mitte
 - ✨ **macOS klõpsamine mitteaktiivsetel akendel**: lubatud hiireklõpsamine macOS-i peaaknas, mis peaks lihtsustama rakenduse juhtimist isegi siis, kui see ei ole fookuses.
 
