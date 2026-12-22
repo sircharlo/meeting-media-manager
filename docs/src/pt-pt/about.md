@@ -98,7 +98,7 @@ A multimédia para as reuniões das Testemunhas de Jeová pode ser descarregada 
 
 O próprio M³ foi traduzido para muitas línguas por voluntários. Pode escolher a língua em que deseja ver a interface do M³, independentemente da língua utilizada para descarregar a multimédia. Isto significa que pode utilizar o M³ na sua língua preferida e descarregar multimédia em qualquer outra língua suportada.
 
-For details about the secondary media language and subtitles, see the [FAQ](faq#language-support).
+Para mais informações sobre a língua secundária da multimédia e as legendas, consulte as [Perguntas Frequentes](faq#language-support).
 
 ## Requisitos do Sistema {#system-requirements}
 
