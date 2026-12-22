@@ -143,8 +143,54 @@
         </div>
 
         <p class="text-body2 text-dark-grey q-my-none">
-          {{ t('app-issues') }}
+          {{ t('app-issues-debug-package') }}
         </p>
+
+        <div class="row q-gutter-x-sm">
+          <q-btn
+            class="btn-tonal col"
+            color="primary"
+            flat
+            no-caps
+            @click="openDebugPackage"
+          >
+            <div class="row items-center no-wrap full-width">
+              <q-icon class="q-mr-sm" name="mmm-tools" size="18px" />
+              <span class="col text-left">{{ t('debug-package') }}</span>
+            </div>
+          </q-btn>
+          <q-btn
+            class="btn-tonal col"
+            color="primary"
+            flat
+            no-caps
+            @click="reportProblem"
+          >
+            <div class="row items-center no-wrap full-width">
+              <q-icon class="q-mr-sm" name="mmm-github" size="18px" />
+              <span class="col text-left">{{ t('report-a-problem') }}</span>
+              <q-icon class="q-ml-sm" name="mmm-arrow-outward" size="16px" />
+            </div>
+          </q-btn>
+        </div>
+
+        <NoticeBanner
+          v-if="suggestingDebugPackage"
+          :actions="[
+            {
+              label: t('debug-package-suggestion-send'),
+              onClick: openDebugPackage,
+            },
+            {
+              label: t('debug-package-suggestion-skip'),
+              onClick: () => openBugReport(),
+            },
+          ]"
+          dense
+          type="info"
+        >
+          {{ t('debug-package-suggestion') }}
+        </NoticeBanner>
 
         <div class="row q-gutter-x-sm">
           <q-btn
@@ -175,15 +221,25 @@
           </q-btn>
         </div>
       </div>
+      <DialogDebugPackage
+        v-model="debugPackageOpen"
+        dialog-id="debug-package-dialog"
+      />
     </q-card>
   </BaseDialog>
 </template>
 <script setup lang="ts">
 import { watchImmediate, whenever } from '@vueuse/core';
 import BaseDialog from 'components/dialog/BaseDialog.vue';
+import DialogDebugPackage from 'components/dialog/DialogDebugPackage.vue';
 import LiquidSpinner from 'components/ui/LiquidSpinner.vue';
+import NoticeBanner from 'components/ui/NoticeBanner.vue';
 import { storeToRefs } from 'pinia';
 import { QCarousel } from 'quasar';
+import {
+  sentDebugPackageCode,
+  shouldSuggestDebugPackage,
+} from 'src/helpers/debug-package';
 import { fetchReleaseNotes } from 'src/utils/api';
 import { wasUpdateInstalled } from 'src/utils/fs';
 import { camelToKebabCase, sleep } from 'src/utils/general';
@@ -225,6 +281,26 @@ const dialogValue = computed({
 
 const handleHide = () => {
   emit('hide');
+};
+
+const debugPackageOpen = ref(false);
+const suggestingDebugPackage = ref(false);
+
+const openDebugPackage = () => {
+  suggestingDebugPackage.value = false;
+  debugPackageOpen.value = true;
+};
+
+const openBugReport = (code?: string) => {
+  suggestingDebugPackage.value = false;
+  globalThis.electronApi.openBugReport(code);
+};
+
+// Suggests a debug package first, once a session, and never once one was
+// sent: the report then gets its code.
+const reportProblem = () => {
+  if (shouldSuggestDebugPackage()) suggestingDebugPackage.value = true;
+  else openBugReport(sentDebugPackageCode.value);
 };
 
 const { locale, t } = useI18n();

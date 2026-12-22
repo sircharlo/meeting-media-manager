@@ -12,6 +12,7 @@ vi.mock('@sentry/vue', () => ({
 
 vi.mock('src/shared/vanilla', () => ({
   log: vi.fn(),
+  recordLog: vi.fn(),
 }));
 
 describe('errorCatcher', () => {

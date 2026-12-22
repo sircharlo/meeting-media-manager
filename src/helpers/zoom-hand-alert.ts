@@ -181,14 +181,16 @@ export const handleRaisedHands = (names: string[]) => {
     (name) => !names.includes(name),
   );
   store.setRaisedHands(names);
-  for (const name of loweredNames) {
-    log(`Hand lowered in Zoom: ${name}`, 'zoom', 'info');
-    dismissHandNotification(name);
+  // Counts only: names stay out of the logs, which a debug package sends.
+  if (loweredNames.length || newNames.length) {
+    log(
+      `Raised hands in Zoom: ${newNames.length} raised, ${loweredNames.length} lowered, ${names.length} up`,
+      'zoom',
+      'info',
+    );
   }
-  for (const name of newNames) {
-    log(`Raised hand in Zoom: ${name}`, 'zoom', 'info');
-    notifyHandRaised(name);
-  }
+  for (const name of loweredNames) dismissHandNotification(name);
+  for (const name of newNames) notifyHandRaised(name);
 };
 
 const schedulePoll = (delayMs: number) => {

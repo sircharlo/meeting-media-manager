@@ -25,7 +25,7 @@ import {
   isFetchNetworkError,
   NETWORK_ERROR_CODES,
 } from 'src/shared/network-errors';
-import { log } from 'src/shared/vanilla';
+import { log, recordLog } from 'src/shared/vanilla';
 import { join, resolve } from 'upath';
 
 import { resolveElectronAssetsPath } from '#q-app/electron/main';
@@ -571,6 +571,8 @@ export function captureElectronError(error: unknown, context?: CaptureCtx) {
     log(error, 'electron', 'error');
     log('context', 'electron', 'warn', context);
   } else {
+    // Into the session log too, for a debug package.
+    recordLog(error, 'electron', 'error', context);
     // Same path-independent grouping the renderer's errorCatcher applies -
     // without it, one recurring main-process fs failure split into a
     // separate Sentry issue per file path (e.g. MMM-V2-3KB..3KF).

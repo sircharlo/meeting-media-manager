@@ -75,7 +75,7 @@ export function useMediaDividers(sectionId?: MediaSectionIdentifier) {
     const sectionMediaCount = sectionMedia.items.length;
 
     log(
-      `🔍 Adding divider: ${title} ${addToTop ? 'at top' : 'at bottom'}`,
+      `🔍 Adding divider to ${sectionId} ${addToTop ? 'at top' : 'at bottom'}`,
       'dividers',
     );
 
@@ -97,7 +97,7 @@ export function useMediaDividers(sectionId?: MediaSectionIdentifier) {
     }
 
     log(
-      `✅ Divider added: ${title} ${addToTop ? 'at top' : 'at bottom'}`,
+      `✅ Divider added: ${newDivider.uniqueId} ${addToTop ? 'at top' : 'at bottom'}`,
       'dividers',
     );
   };
@@ -119,7 +119,7 @@ export function useMediaDividers(sectionId?: MediaSectionIdentifier) {
     if (!divider) return;
 
     divider.title = newTitle;
-    log(`✅ Divider title updated: ${newTitle}`, 'dividers');
+    log(`✅ Divider title updated: ${dividerId}`, 'dividers');
   };
 
   // Update divider colors

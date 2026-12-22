@@ -5,6 +5,7 @@ import {
   vueIntegration,
 } from '@sentry/vue';
 import { errorCatcher } from 'src/helpers/error-catcher';
+import { anonymizeBreadcrumbs } from 'src/shared/anonymize';
 import { log, scrubUserPathsDeep } from 'src/shared/vanilla';
 
 import { defineBoot } from '#q-app';
@@ -46,7 +47,7 @@ export default defineBoot(({ app, router }) => {
     init({
       app,
       beforeSend: (event) => {
-        const scrubbedEvent = scrubUserPathsDeep(event);
+        const scrubbedEvent = anonymizeBreadcrumbs(scrubUserPathsDeep(event));
         log('Sentry event sending (renderer process)', 'sentry', 'debug', {
           dsn,
           event: scrubbedEvent,

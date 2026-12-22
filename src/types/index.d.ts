@@ -1,5 +1,6 @@
 export * from './congregation-lookups';
 export * from './dates';
+export * from './debug-package';
 export * from './electron';
 export * from './feature-nudges';
 export * from './fs';
