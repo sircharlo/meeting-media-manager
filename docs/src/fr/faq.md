@@ -183,7 +183,7 @@ M³ n'inclut pas de fonctionnalité d'enregistrement intégrée, mais il peut ai
 Si vous conservez les fichiers pour les réunions dans une application de stockage cloud comme Dropbox, OneDrive, iCloud Drive ou Google Drive, M³ peut les ajouter automatiquement à la bonne réunion :
 
 1. Choisissez un dossier dans votre application de stockage cloud, dans l'assistant de configuration ou dans **Paramètres** > **Intégrations** > **Dossier partagé**. Le mieux est d'utiliser un nouveau dossier réservé à cet usage.
-2. M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`).
+2. M³ y crée un dossier pour chaque réunion à venir, nommé d'après la date de la réunion écrite sous la forme année-mois-jour, suivie du jour de la semaine (par exemple, `2026-03-25 Mercredi`).
 3. Placez des photos, des vidéos, des fichiers audio ou des listes de lecture JW Library dans le dossier d'une réunion quand vous en avez besoin. Ils sont ajoutés à la liste des médias de cette réunion, sur chaque ordinateur qui utilise ce dossier.
 4. Pour ajouter des fichiers pour un autre jour, créez un dossier pour ce jour, nommé de la même façon.
 

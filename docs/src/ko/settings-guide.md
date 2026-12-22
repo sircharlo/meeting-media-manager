@@ -452,7 +452,7 @@ whether the media window feature is enabled at all). -->
 
 M³는 Dropbox, OneDrive, iCloud Drive, Google Drive와 같은 클라우드 저장소 앱으로 동기화되는 폴더에서 집회에 미디어를 추가할 수 있습니다. 다른 사람들이 자신이 맡은 파트에 사용할 미디어를 준비해서 공유해 줄 때나 여러 대의 컴퓨터에서 M³를 사용할 때 유용합니다. 이 컴퓨터나 네트워크에 있는 폴더도 사용할 수 있습니다.
 
-M³ creates a folder inside the shared folder for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`). 사진, 동영상, 오디오 파일 또는 JW 라이브러리 재생 목록을 집회 폴더에 넣으면 해당 집회의 미디어 목록에 자동으로 추가됩니다. 다른 날짜에 파일을 추가하려면 같은 방식으로 이름을 붙인 폴더를 만드십시오. 공유 폴더에 있는 그 밖의 항목은 무시됩니다.
+M³는 공유 폴더 안에 예정된 집회마다 폴더를 만들고, 집회 날짜를 연-월-일 형식으로 적은 뒤 요일을 붙여 이름을 붙입니다(예: `2026-03-25 수요일`). 사진, 동영상, 오디오 파일 또는 JW 라이브러리 재생 목록을 집회 폴더에 넣으면 해당 집회의 미디어 목록에 자동으로 추가됩니다. 다른 날짜에 파일을 추가하려면 같은 방식으로 이름을 붙인 폴더를 만드십시오. 공유 폴더에 있는 그 밖의 항목은 무시됩니다.
 
 :::tip 참고
 

@@ -452,7 +452,7 @@ whether the media window feature is enabled at all). -->
 
 M³ 可以从由云存储应用（例如 Dropbox、OneDrive、iCloud Drive 或 Google Drive）同步的文件夹中，将媒体添加到您的聚会。当其他人为自己的节目准备媒体并共享给您，或在多台电脑上使用 M³ 时，这项功能非常有用。也可以使用这台电脑上或网络上的文件夹。
 
-M³ creates a folder inside the shared folder for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`). 将照片、视频、音频文件或 JW Library 播放列表放入聚会的文件夹，它们就会自动添加到该聚会的媒体列表中。如需为其他日期添加文件，请为该日期创建一个按相同方式命名的文件夹。共享文件夹中的其他内容都会被忽略。
+M³ 会在共享文件夹中为每个即将举行的聚会创建一个文件夹，并以聚会日期按“年-月-日”的格式加上星期几命名（例如 `2026-03-25 周三`）。将照片、视频、音频文件或 JW Library 播放列表放入聚会的文件夹，它们就会自动添加到该聚会的媒体列表中。如需为其他日期添加文件，请为该日期创建一个按相同方式命名的文件夹。共享文件夹中的其他内容都会被忽略。
 
 :::tip 小贴士
 

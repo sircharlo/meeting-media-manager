@@ -183,7 +183,7 @@ Aita te M³ e fa’a’ohipa ra i te ho’ē matini haruharu-reo o roto, tera r�
 Mai te peu e vaiiho ’oe i te mau dosie nō te mau putuputura’a i roto i te hō’ē porotarama vaira’a nā ni’a i te itenati mai ia Dropbox, OneDrive, iCloud Drive ’aore rā Google Drive, e nehenehe tā M³ e ’āmui otometi i te reira i te putuputura’a tano:
 
 1. ’A mā’iti i te hō’ē fā’ari parau i roto i tā ’oe porotarama vaira’a, i roto i te tauturu fa’aineinera’a ’aore rā i roto i **Te mau fa’anahora’a** > **Te mau tū’atira’a fa’anahora’a** > **Pu'e 'ite tufahia**. E mea maita’i a’e te hō’ē fā’ari parau ’āpī nō teie ana’e ohipa.
-2. M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`).
+2. E hāmani M³ i roto i te reira i te hō’ē fā’ari parau nō te putuputura’a tā’itahi e tae mai, ma te i’oa o te mahana o te putuputura’a i pāpa’ihia mai teie te huru: matahiti-’āva’e-mahana, e i muri iho te mahana o te hepetoma (ei hi’ora’a, `2026-03-25 Mahana toru`).
 3. ’A tu’u i te mau hōho’a, te mau video, te mau dosie reo ’aore rā te mau tāpura ha’uti JW Library i roto i te fā’ari parau o te hō’ē putuputura’a i te mau taime ato’a e tītauhia ai. E ’āmuihia te reira i roto i te tāpura media o taua putuputura’a ra, i ni’a i te mau roro uira ato’a e fa’a’ohipa ra i taua fā’ari parau ra.
 4. Nō te ’āmui i te mau dosie nō te tahi atu mahana, ’a hāmani i te hō’ē fā’ari parau nō te reira, ma te i’oa i pāpa’ihia mai te reira ato’a te huru.
 

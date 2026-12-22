@@ -349,7 +349,7 @@ Añade archivos multimedia desde una carpeta sincronizada con una aplicación de
 
 1. **Actívalo** - Responde "Sí" cuando el asistente de configuración pregunte sobre aplicaciones de almacenamiento en la nube, o ve a **Configuración** > **Integraciones** > **Carpeta compartida** y activa **Añadir archivos multimedia desde una carpeta compartida**
 2. **Elige la carpeta** - Elige una carpeta dentro de tu aplicación de almacenamiento en la nube, preferiblemente una nueva dedicada solo a esto
-3. **Dated Folders** - M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`)
+3. **Carpetas fechadas** - M³ crea una carpeta dentro para cada próxima reunión, nombrada con la fecha de la reunión escrita como año-mes-día, seguida del día de la semana (por ejemplo, `2026-03-25 Miércoles`)
 4. **Añade archivos** - Pon fotos, videos, archivos de audio o listas de reproducción de JW Library en la carpeta de una reunión y se añadirán automáticamente a la lista de multimedia de esa reunión. Para otro día, crea una carpeta nombrada de la misma manera
 5. **Carpetas pasadas** - Cuando termina una semana, M³ elimina las carpetas de esa semana y sus archivos para todos los que usan la carpeta compartida. Desactiva **Eliminar carpetas de reuniones pasadas** para conservarlos
 

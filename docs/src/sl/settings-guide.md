@@ -452,7 +452,7 @@ Te nastavitve so v kategoriji **Povezovanje**.
 
 M³ lahko doda multimedijsko vsebino k tvojim shodom iz mape, ki jo sinhronizira aplikacija za shranjevanje v oblaku, kot je Dropbox, OneDrive, iCloud Drive ali Google Drive. To je uporabno, kadar drugi pripravijo multimedijsko vsebino za svoje točke in jo delijo s teboj, ali kadar se M³ uporablja na več kot enem računalniku. Deluje tudi mapa na tem računalniku ali v tvojem omrežju.
 
-M³ creates a folder inside the shared folder for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`). Daj fotografije, videoposnetke, avdioposnetke ali sezname predvajanja iz JW Library v mapo posameznega shoda in samodejno bodo dodani na seznam multimedijske vsebine za ta shod. Če želiš dodati datoteke za drug dan, ustvari zanj mapo, poimenovano na enak način. Vse drugo v mapi v skupni rabi bo prezrto.
+M³ v mapi v skupni rabi ustvari mapo za vsak prihajajoči shod, poimenovano z datumom shoda, zapisanim kot leto-mesec-dan, ki mu sledi dan v tednu (na primer `2026-03-25 sreda`). Daj fotografije, videoposnetke, avdioposnetke ali sezname predvajanja iz JW Library v mapo posameznega shoda in samodejno bodo dodani na seznam multimedijske vsebine za ta shod. Če želiš dodati datoteke za drug dan, ustvari zanj mapo, poimenovano na enak način. Vse drugo v mapi v skupni rabi bo prezrto.
 
 :::tip Namig
 

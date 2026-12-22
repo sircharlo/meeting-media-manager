@@ -452,7 +452,7 @@ Mipangilio hii iko katika kategoria ya **Miunganisho**.
 
 M³ inaweza kuongeza media kwenye mikutano yako kutoka kwenye folda inayosawazishwa na programu ya kuhifadhi kwenye wingu, kama vile Dropbox, OneDrive, iCloud Drive au Google Drive. Hii ni muhimu wakati wengine huandaa media kwa ajili ya sehemu zao na kuishiriki nawe, au wakati M³ inatumiwa kwenye kompyuta zaidi ya moja. Folda kwenye kompyuta hii au kwenye mtandao wako pia inafanya kazi.
 
-M³ creates a folder inside the shared folder for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`). Weka picha, video, faili za sauti au orodha za kucheza za JW Library kwenye folda ya mkutano, na zitaongezwa kwenye orodha ya media ya mkutano huo kwa kiotomatiki. Ili kuongeza faili za siku nyingine, unda folda kwa ajili yake, iliyopewa jina kwa njia hiyo hiyo. Kitu kingine chochote kwenye folda inayoshirikiwa hakizingatiwi.
+M³ huunda folda ndani ya folda inayoshirikiwa kwa kila mkutano ujao, ikipewa jina la tarehe ya mkutano iliyoandikwa kama mwaka-mwezi-siku, ikifuatwa na siku ya juma (kwa mfano, `2026-03-25 Jumatano`). Weka picha, video, faili za sauti au orodha za kucheza za JW Library kwenye folda ya mkutano, na zitaongezwa kwenye orodha ya media ya mkutano huo kwa kiotomatiki. Ili kuongeza faili za siku nyingine, unda folda kwa ajili yake, iliyopewa jina kwa njia hiyo hiyo. Kitu kingine chochote kwenye folda inayoshirikiwa hakizingatiwi.
 
 :::tip Kidokezo
 

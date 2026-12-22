@@ -183,7 +183,7 @@ Walang built-in na recorder ang M³, pero matutulungan ka nitong kontrolin ang p
 Kung nagtatabi ka ng mga file para sa mga pulong sa isang cloud storage app gaya ng Dropbox, OneDrive, iCloud Drive o Google Drive, puwedeng awtomatikong idagdag ng M³ ang mga ito sa tamang pulong:
 
 1. Pumili ng folder sa cloud storage app mo, sa setup wizard o sa **Mga Setting** > **Mga Integration** > **Naka-share na folder**. Pinakamabuti kung bagong folder na para lang dito.
-2. M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`).
+2. Gumagawa ang M³ ng folder sa loob nito para sa bawat darating na pulong, na ang pangalan ay ang petsa ng pulong sa ayos na taon-buwan-araw, kasunod ang araw ng linggo (halimbawa, `2026-03-25 Miyerkules`).
 3. Kapag kailangan, maglagay ng mga larawan, video, audio file, o JW Library playlist sa folder ng isang pulong. Idinadagdag ang mga ito sa listahan ng media ng pulong na iyon, sa bawat computer na gumagamit ng parehong folder.
 4. Para magdagdag ng mga file para sa ibang araw, gumawa ng folder para dito, na pinangalanan sa ganoon ding paraan.
 

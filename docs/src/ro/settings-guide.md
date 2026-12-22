@@ -452,7 +452,7 @@ Aceste setări se află în categoria **Integrări**.
 
 M³ poate adăuga conținut media în întrunirile tale dintr-un dosar sincronizat de o aplicație de stocare în cloud, cum ar fi Dropbox, OneDrive, iCloud Drive sau Google Drive. Aceasta este utilă când alții pregătesc conținut media pentru părțile lor și ți-l împărtășesc sau când M³ este folosit pe mai multe computere. Funcționează și un dosar de pe acest computer sau din rețeaua ta.
 
-M³ creates a folder inside the shared folder for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`). Pune fotografii, videoclipuri, fișiere audio sau liste de redare JW Library în dosarul unei întruniri și vor fi adăugate automat în lista elementelor media a acelei întruniri. Pentru a adăuga fișiere pentru altă zi, creează un dosar pentru acea zi, numit la fel. Orice altceva din dosarul partajat este ignorat.
+M³ creează un dosar în dosarul partajat pentru fiecare întrunire viitoare, numit după data întrunirii scrisă ca an-lună-zi, urmată de ziua săptămânii (de exemplu, `2026-03-25 miercuri`). Pune fotografii, videoclipuri, fișiere audio sau liste de redare JW Library în dosarul unei întruniri și vor fi adăugate automat în lista elementelor media a acelei întruniri. Pentru a adăuga fișiere pentru altă zi, creează un dosar pentru acea zi, numit la fel. Orice altceva din dosarul partajat este ignorat.
 
 :::tip Sfat
 

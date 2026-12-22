@@ -452,7 +452,7 @@ Diese Einstellungen befinden sich in der Kategorie **Integrationen**.
 
 M³ kann Ihren Zusammenkünften Medien aus einem Ordner hinzufügen, der von einer Cloud-Speicher-App wie Dropbox, OneDrive, iCloud Drive oder Google Drive synchronisiert wird. Das ist nützlich, wenn andere Medien für ihre Programmpunkte vorbereiten und mit Ihnen teilen oder wenn M³ auf mehreren Computern verwendet wird. Ein Ordner auf diesem Computer oder in Ihrem Netzwerk funktioniert ebenfalls.
 
-M³ creates a folder inside the shared folder for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`). Legen Sie Fotos, Videos, Audiodateien oder JW Library-Wiedergabelisten in den Ordner einer Zusammenkunft, und sie werden automatisch zur Medienliste dieser Zusammenkunft hinzugefügt. Um Dateien für einen anderen Tag hinzuzufügen, erstellen Sie dafür einen Ordner, der auf die gleiche Weise benannt ist. Alles andere im geteilten Ordner wird ignoriert.
+M³ legt im geteilten Ordner für jede anstehende Zusammenkunft einen Ordner an, der nach ihrem Datum im Format Jahr-Monat-Tag und dem Wochentag benannt ist (zum Beispiel `2026-03-25 Mittwoch`). Legen Sie Fotos, Videos, Audiodateien oder JW Library-Wiedergabelisten in den Ordner einer Zusammenkunft, und sie werden automatisch zur Medienliste dieser Zusammenkunft hinzugefügt. Um Dateien für einen anderen Tag hinzuzufügen, erstellen Sie dafür einen Ordner, der auf die gleiche Weise benannt ist. Alles andere im geteilten Ordner wird ignoriert.
 
 :::tip Tipp
 

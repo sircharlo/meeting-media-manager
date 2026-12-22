@@ -452,7 +452,7 @@ Queste impostazioni si trovano nella categoria **Integrazioni**.
 
 M³ può aggiungere media alle tue adunanze da una cartella mantenuta sincronizzata da un'app di archiviazione cloud, come Dropbox, OneDrive, iCloud Drive o Google Drive. È utile quando altri preparano i media per le loro parti e li condividono con te, oppure quando M³ viene usato su più di un computer. Funziona anche con una cartella su questo computer o sulla tua rete.
 
-M³ creates a folder inside the shared folder for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`). Metti foto, video, file audio o playlist di JW Library nella cartella di un'adunanza e verranno aggiunti automaticamente all'elenco dei media di quell'adunanza. Per aggiungere file per un altro giorno, crea una cartella anche per quel giorno, con un nome nello stesso formato. Tutto il resto presente nella cartella condivisa viene ignorato.
+M³ crea una cartella all'interno della cartella condivisa per ogni adunanza in programma, con il nome della data dell'adunanza scritta nel formato anno-mese-giorno, seguita dal giorno della settimana (ad esempio, `2026-03-25 Mercoledì`). Metti foto, video, file audio o playlist di JW Library nella cartella di un'adunanza e verranno aggiunti automaticamente all'elenco dei media di quell'adunanza. Per aggiungere file per un altro giorno, crea una cartella anche per quel giorno, con un nome nello stesso formato. Tutto il resto presente nella cartella condivisa viene ignorato.
 
 :::tip Suggerimento
 

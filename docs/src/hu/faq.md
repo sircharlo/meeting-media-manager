@@ -183,7 +183,7 @@ Az M³ nem rendelkezik beépített felvevővel, de kétféle módon tudja segít
 Ha az összejövetelekhez szükséges fájlokat egy felhőalapú tárhelyalkalmazásban, például a Dropboxban, a OneDrive-ban, az iCloud Drive-ban vagy a Google Drive-ban tárolja, az M³ automatikusan hozzáadhatja őket a megfelelő összejövetelhez:
 
 1. Válasszon egy mappát a felhőalapú tárhelyalkalmazásban, a beállítási varázslóban vagy a **Beállítások** > **Integrációk** > **Megosztott mappa** menüpontban. A legjobb egy új mappa, amelyet csak erre használ.
-2. M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`).
+2. Az M³ ebben minden közelgő összejövetelhez létrehoz egy mappát, amelynek neve az összejövetel dátuma év-hónap-nap formában, majd a hét napja (például `2026-03-25 szerda`).
 3. Bármikor, amikor szükséges, tegyen fényképeket, videókat, hangfájlokat vagy JW Library-lejátszási listákat egy összejövetel mappájába. Ezek bekerülnek az adott összejövetel médialistájába minden olyan számítógépen, amely ugyanazt a mappát használja.
 4. Ha egy másik napra szeretne fájlokat hozzáadni, hozzon létre neki egy ugyanígy elnevezett mappát.
 
