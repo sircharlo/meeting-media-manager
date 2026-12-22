@@ -98,7 +98,7 @@ Jehova Tanúi összejöveteleinek médiatartalmai automatikusan letölthetők a 
 
 Az M³ programot már több nyelvre is lefordították önkéntesek. Beállíthatja, hogy milyen nyelven szeretné megjeleníteni az M³ felületét, függetlenül a média letöltéséhez használt nyelvtől. Ez azt jelenti, hogy az M³-at a kívánt nyelven használhatja, miközben bármely más támogatott nyelven tölt le médiát.
 
-For details about the secondary media language and subtitles, see the [FAQ](faq#language-support).
+A média másodlagos nyelvével és a feliratokkal kapcsolatos részleteket itt találja: [GYIK](faq#language-support).
 
 ## Rendszerkövetelmények {#system-requirements}
 
