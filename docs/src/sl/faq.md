@@ -109,7 +109,7 @@ Da! M³ vključuje funkcijo Avdio Biblija, ki ti omogoča:
 
 M³ podpira prilagodljive bližnjice za:
 
-- odprtje/zaprtje okna z mediji,
+- odprtje/zaprtje multimedijskega okna,
 - premik na prejšnjo/naslednjo vsebino,
 - predvajanje/premor/zaustavitev,
 - vklop/izklop glasbe v ozadju.
@@ -281,16 +281,16 @@ Da se namestitev ne bi tako ustavila na pol poti, M³ v sistemu Windows prenesen
 
 ### :radioactive: Kako prijavim težavo? {#how-do-i-report-an-issue}
 
-1. Click the M³ logo at the top left of M³ to open the About window.
-2. Click **Send a debug package**. A debug package tells M³'s developers what M³ was doing, without anything that could identify you or your congregation. You can see exactly what it holds before you send it, and only the developers can see it. When it's sent, M³ gives you a short code.
-3. Click **Report the problem on GitHub**. This opens the bug report form on GitHub with your M³ version, your operating system and the code already filled in. If you report the problem later, click **Report a problem** in the About window, or [file an issue](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) and paste the code in the **Debug package code** field.
-4. Describe what happened and how to make it happen again, and add screenshots or error messages if you have any.
+1. Klikni logotip M³ v zgornjem levem kotu M³, da odpreš okno »O tej aplikaciji«.
+2. Klikni **Pošlji diagnostični paket**. Diagnostični paket razvijalcem M³ pove, kaj je M³ počel, in ne vsebuje ničesar, kar bi lahko identificiralo tebe ali tvojo občino. Preden ga pošlješ, lahko natančno vidiš, kaj vsebuje, vidijo pa ga lahko samo razvijalci. Ko je paket poslan, ti M³ prikaže kratko kodo.
+3. Klikni **Prijavi težavo na GitHubu**. S tem se na GitHubu odpre obrazec za prijavo napake, v katerem so tvoja različica M³, tvoj operacijski sistem in koda že vneseni. Če boš težavo prijavil pozneje, klikni **Prijavi težavo** v oknu »O tej aplikaciji« ali pa [odpri prijavo težave](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) in kodo prilepi v polje **Debug package code**.
+4. Opiši, kaj se je zgodilo in kako to ponoviti, ter dodaj posnetke zaslona ali sporočila o napakah, če jih imaš.
 
 ### :new: Kako lahko predlagam novo funkcijo ali izboljšavo? {#how-can-i-request-a-new-feature-or-enhancement}
 
-If you know what you'd like M³ to do, [request a feature](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml) on GitHub. Describe the problem it would solve and how you'd like it to work.
+Če veš, kaj želiš, da bi M³ počel, [predlagaj funkcijo](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml) na GitHubu. Opiši, katero težavo bi rešila in kako bi želel, da deluje.
 
-If you have an idea you'd like to talk over first, [start an idea discussion](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas). A rough idea is fine: others can help shape it.
+Če imaš idejo, o kateri bi se rad najprej pogovoril, [odpri razpravo o ideji](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas). Tudi groba ideja je v redu: drugi ti jo lahko pomagajo izoblikovati.
 
 ### :handshake: Kako lahko prispevam k razvoju kode? {#how-can-i-contribute-some-code}
 
