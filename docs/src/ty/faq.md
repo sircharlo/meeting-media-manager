@@ -42,14 +42,14 @@ Te tauturu nei M³ i te Windows, macOS, e te Linux:
 
 ### :computer: E aha te rāve’a nō te tātari e nō te fa’atā’ati iā M³? {#installation}
 
-E tātari i te nure tano mai ni’a mai i te [’Ate’a tātari](download) e e pe’e i te mau ta’ahira’a i roto i te [Arata’i nō te fa’a’ohipa](user-guide).
+E tātari i te version tano mai ni’a mai i te [’Ate’a tātari](download) e e pe’e i te mau ta’ahira’a i roto i te [Arata’i nō te fa’a’ohipa](user-guide).
 
 ### :gear: E aha te rāve’a nō te fa’anaho iā M³ nō te taime mātāmua? {#first-time-setup}
 
 Te vai nei i roto iā M³ hō’ē fa’anaho arata’i nō te tauturu iā ’oe i roto i te mau fa’anahora’a tumu:
 
 1. E mā’iti i te reo nō tō ’oe huru fā’ari’ira’a
-2. E mā’iti i te huru hi’ora’a (Māu’a ’aore rā Tahi atu)
+2. E mā’iti i te huru ti’ara’a taata (Māu’a ’aore rā Tahi atu)
 3. E fa’anaho i te mau ha’amāramaramara’a nō te amuira’a
 4. ’A fa’anaho i te tāpura ’ohipa o te putuputura’a
 5. ’A fa’anaho i te mau rāve’a e mātā’itihia, mai te tū’atira’a OBS
@@ -68,7 +68,7 @@ E tōviri noa te fa’anahora’a M³ i te mau ha’apararura’a nō te mau put
 
 ### :calendar: E nehenehe ānei iā’u e tōviri i te mau ha’apararura’a nō te tahi mau taio ’āru’i ta’a ’ē? {#specific-dates}
 
-'E! E fa’ati’a te fa’anahora’a M³ iā ’oe ia:
+’E! E fa’ati’a te fa’anahora’a M³ iā ’oe ia:
 
 - E tōviri noa i te mau ha’apararura’a nō te mau putuputura’a i mua nei
 - E fa’ahu’e mai i te mau ha’apararura’a i mā’itihia nō te mau taio ’āru’i ato’a
@@ -80,13 +80,13 @@ E nehenehe tā ’oe e fa’ahu’e mai i te mau ha’apararura’a i mā’itih
 - **Fa’ahu’era’a rorou**: A pata i ni’a i te tōpata fa’ahu’e nō te tāmau mai i te mau tōfamamāte, te mau tōfata’a, ’aore rā te mau rorou fa’aro’o
 - **’Ūto’ira’a e tōmura’a**: A ’ūtoi i te mau rorou na roto tonu i te fa’anahora’a M³
 - **Ara’ira’a pu’era’a rorou**: A fa’anaho i te hō’ē pu’era’a rorou ara’ihia nō te mau fa’ahu’era’a noa
-- **Mau rorou JWPUB e te mau ‘āfata hīmene**: A fa’ahu’e mai i te mau puta e te mau ‘āfata hīmene
+- **Mau rorou JWPUB e te mau ’āfata hīmene**: A fa’ahu’e mai i te mau puta e te mau ’āfata hīmene
 - **Te mau ve’a nō te Orerora’a parau i mua i te ta’ata rahi**: A tāvaha i te mau pu’e parau JWPUB S-34 aore rā S-34mp nō te mau ve’a o te orerora’a parau
 - **Te mau mauihaa nō te Bibilia e te Bibilia ha’api’ira’a**: A tu’u atu i te mau haruharu-reo o te Bibilia, te mau ve’a Bibilia ha’api’ira’a, aore rā te mau ve’a Bibilia reo o te rima
 
 ### :speaker: E nehenehe ānei iā’u e fa’ahu’e mai i te mau haruharura’a pātere reo o te Bibilia? {#audio-bible}
 
-'E! Te vai ra i roto i te fa’anahora’a M³ te hō’ē fa’au’era’a pātere reo o te Bibilia, ’o te fa’ati’a iā ’oe ia:
+’E! Te vai ra i roto i te fa’anahora’a M³ te hō’ē fa’au’era’a pātere reo o te Bibilia, ’o te fa’ati’a iā ’oe ia:
 
 1. E mā’iti i te mau puta e te mau upo’o parau o te Bibilia
 2. E mā’iti i te mau ’īrava ta’a ’ē ’aore rā te mau ’īrava tātā’ira’a
@@ -109,7 +109,7 @@ Nō te fa’ahororā’i i te mau rorou (ata, hīmene, pata):
 
 E fāri’i o M³ i te mau rāve’a ’atata o te pitopito tāpau e nehenehe e fa’ahuru ’ē nō:
 
-- Te ha’amā’atara’a/te pōpānira’a i te ha’amāramaramara’a rorou
+- Te ha’amā’atara’a/te pōpānira’a i te ha’amāramarama media
 - Te fa’ahorora’a i ni’a i te rorou nā mua atu/tāpe’e mai
 - Te mau pitopito fa’ata’i/fa’anamu/fa’atupura’a
 - Pitopito fa’ahu’u nō te hīmene aratō
@@ -178,16 +178,16 @@ Aita te M³ e fa’a’ohipa ra i te ho’ē matini haruharu-reo o roto, tera r�
 
 ## Mau tātara’a hōhonu {#faq-advanced-features}
 
-### :cloud: Nāfea te pu'e 'ite tufahia e ha’a ai? {#faq-folder-monitoring}
+### :cloud: Nāfea te pu’e ’ite tufahia e ha’a ai? {#faq-folder-monitoring}
 
 Mai te peu e vaiiho ’oe i te mau dosie nō te mau putuputura’a i roto i te hō’ē porotarama vaira’a nā ni’a i te itenati mai ia Dropbox, OneDrive, iCloud Drive ’aore rā Google Drive, e nehenehe tā M³ e ’āmui otometi i te reira i te putuputura’a tano:
 
-1. ’A mā’iti i te hō’ē fā’ari parau i roto i tā ’oe porotarama vaira’a, i roto i te tauturu fa’aineinera’a ’aore rā i roto i **Te mau fa’anahora’a** > **Te mau tū’atira’a fa’anahora’a** > **Pu'e 'ite tufahia**. E mea maita’i a’e te hō’ē fā’ari parau ’āpī nō teie ana’e ohipa.
+1. ’A mā’iti i te hō’ē fā’ari parau i roto i tā ’oe porotarama vaira’a, i roto i te tauturu fa’aineinera’a ’aore rā i roto i **Te mau fa’anahora’a** > **Te mau tū’atira’a fa’anahora’a** > **Pu’e ’ite tufahia**. E mea maita’i a’e te hō’ē fā’ari parau ’āpī nō teie ana’e ohipa.
 2. E hāmani M³ i roto i te reira i te hō’ē fā’ari parau nō te putuputura’a tā’itahi e tae mai, ma te i’oa o te mahana o te putuputura’a i pāpa’ihia mai teie te huru: matahiti-’āva’e-mahana, e i muri iho te mahana o te hepetoma (ei hi’ora’a, `2026-03-25 Mahana toru`).
 3. ’A tu’u i te mau hōho’a, te mau video, te mau dosie reo ’aore rā te mau tāpura ha’uti JW Library i roto i te fā’ari parau o te hō’ē putuputura’a i te mau taime ato’a e tītauhia ai. E ’āmuihia te reira i roto i te tāpura media o taua putuputura’a ra, i ni’a i te mau roro uira ato’a e fa’a’ohipa ra i taua fā’ari parau ra.
 4. Nō te ’āmui i te mau dosie nō te tahi atu mahana, ’a hāmani i te hō’ē fā’ari parau nō te reira, ma te i’oa i pāpa’ihia mai te reira ato’a te huru.
 
-’Ia oti te hō’ē hepetoma, e fa’a’ore M³ i te mau fā’ari parau o taua hepetoma ra ’e tō rātou mau dosie, nō te feiā ato’a e fa’a’ohipa ra i te pu'e 'ite tufahia. Nō te vaiiho i te reira, ’a tāpū i **A faaore i te mau pu'e 'ite o te mau taro'oraa i ma'iri**.
+’Ia oti te hō’ē hepetoma, e fa’a’ore M³ i te mau fā’ari parau o taua hepetoma ra ’e tō rātou mau dosie, nō te feiā ato’a e fa’a’ohipa ra i te pu’e ’ite tufahia. Nō te vaiiho i te reira, ’a tāpū i **A faaore i te mau pu’e ’ite o te mau taro’oraa i ma’iri**.
 
 ### :file_folder: E aha te huru nō te fa’atahe-ti’amā-ra’a pāpāho? {#faq-media-export}
 
@@ -200,14 +200,14 @@ Tē rave ti’amā nei te fa’atahe-pāpāho i te:
 
 ### :family: E nehenehe ānei tā’u e fa’atere i te tahi atu ā mau amuira’a? {#faq-multiple-congregations}
 
-'E! Tē fa’ati’a nei M³ i te mau parau fa’ata’a rau nō:
+’E! Tē fa’ati’a nei M³ i te mau ti’ara’a taata rau nō:
 
 - Te mau amuira’a ta’a ’ē
 - Te mau tūru’a ta’a ’ē
 - Te mau pupu ta’a ’ē
 - Te mau fa’anahora’a ’e te mau pāpāho ta’a ’ē nō rātou tairuru
 
-E nehenehe ato’a te mau hoho’a-taata e fa’ahaponohia i roto i te ho’ē pu’e parau JSON e e tāvahahia i ni’a i te tahi atu roro uira aore rā i roto i te tahi atu hoho’a-taata. E mono te tāvaha-ra’a i te mau fa’anahora’a o te hoho’a-taata o tei fa’a’ohipa-hia i teie taime.
+E nehenehe ato’a te mau ti’ara’a taata e fa’ahaponohia i roto i te ho’ē pu’e parau JSON e e tāvahahia i ni’a i te tahi atu roro uira aore rā i roto i te tahi atu ti’ara’a taata. E mono te tāvaha-ra’a i te mau fa’anahora’a o te ti’ara’a taata o tei fa’a’ohipa-hia i teie taime.
 
 ## Te tātara-parau-fifi-ra’a {#faq-troubleshooting}
 
@@ -215,10 +215,10 @@ E nehenehe ato’a te mau hoho’a-taata e fa’ahaponohia i roto i te ho’ē p
 
 ’A hi’opo’a i teie mau fifi pinepine:
 
-1. **'Afa'atoratera'a o te putuputura'a**: 'A hi'opo'a e mea ti'a te mau mahana 'e te mau hora o tā 'outou putuputura'a
-2. **Te mau fa’anahora’a reo**: ’A ha’apāpū e mea tano te reo o tā ’outou pāpāho
-3. **Tū’atira’a rorouira**: ’A hi’opo’a i tā ’outou tū’atira’a rorouira
-4. **Fā’ira’a o te reo**: ’A hi’opo’a ē tē vai ra ānei te pāpāho i roto i te reo i mā’itihia e ’outou
+1. **’Afa’atoratera’a o te putuputura’a**: ’A hi’opo’a e mea ti’a te mau mahana ’e te mau hora o tā ’oe putuputura’a
+2. **Te mau fa’anahora’a reo**: ’A ha’apāpū e mea tano te reo o tā ’oe pāpāho
+3. **Tū’atira’a rorouira**: ’A hi’opo’a i tā ’oe tū’atira’a rorouira
+4. **Fā’ira’a o te reo**: ’A hi’opo’a ē tē vai ra ānei te pāpāho i roto i te reo i mā’itihia e ’oe
 
 <!-- 5. **Manual Refresh**: Try manually refreshing to check for new media -->
 
@@ -228,7 +228,7 @@ E nehenehe ato’a te mau hoho’a-taata e fa’ahaponohia i roto i te ho’ē p
 
 1. **Te fa’ataura’a OBS**: ’A ha’apāpū ē tē vai ra te OBS Studio ’e tē ’ohipa nei te reira
 2. **Te tū’atira’a WebSocket**: ’A ha’apāpū ē tē vai ra te tū’atira’a WebSocket
-3. **Te uputa ’e te ta’o fā’ito**: ’A hi’opo’a i te mau fa’anahora’a nō te uputa ’e te ta’o fā’ito o tā ’outou OBS
+3. **Te uputa ’e te ta’o fā’ito**: ’A hi’opo’a i te mau fa’anahora’a nō te uputa ’e te ta’o fā’ito o tā ’oe OBS
 4. **Pāpa’i pāruru**: ’A ha’apāpū ’aita te pāpa’i pāruru e ’ōpani nei i te tū’atira’a
 
 ### :speaker: E hā’ono ’āu’a noa ānei te Meeting Media Manager i te haruru pehe o te pāpāho i ni’a ia Zoom ’ia fāna’o-ana-hia te OBS Studio? {#audio-to-zoom}
@@ -238,13 +238,13 @@ E nehenehe ato’a te mau hoho’a-taata e fa’ahaponohia i roto i te ho’ē p
 **Te mau parau faufa’a:**
 
 - E ti’a ia ’oe ia fa’atupu i te Original Audio **i te mau taime ato’a** hou ’oe e ha’amata ai i te hō’ē putuputura’a Zoom
-- ’Aita teie fa’anahora’a e tū’ati nei i te M³ - e tupu ato’a teie fifi haruru pehe ’ia fāna’o ’outou i te tahi atu tātā’ura’a pāpāho ’e ’ia ’ore ’outou e fāna’o i te mau fa’anahora’a ’ōperea hōho’a ’e te haruru pehe a Zoom
+- ’Aita teie fa’anahora’a e tū’ati nei i te M³ - e tupu ato’a teie fifi haruru pehe ’ia fāna’o ’oe i te tahi atu tātā’ura’a pāpāho ’e ’ia ’ore ’oe e fāna’o i te mau fa’anahora’a ’ōperea hōho’a ’e te haruru pehe a Zoom
 - E toru faufa’a ri’i o tō te fa’anahora’a Original Audio - i te rāve’a mātauhia, e ti’a ia tāmau i nā mea mātāmua e rua ’e ia tāmoti i te toru o te mea nō te hō’ē haruru pehe maita’i roa a’e
 - Mai te peu tē vai noa rā te fifi nō te parau ha’apararera’a reo, e tītauhia paha ’ia fa’a’ohipa ’oe i te mā’itira’a "Partager son ordinateur" a Zoom
 - E rāve’a ’ē atu, a hi’o paha nō te fa’a’ohipa i te tū’atira’a ia Zoom, nō te mea tē fa’a’ohipa ra te reira i te tū’oha’a vauvau parau tumu a Zoom.
 
 **Nō te aha e mea faufa’a ai teie rāve’a?**
-E ha’uti M³ i te media ma te reo i ni’a i tō ’oe roro uira, terā rā, ’aita teie reo e hā’onohia otometi nā roto i te video i ni’a ia Zoom ’ia fa’a’ohipahia te OBS Studio. E fa’ati’a te fa’anahora’a Original Audio ia Zoom ia haru i te haruru pehe e tātā’ihia nei i ni’a i tā ’outou rorouira ’ia ’ōperea-ana-hia te hōho’a, mai te peu ē tē naho maita’i nei tā ’outou rorouira (perēra i te hi’ora’a: tē vai ra te hō’ē piti o te mātini haruru pehe i ni’a i te rorouira nō te tātā’i i te pāpāho, tā Zoom e fa’aro’o nei mai te hō’ē rorouira haru reo.)
+E ha’uti M³ i te media ma te reo i ni’a i tō ’oe roro uira, terā rā, ’aita teie reo e hā’onohia otometi nā roto i te video i ni’a ia Zoom ’ia fa’a’ohipahia te OBS Studio. E fa’ati’a te fa’anahora’a Original Audio ia Zoom ia haru i te haruru pehe e tātā’ihia nei i ni’a i tā ’oe rorouira ’ia ’ōperea-ana-hia te hōho’a, mai te peu ē tē naho maita’i nei tā ’oe rorouira (perēra i te hi’ora’a: tē vai ra te hō’ē piti o te mātini haruru pehe i ni’a i te rorouira nō te tātā’i i te pāpāho, tā Zoom e fa’aro’o nei mai te hō’ē rorouira haru reo.)
 
 ### :snail: Tē māmā nei te terera’a a te M³. E aha te rāve’a nō te ha’amaita’i i te terera’a o te mātini? {#performance-issues}
 
@@ -252,15 +252,15 @@ E ha’uti M³ i te media ma te reo i ni’a i tō ’oe roro uira, terā rā, �
 
 1. **E tōtautā i te mau tōta’a tōna’a hīmene i roto i te cache**: ’A tu’u nā mua i te mau video ato’a o te puta hīmene i roto i te cache, i roto i te mau fa’anahora’a
 2. **’A piri i te tahi atu mau rorouira ’ohipa**: ’A piri i te mau rorouira ’ohipa faufa’a ’ore
-3. **Hi’opo’a i te vāhi vata o te ha’aputura’a parau**: ’A ha’apāpū ē tē vai ra te vāhi vata nahu i ni’a i tā ’outou rorouira
+3. **Hi’opo’a i te vāhi vata o te ha’aputura’a parau**: ’A ha’apāpū ē tē vai ra te vāhi vata nahu i ni’a i tā ’oe rorouira
 4. **Fa’ahā’ha’i i te hōho’a**: ’A fa’aha’ama’i i te fa’anahora’a teitei roa a’e o te hōho’a
 
 ### :speech_balloon: E tupu nei te fifi nō te reo. E aha te mea tā’u e hi’opo’a? {#faq-language-issues}
 
 ’A hi’opo’a i teie mau fa’anahora’a nō te reo:
 
-1. **Reo o te Ha’ahua mātāmua**: ’A hi’opo’a i te fa’anahora’a o tō ’outou reo fa’a’itera’a
-2. **Reo o te Pāpāho**: ’A hi’opo’a i te reo nō tā ’outou tōtōra’a pāpāho
+1. **Reo o te Ha’ahua mātāmua**: ’A hi’opo’a i te fa’anahora’a o tō ’oe reo fa’a’itera’a
+2. **Reo o te Pāpāho**: ’A hi’opo’a i te reo nō tā ’oe tōtōra’a pāpāho
 3. **Te vai-roa-ra’a o te Reo**: ’A ha’apāpū ē tē vai ra te reo o te pāpāho i ni’a i te tahua natirara mana a te Ite o Iehova
 4. **Reo tauturu o te media**: ’A tāmata i te mā’iti i te hō’ē reo tauturu o te media
 
@@ -300,7 +300,7 @@ Mai te peu e mana’o tō ’oe ’e e hina’aro ’oe e ’āparau nā mua nō
 
 Te fa’a’ohipa nei o M³ ia Crowdin nō te fa’atere i te mau hurira’a parau. E nehenehe ’oe e tauturu i te mau hurira’a parau nā roto i te:
 
-1. Te haere-ra’a i ni’a i te ['ohipa Crowdin](https://crowdin.com/project/meeting-media-manager)
+1. Te haere-ra’a i ni’a i te [’ohipa Crowdin](https://crowdin.com/project/meeting-media-manager)
 2. Te mā’itira’a i tō ’oe reo
 3. Te hurira’a i te mau parau e hina’aro i te ha’amaita’ira’a
 4. Te hi’opo’ara’a i te mau hurira’a parau e vai nei
@@ -349,7 +349,7 @@ Te fa’a’ohipara’a matauhia e vai noa ïa i rotopū i te 2 e te 10GB, ia au
 
 ### :shield: E paruru-maitai-hia anei te M³ e e fa’aturahia anei te parau nō te ta’ata iho? {#security-privacy}
 
-'E! Ua fa’anahohia te M³ ma te mana’o i te paruru-maitai-ra’a e te fa’aturara’a i te parau nō te ta’ata iho:
+’E! Ua fa’anahohia te M³ ma te mana’o i te paruru-maitai-ra’a e te fa’aturara’a i te parau nō te ta’ata iho:
 
 - **Ha’aputu-ra’a i ni’a i te matini**: Te mau ha’amāramaramara’a ato’a nō te putuputura’a, e ha’aputu-maitai-hia ïa i ni’a i tō ’oe roro uira
 - **Tāvira-tītaura’a**: E tāvirihia te mau nota-ata na roto roa mai i te reni natirara mana o te mau Ite no Iehova
@@ -362,6 +362,6 @@ Nō te mau ha’amāramaramara’a hu’ahu’a, ’a tai’o i te [fa’aturera
 
 E hi’opo’a te M³ i te mau ha’amaita’ira’a:
 
-- **Ha’amaita’ira’a o te fa’anahora’a**: E hi’opo’a-haere-noa-hia te mau putu’a apī i te mau taime ato’a e matara ai te reni porotarama
+- **Ha’amaita’ira’a o te fa’anahora’a**: E hi’opo’a-haere-noa-hia te mau version apī i te mau taime ato’a e matara ai te reni porotarama
 - **Ha’amaita’ira’a o te nota-ata**: E hi’opo’a-haere-noa-hia te mau nota-ata apī nō te putuputura’a i te mau taime ato’a e matara ai te reni porotarama
 - **Ha’amaita’ira’a o te reo**: E hi’opo’a-haere-noa-hia te mau reo apī ia au i te hina’aro
