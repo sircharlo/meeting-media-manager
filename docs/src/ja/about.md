@@ -98,7 +98,7 @@ M³は包括的なメディア管理ソリューションで，集会のすべ�
 
 M³自体はボランティアによって多くの言語に翻訳されています。メディアのダウンロードに使う言語とは別に，M³の画面に表示する言語を設定できます。つまり，好みの言語でM³を使いながら，対応している別の言語でメディアをダウンロードできます。
 
-For details about the secondary media language and subtitles, see the [FAQ](faq#language-support).
+代替メディア言語と字幕の詳細については，[FAQ](faq#language-support)を参照してください。
 
 ## システム要件 {#system-requirements}
 
