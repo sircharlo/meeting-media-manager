@@ -38,7 +38,7 @@ Interfața principală a M³ cuprinde mai multe zone importante:
 
 ### Înțelegerea vizualizării calendarului {#calendar-view}
 
-Apasă pe data din partea de sus a ferestrei pentru a deschide calendarul. Afișează fiecare săptămână pentru care M³ pregătește media, începând cu cea curentă:
+Fă clic pe data din partea de sus a ferestrei pentru a deschide calendarul. Afișează fiecare săptămână pentru care M³ pregătește media, începând cu cea curentă:
 
 - **Săptămâni** – Fiecare rând este o săptămână de luni până duminică, numită „Săptămâna aceasta”, „Săptămâna viitoare”, „Peste 2 săptămâni” și așa mai departe, cu datele ei
 - **Zilele întrunirilor** – Zilele de întrunire sunt colorate după starea lor: verde când media este pregătită, portocaliu când nu este încă pregătită și roșu dacă nu a putut fi obținută. Zilele cu media adăugată de tine sunt violet. O legendă de sub calendar explică culorile
@@ -69,7 +69,7 @@ Dacă M³ raportează media lipsă, verifică mai întâi dacă elementul este d
 Pentru a prezenta media în timpul unei întruniri:
 
 1. Selectează data și elementul media pe care dorești să îl prezinți
-2. Apasă butonul de redare sau folosește scurtătura de tastatură
+2. Fă clic pe butonul de redare sau folosește scurtătura de tastatură
 3. Media va începe să se redea pe ecranul media
 4. Folosește controalele pentru a reda, a pune pe pauză sau a naviga prin media
 
@@ -95,8 +95,8 @@ Playerul media oferă controale complete:
 
 Setează ore de început și de sfârșit personalizate pentru videoclipuri și fișiere audio, astfel încât doar o parte din ele să se redea pe ecran. Acest lucru se face în vizualizarea Pregătește (vezi [Pregătește media înainte de a o afișa](#prepare-media)):
 
-1. Apasă pe durata din stânga sus a miniaturii elementului sau alege **Pregătește** din meniul său
-2. Setează începutul și sfârșitul: trage mânerele barei verzi, tastază orele sau mergi la cadrul dorit și apasă **Începe aici** sau **Sfârșește aici**
+1. Fă clic pe durata din stânga sus a miniaturii elementului sau alege **Pregătește** din meniul său
+2. Setează începutul și sfârșitul: trage mânerele barei verzi, tastază orele sau mergi la cadrul dorit și fă clic pe **Începe aici** sau **Sfârșește aici**
 3. Închide vizualizarea. Modificările se aplică pe măsură ce le faci: **Anulează modificările** readuce starea elementului de la deschiderea vizualizării, iar **Resetează** redă din nou întregul fișier
 
 Durata de pe miniatură arată apoi orele de început și de sfârșit.
@@ -106,15 +106,15 @@ Durata de pe miniatură arată apoi orele de început și de sfârșit.
 Pentru imagini:
 
 - **Mărire/Micșorare** – Ține apăsat Ctrl sau Shift și folosește rotița mouse-ului, apropie cu două degete pe touchpad sau folosește controalele de zoom de pe miniatură
-- **Deplasare** – După ce ai mărit, apasă și trage miniatura pentru a mișca imaginea (trage restul rândului pentru a reordona elementul)
+- **Deplasare** – După ce ai mărit, fă clic și trage miniatura pentru a mișca imaginea (trage restul rândului pentru a reordona elementul)
 - **Deplasare în linie dreaptă** – Pentru a mișca o imagine mărită exact lateral sau în sus și în jos, activează una sau ambele dintre aceste setări, la Interfață și scurtături:
   - [**Ține apăsat Shift pentru a mișca imaginile mărite în linie dreaptă**](/settings-guide#enable-image-pan-axis-lock): ține apăsat Shift în timp ce tragi miniatura, iar imaginea se mișcă doar în direcția în care o tragi cel mai mult
-  - [**Afișează săgeți pe imaginile mărite**](/settings-guide#show-image-pan-buttons): săgețile apar în dreapta sus a miniaturii când arăți spre ea. Apasă una pentru a te mișca puțin în acea direcție sau ține-o apăsată pentru a continua deplasarea
-- **Resetează zoomul** – Apasă pentru a reveni la zoomul inițial
+  - [**Afișează săgeți pe imaginile mărite**](/settings-guide#show-image-pan-buttons): săgețile apar în dreapta sus a miniaturii când arăți spre ea. Fă clic pe una pentru a te mișca puțin în acea direcție sau ține-o apăsată pentru a continua deplasarea
+- **Resetează zoomul** – Fă clic pentru a reveni la zoomul inițial
 
 #### Pregătește media înainte de a o afișa {#prepare-media}
 
-Un videoclip, un fișier audio sau o imagine poate fi pregătit în fereastra principală înainte ca cineva să îl vadă. Alege **Pregătește** din meniul său (butonul său **…** sau clic dreapta pe el) sau apasă pe durata de pe miniatură. Vizualizarea care se deschide este marcată **Nu este live**, cu un cadru verde întrerupt: nimic din ea nu ajunge pe ecranul media, iar videoclipurile se redau acolo fără sunet.
+Un videoclip, un fișier audio sau o imagine poate fi pregătit în fereastra principală înainte ca cineva să îl vadă. Alege **Pregătește** din meniul său (butonul său **…** sau clic dreapta pe el) sau fă clic pe durata de pe miniatură. Vizualizarea care se deschide este marcată **Nu este live**, cu un cadru verde întrerupt: nimic din ea nu ajunge pe ecranul media, iar videoclipurile se redau acolo fără sunet.
 
 Pentru videoclipuri și fișiere audio:
 
@@ -248,7 +248,7 @@ M³ comută automat scenele OBS în timpul prezentărilor:
 Activează această opțiune pentru a amâna partajarea imaginilor către OBS până când este declanșată manual:
 
 1. Activează „Nu partaja automat imaginile” în setările OBS
-2. Imaginile vor fi partajate doar când apeși butonul **Afișează imaginea pentru participanții Zoom** de pe imaginea afișată. Acest lucru este util pentru a arăta mai întâi imaginile publicului prezent în persoană.
+2. Imaginile vor fi partajate doar când faci clic pe butonul **Afișează imaginea pentru participanții Zoom** de pe imaginea afișată. Acest lucru este util pentru a arăta mai întâi imaginile publicului prezent în persoană.
 
 #### Comportamentul la schimbarea scenelor {#user-guide-scene-switching}
 
@@ -271,7 +271,7 @@ Când folosești M³ cu OBS Studio pentru întrunirile hibride (în persoană + 
 4. **Bifează „Disable echo cancellation”** (prima casetă de bifat)
 5. **Bifează „Disable noise suppression”** (a doua casetă de bifat)
 6. **Debifează „Disable high-fidelity music mode”** (a treia casetă de bifat)
-7. **Înainte de a începe fiecare întrunire**, apasă butonul „Original Audio” din controalele întrunirii
+7. **Înainte de a începe fiecare întrunire**, fă clic pe butonul „Original Audio” din controalele întrunirii
 
 **Alternativă: Share Computer Sound**
 Dacă Original Audio nu funcționează bine în configurația ta:
@@ -331,7 +331,7 @@ Adaugă propriile fișiere media în M³:
 
 Importă înregistrări audio ale versetelor din Biblie:
 
-1. Apasă butonul „Biblia audio”
+1. Fă clic pe butonul „Biblia audio”
 2. Selectează cartea și capitolul din Biblie
 3. Alege versete sau pasaje de versete specifice
 4. Descarcă fișierele audio
@@ -368,7 +368,7 @@ Exportă automat media în dosare organizate:
 
 Partajează site-ul oficial pe ecrane externe:
 
-1. **Deschide modul site web** – Apasă butonul de prezentare a site-ului web
+1. **Deschide modul site web** – Fă clic pe butonul de prezentare a site-ului web
 2. **Ecran extern** – Site-ul web se deschide într-o fereastră nouă
 3. **Navigare** – Folosește controalele browserului pentru a naviga
 
