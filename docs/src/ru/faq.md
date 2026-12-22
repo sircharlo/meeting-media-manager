@@ -281,20 +281,16 @@ M³ воспроизводит медиа со звуком на вашем ко
 
 ### :radioactive: Как мне сообщить о проблеме? {#how-do-i-report-an-issue}
 
-Пожалуйста, [сообщите об ошибке](https://github.com/sircharlo/meeting-media-manager/issues) в официальном репозитории GitHub. Приложите:
-
-- Подробное описание проблемы
-- Шаги для воспроизведения проблемы
-- Вашу операционную систему и версию M³
-- Любые сообщения об ошибках, логи и скриншоты
+1. Click the M³ logo at the top left of M³ to open the About window.
+2. Click **Send a debug package**. A debug package tells M³'s developers what M³ was doing, without anything that could identify you or your congregation. You can see exactly what it holds before you send it, and only the developers can see it. When it's sent, M³ gives you a short code.
+3. Click **Report the problem on GitHub**. This opens the bug report form on GitHub with your M³ version, your operating system and the code already filled in. If you report the problem later, click **Report a problem** in the About window, or [file an issue](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) and paste the code in the **Debug package code** field.
+4. Describe what happened and how to make it happen again, and add screenshots or error messages if you have any.
 
 ### :new: Как я могу запросить новую функцию или улучшение? {#how-can-i-request-a-new-feature-or-enhancement}
 
-Пожалуйста, [откройте обсуждение](https://github.com/sircharlo/meeting-media-manager/discussions) в официальном репозитории GitHub. Опишите:
+If you know what you'd like M³ to do, [request a feature](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml) on GitHub. Describe the problem it would solve and how you'd like it to work.
 
-- Функцию, которую вы хотели бы видеть
-- Как это принесет пользу пользователям
-- Любые конкретные требования или предпочтения
+If you have an idea you'd like to talk over first, [start an idea discussion](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas). A rough idea is fine: others can help shape it.
 
 ### :handshake: Как я могу внести свой вклад в код? {#how-can-i-contribute-some-code}
 
