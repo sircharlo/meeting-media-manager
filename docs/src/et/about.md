@@ -98,7 +98,7 @@ Jehoova tunnistajate koosolekute meediat saab alla laadida sadades keeltes, mis 
 
 M³ ise on vabatahtlike poolt tõlgitud paljudesse keeltesse. Saad valida keele, mida soovid M³ kasutajaliideses kuvada, sõltumata meedia allalaadimiseks kasutatavast keelest. See tähendab, et saad kasutada M³-i oma eelistatud keeles, samal ajal alla laadides meediat mis tahes muus toetatud keeles.
 
-For details about the secondary media language and subtitles, see the [FAQ](faq#language-support).
+Lisateavet teisese meedia keele ja subtiitrite kohta leiate [KKK-st](faq#language-support).
 
 ## Süsteemi nõuded {#system-requirements}
 
