@@ -9,6 +9,7 @@ import {
 import {
   readJsonResilientSync,
   writeJsonResilient,
+  writeJsonResilientSync,
 } from 'src-electron/main/resilient-storage';
 import { getDisplayMatchingSafe } from 'src-electron/main/screen-utils';
 import { captureElectronError } from 'src-electron/main/utils';
@@ -52,14 +53,7 @@ export class StatefulBrowserWindow {
         this.state,
       );
     } catch (e) {
-      captureElectronError(e, {
-        contexts: {
-          fn: {
-            name: 'StatefulBrowserWindow.saveState',
-            path: join(this.configFilePath, this.configFileName),
-          },
-        },
-      });
+      this.captureSaveError(e);
     }
   };
 
@@ -105,6 +99,9 @@ export class StatefulBrowserWindow {
 
   // Save state after a period of 500ms of no changes
   private readonly saveStateDebounced = debounce(() => {
+    // closedHandler has already saved the closed window's final state; an
+    // async write now could be cut off by M³ quitting.
+    if (this.win?.isDestroyed?.()) return;
     this.updateState();
     void this.saveState();
   }, 500);
@@ -156,10 +153,21 @@ export class StatefulBrowserWindow {
     return windowIsFullScreen || isEffectivelyFullscreen;
   };
 
-  // Unregister listeners and save state
+  private readonly captureSaveError = (e: unknown) => {
+    captureElectronError(e, {
+      contexts: {
+        fn: {
+          name: 'StatefulBrowserWindow.saveState',
+          path: join(this.configFilePath, this.configFileName),
+        },
+      },
+    });
+  };
+
+  // Unregister listeners and save state (synchronously: see saveStateSync)
   private readonly closedHandler = () => {
     this.unmanage();
-    void this.saveState();
+    this.saveStateSync();
   };
 
   private readonly closeHandler = () => {
@@ -182,6 +190,26 @@ export class StatefulBrowserWindow {
     this.win.on('close', this.closeHandler);
     this.win.on('closed', this.closedHandler);
   };
+
+  /**
+   * Saves the state before returning. For the save when the window closes:
+   * when it's the last window, M³ quits right after, and the process exits
+   * without waiting for an async write. That cut writeJsonResilient off
+   * between writing its temp file and renaming it, leaving the temp file
+   * behind (and the final state unsaved) each time M³ was closed.
+   */
+  private readonly saveStateSync = () => {
+    try {
+      writeJsonResilientSync(
+        this.configFilePath,
+        this.configFileName,
+        this.state,
+      );
+    } catch (e) {
+      this.captureSaveError(e);
+    }
+  };
+
   private readonly unmanage = () => {
     this.win.removeListener('close', this.closeHandler);
     this.win.removeListener('closed', this.closedHandler);

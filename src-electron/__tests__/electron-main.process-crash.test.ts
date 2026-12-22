@@ -117,6 +117,7 @@ vi.mock('src-electron/main/ffmpeg', () => ({
 vi.mock('src-electron/main/heic', () => ({ cleanupHeicWorker: vi.fn() }));
 vi.mock('src-electron/main/resilient-storage', () => ({
   pruneStaleFallbackEntries: vi.fn(),
+  pruneStaleTempFiles: vi.fn(),
   readJsonResilient: vi.fn(async () => []),
   readJsonResilientSync: vi.fn(() => mocks.hwAccelFile.value),
   writeJsonResilient: vi.fn(async () => undefined),

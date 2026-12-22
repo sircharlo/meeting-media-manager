@@ -7,12 +7,11 @@ import {
   readJson,
   readJsonSync,
   remove,
-  removeSync,
   writeJson,
   writeJsonSync,
 } from 'fs-extra/esm';
-import { renameSync } from 'node:fs';
-import { readdir, rename, stat } from 'node:fs/promises';
+import { renameSync, rmSync } from 'node:fs';
+import { readdir, rename, rm, stat } from 'node:fs/promises';
 import { addElectronBreadcrumb } from 'src-electron/main/utils';
 import { join } from 'upath';
 
@@ -31,6 +30,33 @@ const getTempWritePath = (dir: string, fileName: string) =>
     `${fileName}.${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2)}.tmp`, // NOSONAR: only keeps concurrent temp names apart (with pid + time); renamed over the target right away, not a secret
   );
 
+/**
+ * The names getTempWritePath gives, `<name>.json.<pid>-<ms>-<random>.tmp`,
+ * and nothing else: pruneStaleTempFiles must never touch another program's
+ * temp files (Chromium keeps its own in the same folder).
+ */
+const TEMP_FILE_NAME_PATTERN = /^[\w-]+\.json\.\d+-\d+-[\da-z]+\.tmp$/;
+
+/**
+ * Removing a temp file after a failed write or rename. An antivirus or
+ * indexer that has just opened the new file to scan it can keep it from
+ * being deleted for a moment (EBUSY/EPERM on Windows), so retry briefly
+ * instead of leaving it behind. Node only retries with `recursive: true`.
+ * The sync variant blocks the main process while it waits, so it waits less.
+ */
+const TEMP_CLEANUP_OPTIONS = {
+  force: true,
+  maxRetries: 3,
+  recursive: true,
+  retryDelay: 100,
+};
+const TEMP_CLEANUP_SYNC_OPTIONS = {
+  force: true,
+  maxRetries: 2,
+  recursive: true,
+  retryDelay: 50,
+};
+
 async function writeJsonAtomic(
   dir: string,
   fileName: string,
@@ -41,15 +67,16 @@ async function writeJsonAtomic(
     await writeJson(tempPath, data, { spaces: 2 });
     await rename(tempPath, join(dir, fileName));
   } catch (error) {
-    // A plain `.catch()` chain only guards against remove() *rejecting* -
-    // if it throws synchronously instead, that exception would replace and
+    // A plain `.catch()` chain only guards against rm() *rejecting* - if it
+    // throws synchronously instead, that exception would replace and
     // discard the original (more diagnostically important) write/rename
     // error entirely, before the .catch() ever runs. A nested try/catch
     // guards both cases, matching writeJsonAtomicSync below.
     try {
-      await remove(tempPath);
+      await rm(tempPath, TEMP_CLEANUP_OPTIONS);
     } catch {
-      // Best-effort cleanup; the write/rename error above is what matters.
+      // Still locked: pruneStaleTempFiles removes it at a later start. The
+      // write/rename error above is what matters.
     }
     throw error;
   }
@@ -66,9 +93,10 @@ function writeJsonAtomicSync(
     renameSync(tempPath, join(dir, fileName));
   } catch (error) {
     try {
-      removeSync(tempPath);
+      rmSync(tempPath, TEMP_CLEANUP_SYNC_OPTIONS);
     } catch {
-      // Best-effort cleanup; the write error above is what matters.
+      // Still locked: pruneStaleTempFiles removes it at a later start. The
+      // write error above is what matters.
     }
     throw error;
   }
@@ -252,6 +280,23 @@ export async function pruneStaleFallbackEntries(): Promise<void> {
   }
 }
 
+// Far longer than any write takes, so a temp file this old has been
+// abandoned rather than being about to be renamed.
+const STALE_TEMP_FILE_MIN_AGE_MS = 5 * 60 * 1000; // 5 minutes
+
+/**
+ * Removes the temp files writeJsonAtomic(Sync) left beside the files this
+ * module manages, in the data folder and the fallback folder: when M³ quit,
+ * crashed or lost power between writing one and renaming it over its
+ * target, or when it couldn't delete one after a failed rename. Only names
+ * getTempWritePath gives, and only once they're old enough that no write
+ * can still be using them.
+ */
+export async function pruneStaleTempFiles(): Promise<void> {
+  const dirs = [app.getPath('userData'), getFallbackDir()];
+  await Promise.all(dirs.map((dir) => pruneStaleTempFilesIn(dir)));
+}
+
 async function getNewestMtimeMs(dir: string): Promise<number> {
   let newest = 0;
   let entries: { isDirectory: () => boolean; name: string }[];
@@ -276,4 +321,38 @@ async function getNewestMtimeMs(dir: string): Promise<number> {
   }
 
   return newest;
+}
+
+async function pruneStaleTempFilesIn(dir: string): Promise<void> {
+  let names: string[];
+  try {
+    names = await readdir(dir);
+  } catch {
+    return; // No such folder (yet): nothing to prune
+  }
+
+  const tempNames = names.filter((name) => TEMP_FILE_NAME_PATTERN.test(name));
+  const wasRemoved = await Promise.all(
+    tempNames.map((name) => removeIfStale(join(dir, name))),
+  );
+  const removedCount = wasRemoved.filter(Boolean).length;
+  if (!removedCount) return;
+
+  addElectronBreadcrumb({
+    category: 'resilient-storage',
+    data: { dir, found: tempNames.length, removed: removedCount },
+    level: 'info',
+    message: 'Removed leftover temp files',
+  });
+}
+
+async function removeIfStale(path: string): Promise<boolean> {
+  try {
+    const { mtimeMs } = await stat(path);
+    if (Date.now() - mtimeMs < STALE_TEMP_FILE_MIN_AGE_MS) return false;
+    await rm(path, { force: true });
+    return true;
+  } catch {
+    return false; // Gone already, or locked: the next start tries again
+  }
 }
