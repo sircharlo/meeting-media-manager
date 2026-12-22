@@ -2,7 +2,7 @@
 
 ## Üldised küsimused {#general-questions}
 
-### :earth_americas: Kas see rakendus kasutab väljaannete ja koosolekute meedia allalaadimiseks väliseid saite, allikaid või "kuraatoreid"? {#external-dependencies}
+### :earth_americas: Kas see rakendus kasutab väljaannete ja koosolekute meedia allalaadimiseks väliseid saite, allikaid või „kuraatoreid“? {#external-dependencies}
 
 **Ei.** See rakendus töötab sarnaselt JW Library rakendusele. Väljaanded ja meedia laetakse alla Jw. org ametlikult lehelt ja serveritest. Rakendus määrab automaatselt kindlaks, mida on vaja alla laadida ja millal varem alla laaditud sisu ei ole enam ajakohane ja tuleks uuesti alla laadida.
 
@@ -33,9 +33,9 @@ M³ toetab Windowsit, macOS-i ja Linuxit:
 **Jah!** M³ pakub laiaulatuslikku mitmekeelset tuge:
 
 - **Meedia**: Lae alla meedia sadades keeltes, mis on saadaval Jehoova tunnistajate ametlikul veebisaidil
-- **Rakenduse liides**: Kasutage M³ liidest paljudes erinevates keeltes
-- **Sõltumatud seaded**: saate kasutada liidest ühes keeles, samal ajal kui meedia alla laadite teises keeles
-- **Teisene meedia keel**: valige keel, mida kasutada, kui meedia ei ole meedia keeles saadaval
+- **Rakenduse liides**: Kasuta M³ liidest paljudes erinevates keeltes
+- **Sõltumatud seaded**: saad kasutada liidest ühes keeles, samal ajal kui meedia alla laadid teises keeles
+- **Teisene meedia keel**: vali keel, mida kasutada, kui meedia ei ole meedia keeles saadaval
 - **Subtiitrite tugi**: erinevates keeltes subtiitrite allalaadimine ja kuvamine
 
 ## Paigaldamine ja seadistamine {#installation-setup}
@@ -46,10 +46,10 @@ Lae alla sobiv versioon [alla laadimise lehelt](download) ja järgi [kasutusjuhe
 
 ### :gear: Kuidas seadistada M³ esimest korda? {#first-time-setup}
 
-M³ sisaldab seadistusviisardit, mis juhendab teid oluliste seadistuste tegemisel:
+M³ sisaldab seadistusviisardit, mis juhendab sind oluliste seadistuste tegemisel:
 
 1. Vali oma kasutajaliidese keel
-2. Vali profiili tüüp (tavaline või muu)
+2. Vali profiili tüüp (regulaarne või muu)
 3. Konfigureeri koguduse andmed
 4. Koosta koosolekute ajakava
 5. Seadista valikulised funktsioonid, nagu OBS-iga koostöö
@@ -77,10 +77,10 @@ Jah! M³ võimaldab sul:
 
 Sa saad importida kohandatud meediat mitmel viisil:
 
-- **Failide importimine**: Kasutage importimise nuppu, et lisada videoid, pilte või helifaile
-- **Lohistamine ja kleepimine**: Lohistage failid otse M³-e
+- **Failide importimine**: Kasuta importimise nuppu, et lisada videoid, pilte või helifaile
+- **Lohistamine ja kleepimine**: Lohista failid otse M³-e
 - **Kausta jälgimine**: seadista jälgitav kaust automaatseks importimiseks
-- **JWPUB-failid ja esitusloendid**: importige väljaanded ja esitusloendid
+- **JWPUB-failid ja esitusloendid**: impordi väljaanded ja esitusloendid
 - **Avaliku kõne meedia**: S-34 või S-34mp JWPUB-failide importimine avaliku kõne meedia jaoks
 - **Piibel ja piiblitööriistad**: Lisa piibli helisalvestusi, õppepiibli meediafailid või viipekeele piiblimaterjale
 
@@ -132,13 +132,13 @@ Jah. Kui see funktsioon on sisse lülitatud, võib M³ kuvada osalejate aja mõ�
 
 Taimer on beetafunktsioon ja seda tuleks lubada ainult heakskiidu korral.
 
-### :video_camera: Kuidas seadistada Zoom-iga koostöö? {#zoom-setup}
+### :video_camera: Kuidas seadistada Zoomiga koostöö? {#zoom-setup}
 
-Zoom-iga koostöö:
+Zoomiga koostöö:
 
-1. Luba Zoom-iga koostöö M³ seadetes
-2. Seadista Zoomis ekraani jagamise otsetee. Veendu, et kiirklahv on Zoom-i seadetes „globaalne“.
-3. M³ käivitab ja peatab automaatselt Zoom ekraani jagamise meedia esitluste ajal
+1. Luba Zoomiga koostöö M³ seadetes
+2. Seadista Zoomis ekraani jagamise otsetee. Veendu, et kiirklahv on Zoomi seadetes „globaalne“.
+3. M³ käivitab ja peatab automaatselt Zoomi ekraani jagamise meedia esitluste ajal
 
 ## Koostöö OBS Studioga {#faq-obs-integration}
 
@@ -173,8 +173,8 @@ See seade lükkab piltide jagamise OBS-i edasi, kuni käivitad selle ise. See on
 
 M³-l pole sisseehitatud salvestusseadet, kuid see aitab salvestamist juhtida kahel viisil:
 
-- Kui kasutate OBS Studiot, lülitage sisse OBS-i salvestusfunktsioonid ja alustage või lõpetage OBS-i salvestamine OBS-i hüpikaknas
-- Kui kasutate mõnda muud salvestusrakendust, seadistage klahvikombinatsioonid nii, et M³ saaks saata koosolekute salvestuste hüpikaknas käsklusi salvestamise alustamiseks ja lõpetamiseks
+- Kui kasutad OBS Studiot, lülita sisse OBS-i salvestusfunktsioonid ja alusta või lõpeta OBS-i salvestamine OBS-i hüpikaknas
+- Kui kasutad mõnda muud salvestusrakendust, seadista klahvikombinatsioonid nii, et M³ saaks saata koosolekute salvestuste hüpikaknas käsklusi salvestamise alustamiseks ja lõpetamiseks
 
 ## Lisasätted {#faq-advanced-features}
 
@@ -228,20 +228,20 @@ Kontrolli järgmisi OBS Studio põhjuseid:
 
 1. **OBSi installimine**: Veendu, et OBS Studio on installitud ja töötab
 2. **WebSocket plugin**: kontrolli, kas WebSocket-pistikprogramm on installitud
-3. **Port ja parool**: Kontrolli OBS Studio porti ja parooli seadeid
+3. **Port ja salasõna**: Kontrolli OBS Studio porti ja salasõna seadeid
 4. **Tulemüür**: Veendu, et tulemüür ei blokeeri ühendust
 
 ### :speaker: Kas Meeting Media Manager saadab OBS Studio kasutamisel meediaheli automaatselt Zoomile? {#audio-to-zoom}
 
-**Ei.** M³ ei saada meediaheli automaatselt Zoomile ega OBS Studiole. Videovoog töötab nagu virtuaalne kaamera ilma helita, täpselt nagu veebikaamera. Et muusika/video heli oleks Zoomis automaatselt kättesaadav, pead tagama, et Zoom „kuuleb” arvutist tulevat helisignaali, ning seejärel peaksid Zoomis aktiveerima **Original Audio** (originaalheli) sätte.
+**Ei.** M³ ei saada meediaheli automaatselt Zoomile ega OBS Studiole. Videovoog töötab nagu virtuaalne kaamera ilma helita, täpselt nagu veebikaamera. Et muusika/video heli oleks Zoomis automaatselt kättesaadav, pead tagama, et Zoom „kuuleb“ arvutist tulevat helisignaali, ning seejärel peaksid Zoomis aktiveerima **Original Audio** (originaalheli) sätte.
 
 **Olulised märkused:**
 
 - Enne Zoom-koosoleku alustamist pead **iga kord** lubama originaalheli
-- See seade ei ole seotud M³-ga – sama heliprobleem tekib ka siis, kui kasutad mõnda muud meediamängijat ja ei kasuta Zoom-i ekraani ja heli jagamise funktsioone
+- See seade ei ole seotud M³-ga – sama heliprobleem tekib ka siis, kui kasutad mõnda muud meediamängijat ja ei kasuta Zoomi ekraani ja heli jagamise funktsioone
 - Originaalhelil on kolm alavalikut - tavaliselt peaksid kaks esimest olema sisse lülitatud ja kolmas välja lülitatud, et saavutada optimaalne helikvaliteet
-- Kui heliprobleemid püsivad, võib olla vaja kasutada Zoom'i valikut „Jaga arvuti heli”
-- Alternatiivina võid kaaluda Zoom-iga koostöö kasutamist, kuna see kasutab Zoom-i enda ekraani jagamise funktsiooni.
+- Kui heliprobleemid püsivad, võib olla vaja kasutada Zoomi valikut „Jaga arvuti heli“
+- Alternatiivina võid kaaluda Zoomiga koostöö kasutamist, kuna see kasutab Zoomi enda ekraani jagamise funktsiooni.
 
 **Miks on see vajalik?**
 M³ mängib sinu arvutis heli sisaldavat meediat, kuid OBS Studio kasutamisel ei edastata seda heli automaatselt videovoogude kaudu Zoomile. Originaalheli võimaldab Zoomil salvestada ekraani jagamise ajal sinu arvutis mängivat heli, kui sinu arvuti on õigesti seadistatud (näiteks: arvutil on teine helikaart, mida kasutatakse meedia taasesituseks ja mida Zoom kuulab mikrofoni rollis)
@@ -281,16 +281,16 @@ Sellise katkestuse vältimiseks installib M³ Windowsis alla laaditud uuenduse j
 
 ### :radioactive: Kuidas ma saan probleemist teada anda? {#how-do-i-report-an-issue}
 
-1. Click the M³ logo at the top left of M³ to open the About window.
-2. Click **Send a debug package**. A debug package tells M³'s developers what M³ was doing, without anything that could identify you or your congregation. You can see exactly what it holds before you send it, and only the developers can see it. When it's sent, M³ gives you a short code.
-3. Click **Report the problem on GitHub**. This opens the bug report form on GitHub with your M³ version, your operating system and the code already filled in. If you report the problem later, click **Report a problem** in the About window, or [file an issue](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) and paste the code in the **Debug package code** field.
-4. Describe what happened and how to make it happen again, and add screenshots or error messages if you have any.
+1. Klõpsa M³ vasakus ülanurgas oleval M³ logol, et avada aken „Sellest rakendusest“.
+2. Klõpsa **Saada diagnostikapakett**. Diagnostikapakett annab M³ arendajatele teada, mida M³ tegi, kuid ei sisalda midagi, mis võiks tuvastada sind või sinu kogudust. Enne saatmist näed täpselt, mida see sisaldab, ja seda näevad ainult arendajad. Kui pakett on saadetud, annab M³ sulle lühikese koodi.
+3. Klõpsa **Teata probleemist GitHubis**. See avab GitHubis veateate vormi, kuhu on juba sisestatud sinu M³ versioon, operatsioonisüsteem ja kood. Kui teatad probleemist hiljem, klõpsa aknas „Sellest rakendusest“ **Teata probleemist** või [esita probleem](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) ja kleebi kood väljale **Debug package code** (diagnostikapaketi kood).
+4. Kirjelda, mis juhtus ja kuidas seda uuesti esile kutsuda, ning lisa ekraanipildid või veateated, kui sul neid on.
 
 ### :new: Kuidas saan taotleda uut funktsiooni või täiustust? {#how-can-i-request-a-new-feature-or-enhancement}
 
-If you know what you'd like M³ to do, [request a feature](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml) on GitHub. Describe the problem it would solve and how you'd like it to work.
+Kui tead, mida sa tahaksid, et M³ teeks, [esita funktsioonitaotlus](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml) GitHubis. Kirjelda probleemi, mille see lahendaks, ja seda, kuidas see sinu arvates töötama peaks.
 
-If you have an idea you'd like to talk over first, [start an idea discussion](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas). A rough idea is fine: others can help shape it.
+Kui sul on idee, mida tahaksid kõigepealt arutada, [ava ideearutelu](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas). Ka esialgne idee sobib: teised saavad aidata seda välja arendada.
 
 ### :handshake: Kuidas saan ma panustada koodi arendamisse? {#how-can-i-contribute-some-code}
 
@@ -333,7 +333,7 @@ M³-l on järgmised riistvaranõuded:
 
 Sõltuvalt kasutatavatest funktsioonidest vajab M³ ka järgmist lisatarkvara:
 
-- **Zoom**: vajalik ainult Zoom-i koostöö kasutamisel
+- **Zoom**: vajalik ainult Zoomi koostöö kasutamisel
 - **OBS Studio**: vajalik ainult OBS Studio koostöö kasutamisel
 
 ### :floppy_disk: Kui palju kettaruumi kasutab M³? {#disk-space}
