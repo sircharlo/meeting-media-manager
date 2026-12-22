@@ -302,7 +302,7 @@ whether the media window feature is enabled at all). -->
 
 <!-- **Setting**: `hideMediaLogo` -->
 
-在媒体显示窗口中隐藏 JW 标志。
+在媒体窗口中隐藏 JW 标志。
 
 **默认**：`false`
 
@@ -548,7 +548,7 @@ M³ 会在共享文件夹中为每个即将举行的聚会创建一个文件夹�
 
 <!-- **Settings**: `timerEnableMeetingCountdown`, `timerMeetingCountdownMinutes`, `timerEnableMeetingAheadBehind` -->
 
-在预定的聚会开始前显示倒计时，并可选择显示聚会整体是提前还是超时。聚会倒计时只显示在计时器窗口，不会显示在主媒体屏幕上。
+在预定的聚会开始前显示倒计时，并可选择显示聚会整体是提前还是超时。聚会倒计时只显示在计时器窗口，不会显示在主媒体窗口上。
 
 ### 计时器外观和超时显示 {#timer-appearance-and-overtime}
 
