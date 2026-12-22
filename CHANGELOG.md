@@ -45,6 +45,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - 🐞 **Zoom Meeting Manager**: When the host isn't joined to computer audio, keep M³ from saying or reporting that it couldn't switch the host microphone for media: Zoom's share toolbar shows its **Join audio** button instead of the microphone's then.
 - 🐞 **Zoom Meeting Manager**: When Zoom ignores the press of its share toolbar's microphone button even after M³ clicks it in the toolbar's window, M³ clicks it once more with the mouse before giving up.
 - 🐞 **Documentation**: Call the media language and the secondary media language by the names the settings show, rather than "meeting language" and "fallback language", in the settings guide, the FAQ, the About page and the user guide.
+- 🐞 **Startup Files**: Keep M³ from leaving temporary files in its data folder each time it closes, while it saves the size and position of its windows. When it starts, M³ removes the ones left there before.
 
 ### 🔧 Chores
 

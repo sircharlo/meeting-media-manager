@@ -41,6 +41,7 @@ import { cleanupFfmpegConversions } from 'src-electron/main/ffmpeg';
 import { cleanupHeicWorker } from 'src-electron/main/heic';
 import {
   pruneStaleFallbackEntries,
+  pruneStaleTempFiles,
   readJsonResilient,
   readJsonResilientSync,
   writeJsonResilient,
@@ -842,6 +843,14 @@ function createWindowAndCaptureErrors() {
     .catch((error: unknown) =>
       captureElectronError(error, {
         contexts: { fn: { name: 'pruneStaleFallbackEntries' } },
+      }),
+    );
+  app
+    .whenReady()
+    .then(pruneStaleTempFiles)
+    .catch((error: unknown) =>
+      captureElectronError(error, {
+        contexts: { fn: { name: 'pruneStaleTempFiles' } },
       }),
     );
 }
