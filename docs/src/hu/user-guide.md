@@ -47,7 +47,7 @@ Kattintson az ablak tetején lévő dátumra a naptár megnyitásához. Megjelen
 
 ### A média rendszerezése {#organizing-media}
 
-Az M³ automatikusan rendezi a médiát az összejövetel típusa és részei szerint:
+Az M³ automatikusan rendezi a médiát az összejövetel típusa és szakaszai szerint:
 
 - **Összejöveteli szakaszok** - A média az összejövetel programrészei szerint van csoportosítva (Nyilvános előadás, Gyöngyszemek Isten Szavából stb.)
 - **Egyéni szakaszok** – Ha az adott napon nincs tervezett összejövetel, egyéni szakaszokat hozhat létre további médiaelemek számára
@@ -70,7 +70,7 @@ A média bemutatása egy összejövetelen:
 
 1. Válassza ki a dátumot és a bemutatni kívánt médiaelemet
 2. Kattintson a lejátszás gombra, vagy használja a billentyűparancsot
-3. A média lejátszása elindul a médiaablakban
+3. A média lejátszása elindul a médiamegjelenítésen
 4. A vezérlőkkel lejátszhat, szüneteltethet vagy navigálhat a médiatartalmak között
 
 ### A médialejátszó vezérlői {#media-player-controls}
@@ -161,7 +161,7 @@ A médiaablak az az ablak, amelyet a hallgatóság lát. A rendelkezésre álló
 
 A megjelenítési felugró ablakban a következőket teheti:
 
-- Megjelenítheti vagy elrejtheti a médiaablakot
+- Megjelenítheti vagy elrejtheti a médiamegjelenítést
 - Kiválaszthatja a kijelzőt vagy az ablak típusát
 - Ideiglenes egyéni hátteret választhat az éviszöveg helyett
 - Egy elérhető kamerát használhat háttérként. Ezt főleg a jelnyelvi gyülekezetek használják.
@@ -375,8 +375,8 @@ Ossza meg a hivatalos weboldalt külső kijelzőkön:
 ### A weboldal vezérlői {#website-controls}
 
 - **Weboldal megnyitása** - Külön weboldalablak megnyitása
-- **Tükrözés indítása** - A weboldal ablakának megjelenítése a médiaablakban a hallgatóság számára
-- **Tükrözés leállítása** - A weboldal megjelenítésének leállítása és visszatérés az éviszöveghez vagy a médiaablak hátteréhez
+- **Tükrözés indítása** - A weboldal ablakának megjelenítése a médiamegjelenítésen a hallgatóság számára
+- **Tükrözés leállítása** - A weboldal megjelenítésének leállítása és visszatérés az éviszöveghez vagy a médiamegjelenítés hátteréhez
 - **Navigáció** - Szabványos böngésző navigációs vezérlők
 - **Frissítés** - Az aktuális oldal újratöltése
 - **Bezárás** - Kilépés a weboldal prezentációs módjából
