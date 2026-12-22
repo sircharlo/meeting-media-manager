@@ -1,6 +1,6 @@
 # Informativa sulla privacy {#privacy-policy}
 
-Data di entrata in vigore: 21 dicembre 2026
+Data di entrata in vigore: 22 dicembre 2026
 
 Meeting Media Manager (M³) è un'app gratuita e open source realizzata da volontari. Questa informativa spiega quali dati gestisce M³ e dove finiscono. Si applica a ogni versione di M³: i programmi di installazione e la versione portatile scaricabili da questo sito, e le versioni presenti nel Microsoft Store e nello Snap Store.
 
@@ -13,7 +13,8 @@ M³ conserva quanto segue nella sua cartella dei dati sul tuo computer:
 - le impostazioni di ogni congregazione o gruppo, come il nome, gli orari delle adunanze, la lingua e le integrazioni;
 - i media e le pubblicazioni che scarica, e i media che aggiungi tu;
 - la password di OBS Studio, se lo usi. M³ la cifra con l'archivio delle password del tuo sistema operativo, quando è disponibile; quando non lo è, M³ la memorizza come testo semplice e te lo segnala;
-- le impostazioni dell'integrazione con Zoom, se la usi.
+- le impostazioni dell'integrazione con Zoom, se la usi;
+- un log di ciò che M3 ha fatto durante le sue ultime 5 sessioni, per i pacchetti di debug (vedi sotto). M3 ne esce i nomi delle cartelle e dei file, gli indirizzi web che non utilizza da soli, e i nomi del computer e del tuo utente.
 
 Le segnalazioni di errore includono alcune di queste impostazioni (vedi sotto), ma mai quelle che potrebbero identificare te o la tua congregazione.
 
@@ -36,6 +37,8 @@ M³ invia dati diagnostici a [Sentry](https://sentry.io), il servizio che i suoi
 **Informazioni sulla sessione**, ogni volta che M³ viene eseguito: quando è stato avviato e se si è chiuso normalmente o si è arrestato in modo anomalo, con la versione di M³ e il tuo sistema operativo.
 
 **Informazioni sulle prestazioni**, in ogni sessione: quanto tempo impiegano ad aprirsi le pagine di M³ e quanto tempo impiegano le sue richieste ai server elencati sotto, con i loro indirizzi.
+
+**Pacchetti di debug**, solo quando ne invii uno, con **Invia un pacchetto di debug** nella finestra Informazioni su M3. Un pacchetto può contenere informazioni sul sistema, sui suoi schermi e sulla sua grafica, Registro M3 delle sue ultime 5 sessioni, le sue impostazioni e quello che stava facendo; scegliete quale di questi inviare, e M3 vi mostra esattamente ciò che ognuno detiene prima di inviarlo. Oltre a ciò che è elencato sotto, M3 lascia fuori da un pacchetto quello che hai chiamato o scritto in M3: i nomi delle sezioni personalizzate, divisori e voci di checklist, i titoli dei media che aggiungi, le tue note, i nomi dei dispositivi accoppiati, e i nomi delle scene di OBS Studio, che diventano "scena 1", "scena 2" e così via. Un pacchetto ottiene un breve codice, che puoi dare quando segnala un problema in modo che gli sviluppatori possano trovarlo. Solo i manutentori di M3 possono vederlo: non è pubblicato da nessuna parte.
 
 ### Cosa esclude M³ {#left-out}
 

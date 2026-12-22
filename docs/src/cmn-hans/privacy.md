@@ -1,6 +1,6 @@
 # 隐私政策 {#privacy-policy}
 
-生效日期：2026年12月21日
+Effective date: December 22, 2026
 
 Meeting Media Manager（M³）是一款由志愿者开发的免费开源应用程序。本政策说明 M³ 会处理哪些数据，以及这些数据的去向。本政策适用于 M³ 的所有版本：本网站提供的安装程序和便携版，以及 Microsoft Store 和 Snap Store 中的版本。
 
@@ -13,7 +13,8 @@ M³ 会把以下内容保存在你计算机上的 M³ 数据文件夹中：
 - 每个会众或小组的设置，例如名称、聚会时间安排、语言和集成；
 - M³ 下载的媒体和出版物，以及你添加的媒体；
 - OBS Studio 的密码（如果你使用 OBS Studio）。当你的操作系统的密码存储功能可用时，M³ 会用它加密这个密码；不可用时，M³ 会以纯文本形式存储密码，并告诉你这一点；
-- 你的 Zoom 集成设置（如果你使用 Zoom 集成）。
+- your Zoom integration settings, if you use it;
+- a log of what M³ did during its last 5 sessions, for debug packages (see below). M³ leaves out of it the names of your folders and files, the web addresses it doesn't use itself, and your computer's and your user's names.
 
 错误报告会包含其中一些设置（见下文），但绝不会包含可能识别出你或你的会众的设置。
 
@@ -36,6 +37,8 @@ M³ 会将诊断数据发送到 [Sentry](https://sentry.io)，这是 M³ 的开�
 **会话信息**，在每次运行 M³ 时发送：M³ 何时启动，以及是正常结束还是崩溃，同时附有 M³ 的版本和你的操作系统。
 
 **性能信息**，在每次会话中发送：M³ 的页面需要多长时间才能打开，以及它向下列服务器发出的请求需要多长时间，同时附有这些请求的地址。
+
+**Debug packages**, only when you send one, with **Send a debug package** in M³'s About window. A package can hold information about your system, its screens and its graphics, M³'s log of its last 5 sessions, its settings and what it was doing; you choose which of these to send, and M³ shows you exactly what each one holds before you send it. Besides what's listed below, M³ leaves out of a package what you named or wrote in M³: the names of custom sections, dividers and checklist items, the titles of the media you add, your notes, the names of paired devices, and the names of OBS Studio scenes, which become "scene 1", "scene 2" and so on. A package gets a short code, which you can give when you report a problem so that the developers can find it. Only M³'s maintainers can see it: it isn't posted anywhere public.
 
 ### M³ 排除的内容 {#left-out}
 

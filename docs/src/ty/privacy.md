@@ -1,6 +1,6 @@
 # Fa’aturera’a o te mau ha’amāramaramara’a nō ni’a iā ’oe {#privacy-policy}
 
-Taio mahana e mana ai: 21 nō Titema 2026
+Effective date: December 22, 2026
 
 E porotarama tāmoni ’ore ’e puna matara te Meeting Media Manager (M³), tei hāmanihia e te mau rima tauturu. Te fa’ata’a nei teie fa’aturera’a e aha te mau ha’amāramaramara’a tā M³ e ha’apa’o ’e i hea te reira e haere ai. E mana teie fa’aturera’a i ni’a i te mau version ato’a o M³: te mau porotarama fa’atā’atira’a ’e te version Portable nō ni’a mai i teie reni natirara, ’e te mau version i roto i te Microsoft Store ’e te Snap Store.
 
@@ -13,7 +13,8 @@ E vaiiho M³ i teie mau mea i roto i tōna fā’ari parau ha’amāramaramara�
 - te mau fa’anahora’a o te amuira’a ’aore rā o te pupu tā’itahi, mai tōna i’oa, te mau mahana ’e te mau hora o te mau putuputura’a, te reo ’e te mau tū’atira’a;
 - te mau media ’e te mau papai tāna e tātari, ’e te mau media tā ’oe e ’āmui;
 - te parau huna nō OBS Studio, mai te peu e fa’a’ohipa ’oe i te reira. E fa’ahuna M³ i taua parau huna ra nā roto i te vaira’a parau huna o tā ’oe fa’anahora’a tōna’o (OS) ’ia vai ana te reira; ’ia ’ore, e ha’aputu M³ i taua parau huna ra ei pāpa’ira’a matara noa ’e e fa’a’ite ’oia iā ’oe i te reira;
-- tā ’oe mau fa’anahora’a nō te tū’atira’a iā Zoom, mai te peu e fa’a’ohipa ’oe i te reira.
+- your Zoom integration settings, if you use it;
+- a log of what M³ did during its last 5 sessions, for debug packages (see below). M³ leaves out of it the names of your folders and files, the web addresses it doesn't use itself, and your computer's and your user's names.
 
 Tē vai ra te tahi o teie mau fa’anahora’a i roto i te mau parau nō te hapa (’a hi’o i raro nei), ’aita roa rā te mau fa’anahora’a e nehenehe e fa’a’ite ’o vai ’oe ’aore rā ’o fea tā ’oe amuira’a.
 
@@ -36,6 +37,8 @@ E hāpono M³ i te mau ha’amāramaramara’a hi’opo’ara’a iā [Sentry](h
 **Te mau ha’amāramaramara’a nō te taime fa’a’ohipara’a**, i te mau taime ato’a e fa’a’ohipahia ai M³: ’ahea ’oia i ha’amata ai, ’e ’ua hope maita’i ānei ’oia ’aore rā ’ua fa’aea tā’ue, ’e te version o M³ ’e tā ’oe fa’anahora’a tōna’o.
 
 **Te mau ha’amāramaramara’a nō te vitiviti**, i roto i te mau taime fa’a’ohipara’a ato’a: e hia te maoro ’ia matara te mau ’api o M³, ’e e hia te maoro o tāna mau anira’a i te mau roro uira tāvini i raro nei, ’e tō rātou vāhi noho.
+
+**Debug packages**, only when you send one, with **Send a debug package** in M³'s About window. A package can hold information about your system, its screens and its graphics, M³'s log of its last 5 sessions, its settings and what it was doing; you choose which of these to send, and M³ shows you exactly what each one holds before you send it. Besides what's listed below, M³ leaves out of a package what you named or wrote in M³: the names of custom sections, dividers and checklist items, the titles of the media you add, your notes, the names of paired devices, and the names of OBS Studio scenes, which become "scene 1", "scene 2" and so on. A package gets a short code, which you can give when you report a problem so that the developers can find it. Only M³'s maintainers can see it: it isn't posted anywhere public.
 
 ### Te mau mea tā M³ e vaiiho i rapae {#left-out}
 
