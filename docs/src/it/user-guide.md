@@ -349,7 +349,7 @@ Aggiungi media da una cartella mantenuta sincronizzata da un'app di archiviazion
 
 1. **Attivala** - Rispondi "Sì" quando la configurazione guidata chiede delle app di archiviazione cloud, oppure vai in **Impostazioni** > **Integrazioni** > **Cartella condivisa** e attiva **Aggiungi media da una cartella condivisa**
 2. **Scegli la cartella** - Seleziona una cartella all'interno della tua app di archiviazione cloud, preferibilmente una nuova usata solo per questo scopo
-3. **Cartelle datate** - M³ vi crea una cartella per ogni adunanza in programma, con il nome della data dell'adunanza scritta nel formato anno-mese-giorno (ad esempio, `2026-03-25`)
+3. **Dated Folders** - M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`)
 4. **Aggiungi file** - Metti foto, video, file audio o playlist di JW Library nella cartella di un'adunanza e verranno aggiunti automaticamente all'elenco dei media di quell'adunanza. Per un altro giorno, crea una cartella con un nome nello stesso formato
 5. **Cartelle passate** - Quando una settimana è finita, M³ elimina le cartelle di quella settimana e i relativi file, per tutti coloro che usano la cartella condivisa. Disattiva **Elimina le cartelle delle adunanze passate** per conservarle
 
@@ -445,7 +445,7 @@ Configura scorciatoie da tastiera personalizzate per lavorare in modo efficiente
 
 - Controlla l'impostazione della lingua dei media
 - Assicurati che la lingua sia disponibile su JW.org
-- Try a secondary media language
+- Prova una lingua media secondaria
 - Verifica l'impostazione della lingua dell'interfaccia
 
 #### PIN delle impostazioni dimenticato {#user-guide-forgotten-settings-pin}
