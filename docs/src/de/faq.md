@@ -35,7 +35,7 @@ M³ unterstützt Windows, macOS und Linux:
 - **Medien**: Laden Sie Medien in einer von Hunderten von Sprachen herunter, die auf der offiziellen Website der Zeugen Jehovas verfügbar sind
 - **App-Oberfläche**: Verwenden Sie die M³-Oberfläche in vielen verschiedenen Sprachen
 - **Unabhängige Einstellungen**: Sie können die Oberfläche in einer Sprache verwenden, während Sie Medien in einer anderen herunterladen
-- **Secondary media language**: Choose a language to use when media isn't available in the media language
+- **Sekundäre Mediensprache**: Wählen Sie eine Sprache, die verwendet wird, wenn Medien in der Mediensprache nicht verfügbar sind
 - **Untertitelunterstützung**: Laden Sie Untertitel in verschiedenen Sprachen herunter und zeigen Sie sie an
 
 ## Installation und Einrichtung {#installation-setup}
@@ -183,7 +183,7 @@ M³ verfügt über keine integrierte Aufnahmefunktion, kann aber auf zwei Arten 
 Wenn Sie Dateien für die Zusammenkünfte in einer Cloudspeicher-App wie Dropbox, OneDrive, iCloud Drive oder Google Drive aufbewahren, kann M³ sie automatisch der richtigen Zusammenkunft hinzufügen:
 
 1. Wählen Sie im Einrichtungsassistenten oder unter **Einstellungen** > **Integrationen** > **Geteilter Ordner** einen Ordner in Ihrer Cloudspeicher-App aus. Am besten eignet sich ein neuer Ordner, der nur dafür verwendet wird.
-2. M³ erstellt darin für jede bevorstehende Zusammenkunft einen Ordner, der nach dem Datum der Zusammenkunft im Format Jahr-Monat-Tag benannt ist (zum Beispiel `2026-03-25`).
+2. M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`).
 3. Legen Sie bei Bedarf jederzeit Fotos, Videos, Audiodateien oder JW Library-Wiedergabelisten in den Ordner einer Zusammenkunft. Sie werden der Medienliste dieser Zusammenkunft hinzugefügt – auf jedem Computer, der denselben Ordner verwendet.
 4. Um Dateien für einen anderen Tag hinzuzufügen, erstellen Sie dafür einen Ordner, der auf die gleiche Weise benannt ist.
 
@@ -262,7 +262,7 @@ Versuchen Sie diese Leistungsoptimierungen:
 1. **Oberflächensprache**: Überprüfen Sie Ihre Einstellung für die Anzeigesprache
 2. **Mediensprache**: Überprüfen Sie Ihre Download-Sprache für Medien
 3. **Sprachverfügbarkeit**: Stellen Sie sicher, dass die Mediensprache auf der offiziellen Website der Zeugen Jehovas verfügbar ist
-4. **Secondary Media Language**: Try setting a secondary media language
+4. **Sekundäre Mediensprache**: Versuchen Sie, eine sekundäre Mediensprache einzustellen
 
 ### :wrench: M³ lässt sich nach einem Update nicht mehr öffnen. Was soll ich tun? {#faq-update-interrupted}
 
