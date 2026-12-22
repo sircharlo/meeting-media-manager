@@ -183,7 +183,7 @@ M³ no incluye un grabador integrado, pero puede ayudar a controlar la grabació
 Si guardas archivos para las reuniones en una aplicación de almacenamiento en la nube como Dropbox, OneDrive, iCloud Drive o Google Drive, M³ puede añadirlos a la reunión correspondiente automáticamente:
 
 1. Elige una carpeta en tu aplicación de almacenamiento en la nube, en el asistente de configuración o en **Configuración** > **Integraciones** > **Carpeta compartida**. Lo mejor es usar una carpeta nueva dedicada solo a esto.
-2. M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`).
+2. M³ crea una carpeta dentro para cada próxima reunión, nombrada con la fecha de la reunión escrita como año-mes-día, seguida del día de la semana (por ejemplo, `2026-03-25 Miércoles`).
 3. Pon fotos, videos, archivos de audio o listas de reproducción de JW Library en la carpeta de una reunión cada vez que lo necesites. Se añadirán a la lista de multimedia de esa reunión, en cada computadora que use la misma carpeta.
 4. Para añadir archivos para otro día, crea una carpeta para ese día, nombrada de la misma manera.
 
