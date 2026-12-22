@@ -1703,7 +1703,7 @@
   "zoom-setup-meeting-intro": "Vnesi ID številko Zoom shoda tvoje občine ali prilepi povezavo do povabila.",
   "zoom-setup-meeting-open": "Odpri shod v Zoomu",
   "zoom-setup-meeting-title": "Vaš Zoom shod",
-  "zoom-setup-meeting-waiting": "Čakanje na vaš Zoom shod … Odpri ga v Zoomu, da nadaljuješ.",
+  "zoom-setup-meeting-waiting": "Čakanje na tvoj Zoom shod … Odpri ga v Zoomu, da nadaljuješ.",
   "zoom-setup-mic-done": "M³ pozna tvoj gumb za mikrofon: »{on}«, ko je mikrofon vklopljen, in »{off}«, ko je izklopljen.",
   "zoom-setup-mic-failed": "M³ ni mogel preklopiti tvojega mikrofona. Preveri, ali je shod odprt, nato poskusi znova.",
   "zoom-setup-mic-intro": "M³ se mora naučiti tudi, kaj piše na tvojem gumbu za mikrofon, da lahko ob začetku shoda v kraljestveni dvorani vklopi zvok. Po potrebi se bo povezal z računalniškim zvokom, nato enkrat preklopil tvoj mikrofon in ga vrnil v prejšnje stanje.",

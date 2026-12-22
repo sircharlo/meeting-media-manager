@@ -188,7 +188,7 @@ Ko je [**Ločeno meri čas za nasvete**](/settings-guide#timer-separate-counsel)
 
 #### Opozorilo glede dvignjene roke {#user-guide-timer-hand-alert}
 
-Gumb **Opozorilo glede dvignjene roke** v pojavnem oknu časovnika prikaže veliko roko na prikazu časovnika, da opozori predsedujočega, na primer ko nekdo v Zoomu dvigne roko. S [pomočnikom za dvignjene roke v Upravljalniku Zoom shodov](/settings-guide#zoom-meeting-manager-hand-alert) M³ to prikaže samodejno, kadar nekdo dvigne roko v Zoomu, skupaj z njegovim imenom, in ti omogoči, da ga z enim klikom povabiš, naj si vklopi mikrofon, nato pa ga z drugim klikom znova utišaš in spustiš njegovo roko.
+Gumb **Opozorilo glede dvignjene roke** v pojavnem oknu časovnika prikaže veliko roko na prikazu časovnika, da opozori predsedujočega, na primer ko nekdo v Zoomu dvigne roko. S [pomočnikom za dvignjene roke v Upravitelju Zoom shoda](/settings-guide#zoom-meeting-manager-hand-alert) M³ to prikaže samodejno, kadar nekdo dvigne roko v Zoomu, skupaj z njegovim imenom, in ti omogoči, da ga z enim klikom povabiš, naj si vklopi mikrofon, nato pa ga z drugim klikom znova utišaš in spustiš njegovo roko.
 
 #### Časovnik na tablici {#user-guide-timer-remote}
 

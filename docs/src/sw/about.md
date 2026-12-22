@@ -16,7 +16,7 @@ Programu hii ilijulikana zamani kama JWMMF (JW Meeting Media Fetcher), lakini il
 
 ## Kwa nini uchague M³? {#why-choose-m3}
 
-M³ ni chombo bora zaidi cha kusimamia media za mikutano, kikitoa uzoefu laini, wa kuaminika na wenye vipengele vingi katika mifumo mbalimbali. Imeundwa mahsusi kwa mahitaji ya mikutano ya kutaniko na hutoa kila kitu kinachohitajika kwa uonyeshaji mzuri wa media.
+M³ ni chombo bora zaidi cha kusimamia media ya mikutano, kikitoa uzoefu laini, wa kuaminika na wenye vipengele vingi katika mifumo mbalimbali. Imeundwa mahsusi kwa mahitaji ya mikutano ya kutaniko na hutoa kila kitu kinachohitajika kwa uonyeshaji mzuri wa media.
 
 ### Faida kuu {#key-benefits}
 
@@ -92,7 +92,7 @@ Kwa mikutano ya kutaniko ya **mseto** au ya **ana kwa ana**, hali jumuishwa ya u
 
 **Ndiyo!** M³ hutoa msaada pana wa lugha nyingi:
 
-Media za mikutano ya Mashahidi wa Yehova zinaweza kupakuliwa kiotomatiki katika lugha yoyote kati ya mamia ya lugha zinazopatikana kwenye tovuti rasmi ya Mashahidi wa Yehova. Orodha ya lugha zinazopatikana husasishwa mara kwa mara; unachohitaji kufanya ni kuchagua lugha unayohitaji wakati wa usanidi.
+Media ya mikutano ya Mashahidi wa Yehova inaweza kupakuliwa kiotomatiki katika lugha yoyote kati ya mamia ya lugha zinazopatikana kwenye tovuti rasmi ya Mashahidi wa Yehova. Orodha ya lugha zinazopatikana husasishwa mara kwa mara; unachohitaji kufanya ni kuchagua lugha unayohitaji wakati wa usanidi.
 
 ### Lugha za Kiolesura {#interface-languages}
 
