@@ -98,7 +98,7 @@ Les médias pour les réunions des Témoins de Jéhovah peuvent être téléchar
 
 M³ lui-même a été traduit dans de nombreuses langues par des bénévoles. Vous pouvez configurer la langue que vous souhaitez afficher dans l'interface de M³, indépendamment de la langue utilisée pour les téléchargements de médias. Cela signifie que vous pouvez utiliser M³ dans votre langue préférée tout en téléchargeant des médias dans toute autre langue prise en charge.
 
-For details about the secondary media language and subtitles, see the [FAQ](faq#language-support).
+Pour plus de détails sur la langue secondaire des médias et les sous-titres, voir la [FAQ](faq#language-support).
 
 ## Exigences système {#system-requirements}
 
