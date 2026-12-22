@@ -349,7 +349,7 @@ Ongeza media kutoka folda inayosawazishwa na programu ya uhifadhi wa wingu, kama
 
 1. **Iwashe** - Jibu “Ndiyo” mwongozo wa usanidi unapouliza kuhusu programu za uhifadhi wa wingu, au nenda kwenye **Mipangilio** > **Miunganisho** > **Folda inayoshirikiwa** na uwashe **Ongeza media kutoka folda inayoshirikiwa**
 2. **Chagua Folda** - Chagua folda ndani ya programu yako ya uhifadhi wa wingu, ikiwa bora ni mpya inayotumika kwa hili tu
-3. **Dated Folders** - M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`)
+3. **Folda za Tarehe** - M³ huunda folda ndani yake kwa kila mkutano ujao, ikipatiwa jina la tarehe ya mkutano iliyoandikwa kama mwaka-mwezi-siku, ikifuatwa na siku ya juma (kwa mfano, `2026-03-25 Jumatano`)
 4. **Ongeza Faili** - Weka picha, video, faili za sauti au orodha za kucheza za JW Library kwenye folda ya mkutano, na zitaongezwa kwenye orodha ya media ya mkutano huo kiotomatiki. Kwa siku nyingine, unda folda iliyopatiwa jina kwa njia hiyo hiyo
 5. **Folda Zilizopita** - Wiki inapomalizika, M³ hufuta folda za wiki hiyo na faili zake, kwa kila mtu anayetumia folda inayoshirikiwa. Zima **Futa folda za mikutano iliyopita** ili kuzihifadhi
 
