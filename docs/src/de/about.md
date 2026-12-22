@@ -41,7 +41,7 @@ M³ ist eine umfassende Medienverwaltungslösung, mit der Sie alle Zusammenkunft
 - **Automatische Medien-Downloads**: Lädt automatisch alle Medien für anstehende Zusammenkünfte herunter
 - **Mehrsprachenunterstützung**: Laden Sie Medien in einer von Hunderten verfügbarer Sprachen herunter
 - **Intelligentes Caching**: Intelligentes Caching-System, das Medien organisiert und aktuell hält
-- **Medienorganisation**: Organisiert Medien automatisch nach Datum und Zusammenkunftsteil
+- **Medienorganisation**: Organisiert Medien automatisch nach Datum und Zusammenkunftsabschnitt
 
 ### Medienpräsentationsfunktionen {#about-presentation-features}
 
