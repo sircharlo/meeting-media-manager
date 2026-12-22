@@ -349,7 +349,7 @@ Ajoutez des médias depuis un dossier synchronisé par une application de stocka
 
 1. **Activer la fonction** - Répondez « Oui » quand l'assistant de configuration pose la question sur les applications de stockage cloud, ou allez dans **Paramètres** > **Intégrations** > **Dossier partagé** et activez **Ajouter des médias depuis un dossier partagé**
 2. **Choisir le dossier** - Choisissez un dossier dans votre application de stockage cloud, idéalement un nouveau dossier réservé à cet usage
-3. **Dated Folders** - M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`)
+3. **Dossiers datés** - M³ y crée un dossier pour chaque réunion à venir, nommé d'après la date de la réunion écrite sous la forme année-mois-jour, suivie du jour de la semaine (par exemple, `2026-03-25 Mercredi`)
 4. **Ajouter des fichiers** - Placez des photos, des vidéos, des fichiers audio ou des listes de lecture JW Library dans le dossier d'une réunion, et ils sont ajoutés automatiquement à la liste des médias de cette réunion. Pour un autre jour, créez un dossier nommé de la même façon
 5. **Dossiers passés** - Quand une semaine est terminée, M³ supprime les dossiers de cette semaine et leurs fichiers, pour toutes les personnes qui utilisent le dossier partagé. Désactivez **Supprimer les dossiers des réunions passées** pour les conserver
 
