@@ -265,7 +265,16 @@ jobs:
     # build, made for betas and releases only, which nobody has tested on an
     # ARM computer yet: its failure mustn't hold up the release, so it's
     # reported loudly instead (last step).
-    continue-on-error: ${{ matrix.os == 'ubuntu-24.04-arm' }}
+    # GitHub's macOS job (macos-latest, betas and releases only, whose callers
+    # all run macos-fallback.yml) is best-effort too: when no runner picks it
+    # up ("The job was not acquired by Runner", 2026-12-15/16/17/22), the
+    # Groundbox fallback builds macOS instead, and the cancelled job marked
+    # the run of a complete release as failed. A failed leg still reports
+    # `failure`/`cancelled` in the jobs API, which is what the fallback and
+    # the beta's rerun read; a real macOS failure still turns the run red
+    # through the caller's release-status job. The Groundbox build itself
+    # (its own runner label) stays required.
+    continue-on-error: ${{ matrix.os == 'ubuntu-24.04-arm' || matrix.os == 'macos-latest' }}
     strategy:
       matrix:
         os: ${{ fromJSON(inputs.macos-only && format('["{0}"]', inputs.macos-runner) || (inputs.publish-release && '["ubuntu-latest", "ubuntu-24.04-arm", "macos-latest", "windows-latest"]' || '["ubuntu-latest"]')) }}

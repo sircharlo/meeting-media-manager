@@ -323,9 +323,41 @@ jobs:
           updateOnlyUnreleased: true
           token: ${{ secrets.GITHUB_TOKEN }}
 
+  # The run's own result. GitHub's macOS job is best-effort (build.yml),
+  # because the Groundbox fallback stands in when its runner fails, so this
+  # job is what turns the run red when the beta wasn't published: a real
+  # macOS failure, a failed fallback, or a required build that failed.
+  release-status:
+    name: 'Release status'
+    runs-on: ubuntu-latest
+    needs: [draft-release, macos-fallback, publish-release]
+    if: ${{ always() && needs.draft-release.result == 'success' }}
+    steps:
+      - name: Check that the beta was published
+        shell: bash
+        env:
+          MACOS_READY: ${{ needs.macos-fallback.outputs.ready }}
+          PUBLISH_RESULT: ${{ needs.publish-release.result }}
+          USED_FALLBACK: ${{ needs.macos-fallback.outputs.used_fallback }}
+        run: |
+          if [ "$PUBLISH_RESULT" = "success" ]; then
+            if [ "$USED_FALLBACK" = "true" ]; then
+              echo "Published, with macOS built by the Groundbox fallback."
+            else
+              echo "Published."
+            fi
+            exit 0
+          fi
+          echo "::error::The beta wasn't published (publish job: ${PUBLISH_RESULT:-missing}; macOS ready: ${MACOS_READY:-missing}). See the build and macOS fallback jobs."
+          exit 1
+
   cleanup:
     runs-on: ubuntu-latest
     needs: [publish-release]
+    # Explicit: a cancelled GitHub macOS job (when the Groundbox fallback
+    # built macOS) made the implicit success() false here, so a published
+    # beta skipped its cleanup.
+    if: ${{ always() && needs.publish-release.result == 'success' }}
     permissions:
       contents: write
     steps:
