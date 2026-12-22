@@ -349,7 +349,7 @@ Fügen Sie Medien aus einem Ordner hinzu, der von einer Cloud-Speicher-App wie D
 
 1. **Einschalten** - Antworten Sie mit "Ja", wenn der Einrichtungsassistent nach Cloud-Speicher-Apps fragt, oder gehen Sie zu **Einstellungen** > **Integrationen** > **Geteilter Ordner** und aktivieren Sie **Medien aus einem geteilten Ordner hinzufügen**
 2. **Ordner auswählen** - Wählen Sie einen Ordner in Ihrer Cloud-Speicher-App aus, idealerweise einen neuen, der nur dafür verwendet wird
-3. **Datierte Ordner** - M³ legt darin für jede anstehende Zusammenkunft einen Ordner an, der nach ihrem Datum im Format Jahr-Monat-Tag benannt ist (zum Beispiel `2026-03-25`)
+3. **Dated Folders** - M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`)
 4. **Dateien hinzufügen** - Legen Sie Fotos, Videos, Audiodateien oder JW Library-Wiedergabelisten in den Ordner einer Zusammenkunft, und sie werden automatisch zur Medienliste dieser Zusammenkunft hinzugefügt. Erstellen Sie für einen anderen Tag einen Ordner, der auf dieselbe Weise benannt ist
 5. **Vergangene Ordner** - Nach Ablauf einer Woche löscht M³ die Ordner dieser Woche samt ihren Dateien, und zwar für alle, die den geteilten Ordner verwenden. Deaktivieren Sie **Ordner von vergangenen Zusammenkünften löschen**, um sie zu behalten
 
@@ -445,7 +445,7 @@ Konfigurieren Sie benutzerdefinierte Tastenkürzel für einen effizienten Betrie
 
 - Medienspracheinstellung prüfen
 - Sicherstellen, dass die Sprache auf JW.org verfügbar ist
-- Try a secondary media language
+- Sekundäre Mediensprache ausprobieren
 - Oberflächenspracheinstellung prüfen
 
 #### Einstellungs-PIN vergessen {#user-guide-forgotten-settings-pin}
