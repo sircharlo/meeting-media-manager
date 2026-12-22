@@ -349,7 +349,7 @@ Adicione multimédia a partir de uma pasta mantida sincronizada por uma aplicaç
 
 1. **Ativar a Funcionalidade** - Responda "Sim" quando o assistente de configuração perguntar sobre aplicações de armazenamento na nuvem, ou aceda a **Definições** > **Integrações** > **Pasta partilhada** e ative **Adicionar multimédia de uma pasta partilhada**
 2. **Escolher a Pasta** - Escolha uma pasta dentro da sua aplicação de armazenamento na nuvem, de preferência uma pasta nova, usada só para isto
-3. **Pastas com Data** - O M³ cria dentro dela uma pasta para cada reunião futura, com a data da reunião como nome, no formato ano-mês-dia (por exemplo, `2026-03-25`)
+3. **Dated Folders** - M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`)
 4. **Adicionar Ficheiros** - Coloque fotografias, vídeos, ficheiros de áudio ou listas de reprodução da JW Library na pasta de uma reunião e estes são adicionados automaticamente à lista de multimédia dessa reunião. Para outro dia, crie uma pasta com o nome no mesmo formato
 5. **Pastas Antigas** - Quando uma semana termina, o M³ apaga as pastas dessa semana e os respetivos ficheiros, para todos os que usam a pasta partilhada. Desative **Eliminar as pastas de reuniões passadas** para as manter
 
@@ -445,7 +445,7 @@ Configure atalhos de teclado personalizados para trabalhar de forma mais eficien
 
 - Verifique a definição da língua da multimédia
 - Certifique-se de que a língua está disponível no JW.org
-- Try a secondary media language
+- Experimente uma língua secundária da multimédia
 - Verifique a definição da língua da interface
 
 #### Esqueceu-se do PIN das Definições {#user-guide-forgotten-settings-pin}

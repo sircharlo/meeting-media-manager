@@ -68,7 +68,7 @@ Te i’oa o tō ’oe ’amuira’a. E fa’a’ohipahia teie nō te fa’anahor
 
 **Fa’anahora’a tumu**: ’Aita e mea (e tano ’ia fa’ata’ahia i te taime o te fa’anahora’a)
 
-### Media Language {#meeting-language}
+### Reo o te media {#meeting-language}
 
 <!-- **Setting**: `lang` -->
 
@@ -78,7 +78,7 @@ Te reo tumu nō te tairi-mana’o-ra’a i te mau rorouira. E tano teie ia tu’
 
 **Fa’anahora’a tumu**: Reo Peretānia (E)
 
-### Secondary Media Language {#fallback-language}
+### Reo tauturu o te media {#fallback-language}
 
 <!-- **Setting**: `langFallback` -->
 
@@ -92,13 +92,13 @@ Hō’ē reo piti nō te fa’a’ohipa i te taime ’aita te rorouira i te reo 
 
 <!-- **Setting**: `langVariant` -->
 
-Some videos are also available in a regional variant of the media language, such as Canadian French for French. This setting chooses that variant, and only shows when the media language has one.
+E vai ato’a te tahi mau video i roto i te hō’ē variant o te reo o te media, mai te Farāni Kanata no te Farāni. E mā’iti teie fa’anahora’a i taua variant ra, ’e e fa’a’ite noa te reira mai te mea ē e vai te hō’ē variant o te reo o te media.
 
 Mai te mea ē e vai te hō’ē video i roto i te variant, e fa’a’ohipa M³ i taua version ra mai te mea ē ho’i te roa o te reira: e ho’i te video, ma tōna iho soundtrack. Mai te mea ē ’ere i te ho’i te roa o te piti, e tahito a’e paha, ’aore rā e ’āpī a’e i te video te version o te variant, nō reira e fa’a’ohipa noa M³ i te version e fa’a’ohipahia ma’a ’e e fa’a’ite i te video i roto i te tāpura media ma te hō’ē pati’a ’ānani. ’A pati i te reira nō te fa’aāite i te piti version pīha’i, ma te mau hōho’a no te piti i te ho’ē taime, ’e ’a mā’iti i te mea e fa’a’ohipahia. E ha’amana’o M³ i taua mā’itira’a ra no te video.
 
-When the local version is the same film (or chosen by hand), M³ looks for it first, then the media language, then the secondary media language. Otherwise, M³ looks in the media language first, then the variant, then the secondary media language.
+Mai te mea ē ho’i te video o te version i tō ’oe region (’aore rā ua mā’itihia ma te rima), e imi mua M³ i te reira, i muri iho i te reo o te media, i muri iho i te reo tauturu o te media. Mai te mea ē ’ere, e imi mua M³ i roto i te reo o te media, i muri iho i roto i te variant, i muri iho i te reo tauturu o te media.
 
-**Options**: Automatic, one of the media language's variants, or None. E mā’iti te ’A’ano noa i te variant o te region o te roro uira, ’ia au i te vāhi hora ’e i te mau fa’anahora’a o te region. ’Aita te vāhi o te roro uira e imihia, e ’aita ato’a e vaiihohia i te tahi vāhi.
+**Mau mā’itira’a**: ’A’ano noa, te hō’ē o te mau variant o te reo o te media, ’aore rā ’Aita e mea. E mā’iti te ’A’ano noa i te variant o te region o te roro uira, ’ia au i te vāhi hora ’e i te mau fa’anahora’a o te region. ’Aita te vāhi o te roro uira e imihia, e ’aita ato’a e vaiihohia i te tahi vāhi.
 
 **Fa’anahora’a tumu**: ’A’ano noa no te mau tōfati ’āpī, ’Aita no te mau tōfati i fa’atupu ’a fa’ata’ahia ai teie fa’anahora’a
 
@@ -452,7 +452,7 @@ Tei roto teie mau fa’anahora’a i te tuha’a **Te mau tū’atira’a fa’a
 
 E nehenehe tā M³ e ’āmui i te media i tā ’oe mau putuputura’a mai roto mai i te hō’ē fā’ari parau e tū’ati-noa-hia e te hō’ē porotarama vaira’a nā ni’a i te itenati, mai ia Dropbox, OneDrive, iCloud Drive ’aore rā Google Drive. E mea faufa’a teie ’ia fa’aineine te tahi atu mau ta’ata i te media nō tō rātou mau tuha’a ’e ’ia ’ōpere mai rātou i te reira ia ’oe, ’aore rā ’ia fa’a’ohipahia M³ i ni’a hau atu i te hō’ē roro uira. E ha’a ato’a te hō’ē fā’ari parau i ni’a i teie roro uira ’aore rā i ni’a i tō ’oe reni itenati.
 
-E hāmani M³ i roto i te pu'e 'ite tufahia i te hō’ē fā’ari parau nō te putuputura’a tā’itahi e tae mai, ma te i’oa o te mahana o te putuputura’a i pāpa’ihia mai teie te huru: matahiti-’āva’e-mahana (ei hi’ora’a, `2026-03-25`). ’A tu’u i te mau hōho’a, te mau video, te mau dosie reo ’aore rā te mau tāpura ha’uti JW Library i roto i te fā’ari parau o te hō’ē putuputura’a, ’e e ’āmui otometihia te reira i roto i te tāpura media o taua putuputura’a ra. Nō te ’āmui i te mau dosie nō te tahi atu mahana, ’a hāmani i te hō’ē fā’ari parau nō te reira, ma te i’oa i pāpa’ihia mai te reira ato’a te huru. E vaiihohia te mau mea ’ē atu i roto i te pu'e 'ite tufahia.
+M³ creates a folder inside the shared folder for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`). ’A tu’u i te mau hōho’a, te mau video, te mau dosie reo ’aore rā te mau tāpura ha’uti JW Library i roto i te fā’ari parau o te hō’ē putuputura’a, ’e e ’āmui otometihia te reira i roto i te tāpura media o taua putuputura’a ra. Nō te ’āmui i te mau dosie nō te tahi atu mahana, ’a hāmani i te hō’ē fā’ari parau nō te reira, ma te i’oa i pāpa’ihia mai te reira ato’a te huru. E vaiihohia te mau mea ’ē atu i roto i te pu'e 'ite tufahia.
 
 :::tip A’o
 

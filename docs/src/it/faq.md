@@ -35,7 +35,7 @@ M³ supporta Windows, macOS e Linux:
 - **Media**: scarica i media in una qualsiasi delle centinaia di lingue disponibili sul sito ufficiale dei Testimoni di Geova
 - **Interfaccia dell'app**: usa l'interfaccia di M³ in molte lingue diverse
 - **Impostazioni indipendenti**: puoi usare l'interfaccia in una lingua mentre scarichi i media in un'altra
-- **Secondary media language**: Choose a language to use when media isn't available in the media language
+- **Lingua media secondaria**: scegli una lingua da usare quando i media non sono disponibili nella lingua dei media
 - **Supporto per i sottotitoli**: scarica e mostra i sottotitoli in varie lingue
 
 ## Installazione e configurazione {#installation-setup}
@@ -183,7 +183,7 @@ M³ non include un registratore integrato, ma può aiutare a controllare la regi
 Se conservi i file per le adunanze in un'app di archiviazione cloud come Dropbox, OneDrive, iCloud Drive o Google Drive, M³ può aggiungerli automaticamente all'adunanza giusta:
 
 1. Scegli una cartella nella tua app di archiviazione cloud, nella configurazione guidata oppure in **Impostazioni** > **Integrazioni** > **Cartella condivisa**. È preferibile una nuova cartella usata solo per questo scopo.
-2. M³ crea al suo interno una cartella per ogni adunanza in programma, con il nome della data dell'adunanza scritta come anno-mese-giorno (ad esempio, `2026-03-25`).
+2. M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`).
 3. Inserisci foto, video, file audio o playlist di JW Library nella cartella di un'adunanza ogni volta che serve. Vengono aggiunti all'elenco dei media di quell'adunanza, su ogni computer che usa la stessa cartella.
 4. Per aggiungere file per un altro giorno, crea una cartella anche per quel giorno, con un nome nello stesso formato.
 
@@ -262,7 +262,7 @@ Verifica queste impostazioni della lingua:
 1. **Lingua dell'interfaccia**: controlla l'impostazione della lingua di visualizzazione
 2. **Lingua dei media**: verifica la lingua di download dei media
 3. **Disponibilità della lingua**: assicurati che la lingua dei media sia disponibile sul sito ufficiale dei Testimoni di Geova
-4. **Secondary Media Language**: Try setting a secondary media language
+4. **Lingua media secondaria**: prova a impostare una lingua media secondaria
 
 ### :wrench: M³ non si apre dopo un aggiornamento. Cosa dovrei fare? {#faq-update-interrupted}
 

@@ -349,7 +349,7 @@ Adicione mídia de uma pasta sincronizada por um aplicativo de armazenamento em 
 
 1. **Ative o recurso** - Responda "Sim" quando o assistente de configuração inicial perguntar sobre aplicativos de armazenamento em nuvem, ou vá em **Configurações** > **Integrações** > **Pasta compartilhada** e ative **Adicionar mídia de uma pasta compartilhada**
 2. **Escolha a pasta** - Selecione uma pasta dentro do aplicativo de armazenamento em nuvem, de preferência uma nova, usada só para isso
-3. **Pastas com data** - O M³ cria dentro dela uma pasta para cada reunião futura, com a data da reunião no formato ano-mês-dia (por exemplo, `2026-03-25`)
+3. **Dated Folders** - M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`)
 4. **Adicione arquivos** - Coloque fotos, vídeos, arquivos de áudio ou listas de reprodução do JW Library na pasta de uma reunião, e eles serão adicionados automaticamente à lista de mídias dessa reunião. Para outro dia, crie uma pasta com o nome no mesmo formato
 5. **Pastas antigas** - Quando uma semana termina, o M³ exclui as pastas dessa semana e os arquivos dentro delas, para todos que usam a pasta compartilhada. Desative **Excluir pastas de reuniões passadas** para mantê-las
 
@@ -445,7 +445,7 @@ Configure atalhos de teclado personalizados para trabalhar com mais eficiência:
 
 - Verifique a configuração do idioma da mídia
 - Verifique se o idioma está disponível no JW.org
-- Try a secondary media language
+- Tente um idioma secundário de mídia
 - Verifique a configuração do idioma da interface
 
 #### PIN das configurações esquecido {#user-guide-forgotten-settings-pin}

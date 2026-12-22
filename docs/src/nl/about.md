@@ -98,7 +98,7 @@ Media voor vergaderingen van Jehovah’s Getuigen kan automatisch worden gedownl
 
 M³ zelf is door vrijwilligers in veel talen vertaald. Je kunt de taal instellen die je wilt weergeven in de interface van M³, onafhankelijk van de taal die wordt gebruikt voor het downloaden van media. Dit betekent dat je M³ in je voorkeurstaal kunt gebruiken terwijl je media downloadt in elke andere ondersteunde taal.
 
-For details about the secondary media language and subtitles, see the [FAQ](faq#language-support).
+Voor informatie over de tweede mediataal en ondertiteling, zie de [Veelgestelde vragen (FAQ)](faq#language-support).
 
 ## Systeemvereisten {#system-requirements}
 

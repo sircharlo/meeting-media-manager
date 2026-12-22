@@ -98,7 +98,7 @@ Multimedijska vsebino za shode Jehovovih prič se lahko samodejno prenese v kate
 
 Aplikacijo M³ so v številne jezike prevedli prostovoljci. Jezik vmesnika lahko nastaviš po svojih željah neodvisno od jezika, v katerem se prenese multimedijska vsebina. To pomeni, da lahko uporabljaš M³ v svojem priljubljenem jeziku, medtem ko preneseš vsebino v katerem koli drugem podprtem jeziku.
 
-For details about the secondary media language and subtitles, see the [FAQ](faq#language-support).
+Podrobnosti o sekundarnem jeziku multimedijske vsebine in podnapisih najdeš med [Pogostimi vprašanji](faq#language-support).
 
 ## Sistemske zahteve {#system-requirements}
 

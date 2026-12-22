@@ -35,7 +35,7 @@ Az M³ támogatja a Windows, macOS és Linux operációs rendszereket:
 - **Média**: Médiaanyagok letöltése a Jehova Tanúi hivatalos honlapján elérhető több száz nyelv bármelyikén
 - **Alkalmazásfelület**: Használja az M³ felületét számos különböző nyelven
 - **Független beállítások**: A felületet használhatja egy nyelven, miközben a médiát egy másik nyelven tölti le
-- **Secondary media language**: Choose a language to use when media isn't available in the media language
+- **Média másodlagos nyelve**: Válasszon nyelvet arra az esetre, ha a média nem érhető el a média nyelvén
 - **Feliratok támogatása**: Feliratok letöltése és megjelenítése különböző nyelveken
 
 ## Telepítés és beállítás {#installation-setup}
@@ -183,7 +183,7 @@ Az M³ nem rendelkezik beépített felvevővel, de kétféle módon tudja segít
 Ha az összejövetelekhez szükséges fájlokat egy felhőalapú tárhelyalkalmazásban, például a Dropboxban, a OneDrive-ban, az iCloud Drive-ban vagy a Google Drive-ban tárolja, az M³ automatikusan hozzáadhatja őket a megfelelő összejövetelhez:
 
 1. Válasszon egy mappát a felhőalapú tárhelyalkalmazásban, a beállítási varázslóban vagy a **Beállítások** > **Integrációk** > **Megosztott mappa** menüpontban. A legjobb egy új mappa, amelyet csak erre használ.
-2. Az M³ ebben minden közelgő összejövetelhez létrehoz egy mappát, amelynek neve az összejövetel dátuma év-hónap-nap formában (például `2026-03-25`).
+2. M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`).
 3. Bármikor, amikor szükséges, tegyen fényképeket, videókat, hangfájlokat vagy JW Library-lejátszási listákat egy összejövetel mappájába. Ezek bekerülnek az adott összejövetel médialistájába minden olyan számítógépen, amely ugyanazt a mappát használja.
 4. Ha egy másik napra szeretne fájlokat hozzáadni, hozzon létre neki egy ugyanígy elnevezett mappát.
 
@@ -262,7 +262,7 @@ Ellenőrizze a következő nyelvi beállításokat:
 1. **Felület nyelve**: Ellenőrizze a megjelenítési nyelv beállításait
 2. **Média nyelve**: Ellenőrizze a média letöltésének nyelvét
 3. **Nyelvi elérhetőség**: Győződjön meg arról, hogy a média nyelve elérhető Jehova Tanúi hivatalos honlapján
-4. **Secondary Media Language**: Try setting a secondary media language
+4. **Média másodlagos nyelve**: Próbálja meg beállítani a média másodlagos nyelvét
 
 ### :wrench: Az M³ egy frissítés után nem nyílik meg. Mit kell tennem? {#faq-update-interrupted}
 

@@ -68,7 +68,7 @@ Ti nagan ti kongregasionmo. Maus-usar daytoy para iti panangurnos ken panangipak
 
 **Default**: Blanko (masapul a maikabil bayat ti setup)
 
-### Media Language {#meeting-language}
+### Lengguahe ti Media {#meeting-language}
 
 <!-- **Setting**: `lang` -->
 
@@ -78,7 +78,7 @@ Ti kangrunaan a lengguahe para iti panangi-download iti media. Rumbeng a daytoy 
 
 **Default**: Ingles (E)
 
-### Secondary Media Language {#fallback-language}
+### Maikadua a Lengguahe ti Media {#fallback-language}
 
 <!-- **Setting**: `langFallback` -->
 
@@ -92,13 +92,13 @@ Maikadua a lengguahe a mausar no awan ti media iti kangrunaan a lengguahe.
 
 <!-- **Setting**: `langVariant` -->
 
-Some videos are also available in a regional variant of the media language, such as Canadian French for French. This setting chooses that variant, and only shows when the media language has one.
+Adda met dagiti video a magun-od iti rehional a variant ti lengguahe ti media, kas iti Canadian French para iti Pranses. Pilien daytoy a setting dayta a variant, ket agparang laeng dayta no adda variant ti lengguahe ti media.
 
 No adda video a magun-od iti variant, us-usaren ti M³ dayta a bersion no agpada ti kabayagna iti kadawyan: isu met laeng a film, nga addaan iti bukodna a soundtrack. No saan nga agpada ti kabayag dagiti dua, mabalin nga daan wenno baro a bersion ti video ti bersion ti variant, isu a taginayonen ti M³ ti kadawyan ken markaanna ti video iti listaan ti media iti orange a button. I-click dayta tapno agabay a maiyasping dagiti dua a bersion, nga addaan kadagiti ladawan manipud iti dua iti agpada a momento, ken pilien ti usaren. Malagip ti M³ dayta a pili para iti video.
 
-When the local version is the same film (or chosen by hand), M³ looks for it first, then the media language, then the secondary media language. Otherwise, M³ looks in the media language first, then the variant, then the secondary media language.
+No isu met laeng a film ti lokal a bersion (wenno napili a manual), sukimaten ti M³ dayta a damo, sa ti lengguahe ti media, sa ti maikadua a lengguahe ti media. No saan, sukimaten ti M³ iti lengguahe ti media a damo, sa ti variant, sa ti maikadua a lengguahe ti media.
 
-**Options**: Automatic, one of the media language's variants, or None. Pilien ti Automatiko ti variant ti rehion ti kompiuter, babaen ti time zone ken regional settings-na. Saan a sukimaten wenno ipatulod iti uray sadino ti lokasion ti kompiuter.
+**Dagiti opsion**: Automatiko, maysa kadagiti variant ti lengguahe ti media, wenno Awan. Pilien ti Automatiko ti variant ti rehion ti kompiuter, babaen ti time zone ken regional settings-na. Saan a sukimaten wenno ipatulod iti uray sadino ti lokasion ti kompiuter.
 
 **Default**: Automatiko para kadagiti baro a profile, Awan para kadagiti profile a naaramid sakbay nga adda daytoy a setting
 
@@ -452,7 +452,7 @@ Adda dagitoy a setting iti kategoria a **Dagiti Integration**.
 
 Makainayon ti M³ iti media kadagiti gimongmo manipud iti folder a pagtalinaeden a naka-sync ti maysa nga app ti cloud storage, kas iti Dropbox, OneDrive, iCloud Drive wenno Google Drive. Makatulong daytoy no dagiti dadduma ti mangisagana iti media para kadagiti pasetda sada i-share kenka, wenno no maus-usar ti M³ iti nasurok a maysa a kompiuter. Mabalin met ti folder iti daytoy a kompiuter wenno iti network-mo.
 
-Agaramid ti M³ iti folder iti uneg ti nai-share a folder para iti tunggal sumaruno a gimong, a ti naganna ket ti petsa ti gimong a naisurat kas tawen-bulan-aldaw (kas pagarigan, `2026-03-25`). Ikabil dagiti ladawan, video, audio file wenno playlist ti JW Library iti folder ti maysa a gimong, ket automatiko a mainayon dagitoy iti listaan ti media dayta a gimong. Tapno agnayon iti file para iti sabali nga aldaw, agaramidka iti folder para iti dayta, a nanaganan iti isu met laeng a wagas. Baybay-an ti M³ ti aniaman a sabali nga adda iti nai-share a folder.
+M³ creates a folder inside the shared folder for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`). Ikabil dagiti ladawan, video, audio file wenno playlist ti JW Library iti folder ti maysa a gimong, ket automatiko a mainayon dagitoy iti listaan ti media dayta a gimong. Tapno agnayon iti file para iti sabali nga aldaw, agaramidka iti folder para iti dayta, a nanaganan iti isu met laeng a wagas. Baybay-an ti M³ ti aniaman a sabali nga adda iti nai-share a folder.
 
 :::tip Singasing
 

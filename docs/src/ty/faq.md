@@ -35,7 +35,7 @@ Te tauturu nei M³ i te Windows, macOS, e te Linux:
 - **Te mau ha’apararura’a**: E tātari i te mau ha’apararura’a nā roto i te hō’ē o te mau rau hānere reo e vai nei i ni’a i te tahua natirara mana a te Ite nō Iehova
 - **Huru fā’ari’ira’a o te fa’anahora’a**: E fa’a’ohipa i te huru fā’ari’ira’a o M³ nā roto i te mau reo ta’a ’ē e rave rahi
 - **Mau fa’anahora’a ta’a ’ē**: E nehenehe tā ’oe e fa’a’ohipa i te huru fā’ari’ira’a nā roto i te hō’ē reo, ’a tātari ai i te mau ha’apararura’a nā roto i te tahi atu reo ta’a ’ē
-- **Secondary media language**: Choose a language to use when media isn't available in the media language
+- **Reo tauturu o te media**: E mā’iti i te hō’ē reo nō te fa’a’ohipa ’ia ’ore te media e vai nā roto i te reo o te media
 - **Tauturu nō te mau pāpa’ira’a i raro**: E tātari e e fa’a’ite i te mau pāpa’ira’a i raro nā roto i te mau reo ta’a ’ē e rave rahi
 
 ## Te fa’atā’atira’a e te fa’anaho ra’a {#installation-setup}
@@ -183,7 +183,7 @@ Aita te M³ e fa’a’ohipa ra i te ho’ē matini haruharu-reo o roto, tera r�
 Mai te peu e vaiiho ’oe i te mau dosie nō te mau putuputura’a i roto i te hō’ē porotarama vaira’a nā ni’a i te itenati mai ia Dropbox, OneDrive, iCloud Drive ’aore rā Google Drive, e nehenehe tā M³ e ’āmui otometi i te reira i te putuputura’a tano:
 
 1. ’A mā’iti i te hō’ē fā’ari parau i roto i tā ’oe porotarama vaira’a, i roto i te tauturu fa’aineinera’a ’aore rā i roto i **Te mau fa’anahora’a** > **Te mau tū’atira’a fa’anahora’a** > **Pu'e 'ite tufahia**. E mea maita’i a’e te hō’ē fā’ari parau ’āpī nō teie ana’e ohipa.
-2. E hāmani M³ i roto i te reira i te hō’ē fā’ari parau nō te putuputura’a tā’itahi e tae mai, ma te i’oa o te mahana o te putuputura’a i pāpa’ihia mai teie te huru: matahiti-’āva’e-mahana (ei hi’ora’a, `2026-03-25`).
+2. M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`).
 3. ’A tu’u i te mau hōho’a, te mau video, te mau dosie reo ’aore rā te mau tāpura ha’uti JW Library i roto i te fā’ari parau o te hō’ē putuputura’a i te mau taime ato’a e tītauhia ai. E ’āmuihia te reira i roto i te tāpura media o taua putuputura’a ra, i ni’a i te mau roro uira ato’a e fa’a’ohipa ra i taua fā’ari parau ra.
 4. Nō te ’āmui i te mau dosie nō te tahi atu mahana, ’a hāmani i te hō’ē fā’ari parau nō te reira, ma te i’oa i pāpa’ihia mai te reira ato’a te huru.
 
@@ -262,7 +262,7 @@ E ha’uti M³ i te media ma te reo i ni’a i tō ’oe roro uira, terā rā, �
 1. **Reo o te Ha’ahua mātāmua**: ’A hi’opo’a i te fa’anahora’a o tō ’outou reo fa’a’itera’a
 2. **Reo o te Pāpāho**: ’A hi’opo’a i te reo nō tā ’outou tōtōra’a pāpāho
 3. **Te vai-roa-ra’a o te Reo**: ’A ha’apāpū ē tē vai ra te reo o te pāpāho i ni’a i te tahua natirara mana a te Ite o Iehova
-4. **Secondary Media Language**: Try setting a secondary media language
+4. **Reo tauturu o te media**: ’A tāmata i te mā’iti i te hō’ē reo tauturu o te media
 
 ### :wrench: ’Aita M³ e matara nei i muri a’e i te hō’ē fa’ahoura’a. E aha te mea tā’u e rave? {#faq-update-interrupted}
 

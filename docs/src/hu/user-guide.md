@@ -349,7 +349,7 @@ Adjon hozzá médiát egy olyan mappából, amelyet egy felhőtárhely-alkalmaz�
 
 1. **Bekapcsolás** - Válaszoljon „Igen”-nel, amikor a beállítási varázsló a felhőtárhely-alkalmazásokról kérdez, vagy lépjen a **Beállítások** > **Integrációk** > **Megosztott mappa** menüpontra, és kapcsolja be a **Média hozzáadása megosztott mappából** beállítást
 2. **A mappa kiválasztása** - Válasszon egy mappát a felhőtárhely-alkalmazásában, lehetőleg egy új mappát, amelyet csak erre használ
-3. **Dátummal ellátott mappák** - Az M³ minden közelgő összejövetelhez létrehoz benne egy mappát, amelynek neve az összejövetel dátuma év-hónap-nap formában (például `2026-03-25`)
+3. **Dated Folders** - M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`)
 4. **Fájlok hozzáadása** - Tegyen fényképeket, videókat, hangfájlokat vagy JW Library lejátszási listákat egy összejövetel mappájába, és ezek automatikusan bekerülnek az adott összejövetel médialistájába. Másik naphoz hozzon létre egy ugyanígy elnevezett mappát
 5. **Korábbi mappák** - Ha egy hét véget ért, az M³ törli az adott hét mappáit és a bennük lévő fájlokat mindenki számára, aki a megosztott mappát használja. Ha meg szeretné tartani őket, kapcsolja ki a **Korábbi összejövetelek mappáinak törlése** beállítást
 
@@ -445,7 +445,7 @@ Konfiguráljon egyéni billentyűparancsokat a hatékony működés érdekében:
 
 - Ellenőrizze a média nyelvének beállítását
 - Győződjön meg arról, hogy a nyelv elérhető a JW.org oldalon
-- Try a secondary media language
+- Próbálja ki a média másodlagos nyelvét
 - Ellenőrizze a kezelőfelület nyelvi beállítását
 
 #### Elfelejtett beállítási PIN-kód {#user-guide-forgotten-settings-pin}

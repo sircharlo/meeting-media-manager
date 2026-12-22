@@ -35,7 +35,7 @@ M³ es compatible con Windows, macOS y Linux:
 - **Archivos multimedia**: Descarga archivos multimedia en cualquiera de los cientos de idiomas disponibles en el sitio web oficial de los testigos de Jehová
 - **Interfaz de la aplicación**: Usa la interfaz de M³ en muchos idiomas diferentes
 - **Configuración independiente**: Puedes usar la interfaz en un idioma y descargar archivos multimedia en otro
-- **Secondary media language**: Choose a language to use when media isn't available in the media language
+- **Idioma secundario de los archivos multimedia**: Elige un idioma para usar cuando los archivos multimedia no estén disponibles en el idioma de los archivos multimedia
 - **Compatibilidad con subtítulos**: Descarga y muestra subtítulos en varios idiomas
 
 ## Instalación y configuración {#installation-setup}
@@ -183,7 +183,7 @@ M³ no incluye un grabador integrado, pero puede ayudar a controlar la grabació
 Si guardas archivos para las reuniones en una aplicación de almacenamiento en la nube como Dropbox, OneDrive, iCloud Drive o Google Drive, M³ puede añadirlos a la reunión correspondiente automáticamente:
 
 1. Elige una carpeta en tu aplicación de almacenamiento en la nube, en el asistente de configuración o en **Configuración** > **Integraciones** > **Carpeta compartida**. Lo mejor es usar una carpeta nueva dedicada solo a esto.
-2. M³ crea una carpeta dentro para cada próxima reunión, nombrada con la fecha de la reunión escrita como año-mes-día (por ejemplo, `2026-03-25`).
+2. M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`).
 3. Pon fotos, videos, archivos de audio o listas de reproducción de JW Library en la carpeta de una reunión cada vez que lo necesites. Se añadirán a la lista de multimedia de esa reunión, en cada computadora que use la misma carpeta.
 4. Para añadir archivos para otro día, crea una carpeta para ese día, nombrada de la misma manera.
 
@@ -262,7 +262,7 @@ Comprueba estas opciones de idioma:
 1. **Idioma de la interfaz**: Revisa la configuración del idioma de la interfaz
 2. **Idioma de los archivos multimedia**: Comprueba el idioma de descarga de los archivos multimedia
 3. **Disponibilidad del idioma**: Asegúrate de que el idioma de los archivos multimedia esté disponible en el sitio web oficial de los testigos de Jehová
-4. **Secondary Media Language**: Try setting a secondary media language
+4. **Idioma secundario de los archivos multimedia**: Prueba a configurar un idioma secundario de los archivos multimedia
 
 ### :wrench: M³ no se abre después de una actualización. ¿Qué debería hacer? {#faq-update-interrupted}
 

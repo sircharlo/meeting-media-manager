@@ -68,7 +68,7 @@ Koguduse nimi. Seda kasutatakse organiseerimiseks ja kuvamiseks.
 
 **Vaikimisi**: tühi (tuleb määrata seadistamise ajal)
 
-### Media Language {#meeting-language}
+### Meedia keel {#meeting-language}
 
 <!-- **Setting**: `lang` -->
 
@@ -78,7 +78,7 @@ Meediafailide allalaadimise peamine keel. See peaks vastama koguduse koosolekute
 
 **Vaikimisi**: inglise keel (Eng)
 
-### Secondary Media Language {#fallback-language}
+### Teisene meedia keel {#fallback-language}
 
 <!-- **Setting**: `langFallback` -->
 
@@ -92,13 +92,13 @@ Teine keel, mida kasutatakse, kui meedia ei ole kättesaadav esimeses keeles.
 
 <!-- **Setting**: `langVariant` -->
 
-Some videos are also available in a regional variant of the media language, such as Canadian French for French. This setting chooses that variant, and only shows when the media language has one.
+Mõned videod on saadaval ka meedia keele piirkondlikus variandis, näiteks Kanada prantsuse keeles prantsuse keele jaoks. See seade valib selle variandi ja kuvatakse ainult siis, kui meedia keelel on variant olemas.
 
 Kui video on variandis saadaval, kasutab M³ seda versiooni, kui see on tavalisest versioonist sama pikk: siis on see sama film, oma heliribaga. Kui need kaks pole sama pikad, võib variandi versioon olla video vanem või uuem väljaanne, seega jätab M³ tavalise versiooni alles ja märgib video meedialoendis oranži nupuga. Klõpsa sellel, et võrrelda mõlemat versiooni kõrvuti, mõlemast samadel hetkedel võetud piltidega, ja valida, millist kasutada. M³ jätab selle valiku selle video jaoks meelde.
 
-When the local version is the same film (or chosen by hand), M³ looks for it first, then the media language, then the secondary media language. Otherwise, M³ looks in the media language first, then the variant, then the secondary media language.
+Kui kohalik versioon on sama film (või valitud käsitsi), otsib M³ esmalt seda, seejärel meedia keelt ja seejärel teisest meedia keelt. Vastasel juhul otsib M³ esmalt meedia keelest, seejärel variandist ja seejärel teisesest meedia keelest.
 
-**Options**: Automatic, one of the media language's variants, or None. Automaatne valib arvuti piirkonna variandi selle ajavööndi ja piirkondlike seadete järgi. Arvuti asukohta ei otsita ega saadeta kuhugi.
+**Valikud**: Automaatne, üks meedia keele variantidest või Mitte ükski. Automaatne valib arvuti piirkonna variandi selle ajavööndi ja piirkondlike seadete järgi. Arvuti asukohta ei otsita ega saadeta kuhugi.
 
 **Vaikimisi**: uutes profiilides automaatne, enne selle seade olemasolu loodud profiilides mitte ükski
 
@@ -452,7 +452,7 @@ Need seaded on kategoorias **Koostöö**.
 
 M³ saab lisada sinu koosolekutele meediat kaustast, mida hoiab sünkroonis pilvesalvestusrakendus, näiteks Dropbox, OneDrive, iCloud Drive või Google Drive. See on kasulik, kui teised valmistavad oma osade jaoks meediat ette ja jagavad seda sinuga või kui M³ on kasutusel rohkem kui ühes arvutis. Sobib ka kaust selles arvutis või sinu võrgus.
 
-M³ loob jagatud kausta sisse iga eesseisva koosoleku jaoks kausta, mille nimi on koosoleku kuupäev kujul aasta-kuu-päev (näiteks `2026-03-25`). Pane fotod, videod, helifailid või JW Library esitusloendid koosoleku kausta ja need lisatakse automaatselt selle koosoleku meedialoendisse. Mõne muu päeva jaoks failide lisamiseks loo selle jaoks samamoodi nimetatud kaust. Kõike muud jagatud kaustas eiratakse.
+M³ creates a folder inside the shared folder for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`). Pane fotod, videod, helifailid või JW Library esitusloendid koosoleku kausta ja need lisatakse automaatselt selle koosoleku meedialoendisse. Mõne muu päeva jaoks failide lisamiseks loo selle jaoks samamoodi nimetatud kaust. Kõike muud jagatud kaustas eiratakse.
 
 :::tip Nõuanne
 

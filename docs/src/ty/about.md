@@ -98,7 +98,7 @@ E nehenehe e tātari i’oa-noa i te mau media nō te mau putuputura’a a te ma
 
 ​Ua huri-fa’ahou-hia te M³ iho i roto i te rave rau reo e te mau rima tauturu. E nehenehe tā ’oe e fa’anaho i te reo e fa’a’itehia i ni’a i te tū’atira’a a te M³, ta’a ’ē noa atu i te reo e fa’a’ohipahia nō te tātari-ra’a media. Te aura’a rā, e nehenehe tā ’oe e fa’a’ohipa i te M³ mā tō ’oe reo tātarihiahia, i te taime ho’i e tātarihia ai te mau media mā te tahi atu reo e pāturuhia nei.
 
-For details about the secondary media language and subtitles, see the [FAQ](faq#language-support).
+Nō te tahi atu mau ha’amāramaramara’a nō ni’a i te reo tauturu o te media e te mau parau fa’ata’a i raro, ’a hi’o i te [FAQ](faq#language-support).
 
 ## Te mau tītau’ara’a nō te fa’anahora’a {#system-requirements}
 

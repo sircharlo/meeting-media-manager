@@ -349,7 +349,7 @@ Adaugă media dintr-un dosar menținut sincronizat de o aplicație de stocare î
 
 1. **Activează-l** – Răspunde „Da” când asistentul de configurare întreabă despre aplicațiile de stocare în cloud sau mergi la **Setări** > **Integrări** > **Dosar partajat** și activează **Adaugă media dintr-un dosar partajat**
 2. **Alege dosarul** – Alege un dosar din aplicația ta de stocare în cloud, ideal unul nou folosit doar pentru aceasta
-3. **Dosare cu data** – M³ creează în interiorul lui un dosar pentru fiecare întrunire viitoare, numit cu data întrunirii scrisă ca an-lună-zi (de exemplu, `2026-03-25`)
+3. **Dated Folders** - M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`)
 4. **Adaugă fișiere** – Pune fotografii, videoclipuri, fișiere audio sau liste de redare JW Library în dosarul unei întruniri și acestea vor fi adăugate automat în lista elementelor media a întrunirii respective. Pentru altă zi, creează un dosar numit la fel
 5. **Dosarele trecute** – Când se încheie o săptămână, M³ șterge dosarele săptămânii respective și fișierele lor, pentru toți cei care folosesc dosarul partajat. Dezactivează **Șterge dosarele întrunirilor trecute** pentru a le păstra
 
@@ -445,7 +445,7 @@ Configurează scurtături de tastatură personalizate pentru o utilizare eficien
 
 - Verifică setarea limbii pentru media
 - Asigură-te că limba este disponibilă pe JW.org
-- Try a secondary media language
+- Încearcă o limbă secundară pentru conținutul media
 - Verifică setarea limbii interfeței
 
 #### PIN uitat pentru setări {#user-guide-forgotten-settings-pin}
