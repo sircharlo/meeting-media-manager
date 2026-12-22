@@ -183,7 +183,7 @@ O M³ não tem um gravador próprio, mas pode ajudar a controlar a gravação de
 Se você guarda arquivos para as reuniões em um aplicativo de armazenamento em nuvem, como Dropbox, OneDrive, iCloud Drive ou Google Drive, o M³ pode adicioná-los automaticamente à reunião certa:
 
 1. Escolha uma pasta no seu aplicativo de armazenamento em nuvem, no assistente de configuração ou em **Configurações** > **Integrações** > **Pasta compartilhada**. O melhor é usar uma pasta nova, só para isso.
-2. M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`).
+2. O M³ cria dentro dela uma pasta para cada reunião futura, com a data da reunião no formato ano-mês-dia, seguida do dia da semana (por exemplo, `2026-03-25 Quarta-feira`).
 3. Coloque fotos, vídeos, arquivos de áudio ou listas de reprodução do JW Library na pasta de uma reunião sempre que precisar. Eles são adicionados à lista de mídias dessa reunião em todos os computadores que usam a mesma pasta.
 4. Para adicionar arquivos para outro dia, crie uma pasta para ele, com o nome no mesmo formato.
 
