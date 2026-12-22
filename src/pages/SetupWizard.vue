@@ -835,6 +835,7 @@ import { createTemporaryNotification } from 'src/helpers/notifications';
 import { pageProfile } from 'src/helpers/setup-wizard';
 import { matchSystemLocale } from 'src/helpers/system-locale';
 import { localeOptions } from 'src/i18n';
+import { getDatedFolderName } from 'src/shared/dated-folders';
 import { addToDate, formatDate, getLocalDate } from 'src/utils/date';
 import { isMediaSplitOptionOn } from 'src/utils/media-sharing';
 import { importProfileSettingsFromFile } from 'src/utils/profile-settings';
@@ -1208,7 +1209,10 @@ const exampleMeetingFolders = computed(() => {
       dateLocale.value,
       currentSettings.value?.localDateFormat,
     ),
-    name: formatDate(date, 'YYYY-MM-DD'),
+    name: getDatedFolderName(
+      formatDate(date, 'YYYY-MM-DD'),
+      dateLocale.value.days,
+    ),
   }));
 });
 

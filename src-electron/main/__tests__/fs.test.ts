@@ -1278,7 +1278,30 @@ describe('watchFolder', () => {
     expect(ignored(datedFolder(-30), folderStats)).toBe(true);
     expect(ignored(datedFolder(-6), folderStats)).toBe(false);
     expect(ignored(datedFolder(7), folderStats)).toBe(false);
+    expect(ignored(`${datedFolder(-30)} Sunday`, folderStats)).toBe(true);
+    expect(ignored(`${datedFolder(7)} Sunday`, folderStats)).toBe(false);
+    expect(ignored(`${datedFolder(7)}1`, folderStats)).toBe(true);
     expect(ignored('/tmp/media/Not a date', folderStats)).toBe(true);
+  });
+
+  it('reports a change in a folder named with its weekday under its date alone', async () => {
+    const handlers = mockWatcherRegistration();
+    const { watchFolder } = await import('../fs');
+    watchFolder('/tmp/media');
+
+    handlers.get('all')?.('addDir', '/tmp/media/2026-12-27 Sunday', {
+      isDirectory: () => true,
+    });
+
+    // Sent to the main window, whatever it is in this test
+    expect(sendToWindowMock.mock.lastCall?.slice(1)).toEqual([
+      'watchFolderUpdate',
+      {
+        changedPath: '/tmp/media/2026-12-27 Sunday',
+        day: '2026-12-27',
+        event: 'addDir',
+      },
+    ]);
   });
 
   it('treats folders from before the last 7 days as long past', async () => {
@@ -1289,6 +1312,8 @@ describe('watchFolder', () => {
     expect(isLongPastDayFolder('2026-10-05', now)).toBe(false);
     expect(isLongPastDayFolder('2026-10-12', now)).toBe(false);
     expect(isLongPastDayFolder('2026-12-01', now)).toBe(false);
+    expect(isLongPastDayFolder('2026-10-04 Sunday', now)).toBe(true);
+    expect(isLongPastDayFolder('2026-10-05 Monday', now)).toBe(false);
   });
 
   it('still reports unexpected watch errors', async () => {

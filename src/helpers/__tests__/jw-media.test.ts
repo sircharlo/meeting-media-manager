@@ -38,6 +38,10 @@ const formatDateMock = vi.fn();
 const getTempPathMock = vi.fn(async () => '/tmp');
 const isUsablePathMock = vi.fn(async () => true);
 const invalidateCustomCachePathMock = vi.fn();
+const ENGLISH_WEEKDAYS =
+  'Sunday_Monday_Tuesday_Wednesday_Thursday_Friday_Saturday';
+// The app language's weekday names, as the "days-long" string has them
+const weekdayNames = { value: ENGLISH_WEEKDAYS };
 const currentStateStore = {
   currentCongregation: '',
   currentLangObject: undefined as undefined | { isSignLanguage?: boolean },
@@ -66,7 +70,9 @@ vi.mock('boot/globals', () => ({
 vi.mock('boot/i18n', () => ({
   i18n: {
     global: {
-      t: vi.fn((key: string) => key),
+      t: vi.fn((key: string) =>
+        key === 'days-long' ? weekdayNames.value : key,
+      ),
     },
   },
 }));
@@ -121,7 +127,7 @@ vi.mock('src/helpers/usage', () => ({
 
 vi.mock('src/shared/vanilla', () => ({
   log: logMock,
-  sanitizeFilename: vi.fn(),
+  sanitizeFilename: vi.fn((value: string) => value),
   uuid: vi.fn(() => 'uuid'),
 }));
 
@@ -216,6 +222,7 @@ describe('jw-media helpers', () => {
     currentStateStore.getMeetingType.mockReturnValue(null);
     jwStore.lookupPeriod = {};
     jwStore.jwMepsLanguages = { list: [] };
+    weekdayNames.value = ENGLISH_WEEKDAYS;
 
     extractNestedZipEntryMock.mockResolvedValue({ path: '/tmp/db.db' });
     getZipEntriesMock.mockResolvedValue({});
@@ -1444,6 +1451,66 @@ describe('jw-media helpers', () => {
     ).toBe(false);
   });
 
+  it("knows a watched folder's items when its date has more than one folder", async () => {
+    const { sanitizeId } = await import('src/utils/general');
+    vi.mocked(sanitizeId).mockImplementation((value: string) => value);
+    formatDateMock.mockReturnValue('20261227');
+    vi.mocked(globalThis.electronApi.pathToFileURL).mockImplementation(
+      (path: string) => `file://${path}`,
+    );
+    const { isWatchedItemInFolder } = await import('../jw-media');
+    const watched = (uniqueId: string): MediaItem => ({
+      fileUrl: 'file:///anywhere.mp4',
+      source: 'watched',
+      title: 'Talk',
+      type: 'media',
+      uniqueId,
+    });
+    const folder = '/watch/2026-12-27 Sunday';
+
+    expect(
+      isWatchedItemInFolder(
+        watched('20261227-file:///watch/2026-12-27 Sunday/talk.mp4'),
+        '2026/12/27',
+        folder,
+      ),
+    ).toBe(true);
+    // The date's other folder
+    expect(
+      isWatchedItemInFolder(
+        watched('20261227-file:///watch/2026-12-27/talk.mp4'),
+        '2026/12/27',
+        folder,
+      ),
+    ).toBe(false);
+    // A folder whose name starts with this one's
+    expect(
+      isWatchedItemInFolder(
+        watched('20261227-file:///watch/2026-12-27 Sunday 2/talk.mp4'),
+        '2026/12/27',
+        folder,
+      ),
+    ).toBe(false);
+    // A playlist's item, whose id doesn't tell its folder
+    expect(
+      isWatchedItemInFolder(
+        watched('pub-nwtsty-1-video'),
+        '2026/12/27',
+        folder,
+      ),
+    ).toBe(true);
+    expect(
+      isWatchedItemInFolder(
+        {
+          ...watched('20261227-file:///watch/2026-12-27 Sunday/talk.mp4'),
+          source: 'additional',
+        },
+        '2026/12/27',
+        folder,
+      ),
+    ).toBe(false);
+  });
+
   it('creates watched folders for meeting days with dynamic media', async () => {
     const meetingDate = new Date('2026-06-14T12:00:00.000Z');
     const childDynamicDate = new Date('2026-06-21T12:00:00.000Z');
@@ -1510,8 +1577,79 @@ describe('jw-media helpers', () => {
     await ensureWatchedMeetingDayFolders();
 
     expect(ensureDirMock).toHaveBeenCalledTimes(2);
-    expect(ensureDirMock).toHaveBeenCalledWith('/watch/2026-06-14');
-    expect(ensureDirMock).toHaveBeenCalledWith('/watch/2026-06-21');
+    expect(ensureDirMock).toHaveBeenCalledWith('/watch/2026-06-14 Sunday');
+    expect(ensureDirMock).toHaveBeenCalledWith('/watch/2026-06-21 Sunday');
+  });
+
+  it('names new watched folders with the weekday in the app language', async () => {
+    weekdayNames.value = 'dimanche_lundi_mardi_mercredi_jeudi_vendredi_samedi';
+    currentStateStore.currentCongregation = 'abc';
+    currentStateStore.currentSettings = {
+      enableFolderWatcher: true,
+      folderToWatch: '/watch',
+    };
+    currentStateStore.getMeetingType.mockReturnValue('mw');
+    formatDateMock.mockReturnValue('2026-12-31');
+    jwStore.lookupPeriod = {
+      abc: [
+        {
+          date: new Date(2026, 11, 31),
+          mediaSections: [{ items: [{ source: 'dynamic' }] }],
+        },
+      ],
+    };
+
+    const { ensureWatchedMeetingDayFolders } = await import('../jw-media');
+
+    await ensureWatchedMeetingDayFolders();
+
+    expect(ensureDirMock).toHaveBeenCalledExactlyOnceWith(
+      '/watch/2026-12-31 jeudi',
+    );
+  });
+
+  it('keeps the folder a meeting already has, whatever follows its date', async () => {
+    const meetingDates = [
+      new Date(2026, 11, 27),
+      new Date(2026, 11, 31),
+      new Date(2027, 0, 3),
+    ];
+    currentStateStore.currentCongregation = 'abc';
+    currentStateStore.currentSettings = {
+      enableFolderWatcher: true,
+      folderToWatch: '/watch',
+    };
+    currentStateStore.getMeetingType.mockReturnValue('we');
+    formatDateMock.mockImplementation((date: Date) =>
+      [
+        date.getFullYear(),
+        String(date.getMonth() + 1).padStart(2, '0'),
+        String(date.getDate()).padStart(2, '0'),
+      ].join('-'),
+    );
+    jwStore.lookupPeriod = {
+      abc: meetingDates.map((date) => ({
+        date,
+        mediaSections: [{ items: [{ source: 'dynamic' }] }],
+      })),
+    };
+    readdirMock.mockResolvedValue([
+      // Made before folders had their weekday
+      { isDirectory: true, name: '2026-12-27' },
+      // Made by M³ in another language
+      { isDirectory: true, name: '2026-12-31 jeudi' },
+      // A file, not a folder
+      { isDirectory: false, name: '2027-01-03 Sunday' },
+    ]);
+
+    const { ensureWatchedMeetingDayFolders } = await import('../jw-media');
+
+    await ensureWatchedMeetingDayFolders();
+
+    expect(readdirMock).toHaveBeenCalledWith('/watch');
+    expect(ensureDirMock).toHaveBeenCalledExactlyOnceWith(
+      '/watch/2027-01-03 Sunday',
+    );
   });
 
   it('skips creating watched folders when the watch folder is not a usable path', async () => {

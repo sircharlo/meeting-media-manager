@@ -118,13 +118,16 @@ describe('cleanCache', () => {
         case '/converted-media':
           return [dir(pastDashed), dir(futureDashed)];
         case '/export':
-          return [dir(pastDashed)];
+          return [dir(pastDashed), dir(`${pastDashed} Notes`)];
         // folderToWatch and mediaAutoExportFolder dated folders use
         // YYYY-MM-DD (with dashes) - see ensureWatchedMeetingDayFolders
-        // and getDestinationFolder.
+        // and getDestinationFolder. folderToWatch's can have the weekday
+        // (or anything else) after the date.
         case '/watch':
           return [
             dir(pastDashed),
+            dir(`${pastDashed} Sunday`),
+            dir(`${futureDashed} Sunday`),
             dir('Additional Media'),
             dir('readme.txt', false),
           ];
@@ -171,6 +174,23 @@ describe('cleanCache', () => {
     expect(removeMock).toHaveBeenCalledWith(`/watch/${pastDashed}`);
   });
 
+  it('deletes past folderToWatch folders named with their weekday, but keeps future ones', async () => {
+    const { cleanCache } = await import('../cleanup');
+    await cleanCache();
+    await flush();
+    expect(removeMock).toHaveBeenCalledWith(`/watch/${pastDashed} Sunday`);
+    expect(removeMock).not.toHaveBeenCalledWith(
+      `/watch/${futureDashed} Sunday`,
+    );
+  });
+
+  it('keeps folders with more than a date in their name in the export folder', async () => {
+    const { cleanCache } = await import('../cleanup');
+    await cleanCache();
+    await flush();
+    expect(removeMock).not.toHaveBeenCalledWith(`/export/${pastDashed} Notes`);
+  });
+
   it('keeps past-dated folderToWatch folders when their deletion is turned off', async () => {
     if (currentStateStore.currentSettings) {
       currentStateStore.currentSettings.deletePastWatchedFolders = false;
@@ -179,6 +199,7 @@ describe('cleanCache', () => {
     await cleanCache();
     await flush();
     expect(removeMock).not.toHaveBeenCalledWith(`/watch/${pastDashed}`);
+    expect(removeMock).not.toHaveBeenCalledWith(`/watch/${pastDashed} Sunday`);
     // Only the watched folder is affected.
     expect(removeMock).toHaveBeenCalledWith(`/export/${pastDashed}`);
   });
