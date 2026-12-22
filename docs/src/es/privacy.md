@@ -1,6 +1,6 @@
 # Política de privacidad {#privacy-policy}
 
-Effective date: December 22, 2026
+Fecha de entrada en vigor: 22 de diciembre de 2026
 
 Meeting Media Manager (M³) es una aplicación gratuita y de código abierto creada por voluntarios. Esta política explica qué datos maneja M³ y adónde van. Se aplica a todas las versiones de M³: los instaladores y la versión portátil de este sitio web, y las versiones de Microsoft Store y Snap Store.
 
@@ -13,8 +13,8 @@ M³ guarda lo siguiente en su carpeta de datos, en tu computadora:
 - la configuración de cada congregación o grupo, como su nombre, su horario de reuniones, su idioma y sus integraciones;
 - los archivos multimedia y las publicaciones que descarga, y los archivos multimedia que añades;
 - la contraseña de OBS Studio, si lo usas. M³ la cifra con el almacenamiento de contraseñas de tu sistema operativo cuando está disponible; cuando no lo está, M³ la guarda como texto sin formato y te lo indica;
-- your Zoom integration settings, if you use it;
-- a log of what M³ did during its last 5 sessions, for debug packages (see below). M³ leaves out of it the names of your folders and files, the web addresses it doesn't use itself, and your computer's and your user's names.
+- la configuración de tu integración con Zoom, si la usas;
+- un registro de lo que hizo M³ durante sus últimas 5 sesiones, para los paquetes de diagnóstico (ver más abajo). M³ excluye de este registro los nombres de tus carpetas y archivos, las direcciones web que no usa él mismo, y el nombre de tu computadora y tu nombre de usuario.
 
 Los informes de errores incluyen algunos de estos ajustes (ver más abajo), pero nunca los que podrían identificarte a ti o a tu congregación.
 
@@ -38,7 +38,7 @@ M³ envía datos de diagnóstico a [Sentry](https://sentry.io), el servicio que 
 
 **Información de rendimiento**, en cada sesión: cuánto tardan en abrirse las páginas de M³ y cuánto tardan sus solicitudes a los servidores que se indican más abajo, con sus direcciones.
 
-**Debug packages**, only when you send one, with **Send a debug package** in M³'s About window. A package can hold information about your system, its screens and its graphics, M³'s log of its last 5 sessions, its settings and what it was doing; you choose which of these to send, and M³ shows you exactly what each one holds before you send it. Besides what's listed below, M³ leaves out of a package what you named or wrote in M³: the names of custom sections, dividers and checklist items, the titles of the media you add, your notes, the names of paired devices, and the names of OBS Studio scenes, which become "scene 1", "scene 2" and so on. A package gets a short code, which you can give when you report a problem so that the developers can find it. Only M³'s maintainers can see it: it isn't posted anywhere public.
+**Paquetes de diagnóstico**, solo cuando envías uno, con el botón **Enviar un paquete de diagnóstico** de la ventana "Acerca de" de M³. Un paquete puede contener información sobre tu sistema, tus pantallas y tu tarjeta gráfica, el registro de las últimas 5 sesiones de M³, su configuración y lo que estaba haciendo; tú eliges cuáles de estas partes enviar, y M³ te muestra exactamente lo que contiene cada una antes de enviarla. Además de lo que se indica más abajo, M³ excluye de un paquete los nombres y textos que escribiste en M³: los nombres de las secciones personalizadas, de los separadores y de los elementos de las listas de tareas, los títulos de los archivos multimedia que añades, tus notas, los nombres de los dispositivos vinculados y los nombres de las escenas de OBS Studio, que se convierten en "scene 1", "scene 2" y así sucesivamente. Cada paquete recibe un código corto, que puedes indicar cuando reportes un problema para que los desarrolladores puedan encontrarlo. Solo los responsables de mantener M³ pueden verlo: nunca se hace público.
 
 ### Lo que M³ excluye {#left-out}
 
@@ -72,7 +72,7 @@ Si los usas, M³ también funciona con los siguientes, en tu computadora o en tu
 
 - **Zoom:** M³ controla la aplicación de Zoom en tu computadora. M³ no envía nada por sí mismo a los servidores de Zoom.
 - **OBS Studio:** M³ se conecta a OBS Studio en tu computadora o en tu red local.
-- **La vista remota:** M³ ejecuta un pequeño servidor web en tu red local para que una tableta o un teléfono que hayas vinculado pueda mostrar el cronómetro de la reunión, la cuenta regresiva para la reunión, las manos levantadas en Zoom y, si lo activas, la imagen o el video que muestra la ventana de multimedia (solo ese archivo, solo a los dispositivos vinculados y solo mientras se muestra). Los dispositivos vinculados se recuerdan solo en tu computadora.
+- **La vista remota:** M³ ejecuta un pequeño servidor web en tu red local para que una tableta o un teléfono que hayas vinculado pueda mostrar el cronómetro de la reunión, la cuenta regresiva para la reunión, las manos levantadas en Zoom y, si lo activas, la imagen o el video que muestra la ventana de archivos multimedia (solo ese archivo, solo a los dispositivos vinculados y solo mientras se muestra). Los dispositivos vinculados se recuerdan solo en tu computadora.
 
 Cuando muestras el sitio web oficial de los testigos de Jehová en la ventana del sitio web de M³, funciona igual que en un navegador web.
 
