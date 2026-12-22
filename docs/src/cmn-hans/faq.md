@@ -35,7 +35,7 @@ M³ 支持 Windows、macOS 和 Linux：
 - **媒体**：可以下载耶和华见证人官方网站提供的数百种语言的媒体
 - **应用程序界面**：M³ 界面提供多种语言
 - **分别设置**：界面语言和媒体下载语言可以分别设置
-- **Secondary media language**: Choose a language to use when media isn't available in the media language
+- **备用媒体语言**：选择一种语言，在媒体语言没有相应媒体时使用
 - **字幕支持**：可以下载并显示多种语言的字幕
 
 ## 安装与设置 {#installation-setup}
@@ -183,7 +183,7 @@ M³ 本身没有内置录制功能，但可以通过两种方式帮助控制录�
 如果您将聚会用的文件保存在 Dropbox、OneDrive、iCloud Drive 或 Google Drive 等云存储应用中，M³ 可以自动将它们添加到对应的聚会：
 
 1. 在云存储应用中选择一个文件夹，可以在设置向导中选择，也可以在 **设置** > **集成** > **共享文件夹** 中选择。最好使用一个专门用于此用途的新文件夹。
-2. M³ 会在其中为每个即将举行的聚会创建一个文件夹，并以聚会日期按“年-月-日”的格式命名（例如 `2026-03-25`）。
+2. M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`).
 3. 需要时，可以随时将照片、视频、音频文件或 JW Library 播放列表放入聚会的文件夹。这些文件会被添加到该聚会的媒体列表中，所有使用同一文件夹的电脑都是如此。
 4. 如需为其他日期添加文件，请为该日期创建一个按相同方式命名的文件夹。
 
@@ -262,7 +262,7 @@ M³ 在您的电脑上播放带有声音的媒体，但当使用 OBS Studio 时�
 1. **界面语言**：确认界面显示语言
 2. **媒体语言**：确认媒体下载语言
 3. **语言可用性**：确认该语言在耶和华见证人官方网站上有相应内容
-4. **Secondary Media Language**: Try setting a secondary media language
+4. **备用媒体语言**：可以尝试设置备用媒体语言
 
 ### :wrench: M³ 更新后无法启动。我该怎么办？ {#faq-update-interrupted}
 

@@ -35,7 +35,7 @@ Sinusuportahan ng M³ ang Windows, macOS, at Linux:
 - **Media**: Mag-download ng media sa alinman sa daan-daang wikang available sa opisyal na website ng mga Saksi ni Jehova
 - **Interface ng app**: Gamitin ang interface ng M³ sa maraming iba’t ibang wika
 - **Hiwalay na mga setting**: Puwede mong gamitin ang interface sa isang wika habang nagda-download ng media sa ibang wika
-- **Secondary media language**: Choose a language to use when media isn't available in the media language
+- **Ikalawang wika ng media**: Pumili ng wikang gagamitin kapag walang available na media sa wika ng media
 - **Suporta sa subtitle**: Mag-download at magpakita ng mga subtitle sa iba’t ibang wika
 
 ## Pag-install at Pag-set Up {#installation-setup}
@@ -183,7 +183,7 @@ Walang built-in na recorder ang M³, pero matutulungan ka nitong kontrolin ang p
 Kung nagtatabi ka ng mga file para sa mga pulong sa isang cloud storage app gaya ng Dropbox, OneDrive, iCloud Drive o Google Drive, puwedeng awtomatikong idagdag ng M³ ang mga ito sa tamang pulong:
 
 1. Pumili ng folder sa cloud storage app mo, sa setup wizard o sa **Mga Setting** > **Mga Integration** > **Naka-share na folder**. Pinakamabuti kung bagong folder na para lang dito.
-2. Gumagawa ang M³ ng folder sa loob nito para sa bawat darating na pulong, na ang pangalan ay ang petsa ng pulong sa ayos na taon-buwan-araw (halimbawa, `2026-03-25`).
+2. M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`).
 3. Kapag kailangan, maglagay ng mga larawan, video, audio file, o JW Library playlist sa folder ng isang pulong. Idinadagdag ang mga ito sa listahan ng media ng pulong na iyon, sa bawat computer na gumagamit ng parehong folder.
 4. Para magdagdag ng mga file para sa ibang araw, gumawa ng folder para dito, na pinangalanan sa ganoon ding paraan.
 
@@ -262,7 +262,7 @@ Suriin ang mga setting na ito para sa wika:
 1. **Wika ng interface**: Suriin ang setting mo para sa wika ng app
 2. **Wika ng media**: Suriin ang wikang ginagamit mo sa pagda-download ng media
 3. **Availability sa wika**: Tiyaking available ang wika ng media sa opisyal na website ng mga Saksi ni Jehova
-4. **Secondary Media Language**: Try setting a secondary media language
+4. **Ikalawang Wika ng Media**: Subukang mag-set ng ikalawang wika ng media
 
 ### :wrench: Hindi na nagbubukas ang M³ pagkatapos ng update. Ano ang dapat kong gawin? {#faq-update-interrupted}
 

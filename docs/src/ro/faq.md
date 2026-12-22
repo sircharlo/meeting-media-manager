@@ -35,7 +35,7 @@ M³ acceptă Windows, macOS și Linux:
 - **Conținut media**: descarcă conținut media în oricare dintre sutele de limbi disponibile pe site-ul oficial al Martorilor lui Iehova
 - **Interfața aplicației**: folosește interfața M³ în multe limbi diferite
 - **Setări independente**: poți folosi interfața într-o limbă și descărca conținut media în alta
-- **Secondary media language**: Choose a language to use when media isn't available in the media language
+- **Limbă secundară pentru conținutul media**: alege o limbă de folosit când conținutul media nu este disponibil în limba conținutului media
 - **Suport pentru subtitrări**: descarcă și afișează subtitrări în diverse limbi
 
 ## Instalare și configurare {#installation-setup}
@@ -183,7 +183,7 @@ M³ nu include un înregistrator integrat, dar poate ajuta la controlarea înreg
 Dacă păstrezi fișiere pentru întruniri într-o aplicație de stocare în cloud precum Dropbox, OneDrive, iCloud Drive sau Google Drive, M³ le poate adăuga automat la întrunirea potrivită:
 
 1. Alege un dosar în aplicația ta de stocare în cloud, în asistentul de configurare sau în **Setări** > **Integrări** > **Dosar partajat**. Cel mai bine este să folosești un dosar nou, dedicat doar acestui scop.
-2. M³ creează în interiorul lui câte un dosar pentru fiecare întrunire viitoare, numit după data întrunirii în formatul an-lună-zi (de exemplu, `2026-03-25`).
+2. M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`).
 3. Pune fotografii, videoclipuri, fișiere audio sau liste de redare JW Library în dosarul unei întruniri oricând ai nevoie. Acestea sunt adăugate în lista elementelor media a acelei întruniri, pe fiecare computer care folosește același dosar.
 4. Pentru a adăuga fișiere pentru altă zi, creează un dosar pentru acea zi, numit la fel.
 
@@ -262,7 +262,7 @@ Verifică aceste setări de limbă:
 1. **Limba interfeței**: verifică setarea limbii de afișare
 2. **Limba conținutului media**: verifică limba de descărcare a conținutului media
 3. **Disponibilitatea limbii**: asigură-te că limba conținutului media este disponibilă pe site-ul oficial al Martorilor lui Iehova
-4. **Secondary Media Language**: Try setting a secondary media language
+4. **Limbă secundară pentru conținutul media**: încearcă să setezi o limbă secundară pentru conținutul media
 
 ### :wrench: M³ nu se mai deschide după o actualizare. Ce trebuie să fac? {#faq-update-interrupted}
 

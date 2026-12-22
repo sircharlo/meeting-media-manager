@@ -68,7 +68,7 @@ El nombre de tu congregación. Se usa para organizar y mostrar la información.
 
 **Predeterminado**: Vacío (debe establecerse durante la configuración)
 
-### Media Language {#meeting-language}
+### Idioma de los archivos multimedia {#meeting-language}
 
 <!-- **Setting**: `lang` -->
 
@@ -78,7 +78,7 @@ El idioma principal para descargar archivos multimedia. Debería coincidir con e
 
 **Predeterminado**: Inglés (E)
 
-### Secondary Media Language {#fallback-language}
+### Idioma secundario de los archivos multimedia {#fallback-language}
 
 <!-- **Setting**: `langFallback` -->
 
@@ -92,13 +92,13 @@ Un idioma secundario que se usa cuando los archivos multimedia no están disponi
 
 <!-- **Setting**: `langVariant` -->
 
-Some videos are also available in a regional variant of the media language, such as Canadian French for French. This setting chooses that variant, and only shows when the media language has one.
+Algunos videos también están disponibles en una variante regional del idioma de los archivos multimedia, como el francés canadiense para el francés. Esta opción elige esa variante y solo se muestra cuando el idioma de los archivos multimedia tiene una.
 
 Cuando un video está disponible en la variante, M³ usa esa versión si tiene la misma duración que la habitual: entonces es el mismo video, con su propia banda sonora. Si las dos no tienen la misma duración, la versión de la variante puede ser una edición más antigua o más reciente del video, así que M³ conserva la habitual y marca el video en la lista de archivos multimedia con un botón naranja. Haz clic en él para comparar las dos versiones lado a lado, con imágenes tomadas de ambas en los mismos momentos, y elegir la que se va a usar. M³ recuerda esa elección para el video.
 
-When the local version is the same film (or chosen by hand), M³ looks for it first, then the media language, then the secondary media language. Otherwise, M³ looks in the media language first, then the variant, then the secondary media language.
+Cuando la versión local es el mismo video (o se eligió a mano), M³ lo busca primero, luego en el idioma de los archivos multimedia y luego en el idioma secundario de los archivos multimedia. De lo contrario, M³ busca primero en el idioma de los archivos multimedia, luego en la variante y luego en el idioma secundario de los archivos multimedia.
 
-**Options**: Automatic, one of the media language's variants, or None. Automático elige la variante de la región de la computadora, según su zona horaria y su configuración regional. La ubicación de la computadora no se busca ni se envía a ninguna parte.
+**Opciones**: Automático, una de las variantes del idioma de los archivos multimedia, o Ninguno. Automático elige la variante de la región de la computadora, según su zona horaria y su configuración regional. La ubicación de la computadora no se busca ni se envía a ninguna parte.
 
 **Predeterminado**: Automático para los perfiles nuevos, Ninguno para los perfiles creados antes de que existiera esta opción
 
@@ -452,7 +452,7 @@ Estos ajustes están en la categoría **Integraciones**.
 
 M³ puede añadir archivos multimedia a tus reuniones desde una carpeta sincronizada con una aplicación de almacenamiento en la nube, como Dropbox, OneDrive, iCloud Drive o Google Drive. Esto resulta útil cuando otros preparan archivos multimedia para sus partes y los comparten contigo, o cuando M³ se usa en más de una computadora. Una carpeta en esta computadora o en tu red también sirve.
 
-M³ crea una carpeta dentro de la carpeta compartida para cada próxima reunión, nombrada con la fecha de la reunión escrita como año-mes-día (por ejemplo, `2026-03-25`). Pon fotos, videos, archivos de audio o listas de reproducción de JW Library en la carpeta de una reunión y se añadirán automáticamente a la lista de multimedia de esa reunión. Para añadir archivos para otro día, crea una carpeta para ese día, nombrada de la misma manera. Todo lo demás en la carpeta compartida se ignorará.
+M³ creates a folder inside the shared folder for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`). Pon fotos, videos, archivos de audio o listas de reproducción de JW Library en la carpeta de una reunión y se añadirán automáticamente a la lista de multimedia de esa reunión. Para añadir archivos para otro día, crea una carpeta para ese día, nombrada de la misma manera. Todo lo demás en la carpeta compartida se ignorará.
 
 :::tip Consejo
 

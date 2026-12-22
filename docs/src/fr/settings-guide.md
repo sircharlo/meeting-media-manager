@@ -68,7 +68,7 @@ Le nom de votre assemblée locale. Ceci est utilisé à des fins d'organisation 
 
 **Par défaut** : Vide (doit être défini lors de la configuration)
 
-### Media Language {#meeting-language}
+### Langue des médias {#meeting-language}
 
 <!-- **Setting**: `lang` -->
 
@@ -78,7 +78,7 @@ La langue principale pour les téléchargements de médias. Ceci doit correspond
 
 **Par défaut** : Anglais (E)
 
-### Secondary Media Language {#fallback-language}
+### Langue secondaire des médias {#fallback-language}
 
 <!-- **Setting**: `langFallback` -->
 
@@ -92,13 +92,13 @@ Une langue secondaire à utiliser lorsque les médias ne sont pas disponibles da
 
 <!-- **Setting**: `langVariant` -->
 
-Some videos are also available in a regional variant of the media language, such as Canadian French for French. This setting chooses that variant, and only shows when the media language has one.
+Certaines vidéos sont aussi disponibles dans une variante régionale de la langue des médias, comme le français canadien pour le français. Ce paramètre choisit cette variante et ne s'affiche que lorsque la langue des médias en a une.
 
 Lorsqu'une vidéo est disponible dans la variante, M³ utilise cette version si elle a la même durée que la version habituelle : il s'agit alors du même film, avec sa propre bande-son. Si les deux versions n'ont pas la même durée, la version de la variante est peut-être une édition plus ancienne ou plus récente de la vidéo, donc M³ conserve la version habituelle et signale la vidéo dans la liste des médias par un bouton orange. Cliquez dessus pour comparer les deux versions côte à côte, avec des images tirées des deux aux mêmes moments, et choisir celle à utiliser. M³ retient ce choix pour la vidéo.
 
-When the local version is the same film (or chosen by hand), M³ looks for it first, then the media language, then the secondary media language. Otherwise, M³ looks in the media language first, then the variant, then the secondary media language.
+Lorsque la version locale est le même film (ou qu'elle a été choisie manuellement), M³ la recherche en premier, puis dans la langue des médias, puis dans la langue secondaire des médias. Sinon, M³ recherche d'abord dans la langue des médias, puis dans la variante, puis dans la langue secondaire des médias.
 
-**Options**: Automatic, one of the media language's variants, or None. Automatique choisit la variante de la région de l'ordinateur, d'après son fuseau horaire et ses paramètres régionaux. La position de l'ordinateur n'est pas recherchée ni envoyée où que ce soit.
+**Options** : Automatique, une des variantes de la langue des médias, ou Aucun. Automatique choisit la variante de la région de l'ordinateur, d'après son fuseau horaire et ses paramètres régionaux. La position de l'ordinateur n'est pas recherchée ni envoyée où que ce soit.
 
 **Par défaut** : Automatique pour les nouveaux profils, Aucun pour les profils créés avant l'existence de ce paramètre
 
@@ -452,7 +452,7 @@ Ces paramètres se trouvent dans la catégorie **Intégrations**.
 
 M³ peut ajouter des médias à vos réunions depuis un dossier synchronisé par une application de stockage cloud, comme Dropbox, OneDrive, iCloud Drive ou Google Drive. C'est utile quand d'autres préparent les médias de leurs parties et les partagent avec vous, ou quand M³ est utilisé sur plusieurs ordinateurs. Un dossier sur cet ordinateur ou sur votre réseau fonctionne aussi.
 
-M³ crée dans le dossier partagé un dossier pour chaque réunion à venir, nommé d'après la date de la réunion écrite sous la forme année-mois-jour (par exemple, `2026-03-25`). Placez des photos, des vidéos, des fichiers audio ou des listes de lecture JW Library dans le dossier d'une réunion, et ils sont ajoutés automatiquement à la liste des médias de cette réunion. Pour ajouter des fichiers pour un autre jour, créez un dossier pour ce jour, nommé de la même façon. Tout le reste du dossier partagé est ignoré.
+M³ creates a folder inside the shared folder for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`). Placez des photos, des vidéos, des fichiers audio ou des listes de lecture JW Library dans le dossier d'une réunion, et ils sont ajoutés automatiquement à la liste des médias de cette réunion. Pour ajouter des fichiers pour un autre jour, créez un dossier pour ce jour, nommé de la même façon. Tout le reste du dossier partagé est ignoré.
 
 :::tip Astuce
 

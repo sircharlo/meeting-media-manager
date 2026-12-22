@@ -68,7 +68,7 @@ M³의 화면 테마를 설정합니다.
 
 **기본값**: 비어 있음(초기 설정 시 지정해야 함)
 
-### Media Language {#meeting-language}
+### 미디어 언어 {#meeting-language}
 
 <!-- **Setting**: `lang` -->
 
@@ -78,7 +78,7 @@ M³의 화면 테마를 설정합니다.
 
 **기본값**: 영어(E)
 
-### Secondary Media Language {#fallback-language}
+### 추가 미디어 언어 {#fallback-language}
 
 <!-- **Setting**: `langFallback` -->
 
@@ -92,13 +92,13 @@ M³의 화면 테마를 설정합니다.
 
 <!-- **Setting**: `langVariant` -->
 
-Some videos are also available in a regional variant of the media language, such as Canadian French for French. This setting chooses that variant, and only shows when the media language has one.
+일부 동영상은 캐나다 프랑스어처럼 미디어 언어의 지역 변형으로도 제공됩니다. 이 설정은 해당 변형을 선택하며, 미디어 언어에 변형이 있을 때만 표시됩니다.
 
 동영상이 변형으로 제공되는 경우, M³는 평소 버전과 길이가 같으면 그 버전을 사용합니다. 이때 같은 동영상에 자체 음성만 다릅니다. 두 버전의 길이가 다르면 변형 버전이 동영상의 이전 또는 이후 버전일 수 있으므로, M³는 평소 버전을 유지하고 미디어 목록에서 주황색 버튼으로 표시합니다. 그 버튼을 누르면 같은 순간의 사진을 사용하여 두 버전을 나란히 비교하고 사용할 버전을 선택할 수 있습니다. M³는 해당 동영상에 대해 그 선택을 기억합니다.
 
-When the local version is the same film (or chosen by hand), M³ looks for it first, then the media language, then the secondary media language. Otherwise, M³ looks in the media language first, then the variant, then the secondary media language.
+현지 버전이 같은 동영상이거나 직접 선택한 경우, M³는 현지 버전을 먼저 찾은 다음 미디어 언어, 추가 미디어 언어 순으로 찾습니다. 그렇지 않으면 M³는 미디어 언어, 변형, 추가 미디어 언어 순으로 찾습니다.
 
-**Options**: Automatic, one of the media language's variants, or None. 자동은 컴퓨터의 시간대와 지역 설정을 바탕으로 컴퓨터 지역의 변형을 선택합니다. 컴퓨터의 위치는 조회하거나 어디에도 전송하지 않습니다.
+**옵션**: 자동, 미디어 언어의 변형 중 하나 또는 없음. 자동은 컴퓨터의 시간대와 지역 설정을 바탕으로 컴퓨터 지역의 변형을 선택합니다. 컴퓨터의 위치는 조회하거나 어디에도 전송하지 않습니다.
 
 **기본값**: 새 프로필은 자동, 이 설정이 생기기 전에 만든 프로필은 없음
 
@@ -452,7 +452,7 @@ whether the media window feature is enabled at all). -->
 
 M³는 Dropbox, OneDrive, iCloud Drive, Google Drive와 같은 클라우드 저장소 앱으로 동기화되는 폴더에서 집회에 미디어를 추가할 수 있습니다. 다른 사람들이 자신이 맡은 파트에 사용할 미디어를 준비해서 공유해 줄 때나 여러 대의 컴퓨터에서 M³를 사용할 때 유용합니다. 이 컴퓨터나 네트워크에 있는 폴더도 사용할 수 있습니다.
 
-M³는 공유 폴더 안에 예정된 집회마다 폴더를 만들고, 집회 날짜를 연-월-일 형식으로 적어 이름을 붙입니다(예: `2026-03-25`). 사진, 동영상, 오디오 파일 또는 JW 라이브러리 재생 목록을 집회 폴더에 넣으면 해당 집회의 미디어 목록에 자동으로 추가됩니다. 다른 날짜에 파일을 추가하려면 같은 방식으로 이름을 붙인 폴더를 만드십시오. 공유 폴더에 있는 그 밖의 항목은 무시됩니다.
+M³ creates a folder inside the shared folder for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`). 사진, 동영상, 오디오 파일 또는 JW 라이브러리 재생 목록을 집회 폴더에 넣으면 해당 집회의 미디어 목록에 자동으로 추가됩니다. 다른 날짜에 파일을 추가하려면 같은 방식으로 이름을 붙인 폴더를 만드십시오. 공유 폴더에 있는 그 밖의 항목은 무시됩니다.
 
 :::tip 참고
 

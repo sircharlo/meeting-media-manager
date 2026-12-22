@@ -98,7 +98,7 @@ Puwedeng awtomatikong i-download ang media para sa mga pulong ng mga Saksi ni Je
 
 Isinalin ng mga boluntaryo ang M³ mismo sa maraming wika. Puwede mong piliin ang wikang gusto mong makita sa interface ng M³, hiwalay sa wikang ginagamit sa pag-download ng media. Ibig sabihin, puwede mong gamitin ang M³ sa wikang gusto mo habang nagda-download ng media sa ibang sinusuportahang wika.
 
-For details about the secondary media language and subtitles, see the [FAQ](faq#language-support).
+Para sa detalye tungkol sa ikalawang wika ng media at mga subtitle, tingnan ang [FAQ](faq#language-support).
 
 ## Mga Kailangan ng System {#system-requirements}
 
