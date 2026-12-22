@@ -653,9 +653,9 @@ Ko se začne deljenje zaslona v Zoomu, se multimedijsko okno samodejno postavi v
 
 **Privzeto**: `false`
 
-### Upravljalnik Zoom shodov {#zoom-meeting-manager}
+### Upravitelj Zoom shoda {#zoom-meeting-manager}
 
-Upravljalnik Zoom shodov (beta, samo za Windows) upravlja namizno aplikacijo Zoom med vsakim shodom. Njegov nastavitveni pomočnik, ki se ponudi, ko ga vklopiš, te vodi skozi vsako avtomatizacijo.
+Upravitelj Zoom shoda (beta, samo za Windows) upravlja namizno aplikacijo Zoom med vsakim shodom. Njegov nastavitveni pomočnik, ki se ponudi, ko ga vklopiš, te vodi skozi vsako avtomatizacijo.
 
 #### Medtem ko M³ upravlja Zoom {#zoom-meeting-manager-overlay}
 
