@@ -68,7 +68,7 @@ Ang pangalan ng kongregasyon mo. Ginagamit ito para sa pag-oorganisa at pagpapak
 
 **Default**: Walang laman (kailangang itakda habang nagse-set up)
 
-### Media Language {#meeting-language}
+### Wika ng Media {#meeting-language}
 
 <!-- **Setting**: `lang` -->
 
@@ -78,7 +78,7 @@ Ang pangunahing wika para sa pag-download ng media. Dapat itong tugma sa wikang 
 
 **Default**: Ingles (E)
 
-### Secondary Media Language {#fallback-language}
+### Ikalawang Wika ng Media {#fallback-language}
 
 <!-- **Setting**: `langFallback` -->
 
@@ -92,13 +92,13 @@ Isa pang wika na gagamitin kapag hindi available ang media sa pangunahing wika.
 
 <!-- **Setting**: `langVariant` -->
 
-Some videos are also available in a regional variant of the media language, such as Canadian French for French. This setting chooses that variant, and only shows when the media language has one.
+May ilang video na available din sa regional na variant ng wika ng media, gaya ng Canadian French para sa French. Pinipili ng setting na ito ang variant na iyon, at lumalabas lang ito kapag may variant ang wika ng media.
 
 Kapag available ang isang video sa variant, ginagamit ng M³ ang version na iyon kung kasinghaba ito ng karaniwang version: pareho noon ang film na ito, na may sarili nitong soundtrack. Kung hindi pareho ang haba ng dalawa, baka mas lumang o mas bagong edisyon ng video ang version ng variant, kaya pinapanatili ng M³ ang karaniwang version at minamarkahan ang video sa listahan ng media ng orange na button. I-click ito para ihambing nang side by side ang dalawang version, na may mga larawan mula sa dalawa sa parehong mga sandali, at piliin ang gagamitin. Tinatandaan ng M³ ang pagpiling iyon para sa video.
 
-When the local version is the same film (or chosen by hand), M³ looks for it first, then the media language, then the secondary media language. Otherwise, M³ looks in the media language first, then the variant, then the secondary media language.
+Kapag parehong film ang lokal na version (o pinili nang manwal), hinahanap muna ito ng M³, pagkatapos ang wika ng media, at pagkatapos ang ikalawang wika ng media. Kung hindi, hinahanap muna ng M³ sa wika ng media, pagkatapos sa variant, at pagkatapos sa ikalawang wika ng media.
 
-**Options**: Automatic, one of the media language's variants, or None. Pinipili ng Awtomatiko ang variant ng rehiyon ng computer, batay sa time zone at regional settings nito. Hindi hinahanap o ipinapadala saanman ang lokasyon ng computer.
+**Mga opsiyon**: Awtomatiko, isa sa mga variant ng wika ng media, o Wala. Pinipili ng Awtomatiko ang variant ng rehiyon ng computer, batay sa time zone at regional settings nito. Hindi hinahanap o ipinapadala saanman ang lokasyon ng computer.
 
 **Default**: Awtomatiko para sa mga bagong profile, Wala para sa mga profile na ginawa bago pa umiral ang setting na ito
 
@@ -452,7 +452,7 @@ Nasa kategoryang **Mga Integration** ang mga setting na ito.
 
 Puwedeng magdagdag ang M³ ng media sa mga pulong mo mula sa isang folder na naka-sync gamit ang isang cloud storage app, gaya ng Dropbox, OneDrive, iCloud Drive o Google Drive. Nakakatulong ito kapag may ibang naghahanda ng media para sa kanilang bahagi at sine-share ito sa iyo, o kapag ginagamit ang M³ sa mahigit sa isang computer. Puwede ring gumamit ng folder sa computer na ito o sa network mo.
 
-Gumagawa ang M³ ng folder sa loob ng naka-share na folder para sa bawat darating na pulong, na ang pangalan ay ang petsa ng pulong sa ayos na taon-buwan-araw (halimbawa, `2026-03-25`). Maglagay ng mga larawan, video, audio file, o JW Library playlist sa folder ng isang pulong, at awtomatikong idaragdag ang mga ito sa listahan ng media ng pulong na iyon. Para magdagdag ng mga file para sa ibang araw, gumawa ng folder para dito, na pinangalanan sa ganoon ding paraan. Hindi papansinin ang iba pang laman ng naka-share na folder.
+M³ creates a folder inside the shared folder for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`). Maglagay ng mga larawan, video, audio file, o JW Library playlist sa folder ng isang pulong, at awtomatikong idaragdag ang mga ito sa listahan ng media ng pulong na iyon. Para magdagdag ng mga file para sa ibang araw, gumawa ng folder para dito, na pinangalanan sa ganoon ding paraan. Hindi papansinin ang iba pang laman ng naka-share na folder.
 
 :::tip Tip
 

@@ -68,7 +68,7 @@ Numele congregației tale. Acesta este folosit pentru organizare și afișare.
 
 **Implicit**: Gol (trebuie setat în timpul configurării)
 
-### Media Language {#meeting-language}
+### Limba conținutului media {#meeting-language}
 
 <!-- **Setting**: `lang` -->
 
@@ -78,7 +78,7 @@ Limba principală pentru descărcarea fișierelor media. Aceasta ar trebui să c
 
 **Implicit**: Engleză (E)
 
-### Secondary Media Language {#fallback-language}
+### Limbă secundară pentru conținutul media {#fallback-language}
 
 <!-- **Setting**: `langFallback` -->
 
@@ -92,13 +92,13 @@ O limbă secundară folosită când fișierele media nu sunt disponibile în lim
 
 <!-- **Setting**: `langVariant` -->
 
-Some videos are also available in a regional variant of the media language, such as Canadian French for French. This setting chooses that variant, and only shows when the media language has one.
+Unele videoclipuri sunt disponibile și într-o variantă regională a limbii conținutului media, cum ar fi franceza canadiană pentru franceză. Această setare alege varianta respectivă și apare doar când limba conținutului media are una.
 
 Când un videoclip este disponibil în variantă, M³ folosește acea versiune dacă este la fel de lungă ca cea obișnuită: atunci este același film, cu propria coloană sonoră. Dacă cele două nu au aceeași durată, versiunea variantei poate fi o ediție mai veche sau mai nouă a videoclipului, așa că M³ o păstrează pe cea obișnuită și marchează videoclipul în lista elementelor media cu un buton portocaliu. Fă clic pe el pentru a compara ambele versiuni una lângă alta, cu imagini preluate din ambele în aceleași momente, și alege versiunea de utilizat. M³ reține această alegere pentru videoclip.
 
-When the local version is the same film (or chosen by hand), M³ looks for it first, then the media language, then the secondary media language. Otherwise, M³ looks in the media language first, then the variant, then the secondary media language.
+Când versiunea regională este același film (sau este aleasă manual), M³ o caută mai întâi pe ea, apoi limba conținutului media, apoi limba secundară pentru conținutul media. În caz contrar, M³ caută mai întâi în limba conținutului media, apoi în variantă, apoi în limba secundară pentru conținutul media.
 
-**Options**: Automatic, one of the media language's variants, or None. Automat alege varianta regiunii computerului, în funcție de fusul orar și setările regionale. Locația computerului nu este căutată și nu este trimisă nicăieri.
+**Opțiuni**: Automat, una dintre variantele limbii conținutului media sau Niciunul. Automat alege varianta regiunii computerului, în funcție de fusul orar și setările regionale. Locația computerului nu este căutată și nu este trimisă nicăieri.
 
 **Implicit**: Automat pentru profilurile noi, Niciuna pentru profilurile create înainte de a exista această setare
 
@@ -452,7 +452,7 @@ Aceste setări se află în categoria **Integrări**.
 
 M³ poate adăuga conținut media în întrunirile tale dintr-un dosar sincronizat de o aplicație de stocare în cloud, cum ar fi Dropbox, OneDrive, iCloud Drive sau Google Drive. Aceasta este utilă când alții pregătesc conținut media pentru părțile lor și ți-l împărtășesc sau când M³ este folosit pe mai multe computere. Funcționează și un dosar de pe acest computer sau din rețeaua ta.
 
-M³ creează un dosar în dosarul partajat pentru fiecare întrunire viitoare, numit după data întrunirii scrisă ca an-lună-zi (de exemplu, `2026-03-25`). Pune fotografii, videoclipuri, fișiere audio sau liste de redare JW Library în dosarul unei întruniri și vor fi adăugate automat în lista elementelor media a acelei întruniri. Pentru a adăuga fișiere pentru altă zi, creează un dosar pentru acea zi, numit la fel. Orice altceva din dosarul partajat este ignorat.
+M³ creates a folder inside the shared folder for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`). Pune fotografii, videoclipuri, fișiere audio sau liste de redare JW Library în dosarul unei întruniri și vor fi adăugate automat în lista elementelor media a acelei întruniri. Pentru a adăuga fișiere pentru altă zi, creează un dosar pentru acea zi, numit la fel. Orice altceva din dosarul partajat este ignorat.
 
 :::tip Sfat
 

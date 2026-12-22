@@ -98,7 +98,7 @@ Mabalin nga automatiko a mai-download ti media para kadagiti gimong dagiti Saksi
 
 Ti M³ a mismo ket impatarus dagiti boluntario iti adu a lengguahe. Mabalinmo nga i-set ti lengguahe a kayatmo a maipakita iti interface ti M³, a saan a mainaig iti lengguahe a mausar iti panangi-download iti media. Kayat a sawen daytoy a mabalinmo nga usaren ti M³ iti kayatmo a lengguahe bayat nga agi-download-ka iti media iti aniaman a sabali a lengguahe a masuportaran.
 
-For details about the secondary media language and subtitles, see the [FAQ](faq#language-support).
+Para kadagiti detalye maipapan iti maikadua a lengguahe ti media ken subtitle, kitaem ti [Masansan a Maisalsaludsod](faq#language-support).
 
 ## Dagiti Kasapulan ti Sistema {#system-requirements}
 

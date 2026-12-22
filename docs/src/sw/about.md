@@ -98,7 +98,7 @@ Media za mikutano ya Mashahidi wa Yehova zinaweza kupakuliwa kiotomatiki katika 
 
 M³ yenyewe imetafsiriwa katika lugha nyingi na watu wa kujitolea. Unaweza kusanidi lugha unayotaka ionekane kwenye kiolesura cha M³, bila kujali lugha inayotumika kupakua media. Hii inamaanisha unaweza kutumia M³ katika lugha unayoipenda huku ukipakua media katika lugha nyingine yoyote inayosaidiwa.
 
-For details about the secondary media language and subtitles, see the [FAQ](faq#language-support).
+Kwa maelezo kuhusu lugha ya pili ya media na manukuu, ona [FAQ](faq#language-support).
 
 ## Mahitaji ya Mfumo {#system-requirements}
 

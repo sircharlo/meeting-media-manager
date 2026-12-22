@@ -68,7 +68,7 @@ A gyülekezet neve. Ez szervezési és megjelenítési célt szolgál.
 
 **Alapértelmezett**: Üres (a beállítás során kell megadni)
 
-### Media Language {#meeting-language}
+### Média nyelve {#meeting-language}
 
 <!-- **Setting**: `lang` -->
 
@@ -78,7 +78,7 @@ A média letöltéséhez használt elsődleges nyelv. Ennek meg kell felelnie a 
 
 **Alapértelmezett**: angol (E)
 
-### Secondary Media Language {#fallback-language}
+### Média másodlagos nyelve {#fallback-language}
 
 <!-- **Setting**: `langFallback` -->
 
@@ -92,13 +92,13 @@ Egy másodlagos nyelv, amelyet akkor kell használni, ha az elsődleges nyelven 
 
 <!-- **Setting**: `langVariant` -->
 
-Some videos are also available in a regional variant of the media language, such as Canadian French for French. This setting chooses that variant, and only shows when the media language has one.
+Néhány videó a média nyelvének egy regionális változatában is elérhető, például francia nyelvhez kanadai francia. Ez a beállítás választja ki ezt a változatot, és csak akkor látható, ha a média nyelvének van ilyen változata.
 
 Ha egy videó elérhető a változatban, az M³ akkor használja, ha olyan hosszú, mint a szokásos: ilyenkor ugyanaz a film, csak a saját hangsávjával. Ha a kettő nem egyforma hosszú, a változat verziója a videó régebbi vagy újabb kiadása lehet, ezért az M³ megtartja a szokásosat, és narancssárga gombbal jelöli meg a videót a médialistában. Kattintson rá a két változat egymás melletti összehasonlításához, mindkettőből ugyanazokból a pillanatokból származó képekkel, és válassza ki, melyiket használja. Az M³ megjegyzi ezt a választást a videóhoz.
 
-When the local version is the same film (or chosen by hand), M³ looks for it first, then the media language, then the secondary media language. Otherwise, M³ looks in the media language first, then the variant, then the secondary media language.
+Ha a helyi változat ugyanaz a film (vagy kézzel választotta), az M³ először azt keresi meg, majd a média nyelvét, majd a média másodlagos nyelvét. Ellenkező esetben az M³ először a média nyelvén, majd a változatban, majd a média másodlagos nyelvén keres.
 
-**Options**: Automatic, one of the media language's variants, or None. Az Automatikus a számítógép régiójának változatát választja ki, az időzónája és regionális beállításai alapján. A számítógép helyét az M³ nem kérdezi le, és nem küldi sehová.
+**Opciók**: Automatikus, a média nyelvének egyik változata vagy Semmi. Az Automatikus a számítógép régiójának változatát választja ki, az időzónája és regionális beállításai alapján. A számítógép helyét az M³ nem kérdezi le, és nem küldi sehová.
 
 **Alapértelmezett**: Automatikus az új profiloknál, Nincs a beállítás megjelenése előtt létrehozott profiloknál
 
@@ -452,7 +452,7 @@ Ezek a beállítások az **Integrációk** kategóriában találhatók.
 
 Az M³ egy felhőtárhely-alkalmazás, például a Dropbox, a OneDrive, az iCloud Drive vagy a Google Drive által szinkronizált mappából is hozzá tud adni médiát az összejövetelekhez. Ez akkor hasznos, ha mások készítik elő a programrészeikhez tartozó médiát, és megosztják Önnel, vagy ha az M³-at több számítógépen is használják. Egy ezen a számítógépen vagy a hálózaton lévő mappa is megfelel.
 
-Az M³ a megosztott mappán belül minden közelgő összejövetelhez létrehoz egy mappát, amelynek neve az összejövetel dátuma év-hónap-nap formában (például `2026-03-25`). Tegyen fényképeket, videókat, hangfájlokat vagy JW Library lejátszási listákat egy összejövetel mappájába, és ezek automatikusan bekerülnek az adott összejövetel médialistájába. Ha egy másik napra szeretne fájlokat hozzáadni, hozzon létre neki egy ugyanígy elnevezett mappát. A megosztott mappában lévő minden más tartalmat az M³ figyelmen kívül hagy.
+M³ creates a folder inside the shared folder for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`). Tegyen fényképeket, videókat, hangfájlokat vagy JW Library lejátszási listákat egy összejövetel mappájába, és ezek automatikusan bekerülnek az adott összejövetel médialistájába. Ha egy másik napra szeretne fájlokat hozzáadni, hozzon létre neki egy ugyanígy elnevezett mappát. A megosztott mappában lévő minden más tartalmat az M³ figyelmen kívül hagy.
 
 :::tip Tipp
 

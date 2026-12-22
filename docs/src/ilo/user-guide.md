@@ -349,7 +349,7 @@ Inayon ti media manipud iti folder a naka-sync babaen ti app ti cloud storage, k
 
 1. **I-on Daytoy** - Piliem ti "Wen" no agsaludsod ti setup wizard maipapan kadagiti app ti cloud storage, wenno mapan iti **Dagiti Setting** > **Dagiti Integration** > **Nai-share a folder** sa i-on-mo ti **Inayon ti media manipud iti nai-share a folder**
 2. **Pilien ti Folder** - Agpili iti folder iti uneg ti cloud storage-mo, nasaysayaat no baro a folder nga us-usaren laeng para iti daytoy
-3. **Dagiti Folder nga Addaan iti Petsa** - Mangaramid ti M³ iti folder iti uneg daytoy para iti tunggal sumaruno a gimong, a ti naganna ket ti petsa ti gimong a naisurat kas tawen-bulan-aldaw (kas pagarigan, `2026-03-25`)
+3. **Dated Folders** - M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`)
 4. **Inayon Dagiti File** - Ikabil dagiti ladawan, video, file ti audio, wenno playlist ti JW Library iti folder ti maysa a gimong, ket automatiko a mainayon dagitoy iti listaan ti media dayta a gimong. Para iti sabali nga aldaw, agaramid iti folder a kasta met ti pannakanaganna
 5. **Dagiti Napalabas a Folder** - No nalpasen ti maysa a lawas, i-delete ti M³ dagiti folder dayta a lawas agraman dagiti file iti uneg dagitoy, para iti amin nga agus-usar iti nai-share a folder. I-off ti **I-delete dagiti folder dagiti napalabas a gimong** tapno saan a mai-delete dagitoy
 
@@ -445,7 +445,7 @@ I-set up dagiti custom a keyboard shortcut para iti epektibo a panagusar:
 
 - Sukimatem ti setting ti lengguahe ti media
 - Siguraduem nga adda ti lengguahe iti JW.org
-- Try a secondary media language
+- Padasem ti maikadua a lengguahe ti media
 - Sukimatem ti setting ti lengguahe ti app
 
 #### Nalipatan a PIN ti Setting {#user-guide-forgotten-settings-pin}

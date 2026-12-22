@@ -35,7 +35,7 @@ M³ prend en charge Windows, macOS et Linux :
 - **Médias** : Téléchargez des médias dans l'une des centaines de langues disponibles sur le site officiel des Témoins de Jéhovah
 - **Interface de l'application** : Utilisez l'interface de M³ dans de nombreuses langues différentes
 - **Paramètres indépendants** : Vous pouvez utiliser l'interface dans une langue tout en téléchargeant des médias dans une autre
-- **Secondary media language**: Choose a language to use when media isn't available in the media language
+- **Langue secondaire des médias** : Choisissez une langue à utiliser lorsque les médias ne sont pas disponibles dans la langue des médias
 - **Prise en charge des sous-titres** : Téléchargez et affichez les sous-titres dans différentes langues
 
 ## Installation et configuration {#installation-setup}
@@ -183,7 +183,7 @@ M³ n'inclut pas de fonctionnalité d'enregistrement intégrée, mais il peut ai
 Si vous conservez les fichiers pour les réunions dans une application de stockage cloud comme Dropbox, OneDrive, iCloud Drive ou Google Drive, M³ peut les ajouter automatiquement à la bonne réunion :
 
 1. Choisissez un dossier dans votre application de stockage cloud, dans l'assistant de configuration ou dans **Paramètres** > **Intégrations** > **Dossier partagé**. Le mieux est d'utiliser un nouveau dossier réservé à cet usage.
-2. M³ y crée un dossier pour chaque réunion à venir, nommé d'après la date de la réunion écrite sous la forme année-mois-jour (par exemple, `2026-03-25`).
+2. M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`).
 3. Placez des photos, des vidéos, des fichiers audio ou des listes de lecture JW Library dans le dossier d'une réunion quand vous en avez besoin. Ils sont ajoutés à la liste des médias de cette réunion, sur chaque ordinateur qui utilise ce dossier.
 4. Pour ajouter des fichiers pour un autre jour, créez un dossier pour ce jour, nommé de la même façon.
 
@@ -262,7 +262,7 @@ Vérifiez ces paramètres de langue :
 1. **Langue de l'interface** : Vérifiez votre paramètre de langue d'affichage
 2. **Langue des médias** : Vérifiez la langue de téléchargement de vos médias
 3. **Disponibilité de la langue** : Assurez-vous que la langue est disponible sur le site officiel des Témoins de Jéhovah
-4. **Secondary Media Language**: Try setting a secondary media language
+4. **Langue secondaire des médias** : Essayez de définir une langue secondaire des médias
 
 ### :wrench: M³ ne s'ouvre plus après une mise à jour. Que dois-je faire ? {#faq-update-interrupted}
 

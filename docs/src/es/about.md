@@ -98,7 +98,7 @@ Los archivos multimedia para las reuniones de los testigos de Jehová se pueden 
 
 Voluntarios han traducido M³ a muchos idiomas. Puedes configurar el idioma que quieres que se muestre en la interfaz de M³, independientemente del idioma usado para descargar archivos multimedia. Esto significa que puedes usar M³ en el idioma que prefieras mientras descargas archivos multimedia en cualquier otro idioma compatible.
 
-For details about the secondary media language and subtitles, see the [FAQ](faq#language-support).
+Para más detalles sobre el idioma secundario de los archivos multimedia y los subtítulos, consulta las [Preguntas frecuentes](faq#language-support).
 
 ## Requisitos del sistema {#system-requirements}
 

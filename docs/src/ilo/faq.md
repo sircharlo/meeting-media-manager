@@ -35,7 +35,7 @@ Suportaran ti M³ ti Windows, macOS, ken Linux:
 - **Media**: I-download ti media iti aniaman kadagiti ginasut a lengguahe nga adda iti opisial a website dagiti Saksi ni Jehova
 - **Interface ti App**: Usarem ti interface ti M³ iti adu a nadumaduma a lengguahe
 - **Naisalumina a Setting**: Mabalinmo nga usaren ti interface iti maysa a lengguahe bayat nga agi-download-ka iti media iti sabali a lengguahe
-- **Secondary media language**: Choose a language to use when media isn't available in the media language
+- **Maikadua a lengguahe ti media**: Agpili iti lengguahe a mausar no awan ti media iti lengguahe ti media
 - **Suporta para kadagiti subtitle**: I-download ken ipakita dagiti subtitle iti nadumaduma a lengguahe
 
 ## Panangi-install ken Setup {#installation-setup}
@@ -183,7 +183,7 @@ Awan ti naikabil a recorder iti M³, ngem makatulong dayta a mangkontrol iti pan
 No idulinmo dagiti file para kadagiti gimong iti cloud storage nga app a kas iti Dropbox, OneDrive, iCloud Drive wenno Google Drive, mabalin nga automatiko nga inayon ti M³ dagitoy iti husto a gimong:
 
 1. Pumilika iti folder iti cloud storage nga app-mo, iti setup wizard wenno iti **Dagiti Setting** > **Dagiti Integration** > **Nai-share a folder**. Nasaysayaat no baro a folder a para laeng iti daytoy.
-2. Agaramid ti M³ iti folder iti uneg dayta para iti tunggal sumaruno a gimong, a nanaganan iti petsa ti gimong a naisurat kas tawen-bulan-aldaw (kas pagarigan, `2026-03-25`).
+2. M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`).
 3. Ikabilmo dagiti ladawan, video, audio file wenno playlist ti JW Library iti folder ti maysa a gimong no kasapulam. Mainayon dagitoy iti listaan ti media dayta a gimong, iti tunggal kompiuter nga agus-usar iti isu met laeng a folder.
 4. Tapno agnayon iti file para iti sabali nga aldaw, agaramidka iti folder para iti dayta, a nanaganan iti isu met laeng a wagas.
 
@@ -262,7 +262,7 @@ Sukimatem dagitoy a setting ti lengguahe:
 1. **Lengguahe ti App**: Sukimatem ti setting ti lengguahe ti app
 2. **Lengguahe ti Media**: Sukimatem ti lengguahe a pangi-download-mo iti media
 3. **Kaadda iti Lengguahe**: Siguraduem a magun-od ti lengguahe ti media iti opisial a website dagiti Saksi ni Jehova
-4. **Secondary Media Language**: Try setting a secondary media language
+4. **Maikadua a Lengguahe ti Media**: Padasem ti agpili iti maikadua a lengguahe ti media
 
 ### :wrench: Saan a mailukat ti M³ kalpasan ti update. Ania ti rumbeng nga aramidek? {#faq-update-interrupted}
 

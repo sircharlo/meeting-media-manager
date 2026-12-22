@@ -35,7 +35,7 @@ O M³ funciona no Windows, macOS e Linux:
 - **Mídias**: Baixe mídias em qualquer uma das centenas de idiomas disponíveis no site oficial das Testemunhas de Jeová
 - **Interface do aplicativo**: Use a interface do M³ em vários idiomas diferentes
 - **Configurações independentes**: Você pode usar a interface em um idioma e baixar as mídias em outro
-- **Secondary media language**: Choose a language to use when media isn't available in the media language
+- **Idioma secundário de mídia**: Escolha um idioma para usar quando a mídia não estiver disponível no idioma de mídia
 - **Suporte a legendas**: Baixe e exiba legendas em vários idiomas
 
 ## Instalação e configuração {#installation-setup}
@@ -183,7 +183,7 @@ O M³ não tem um gravador próprio, mas pode ajudar a controlar a gravação de
 Se você guarda arquivos para as reuniões em um aplicativo de armazenamento em nuvem, como Dropbox, OneDrive, iCloud Drive ou Google Drive, o M³ pode adicioná-los automaticamente à reunião certa:
 
 1. Escolha uma pasta no seu aplicativo de armazenamento em nuvem, no assistente de configuração ou em **Configurações** > **Integrações** > **Pasta compartilhada**. O melhor é usar uma pasta nova, só para isso.
-2. O M³ cria dentro dela uma pasta para cada reunião futura, com a data da reunião no formato ano-mês-dia (por exemplo, `2026-03-25`).
+2. M³ creates a folder inside it for each upcoming meeting, named with the meeting's date written as year-month-day, then its weekday (for example, `2026-03-25 Wednesday`).
 3. Coloque fotos, vídeos, arquivos de áudio ou listas de reprodução do JW Library na pasta de uma reunião sempre que precisar. Eles são adicionados à lista de mídias dessa reunião em todos os computadores que usam a mesma pasta.
 4. Para adicionar arquivos para outro dia, crie uma pasta para ele, com o nome no mesmo formato.
 
@@ -262,7 +262,7 @@ Verifique estas configurações de idioma:
 1. **Idioma da interface**: Verifique a configuração do idioma de exibição
 2. **Idioma da mídia**: Verifique o idioma de download da mídia
 3. **Disponibilidade do idioma**: Certifique-se de que o idioma da mídia está disponível no site oficial das Testemunhas de Jeová
-4. **Secondary Media Language**: Try setting a secondary media language
+4. **Idioma secundário de mídia**: Tente configurar um idioma secundário de mídia
 
 ### :wrench: O M³ não abre depois de uma atualização. O que devo fazer? {#faq-update-interrupted}
 
