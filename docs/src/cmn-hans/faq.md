@@ -281,16 +281,16 @@ M³ 在您的电脑上播放带有声音的媒体，但当使用 OBS Studio 时�
 
 ### :radioactive: 如何报告问题？ {#how-do-i-report-an-issue}
 
-1. Click the M³ logo at the top left of M³ to open the About window.
-2. Click **Send a debug package**. A debug package tells M³'s developers what M³ was doing, without anything that could identify you or your congregation. You can see exactly what it holds before you send it, and only the developers can see it. When it's sent, M³ gives you a short code.
-3. Click **Report the problem on GitHub**. This opens the bug report form on GitHub with your M³ version, your operating system and the code already filled in. If you report the problem later, click **Report a problem** in the About window, or [file an issue](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) and paste the code in the **Debug package code** field.
-4. Describe what happened and how to make it happen again, and add screenshots or error messages if you have any.
+1. 点击 M³ 左上角的 M³ 标志，打开“关于本应用”窗口。
+2. 点击**发送调试包**。调试包会告诉 M³ 的开发者 M³ 当时在做什么，但不包含任何可能识别出你或你的会众的信息。发送之前，你可以确切地看到其中包含的内容，而且只有开发者能看到它。发送后，M³ 会给你一个简短的代码。
+3. 点击**在 GitHub 上报告问题**。这会打开 GitHub 上的错误报告表单，其中已填好你的 M³ 版本、操作系统和代码。如果你稍后再报告问题，请在“关于本应用”窗口中点击**报告问题**，或者[提交 Issue](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml)，并将代码粘贴到 **Debug package code** 字段中。
+4. 描述发生了什么以及如何重现问题，如果有截图或错误信息，也请一并附上。
 
 ### :new: 如何提出新功能或改进建议？ {#how-can-i-request-a-new-feature-or-enhancement}
 
-If you know what you'd like M³ to do, [request a feature](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml) on GitHub. Describe the problem it would solve and how you'd like it to work.
+如果你清楚希望 M³ 做什么，请在 GitHub 上[提交功能请求](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml)。请说明它要解决什么问题，以及你希望它如何运作。
 
-If you have an idea you'd like to talk over first, [start an idea discussion](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas). A rough idea is fine: others can help shape it.
+如果你有想先和大家讨论的想法，请[发起想法讨论](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas)。想法还不成熟也没关系：其他人可以帮忙完善它。
 
 ### :handshake: 我想贡献代码，该怎么做？ {#how-can-i-contribute-some-code}
 
