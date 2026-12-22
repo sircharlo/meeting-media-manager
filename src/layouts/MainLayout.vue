@@ -174,6 +174,7 @@ import {
   clearMeetingCheckStatusPruneTimers,
   downloadSongbookVideos,
   getJwMepsInfo,
+  isWatchedItemInFolder,
   isWatchedItemOfFile,
   setUrlVariables,
   watchedItemMapper,
@@ -713,6 +714,23 @@ async function handleAddWatchFolderEvent(
   sortMediaItems(dayObj.mediaSections);
 }
 
+/**
+ * A dated folder that appeared (it's about to be read again) or went away:
+ * takes its files' items off the list. Only that folder's, since a date can
+ * have more than one (`2026-12-27` and `2026-12-27 Sunday`).
+ */
+function handleDayFolderEvent(
+  dayObj: DateInfo,
+  day: string,
+  folderPath?: string,
+) {
+  if (!folderPath) return;
+  removeWatchedItems(
+    dayObj,
+    (item) => !!item && isWatchedItemInFolder(item, day, folderPath),
+  );
+}
+
 async function handleUnlinkCleanup(changedPath: string) {
   try {
     const filename = basename(changedPath);
@@ -828,7 +846,7 @@ const updateWatchFolderRef = async ({
       /* falls through */
 
       case 'unlinkDir':
-        removeWatchedItems(dayObj, (item) => item?.source === 'watched');
+        handleDayFolderEvent(dayObj, day, changedPath);
         break;
 
       case 'unlink':

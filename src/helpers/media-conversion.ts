@@ -6,6 +6,7 @@ import { getTodaysMeetingStartDateTime } from 'src/helpers/date';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { getThumbnailUrl, setupFFmpeg } from 'src/helpers/fs';
 import { createTemporaryNotification } from 'src/helpers/notifications';
+import { getDatedFolderDate } from 'src/shared/dated-folders';
 import { log, uuid } from 'src/shared/vanilla';
 import { correctNow } from 'src/utils/correct-time';
 import { getConvertedMediaPath, getTempPath } from 'src/utils/fs';
@@ -66,7 +67,6 @@ const t = (key: string, values?: number | Record<string, unknown>) =>
 // Extensions whose container holds the converted H.264 / AAC as is, so the
 // converted file can take the original's place, path and all.
 const IN_PLACE_EXTENSIONS = new Set(['m4a', 'm4v', 'mov', 'mp4']);
-const DATE_FOLDER_NAME = /^\d{4}-\d{2}-\d{2}$/;
 const MEETING_SOON_MINUTES = 60;
 const NOTICE_GROUPING_MS = 1500;
 const MOVE_RETRIES = 5;
@@ -350,8 +350,9 @@ const hashOf = async (text: string) => {
  * and modification time in `key`: a replaced file needs converting again).
  */
 const getWatchedConversionPath = async (sourcePath: string, key: string) => {
-  const dateFolder = basename(dirname(sourcePath));
-  const folder = DATE_FOLDER_NAME.test(dateFolder) ? dateFolder : 'undated';
+  // Just the date of a folder named `2026-12-27 Sunday`: the cache cleanup
+  // knows a dated folder by its name being a date.
+  const folder = getDatedFolderDate(basename(dirname(sourcePath))) ?? 'undated';
   const name = basename(sourcePath, extname(sourcePath));
   // The same path either way: the folder watcher reports Windows paths with
   // backslashes, items carry them as file URLs.

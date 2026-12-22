@@ -67,6 +67,10 @@ import {
 import { createTemporaryNotification } from 'src/helpers/notifications';
 import { LAST_USED_FILENAME, updateLastUsedDate } from 'src/helpers/usage';
 import {
+  getDatedFolderDate,
+  getDatedFolderName,
+} from 'src/shared/dated-folders';
+import {
   getCloudStorageProvider,
   getFilesystemErrorCode,
   isCloudStoragePath,
@@ -206,19 +210,34 @@ export const ensureWatchedMeetingDayFolders = async () => {
 
     const jwStore = useJwStore();
     const days = jwStore.lookupPeriod[currentCongregation] ?? [];
-    const meetingDayFolders = days
-      .filter((day) => {
-        if (!day.date || !currentStateStore.getMeetingType(day.date)) {
-          return false;
-        }
+    const meetingDays = days.filter((day) => {
+      if (!day.date || !currentStateStore.getMeetingType(day.date)) {
+        return false;
+      }
 
-        return Object.values(day.mediaSections ?? {}).some((section) =>
-          section.items?.some((item) => mediaItemIsDynamic(item)),
-        );
-      })
-      .map((day) => formatDate(day.date, 'YYYY-MM-DD'));
+      return Object.values(day.mediaSections ?? {}).some((section) =>
+        section.items?.some((item) => mediaItemIsDynamic(item)),
+      );
+    });
+    if (!meetingDays.length) return;
 
-    for (const folderName of new Set(meetingDayFolders)) {
+    // A date that already has a folder keeps it, whatever comes after its
+    // date: one made before the weekday was added, by M³ in another
+    // language, or renamed by hand.
+    const datesWithFolder = new Set(
+      (await readdir(watchFolder))
+        .filter((entry) => entry.isDirectory)
+        .map((entry) => getDatedFolderDate(entry.name)),
+    );
+    const weekdays = i18n.global.t('days-long').split('_');
+    const newFolderDates = new Set(
+      meetingDays
+        .map(({ date }) => formatDate(date, 'YYYY-MM-DD'))
+        .filter((folderDate) => !datesWithFolder.has(folderDate)),
+    );
+
+    for (const folderDate of newFolderDates) {
+      const folderName = getDatedFolderName(folderDate, weekdays);
       await ensureDir(join(watchFolder, folderName)); // NOSONAR: sequential - avoid flooding the network drive
     }
   } catch (error) {
@@ -4673,6 +4692,27 @@ export const isWatchedItemOfFile = (
   item.source === 'watched' &&
   (item.fileUrl === pathToFileURL(watchedItemPath) ||
     item.uniqueId === getWatchedItemId(parentDate, watchedItemPath));
+
+/**
+ * Whether an item is one of a watched dated folder's files', since a date can
+ * have more than one folder (`2026-12-27` and `2026-12-27 Sunday`). An item
+ * whose id doesn't hold its file's path (a playlist's) counts as being in
+ * every folder of its date.
+ * @param parentDate The folder's date.
+ * @param folderPath The folder, as the folder watcher reports it.
+ */
+export const isWatchedItemInFolder = (
+  item: MediaItem,
+  parentDate: string,
+  folderPath: string,
+) => {
+  if (item.source !== 'watched') return false;
+  const fileIdStart = sanitizeId(`${formatDate(parentDate, 'YYYYMMDD')}-file:`);
+  if (!item.uniqueId.startsWith(fileIdStart)) return true;
+  return item.uniqueId.startsWith(
+    getWatchedItemId(parentDate, `${folderPath}/`),
+  );
+};
 
 export const watchedItemMapper: (
   parentDate: string,

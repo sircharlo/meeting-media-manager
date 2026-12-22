@@ -12,8 +12,9 @@ export type WatchFolderEvent = Record<string, string>;
 // Generous, as one event can do slow work on a cloud-synced folder.
 const DEFAULT_EVENT_TIMEOUT_MS = 2 * 60_000;
 
-// A day-folder event removes every watched item of its day, so it affects
-// every file of that day, not just its own path.
+// A day-folder event removes the watched items of its folder (and those of
+// playlists, of its whole day), so it can affect every file of that day, not
+// just its own path.
 const DAY_FOLDER_EVENTS = new Set(['addDir', 'unlinkDir']);
 
 /**

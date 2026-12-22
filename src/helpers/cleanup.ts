@@ -11,6 +11,7 @@ import { updateLookupPeriod } from 'src/helpers/date';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { listLanguageVariants } from 'src/helpers/language-variants';
 import { getLastUsedDate, LAST_USED_FILENAME } from 'src/helpers/usage';
+import { getDatedFolderDate } from 'src/shared/dated-folders';
 import { log } from 'src/shared/vanilla';
 import { dateFromString, getSpecificWeekday, isInPast } from 'src/utils/date';
 import {
@@ -406,12 +407,25 @@ export const removeCongregationCache = async (
 /**
  * Matches the two date-folder name shapes this app creates:
  * `YYYYMMDD` (Additional Media, per-congregation) and `YYYY-MM-DD`
- * (folderToWatch, mediaAutoExportFolder) - see dateFromString's
- * parseStringToDate for the same pair of formats.
+ * (mediaAutoExportFolder, converted media) - see dateFromString's
+ * parseStringToDate for the same pair of formats. The shared folder's
+ * meeting folders can have more after the date (see getDatedFolderDate).
  */
 const DATE_FOLDER_NAME = /^(?:\d{8}|\d{4}-\d{2}-\d{2})$/;
 
-const cleanDateFolders = async (root?: string) => {
+const getDateFolderDate = (name: string) =>
+  DATE_FOLDER_NAME.test(name) ? name : undefined;
+
+/**
+ * Deletes a folder's date folders whose week is over.
+ * @param root The folder holding them.
+ * @param getFolderDate A folder's date, or undefined if it isn't a date
+ * folder.
+ */
+const cleanDateFolders = async (
+  root?: string,
+  getFolderDate: (name: string) => string | undefined = getDateFolderDate,
+) => {
   if (!root || !(await pathExists(root))) return;
 
   const folders = await readdir(root);
@@ -420,8 +434,10 @@ const cleanDateFolders = async (root?: string) => {
     folders
       .filter((f) => f.isDirectory)
       .filter((f) => !f.name.includes('.jwlplaylist'))
-      .filter((f) => DATE_FOLDER_NAME.test(f.name))
-      .filter((f) => isInPast(getSpecificWeekday(f.name, 6)))
+      .filter((f) => {
+        const date = getFolderDate(f.name);
+        return !!date && isInPast(getSpecificWeekday(date, 6));
+      })
       .map((f) => remove(join(root, f.name))),
   );
 };
@@ -1034,7 +1050,7 @@ export const cleanCache = async () => {
       settings?.folderToWatch &&
       settings?.deletePastWatchedFolders
     ) {
-      void cleanDateFolders(settings.folderToWatch);
+      void cleanDateFolders(settings.folderToWatch, getDatedFolderDate);
     }
   } catch (error) {
     ok = false;

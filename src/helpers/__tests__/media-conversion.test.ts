@@ -461,6 +461,26 @@ describe('media-conversion', () => {
       ).resolves.toBe(destination);
     });
 
+    it("keeps the copy of a file in a folder named with its weekday in its date's folder", async () => {
+      const source = '/watch/2026-11-13 Friday/clip.avi';
+      const { helper, items, store } = await load([
+        item(source, { source: 'watched' }),
+      ]);
+      store.checks[source] = { key: '2000:100', problem: PICTURE };
+
+      helper.startMediaConversion(items);
+      await settle();
+
+      const destination = String(fs.rename.mock.calls[0]?.[1]);
+      // The cache cleanup only knows folders named with a date alone.
+      expect(destination).toMatch(
+        /^\/cache\/Converted Media\/2026-11-13\/clip-[0-9a-f]{12}\.mp4$/,
+      );
+      await expect(helper.findWatchedConversion(source)).resolves.toBe(
+        destination,
+      );
+    });
+
     it('waits for a watched file to stop playing before its item plays the copy', async () => {
       const source = '/watch/2026-11-13/clip.avi';
       const { helper, items, store } = await load([
