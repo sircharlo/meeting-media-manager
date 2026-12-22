@@ -281,20 +281,16 @@ Az ilyen megszakadás elkerülése érdekében az M³ Windows rendszeren a letö
 
 ### :radioactive: Hogyan tudok problémát jelenteni? {#how-do-i-report-an-issue}
 
-Kérjük, [jelentse a problémát](https://github.com/sircharlo/meeting-media-manager/issues) a hivatalos GitHub-tárolóban. Az alábbiakat írja bele:
-
-- A probléma részletes leírása
-- A probléma reprodukálásának lépései
-- Az operációs rendszer és az M³ verziója
-- Bármilyen hibaüzenet, naplófájl és képernyőkép
+1. Click the M³ logo at the top left of M³ to open the About window.
+2. Click **Send a debug package**. A debug package tells M³'s developers what M³ was doing, without anything that could identify you or your congregation. You can see exactly what it holds before you send it, and only the developers can see it. When it's sent, M³ gives you a short code.
+3. Click **Report the problem on GitHub**. This opens the bug report form on GitHub with your M³ version, your operating system and the code already filled in. If you report the problem later, click **Report a problem** in the About window, or [file an issue](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) and paste the code in the **Debug package code** field.
+4. Describe what happened and how to make it happen again, and add screenshots or error messages if you have any.
 
 ### :new: Hogyan kérhetek új funkciót vagy fejlesztést? {#how-can-i-request-a-new-feature-or-enhancement}
 
-Kérjük, [nyisson egy beszélgetést](https://github.com/sircharlo/meeting-media-manager/discussions) a hivatalos GitHub-tárolóban. Írja le:
+If you know what you'd like M³ to do, [request a feature](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml) on GitHub. Describe the problem it would solve and how you'd like it to work.
 
-- A funkció, amelyet szívesen látna
-- Milyen előnyökkel járna ez a felhasználók számára
-- Bármilyen speciális igény vagy elképzelés
+If you have an idea you'd like to talk over first, [start an idea discussion](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas). A rough idea is fine: others can help shape it.
 
 ### :handshake: Hogyan járulhatok hozzá a kódhoz? {#how-can-i-contribute-some-code}
 

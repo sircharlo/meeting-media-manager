@@ -281,20 +281,16 @@ Para evitar que esto ocurra, en Windows, M³ instala una actualización descarga
 
 ### :radioactive: ¿Cómo reporto un problema? {#how-do-i-report-an-issue}
 
-[Reporta un problema](https://github.com/sircharlo/meeting-media-manager/issues) en el repositorio oficial de GitHub. Incluye:
-
-- Una descripción detallada del problema
-- Los pasos para reproducir el problema
-- Tu sistema operativo y la versión de M³
-- Cualquier mensaje de error, registro y captura de pantalla
+1. Haz clic en el logo de M³, en la esquina superior izquierda, para abrir la ventana "Acerca de".
+2. Haz clic en **Enviar un paquete de diagnóstico**. Un paquete de diagnóstico les indica a los desarrolladores de M³ lo que estaba haciendo M³, sin nada que pueda identificarte a ti o a tu congregación. Puedes ver exactamente lo que contiene antes de enviarlo, y solo los desarrolladores pueden verlo. Una vez enviado, M³ te da un código corto.
+3. Haz clic en **Reportar el problema en GitHub**. Esto abre el formulario de reporte de errores de GitHub con tu versión de M³, tu sistema operativo y el código ya completados. Si reportas el problema más tarde, haz clic en **Reportar un problema** en la ventana "Acerca de", o [abre un reporte de error](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) y pega el código en el campo **Debug package code**.
+4. Describe qué pasó y cómo reproducirlo, y añade capturas de pantalla o mensajes de error si los tienes.
 
 ### :new: ¿Cómo puedo solicitar una nueva función o mejora? {#how-can-i-request-a-new-feature-or-enhancement}
 
-[Abre una conversación](https://github.com/sircharlo/meeting-media-manager/discussions) en el repositorio oficial de GitHub. Describe lo siguiente:
+Si sabes lo que te gustaría que hiciera M³, [solicita una función](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml) en GitHub. Describe el problema que resolvería y cómo te gustaría que funcionara.
 
-- La función que te gustaría ver
-- Cómo beneficiaría a los usuarios
-- Cualquier requisito o preferencia específicos
+Si tienes una idea que te gustaría comentar primero, [abre una conversación sobre tu idea](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas). Basta con una idea aproximada: otros pueden ayudar a darle forma.
 
 ### :handshake: ¿Cómo puedo contribuir con código? {#how-can-i-contribute-some-code}
 

@@ -281,20 +281,16 @@ Para evitar isto, no Windows, o M³ instala uma atualização descarregada da pr
 
 ### :radioactive: Como posso comunicar um problema? {#how-do-i-report-an-issue}
 
-Por favor, [comunique o problema](https://github.com/sircharlo/meeting-media-manager/issues) no repositório oficial do GitHub. Inclua:
-
-- Uma descrição detalhada do problema
-- Os passos para reproduzir o problema
-- O seu sistema operativo e a versão do M³
-- Quaisquer mensagens de erro, registos e capturas de ecrã
+1. Click the M³ logo at the top left of M³ to open the About window.
+2. Click **Send a debug package**. A debug package tells M³'s developers what M³ was doing, without anything that could identify you or your congregation. You can see exactly what it holds before you send it, and only the developers can see it. When it's sent, M³ gives you a short code.
+3. Click **Report the problem on GitHub**. This opens the bug report form on GitHub with your M³ version, your operating system and the code already filled in. If you report the problem later, click **Report a problem** in the About window, or [file an issue](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) and paste the code in the **Debug package code** field.
+4. Describe what happened and how to make it happen again, and add screenshots or error messages if you have any.
 
 ### :new: Como posso pedir uma nova funcionalidade ou uma melhoria? {#how-can-i-request-a-new-feature-or-enhancement}
 
-Por favor, [abra uma discussão](https://github.com/sircharlo/meeting-media-manager/discussions) no repositório oficial do GitHub. Descreva:
+If you know what you'd like M³ to do, [request a feature](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml) on GitHub. Describe the problem it would solve and how you'd like it to work.
 
-- A funcionalidade que gostaria de ver
-- De que forma beneficiaria os utilizadores
-- Quaisquer requisitos ou preferências específicos
+If you have an idea you'd like to talk over first, [start an idea discussion](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas). A rough idea is fine: others can help shape it.
 
 ### :handshake: Como posso contribuir com código? {#how-can-i-contribute-some-code}
 

@@ -11,6 +11,7 @@
 - ✨ **OBS Studio 和 Zoom**：新设置**通过 OBS Studio 共享图片，通过 Zoom 共享视频**让两个集成在都设置好时协同工作：图片通过 OBS Studio 的图片场景或媒体场景在 Zoom 中显示，而视频和其他媒体直接在 Zoom 中共享，OBS Studio 保持在摄像头场景。此设置默认关闭，位于“设置”的 OBS Studio 下。
 - ✨ **远程显示**：新设置 **始终以列表显示举手的参与者** 会让已举手的 Zoom 参与者始终显示在计时器旁的编号列表中，而不是显示黄色大手和姓名行，即使没有使用聚焦布局，也没有显示图片或视频。此设置默认关闭，位于“设置”的“远程显示”下。
 - ✨ **本地语言变体**：如果官方网站提供视频的区域版本，可以使用该版本，例如加拿大的法语会众可以使用加拿大法语版本。如果该版本与常规版本时长相同，M³ 会使用它，因为这时它是同一部影片，只是音轨不同。如果时长不同，就是不同的影片：M³ 会保留常规版本，并在媒体列表中标记该视频。点击该按钮会打开两个版本的并排比较，画面取自两个版本的同一时刻，供你选择要使用的版本。媒体语言下方的**本地语言变体**新设置会根据这台计算机的时区和区域设置选择变体，不会查询其位置。新配置默认开启此设置。现有配置保持关闭，当所在地区有变体时，M³ 会给出建议。视频浏览器也会标出有本地变体的视频。
+- ✨ **Debug Packages**: When something goes wrong, send M³'s developers a debug package from the About window: information about your system, M³'s log of its last 5 sessions, its settings and what it was doing. Choose which of these to send, and see exactly what each one holds first. M³ leaves out what could identify you or your congregation, such as names, notes, passwords and the names of your folders and files, and only the developers can see it. The package gets a short code: **Report the problem on GitHub** opens the bug report form with that code, M³'s version and your operating system already filled in. **Report a problem**, also in the About window, suggests sending a package first, once per session.
 
 ## v26.12.3
 

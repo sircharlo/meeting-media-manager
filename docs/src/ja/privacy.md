@@ -1,6 +1,6 @@
 # プライバシーポリシー {#privacy-policy}
 
-施行日：2026年12月21日
+Effective date: December 22, 2026
 
 Meeting Media Manager（M³）は，ボランティアによって作られた無料のオープンソースアプリです。このポリシーは，M³がどのようなデータを扱い，そのデータがどこに行くのかを説明します。これはM³のすべてのバージョン（このウェブサイトのインストーラーとポータブル版，Microsoft StoreとSnap Storeのバージョン）に適用されます。
 
@@ -13,7 +13,8 @@ M³は，お使いのコンピューター上のデータフォルダーに次�
 - 各会衆またはグループの設定（名前，集会のスケジュール，言語，連携など）
 - ダウンロードしたメディアや出版物，および追加したメディア
 - OBS Studioを使用している場合のそのパスワード。利用可能な場合は，オペレーティングシステムのパスワード保存機能を使って暗号化します。利用できない場合，M³は平文で保存し，そのことを通知します。
-- Zoom連携を使用している場合のその設定。
+- your Zoom integration settings, if you use it;
+- a log of what M³ did during its last 5 sessions, for debug packages (see below). M³ leaves out of it the names of your folders and files, the web addresses it doesn't use itself, and your computer's and your user's names.
 
 エラーレポートにはこれらの設定の一部が含まれます（以下を参照）が，あなたや会衆を特定できるものは決して含まれません。
 
@@ -36,6 +37,8 @@ M³で何か問題が発生したときの**エラーレポート**。レポー�
 M³が実行されるたびに送られる**セッション情報**：開始時刻，正常終了かクラッシュかを，M³のバージョンとお使いのオペレーティングシステムとともに。
 
 すべてのセッションで送られる**パフォーマンス情報**：M³のページを開くのにかかる時間と，以下のサーバーへのリクエストにかかる時間（そのアドレスを含む）。
+
+**Debug packages**, only when you send one, with **Send a debug package** in M³'s About window. A package can hold information about your system, its screens and its graphics, M³'s log of its last 5 sessions, its settings and what it was doing; you choose which of these to send, and M³ shows you exactly what each one holds before you send it. Besides what's listed below, M³ leaves out of a package what you named or wrote in M³: the names of custom sections, dividers and checklist items, the titles of the media you add, your notes, the names of paired devices, and the names of OBS Studio scenes, which become "scene 1", "scene 2" and so on. A package gets a short code, which you can give when you report a problem so that the developers can find it. Only M³'s maintainers can see it: it isn't posted anywhere public.
 
 ### M³が除外するもの {#left-out}
 

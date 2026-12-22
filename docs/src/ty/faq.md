@@ -281,20 +281,16 @@ Nō te ’ape i teie fifi, i ni’a i te Windows, e fa’ata’a M³ i te fa’a
 
 ### :radioactive: E aha te rāve’a nō te fa’a’ite i te hō’ē fifi? {#how-do-i-report-an-issue}
 
-’A [fa’a’ite i te hō’ē fifi](https://github.com/sircharlo/meeting-media-manager/issues) i ni’a i te pu’era’a parau mana o GitHub. ’A fa’a’ō mai:
-
-- Tātarara’a hu’ahu’a o te fifi
-- Te mau ta’ahira’a nō te fa’atupu fa’ahou i te fifi
-- Tō ’outou rorouira fa’aherehere e te tātara’a M³
-- Te mau poroi hape, te mau parau haruharu e te mau pata-hōho’a nō te tāpura
+1. Click the M³ logo at the top left of M³ to open the About window.
+2. Click **Send a debug package**. A debug package tells M³'s developers what M³ was doing, without anything that could identify you or your congregation. You can see exactly what it holds before you send it, and only the developers can see it. When it's sent, M³ gives you a short code.
+3. Click **Report the problem on GitHub**. This opens the bug report form on GitHub with your M³ version, your operating system and the code already filled in. If you report the problem later, click **Report a problem** in the About window, or [file an issue](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) and paste the code in the **Debug package code** field.
+4. Describe what happened and how to make it happen again, and add screenshots or error messages if you have any.
 
 ### :new: E aha te rāve’a nō te ani i te hō’ē tātara’a ’āpī ’aore rā i te hō’ē ha’amaita’ira’a? {#how-can-i-request-a-new-feature-or-enhancement}
 
-’A [ha’amata i te hō’ē paraparau-fa’ahou-ra’a](https://github.com/sircharlo/meeting-media-manager/discussions) i ni’a i te pu’era’a parau mana o GitHub. ’A tātara mai:
+If you know what you'd like M³ to do, [request a feature](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml) on GitHub. Describe the problem it would solve and how you'd like it to work.
 
-- Te tātara’a ’āpī tā ’outou e hia’ai nei e ’ite
-- Te rāve’a e maita’i ai te feiā fa’a’ohipa
-- Te mau tītaura’a ta’a ’ē ’aore rā te mau mea e hia’ai-ra’ahi-hia
+If you have an idea you'd like to talk over first, [start an idea discussion](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas). A rough idea is fine: others can help shape it.
 
 ### :handshake: ​’Eha’a rāve’a nō’u nō te hō’o mai i te tahi nira’a parau? {#how-can-i-contribute-some-code}
 

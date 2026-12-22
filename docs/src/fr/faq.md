@@ -281,20 +281,16 @@ Pour éviter ce problème, sous Windows, M³ installe une mise à jour télécha
 
 ### :radioactive: Comment signaler un problème ? {#how-do-i-report-an-issue}
 
-Veuillez [signaler le problème sur GitHub](https://github.com/sircharlo/meeting-media-manager/issues). Incluez :
-
-- Une description détaillée du problème
-- Les étapes pour reproduire l'erreur
-- Votre système d'exploitation et la version de M³
-- Les messages d'erreur, les journaux et les captures d'écran
+1. Cliquez sur le logo M³ en haut à gauche de l'application pour ouvrir la fenêtre « À propos ».
+2. Cliquez sur **Envoyer un paquet de diagnostic**. Un paquet de diagnostic indique aux développeurs de M³ ce que faisait M³, sans rien qui puisse vous identifier, vous ou votre assemblée. Vous pouvez voir exactement ce qu'il contient avant de l'envoyer, et seuls les développeurs peuvent le voir. Une fois le paquet envoyé, M³ vous donne un code court.
+3. Cliquez sur **Signaler le problème sur GitHub**. Cela ouvre le formulaire de rapport de bogue sur GitHub, où votre version de M³, votre système d'exploitation et le code sont déjà renseignés. Si vous signalez le problème plus tard, cliquez sur **Signaler un problème** dans la fenêtre « À propos », ou [ouvrez un ticket](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) et collez le code dans le champ **Debug package code**.
+4. Décrivez ce qui s'est passé et comment le reproduire, et ajoutez des captures d'écran ou des messages d'erreur si vous en avez.
 
 ### :new: Comment puis-je demander une nouvelle fonctionnalité ou une amélioration ? {#how-can-i-request-a-new-feature-or-enhancement}
 
-Veuillez [ouvrir une discussion](https://github.com/sircharlo/meeting-media-manager/discussions) sur GitHub. Décrivez :
+Si vous savez ce que vous aimeriez que M³ fasse, [demandez une nouvelle fonctionnalité](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml) sur GitHub. Décrivez le problème qu'elle résoudrait et comment vous aimeriez qu'elle fonctionne.
 
-- La fonctionnalité que vous souhaitez voir
-- Comment elle bénéficierait aux utilisateurs
-- Toute exigence ou préférence spécifique
+Si vous avez une idée dont vous aimeriez d'abord discuter, [ouvrez une discussion sur votre idée](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas). Une simple ébauche suffit : d'autres pourront vous aider à la préciser.
 
 ### :handshake: Comment puis-je contribuer au code ? {#how-can-i-contribute-some-code}
 

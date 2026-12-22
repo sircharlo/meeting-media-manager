@@ -281,20 +281,16 @@ Pentru a evita acest lucru, pe Windows M³ instalează o actualizare descărcat�
 
 ### :radioactive: Cum raportez o problemă? {#how-do-i-report-an-issue}
 
-Te rugăm să [raportezi o problemă](https://github.com/sircharlo/meeting-media-manager/issues) în depozitul oficial de pe GitHub. Include:
-
-- O descriere detaliată a problemei
-- Pașii pentru a reproduce problema
-- Sistemul tău de operare și versiunea M³
-- Orice mesaje de eroare, jurnale și capturi de ecran
+1. Fă clic pe sigla M³ din colțul din stânga sus al aplicației pentru a deschide fereastra Despre.
+2. Fă clic pe **Trimite un pachet de depanare**. Un pachet de depanare le arată dezvoltatorilor M³ ce făcea M³, fără nimic care te-ar putea identifica pe tine sau congregația ta. Poți vedea exact ce conține înainte de a-l trimite și doar dezvoltatorii îl pot vedea. După ce este trimis, M³ îți dă un cod scurt.
+3. Fă clic pe **Raportează problema pe GitHub**. Astfel se deschide formularul de raportare a erorilor pe GitHub, cu versiunea M³, sistemul tău de operare și codul deja completate. Dacă raportezi problema mai târziu, fă clic pe **Raportează o problemă** în fereastra Despre sau [deschide o problemă](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) și lipește codul în câmpul **Debug package code**.
+4. Descrie ce s-a întâmplat și cum poate fi reprodusă problema, apoi adaugă capturi de ecran sau mesaje de eroare, dacă ai.
 
 ### :new: Cum solicit o funcție sau o îmbunătățire nouă? {#how-can-i-request-a-new-feature-or-enhancement}
 
-Te rugăm să [deschizi o discuție](https://github.com/sircharlo/meeting-media-manager/discussions) în depozitul oficial de pe GitHub. Descrie:
+Dacă știi ce ai vrea să facă M³, [solicită o funcție](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml) pe GitHub. Descrie problema pe care ar rezolva-o și cum ai vrea să funcționeze.
 
-- Funcția pe care ai vrea să o vezi
-- Cum ar beneficia utilizatorii
-- Orice cerințe sau preferințe specifice
+Dacă ai o idee pe care ai vrea să o discuți mai întâi, [deschide o discuție despre ideea ta](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas). Și o idee doar schițată este binevenită: alții te pot ajuta să-i dai formă.
 
 ### :handshake: Cum pot contribui cu cod? {#how-can-i-contribute-some-code}
 

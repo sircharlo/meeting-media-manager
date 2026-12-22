@@ -281,20 +281,16 @@ Per evitare questo problema, su Windows M³ installa un aggiornamento scaricato 
 
 ### :radioactive: Come segnalo un problema? {#how-do-i-report-an-issue}
 
-[Apri una segnalazione](https://github.com/sircharlo/meeting-media-manager/issues) sul repository GitHub ufficiale. Includi:
-
-- Una descrizione dettagliata del problema
-- I passaggi per riprodurre il problema
-- Il tuo sistema operativo e la versione di M³
-- Eventuali messaggi di errore, log e screenshot
+1. Fare clic sul logo M3 in alto a sinistra di M3 per aprire la finestra Informazioni.
+2. Clicca su **Invia un pacchetto di debug**. Un pacchetto di debug dice agli sviluppatori di M3 cosa stava facendo, senza nulla che potesse identificare te o la tua congregazione. È possibile vedere esattamente ciò che detiene prima di inviarlo, e solo gli sviluppatori possono vederlo. Quando è inviato, M3 ti dà un breve codice.
+3. Clicca su **Segnala il problema su GitHub**. Questo apre il modulo di segnalazione di bug su GitHub con la tua versione M3, il tuo sistema operativo e il codice già compilato. Se segnalate il problema più tardi, cliccate su **Segnala un problema** nella finestra Informazioni, o [filtra un problema](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) e incolla il codice nel campo **Debug del pacchetto**.
+4. Descrivere cosa è successo e come farlo accadere di nuovo, e aggiungere screenshot o messaggi di errore se ce ne sono.
 
 ### :new: Come posso richiedere una nuova funzione o un miglioramento? {#how-can-i-request-a-new-feature-or-enhancement}
 
-[Apri una discussione](https://github.com/sircharlo/meeting-media-manager/discussions) sul repository GitHub ufficiale. Descrivi:
+Se sai cosa vuoi fare M3, [richiedi una funzionalità](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml) su GitHub. Descrivi il problema che risolverebbe e come vorresti che funzionasse.
 
-- La funzione che vorresti vedere
-- Come sarebbe utile agli utenti
-- Eventuali requisiti o preferenze specifici
+Se hai un'idea che vuoi parlare per primo, [inizia una discussione di idea](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas). Un'idea ruvida è bene: altri possono aiutarla a formarla.
 
 ### :handshake: Come posso contribuire con del codice? {#how-can-i-contribute-some-code}
 
