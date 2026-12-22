@@ -1,92 +1,92 @@
 <!-- markdownlint-disable no-duplicate-heading -->
 
-# Te mau mea ‘āpī
+# Te mau mea ’āpī
 
-No te tā’āto’ara’a o te mau fa’ahopura’a i rotopū i te mau nūmera parau, a hi’o i ta māua pu’e parau CHANGELOG.md i ni’a i GitHub.
+No te tā’āto’ara’a o te mau fa’ahopura’a i rotopū i te mau version, a hi’o i ta māua pu’e parau CHANGELOG.md i ni’a i GitHub.
 
-## FAAOHIPARAA API TA MURI MAI
+## VERSION API TA MURI MAI
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
 - ✨ **OBS Studio ’e Zoom**: Te fa’anahora’a ’āpī **’A fa’a’ohipa i te mau hōho’a nā roto i te OBS Studio ’e te mau video nā roto i te Zoom**, e fa’atupu i te piti integration ’ia ’ohipa amui mai te mea ē ua fa’anahohia te piti: e fa’a’itehia te mau hōho’a i roto i te Zoom nā roto i te hōho’a ’āua hōho’a ’aore rā media a OBS Studio, ’e e tu’atā te fa’a’ohipahia o te mau video ’e te tahi atu mau media i roto i te Zoom, ’e e vai noa OBS Studio i nia i tōna hōho’a ’āua mātini hōho’a. ’Aita e fa’a’ohipahia noa, i raro a’e i te OBS Studio i roto i te mau fa’anahora’a.
 - ✨ **Hi’ora’a mai te ātea**: Nā roto i te hō’ē fa’anahora’a ’āpī, **’A fa’a’ite noa i te mau rima i fa’ateiteihia ’ei tāpura**, e vai noa te mau ta’ata o Zoom tei fa’ateitei i tō rātou rima i roto i te tāpura nūmerahia i te taha o te fa’atere-hora, eiaha te rima re’are’a rahi ’e te reni i’oa, noa atu ’aita te Fa’anahora’a fa’atāpū ’e ’aita e hōho’a ’aore rā e video. Ua tāpohehia te reira mai te mātāmua mai; tei roto ’oia i te mau fa’anahora’a, i raro a’e i te Hi’ora’a mai te ātea.
-- ✨ **Variant o te Reo o tō ’oe Region**: ’A fa’a’ohipa i te version o te region o te hō’ē video mai te mea ē te vai ra i nia i te reni natirara mātāmua, mai te Farāni Kanata no te hō’ē amuira’a Farāni i Kanata. E fa’a’ohipa M³ i te reira mai te mea ē ho’i te roa o te reira, no te mea e ho’i te video, ma tōna iho soundtrack. Mai te mea ē ’ere i te ho’i te roa, e video taa ê te reira: e fa’a’ohipa noa M³ i te version e fa’a’ohipahia ma’a ’e e fa’a’ite i te video i roto i te tāpura media. E fa’a’āpī taua pati’a ra i te hō’ē fa’aāitera’a pīha’i o te piti version, ma te mau hōho’a no te piti i te ho’ē taime, nō te mā’iti i te mea e fa’a’ohipahia. Te fa’anahora’a ’āpī **Variant o te reo o tō ’oe region**, i raro a’e i te reo o te media, e mā’iti i te variant ’ia au i te vāhi hora ’e i te mau fa’anahora’a o te region o te roro uira, ma te ’ore e imi i tōna vāhi. E fa’a’ohipahia noa te reira nō te mau tōfati ’āpī. ’Aita e fa’a’ohipahia no te mau tōfati e vai nei, ’e e fa’a’ite M³ i te reira mai te mea ē te vai ra te hō’ē variant i tō rātou region. E fa’a’ite ato’a te porotarama video i te mau video e vai ra i roto i te variant o te region.
+- ✨ **Variant o te Reo o tō ’oe Region**: ’A fa’a’ohipa i te version o te region o te hō’ē video mai te mea ē te vai ra i nia i te reni natirara mātāmua, mai te Farāni Kanata no te hō’ē amuira’a Farāni i Kanata. E fa’a’ohipa M³ i te reira mai te mea ē ho’i te roa o te reira, no te mea e ho’i te video, ma tōna iho soundtrack. Mai te mea ē ’ere i te ho’i te roa, e video taa ê te reira: e fa’a’ohipa noa M³ i te version e fa’a’ohipahia ma’a ’e e fa’a’ite i te video i roto i te tāpura media. E fa’a’āpī taua pati’a ra i te hō’ē fa’aāitera’a pīha’i o te piti version, ma te mau hōho’a no te piti i te ho’ē taime, nō te mā’iti i te mea e fa’a’ohipahia. Te fa’anahora’a ’āpī **Variant o te reo o tō ’oe region**, i raro a’e i te reo o te media, e mā’iti i te variant ’ia au i te vāhi hora ’e i te mau fa’anahora’a o te region o te roro uira, ma te ’ore e imi i tōna vāhi. E fa’a’ohipahia noa te reira nō te mau ti’ara’a taata ’āpī. ’Aita e fa’a’ohipahia no te mau ti’ara’a taata e vai nei, ’e e fa’a’ite M³ i te reira mai te mea ē te vai ra te hō’ē variant i tō rātou region. E fa’a’ite ato’a te porotarama video i te mau video e vai ra i roto i te variant o te region.
 - ✨ **Te mau pū’ohu hi’opo’ara’a**: ’Ia tupu te hō’ē fifi, ’a hāpono i te hō’ē pū’ohu hi’opo’ara’a i te feiā hāmani o M³ mai roto mai i te ha’amāramarama "Nō ni’a i teie apli": te mau ha’amāramaramara’a nō ni’a i tō ’oe roro uira, te pāpa’ira’a ’ohipa a M³ nō nā taime fa’a’ohipara’a hope’a e 5, tōna mau fa’anahora’a ’e te ’ohipa tāna e rave ra. ’A mā’iti i te mau mea e hāponohia, ’e ’a hi’o pāpū nā mua i te mea i roto i te mea tā’itahi. E vaiiho M³ i rapae i te mau mea e nehenehe e fa’a’ite ’o vai ’oe ’aore rā ’o fea tā ’oe amuira’a, mai te mau i’oa, te mau nota, te mau parau huna ’e te mau i’oa o tā ’oe mau fā’ari parau ’e mau dosie, ’e ’o te feiā hāmani ana’e te ’ite i te reira. E fāri’i te pū’ohu i te hō’ē tāpa’o poto: e ’iriti te pitopito **’A fa’a’ite i te fifi i ni’a i te GitHub** i te ’api nō te fa’a’ite i te hō’ē hapa, ma taua tāpa’o ra, te version o M³ ’e tā ’oe fa’anahora’a tōna’o i pāpa’ihia a’ena. Te pitopito **’A fa’a’ite i te hō’ē fifi**, i roto ato’a i te ha’amāramarama "Nō ni’a i teie apli", e fa’aitoito ïa ’ia hāpono nā mua i te hō’ē pū’ohu, hō’ē noa taime i te taime fa’a’ohipara’a tā’itahi.
 
 ## v26.12.3
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
 - ✨ **Hora tano**: Mai te mea ’ua taere ’aore rā ’ua vitiviti te hora o te roro uira, mai te 30 tētoni e tae atu i te 15 miniti, e pe’e M³ i teie nei i te hora tano tāna iho e hi’opo’a nā ni’a i te itenati, ’e e fa’a’ite mai ’oia ia ’oe. E pe’e te tāpūra’a-muri nō te putuputura’a, te tauatini nō te putuputura’a, te pehe i muri, te mau ’ohipa taime nō Zoom ’e te hi’ora’a mai te ātea i te hora tano. E’ita te hora o te roro uira iho e tauihia. Mai te mea ’ua rahi atu ā te ta’a-’ē-ra’a, ’aita ïa te tai’o mahana, te hora ’aore rā te vāhi hora i tano: e fa’a’ite mai M³ ia ’oe, ’e e pe’e ’oia i te hora o te roro uira, mai tei mātauhia. Nō te fa’a’ohipa noa i te hora o te roro uira, ’a tāpohe i te **Fa’atano i te hora ia hape te hora o teie roro uira** i roto i **Te mau mea auhia na te ao nei**.
 - ✨ **Te mau reo**: E nehenehe i teie nei e fa’a’ohipa ia M³ nā roto i te reo Tāpōnē, te reo Roumania ’e te reo Swahili.
 
 ## v26.12.1
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
-- ✨ **Te mau nota media**: Nā roto i te hō’ē fa’anahora’a ’āpī, **Te mau nota nō te mau media**, e nehenehe ’oe e pāpa’i i te hō’ē nota poto nō te media tā’itahi nā roto i tōna tāpura, mai te ta’o ’aore rā te parau tā te ’ōrero e fa’ahiti ’ei tāpa’o nō te fa’a’ite i te hō’ē hōho’a ’aore rā te hō’ē video i te roara’a o te ’orerora’a parau huira’atira. E fa’a’itehia te nota i raro a’e i te i’oa o te media, ma te mau reta na’ina’i a’e ’e te tītaha, e fa’a’itehia te nota tā’āto’a ’ia tu’u ’oe i te ’iore i ni’a iho, ’e e ’itehia ato’a te reira e te ’imira’a o te tāpura media. Nō ’oe ana’e te reira, i roto iā M³: e’ita roa te reira e fa’a’itehia i ni’a i te fa’a’itera’a media ’aore rā i te Hi’ora’a mai te ātea, e’ita roa e fa’a’ohipahia nō te i’oa o te mau putu’ite i hā’utuhia, ’e e’ita roa e tu’uhia i roto i te mau parau nō te hapa, ’e e vai noa te i’oa iho o te media. E vai noa te mau nota i ni’a i tō rātou media ’ia fa’ane’ehia, ’ia fa’anahohia ’aore rā ’ia roromi-fa’ahou-hia te reira, ’e ’ia tāpohehia te fa’anahora’a, e hunahia noa te mau nota. Ua tāpohehia te reira mai te mātāmua mai; tei roto ’oia i te mau fa’anahora’a, i raro a’e i Te mau nota mata'ita'i e te mau ara i mua.
-- ✨ **Fa’arahi/Fa’ane’e**: E tauturu nā fa’anahora’a ’āpī e piti nō te fa’ane’e ti’a maita’i i te hō’ē hōho’a i fa’arahihia i te pae ’aore rā i ni’a ’e i raro, e mea fifi ho’i te reira ’ia tāhuti ’oe i tōna hōho’a iti, iho ā rā ’ia fa’arahi-roa-hia te reira. Nā roto i te **’A fa’a’ite i te mau te’a i ni’a i te mau hōho’a i fa’arahihia**, e ho’i mai te mau te’a i ni’a roa o te hōho’a iti o te hō’ē hōho’a i fa’arahihia, i pīha’i iho i te tāhutira’a: ’a pata i te hō’ē nō te fa’ane’e iti noa, ’aore rā ’a tāpe’a i te reira nō te fa’ane’e tāmau noa, nā roto i te ’iore ’aore rā te manimani rima. Nā roto i te **’A tāpe’a i te Shift nō te fa’ane’e i te mau hōho’a i fa’arahihia i ni’a i te hō’ē rēni ’āfaro**, ’ia tāpe’a ’oe i te Shift i te taime e tāhuti ai ’oe i te hōho’a iti, e ne’e noa te hōho’a mai te pae tā ’oe e tāhuti rahi a’e ra. E mā’iti noa ā te Shift + pata i te hō’ē pupu media, ’e e fa’arahi ’e e fa’aiti noa ā te Shift + huira o te ’iore i te hōho’a. Ua tāpohehia nā fa’anahora’a e piti mai te mātāmua mai; tei roto rāua i te mau fa’anahora’a, i raro a’e i Te mau nota mata'ita'i e te mau ara i mua.
-- ✨ **Fa’aho’ira’a i roto i te tāpura media**: Nā roto i te hō’ē fa’anahora’a ’āpī, **’A fa’aho’i mai i te mau tauira’a o te tāpura media**, e mea ’ohie ’ia fa’aho’i mai i te hunara’a, te tū’inora’a ’e te fa’anu’ura’a i te mau media, ’ei hi’ora’a i muri a’e i te hō’ē patara’a hape i te roara’a o te hō’ē putuputura’a. I muri a’e i teie mau tauira’a tāta’itahi, e fa’a’ite M³ i te hō’ē pitopito **’A fa’aho’i mai** nō te tahi mau tētoni, ’e e fa’aho’i mai te Ctrl+Z (Cmd+Z i ni’a i te Mac) i te mau tauira’a ’āpī nei, tāta’itahi ’e e tae noa atu i nā tauira’a hope’a e 20, e tae roa ’ia fa’a’itehia te tahi atu mahana ’aore rā te tahi atu tōfati. Tei roto i te fa’anu’ura’a te hō’ē nānāra’a ’āpī, nā roto i te tāhutira’a ’aore rā i te **Fa’anu’u i ni’a**/**Fa’anu’u i raro**, **Fa’anu’u i roto i te tuha’a** ’e **’A fa’aho’i i te nānāra’a**. I roto i te mau vāhi pāpa’ira’a, e fa’aho’i noa ā te Ctrl+Z i te pāpa’ira’a. Ua tāpohehia te reira mai te mātāmua mai; tei roto ’oia i te mau fa’anahora’a, i raro a’e i Te mau nota mata'ita'i e te mau ara i mua.
+- ✨ **Te mau nota media**: Nā roto i te hō’ē fa’anahora’a ’āpī, **Te mau nota nō te mau media**, e nehenehe ’oe e pāpa’i i te hō’ē nota poto nō te media tā’itahi nā roto i tōna tāpura, mai te ta’o ’aore rā te parau tā te ’ōrero e fa’ahiti ’ei tāpa’o nō te fa’a’ite i te hō’ē hōho’a ’aore rā te hō’ē video i te roara’a o te ’orerora’a parau huira’atira. E fa’a’itehia te nota i raro a’e i te i’oa o te media, ma te mau reta na’ina’i a’e ’e te tītaha, e fa’a’itehia te nota tā’āto’a ’ia tu’u ’oe i te ’iore i ni’a iho, ’e e ’itehia ato’a te reira e te ’imira’a o te tāpura media. Nō ’oe ana’e te reira, i roto iā M³: e’ita roa te reira e fa’a’itehia i ni’a i te fa’a’itera’a media ’aore rā i te Hi’ora’a mai te ātea, e’ita roa e fa’a’ohipahia nō te i’oa o te mau putu’ite i hā’utuhia, ’e e’ita roa e tu’uhia i roto i te mau parau nō te hapa, ’e e vai noa te i’oa iho o te media. E vai noa te mau nota i ni’a i tō rātou media ’ia fa’ane’ehia, ’ia fa’anahohia ’aore rā ’ia roromi-fa’ahou-hia te reira, ’e ’ia tāpohehia te fa’anahora’a, e hunahia noa te mau nota. Ua tāpohehia te reira mai te mātāmua mai; tei roto ’oia i te mau fa’anahora’a, i raro a’e i Te mau nota mata’ita’i e te mau ara i mua.
+- ✨ **Fa’arahi/Fa’ane’e**: E tauturu nā fa’anahora’a ’āpī e piti nō te fa’ane’e ti’a maita’i i te hō’ē hōho’a i fa’arahihia i te pae ’aore rā i ni’a ’e i raro, e mea fifi ho’i te reira ’ia tāhuti ’oe i tōna hōho’a iti, iho ā rā ’ia fa’arahi-roa-hia te reira. Nā roto i te **’A fa’a’ite i te mau te’a i ni’a i te mau hōho’a i fa’arahihia**, e ho’i mai te mau te’a i ni’a roa o te hōho’a iti o te hō’ē hōho’a i fa’arahihia, i pīha’i iho i te tāhutira’a: ’a pata i te hō’ē nō te fa’ane’e iti noa, ’aore rā ’a tāpe’a i te reira nō te fa’ane’e tāmau noa, nā roto i te ’iore ’aore rā te manimani rima. Nā roto i te **’A tāpe’a i te Shift nō te fa’ane’e i te mau hōho’a i fa’arahihia i ni’a i te hō’ē rēni ’āfaro**, ’ia tāpe’a ’oe i te Shift i te taime e tāhuti ai ’oe i te hōho’a iti, e ne’e noa te hōho’a mai te pae tā ’oe e tāhuti rahi a’e ra. E mā’iti noa ā te Shift + pata i te hō’ē pupu media, ’e e fa’arahi ’e e fa’aiti noa ā te Shift + huira o te ’iore i te hōho’a. Ua tāpohehia nā fa’anahora’a e piti mai te mātāmua mai; tei roto rāua i te mau fa’anahora’a, i raro a’e i Te mau nota mata’ita’i e te mau ara i mua.
+- ✨ **Fa’aho’ira’a i roto i te tāpura media**: Nā roto i te hō’ē fa’anahora’a ’āpī, **’A fa’aho’i mai i te mau tauira’a o te tāpura media**, e mea ’ohie ’ia fa’aho’i mai i te hunara’a, te tū’inora’a ’e te fa’anu’ura’a i te mau media, ’ei hi’ora’a i muri a’e i te hō’ē patara’a hape i te roara’a o te hō’ē putuputura’a. I muri a’e i teie mau tauira’a tāta’itahi, e fa’a’ite M³ i te hō’ē pitopito **’A fa’aho’i mai** nō te tahi mau tētoni, ’e e fa’aho’i mai te Ctrl+Z (Cmd+Z i ni’a i te Mac) i te mau tauira’a ’āpī nei, tāta’itahi ’e e tae noa atu i nā tauira’a hope’a e 20, e tae roa ’ia fa’a’itehia te tahi atu mahana ’aore rā te tahi atu ti’ara’a taata. Tei roto i te fa’anu’ura’a te hō’ē nānāra’a ’āpī, nā roto i te tāhutira’a ’aore rā i te **Fa’anu’u i ni’a**/**Fa’anu’u i raro**, **Fa’anu’u i roto i te tuha’a** ’e **’A fa’aho’i i te nānāra’a**. I roto i te mau vāhi pāpa’ira’a, e fa’aho’i noa ā te Ctrl+Z i te pāpa’ira’a. Ua tāpohehia te reira mai te mātāmua mai; tei roto ’oia i te mau fa’anahora’a, i raro a’e i Te mau nota mata’ita’i e te mau ara i mua.
 - ✨ **Fa’aineinera’a i te media**: E nehenehe i teie nei e fa’aineine i te hō’ē media i roto i te ha’amāramarama matamua o M³ hou te tahi ta’ata e ’ite ai i te reira. Nā roto i **’A fa’aineine**, i roto i te tāpura o te video, te putu’ite haruharu ’e te hōho’a tā’itahi, ’e nā roto i te maoro i ni’a i te hōho’a iti o te hō’ē video ’aore rā o te hō’ē putu’ite haruharu, e ’iritihia te reira i roto i tōna iho hi’ora’a, i tāpa’ohia ’aita i te fa’a’itehia ma te hō’ē ’ōti’a matie tāpūpū, i reira ’aita roa e mea e tae i te fa’a’itera’a media. E mono te reira i te ha’amāramarama nō te ha’amau i te taime ha’amatara’a ’e te taime fa’a’otira’a. E ha’uti te hō’ē video i reira ma te ’ore te ta’i, ma te hō’ē rēni taime ’e te mau pitopito (’aore rā te mau taviri ← ’e →) nō te ho’i ’aore rā nō te haere i mua hō’ē hōho’a i te taime. E ha’amauhia tōna ha’amatara’a ’e tōna fa’a’otira’a nā roto i te tāhutira’a i te mau tāpe’ara’a o te hō’ē rēni matie (e pe’e te hōho’a iā rāua), nā roto i **’A ha’amata i ’ō nei** ’e **’A fa’a’oti i ’ō nei**, ’aore rā nā roto i te pāpa’ira’a i te mau taime pāpū, ’e e fa’a’ite te hi’ora’a e hia te maoro o tōna ha’utira’a i ni’a i te paruai. E nehenehe e fa’arahi ’e e fa’ane’e i te hō’ē hōho’a i reira, rahi a’e i tōna hōho’a iti, o te pe’e ato’a, ma te mau te’a ’e te tāhutira’a ma te Shift o te mau fa’anahora’a ’āpī Fa’arahi/Fa’ane’e ’ia fa’atupuhia rāua. E tupu ’oi’oi te mau tauira’a, ’e nā roto i **’A fa’aho’i mai i te mau tauira’a**, e ho’i mai te huru o te media i te taime i ’iritihia ai te hi’ora’a. I muri iho, nā roto i **’A fa’a’ite i ni’a i te paruai**, e fa’a’itehia te media, mai tā tōna pitopito ha’uti e rave.
 
 ## v26.12.0
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
-- ✨ **Hi’ora’a mai te ātea**: Ua riro te Fa’atere taime ātea ei Hi’ora’a mai te ātea, ma tōna tuha’a iho i roto i te mau fa’anahora’a. Hau atu i te fa’atere-hora, e nehenehe tāna e fa’a’ite i te tāpūra’a-muri nō te putuputura’a (mai te tāpura o te mau putuputura’a), te mau i’oa o te mau ta’ata o Zoom tei fa’ateitei i tō rātou rima ’e, i roto i te huru beta, te mau hōho’a ’e te mau video e fa’a’itehia e te ha’amāramarama media (nā te mātini iho e ha’uti i te reira, ma te ’ore te ta’i ’e ’ia tū’ati i te taime o M³, ’e te taime e toe ra i roto i te mau video), ’e tā’itahi i tāna iho pitopito. E tāpe’a te reira i te paruai o te mātini ’ia ama noa, maori rā ’ua tāpūhia **’A tāpe’a i te paruai ’ia ama noa** i roto ia M³, ’e e ’ere’ere te reira, noa atu te mau ’ū o te ha’amāramarama o te fa’atere-hora. I teie nei, e ti’a ia tā’amu i te hō’ē tablet ’aore rā te hō’ē niuniu hou ’oia e ’ite ai i te tahi mea: ’a scan i te tāpa’o QR e fa’a’ite ra M³, ’aore rā ’a ’iriti i te vāhi ’e ’a pāpa’i i te tāpa’o e 6 nūmera, e taui i te mau minuti ato’a ’e e ’ohipa noa i te taime e fa’a’ite ra M³ i te reira. E ha’amana’ohia te mau mātini i tā’amuhia, e nehenehe e taui i tō rātou i’oa ’aore rā e mo’e, ’e e fa’a’ite te hō’ē pitopito Hi’ora’a mai te ātea ’āpī i ni’a i te motu ha’atere mai te peu ua tū’ati te hō’ē, ’e e ’iriti i tōna ha’amāramarama iti, ma te tāpa’o QR, te tāpa’o ’e te mau mātini i tā’amuhia. I te mau mahana putuputura’a, e ’iriti M³ iāna iho i taua ha’amāramarama iti ra i muri a’e i te mau ta’ahira’a Zoom ’e te hi’opo’ara’a i te mau hīmene, e tae roa ’ia tū’ati mai te hō’ē mātini i tā’amuhia. E vai noa te reira i te ama i roto i te mau tōfati i fa’a’ohipa i te Fa’atere taime ātea, i ni’a i te port hō’ē ā; hō’ē noa taime e tā’amuhia ai tō rātou tablet.
+- ✨ **Hi’ora’a mai te ātea**: Ua riro te Fa’atere taime ātea ei Hi’ora’a mai te ātea, ma tōna tuha’a iho i roto i te mau fa’anahora’a. Hau atu i te fa’atere-hora, e nehenehe tāna e fa’a’ite i te tāpūra’a-muri nō te putuputura’a (mai te tāpura o te mau putuputura’a), te mau i’oa o te mau ta’ata o Zoom tei fa’ateitei i tō rātou rima ’e, i roto i te huru beta, te mau hōho’a ’e te mau video e fa’a’itehia e te ha’amāramarama media (nā te mātini iho e ha’uti i te reira, ma te ’ore te ta’i ’e ’ia tū’ati i te taime o M³, ’e te taime e toe ra i roto i te mau video), ’e tā’itahi i tāna iho pitopito. E tāpe’a te reira i te paruai o te mātini ’ia ama noa, maori rā ’ua tāpūhia **’A tāpe’a i te paruai ’ia ama noa** i roto ia M³, ’e e ’ere’ere te reira, noa atu te mau ’ū o te ha’amāramarama o te fa’atere-hora. I teie nei, e ti’a ia tā’amu i te hō’ē tablet ’aore rā te hō’ē niuniu hou ’oia e ’ite ai i te tahi mea: ’a scan i te tāpa’o QR e fa’a’ite ra M³, ’aore rā ’a ’iriti i te vāhi ’e ’a pāpa’i i te tāpa’o e 6 nūmera, e taui i te mau minuti ato’a ’e e ’ohipa noa i te taime e fa’a’ite ra M³ i te reira. E ha’amana’ohia te mau mātini i tā’amuhia, e nehenehe e taui i tō rātou i’oa ’aore rā e mo’e, ’e e fa’a’ite te hō’ē pitopito Hi’ora’a mai te ātea ’āpī i ni’a i te motu ha’atere mai te peu ua tū’ati te hō’ē, ’e e ’iriti i tōna ha’amāramarama iti, ma te tāpa’o QR, te tāpa’o ’e te mau mātini i tā’amuhia. I te mau mahana putuputura’a, e ’iriti M³ iāna iho i taua ha’amāramarama iti ra i muri a’e i te mau ta’ahira’a Zoom ’e te hi’opo’ara’a i te mau hīmene, e tae roa ’ia tū’ati mai te hō’ē mātini i tā’amuhia. E vai noa te reira i te ama i roto i te mau ti’ara’a taata i fa’a’ohipa i te Fa’atere taime ātea, i ni’a i te port hō’ē ā; hō’ē noa taime e tā’amuhia ai tō rātou tablet.
 
 ## v26.11.6
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
 - ✨ **Zoom i ni’a i te ’āfata teata**: Hou te putuputura’a tā’itahi, e ani M³ i teie nei mai te peu e rave te hō’ē ta’ata nā roto iā Zoom i te hō’ē o te mau tuha’a o te mahana (i te putuputura’a nō te hope’a hepetoma, mai te peu e paraparau te ’ōrero nā roto iā Zoom). Mai te peu ē ’ē, e tauturu ’oia iā ’oe ’ia fa’aineine i te ha’amāramarama a Zoom i ni’a i te ’āfata teata, ’ia ’ite te mau ta’ata ato’a i roto i te Piha a te Basileia iā rātou ’ia tae i te taime o tā rātou tuha’a: e huna ’oia i te fa’a’itera’a media nō te hō’ē taime poto ’ia nehenehe ’oe e hi’opo’a ē tei ni’a te ha’amāramarama a Zoom i te ’āfata teata ’e tē fa’a’ī ra i te paruai ta’ato’a, e parau ’oia e nāfea ’ia tu’u i te reira i ni’a i te paruai ta’ato’a mai te peu ’aita, e fa’a’ite fa’ahou ’oia i te fa’a’itera’a media i ni’a a’e i te ha’amāramarama a Zoom, e fa’a’ite ’oia i te mau pitopito e huna ’e e fa’a’ite i te fa’a’itera’a media ’ia tae i te taime e fa’a’ite ai i te ha’amāramarama a Zoom, ’e i muri iho e parau ’oia iā ’oe ’ia ineine te mau mea ato’a. ’Ia fa’atupuhia te Fa’atere Putuputura’a Zoom, e fa’ane’e ato’a M³ iāna iho i te piti o te ha’amāramarama a Zoom i ni’a i te ’āfata teata ’e e tu’u i te reira i ni’a i te paruai ta’ato’a. Nō te fa’aea i teie uira’a, ’a mā’iti i **’Eiaha e ani fa’ahou mai iā’u**, ’aore rā ’a tāpohe i **Tauturu nō te fa’anaho iā Zoom nō te feiā i putuputu mai nā te ātea mai** i roto i Te mau fa’anahora’a, i raro a’e i Te mau Putuputura’a a te Amuira’a.
 - ✨ **Hi’opo’ara’a i te mau hīmene hou te putuputura’a**: I te mahana putuputura’a, e hi’opo’a M³ i teie nei i te mau hīmene o taua mahana ra ia tae mai te mau media, ’e i te mau taime ato’a e taui ai rātou, e tae roa i te ha’amatara’a o te putuputura’a. Mai te peu e te vai ra te hō’ē hīmene hau atu i te hō’ē taime i roto i te putuputura’a, mai te peu ’aita ā e hīmene nō te ’orerora’a parau huira’atira i te putuputura’a hope’a hepetoma, ’aore rā mai te peu i te tere o te ti’a’au ha’a’ati ’aita ā te hīmene i muri a’e i tāna a’ora’a i tu’uhia, e fa’aite M³ i te reira i ni’a i te hō’ē ’api e tāpo’i i te ha’amāramarama ta’ato’a. Mai reira, e ’arata’i **’A fa’aite mai** i te hīmene, e fa’aea **Ua ’ōpuahia** ’e **’Aita e ’orerora’a parau huira’atira i teie hepetoma** i te ani fa’ahou nō taua mea ra i taua mahana ra, ’e e ’iriti **’A tu’u i te hīmene** i te mā’itira’a hīmene nō taua tuhaa o te putuputura’a. E vai noa te ’api e tae roa i tā ’oe pāhonora’a, noa atu e ha’amata te putuputura’a. I muri a’e i **Amuri atu**, e ani fa’ahou ā M³ hō’ē taime 5 minuti hou te putuputura’a mai te peu ’aita ā te tahi mea i fa’a’āfarohia. I teie nei, ia tu’u ’oe i te hō’ē hīmene tei roto a’ena i te putuputura’a, e ani na mua, ’e e fa’aite-ato’a-hia te fa’aarara’a nō te mau hīmene e fā hau atu i te hō’ē taime nō te putuputura’a o te ropu hepetoma.
-- ✨ **Fa’atere-hora nō te a’o**: E fāito te hō’ē fa’anahora’a ’āpī, **E fāito ta’a ’ē i te taime o te a’o**, mai te hō’ē tuha’a ta’a ’ē i te hō’ē minuti a’o i muri a’e i te Tai’ora’a Bibilia ’e i te tuha’a tāta’itahi o A rave maite i ta oe taviniraa, ’e e fa’a’ite i te reira i raro a’e i te tuha’a nā mua iho. E haere **Tuhaa i mua nei** mai te tuha’a a te pīahi i te a’o, i muri iho i te tuha’a i muri mai, ’ia ’ite te ti’a’au e ehia te taime e toe ra i roto i te minuti, ’e e tāpa’ohia noa te taime o te pīahi iho nō te tāpura taime, i reira te a’o e fa’a’itehia ai i ni’a i tōna iho rēni. E vai noa te fa’anahora’a o te putuputura’a, te mau taime ha’amatara’a i fa’ahorohia ’e te tāpa’o e fa’a’ite ra e nā mua ’aore ra nā muri te putuputura’a i te taime. Ua tāpūhia te reira mai te mātāmua mai; tei roto ’oia i te mau fa’anahora’a, i raro a’e i Tauatini no te Putuputura'a.
+- ✨ **Fa’atere-hora nō te a’o**: E fāito te hō’ē fa’anahora’a ’āpī, **E fāito ta’a ’ē i te taime o te a’o**, mai te hō’ē tuha’a ta’a ’ē i te hō’ē minuti a’o i muri a’e i te Tai’ora’a Bibilia ’e i te tuha’a tāta’itahi o A rave maite i ta oe taviniraa, ’e e fa’a’ite i te reira i raro a’e i te tuha’a nā mua iho. E haere **Tuhaa i mua nei** mai te tuha’a a te pīahi i te a’o, i muri iho i te tuha’a i muri mai, ’ia ’ite te ti’a’au e ehia te taime e toe ra i roto i te minuti, ’e e tāpa’ohia noa te taime o te pīahi iho nō te tāpura taime, i reira te a’o e fa’a’itehia ai i ni’a i tōna iho rēni. E vai noa te fa’anahora’a o te putuputura’a, te mau taime ha’amatara’a i fa’ahorohia ’e te tāpa’o e fa’a’ite ra e nā mua ’aore ra nā muri te putuputura’a i te taime. Ua tāpūhia te reira mai te mātāmua mai; tei roto ’oia i te mau fa’anahora’a, i raro a’e i Tauatini no te Putuputura’a.
 
 ## v26.11.5
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
 - ✨ **Fārereira’a a te ti’a’au ha’a’ati ’e hepetoma o te Oro’a Ha’amana’ora’a**: I te roara’a o te fārereira’a a te ti’a’au ha’a’ati ’e o te hepetoma o te Oro’a Ha’amana’ora’a, e fa’a’ite te hō’ē tāpa’o i piha’iho i te ta’io mahana i te pae ni’a o te matapihi i te reira. ’A tu’u i te ’iore i ni’a iho nō te ’ite i te mea ta’a ’ē i te mahana i mā’itihia, mai te putuputura’a hāpene e fa’anu’uhia i te Mahana piti, te mau media e huna M³ i taua taime ra, ’aore rā te putuputura’a e monohia e te Oro’a Ha’amana’ora’a. I te mahana mātau o te putuputura’a hāpene i te hepetoma o te fārereira’a, ’aore rā i te mahana putuputura’a e monohia e te Oro’a Ha’amana’ora’a, e fa’ata’a te ’api vata i teie nei nō te aha ’aita e putuputura’a, ma te hō’ē pitopito nō te haere i te Mahana piti ’aore rā i te Oro’a Ha’amana’ora’a. I roto i te tarena, e fa’a’ite te mau mahana putuputura’a o taua hepetoma ra i te ’ū o te hepetoma, ’e e pāpa’ihia te i’oa o te hepetoma i raro a’e i tōna mau ta’io mahana.
 - ✨ **Linux i ni’a i te ARM**: I teie nei, e vai ato’a mai o M³ nō te mau roro uira Linux e te tāmoni ARM 64 bits (arm64), mai te Raspberry Pi 4 ’aore ra 5 e tōna fa’anahora’a 64 bits, ’aore ra te hō’ē roro uira ’āfa’ifa’i e te tāmoni Snapdragon e fa’a’ohipa ra i te Linux: ei AppImage, o te fa’ahou iāna iho mai tō te x86_64, ’e i roto i te Snap Store. E mea ’āpī teie, nō reira, ’a fa’a’ite mai i te mau mea ato’a e ’ore e ’ohipa maita’i i ni’a i tā ’oe roro uira.
 
 ## v26.11.4
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
 - ✨ **Fa’anu’u i roto i te tahi atu tuha’a**: I teie nei, e tāpura iti **Fa’anu’u** tō te tāpura o te hō’ē tuha’a media, e Fa’anu’u i ni’a, Fa’anu’u i raro ’e te tahi atu mau tuha’a o te mahana i roto, nō te tono i te reira i roto i te tahi atu tuha’a nā roto i te hō’ē noa pata, eiaha e tarī i te reira. ’Ia mā’iti-hia e rave rahi tuha’a media, e ha’aputuputu **Fa’anu’u i roto i te tuha’a** i te reira pauroa i te hope’a o te tuha’a ta ’oe e mā’iti; ’aita e fa’a’itehia te hō’ē tuha’a tei reira a’ena te reira pauroa.
 
 ## v26.11.3
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
 - ✨ **Te mau media ’aita tō ’oe roro uira e nehenehe e fa’ata’i**: I ni’a i te tahi mau roro uira, e fa’ata’ihia te tahi mau video ma te ’ore e hōho’a, ’aore rā ma te ’ore e reo: te hō’ē video HEVC i ni’a i te hō’ē karata hōho’a ’aita e nehenehe e tātara i te reira, te hō’ē video AVI ’aore rā MPEG-4 tahito, ’aore rā te hō’ē firimu e reo AC-3 ’aore rā DTS tōna. I teie nei, e fa’aite M³ ia ’oe i te taime iho e ’itehia ai te hō’ē, i ni’a i te media ’e i roto i te hō’ē fa’aarara’a, ’e e fa’aha’amana’o te ’āfata nā mua i te putuputura’a ia ’oe, ’ia nehenehe ’oe e fa’a’āfaro i te reira hou roa ’oe e hina’aro ai i te reira. ’Aita ato’a ’oia e mana’o fa’ahou ’ia fa’aea i te fa’ahorora’a pūai a te mātini nō te hō’ē video mai terā, o te fa’a’ino noa a’e i te huru. E hāmani te pitopito "’A fa’ariro" i te hō’ē putu’ite ’āpī e fa’ata’ihia i ni’a i te mau roro uira ato’a, ma te fa’a’ohipa i tō ’oe karata hōho’a ’ia nehenehe, ’ia haere maita’i noa o M³ ’e tō ’outou putuputura’a. E fa’aitehia tōna haerera’a i ni’a i te media ’e i roto i te ha’amāramarama iti "Fa’afana’ira’a media", i reira ato’a ’oe e nehenehe ai e fa’aru’e i te reira. E monohia te hō’ē putu’ite tā ’oe i fa’a’ō mai e tōna putu’ite i fa’arirohia; e vaiihohia te hō’ē putu’ite nō roto mai i te pu’e ’ite tufahia mai tōna huru, ’e e fa’ata’i M³ i te hō’ē putu’ite i fa’arirohia e vai ra i ni’a i teie roro uira.
 
 ## v26.11.2
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
 - ✨ **PIN o te mau fa’anahora’a**: E nehenehe i teie nei e pāruru i te mau fa’anahora’a o te hō’ē ti’ara’a taata nā roto i te hō’ē PIN, ’ia ’ore e taui-noa-hia. ’A fa’ata’a i te hō’ē i raro a’e i Te mau fa’anahora’a > Mode Tā’āto’a. E hina’arohia ato’a te reira nō te tāmā i te ti’ara’a taata. Mai te peu e ’ua mo’ehia, e nehenehe te ta’ata i fa’ati’ahia ’ia taui i te mau fa’anahora’a e tāmā i te reira mā te pe’e i te mau ’īrava i roto i te Arata’ira’a nō te fa’a’ohipara’a.
 
 ## v26.11.0
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
-- ✨ **Haapa'oraa taime mai te ātea**: Te ’ape’a fa’atere-hora nō te tabula i ni’a i te vāhi fa’a’ite, e hō’ē fa’anahora’a fa’atāpū tōna e fa’atupuhia i roto i te mau fa’anahora’a. E fa’a’ite oia i te taime i roto i te hō’ē tāpura rahi e fa’aite i te haere mua, e huri i te re’are’a i roto i te minuti hope’a, ’e i muri iho e ’umu’umu ma te rahi o te taime hau (+02:18), ’e e fa’a’ite i te pae o te mau ta’ata o Zoom i fa’ateitei i tō rātou rima, i te hō’ē ra’a i muri i te tahi: te maha mātāmua ma tō rātou i’oa, ’e te rahira’a o te tahi atu. E fa’a’amo’amo te parau "’Ua fa’ateiteihia te rima" i te toru tētoni no te mau rima ’āpī atoa, ’e e fa’a’āpīhia te tāpura i te taime e fa’ateiteihia ’e e fa’ataha te mau rima. E vai noa te fa’aitera’a o teie nei.
-- ✨ **Zoom Putuputuraa Faanahoraa (tauira tamataraa, Windows)**: I teie nei, e nehenehe e fa’a’ite i te mau rima i fa’ateiteihia ma te ’ore e fa’atere i te feiā i putuputu mai. Mai te peu ’ua fa’atupuhia te "E fa’a’ite noa mai iā’u i te mau rima i fa’ateiteihia" (i raro a’e i te Tauturu nō te mau rima i fa’ateiteihia i roto i Te mau fa’anahora’a), e ’ite noa ā M³ i te ta’ata e fa’ateitei ra i tōna rima, i roto i tāna fa’aarara’a ’e i ni’a i te tapura hora nō te ti’a’au, ’aita rā e fa’a’ite i te mau pitopito nō te fa’amatara i te reo o te hō’ē ta’ata ’aore rā nō te tu’u i tōna rima i raro: nā te ta’ata fa’atere e rave i te reira i roto ia Zoom iho. E mea faufa’a ’ia ’ore Zoom e fa’a’ite i te mau pitopito fa’aterera’a o te feiā i putuputu mai e hina’arohia e M³, ’aore rā ’ia hina’aro te ta’ata fa’atere e fa’atere iho.
+- ✨ **Haapa’oraa taime mai te ātea**: Te ’ape’a fa’atere-hora nō te tabula i ni’a i te vāhi fa’a’ite, e hō’ē fa’anahora’a fa’atāpū tōna e fa’atupuhia i roto i te mau fa’anahora’a. E fa’a’ite oia i te taime i roto i te hō’ē tāpura rahi e fa’aite i te haere mua, e huri i te re’are’a i roto i te minuti hope’a, ’e i muri iho e ’umu’umu ma te rahi o te taime hau (+02:18), ’e e fa’a’ite i te pae o te mau ta’ata o Zoom i fa’ateitei i tō rātou rima, i te hō’ē ra’a i muri i te tahi: te maha mātāmua ma tō rātou i’oa, ’e te rahira’a o te tahi atu. E fa’a’amo’amo te parau "’Ua fa’ateiteihia te rima" i te toru tētoni no te mau rima ’āpī atoa, ’e e fa’a’āpīhia te tāpura i te taime e fa’ateiteihia ’e e fa’ataha te mau rima. E vai noa te fa’aitera’a o teie nei.
+- ✨ **Fa’atere Putuputura’a Zoom (tauira tamataraa, Windows)**: I teie nei, e nehenehe e fa’a’ite i te mau rima i fa’ateiteihia ma te ’ore e fa’atere i te feiā i putuputu mai. Mai te peu ’ua fa’atupuhia te "E fa’a’ite noa mai iā’u i te mau rima i fa’ateiteihia" (i raro a’e i te Tauturu nō te mau rima i fa’ateiteihia i roto i Te mau fa’anahora’a), e ’ite noa ā M³ i te ta’ata e fa’ateitei ra i tōna rima, i roto i tāna fa’aarara’a ’e i ni’a i te tapura hora nō te ti’a’au, ’aita rā e fa’a’ite i te mau pitopito nō te fa’amatara i te reo o te hō’ē ta’ata ’aore rā nō te tu’u i tōna rima i raro: nā te ta’ata fa’atere e rave i te reira i roto ia Zoom iho. E mea faufa’a ’ia ’ore Zoom e fa’a’ite i te mau pitopito fa’aterera’a o te feiā i putuputu mai e hina’arohia e M³, ’aore rā ’ia hina’aro te ta’ata fa’atere e fa’atere iho.
 
 ## v26.10.2
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
-- ✨ **Te mau mana’o rave’a**: I te tahi mau taime, e fa’aite M³ i te hō’ē rave’a ’aita te hō’ē tōfati e fa’a’ohipa ra, i roto i te hō’ē ha’amāramarama iti "’Ua ’ite ānei ’oe?" e fa’ata’a ra eaha tāna ohipa. E fa’aite ’oia hō’ē noa mana’o i te mau taime ato’a e ’iritihia ai te hō’ē tōfati, ’aita roa mai te 15 minuti hou te hō’ē putuputura’a e tae roa’tu i tōna hope’a, ’e e ha’amana’o ’oia i te pāhonora’a tā’itahi: "A fa’aha’amana’o iā’u a muri atu" e tu’u i te mana’o i te hope’a o te tāpura, "’Aita, māuruuru" e huna i te reira e a muri noa’tu, ’e "’A fa’aea i te fa’aite i te mau mana’o rave’a" e tāpū i te reira pauroa nō taua tōfati ra. E ti’a ato’a te hō’ē "’Aita" i roto i te tauturu fa’aineinera’a, ’e e nehenehe e fa’aho’i i te mau pāhonora’a i roto i Te mau fa’anahora’a, i raro a’e i te Mode Tā’āto’a.
-- ✨ **Zoom Putuputuraa Faanahoraa (tauira tamataraa, Windows)**: I teie nei, e nehenehe tā M³ e fa’anaho i tōna iho ha’amāramarama ’e te ha’amāramarama putuputura’a a Zoom i ni’a i tō ’oe mau paruai. E ui nā ’ē’a ’āpī e piti i roto i te tauturu fa’aineinera’a nō Zoom i te vāhi e tu’uhia ai te putuputura’a Zoom. I ni’a i te hō’ē hōho’a o tō ’oe mau paruai, e mā’iti ’oe i te paruai nō Zoom (’eiaha roa te paruai tā te ha’amāramarama media e fa’a’ī) ’e mai te peu e nā Zoom ana’e te reira ’aore rā e fa’a’ohipa ’āmui ’oia i te reira ’e o M³. I muri iho, i ni’a i te hō’ē hōho’a o terā paruai i tōna huru mau, e hutihuti ’oe i te hō’ē rēni fa’ata’a nō te ’ōpere i te reira i rotopū i nā ha’amāramarama e piti; e tītau te rēni i te mau tuha’a mātauhia. I te taime iho e ’iriti ai te putuputura’a, e ’iriti M³ i te tāpura o te feiā i putuputu mai a Zoom mai te peu ua ani ’oe, ’e i muri iho e tu’u i nā ha’amāramarama e piti i tō rāua vāhi, ’e mai reira atu e vaiho ’oia iā Zoom i reira: ’ia fa’ane’e ’aore rā ’ia taui Zoom iāna iho i te rahi o tōna ha’amāramarama (i muri a’e i te ’ōpere-’api, ’aore rā ’ia ’iriti ’aore rā ’ia ’ōpani tōna tāpura o te feiā i putuputu mai), e fa’aho’i M³ iāna, ’area te hō’ē ha’amāramarama tā ’oe iho i fa’ane’e, e vai noa ïa i te vāhi tā ’oe i tu’u e tae roa i te putuputura’a i muri iho. I te mau taime ato’a e fa’ane’e ai M³ iā Zoom nā roto i tōna iho mana’o, e fa’a’ite te hō’ē fa’aarara’a i te reira ’e e nehenehe tā ’oe e fa’aea i te reira i te reira iho taime, e tae roa ’ia ha’amata fa’ahou M³ ’aore rā e a muri noa atu. I te taime e ’ōpere ai Zoom i te ha’amāramarama media, e hunahia ai te ha’amāramarama putuputura’a a Zoom, e ’iriti M³ i te tāpura o te feiā i putuputu mai a Zoom i tōna vāhi, ’ia ’ite noa ’oe ē o vai tei fa’ateitei i tōna rima nō te pāhono. ’Ia fa’anahohia te fa’anahora’a "Meeting window view" a Zoom i ni’a i te "Dual window" ("Use dual monitors" i roto i te mau huru tahito o Zoom), e haere te piti o te ha’amāramarama a Zoom i ni’a i te paruai ta’ato’a i muri mai i te ha’amāramarama media, nō reira ’ia huna ’oe i te ha’amāramarama media, e ’ite ’oe i te reira. E nehenehe ato’a tā M³ e tu’u i nā ha’amāramarama e piti pīha’i iho te tahi i te tahi nā roto i te rāve’a iho a Windows, ’ia taui te rahi o nā mea e piti ’ia hutihuti ’oe i te ’ōti’a i rotopū iā rāua. E fa’aho’i te hō’ē pitopito "Fa’anaho i te mau ha’amāramarama" i roto i te ha’amāramarama iti a Zoom i te mau mea ato’a i tō rātou vāhi i te mau taime ato’a, ’e e nehenehe e taui i te tu’ura’a i muri a’e i roto i Te mau fa’anahora’a, i raro a’e i Fa’atere Putuputura’a Zoom. E vaiho-ta’a-’ē-hia te reira nō te roro uira tāta’itahi, nō te mea tei ni’a te reira i tōna mau paruai.
+- ✨ **Te mau mana’o rave’a**: I te tahi mau taime, e fa’aite M³ i te hō’ē rave’a ’aita te hō’ē ti’ara’a taata e fa’a’ohipa ra, i roto i te hō’ē ha’amāramarama iti "’Ua ’ite ānei ’oe?" e fa’ata’a ra eaha tāna ohipa. E fa’aite ’oia hō’ē noa mana’o i te mau taime ato’a e ’iritihia ai te hō’ē ti’ara’a taata, ’aita roa mai te 15 minuti hou te hō’ē putuputura’a e tae roa’tu i tōna hope’a, ’e e ha’amana’o ’oia i te pāhonora’a tā’itahi: "A fa’aha’amana’o iā’u a muri atu" e tu’u i te mana’o i te hope’a o te tāpura, "’Aita, māuruuru" e huna i te reira e a muri noa’tu, ’e "’A fa’aea i te fa’aite i te mau mana’o rave’a" e tāpū i te reira pauroa nō taua ti’ara’a taata ra. E ti’a ato’a te hō’ē "’Aita" i roto i te tauturu fa’aineinera’a, ’e e nehenehe e fa’aho’i i te mau pāhonora’a i roto i Te mau fa’anahora’a, i raro a’e i te Mode Tā’āto’a.
+- ✨ **Fa’atere Putuputura’a Zoom (tauira tamataraa, Windows)**: I teie nei, e nehenehe tā M³ e fa’anaho i tōna iho ha’amāramarama ’e te ha’amāramarama putuputura’a a Zoom i ni’a i tō ’oe mau paruai. E ui nā ’ē’a ’āpī e piti i roto i te tauturu fa’aineinera’a nō Zoom i te vāhi e tu’uhia ai te putuputura’a Zoom. I ni’a i te hō’ē hōho’a o tō ’oe mau paruai, e mā’iti ’oe i te paruai nō Zoom (’eiaha roa te paruai tā te ha’amāramarama media e fa’a’ī) ’e mai te peu e nā Zoom ana’e te reira ’aore rā e fa’a’ohipa ’āmui ’oia i te reira ’e o M³. I muri iho, i ni’a i te hō’ē hōho’a o terā paruai i tōna huru mau, e hutihuti ’oe i te hō’ē rēni fa’ata’a nō te ’ōpere i te reira i rotopū i nā ha’amāramarama e piti; e tītau te rēni i te mau tuha’a mātauhia. I te taime iho e ’iriti ai te putuputura’a, e ’iriti M³ i te tāpura o te feiā i putuputu mai a Zoom mai te peu ua ani ’oe, ’e i muri iho e tu’u i nā ha’amāramarama e piti i tō rāua vāhi, ’e mai reira atu e vaiho ’oia iā Zoom i reira: ’ia fa’ane’e ’aore rā ’ia taui Zoom iāna iho i te rahi o tōna ha’amāramarama (i muri a’e i te ’ōpere-’api, ’aore rā ’ia ’iriti ’aore rā ’ia ’ōpani tōna tāpura o te feiā i putuputu mai), e fa’aho’i M³ iāna, ’area te hō’ē ha’amāramarama tā ’oe iho i fa’ane’e, e vai noa ïa i te vāhi tā ’oe i tu’u e tae roa i te putuputura’a i muri iho. I te mau taime ato’a e fa’ane’e ai M³ iā Zoom nā roto i tōna iho mana’o, e fa’a’ite te hō’ē fa’aarara’a i te reira ’e e nehenehe tā ’oe e fa’aea i te reira i te reira iho taime, e tae roa ’ia ha’amata fa’ahou M³ ’aore rā e a muri noa atu. I te taime e ’ōpere ai Zoom i te ha’amāramarama media, e hunahia ai te ha’amāramarama putuputura’a a Zoom, e ’iriti M³ i te tāpura o te feiā i putuputu mai a Zoom i tōna vāhi, ’ia ’ite noa ’oe ē o vai tei fa’ateitei i tōna rima nō te pāhono. ’Ia fa’anahohia te fa’anahora’a "Meeting window view" a Zoom i ni’a i te "Dual window" ("Use dual monitors" i roto i te mau version tahito o Zoom), e haere te piti o te ha’amāramarama a Zoom i ni’a i te paruai ta’ato’a i muri mai i te ha’amāramarama media, nō reira ’ia huna ’oe i te ha’amāramarama media, e ’ite ’oe i te reira. E nehenehe ato’a tā M³ e tu’u i nā ha’amāramarama e piti pīha’i iho te tahi i te tahi nā roto i te rāve’a iho a Windows, ’ia taui te rahi o nā mea e piti ’ia hutihuti ’oe i te ’ōti’a i rotopū iā rāua. E fa’aho’i te hō’ē pitopito "Fa’anaho i te mau ha’amāramarama" i roto i te ha’amāramarama iti a Zoom i te mau mea ato’a i tō rātou vāhi i te mau taime ato’a, ’e e nehenehe e taui i te tu’ura’a i muri a’e i roto i Te mau fa’anahora’a, i raro a’e i Fa’atere Putuputura’a Zoom. E vaiho-ta’a-’ē-hia te reira nō te roro uira tāta’itahi, nō te mea tei ni’a te reira i tōna mau paruai.
 
 ## v26.10.1
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
-- ✨ **Zoom Putuputuraa Faanahoraa (tauira tamataraa, Windows)**: E taatiraa apî o te faahoro i a Zoom na oe i te mau taime atoa o te putuputuraa. E nehenehe oia e haamata i te putuputuraa Zoom o ta oukou amuiraa ia haamata te pu Hiroa na mua‘e i te putuputuraa. ’Ia fa’aea te upāteata hou iti noa te putuputura’a e ha’amata ai, e tomo ’oia i roto i te reo roro uira, e fa’amatara i te mīkoro, e fa’atupu i te video o te ta’ata fa’atere, ’e e tāpe’a i te reo o te ta’ata ato’a ma te ’ore e vaiiho ia rātou ’ia fa’amatara i tō rātou reo. Ia taˈi te pu Hiroa na mua aˈe aore ra i muri iho i te putuputuraa, e rave oia i te huru ê: e faataa ê i te reo roro uira, e tapuni i te hoho‘aata no te fatu, e e vaiiiho i te taata atoa ia faa-vava-faahou (ma te ani ia ratou ia na reira). E nehenehe atoa oia e faaite i te matapo‘ata mataro no te roro uira i roto i Zoom ma te rave otometi noa i te taime e faaitehia'i te matapo‘ata, ma te haapapuraa e o te matapo‘ata ana‘e te faaitehia, e eita roa'tu te tahi atu mea i nia i to ata roro uira. Te hoê piti apî no Zoom i roto i te motu raveraa o te faaite ra e ua itehia anei te hoê matapo‘ata putuputuraa Zoom e o te vaiiiho ra ia oe ia faahoro i teie mau taahiraa ma te rima. Te hō’ē tauturu fa’aineinera’a, e hōro’ahia ’ia fa’atupu ’oe i te mā’itira’a (i teie nei, e hōro’a te tauturu fa’aineinera’a mātāmua i te reira i ni’a ia Windows, i te vāhi o te ’api nō te ’ōpere-’api nā roto i te pā’atā papāmāha) ’e e nehenehe e ’iritihia i te mau taime ato’a mai te pitopito Zoom ’aore rā mai Te mau fa’anahora’a, e hi’opo’a i tō ’oe Zoom, e ha’api’i i te i’oa o tōna mau pitopito mīkoro ’e mātini hōho’a i tō ’oe reo, ’e e tāmata i te ta’ahira’a tā’itahi ’e ’o ’oe. Ia haamata o M³, te hi‘o ato‘a ra oia e te rave nei te mau mea atoa ta oia e faahoro na roto i te rave‘a otometi i roto i Zoom i te ohipa, ma te haamata i te putuputuraa ia titauhia i te mau mahana putuputuraa i te hora e te hoê tuhaa i te maha na mua ae i to na haamataraa (ma te hi‘o ana‘e, ma te 'ore e tapee i te hoê noa ae mea, mai te peu e te vai ra te tahi atu feia i roto i te putuputuraa); mai te peu e 'aita te tahi mea i te ohipa i te rave, e parau mai oia ia oe e e faataime oia i ta na mau faahororaa otometi i roto i Zoom e tae roa i te taime e haamata-faahou-hia ai aore ra e pahono ai te hoê hi‘opoaraa apî, ia 'ore ai e tupu te hoê fifi i te roaraa o te putuputuraa. Te vai nei teie hi‘opoaraa na roto i te ture tumu, e e nehenehe e taparahia i roto i te mau Faatitifaraa. ’Ia manuia te ta’ahira’a tā’itahi, e tāpa’ohia nō ’oe te mau ha’amana’ora’a tū’ati i roto i te mau tāpura hi’opo’ara’a hou ’e i muri a’e i te putuputura’a o te mau ohipa vitiviti nō te putuputura’a, ’ei mea i ravehia otometi i roto ia Zoom. I te mea ē, e’ita e nehenehe e fa’a’ohipa ’āmui i te reira ’e te ’ōpere-’api nā roto i te pā’atā papāmāha, e fa’aite Te mau fa’anahora’a i te reira i raro a’e i te mea ’aita e nehenehe e fa’a’ohipahia, ma te tapa i te mea e tītauhia ’ia tāpūhia. Te rave nei oia i te ohipa noa ˈtu eaha te reo o Zoom, e eita e Titauhia ia taamau i te tahi atu mau mea i ni‘a i te roro uira maori râ o Zoom ana‘e.
+- ✨ **Fa’atere Putuputura’a Zoom (tauira tamataraa, Windows)**: E taatiraa apî o te faahoro i a Zoom na oe i te mau taime atoa o te putuputuraa. E nehenehe oia e haamata i te putuputuraa Zoom o ta oukou amuiraa ia haamata te pu Hiroa na mua’e i te putuputuraa. ’Ia fa’aea te upāteata hou iti noa te putuputura’a e ha’amata ai, e tomo ’oia i roto i te reo roro uira, e fa’amatara i te mīkoro, e fa’atupu i te video o te ta’ata fa’atere, ’e e tāpe’a i te reo o te ta’ata ato’a ma te ’ore e vaiiho ia rātou ’ia fa’amatara i tō rātou reo. Ia ta’i te pu Hiroa na mua a’e aore ra i muri iho i te putuputuraa, e rave oia i te huru ê: e faataa ê i te reo roro uira, e tapuni i te hoho’aata no te fatu, e e vaiiiho i te taata atoa ia faa-vava-faahou (ma te ani ia ratou ia na reira). E nehenehe atoa oia e faaite i te ha’amāramarama media i roto i Zoom ma te rave otometi noa i te taime e faaitehia’i te matapo’ata, ma te haapapuraa e o te ha’amāramarama media ana’e te faaitehia, e eita roa’tu te tahi atu mea i nia i to paruai. Te hoê piti apî no Zoom i roto i te motu raveraa o te faaite ra e ua itehia anei te hoê matapo’ata putuputuraa Zoom e o te vaiiiho ra ia oe ia faahoro i teie mau taahiraa ma te rima. Te hō’ē tauturu fa’aineinera’a, e hōro’ahia ’ia fa’atupu ’oe i te mā’itira’a (i teie nei, e hōro’a te tauturu fa’aineinera’a mātāmua i te reira i ni’a ia Windows, i te vāhi o te ’api nō te ’ōpere-’api nā roto i te pā’atā papāmāha) ’e e nehenehe e ’iritihia i te mau taime ato’a mai te pitopito Zoom ’aore rā mai Te mau fa’anahora’a, e hi’opo’a i tō ’oe Zoom, e ha’api’i i te i’oa o tōna mau pitopito mīkoro ’e mātini hōho’a i tō ’oe reo, ’e e tāmata i te ta’ahira’a tā’itahi ’e ’o ’oe. Ia haamata o M³, te hi’o ato’a ra oia e te rave nei te mau mea atoa ta oia e faahoro na roto i te rave’a otometi i roto i Zoom i te ohipa, ma te haamata i te putuputuraa ia titauhia i te mau mahana putuputuraa i te hora e te hoê tuhaa i te maha na mua ae i to na haamataraa (ma te hi’o ana’e, ma te ’ore e tapee i te hoê noa ae mea, mai te peu e te vai ra te tahi atu feia i roto i te putuputuraa); mai te peu e ’aita te tahi mea i te ohipa i te rave, e parau mai oia ia oe e e faataime oia i ta na mau faahororaa otometi i roto i Zoom e tae roa i te taime e haamata-faahou-hia ai aore ra e pahono ai te hoê hi’opoaraa apî, ia ’ore ai e tupu te hoê fifi i te roaraa o te putuputuraa. Te vai nei teie hi’opoaraa na roto i te ture tumu, e e nehenehe e taparahia i roto i te mau Faatitifaraa. ’Ia manuia te ta’ahira’a tā’itahi, e tāpa’ohia nō ’oe te mau ha’amana’ora’a tū’ati i roto i te mau tāpura hi’opo’ara’a hou ’e i muri a’e i te putuputura’a o te mau ohipa vitiviti nō te putuputura’a, ’ei mea i ravehia otometi i roto ia Zoom. I te mea ē, e’ita e nehenehe e fa’a’ohipa ’āmui i te reira ’e te ’ōpere-’api nā roto i te pā’atā papāmāha, e fa’aite Te mau fa’anahora’a i te reira i raro a’e i te mea ’aita e nehenehe e fa’a’ohipahia, ma te tapa i te mea e tītauhia ’ia tāpūhia. Te rave nei oia i te ohipa noa ’tu eaha te reo o Zoom, e eita e Titauhia ia taamau i te tahi atu mau mea i ni’a i te roro uira maori râ o Zoom ana’e.
 
 - ✨ **Fa’atere-hora nō te putuputura’a**: I teie nei, e nehenehe ato’a e ’āmui i te mau tuha’a ta’a ’ē i te mau mahana putuputura’a, nō te mau parau ’āpī a te Tino Aratai, te mau porotarama ta’a ’ē ’e te tahi atu mea ’aita i roto i te porotarama mātau. E fāitohia te taime o te tuha’a tā’itahi mai te tahi atu tuha’a, ’e e nehenehe e taui i tōna i’oa ’e tōna roara’a mai te ha’amāramarama iti o te fa’atere-hora ’aore rā mai te tāpura o te mau tuha’a.
 
@@ -100,19 +100,19 @@ No te tā’āto’ara’a o te mau fa’ahopura’a i rotopū i te mau nūmera 
 
 - ✨ **Fa’atere Putuputura’a Zoom (beta, Windows)**: Te hō’ē Tauturu nō te mau rima i fa’ateiteihia ’āpī. I te roara’a o te hō’ē putuputura’a, e hi’o M³ i te tāpura o te feiā i putuputu mai a Zoom nō te ’ite i te mau rima i fa’ateiteihia. ’Ia fa’ateitei te hō’ē ta’ata i tōna rima, e vaiiho te hō’ē fa’aarara’a i roto ia M³ i te ta’ata fa’atere ’ia fa’amatara i te reo o taua ta’ata ra nā roto i hō’ē noa patara’a, ’e ’ia oti ’oia i te paraparau, ’ia tāpe’a fa’ahou i tōna reo ’e ’ia tu’u i tōna rima i raro nā roto i te tahi atu patara’a; e fa’aite ato’a te pitopito Zoom i ni’a i te motu ha’atere i te mau rima i fa’ateiteihia ma te mau pitopito ato’a. E tae te ohipa tā’itahi i te reni iho o taua ta’ata ra i roto ia Zoom, nā roto i tōna i’oa mau, ’e e’ita M³ e fāfā i te hō’ē ta’ata mai te peu e hō’ē ā i’oa tō e piti ta’ata. Mai te peu ’ua fa’atupuhia te fa’atere-hora nō te putuputura’a, e fa’aitehia ato’a te hō’ē rima rahi ’e te i’oa o te ta’ata i ni’a i te tapura hora nō te ti’a’au, ’e e nehenehe e fa’atupu i te reira mā te rima mai te ha’amāramarama iti o te fa’atere-hora ’aore rā o Zoom. E ha’api’i M³ e nāfea Zoom e tāpa’o ai i te mau rima i fa’ateiteihia i tō ’oe reo nā roto i hō’ē noa pitopito (e fa’ateitei ’e e tu’u ’oia i tō ’oe iho rima i raro), e hōro’ahia ato’a i roto i te tauturu fa’aineinera’a.
 
-- ✨ **Fa’atere-hora nō te putuputura’a**: Te hō’ē Haapa'oraa taime mai te ātea ’āpī, ’ia hina’arohia. ’Ia fa’atupuhia, e hōro’a M³ i te hō’ē hōho’a ta’io-noa o te tapura hora mai te hō’ē ’api itenati i ni’a i te reni itenati nō te fare, ’ia nehenehe te hō’ē tablet ’aore rā te hō’ē niuniu i te ’amura’i ’ōrero e fa’aite i te ’ōrero i te taime e toe ra ma te ’ore e fa’aitehia i ni’a i te paruai o te amuiraa ’aore rā i roto i te ’ōperera’a Zoom. E pe’e te ’api i te fa’atere-hora i te taime mau (te mau tuha’a, te taime fa’ataime hou te putuputura’a, te uati, te mau ’ū o te taime hau, te tapao rima) ’e e vai noa te mau fa’aterera’a ato’a i roto ia M³. Tē fa’aitehia ra te mau vāhi e ’iriti i roto i te ha’amāramarama iti o te fa’atere-hora, ma te hō’ē pitopito nō te hāmani hōho’a.
+- ✨ **Fa’atere-hora nō te putuputura’a**: Te hō’ē Haapa’oraa taime mai te ātea ’āpī, ’ia hina’arohia. ’Ia fa’atupuhia, e hōro’a M³ i te hō’ē hōho’a ta’io-noa o te tapura hora mai te hō’ē ’api itenati i ni’a i te reni itenati nō te fare, ’ia nehenehe te hō’ē tablet ’aore rā te hō’ē niuniu i te ’amura’i ’ōrero e fa’aite i te ’ōrero i te taime e toe ra ma te ’ore e fa’aitehia i ni’a i te paruai o te amuiraa ’aore rā i roto i te ’ōperera’a Zoom. E pe’e te ’api i te fa’atere-hora i te taime mau (te mau tuha’a, te taime fa’ataime hou te putuputura’a, te uati, te mau ’ū o te taime hau, te tapao rima) ’e e vai noa te mau fa’aterera’a ato’a i roto ia M³. Tē fa’aitehia ra te mau vāhi e ’iriti i roto i te ha’amāramarama iti o te fa’atere-hora, ma te hō’ē pitopito nō te ta’ahia.
 
-- ✨ **Tauturu fa’aineinera’a**: I teie nei, e ani te tauturu fa’aineinera’a mātāmua mai te peu e vaiiho ’oe i te mau dosie nō te mau putuputura’a i roto i te hō’ē porotarama vaira’a nā ni’a i te itenati mai ia Dropbox, OneDrive, iCloud Drive ’aore rā Google Drive. Mai te peu ē, e tauturu ’oia ia ’oe ’ia mā’iti i te hō’ē pu'e 'ite tufahia i reira ’e e fa’aite e nāfea te reira e ha’a ai: e hāmani M³ i te hō’ē fā’ari parau nō te putuputura’a tā’itahi e tae mai, ma te i’oa o te mahana o te putuputura’a, ’e e ’āmui otometihia te mau dosie i tu’uhia i roto i taua putuputura’a ra, i ni’a i te mau roro uira ato’a e fa’a’ohipa ra i taua fā’ari parau ra.
+- ✨ **Tauturu fa’aineinera’a**: I teie nei, e ani te tauturu fa’aineinera’a mātāmua mai te peu e vaiiho ’oe i te mau dosie nō te mau putuputura’a i roto i te hō’ē porotarama vaira’a nā ni’a i te itenati mai ia Dropbox, OneDrive, iCloud Drive ’aore rā Google Drive. Mai te peu ē, e tauturu ’oia ia ’oe ’ia mā’iti i te hō’ē pu’e ’ite tufahia i reira ’e e fa’aite e nāfea te reira e ha’a ai: e hāmani M³ i te hō’ē fā’ari parau nō te putuputura’a tā’itahi e tae mai, ma te i’oa o te mahana o te putuputura’a, ’e e ’āmui otometihia te mau dosie i tu’uhia i roto i taua putuputura’a ra, i ni’a i te mau roro uira ato’a e fa’a’ohipa ra i taua fā’ari parau ra.
 
 ## v26.9.0
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
-- ✨ **Ohipa vitiviti na mua'tu/i muri iho i te putuputuraa**: Te vai ra te hoê api api faahiahia e tauturu i te tiai-ru-raa i mua e i muri iho i te putuputuraa taitahi — te tatauraa mata i te mata, te haamata/faaea i te puhipuhi upaupa i muri mai i te hoê noa patia, te haamata/faaea i te ta, e te hoê tabula hiˈopoaraa no te amuiraa taitahi tei tuuhia i roto i te mau pǔpǔ e te nehenehe e faahuru-ê-hia mai roto mai i te mau Tavini-raa. E mou taue te api no mua i te putuputuraa ia haamata anaˈe te putuputuraa e ia oti te tabula hiˈopoaraa (aore ra i muri iti noa aˈe i te taime faataa-ê-hia), e e nehenehe â e iriti noa ma te rima.
+- ✨ **Ohipa vitiviti na mua’tu/i muri iho i te putuputuraa**: Te vai ra te hoê api api faahiahia e tauturu i te tiai-ru-raa i mua e i muri iho i te putuputuraa taitahi — te tatauraa mata i te mata, te haamata/faaea i te puhipuhi upaupa i muri mai i te hoê noa patia, te haamata/faaea i te ta, e te hoê tabula hi’opoaraa no te amuiraa taitahi tei tuuhia i roto i te mau pǔpǔ e te nehenehe e faahuru-ê-hia mai roto mai i te mau Tavini-raa. E mou taue te api no mua i te putuputuraa ia haamata ana’e te putuputuraa e ia oti te tabula hi’opoaraa (aore ra i muri iti noa a’e i te taime faataa-ê-hia), e e nehenehe â e iriti noa ma te rima.
 
 ## v26.8.0
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
 - ✨ **Fa’afa’amura’a rahi nō te tau’ira’a**: Te mau tau’ira’a rahi i ni’a i te mau matira’a, te tabula/te upoo parau o te mau tauhaa, te mau Fa’anahora’a, me te Tauturu Ha’amatara’a. Te Tauturu Ha’amatara’a, o te hō’ē pūra’a hutira’a hō’ē u’ira’a nō te mau matira’a e te hō’ē ta’ata fa’ati’a. Ua tauihia te mau u’ira’a i te mau matira’a tapao, e nō te maiti i te mau api PDF (nō te mau tufa’a e te taviri-e-tape’a), te fa’aohipa nei oia i te hō’ē tāvira hi’ora’a hōho’a ri’i no te mono i te papa’ira’a noa. Ua tāpiritia mai te hō’ē arata’i Ha’amatara’a ’Ōfati i muri iho i te otira’a te Tauturu Ha’amatara’a. Te vai ato’a ra te hō’ē fa’ahutira’a nō te mau papa’i / upoo parau mā te mau ata i ni’a i te huru poupou e te mau fa’ati’ara’a i te huru poupou
 - ✨ **Api Fa’anahora’a**: Ua fa’ahutihia ei pa’e piti, ma te tuhaa nō te ao ato’a nō te mau fa’afā’anorora’a (fa’ahou-noa-ra’a e te beta) i iritihia mai roto mai i te parau nō ni’a (tei riro mai ei hi’ora’a ana’e).
@@ -121,70 +121,70 @@ No te tā’āto’ara’a o te mau fa’ahopura’a i rotopū i te mau nūmera 
 
 ## v26.7.7
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
-- ✨ **Te huru o te faʻaite-mua-raʻa i te mau nota**: E faʻa-hoʻē-faahou-hia te mauhohoʻa ata video na roto i te matini taʻahia (canvas) ma te huri-haihai-raʻa teitei, e na reira e tano ai te mau faʻaite-mua-raʻa matauhia (no te mau parau hīmene rahi i niʻa i te mau nota). E tāpuni hoʻi te faʻaite-mua-raʻa ia ˈna iho mai te peu e e titauhia ia faʻatonu-faahou-hia te taime tahe (playback) i niʻa i hoʻi hoʻhoʻa ata video anaʻe, e hoʻi hoʻi hoʻokahi noa patoraa ia faʻa-puru-faahou.
+- ✨ **Te huru o te fa’aite-mua-ra’a i te mau nota**: E fa’a-ho’ē-faahou-hia te mauhoho’a ata video na roto i te matini ta’ahia (canvas) ma te huri-haihai-ra’a teitei, e na reira e tano ai te mau fa’aite-mua-ra’a matauhia (no te mau parau hīmene rahi i ni’a i te mau nota). E tāpuni ho’i te fa’aite-mua-ra’a ia ’na iho mai te peu e e titauhia ia fa’atonu-faahou-hia te taime tahe (playback) i ni’a i ho’i ho’ho’a ata video ana’e, e ho’i ho’i ho’okahi noa patoraa ia fa’a-puru-faahou.
 
 ## v26.7.6
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
 - ✨ **Te tu’ura’a i te pae i te mau video nō te Ha’api’ira’a Bibilia a te Amuiraa**: Ua ’āmuihia te hō’ē fa’anahora’a nō te tu’u i te pae i te mau video nō te Ha’api’ira’a Bibilia a te Amuiraa mai roto mai i te tahi mau papa’i ta’a ’ē (mātauhia: te buka **Haere ma te itoito e o te Atua**), ma te hō’ē rāve’a ’imira’a papa’i.
-- ✨ **Te numera api o te mau Papai**: E faʻaitehia i teie nei te numera api (aore ra te mau numera api mai te peu e e rave rahi api) o te mau Papai i muri i to ratou iʻoa, i roto i te tapura no te mau Papai e no te JWPUB. E tauturu teie ia oe ia imi oioi i te mau nota taa ê ia ite oe i te numera api o te vahi i reira i te iteraahia.
+- ✨ **Te numera api o te mau Papai**: E fa’aitehia i teie nei te numera api (aore ra te mau numera api mai te peu e e rave rahi api) o te mau Papai i muri i to ratou i’oa, i roto i te tapura no te mau Papai e no te JWPUB. E tauturu teie ia oe ia imi oioi i te mau nota taa ê ia ite oe i te numera api o te vahi i reira i te iteraahia.
 
 ## v26.7.4
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
-- **✨ Te fa'aora-raa i te mau nota ere**:
-  Te mau nota o te pūpū i ni'a i te rahi pāto'ai i ere, e fa'aite nei i te hoê pātene pā'ī i'ore e nehenehe, i te hoê tapa'o 'ere' e fa'aite ana i te pūpū ia rapa, e te hoê ohipa 'Rapa i te pūpū' no te fa'afariu i te nota i te hoê pūpū i ni'a i te diska.
-- ✨ **Te ha'apōpō-raa no te fa'ahō'ē**: Ua tāpūhia te hoê parau e nehenehe e fa'aru'e, e ha'apōpō nei i te mau ta'ata no ni'a i te mau pūnaha fa'atere e te mau tuhaa e tatai e ore e fa'atupu-hia (mai te macOS 12 Monterey e te Windows 32-bit) ia fa'apī i to ratou rahi pāto'ai i mua a'e i te mau faaapīraa o te mau taupiti e titau i te mau pūnaha fa'atere api.
+- **✨ Te fa’aora-raa i te mau nota ere**:
+  Te mau nota o te pūpū i ni’a i te rahi pāto’ai i ere, e fa’aite nei i te hoê pātene pā’ī i’ore e nehenehe, i te hoê tapa’o 'ere' e fa’aite ana i te pūpū ia rapa, e te hoê ohipa 'Rapa i te pūpū' no te fa’afariu i te nota i te hoê pūpū i ni’a i te diska.
+- ✨ **Te ha’apōpō-raa no te fa’ahō’ē**: Ua tāpūhia te hoê parau e nehenehe e fa’aru’e, e ha’apōpō nei i te mau ta’ata no ni’a i te mau pūnaha fa’atere e te mau tuhaa e tatai e ore e fa’atupu-hia (mai te macOS 12 Monterey e te Windows 32-bit) ia fa’apī i to ratou rahi pāto’ai i mua a’e i te mau faaapīraa o te mau taupiti e titau i te mau pūnaha fa’atere api.
 
 ## v26.7.0
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
-- ✨ **Taioraa upaupa amui**: Ua faaôhia mai te ravea no te hauti i te upaupa no roto mai i te hoê manaˈo (fichier) e te video no roto mai i te tahi atu manaˈo amui. E nehenehe te reira e tauturu ia hauti i te mau video faaiteite hohoˈa (slideshows) e te upaupa tei amui-atoa-hia.
-- ✨ **Mau huru faanahoraa no te mau video mataitaihia**: Ua faaôhia mai te ravea no te haamanaˈo i te mau video i mataitaihia e te huru i faanahohia ˈi te mau tuhaa i roto i te mau pueraa parau (dossiers) i mataitaihia. E faaite te reira e ua riro te tapura o te mau video mai te reira noa te huru i te iteraa, noa ˈtu e ua tuatihia (synchronisé) te pueraa parau (dossier) i mataitaihia na nia i te mau matini huru rau.
+- ✨ **Taioraa upaupa amui**: Ua faaôhia mai te ravea no te hauti i te upaupa no roto mai i te hoê mana’o (fichier) e te video no roto mai i te tahi atu mana’o amui. E nehenehe te reira e tauturu ia hauti i te mau video faaiteite hoho’a (slideshows) e te upaupa tei amui-atoa-hia.
+- ✨ **Mau huru faanahoraa no te mau video mataitaihia**: Ua faaôhia mai te ravea no te haamana’o i te mau video i mataitaihia e te huru i faanahohia ’i te mau tuhaa i roto i te mau pueraa parau (dossiers) i mataitaihia. E faaite te reira e ua riro te tapura o te mau video mai te reira noa te huru i te iteraa, noa ’tu e ua tuatihia (synchronisé) te pueraa parau (dossier) i mataitaihia na nia i te mau matini huru rau.
 
 ## v26.6.1
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
-- ✨ **Hi‘opo‘araa hoho‘a e te video**: Ua amuihia mai te hoê tapo‘i hi‘opo‘araa hoho‘a e te video te nehenehe e huri i nia aore ra i raro mai te mau faanahoraa aore ra mai te haamaramarama faaite.
+- ✨ **Hi’opo’araa hoho’a e te video**: Ua amuihia mai te hoê tapo’i hi’opo’araa hoho’a e te video te nehenehe e huri i nia aore ra i raro mai te mau faanahoraa aore ra mai te haamaramarama faaite.
 - ✨ **Imi i te mau taihaa**: Ua amuihia mai te hoê vahi imiraa vitiviti i roto i te tapura taihaa, o te faatia ia oe ia imi vitiviti i te mau taihaa na roto i te upoo parau. No te faaohipa i te reira, a taomi noa i te tapura parau no te imi (Ctrl+F aore ra Cmd+F).
 - ✨ **Imi i te mau faanahoraa**: Ua amuihia mai te hoê vahi tatarahia i roto i te api o te mau faanahoraa, o te faatia ia oe ia itea mai te mau faanahoraa na roto i te tahi parau matua aore ra te hoê tuhaa. No te faaohipa i te reira, a tutui noa i nia i te tapura parau no te imi i te pae atau i nia roa o te api o te mau faanahoraa, aore ra a taomi i te tapura parau no te imi (Ctrl+F aore ra Cmd+F).
-- ✨ **Faaararaa no te ririraa o te upaupa**: Ua amuihia mai te hoê faaararaa ia haamata ana‘e te hoê taihaa i te taime a hauti noa ra te upaupa i muri. E nehenehe te mau faaohipa e maiti i te tapea i te upaupa i muri mai te faaararaa.
+- ✨ **Faaararaa no te ririraa o te upaupa**: Ua amuihia mai te hoê faaararaa ia haamata ana’e te hoê taihaa i te taime a hauti noa ra te upaupa i muri. E nehenehe te mau faaohipa e maiti i te tapea i te upaupa i muri mai te faaararaa.
 
 ## v26.6.0
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
 - ✨ **Tai’ora’a**: Ua tāpiti-hia mai te mau huru fa’a’itera’a analog ’e te huru nō te parau-tāpura nō te taime.
-- ✨ **Mau profil**: Ua tāpiti-hia mai te fa’a’ô-ra’a ’e te fa’a’ite-ra’a i te mau fa’anahora’a nō te profil i roto i te Mau fa’anahora’a rahi ’e i roto i te Rave’a tauturu nō te fa’anahora’a.
-- ✨ **Ha’amāramarama nō te mau ripene**: Ua tāpiti-hia te turu nō te huna-’aunoa-ra’a i te ha’amāramarama nō te mau ripene i muri iho i te ha’uti-ra’a, mai te mea ē, ua hunahia na ’oia i te ha’amatara’a. E mea faufa’a roa teie nō te hō’ē taata parau i te atea o te hina’aro e fa’a’ite i te mau hoho’a, ei hi’ora’a.
+- ✨ **Mau ti’ara’a taata**: Ua tāpiti-hia mai te fa’a’ô-ra’a ’e te fa’a’ite-ra’a i te mau fa’anahora’a nō te ti’ara’a taata i roto i te Mau fa’anahora’a rahi ’e i roto i te Rave’a tauturu nō te fa’anahora’a.
+- ✨ **Ha’amāramarama media**: Ua tāpiti-hia te turu nō te huna-’aunoa-ra’a i te ha’amāramarama media i muri iho i te ha’uti-ra’a, mai te mea ē, ua hunahia na ’oia i te ha’amatara’a. E mea faufa’a roa teie nō te hō’ē taata parau i te atea o te hina’aro e fa’a’ite i te mau hoho’a, ei hi’ora’a.
 
 ## v26.5.0
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
-- ✨ **Fa’a’ō-PDF**: Ua tāpiri-hia te ho’ê fa’anahora’a ‘āpī no te fa’a’ō-PDF i roto i te matapihi "Publication Media", o tē fa’atia ra ia fa’a’ō-hia te nūmera PDF o te ho’ê nūmera i roto i te mau hoho’a ta’a ’ē ihoā, mai te mea e hina’aro-hia.
+- ✨ **Fa’a’ō-PDF**: Ua tāpiri-hia te ho’ê fa’anahora’a ’āpī no te fa’a’ō-PDF i roto i te matapihi "Publication Media", o tē fa’atia ra ia fa’a’ō-hia te nūmera PDF o te ho’ê nūmera i roto i te mau hoho’a ta’a ’ē ihoā, mai te mea e hina’aro-hia.
 
 ## v26.4.8
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
 - ✨ **JW Stream**: Ua tāpiri-hia te JW Stream i roto i te tāpura o te mau reni natirara e nehenehe e fa’a’ite-fa’ahou-hia.
 
 ## v26.4.0
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
-- ✨ **Fa’a’ite taime no te putuputura’a**: Ua tāpiri-hia te ho’ê rave’a fa’a’ite taime ‘āpī no te putuputura’a. E rave’a mā’iti-hia teie, e nehenehe e ha’amātau i roto i te mau fa’anahora’a hōhonu, mai te mea e hina’aro-hia. E nehenehe te fa’a’ite taime e fa’a’ohipa-hia nō te tauturu i te ta’ata operatore nō te māta’ita’i i te taime i pau i roto i te mau tuha’a o te putuputura’a, ’aore rā nō te fa’a’ite i te taime i pau i roto i te tuha’a o te putuputura’a i teie nei i ni’a i te hō’ē matapihi ta’a ’ē tei ’ite-noa-hia e te ta’ata parau.
+- ✨ **Fa’a’ite taime no te putuputura’a**: Ua tāpiri-hia te ho’ê rave’a fa’a’ite taime ’āpī no te putuputura’a. E rave’a mā’iti-hia teie, e nehenehe e ha’amātau i roto i te mau fa’anahora’a hōhonu, mai te mea e hina’aro-hia. E nehenehe te fa’a’ite taime e fa’a’ohipa-hia nō te tauturu i te ta’ata operatore nō te māta’ita’i i te taime i pau i roto i te mau tuha’a o te putuputura’a, ’aore rā nō te fa’a’ite i te taime i pau i roto i te tuha’a o te putuputura’a i teie nei i ni’a i te hō’ē paruai ta’a ’ē tei ’ite-noa-hia e te ta’ata parau.
 
 ## v26.3.0
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
 - ✨ **Mēdia nō te Oro’a ha’amana’ora’a**: Ua hope te tauto’ora’a ’aore rā te ’imi-māramara’a i te mēdia nō te Oro’a ha’amana’ora’a, ’ua oti maita’i te reira i teie nei! E tu’u-’aunoa-hia te Video e te hōho’a nō te Pārahira’a i te Oro’a ha’amana’ora’a e te tauira’a, ’ia vai ineine ana’e te reira i roto i te reo i fa’anahohia.
 - ✨ **Vitiviti-ra’a o te ha’afarora’a**: Ua tu’uhia mai te fa’aterera’a vitiviti nō te ha’afarora’a (playback speed) e te hōho’a fa’a’ite, e te nūmera nō te fa’aho’i fa’ahou i te mau niu i te omuara’a. E ’ite-noa-hia teie rāve’a mai te mea e fa’ati’ahia i roto i te mau fa’anahora’a hōhonu.
@@ -192,19 +192,19 @@ No te tā’āto’ara’a o te mau fa’ahopura’a i rotopū i te mau nūmera 
 
 ## v26.2.0
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
 - ✨ **Hi’opo’ara’a i te vāhi ha’aputu-parau (Disk Space)**: Ua tu’uhia mai te rāve’a nō te hi’o e nō te fa’aara i te taime e iti mai ai te vāhi ha’aputu-parau.
 
 ## v26.1.5
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
 - ✨ **Mēdia nō te Oro’a ha’amana’ora’a**: E ’imi-’aunoa-hia te pānū (banner) e te video omuara’a o te Oro’a ha’amana’ora’a i roto i te mau reo i fāri’ihia, i te taime e mā’itihia ai te rā nō te Oro’a ha’amana’ora’a.
 
 ## v26.1.0
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
 - ✨ **Tu’atira’a ’aunoa o te rātapu putuputura’a**: Ua tu’uhia mai te rāve’a ’ia tu’ati-’aunoa-hia te mau mahana e te hora o te mau putuputura’a i ni’a i te tahua iteneta fa’atere. E fa’ati’ahia teie rāve’a e te porotarāma i te omuara’a, e e nehenehe e fa’a’ohipa-’aunoa-hia ’aore rā e fa’a’orehia i roto i te mau fa’anahora’a hōhonu.
 - ✨ **Te mau tauira’a nō ananahi i te rātapu**: I teie nei, ’ia hāmani ana’e ’oe i te hō’ē amuira’a nā roto i te ’imi-ra’a i ni’a i te tahua iteneta, e tu’uhia ato’a mai te mau tauira’a nō ananahi i te rātapu, mai te mea ē, e vai ineine te reira.
@@ -212,13 +212,13 @@ No te tā’āto’ara’a o te mau fa’ahopura’a i rotopū i te mau nūmera 
 
 ## v25.12.2
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
 - ✨ **Mau pātene fa’arahira’a/fa’ahaere-haere (Zoom/Pan)**: Ua tu’uhia mai te rāve’a ’ia tape’a noa i te pātene fa’arahi e te pātene fa’ahaere nō te fa’atano maita’i i te reira ma te ’ore e fa’ata’a i te rima.
 
 ## v25.12.0
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
 - ✨ **Tapura maitira’a nō te mau mēdia e rave rahi**: Ua tu’uhia mai te rāve’a ’ia fa’a’ohipa i te tapura maitira’a (context menu) nā roto i te pātene ’aui o te iore (right-click) i te taime e mā’itihia ai e rave rahi mēdia.
 - ✨ **Mau pātene taputô (Keyboard Shortcuts)**: Ua tu’uhia mai `Ctrl/Cmd+A` nō te mā’iti i te mau mēdia ato’a, `H` nō te tapo’i i te mau mēdia i mā’itihia, e `Shift+Up/Down` nō te haere i ni’a e i raro i roto i te tapura mā’itira’a.
@@ -229,44 +229,44 @@ No te tā’āto’ara’a o te mau fa’ahopura’a i rotopū i te mau nūmera 
 - ✨ **Ha’erea i ni’a i te tahua iteneta (Website Mirroring Navigation)**: Ua tu’uhia mai te hō’ē fa’a’ohipara’a (toggle) ’ia haere-’aunoa-hia i ni’a i te tapura mēdia i muri a’e i te fa’aoperera’a i te fa’atauturura’a tahua iteneta.
 - ✨ **Mau fa’atere no te haru-ta’o-rā’i (OBS Recording Controls)**: Ua tu’uhia mai te rāve’a nō te fa’atere i te mau harura’a (recordings) a te porotarāma OBS.
 - ✨ **Hi’opo’ara’a nō te irava o te matahiti**: Ua tu’uhia mai te rāve’a ’ia hi’o-ātea-hia te irava o te matahiti i muri nei, i te ava’e Titema o te mau matahiti ato’a.
-- ✨ **Fa’aarara’a nō te mau ’ohipa i fa’a’apīhia**: Ua tu’uhia mai te mau fa’aarara’a ’ia fa’a’ohipa-’ore-hia te mau fa’a’apīra’a (updates) ’aore rā ’ia fa’a’ohipahia te hō’ē nūmera beta, e ua fa’a’ite-maita’i-hia te terera’a o te fa’a’utaira’a parau.
+- ✨ **Fa’aarara’a nō te mau ’ohipa i fa’a’apīhia**: Ua tu’uhia mai te mau fa’aarara’a ’ia fa’a’ohipa-’ore-hia te mau fa’a’apīra’a (updates) ’aore rā ’ia fa’a’ohipahia te hō’ē version beta, e ua fa’a’ite-maita’i-hia te terera’a o te fa’a’utaira’a parau.
 - ✨ **Mau fa’anahora’a nō te fa’ahohoro-matini**: Ua tu’uhia mai te hō’ē rāve’a nō te fa’a’ore-pau-roa i te fa’ahohoro-matini, mai te mea ē, e hina’arohia.
 
 ## v25.11.0
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
 - ✨ **Mā’itira’a mēdia JWPUB**: Ua tu’uhia mai te hō’ē rāve’a nō te mā’iti i te mau mēdia taitahi mai roto mai i te mau pu’e parau JWPUB.
-- ✨ **Fa’a’ite-’a’ano-’aunoa-ra’a i te tapura mēdia**: Ua tu’uhia mai te hō’ē fa’anahora’a e nehenehe e mā’itihia, nō te fa’a’ite-’a’ano-’aunoa i te tapura mēdia i muri a’e i te fa’a’itera’a i te te’ata i ni’a i te Zoom.
+- ✨ **Fa’a’ite-’a’ano-’aunoa-ra’a i te ha’amāramarama media**: Ua tu’uhia mai te hō’ē fa’anahora’a e nehenehe e mā’itihia, nō te fa’a’ite-’a’ano-’aunoa i te ha’amāramarama media i muri a’e i te fa’a’itera’a i te te’ata i ni’a i te Zoom.
 - ✨ **Tāpo’i rorouira nō te fa’a’ite’itera’a i ni’a i te matini teata**: Tāpo’i rorouira fa’a’āmuhia nō te ha’amaita’i i te ’itera’a i te niuniu tō’o i ni’a i te mau fa’a’ite’itera’a teata.
 - ✨ **Pāhonora’a i te putuputura’a**: Ua fa’a’āpīhia te hō’ē rāve’a pāhonora’a ’āpī nō te putuputura’a, nō te ha’avī i te hō’ē tauihaa pāhonora’a i rāpae.
 - ✨ **’Imi-’āura’a i ni’a i te reni**: Ua tāpiri-’āpī-hia te rāve’a nō te ’imi i te mau rorouira aore rā te mau nene’ira’a i ni’a i te reni nā roto i te ’imi-’āura’a pa’ari.
 - ✨ **Te rave-ohie-raa mai i te mau papai**: Ua apitihia mai te ravea no te rave-ohie-raa mai i te mau papai no nia mai i te tahua natirara ohipa, mai te vea, te buka, te mau porotaramu, e te mau titau-manihini-raa.
 - ✨ **Te mau ha’amaita’ira’a nō te reo tapa’o**: Ua tāpiri-’āpī-hia te hō’ē fa’a’itera’a ha’apāpū-ra’a hou te ha’amatara’a i te ta’o-’ā’oa-ra’a o te mau rorouira reo tapa’o, e te rāve’a nō te mā’iti i te mau tuha’a rorouira e rave rahi, mai te peu e e tai’o-’ā’oa-hia te mau paratarapha e rave rahi.
 - ✨ **Te terera’a o te mau tuha’a rorouira**: Ua tāpiri-’āpī-hia te faito taime i ni’a i te tāpura o te mau tuha’a rorouira e ua ha’amaitai-hia te terera’a o te mau tuha’a rorouira.
-- 🛠️ **Fa’a’itera’a rorouira**: Ua ha’apāpū-hia e e ’itehia te fa’a’itera’a rorouira ia ha’amata te ta’o-’ā’oa-ra’a, noa atu e ua hunahia te reira na mua a’e.
+- 🛠️ **Fa’a’itera’a media**: Ua ha’apāpū-hia e e ’itehia te fa’a’itera’a media ia ha’amata te ta’o-’ā’oa-ra’a, noa atu e ua hunahia te reira na mua a’e.
 
 ## v25.10.1
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
 - ✨ **Arata’i nō te fa’anahora’a – Ta’ahira’a Zoom**: Ua tāpiri-’āpī-hia te hō’ē ta’ahira’a tāpirira’a Zoom i roto i te arata’i nō te fa’anahora’a, nō te fa’a’ōhie i te fa’anahora’a matamua.
-- ✨ **Te mau ha’amaita’ira’a nō te mā’itira’a i te rorouira**: E fa’a’ite i te hō’ē hoho’a tano o te mau rorouira ato’a, e te rahi e te vairaa i teie nei o te matapihi matamua, i roto i te ha’ama’ama’ara’a fa’a’ite’itera’a. E fa’a’ōhie te reira i te mā’itira’a i te rorouira tano i ni’a iho e fa’a’itehia ’i te matapihi rorouira.
-- ✨ **Mā’itira’a nō te matapihi rorouira**: E ha’amana’o te tauihaa i te rorouira o te mā’itihia nō te fa’a’ite i te matapihi rorouira, mai te peu e ua fa’ata’ahia e te ta’ata fa’a’ohipa.
+- ✨ **Te mau ha’amaita’ira’a nō te mā’itira’a i te paruai**: E fa’a’ite i te hō’ē hoho’a tano o te mau paruai ato’a, e te rahi e te vairaa i teie nei o te matapihi matamua, i roto i te ha’ama’ama’ara’a fa’a’ite’itera’a. E fa’a’ōhie te reira i te mā’itira’a i te paruai tano i ni’a iho e fa’a’itehia ’i te ha’amāramarama media.
+- ✨ **Mā’itira’a nō te ha’amāramarama media**: E ha’amana’o te tauihaa i te paruai o te mā’itihia nō te fa’a’ite i te ha’amāramarama media, mai te peu e ua fa’ata’ahia e te ta’ata fa’a’ohipa.
 
 ## v25.10.0
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
-- ✨ **Ha’amatara’a i te ta’o-’ā’oa-ra’a ma te fa’afa’aea**: Ua tāpiri-’āpī-hia te hō’ē fa’anahora’a ’āpī nō te tu’u i te ta’o-’ā’oa-ra’a i ni’a i te fa’afa’aea i te ha’amatara’a, e mea faufa’a te reira nō te mau fa’atere AV nō te fa’aineine i tā rātou fa’anahora’a (mai te ha’amatara’a i te fa’a’itera’a Zoom) hou te ta’o-’ā’oa-ra’a o te rorouira i ni’a i te matapihi rorouira.
+- ✨ **Ha’amatara’a i te ta’o-’ā’oa-ra’a ma te fa’afa’aea**: Ua tāpiri-’āpī-hia te hō’ē fa’anahora’a ’āpī nō te tu’u i te ta’o-’ā’oa-ra’a i ni’a i te fa’afa’aea i te ha’amatara’a, e mea faufa’a te reira nō te mau fa’atere AV nō te fa’aineine i tā rātou fa’anahora’a (mai te ha’amatara’a i te fa’a’itera’a Zoom) hou te ta’o-’ā’oa-ra’a o te rorouira i ni’a i te ha’amāramarama media.
 - ✨ **Te mau fa’a’itera’a nō te fa’a’āpī-ra’a**: E fa’a’itehia te mau fa’a’āpī-ra’a i te ta’ata fa’a’ohipa nā roto i te hō’ē parau fa’a’ite i roto i te tauihaa, e nehenehe ai te ta’ata fa’a’ohipa e tāpī i te mau fa’a’āpī-ra’a i te reira iho hora, ma te ore e tīa’i i te ha’amatara’a i te tauihaa i te taime i muri iho.
 - ✨ **Te mau ’ohipa i mā’itihia**: Ua tāpiri-’āpī-hia te mau hōro’a ’ohipa nō te fa’atupu i te mau tāpura ’īritira’a i ni’a i te tāpū-parau i te taime e ’itehia ai te tahi mau ’ohipa. E mea faufa’a te reira nō te mau fa’atere AV nō te fa’atupu i te mau ’ohipa ma te ha’apa’o-’ore-hia i rāpae i te tauihaa. Ei hi’ora’a, e nehenehe te mau mori ’ārama e tu’uhia e e tāmatara’ahia hou e i muri iho i te ta’o-’ā’oa-ra’a o te mau rorouira i roto i te mau piha fa’a’itera’a tei reira te mau rorouira i te fa’a’ohipahia; aore rā, e nehenehe te hō’ē fa’auera’a e pi’ihia i muri iho i te hīmene hope’a o te hō’ē putuputura’a nō te fa’atupu i te mau ’ohipa ta’a ’ē atu i roto i te hō’ē putuputura’a Zoom.
 
 ## v25.9.1
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
-- ✨ **Matapihi Mēdia i ni’a roa & Terera’a fa’a’ārahia**: Ua fa’atītī’aifaro-hia e ua ha’amaita’i-hia te terera’a o te matapihi mēdia ia vai noa i ni’a roa, ma te fa’atano i te reira ia au i te huru o te matapihi i ni’a i te mahana ta’āto’a.
+- ✨ **Ha’amāramarama Media i ni’a roa & Terera’a paruai ta’ato’a**: Ua fa’atītī’aifaro-hia e ua ha’amaita’i-hia te terera’a o te ha’amāramarama media ia vai noa i ni’a roa, ma te fa’atano i te reira ia au i te huru o te ha’amāramarama i ni’a i te paruai ta’ato’a.
 - ✨ **Fa’anahora’a no te huru fa’a’ite-ra’a i te mahana**: Ua tāpiri-hia te ho’ê fa’anahora’a no te ta’ata fa’a’ohipa no te fa’atano i te huru fa’a’ite-ra’a i te mahana.
 - ✨ **Fa’a’itera’a Mēdia "Crossfade"**: Ua fa’a’ohipa-hia te terera’a "crossfade" nō te fa’ahoro i te mau mēdia, ma te mono i te rave’a "fade-to-black" o tē fa’ataupupu’u ra i te hōho’a nō mua iho nei.
 - ✨ **Fa’a’orera’a taime no te hīmene**: Ua fa’a’au-maita’i-hia te terera’a o te fa’a’orera’a taime ihoā no te hīmene i roto i te pae hope’a, ’ia tōrite noa te terera’a mai te mea ē, ua ha’amata-ihoā-hia te hīmene ’aore rā aita
@@ -274,88 +274,88 @@ No te tā’āto’ara’a o te mau fa’ahopura’a i rotopū i te mau nūmera 
 
 ## v25.9.0
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
 - ✨ **Fa’a’āpi’apira’a i te matapihi "Fa’a’ina’i-mai"**: Ua tāpiri-hia te ho’ê patene fa’a’āpi’apira’a e te fa’anahora’a o te mau fa’a’ina’i-mai ia au i te mahana i roto i te matapihi "fa’a’ina’i-mai".
 - ✨ **Ha’amana’o-ra’a i te anairaa o te mau mēdia i māta’ita’i-hia**: Ua tāpiri-hia te ho’ê fa’anahora’a ha’amana’o no te anairaa o te mau mēdia i māta’ita’i-hia.
 
 ## v25.8.3
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
-- ✨ **Te fa’a’ara’a o te matapihi rorouira**: Ua tāpiri-’āpī-hia te hō’ē fa’anahora’a teitei ’āpī nō te fa’a’ana’ana e te fa’apouri i te matapihi rorouira, nō te fa’atupu i te mau tauira’a mata he’e-māite-a’e.
+- ✨ **Te fa’a’ara’a o te ha’amāramarama media**: Ua tāpiri-’āpī-hia te hō’ē fa’anahora’a teitei ’āpī nō te fa’a’ana’ana e te fa’apouri i te ha’amāramarama media, nō te fa’atupu i te mau tauira’a mata he’e-māite-a’e.
 - ✨ **Te mana o te faito taime o te mau hoho’a e te pe’e-ra’a i te terera’a**: Ua tāpiri-’āpī-hia te rāve’a nō te fa’atere i te faito taime o te mau hoho’a e te rāve’a nō te pe’e i te terera’a nō te mau tuha’a tei fa’ahiti-fa’ahiti-hia.
 
 ## v25.8.1
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
 - ✨ **Te mau tuha’a rorouira i mā’itihia**: Te hō’ē rāve’a pāpū nō te hamani, te fa’a’āpī, e te fa’atere i te mau tuha’a rorouira i mā’itihia ma te fa’a’ohipa i te mau fa’a’ana’ana-ra’a tae’e e te fa’anahora’a fa’ahou nā roto i te haru-e-tu’u.
-- ✨ **Te mau tuha’a fa’ataa rorouira**: E tāpiri i te mau tuha’a fa’ataa tei tapa’ohia i roto i te mau tāpura rorouira nō te fa’anahora’a maita’i a’e, ma te mau mā’itira’a nō te tu’ura’a i ni’a/i raro.
+- ✨ **Te mau rēni fa’ata’a rorouira**: E tāpiri i te mau rēni fa’ata’a tei tapa’ohia i roto i te mau tāpura rorouira nō te fa’anahora’a maita’i a’e, ma te mau mā’itira’a nō te tu’ura’a i ni’a/i raro.
 - ✨ **Fa’anahora’a fa’ahiti-fa’ahiti-ra’a tuha’a**: E fa’atia i te ta’o-’ā’oa-ra’a tamau i roto i te mau tuha’a ta’a ’ē nō te mau hōro’a rorouira he’e-māite-a’e.
 - ✨ **Tāpirira’a Zoom**: Te fa’anaho-’āpī-ra’a i te ha’amatara’a e te fa’afa’aea-ra’a i te fa’a’itera’a rorouira ma te au i te ta’o-’ā’oa-ra’a rorouira.
 
 ## v25.7.0
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
 - ’Aita e mau ōhipa ’āpī nō teie fa’a’āpī-ra’a!
 
 ## 25.6.0
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
 - ✨ **Fa’anahora’a nō te hōro’a rorouira tei faitohia**: Ua tāpiri-’āpī-hia te hō’ē fa’anahora’a ’āpī nō te fa’aiti i te fa’a’ohipara’a i te tere o te rorouira i ni’a i te mau rāve’a tei faitohia.
 - ✨ **Fa’anahora’a maita’i a’e nō te rorouira e ta’o-’ā’oa-hia ra**: Turu maita’i a’e nō te rorouira e ta’o-’ā’oa-hia ra, e fa’aiti i te mau fifi e tupu mai i te taime e maoro ai te terera’a.
 
 ## 25.5.0
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
 - 🖼️ **Mā’itira’a nō te fa’ataere i te OBS nō te mau hoho’a**: E tāpiri i te hō’ē fa’anahora’a OBS Studio nō te fa’ataere i te mau tauira’a tōpata i te taime e fa’a’itehia ai te mau hoho’a, nō te fa’aau maita’i i te mau tauira’a.
 - 🔊 **Turu nō te huru rorouira ’iri `.m4a`**: E tāpiri i te au-maita’i-ra’a nō te mau rorouira ’iri `.m4a` nō te fa’a’ā’ano i te mau huru rorouira e nehenehe e fa’a’ohipahia.
 
 ## 25.4.0
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
 - 🇵🇭 **’Ē’a parau ’āpī**: Tagalog: Ua tāpiri-’āpī-hia te turu nō te parau Tagalog, nō te fa’a’ā’ano i te mau rāve’a reo rau o te tauihaa.
 - 🎞 **Turu nō te huru rorouira ata `.m4v`**: E nehenehe i teie nei e ta’o-’ā’oa i te mau rorouira ata `.m4v` nō te fa’aau maita’i a’e i te mau huru rorouira.
 
 ## 25.3.1
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
 - 🌏 **’Ē’a parau ’āpī**: Te reo Korea: E tāpiri i te turu nō te reo Korea, nō te fa’a’ā’ano i te ’ōperera’a i te mau ta’ata ato’a.
 
 ## 25.3.0
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
 - 🎵 **Fa’ata’i i te upā muri mai ’e te mau ata**: E fa’atia i te upā muri mai ’ia tamau noa i te ha’ata’i-ra’a ’a mata’ita’i-hia ai te mau ata.
-- 🎥 **Fa’a’itera’a nō te hōho’a nūmera nō te mau rorouira reo-rima**: E tāpiri i te rāve’a nō te fa’a’ite i te hōho’a nūmera i ni’a i te matapihi rorouira, nō te mau ta’ata e fa’a’ohipa ra i te reo-rima.
+- 🎥 **Fa’a’itera’a nō te hōho’a nūmera nō te mau rorouira reo-rima**: E tāpiri i te rāve’a nō te fa’a’ite i te hōho’a nūmera i ni’a i te ha’amāramarama media, nō te mau ta’ata e fa’a’ohipa ra i te reo-rima.
 - 📅 **Ta’io mahana & Hōho’a muri mai nō te Oro’a Ha’amana’ora’a**: E ’ite e e fa’anaho hō’ē taime i te ta’io mahana nō te Oro’a Ha’amana’ora’a ’e te hōho’a muri mai e au nō te reira.
 - 📜 **Fa’a’ite i te mau parau nō te fa’a’āpī-ra’a i roto i te tauihaa**: E fa’a’ite roa i te mau parau nō te fa’a’āpī-ra’a i roto i te tauihaa ’ia nehenehe i te mau ta’ata e hi’o maita’i i te mau tauira’a i muri a’e i te hō’ē fa’a’āpī-ra’a.
 
 ## 25.2.1
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
 - 🔄 **Fa’ati’a i te mau tauto’ora’a nō te fa’a’āpī-fa’ahou-ra’a i te OBS**: E fa’a’ōhie i te rāve’a nō te fa’a’ite-tivihia i te OBS ’ia fa’a’āpī-fa’ahou i te ta’o-’ā’oa-ra’a i te taime e hina’arohia.
 - 🗑 **Fa’a’ā’ano-’o’oti-ra’a nō te mau pu’e parau nō te mau mahana hōro’a nō tahito**: E tātā’ī ’o’oti ’ōhie i te mau pu’e parau nō te mau mahana hōro’a tei ma’iri te tau nō te fa’a’ati i te vāhi ha’aputu-ra’a ’ia tano maita’i.
 
 ## 25.2.0
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
 - 🌍 **Fa’a’ohipa i te huru reo o te rorouira mai te hō’ē mā’itira’a tumu**: ’Ite ’ōhie i te huru reo o te rorouira ’e fa’a’ohipa i te reira nō te hō’ē fa’a’ohipara’a i tō ’oe iho hina’aro.
 - 🏷 **Turu nō te mau tapa’o-’ohipa nō te mau rorouira i hōro’ahia**: E tāpiri i te mau tapa’o ha’amāramaramara’a i ni’a i te mau rorouira i hōro’ahia nō te fa’anahora’a maita’i a’e.
-- 🔄 **Fa’aho’i-’ōhie-ra’a i te tuha’a maita’i mai te Beta**: E fa’atia i te fa’aho’i-’ōhie-ra’a mai te mau tuha’a beta i te mau tuha’a maita’i i te taime e hina’arohia.
+- 🔄 **Fa’aho’i-’ōhie-ra’a i te tuha’a maita’i mai te Beta**: E fa’atia i te fa’aho’i-’ōhie-ra’a mai te mau version beta i te mau tuha’a maita’i i te taime e hina’arohia.
 - **​🌐 Huti mai i te mau tapa’o reo MEPS i te taime hope’a**: Huti mai i te mau tapa’o reo MEPS i te taime hope’a i ni’a i te pae itenati mana, nō te ha’apāpū ē te vai nei te turu reo i te taime tano.
 
 ## 25.1.0
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
 - 📅 **Iriti i te mau ta’io mahana i ma’iri**: E fa’ati’a i te iritira’a i te mau ta’io mahana i ma’iri i roto i te hepetoma i teie nei, e mea faufa’a roa te reira mai te mea ē ’ua fa’ataeahia te mahana o te putuputura’a i te hō’ē mahana hope’a o te hepetoma.
 - 🛑 **Fa’a’itera’a hape nō te OBS Studio**: E tāpiri i te hō’ē parau fa’a’ite hape i te mahana putuputura’a mai te mea ’aita te OBS Studio i tūhonohia, nō te ha’apāpū ē ’ua fa’aara-maita’i-hia te mau ta’ata.
@@ -365,24 +365,24 @@ No te tā’āto’ara’a o te mau fa’ahopura’a i rotopū i te mau nūmera 
 
 ## 24.11.0
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
 - 🖥️ **Fa’ahitiraa i te mau api reva (website) i nia i te macOS**: Te vai ra teie tauturu i teie nei i nia i te macOS 🚀
 - ⌨️ **Tapura taviri no te upaupa**: Ua faaôhia mai te mau taviri no te tapea, faaea rii, e no te haamata faahou i te haruru upaupa 🚀
-- 🌐 **Tāura tauturu nō te tāviri parau nō te hōhoʻa**: Ua tuʻu-atoʻa-hia mai te raveʻa nō te tāpeʻa i te tāura parau i reira te mau hōhoʻa e rave-hia mai 🚀
-- 🎬 **Mātārava rītia no te OBS**: Ua tuʻu-atoʻa-hia mai te mātaʻrava rītia no te OBS Studio e ua faahouhia te raveʻa no te mātaʻrava i roto i te mau faahororaa
+- 🌐 **Tāura tauturu nō te tāviri parau nō te hōho’a**: Ua tu’u-ato’a-hia mai te rave’a nō te tāpe’a i te tāura parau i reira te mau hōho’a e rave-hia mai 🚀
+- 🎬 **Mātārava rītia no te OBS**: Ua tu’u-ato’a-hia mai te māta’rava rītia no te OBS Studio e ua faahouhia te rave’a no te māta’rava i roto i te mau faahororaa
 - 📖 **Te mau reo hau no te mau papai**: Ua faararahia te api reva no te mau papai ia tia ia tauturu i te mau reo rau
 
 ## 24.10.10
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
 - ⌨️ **Mau taviri no te hororaa i nia i te upaupa**: Ua faaôhia mai te mau taviri no te horo i nia i te mauhaa upaupa i muri mai / na mua atu
-- 🖱️ **Faʻahororaa nō te hōhoʻa i te pae tauatini**: Ua tuʻu-atoʻa-hia mai te faʻahororaa i te pae tauatini nō te mau hōhoʻa nō te huna i te mau hōhoʻa e nō te faʻahuru i tō rātou iʻoa
-- ✂️ **Faʻaʻoti-māramahia-hia te tāpaʻuraʻa JWL**: Te haapaʻo-māite-hia nei te taime tano o te mau hōhoʻa i roto i te mau tāpaʻuraʻa JWL i faaōhia mai
+- 🖱️ **Fa’ahororaa nō te hōho’a i te pae tauatini**: Ua tu’u-ato’a-hia mai te fa’ahororaa i te pae tauatini nō te mau hōho’a nō te huna i te mau hōho’a e nō te fa’ahuru i tō rātou i’oa
+- ✂️ **Fa’a’oti-māramahia-hia te tāpa’ura’a JWL**: Te haapa’o-māite-hia nei te taime tano o te mau hōho’a i roto i te mau tāpa’ura’a JWL i faaōhia mai
 
 ## 24.10.9
 
-### ✨ Te mau rave’a ‘āpī
+### ✨ Te mau rave’a ’āpī
 
-- 🗑️ **Faʻaʻore i te mau hōhoʻa hau no te hoê mahana**: Ua tuʻu-atoʻa-hia mai te raveʻa no te faʻaʻore i te mau hōhoʻa hau atoa no te mahana i maʻitihia i teie nei
+- 🗑️ **Fa’a’ore i te mau hōho’a hau no te hoê mahana**: Ua tu’u-ato’a-hia mai te rave’a no te fa’a’ore i te mau hōho’a hau atoa no te mahana i ma’itihia i teie nei

@@ -199,7 +199,7 @@ Sincroniza manualmente el programa de reuniones actual y futuro con la informaci
 
 Quien presenta una parte desde Zoom se ve en el televisor a través de la ventana de Zoom, que normalmente está oculta detrás de la ventana de archivos multimedia: oculta la ventana de archivos multimedia para mostrarla. Antes de cada reunión, M³ pregunta si alguien presentará alguna de las partes del día desde Zoom (antes de la reunión del fin de semana, si el discursante participará por Zoom). Si es así, te ayuda a preparar la ventana de Zoom en el televisor: oculta un momento la ventana de archivos multimedia para que compruebes que la ventana de Zoom está en el televisor y ocupa toda la pantalla, te dice cómo ponerla en pantalla completa si no la ocupa (haz doble clic en el centro de la ventana de Zoom), vuelve a mostrar la ventana de archivos multimedia encima de la ventana de Zoom, te señala los botones que ocultan y muestran la ventana de archivos multimedia cuando llega el momento de mostrar la ventana de Zoom y, por último, te avisa cuando todo está listo.
 
-Cuando la opción **Meeting window view** de Zoom está en **Dual window**, Zoom muestra a los participantes en una segunda ventana que puede quedarse en el televisor. Con [Zoom Meeting Manager](#zoom-meeting-manager) activado, M³ también mueve esa ventana al televisor y la pone en pantalla completa por ti.
+Cuando la opción **Meeting window view** de Zoom está en **Dual window**, Zoom muestra a los participantes en una segunda ventana que puede quedarse en el televisor. Con el [Administrador de reuniones de Zoom](#zoom-meeting-manager) activado, M³ también mueve esa ventana al televisor y la pone en pantalla completa por ti.
 
 M³ hace la pregunta una vez por reunión, desde algo más de una hora antes de que empiece hasta que empieza, y solo mientras la ventana de archivos multimedia ocupa una pantalla para ella sola. Para desactivar la pregunta, elige **No volver a preguntar** y luego **Desactivar**.
 
@@ -653,9 +653,9 @@ Enfoca automáticamente la ventana de archivos multimedia después de iniciar la
 
 **Predeterminado**: `false`
 
-### Zoom Meeting Manager {#zoom-meeting-manager}
+### Administrador de reuniones de Zoom {#zoom-meeting-manager}
 
-Zoom Meeting Manager (beta, solo Windows) maneja por ti la aplicación de escritorio de Zoom alrededor de cada reunión. Su asistente de configuración, ofrecido al activarlo, te guía por cada automatización.
+El Administrador de reuniones de Zoom (beta, solo Windows) maneja por ti la aplicación de escritorio de Zoom alrededor de cada reunión. Su asistente de configuración, ofrecido al activarlo, te guía por cada automatización.
 
 #### Mientras M³ controla Zoom {#zoom-meeting-manager-overlay}
 

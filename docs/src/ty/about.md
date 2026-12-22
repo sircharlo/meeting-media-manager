@@ -34,7 +34,7 @@ I mātua pi’ihia na teie fa’anahora’a iā JWMMF (JW Meeting Media Fetcher)
 
 ## E aha te mau rāve’a a M³? {#what-can-m3-do}
 
-’O M³ te hō’ē rāve’a ’ā’ano nō te fa’atere i te media, ’o te tauturu iā ’oe nō te tō, nō te tū’ati, nō te ’ōpere, ’e nō te fa’a’ite ’ōhie ’e te i’oa-noa i te mau media ato’a nō te putuputura'a. Teie te mea e fa’apūai ra iā M³:
+’O M³ te hō’ē rāve’a ’ā’ano nō te fa’atere i te media, ’o te tauturu iā ’oe nō te tō, nō te tū’ati, nō te ’ōpere, ’e nō te fa’a’ite ’ōhie ’e te i’oa-noa i te mau media ato’a nō te putuputura’a. Teie te mea e fa’apūai ra iā M³:
 
 ### Te rāve’a matamua nō te fa’atere i te media {#core-media-management}
 
@@ -86,7 +86,7 @@ Nō te mau putuputura’a a te amuiraa **’āmui (i te Piha ’e nā roto ia Zo
 - **Te taime o te putuputura’a**: Tei mā’itihia te ha’amaramarama taime no te faito i te mau tuha’a o te putuputura’a
 - **Te mau tauturu nō te haruharu-reo i te putuputura’a**: A fa’atere i te haruharu-reo OBS aore rā i te tahi atu fa’anahora’a haruharu-reo i rapae
 - **Mau rāve’a ’atuna’o**: E nehenehe e fa’anaho i te mau rāve’a ’atuna’o nō te tahi atu mau ’ohipa
-- **Te mau hoho’a-taata rau**: A fa’atere i te mau amuira’a aore rā te mau pǔpǔ taa ’ē ma te mau hoho’a-taata taa ’ē, ia amui ato’a te tāvaha-ra’a e te fa’ahapono-ra’a i te mau fa’anahora’a o te hoho’a-taata
+- **Te mau ti’ara’a taata rau**: A fa’atere i te mau amuira’a aore rā te mau pǔpǔ taa ’ē ma te mau ti’ara’a taata taa ’ē, ia amui ato’a te tāvaha-ra’a e te fa’ahapono-ra’a i te mau fa’anahora’a o te ti’ara’a taata
 
 ## E tano ānei te M³ i roto i tō’u reo? {#does-m3-work-in-my-language}
 

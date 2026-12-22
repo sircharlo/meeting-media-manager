@@ -548,7 +548,7 @@ Loendurivorming **Analoogkell ajakaarega** näitab osa järelejäänud aega anal
 
 <!-- **Settings**: `timerEnableMeetingCountdown`, `timerMeetingCountdownMinutes`, `timerEnableMeetingAheadBehind` -->
 
-Näita enne planeeritud koosolekuid tagasiarvestust ja vajaduse korral ka seda, kas koosolek on graafikust ees või maha jäänud. Koosoleku alguseni jäänud aeg kuvatakse ainult taimeriekraanil, mitte peamisel meediaekraanil.
+Näita enne planeeritud koosolekuid tagasiarvestust ja vajaduse korral ka seda, kas koosolek on graafikust ees või maha jäänud. Koosoleku alguseni jäänud aeg kuvatakse ainult taimeriekraanil, mitte peamises meediaaknas.
 
 ### Taimeri välimus ja üle aja minek {#timer-appearance-and-overtime}
 
@@ -835,7 +835,7 @@ Luba meedia juhtimiseks kohandatavad kiirklahvid.
 
 Meedia esitamise kiirklahvide seadistamine:
 
-- **Meedia aken**: ava/sulge meedia aken
+- **Meediaaken**: ava/sulge meediaaken
 - **Eelmine meedia**: Mine eelmise meediaelemendi juurde
 - **Järgmine meedia**: Mine järgmise meediaelemendi juurde
 - **Paus/Jätka**: Meedia esitamise paus või jätkamine

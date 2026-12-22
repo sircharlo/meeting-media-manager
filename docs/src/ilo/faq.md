@@ -275,7 +275,7 @@ No naiddep wenno nai-restart ti kompiuter bayat nga ii-install ti M³ ti maysa n
 
 No saan a makakonekta iti internet ti kompiuter, kadawyan nga adda pay laeng sadiay ti installer nga in-download ti M³: pindutem ti `Win+R`, isuratmo ti `%LOCALAPPDATA%\meeting-media-manager-updater\pending`, sa ipaandarmo ti installer iti folder a malukatan.
 
-Tapno maliklikan daytoy, iti Windows, i-install ti M³ ti nai-download nga update inton sumaruno a mailukat dayta, imbes nga inton maiserra dayta. No nai-install ti M³ para kadagiti amin nga agus-usar iti kompiuter, umuna nga agkiddaw ti Windows iti pammalubos, isu nga aguray ti M³ agingga a piliem nga i-install ti update.
+Tapno maliklikan daytoy, iti Windows, i-install ti M³ ti nai-download nga update inton sumaruno a mailukat dayta, imbes nga inton maiserra dayta. No nai-install ti M³ para kadagiti amin nga agar-aramat iti kompiuter, umuna nga agkiddaw ti Windows iti pammalubos, isu nga aguray ti M³ agingga a piliem nga i-install ti update.
 
 ## Tulong ken Komunidad {#support-community}
 

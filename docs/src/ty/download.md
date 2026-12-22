@@ -6,7 +6,7 @@ title: Te mau tu’u-haere-ra’a
 
 # Te mau tu’u-haere-ra’a
 
-’A fa’a’ohipa i te mau ta’amura’a i raro nei nō te tu’u-haere i te nūmera nō te fa’ahotura’a apī roa a’e o te Meeting Media Manager nō tō ’oe fa’anahora’a matini. Te mau ta’amura’a nei, e fa’a’ite pāpū te reira i te nūmera nō te fa’ahotura’a maita’i roa a’e i hamanahia.
+’A fa’a’ohipa i te mau ta’amura’a i raro nei nō te tu’u-haere i te version apī roa a’e o te Meeting Media Manager nō tō ’oe fa’anahora’a matini. Te mau ta’amura’a nei, e fa’a’ite pāpū te reira i te nūmera nō te fa’ahotura’a maita’i roa a’e i hamanahia.
 
 <script setup lang="ts">
 import { data as downloads } from '../../data/version.data.mts'
@@ -118,7 +118,7 @@ onMounted(async () => {
 
 - **Windows 64-bit (.exe)**: <a :href="downloads.win64">Tu’u-haere</a>
 - **Windows 32-bit (.exe)**, te version hope’a nō Windows 32-bit ({{ downloads.legacyVersion }}): <a :href="downloads.win32">Tu’u-haere</a>
-- **Windows Portable (.exe)**: <a :href="downloads.winPortable">Tu'u-haere</a>
+- **Windows Portable (.exe)**: <a :href="downloads.winPortable">Tu’u-haere</a>
 
 ## macOS
 
@@ -127,6 +127,6 @@ onMounted(async () => {
 
 ## Linux
 
-- **x86_64 (AppImage)**: <a :href="downloads.linux">Tu'u-haere</a>
+- **x86_64 (AppImage)**: <a :href="downloads.linux">Tu’u-haere</a>
 
-<ul v-if="downloads.linuxArm64" style="margin-top: -8px;"><li><strong>arm64 (AppImage)</strong>: <a :href="downloads.linuxArm64">Tu'u-haere</a></li></ul>
+<ul v-if="downloads.linuxArm64" style="margin-top: -8px;"><li><strong>arm64 (AppImage)</strong>: <a :href="downloads.linuxArm64">Tu’u-haere</a></li></ul>

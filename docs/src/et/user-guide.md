@@ -70,7 +70,7 @@ Meedia esitamine koosoleku ajal:
 
 1. Vali kuupäev ja meedia, mida soovid esitada
 2. Klõpsa nuppu „Esita“ või kasuta klaviatuuril kiirklahvi
-3. Meedia hakkab mängima meediaekraanil
+3. Meedia hakkab mängima meediaaknas
 4. Kasuta juhtnuppe meedia esitamiseks, peatamiseks või navigeerimiseks
 
 ### Meediamängija juhtimispaneel {#media-player-controls}
@@ -145,7 +145,7 @@ Määra endale sobivad klaviatuuri otseteed. Pane tähele, et vaikimisi otseteed
 
 **Kohandatavad otseteed** (kui seadetes lubatud):
 
-- **Meedia aken**: ava/sulge meedia aken
+- **Meediaaken**: ava/sulge meediaaken
 - **Eelmine/Järgmine meedia** – Liigu meediaüksuste vahel
 - **Paus/Jätka** – Juhi taasesitust
 - **Peata meedia**: Peata meedia taasesitus
@@ -155,13 +155,13 @@ Määra endale sobivad klaviatuuri otseteed. Pane tähele, et vaikimisi otseteed
 
 ## Kuvamisvahendid {#display-tools}
 
-### Meedia kuvamisaken {#media-display-window}
+### Meediaaken {#media-display-window}
 
-Meediaekraani aken on vaatajale suunatud aken. Sõltuvalt sinu seadmetest saab seda kuvada välisel ekraanil või kasutada akna režiimis.
+Meediaaken on vaatajale suunatud aken. Sõltuvalt sinu seadmetest saab seda kuvada välisel ekraanil või kasutada akna režiimis.
 
 Kasuta ekraanil kuvatavat hüpikakent, et:
 
-- Meediaekraani kuvamiseks või peitmiseks
+- Meediaakna kuvamiseks või peitmiseks
 - Ekraani või akna tüübi valimiseks
 - Aasta teksti asemel ajutise kohandatud tausta valimiseks
 - Olemasoleva kaamera kasutamiseks taustana. Seda kasutatakse peamiselt viipekeele kogudustes.
@@ -374,7 +374,7 @@ Ametliku veebisaidi näitamine välistel ekraanidel:
 ### Brauseri juhtnupud {#website-controls}
 
 - **Ava veebileht** – ava eraldi veebilehe aken
-- **Peegeldamise alustamine** – veebilehe akna kuvamine publikule meediaekraanil
+- **Peegeldamise alustamine** – veebilehe akna kuvamine publikule meediaaknas
 - **Peegeldamise lõpetamine** – Lõpeta veebilehe kuvamine ja naase aastateksti või meedia taustapildi juurde
 - **Navigeerimine** - Tavalised brauseri liikumisnupud
 - **Värskenda** - Laadi praegune leht uuesti
