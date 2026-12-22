@@ -34,11 +34,13 @@ export const electronApi: ElectronApi = {
     outcome: 'allowed',
     status: { state: 'allowed' },
   }),
+  appendSessionLog: () => void 0,
   appStore: null,
   askForMediaAccess: function () {
     throw new Error('Function not implemented.');
   },
   basename,
+  buildDebugPackage: async () => ({ id: 'debug-package-id', parts: [] }),
   cancelAllDownloads: () => void 0,
   cancelPlaybackConversion: async () => false,
   changeExt,
@@ -63,6 +65,7 @@ export const electronApi: ElectronApi = {
     // no-op in tests
   },
   dirname,
+  discardDebugPackage: () => void 0,
   downloadFile: function (url, saveDir, destFilename, lowPriority) {
     throw new Error('Function not implemented.');
   },
@@ -246,6 +249,7 @@ export const electronApi: ElectronApi = {
     log('onWebsiteWindowClosed called but not implemented');
     return () => undefined;
   },
+  openBugReport: () => void 0,
   openDiscussion: function (category, title, params) {
     throw new Error('Function not implemented.');
   },
@@ -299,6 +303,7 @@ export const electronApi: ElectronApi = {
   saveFileDialog: function (defaultPath, filter) {
     throw new Error('Function not implemented.');
   },
+  sendDebugPackage: async () => ({ error: 'unavailable', ok: false }),
   sendDevMenuState: function () {
     // no-op in tests
   },

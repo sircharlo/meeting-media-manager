@@ -83,9 +83,11 @@ const invokeWithoutResult = (
 const electronApi: ElectronApi = {
   allowTimerRemoteThroughFirewall: (port) =>
     invoke('allowTimerRemoteThroughFirewall', port),
+  appendSessionLog: (entries) => send('appendSessionLog', entries),
   appStore: APP_STORE,
   askForMediaAccess: () => send('askForMediaAccess'),
   basename,
+  buildDebugPackage: (data) => invoke('buildDebugPackage', data),
   cancelAllDownloads: () => send('cancelAllDownloads'),
   cancelPlaybackConversion: (id) => invoke('cancelPlaybackConversion', id),
   changeExt,
@@ -104,6 +106,7 @@ const electronApi: ElectronApi = {
   decryptSecretSync: (cipherText) => sendSync('decryptSecretSync', cipherText),
   devEmit: (channel, payload) => send('dev-emit', channel, payload),
   dirname,
+  discardDebugPackage: (id) => send('discardDebugPackage', id),
   downloadFile: (u, sD, dF, lP) => invoke('downloadFile', u, sD, dF, lP),
   encryptSecretSync: (plainText) => sendSync('encryptSecretSync', plainText),
   ensureMacosFolderPermission: (folderPath, prompt) =>
@@ -194,6 +197,7 @@ const electronApi: ElectronApi = {
   onWatchFolderUpdate: (cb) => listen('watchFolderUpdate', cb),
   onWebsiteLoadFailed: (cb) => listen('websiteLoadFailed', cb),
   onWebsiteWindowClosed: (cb) => listen('websiteWindowClosed', cb),
+  openBugReport: (code) => send('openBugReport', code),
   openDiscussion: (c, t, p) => send('openDiscussion', c, t, p),
   openExternal: (w) => send('openExternal', w),
   openFileDialog: (s, f, d) => invoke('openFileDialog', s, f, d),
@@ -221,6 +225,7 @@ const electronApi: ElectronApi = {
   restartZoomHelper: () => invoke('restartZoomHelper'),
   resumeAllDownloads: () => send('resumeAllDownloads'),
   saveFileDialog: (d, f) => invoke('saveFileDialog', d, f),
+  sendDebugPackage: (request) => invoke('sendDebugPackage', request),
   sendDevMenuState: (state) => send('dev-menu-state', state),
   sendKeyTap: (k, m) => sendKeyTap(k, m),
   setAutoStartAtLogin: (v) => send('toggleOpenAtLogin', v),

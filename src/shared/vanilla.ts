@@ -130,7 +130,13 @@ const SENSITIVE_KEY_PATTERN = /api[-_]?key|password|secret|token/i;
 const PRIVATE_TEXT_KEYS = new Set(['note']);
 const REDACTED_VALUE = '<redacted>';
 
-const isRedactedKey = (key: string) =>
+/**
+ * Whether a key's value is a secret or the user's own text, which no report
+ * or debug package may carry.
+ * @param key An object key.
+ * @returns True for a password, secret, token or API key, or a note.
+ */
+export const isRedactedKey = (key: string) =>
   SENSITIVE_KEY_PATTERN.test(key) || PRIVATE_TEXT_KEYS.has(key);
 
 /**
@@ -232,6 +238,54 @@ const getConsoleMethod = (type: LogType): ConsoleMethod => {
   return consoleObject?.[type] ?? consoleObject?.log ?? (() => undefined);
 };
 
+/** One entry of M³'s session log: a log() or recordLog() call. */
+export interface LogRecord {
+  details: unknown[];
+  level: LogType;
+  message: unknown;
+  prefix?: LogPrefix;
+  time: number;
+}
+
+let logSink: ((record: LogRecord) => void) | undefined;
+let inLogSink = false;
+
+/**
+ * Where log() and recordLog() send their entries, besides the console: the
+ * main process writes them to the session log files, a window forwards
+ * them to the main process (see src/boot/session-log.ts).
+ * @param sink The receiver, or undefined to stop sending.
+ */
+export const setLogSink = (sink?: (record: LogRecord) => void) => {
+  logSink = sink;
+};
+
+/**
+ * Adds an entry to the session log without printing it: for what a
+ * release reports to Sentry instead of logging, such as errors.
+ * @param message What happened.
+ * @param prefix The part of M³ it happened in.
+ * @param type The entry's level.
+ * @param details Anything that explains it.
+ */
+export const recordLog = (
+  message: unknown,
+  prefix?: LogPrefix,
+  type: LogType = 'log',
+  ...details: unknown[]
+) => {
+  // A sink that logs while handling an entry would otherwise loop.
+  if (!logSink || inLogSink) return;
+  inLogSink = true;
+  try {
+    logSink({ details, level: type, message, prefix, time: Date.now() });
+  } catch {
+    // The session log must never break the code that logs.
+  } finally {
+    inLogSink = false;
+  }
+};
+
 export const log = (
   message: unknown,
   prefix?: LogPrefix,
@@ -245,14 +299,14 @@ export const log = (
     if (typeof message === 'string') {
       const logMessage = prefixLabel ? `${prefixLabel} ${message}` : message;
       logger(logMessage, ...details);
-      return;
+    } else {
+      logger(prefixLabel || '[log]', message, ...details);
     }
-
-    logger(prefixLabel || '[log]', message, ...details);
   } catch (error) {
     const fallbackLogger = getConsoleMethod('error');
     fallbackLogger(error, { details, message, prefix, type });
   }
+  recordLog(message, prefix, type, ...details);
 };
 
 const illegalFilenameChars = () => /[/?<>\\:*|"]/g;

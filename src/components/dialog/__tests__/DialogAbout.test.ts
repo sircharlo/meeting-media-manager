@@ -3,7 +3,7 @@ import type * as FsUtils from 'src/utils/fs';
 import { flushPromises, mount } from '@vue/test-utils';
 import { installQuasarPlugin } from 'app/test/vitest/helpers/install-quasar-plugin';
 import { installPinia } from 'app/test/vitest/mocks/pinia';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import DialogAbout from '../DialogAbout.vue';
 
@@ -202,6 +202,73 @@ describe('DialogAbout release notes', () => {
     expect(text.classList.contains('feature-spotlight__text--fade')).toBe(
       false,
     );
+    wrapper.unmount();
+  });
+});
+
+describe('DialogAbout problem reports', () => {
+  const openBugReport = vi.fn();
+  // The test setup's, which unstubAllGlobals() takes away.
+  const setupApi = globalThis.electronApi;
+
+  // A fresh session each time: the suggestion is once a session.
+  const openAbout = async () => {
+    vi.resetModules();
+    const helpers = await import('src/helpers/debug-package');
+    const { default: FreshAbout } = await import('../DialogAbout.vue');
+    fetchReleaseNotesMock.mockResolvedValue('');
+    const wrapper = mount(FreshAbout, {
+      attachTo: document.body,
+      props: { dialogId: 'about', modelValue: true },
+    });
+    await flushPromises();
+    return { helpers, wrapper };
+  };
+
+  const click = async (label: string) => {
+    const button = Array.from(document.querySelectorAll('button')).find((el) =>
+      el.textContent?.includes(label),
+    );
+    if (!button) throw new Error(`No "${label}" button`);
+    button.click();
+    await flushPromises();
+  };
+
+  beforeEach(() => {
+    openBugReport.mockClear();
+    vi.stubGlobal('electronApi', { ...setupApi, openBugReport });
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    document.body.innerHTML = '';
+  });
+
+  it('suggests a debug package once, then reports right away', async () => {
+    const { wrapper } = await openAbout();
+
+    await click('Report a problem');
+    expect(openBugReport).not.toHaveBeenCalled();
+    expect(document.body.textContent).toContain('send one first?');
+
+    await click('Report without one');
+    expect(openBugReport).toHaveBeenCalledWith(undefined);
+    expect(document.body.textContent).not.toContain('send one first?');
+
+    await click('Report a problem');
+    expect(openBugReport).toHaveBeenCalledTimes(2);
+    expect(document.body.textContent).not.toContain('send one first?');
+    wrapper.unmount();
+  });
+
+  it("doesn't suggest one once one was sent, and gives its code", async () => {
+    const { helpers, wrapper } = await openAbout();
+    helpers.sentDebugPackageCode.value = 'K7M2QX';
+
+    await click('Report a problem');
+
+    expect(openBugReport).toHaveBeenCalledWith('K7M2QX');
+    expect(document.body.textContent).not.toContain('send one first?');
     wrapper.unmount();
   });
 });

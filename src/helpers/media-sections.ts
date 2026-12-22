@@ -818,7 +818,11 @@ export const removeWatchedMediaSectionInfo = async (
         sectionOrderFilePath,
         sectionOrderData,
       );
-      log(`✅ Removed section info for ${filename}`, 'mediaSections', 'log');
+      log(
+        '✅ Removed the section info of a watched file',
+        'mediaSections',
+        'log',
+      );
     });
   } catch (error) {
     errorCatcher(error, {

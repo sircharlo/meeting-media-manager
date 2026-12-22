@@ -3,7 +3,7 @@ import {
   getNodeFsErrorFingerprint,
   isDiskFullError,
 } from 'src/shared/filesystem-errors';
-import { log } from 'src/shared/vanilla';
+import { log, recordLog } from 'src/shared/vanilla';
 
 type CaptureCtx = Parameters<typeof captureException>[1];
 
@@ -80,6 +80,8 @@ export const errorCatcher = (error: unknown, context?: CaptureCtx): void => {
     log(error, 'errorHandling', 'error');
     log('context', 'errorHandling', 'warn', context);
   } else {
+    // Into the session log too, for a debug package.
+    recordLog(error, 'errorHandling', 'error', context);
     const fingerprint = getNodeFsErrorFingerprint(error, context);
     captureException(
       error,

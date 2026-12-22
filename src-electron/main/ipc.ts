@@ -1,5 +1,6 @@
 import type {
   ConversionOptions,
+  DebugPackageRendererData,
   DevMenuState,
   DiscussionCategory,
   ElectronIpcInvokeKey,
@@ -21,9 +22,10 @@ import type {
   ZoomTestParticipantsRequest,
 } from 'src/types';
 
-import { homepage, repository } from 'app/package.json';
+import { bugs, homepage, repository } from 'app/package.json';
 import {
   app,
+  BrowserWindow,
   ipcMain,
   type IpcMainEvent,
   type IpcMainInvokeEvent,
@@ -33,6 +35,12 @@ import {
 } from 'electron';
 import { APP_STORE, IS_DEV, PLATFORM } from 'src-electron/constants';
 import { getClockState, setClockCorrection } from 'src-electron/main/clock';
+import {
+  buildDebugPackage,
+  describeOperatingSystem,
+  discardDebugPackage,
+  sendDebugPackage,
+} from 'src-electron/main/debug-package';
 import { setDevFault } from 'src-electron/main/dev-faults';
 import { devEmit, updateDevMenuState } from 'src-electron/main/dev-menu';
 import {
@@ -102,6 +110,10 @@ import {
   setElectronUrlVariables,
   urlVariables,
 } from 'src-electron/main/session';
+import {
+  appendSessionLog,
+  type LogSource,
+} from 'src-electron/main/session-log';
 import {
   registerShortcut,
   unregisterAllShortcuts,
@@ -562,6 +574,47 @@ handleIpcSend(
   },
 );
 
+// The bug report form (.github/ISSUE_TEMPLATE/bug_report.yml), with what M³
+// can fill in: its version, the operating system and, after the user sent
+// one, the debug package's code. Text fields only: GitHub documents filling
+// those in from the address, not dropdowns.
+handleIpcSend('openBugReport', async (_e, debugPackageCode: unknown) => {
+  const params = new URLSearchParams({
+    os: await describeOperatingSystem(),
+    template: 'bug_report.yml',
+    version: app.getVersion(),
+  });
+  if (
+    typeof debugPackageCode === 'string' &&
+    /^[A-Z\d]{4,12}$/.test(debugPackageCode)
+  ) {
+    params.set('debug-package', debugPackageCode);
+  }
+  await openExternal(`${bugs}/new?${params.toString()}`);
+});
+
+handleIpcSend('discardDebugPackage', (_e, id: unknown) => {
+  discardDebugPackage(id);
+});
+
+const getLogSource = (sender: Electron.WebContents): LogSource => {
+  const window = BrowserWindow.fromWebContents(sender);
+  if (!window) return 'window';
+  if (window === mainWindowInfo.mainWindow) return 'main window';
+  if (window === mediaWindowInfo.mediaWindow) return 'media window';
+  if (window === timerWindowInfo.timerWindow) return 'timer window';
+  if (window === websiteWindowInfo.websiteWindow) return 'website window';
+  return 'window';
+};
+
+// What a window logged, for the session log. Not through handleIpcSend: its
+// debug line about each message would come back from the main window as a
+// new entry, and so on.
+ipcMain.on('appendSessionLog', (e, entries: unknown) => {
+  if (!isSelf(e.senderFrame?.url)) return;
+  appendSessionLog(getLogSource(e.sender), entries);
+});
+
 // IPC invoke/handle
 
 function handleIpcInvoke<T = unknown>(
@@ -593,6 +646,12 @@ function handleIpcInvoke<T = unknown>(
   });
 }
 
+handleIpcInvoke('buildDebugPackage', async (_e, data: unknown) =>
+  buildDebugPackage(data as DebugPackageRendererData),
+);
+handleIpcInvoke('sendDebugPackage', async (_e, request: unknown) =>
+  sendDebugPackage(request),
+);
 handleIpcInvoke('getAppDataPath', async () => getAppDataPath());
 handleIpcInvoke('getBetaUpdatesPath', async () => getBetaUpdatesPath());
 handleIpcInvoke('getBundledFfmpegPath', () => getBundledFfmpegPath());

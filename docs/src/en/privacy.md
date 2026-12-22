@@ -1,6 +1,6 @@
 # Privacy policy {#privacy-policy}
 
-Effective date: December 21, 2026
+Effective date: December 22, 2026
 
 Meeting Media Manager (M³) is a free, open-source app made by volunteers. This policy explains what data M³ handles and where it goes. It applies to every version of M³: the installers and portable version from this website, and the versions in the Microsoft Store and the Snap Store.
 
@@ -13,7 +13,8 @@ M³ keeps the following in its data folder on your computer:
 - the settings of each congregation or group, such as its name, meeting schedule, language and integrations;
 - the media and publications it downloads, and the media you add;
 - the password for OBS Studio, if you use it. M³ encrypts it with your operating system's password storage when it's available; when it isn't, M³ stores it as plain text and tells you so;
-- your Zoom integration settings, if you use it.
+- your Zoom integration settings, if you use it;
+- a log of what M³ did during its last 5 sessions, for debug packages (see below). M³ leaves out of it the names of your folders and files, the web addresses it doesn't use itself, and your computer's and your user's names.
 
 Error reports include some of these settings (see below), but never the ones that could identify you or your congregation.
 
@@ -36,6 +37,8 @@ M³ sends diagnostic data to [Sentry](https://sentry.io), the service its develo
 **Session information**, each time M³ runs: when it started and whether it ended normally or crashed, with M³'s version and your operating system.
 
 **Performance information**, in every session: how long M³'s pages take to open, and how long its requests to the servers below take, with their addresses.
+
+**Debug packages**, only when you send one, with **Send a debug package** in M³'s About window. A package can hold information about your system, its screens and its graphics, M³'s log of its last 5 sessions, its settings and what it was doing; you choose which of these to send, and M³ shows you exactly what each one holds before you send it. Besides what's listed below, M³ leaves out of a package what you named or wrote in M³: the names of custom sections, dividers and checklist items, the titles of the media you add, your notes, the names of paired devices, and the names of OBS Studio scenes, which become "scene 1", "scene 2" and so on. A package gets a short code, which you can give when you report a problem so that the developers can find it. Only M³'s maintainers can see it: it isn't posted anywhere public.
 
 ### What M³ leaves out {#left-out}
 

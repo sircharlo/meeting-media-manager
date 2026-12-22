@@ -2,6 +2,13 @@ import type { default as FsExtra } from 'fs-extra';
 import type { IAudioMetadata, IOptions } from 'music-metadata';
 import type { Stats, WriteFileOptions } from 'node:fs';
 import type {
+  DebugPackagePreview,
+  DebugPackageRendererData,
+  DebugPackageSendRequest,
+  DebugPackageSendResult,
+  SessionLogEntry,
+} from 'src/types/debug-package';
+import type {
   FileItem,
   JwSiteParams,
   QueryResponseItem,
@@ -163,9 +170,18 @@ export interface ElectronApi {
    * The app store this copy of M³ came from, which updates it; null for M³'s
    * own installers, the AppImage and the portable build.
    */
+  /** Sends a window's log entries to the session log (src/boot/session-log.ts). */
+  appendSessionLog: (entries: SessionLogEntry[]) => void;
   appStore: AppStore | null;
   askForMediaAccess: () => void;
   basename: typeof basename;
+  /**
+   * Builds a debug package from what the main window adds, and returns it
+   * exactly as it would be sent, for the user to check first.
+   */
+  buildDebugPackage: (
+    data: DebugPackageRendererData,
+  ) => Promise<DebugPackagePreview>;
   cancelAllDownloads: () => void;
   /**
    * Stops a conversion started by convertForPlayback, even before its ffmpeg
@@ -217,6 +233,8 @@ export interface ElectronApi {
    */
   devEmit: (channel: DevEmitChannel, payload?: unknown) => void;
   dirname: typeof dirname;
+  /** Forgets a debug package the user closed without sending. */
+  discardDebugPackage: (id: string) => void;
   downloadFile: (
     url: string,
     saveDir: string,
@@ -488,6 +506,11 @@ export interface ElectronApi {
   /** The website window couldn't load a page for want of a network. */
   onWebsiteLoadFailed: (callback: () => void) => () => void;
   onWebsiteWindowClosed: (callback: () => void) => () => void;
+  /**
+   * Opens GitHub's bug report form with M³'s version and the operating
+   * system filled in, and a debug package's code if there is one.
+   */
+  openBugReport: (debugPackageCode?: string) => void;
   openDiscussion: (
     category: DiscussionCategory,
     title: string,
@@ -550,6 +573,10 @@ export interface ElectronApi {
     defaultPath: string,
     filter?: FileDialogFilter,
   ) => Promise<Electron.SaveDialogReturnValue | undefined>;
+  /** Sends the parts of a debug package the user chose, privately. */
+  sendDebugPackage: (
+    request: DebugPackageSendRequest,
+  ) => Promise<DebugPackageSendResult>;
   /**
    * Reports the current dev-only toggle state (demo mode, offline
    * simulation) back to the main process so the Demo menu's checkboxes and
@@ -682,6 +709,7 @@ export type ElectronFsApi = Pick<
 // ipcMain.handle / ipcRenderer.invoke channels
 export type ElectronIpcInvokeKey =
   | 'allowTimerRemoteThroughFirewall'
+  | 'buildDebugPackage'
   | 'cancelPlaybackConversion'
   | 'closeSqliteConnection'
   | 'closeSqliteConnections'
@@ -732,6 +760,7 @@ export type ElectronIpcInvokeKey =
   | 'renameRemoteViewDevice'
   | 'restartZoomHelper'
   | 'saveFileDialog'
+  | 'sendDebugPackage'
   | 'set-graphics-mode'
   | 'setExecutable'
   | 'startRemoteView'
@@ -778,6 +807,7 @@ export type ElectronIpcListenKey =
 
 // ipcMain.on / ipcRenderer.send channels
 export type ElectronIpcSendKey =
+  | 'appendSessionLog'
   | 'askForMediaAccess'
   | 'authorizedClose'
   | 'cancelAllDownloads'
@@ -787,6 +817,7 @@ export type ElectronIpcSendKey =
   | 'dev-emit'
   | 'dev-menu-state'
   | 'dev-set-fault'
+  | 'discardDebugPackage'
   | 'focusMainWindow'
   | 'focusMediaWindow'
   | 'launchZoomMeeting'
@@ -794,6 +825,7 @@ export type ElectronIpcSendKey =
   | 'moveMediaWindow'
   | 'moveTimerWindow'
   | 'navigateWebsiteWindow'
+  | 'openBugReport'
   | 'openDiscussion'
   | 'openExternal'
   | 'pauseAllDownloads'
