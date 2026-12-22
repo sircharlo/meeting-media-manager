@@ -14,7 +14,7 @@ Ko boš prvič zagnal M³, te bo vodil čarovnik za nastavitev, ki bo nastavil b
 
 1. **Izberi jezik vmesnika** – to določa, v katerem jeziku se bodo prikazovali meniji in gumbi v M³.
 2. **Izberi vrsto profila** – izberi »Običajno« za običajno občinsko uporabo ali »Drugo« za posebne dogodke.
-3. **Nastavi občinske podatke** - vnesi podatke o vaši občini ali uporabi funkcijo samodejnega iskanja.
+3. **Nastavi občinske podatke** – vnesi podatke o vaši občini ali uporabi funkcijo samodejnega iskanja.
 4. **Nastavi urnik shodov** – nastavi urnik shoda med tednom in javnega shoda.
 5. **Izbirne funkcije** – nastavi povezovanje s programom OBS, glasbo v ozadju in druge napredne funkcije.
 
@@ -28,11 +28,11 @@ Vzemi si čas za nastavitev – vseeno pa lahko te nastavitve kadar koli spremen
 
 Glavni vmesnik M³ je sestavljen iz več ključnih področij:
 
-- **Navigacijski predal** - dostop do različnih razdelkov in nastavitev
-- **Koledarski pogled** - brskanje po multimedijski vsebini po datumu
-- **Seznam multimedijske vsebine** - ogled in upravljanje multimedijske vsebine za izbrane datume
-- **Orodna vrstica** - hiter dostop do običajnih funkcij
-- **Vrstica stanja** - prikazuje potek prenosa in glasbo v ozadju ter stanje povezave s programom OBS Studio
+- **Navigacijski predal** – dostop do različnih razdelkov in nastavitev
+- **Koledarski pogled** – brskanje po multimedijski vsebini po datumu
+- **Seznam multimedijske vsebine** – ogled in upravljanje multimedijske vsebine za izbrane datume
+- **Orodna vrstica** – hiter dostop do običajnih funkcij
+- **Vrstica stanja** – prikazuje potek prenosa in glasbo v ozadju ter stanje povezave s programom OBS Studio
 
 ## Upravljanje multimedijske vsebine {#user-guide-media-management}
 
@@ -40,17 +40,17 @@ Glavni vmesnik M³ je sestavljen iz več ključnih področij:
 
 Klikni datum na vrhu okna, da odpreš koledar. Prikazuje vse tedne, za katere M³ pripravlja multimedijsko vsebino, začenši s trenutnim:
 
-- **Tedni** - vsaka vrstica je en teden od ponedeljka do nedelje, poimenovan »Ta teden«, »Naslednji teden«, »Čez 2 tedn.« in tako naprej, skupaj z datumi
-- **Dnevi shodov** - dnevi shodov so obarvani glede na stanje: zeleno, ko je multimedijska vsebina pripravljena, oranžno, ko še ni pripravljena, in rdeče, če je ni bilo mogoče pridobiti. Dnevi z ročno dodano multimedijsko vsebino so vijolični. Legenda pod koledarjem pojasnjuje barve
-- **Posebni tedni** - med obiskom okrajnega nadzornika in v tednu spominske slovesnosti so dnevi shodov tega tedna obarvani v njegovi barvi, pod njegovimi datumi pa je napisano, za kateri teden gre. Oznaka poleg datuma na vrhu okna pove, kaj je na izbrani dan drugače
-- **Tipkovnica** - za premikanje med dnevi uporabi smerne tipke, za izbiro dneva pa tipko Enter
+- **Tedni** – vsaka vrstica je en teden od ponedeljka do nedelje, poimenovan »Ta teden«, »Naslednji teden«, »Čez 2 tedn.« in tako naprej, skupaj z datumi
+- **Dnevi shodov** – dnevi shodov so obarvani glede na stanje: zeleno, ko je multimedijska vsebina pripravljena, oranžno, ko še ni pripravljena, in rdeče, če je ni bilo mogoče pridobiti. Dnevi z ročno dodano multimedijsko vsebino so vijolični. Legenda pod koledarjem pojasnjuje barve
+- **Posebni tedni** – med obiskom okrajnega nadzornika in v tednu spominske slovesnosti so dnevi shodov tega tedna obarvani v njegovi barvi, pod njegovimi datumi pa je napisano, za kateri teden gre. Oznaka poleg datuma na vrhu okna pove, kaj je na izbrani dan drugače
+- **Tipkovnica** – za premikanje med dnevi uporabi smerne tipke, za izbiro dneva pa tipko Enter
 
 ### Organiziranje multimedijske vsebine {#organizing-media}
 
 M³ samodejno organizira multimedijsko vsebino glede na vrsto shoda in razdelek:
 
-- **Deli shodov** - multimedijska vsebina je razvrščena po delih shoda (javni govor, Zakladi iz Božje Besede itd.).
-- **Deli po meri** - ustvarite lahko dele po meri za dodatne multimedijsko vsebino, če na določen dan ni načrtovan noben shod.
+- **Deli shodov** – multimedijska vsebina je razvrščena po delih shoda (javni govor, Zakladi iz Božje Besede itd.).
+- **Deli po meri** – ustvarite lahko dele po meri za dodatne multimedijsko vsebino, če na določen dan ni načrtovan noben shod.
 - **Ročno razvrščanje** – Povleci multimedijske elemente v želeni vrstni red ali po potrebi ponastavi vrstni red
 - **Razveljavljanje sprememb** – V nastavitvah vklopi **Razveljavi spremembe na seznamu multimedijske vsebine**, da lahko skrivanje, brisanje ali premikanje multimedijske vsebine razveljaviš z gumbom **Razveljavi**, ki ga M³ prikaže za nekaj sekund, ali s Ctrl+Z (Cmd+Z na Macu)
 - **Ponavljajoče predvajanje** – Ponavljaj posamezen multimedijski element v zanki ali ponavljaj vse elemente v razdelku, dokler predvajanje ni ročno ustavljeno
@@ -77,8 +77,8 @@ Za predvajanje multimedijske vsebine med shodom:
 
 Multimedijski predvajalnik omogoča celovito upravljanje:
 
-- **Predvajanje/premor** - začetek ali začasna prekinitev predvajanja multimedijske datoteke
-- **Stop** - zaustavitev predvajanja
+- **Predvajanje/premor** – začetek ali začasna prekinitev predvajanja multimedijske datoteke
+- **Stop** – zaustavitev predvajanja
 
 <!-- - **Previous/Next** - Navigate between media items
 - **Volume** - Adjust playback volume -->
@@ -110,7 +110,7 @@ Za slike:
 - **Premikanje v ravni črti** – Če želiš povečano sliko premakniti točno vodoravno ali navpično, vklopi eno ali obe od teh nastavitev v razdelku Vmesnik in bližnjice:
   - [**Drži Shift, da povečane slike premikaš v ravni črti**](/settings-guide#enable-image-pan-axis-lock): drži Shift, medtem ko vlečeš sličico, in slika se premika samo v smeri, v katero jo najbolj vlečeš
   - [**Prikaži puščice na povečanih slikah**](/settings-guide#show-image-pan-buttons): ko s kazalcem pokažeš na sličico, se v njenem zgornjem desnem kotu prikažejo puščice. Klikni eno od njih, da se malo premakneš v tisto smer, ali jo pridrži, da se premikaš neprekinjeno
-- **Ponastavi povečavo** - Klikni, da se vrneš na prvotno povečavo
+- **Ponastavi povečavo** – Klikni, da se vrneš na prvotno povečavo
 
 #### Priprava multimedijske vsebine pred prikazom {#prepare-media}
 
@@ -138,26 +138,26 @@ Nastavi prilagojene bližnjice na tipkovnici za hiter dostop. Privzeto niso nast
 
 **Vgrajeni upravljalniki multimedijske vsebine** (ko je glavno okno v ospredju in prikazuje seznam multimedijske vsebine):
 
-- **Tab/Shift+Tab** - Premikanje med multimedijskimi elementi
-- **Puščica navzgor/navzdol** - Premikanje med multimedijskimi elementi
-- **Preslednica** - Predvajanje/zaustavitev predvajanja multimedijske vsebine
-- **Escape** - Ustavitev predvajanja multimedijske vsebine
+- **Tab/Shift+Tab** – Premikanje med multimedijskimi elementi
+- **Puščica navzgor/navzdol** – Premikanje med multimedijskimi elementi
+- **Preslednica** – Predvajanje/zaustavitev predvajanja multimedijske vsebine
+- **Escape** – Ustavitev predvajanja multimedijske vsebine
 
 **Prilagodljive bližnjice** (če so omogočene v nastavitvah):
 
-- **Multimedijsko okno** - Odpri/zapri multimedijsko okno
-- **Pojdi na prejšnjo/naslednjo multimedijsko datoteko** - Premikanje med multimedijskimi datotekami
-- **Začasno zaustavi/nadaljuj predvajanje multimedijske vsebine**: Nadzoruj predvajanje multimedijske vsebine
-- **Ustavi predvajanje multimedijske vsebine** - Ustavi predvajanje
-- **Zagon/zaustavitev glasbe v ozadju** - Nadzoruj predvajanje glasbe v ozadju
+- **Multimedijsko okno** – Odpri/zapri multimedijsko okno
+- **Pojdi na prejšnjo/naslednjo multimedijsko datoteko** – Premikanje med multimedijskimi datotekami
+- **Začasno zaustavi/nadaljuj predvajanje multimedijske vsebine** – Nadzoruj predvajanje multimedijske vsebine
+- **Ustavi predvajanje multimedijske vsebine** – Ustavi predvajanje
+- **Zagon/zaustavitev glasbe v ozadju** – Nadzoruj predvajanje glasbe v ozadju
 
 **Opomba (\*):** Globalna bližnjica – na voljo tudi, ko aplikacija ni v ospredju.
 
 ## Orodja za prikaz {#display-tools}
 
-### Okno za prikaz multimedijske vsebine {#media-display-window}
+### Multimedijsko okno {#media-display-window}
 
-Okno za prikaz multimedijske vsebine je okno, namenjeno občinstvu. Lahko ga postaviš na zunanji zaslon ali pa ga uporabljaš v okenskem načinu, odvisno od tvoje opreme.
+Multimedijsko okno je okno, namenjeno občinstvu. Lahko ga postaviš na zunanji zaslon ali pa ga uporabljaš v okenskem načinu, odvisno od tvoje opreme.
 
 Uporabi pojavno okno za prikaz, da:
 
@@ -312,20 +312,20 @@ M³ predvaja multimedijsko vsebino z zvokom na vašem računalniku, vendar se ta
 
 Dodaj svoje datoteke v M³:
 
-1. **Uvoz datotek** - uporabi gumb za uvoz videov, slik ali zvočnih datotek
-2. **Povleci in spusti** - datoteke preprosto povleci v M³
+1. **Uvoz datotek** – uporabi gumb za uvoz videov, slik ali zvočnih datotek
+2. **Povleci in spusti** – datoteke preprosto povleci v M³
 3. **Mapa v skupni rabi** – Samodejno dodajaj multimedijsko vsebino iz mape, ki je sinhronizirana z Dropbox, OneDrive, iCloud Drive ali Google Drive
-4. **Datoteke JWPUB in seznami predvajanja** - uvozi publikacije in sezname predvajanja
-5. **Seznam multimedijskih vsebin za javne govore (S-34 / S-34mp)** - Uvozi Seznam multimedijskih vsebin za javne govore z datotekami JWPUB S‑34 ali S‑34mp
+4. **Datoteke JWPUB in seznami predvajanja** – uvozi publikacije in sezname predvajanja
+5. **Seznam multimedijskih vsebin za javne govore (S-34 / S-34mp)** – Uvozi Seznam multimedijskih vsebin za javne govore z datotekami JWPUB S‑34 ali S‑34mp
 6. **Videoposnetkii z uradnega spletnega mesta** – Poišči videoposnetke in jih dodaj k izbranemu datumu
 7. **Study Bible in multimedijski elementi v znakovnem jeziku** – Dodaj slike, videoposnetke, zemljevide, zgodovinske reference ali videoposnetke Svetega pisma v znakovnem jeziku za izbrane odlomke
 
 ### Upravljanje uvožene multimedijske vsebine {#managing-imported-media}
 
-- **Organizacija po datumu** - dodeli uvoženo multimedijsko vsebino posameznim datumom
-- **Razdelki po meri** - ustvari razdelke po meri za boljšo organizacijo
-- **Urejanje lastnosti** - spremeni naslove, opise in časovne nastavitve
-- **Odstranjevanje multimedijske vsebine** - izbriši neželene multimedijske datoteke
+- **Organizacija po datumu** – dodeli uvoženo multimedijsko vsebino posameznim datumom
+- **Razdelki po meri** – ustvari razdelke po meri za boljšo organizacijo
+- **Urejanje lastnosti** – spremeni naslove, opise in časovne nastavitve
+- **Odstranjevanje multimedijske vsebine** – izbriši neželene multimedijske datoteke
 
 ### Uvoz zvočnih posnetkov Svetega pisma {#audio-bible-import}
 
@@ -358,10 +358,10 @@ Dodajaj multimedijsko vsebino iz mape, ki je sinhronizirana z aplikacijo za shra
 
 Samodejno izvozi multimedijsko vsebino v organizirane mape:
 
-1. **Omogoči samodejni izvoz** - v nastavitvah vklopi možnost samodejnega izvoza
-2. **Izberi mapo za izvoz** - določi mapo, kamor želiš shranjevati izvožene datoteke
-3. **Samodejna organizacija** - datoteke se organizirajo po datumu in razdelku
-4. **Možnosti formata** - datoteke lahko pretvoriš v MP4 za boljšo združljivost
+1. **Omogoči samodejni izvoz** – v nastavitvah vklopi možnost samodejnega izvoza
+2. **Izberi mapo za izvoz** – določi mapo, kamor želiš shranjevati izvožene datoteke
+3. **Samodejna organizacija** – datoteke se organizirajo po datumu in razdelku
+4. **Možnosti formata** – datoteke lahko pretvoriš v MP4 za boljšo združljivost
 
 ## Predvajanje spletnega mesta {#website-presentation}
 
@@ -369,18 +369,18 @@ Samodejno izvozi multimedijsko vsebino v organizirane mape:
 
 Deli uradno spletno mesto na zunanjih zaslonih:
 
-1. **Odpri način spletnega mesta** - klikni gumb za predvajanje spletnega mesta
-2. **Zunanji zaslon** - spletno mesto se odpre v novem oknu
-3. **Navigacija** - za premikanje po spletnem mestu uporabi kontrolnike v brskalniku
+1. **Odpri način spletnega mesta** – klikni gumb za predvajanje spletnega mesta
+2. **Zunanji zaslon** – spletno mesto se odpre v novem oknu
+3. **Navigacija** – za premikanje po spletnem mestu uporabi kontrolnike v brskalniku
 
 ### Kontrolniki spletnega mesta {#website-controls}
 
 - **Odpri spletno mesto** – Odpri ločeno okno spletnega mesta
 - **Začni zrcaljenje** – Prikaži okno spletnega mesta na multimedijskem zaslonu za občinstvo
 - **Ustavi zrcaljenje** – Prenehaj prikazovati spletno mesto in se vrni na letni stavek ali ozadje multimedijskega zaslona
-- **Navigacija** - standardni kontrolniki v brskalniku za premikanje naprej/nazaj
-- **Osveži** - ponovno naloži trenutno stran
-- **Zapri** - zapri način predvajanja spletnega mesta
+- **Navigacija** – standardni kontrolniki v brskalniku za premikanje naprej/nazaj
+- **Osveži** – ponovno naloži trenutno stran
+- **Zapri** – zapri način predvajanja spletnega mesta
 - **Samodejna vrnitev** – Po ustavitvi zrcaljenja spletnega mesta se aplikacija samodejno vrne na seznam multimedijske vsebine
 
 ## Posnetki shodov {#meeting-recordings}
@@ -397,19 +397,19 @@ M³ lahko pomaga pri nadzoru snemanja shoda, vendar ne vsebuje vgrajenega snemal
 
 Upravljaj več občin ali skupin:
 
-1. **Ustvari profile** - nastavi ločene profile za različne občine
-2. **Preklapljanje med profili** -  uporabi izbirnik občine za preklop med profili
-3. **Ločene nastavitve** - vsak profil ima svoje nastavitve in svojo multimedijsko vsebino
-4. **Skupni viri** - multimedijske datoteke se med profili delijo, kadar je to mogoče
+1. **Ustvari profile** – nastavi ločene profile za različne občine
+2. **Preklapljanje med profili** – uporabi izbirnik občine za preklop med profili
+3. **Ločene nastavitve** – vsak profil ima svoje nastavitve in svojo multimedijsko vsebino
+4. **Skupni viri** – multimedijske datoteke se med profili delijo, kadar je to mogoče
 
 ### Bližnjice na tipkovnici {#keyboard-shortcuts-guide}
 
 Nastavi lastne bližnjice na tipkovnici za učinkovitejše upravljanje:
 
-1. **Omogoči bližnjice** - v nastavitvah vklopi uporabo bližnjic na tipkovnici
-2. **Nastavi bližnjice** - določi bližnjice za najpogostejša dejanja
-3. **Vaja** - nauči se uporabljati svoje bližnjice za hitrejše upravljanje
-4. **Prilagajanje** - prilagodi bližnjice svojim potrebam in navadam
+1. **Omogoči bližnjice** – v nastavitvah vklopi uporabo bližnjic na tipkovnici
+2. **Nastavi bližnjice** – določi bližnjice za najpogostejša dejanja
+3. **Vaja** – nauči se uporabljati svoje bližnjice za hitrejše upravljanje
+4. **Prilagajanje** – prilagodi bližnjice svojim potrebam in navadam
 
 ## Odpravljanje težav {#troubleshooting-guide}
 
@@ -429,10 +429,10 @@ Nastavi lastne bližnjice na tipkovnici za učinkovitejše upravljanje:
 
 #### Težave z zvokom v Zoomu/OBSu {#audio-issues}
 
-- **Ni zvoka v Zoomu** - omogoči Original Audio v Zoom nastavitvah in pred vsakim shodom
-- **Slaba kakovost zvoka** - preveri tri možnosti pri Original Audio (prvi dve omogočeni, tretja onemogočena)
-- **Zvok po ponovnem zagonu ne deluje** - Original Audio moraš ponovno omogočiti pri vsaki novi Zoom seji
-- **Alternativna rešitev** - uporabi možnost »Share Computer Sound« v Zoomovem deljenju zaslona
+- **Ni zvoka v Zoomu**: omogoči Original Audio v Zoom nastavitvah in pred vsakim shodom
+- **Slaba kakovost zvoka**: preveri tri možnosti pri Original Audio (prvi dve omogočeni, tretja onemogočena)
+- **Zvok po ponovnem zagonu ne deluje**: Original Audio moraš ponovno omogočiti pri vsaki novi Zoom seji
+- **Alternativna rešitev**: uporabi možnost »Share Computer Sound« v Zoomovem deljenju zaslona
 
 #### Težave z zmogljivostjo {#user-guide-performance-issues}
 
@@ -464,35 +464,35 @@ M³ nato odstrani kodo PIN in izbriše datoteko. Če želiš nastavitve znova za
 
 Če naletiš na težave:
 
-1. **Preveri dokumentacijo** - preglej ta vodič in drugo razpoložljivo dokumentacijo
-2. **Poišči obstoječe težave** - na GitHubu preveri, ali je kdo že prijavil podobno težavo
-3. **Prijavi težavo** - ustvari novo prijavo z natančnimi informacijami
+1. **Preveri dokumentacijo** – preglej ta vodič in drugo razpoložljivo dokumentacijo
+2. **Poišči obstoječe težave** – na GitHubu preveri, ali je kdo že prijavil podobno težavo
+3. **Prijavi težavo** – ustvari novo prijavo z natančnimi informacijami
 
 ## Najboljše prakse {#best-practices}
 
 ### Pred shodi {#before-meetings}
 
-1. **Preveri prenose** - preveri, ali je prenesena vsa multimedijska vsebina
-2. **Preizkusi opremo** - preveri, ali zasloni in zvok delujejo
-3. **Pripravi multimedijsko vsebino** - preglej in uredi multimedijsko vsebino za shod; preveri, da nič ne manjka
-4. **Nastavi zvok** - pri hibridnih shodih omogoči Original Audio v Zoomu ali uporabi možnost »Share Computer Sound«
+1. **Preveri prenose** – preveri, ali je prenesena vsa multimedijska vsebina
+2. **Preizkusi opremo** – preveri, ali zasloni in zvok delujejo
+3. **Pripravi multimedijsko vsebino** – preglej in uredi multimedijsko vsebino za shod; preveri, da nič ne manjka
+4. **Nastavi zvok** – pri hibridnih shodih omogoči Original Audio v Zoomu ali uporabi možnost »Share Computer Sound«
 
 ### Med shodi {#during-meetings}
 
-1. **Ostani osredotočen** - uporabljaj pregleden vmesnik brez motečih elementov
-2. **Uporabljaj bližnjice** - obvladaj bližnjice na tipkovnici za tekoče upravljanje
-3. **Spremljaj zvok** - spremljaj glasnost, če je to del tvojih nalog
-4. **Bodi pripravljen** - imej naslednjo multimedijsko datoteko že pripravljeno
-5. **Preveri zvok** - pri hibridnih shodih preveri, ali Zoom udeleženci slišijo multimedijsko vsebino
+1. **Ostani osredotočen** – uporabljaj pregleden vmesnik brez motečih elementov
+2. **Uporabljaj bližnjice** – obvladaj bližnjice na tipkovnici za tekoče upravljanje
+3. **Spremljaj zvok** – spremljaj glasnost, če je to del tvojih nalog
+4. **Bodi pripravljen** – imej naslednjo multimedijsko datoteko že pripravljeno
+5. **Preveri zvok** – pri hibridnih shodih preveri, ali Zoom udeleženci slišijo multimedijsko vsebino
 
 ### Po shodih {#after-meetings}
 
-1. **Začni predvajanje glasbe v ozadju** - zaženi predvajanje glasbe v ozadju
-2. **Načrtuj vnaprej** - pripravi vse potrebno za naslednji shod
-3. **Pospravi** - zapri predvajalnik multimedijske vsebine, ko končaš
+1. **Začni predvajanje glasbe v ozadju** – zaženi predvajanje glasbe v ozadju
+2. **Načrtuj vnaprej** – pripravi vse potrebno za naslednji shod
+3. **Pospravi** – zapri predvajalnik multimedijske vsebine, ko končaš
 
 ### Redno vzdrževanje {#regular-maintenance}
 
-1. **Posodabljaj M³** - redno posodabljaj aplikacijo
-2. **Čisti predpomnilnik** - občasno izbriši stare predpomnjene datoteke
-3. **Preverjaj nastavitve** - po potrebi posodobi nastavitve
+1. **Posodabljaj M³** – redno posodabljaj aplikacijo
+2. **Čisti predpomnilnik** – občasno izbriši stare predpomnjene datoteke
+3. **Preverjaj nastavitve** – po potrebi posodobi nastavitve
