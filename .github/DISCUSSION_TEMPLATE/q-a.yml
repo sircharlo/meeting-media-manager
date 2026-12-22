@@ -1,42 +1,40 @@
-title: '[Question]: <title>'
+title: '[Question]: '
 labels: ['question']
 body:
   - type: markdown
     attributes:
       value: |
-        ### Please read the following:
-        Thanks for taking the time to fill out this question form!
+        Thanks for asking! The [user guide](https://sircharlo.github.io/meeting-media-manager/user-guide) and the [FAQ](https://sircharlo.github.io/meeting-media-manager/faq) answer many questions, and so may [earlier discussions](https://github.com/sircharlo/meeting-media-manager/discussions/categories/q-a).
 
-        Before submitting a question, please make sure you have read the [documentation website](https://sircharlo.github.io/meeting-media-manager/) and searched through the existing [issues](https://github.com/sircharlo/meeting-media-manager/issues?q=is%3Aissue+label%3Aquestion) and [discussions](https://github.com/sircharlo/meeting-media-manager/discussions/categories/q-a?discussions_q=) to make sure your question is not a duplicate.
+        If something in M³ doesn't work as it should, please [report a bug](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) instead.
 
-        If your question is still valid, please change the title of this discussion to reflect your question and fill out the fields below.
+        Give your question a short title above, then fill in the form below.
   - type: textarea
     id: question
     attributes:
-      label: What is your question?
-      description: A clear and concise question that you want to ask.
-      placeholder: What? Why? How? When? Where? Who?
+      label: What would you like to know?
+      placeholder: How do I…?
     validations:
       required: true
   - type: textarea
-    id: related-problem
+    id: tried
     attributes:
-      label: Is your question related to a problem?
-      description: Please describe.
-      placeholder: I'm always frustrated when ...
-    validations:
-      required: true
+      label: What have you tried?
+      description: If anything. It helps others avoid suggesting the same thing.
+  - type: input
+    id: version
+    attributes:
+      label: M³ version and operating system
+      description: If it matters for your question. Click the M³ logo at the top left of M³ to see its version.
+      placeholder: 26.12.5 on Windows 11
   - type: textarea
-    id: additional-context
+    id: more
     attributes:
-      label: Additional context
-      description: Add any other context or screenshots about your question here.
+      label: Screenshots or anything else
   - type: checkboxes
     id: confirmation
     attributes:
-      label: Confirmations
+      label: Confirmation
       options:
-        - label: I confirm that I have read the documentation website.
-          required: true
-        - label: I confirm that I have searched through the existing discussions to make sure my question is not a duplicate.
+        - label: I looked in the user guide, the FAQ and earlier discussions first.
           required: true

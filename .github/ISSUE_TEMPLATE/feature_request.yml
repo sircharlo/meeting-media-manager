@@ -1,54 +1,64 @@
-name: Feature Request
-description: Suggest an idea for this project
-title: '[Feature]: <title>'
+name: Feature request
+description: A specific change or addition you'd like in M³.
+title: '[Feature]: '
 labels: ['enhancement']
 body:
   - type: markdown
     attributes:
       value: |
-        ### Please read the following:
-        Thanks for taking the time to fill out this feature request!
+        Thanks for helping make M³ better!
 
-        Before submitting a feature request, please make sure you have read the [documentation website](https://sircharlo.github.io/meeting-media-manager/) and searched through the existing [issues](https://github.com/sircharlo/meeting-media-manager/issues?q=is%3Aissue+label%3Aenhancement) and [discussions](https://github.com/sircharlo/meeting-media-manager/discussions?discussions_q=label%3Aenhancement) to make sure your feature request is not a duplicate.
+        Use this form when you know what you'd like M³ to do. If you'd rather talk an idea through with others first, or aren't sure yet how it should work, [start an Idea discussion](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas) instead.
 
-        If your feature request is still valid, please change the title of this issue to reflect your feature request and fill out the fields below.
+        Before you start, check the [existing issues](https://github.com/sircharlo/meeting-media-manager/issues?q=is%3Aissue%20label%3Aenhancement) and [ideas](https://github.com/sircharlo/meeting-media-manager/discussions/categories/ideas): if it's already there, add a 👍 or a comment there.
+
+        Give the request a short title above, then fill in the form below.
   - type: textarea
-    id: related-problem
+    id: problem
     attributes:
-      label: Is your feature request related to a problem?
-      description: Please describe.
-      placeholder: I'm always frustrated when ...
+      label: What problem would this solve?
+      description: What are you trying to do, and what makes it hard today?
+      placeholder: Before each meeting, I have to… It takes time because…
     validations:
       required: true
   - type: textarea
     id: solution
     attributes:
-      label: Describe the solution you'd like
-      description: A clear and concise description of what you want to happen.
-      placeholder: I want this to be possible...
+      label: What would you like M³ to do?
+      description: Describe the change as you picture it.
+      placeholder: Add an option to…
     validations:
       required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which parts of M³ would it change?
+      multiple: true
+      options:
+        - Downloading or adding media
+        - Presenting media (media window)
+        - Meeting timer
+        - Remote view
+        - Zoom integration
+        - OBS Studio integration
+        - Background music
+        - Presenting a website
+        - Settings or setup
+        - Updates or installation
+        - Something else
   - type: textarea
     id: alternatives
     attributes:
-      label: Describe alternatives you've considered
-      description: Describe any alternative solutions or features you've considered.
-      placeholder: I tried this, but it didn't work because...
-    validations:
-      required: true
+      label: What have you tried or considered?
+      description: Workarounds you use today, or other ways it could work.
   - type: textarea
-    id: additional-context
+    id: more
     attributes:
-      label: Additional context
-      description: Add any other context or screenshots about the feature request here.
+      label: Screenshots, mockups or anything else
   - type: checkboxes
     id: confirmation
     attributes:
-      label: Confirmations
+      label: Confirmation
       options:
-        - label: I confirm that I have read the documentation website.
-          required: true
-        - label: I confirm that I have searched through the existing issues to make sure my feature request is not a duplicate.
-          required: true
-        - label: I confirm that I have searched through the existing discussions to make sure my feature request is not a duplicate.
+        - label: I searched the existing issues and ideas, and this hasn't been requested yet.
           required: true
