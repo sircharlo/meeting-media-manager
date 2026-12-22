@@ -1,10 +1,10 @@
 # 隐私政策 {#privacy-policy}
 
-Effective date: December 22, 2026
+生效日期：2026年12月22日
 
 Meeting Media Manager（M³）是一款由志愿者开发的免费开源应用程序。本政策说明 M³ 会处理哪些数据，以及这些数据的去向。本政策适用于 M³ 的所有版本：本网站提供的安装程序和便携版，以及 Microsoft Store 和 Snap Store 中的版本。
 
-\*\*简而言之：\*\*M³ 没有账户，没有广告，也没有广告或营销跟踪器。你的设置和媒体都保留在你的计算机上。为了发现和修复问题，M³ 会向其开发者发送诊断数据：错误报告，以及有关每次会话和 M³ 运行速度的信息。 M³ 会尽力从中排除可能识别出你或你的会众的信息，你的 IP 地址也不会被存储。
+**简而言之**：M³ 没有账户，没有广告，也没有广告或营销跟踪器。你的设置和媒体都保留在你的计算机上。为了发现和修复问题，M³ 会向其开发者发送诊断数据：错误报告，以及有关每次会话和 M³ 运行速度的信息。 M³ 会尽力从中排除可能识别出你或你的会众的信息，你的 IP 地址也不会被存储。
 
 ## 哪些内容保留在你的计算机上 {#on-your-computer}
 
@@ -13,8 +13,8 @@ M³ 会把以下内容保存在你计算机上的 M³ 数据文件夹中：
 - 每个会众或小组的设置，例如名称、聚会时间安排、语言和集成；
 - M³ 下载的媒体和出版物，以及你添加的媒体；
 - OBS Studio 的密码（如果你使用 OBS Studio）。当你的操作系统的密码存储功能可用时，M³ 会用它加密这个密码；不可用时，M³ 会以纯文本形式存储密码，并告诉你这一点；
-- your Zoom integration settings, if you use it;
-- a log of what M³ did during its last 5 sessions, for debug packages (see below). M³ leaves out of it the names of your folders and files, the web addresses it doesn't use itself, and your computer's and your user's names.
+- 你的 Zoom 集成设置（如果你使用 Zoom 集成）；
+- M³ 最近 5 次会话的操作日志，供调试包使用（见下文）。 M³ 会从中排除你的文件夹和文件的名称、它自己不使用的网址，以及你的计算机名称和用户名。
 
 错误报告会包含其中一些设置（见下文），但绝不会包含可能识别出你或你的会众的设置。
 
@@ -38,7 +38,7 @@ M³ 会将诊断数据发送到 [Sentry](https://sentry.io)，这是 M³ 的开�
 
 **性能信息**，在每次会话中发送：M³ 的页面需要多长时间才能打开，以及它向下列服务器发出的请求需要多长时间，同时附有这些请求的地址。
 
-**Debug packages**, only when you send one, with **Send a debug package** in M³'s About window. A package can hold information about your system, its screens and its graphics, M³'s log of its last 5 sessions, its settings and what it was doing; you choose which of these to send, and M³ shows you exactly what each one holds before you send it. Besides what's listed below, M³ leaves out of a package what you named or wrote in M³: the names of custom sections, dividers and checklist items, the titles of the media you add, your notes, the names of paired devices, and the names of OBS Studio scenes, which become "scene 1", "scene 2" and so on. A package gets a short code, which you can give when you report a problem so that the developers can find it. Only M³'s maintainers can see it: it isn't posted anywhere public.
+**调试包**，只有当你在 M³ 的“关于本应用”窗口中使用**发送调试包**时才会发送。调试包可以包含有关你的系统及其屏幕和图形的信息、M³ 最近 5 次会话的日志、它的设置以及它正在做的事情；你可以选择发送其中哪些内容，而且 M³ 会在你发送之前向你确切显示每一项包含的内容。除了下列内容之外，M³ 还会从调试包中排除你在 M³ 中命名或编写的内容：自定义部分、分隔线和检查清单项目的名称、你添加的媒体的标题、你的备注、已配对设备的名称，以及 OBS Studio 场景的名称，这些名称会变为“scene 1”“scene 2”等。每个调试包都会获得一个简短的代码，你可以在报告问题时提供这个代码，以便开发者找到它。只有 M³ 的维护者能看到它：它不会在任何地方公开。
 
 ### M³ 排除的内容 {#left-out}
 
@@ -70,8 +70,8 @@ M³ 的维护者只会将这些数据用于发现和修复问题。 Sentry 将�
 
 如果你使用以下各项，M³ 还会在你的计算机或本地网络上与它们配合工作：
 
-- \*\*Zoom：\*\*M³ 会控制你计算机上的 Zoom 应用程序。 M³ 本身不会向 Zoom 的服务器发送任何内容。
-- \*\*OBS Studio：\*\*M³ 会连接到你计算机或本地网络上的 OBS Studio。
+- **Zoom**：M³ 会控制你计算机上的 Zoom 应用程序。 M³ 本身不会向 Zoom 的服务器发送任何内容。
+- **OBS Studio**：M³ 会连接到你计算机或本地网络上的 OBS Studio。
 - **远程显示**：M³ 会在你的本地网络上运行一个小型网页服务器，让与它配对的平板电脑或手机可以显示聚会计时器、聚会倒计时、Zoom 中举手的参与者；如果你开启相应选项，还可以显示媒体窗口正在显示的图片或视频（只提供该文件，只提供给已配对的设备，且只在显示期间提供）。已配对的设备只会记录在你的计算机上。
 
 当你在 M³ 的网站窗口中显示耶和华见证人官方网站时，它的运作方式与在网页浏览器中相同。
