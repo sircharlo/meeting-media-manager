@@ -58,5 +58,4 @@ merge_protections_settings:
   auto_merge_conditions: true
 merge_queue:
   max_parallel_checks: 10
-  skip_intermediate_results: true
   status_comments: outcomes
