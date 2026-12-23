@@ -55,6 +55,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - 🔧 **Error Reporting**: The Zoom helper logs each startup stage, and a report says when it timed out before printing anything, so a helper that never starts shows where it stopped.
 - 🔧 **Error Reporting**: Report a publication folder that can't be used once per session, rather than once for each file queued to it.
 - 🔧 **Builds**: Test builds package only Linux, so pull requests and master stay lighter. A release's macOS build uses a Groundbox runner only when GitHub's macOS runner fails, so a release can still finish.
+- 🔧 **Zoom Meeting Manager**: Test changes to the Zoom Meeting Manager against the newest release of each of Zoom's latest four minor versions, not just the latest Zoom, as congregations don't all update Zoom at once.
 
 ## v26.12.4
 

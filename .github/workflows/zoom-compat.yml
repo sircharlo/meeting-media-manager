@@ -9,6 +9,11 @@ name: Zoom compatibility check
 # zoom-compat issue with what failed; a later pass of the latest Zoom closes
 # it. See test/zoom-live/README.md ("Daily check on GitHub").
 #
+# A pull request that changes M³'s Zoom code tests more than the latest Zoom:
+# the newest release of each of the latest minor versions (7.3, 7.2, 7.1...,
+# ZOOM_MINOR_VERSIONS in all), as congregations don't all update Zoom at
+# once. So does a run started by hand with "all minors". Neither opens issues.
+#
 # Secrets, all from the dedicated test account (never a real congregation
 # meeting): ZOOM_TEST_MEETING_ID, ZOOM_TEST_PASSCODE and ZOOM_TEST_HOST_KEY,
 # plus ZOOM_CI_ARTIFACT_KEY, the password of the encrypted artifact with the
@@ -26,6 +31,10 @@ on:
         default: ''
       force:
         description: Test it even if it already passed
+        type: boolean
+        default: false
+      all-minors:
+        description: 'All minors: instead, test the newest release of each of the latest minor versions, as pull requests do (no issue)'
         type: boolean
         default: false
       attempt:
@@ -58,6 +67,10 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  # How many minor versions a pull request tests, the latest Zoom's included.
+  ZOOM_MINOR_VERSIONS: 4
+
 jobs:
   version:
     name: Pick the Zoom version
@@ -70,8 +83,10 @@ jobs:
     outputs:
       last-passed: ${{ steps.decide.outputs.last-passed }}
       latest: ${{ steps.pick.outputs.latest }}
+      several: ${{ steps.list.outputs.several }}
       test: ${{ steps.decide.outputs.test }}
       version: ${{ steps.pick.outputs.version }}
+      versions: ${{ steps.list.outputs.versions }}
     steps:
       - name: Ask Zoom for its latest Windows version
         id: pick
@@ -89,6 +104,52 @@ jobs:
           echo "Latest Zoom for Windows x64: $latest. Testing: $version."
           echo "latest=$latest" >> "$GITHUB_OUTPUT"
           echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      # Zoom only says which version is the latest. The older ones come from
+      # the winget package index (microsoft/winget-pkgs), which has a folder
+      # for each Zoom that was the latest (named major.minor.build, the full
+      # version in its installer's address). It misses the rare release Zoom
+      # puts out beside a newer one (7.1.9.48550, next to 7.2.1.48556), which a
+      # run of that one version can still test.
+      - name: List the versions to test
+        id: list
+        env:
+          ALL_MINORS: ${{ inputs.all-minors }}
+          EVENT: ${{ github.event_name }}
+          GH_TOKEN: ${{ github.token }}
+          LATEST: ${{ steps.pick.outputs.latest }}
+          REQUESTED: ${{ inputs.zoom-version }}
+          VERSION: ${{ steps.pick.outputs.version }}
+        run: |
+          versions=("$VERSION")
+          if [ -z "$REQUESTED" ] && { [ "$EVENT" = pull_request ] || [ "$ALL_MINORS" = true ]; }; then
+            index='repos/microsoft/winget-pkgs/contents/manifests/z/Zoom/Zoom'
+            # The newest folder of each minor version, newest minor first.
+            newest=$(gh api "$index" --jq '[.[] | select(.type == "dir") | .name | select(test("^[0-9]+\\.[0-9]+\\.[0-9]+$")) | split(".") | map(tonumber)] | group_by(.[0:2]) | map(max_by(.[2])) | sort | reverse | .[] | map(tostring) | join(".")') || newest=''
+            if [ -z "$newest" ]; then
+              echo "::warning::Couldn't read Zoom's versions from the winget package index: testing the latest Zoom only."
+            fi
+            latest_minor=$(cut -d. -f1-2 <<< "$LATEST")
+            while read -r folder; do
+              if [ "${#versions[@]}" -ge "$ZOOM_MINOR_VERSIONS" ]; then break; fi
+              # The latest Zoom stands for its own minor version.
+              if [ -z "$folder" ] || [ "$(cut -d. -f1-2 <<< "$folder")" = "$latest_minor" ]; then continue; fi
+              url=$(gh api "$index/$folder" --jq '.[] | select(.name | endswith(".installer.yaml")) | .download_url') || url=''
+              full=$(curl -fsSL --proto '=https' --proto-redir '=https' --retry 3 --max-time 30 "$url" | grep -oE 'zoom\.us/client/[0-9]+(\.[0-9]+){3}/' | head -1 | grep -oE '[0-9]+(\.[0-9]+){3}') || full=''
+              if [[ "$full" =~ ^[0-9]+(\.[0-9]+){3}$ ]]; then
+                versions+=("$full")
+              else
+                echo "::warning::No Zoom version in winget's $folder folder: skipped."
+              fi
+            done <<< "$newest"
+          fi
+          json=$(jq -cn '$ARGS.positional' --args "${versions[@]}")
+          several=false
+          if [ "${#versions[@]}" -gt 1 ]; then several=true; fi
+          echo "Versions to test: $json"
+          echo "Versions to test: ${versions[*]}" >> "$GITHUB_STEP_SUMMARY"
+          echo "several=$several" >> "$GITHUB_OUTPUT"
+          echo "versions=$json" >> "$GITHUB_OUTPUT"
 
       # A pass leaves a zoom-compat-passed artifact holding its version (see
       # the report job), kept 90 days: the newest one from the default branch
@@ -116,6 +177,7 @@ jobs:
         env:
           EVENT: ${{ github.event_name }}
           FORCE: ${{ inputs.force }}
+          SEVERAL: ${{ steps.list.outputs.several }}
           HAS_SECRETS: ${{ secrets.ZOOM_TEST_MEETING_ID != '' && secrets.ZOOM_TEST_PASSCODE != '' && secrets.ZOOM_TEST_HOST_KEY != '' && secrets.ZOOM_CI_ARTIFACT_KEY != '' }}
           LAST_PASSED: ${{ steps.passed.outputs.last-passed }}
           VERSION: ${{ steps.pick.outputs.version }}
@@ -129,6 +191,9 @@ jobs:
           elif [ "$EVENT" = pull_request ]; then
             test=true
             reason='this pull request changes the check'
+          elif [ "$SEVERAL" = true ]; then
+            test=true
+            reason='this run tests the latest minor versions'
           elif [ "$passed" = true ] && [ "$FORCE" != true ]; then
             reason="Zoom $VERSION already passed"
           else
@@ -141,21 +206,29 @@ jobs:
           echo "test=$test" >> "$GITHUB_OUTPUT"
 
   test:
-    name: Live Zoom tests on Windows
+    name: Live Zoom tests on Windows (${{ matrix.zoom-version }})
     needs: version
     if: needs.version.outputs.test == 'true'
+    strategy:
+      # One version after the other, as they share the test meeting; one that
+      # fails doesn't stop the others.
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        zoom-version: ${{ fromJSON(needs.version.outputs.versions) }}
     runs-on: windows-latest
     timeout-minutes: 90
     # One run at a time in the test meeting.
     concurrency:
       group: zoom-test-meeting
       cancel-in-progress: false
+    # For the report, which only runs for a single version.
     outputs:
       fingerprint: ${{ steps.summary.outputs.fingerprint }}
       result: ${{ steps.summary.outputs.result }}
       summary: ${{ steps.summary.outputs.summary }}
     env:
-      ZOOM_VERSION: ${{ needs.version.outputs.version }}
+      ZOOM_VERSION: ${{ matrix.zoom-version }}
       # What the live tests need besides the secrets (test/zoom-live/README.md),
       # in the runner's language, English.
       ZOOM_TEST_PARTICIPANTS: '1'
@@ -230,7 +303,7 @@ jobs:
             }
           }
 
-      - name: Install Zoom ${{ needs.version.outputs.version }}
+      - name: Install Zoom ${{ matrix.zoom-version }}
         id: install
         shell: powershell
         timeout-minutes: 10
@@ -426,7 +499,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: zoom-compat-private
+          name: zoom-compat-private-${{ matrix.zoom-version }}
           path: ${{ runner.temp }}/zoom-ci/zoom-compat-private.7z
           if-no-files-found: ignore
           overwrite: true
@@ -447,7 +520,9 @@ jobs:
   report:
     name: Report
     needs: [version, test]
-    if: always() && github.event_name != 'pull_request' && needs.test.result != 'skipped'
+    # One version only: a run of several (a pull request, or "all minors")
+    # opens no issue.
+    if: always() && github.event_name != 'pull_request' && needs.version.outputs.several != 'true' && needs.test.result != 'skipped'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
