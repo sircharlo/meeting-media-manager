@@ -5,6 +5,7 @@ import { Worker } from 'node:worker_threads';
 import { captureElectronError } from 'src-electron/main/utils';
 import { getCloudStorageProvider } from 'src/shared/filesystem-errors';
 import { log } from 'src/shared/vanilla';
+import { toWindowsLongPath } from 'src/shared/windows-paths';
 import { dirname } from 'upath';
 
 // These lookups run in the main process (via the `executeQuery` IPC handler in
@@ -29,10 +30,33 @@ type QueryParams = (null | number | string)[];
 interface SqliteWorkerRequest {
   dbPath?: string;
   id: number;
+  // The path to hand SQLite when it differs from dbPath (see
+  // toSqliteOpenPath). Connections and cached results stay keyed by dbPath.
+  openPath?: string;
   params?: QueryParams;
   query?: string;
   type: 'closeAll' | 'closeOne' | 'query';
 }
+
+// SQLite also opens files named after the database: <db>-journal, or
+// <db>-wal and <db>-shm for a database in WAL mode.
+const LONGEST_SQLITE_SUFFIX = '-journal';
+
+/**
+ * The path SQLite can open a database by. SQLite opens files with plain
+ * CreateFileW, so on Windows a database whose path (or one of the files
+ * SQLite names after it) reaches MAX_PATH can be extracted and listed by
+ * Node's fs and still not open: "unable to open database file" (errcode 14),
+ * e.g. a .jwlplaylist with a long name unpacked under the Microsoft Store
+ * app's LocalCache folder (MMM-V2-3JJ). See toWindowsLongPath.
+ * @param dbPath The database file, absolute
+ * @param platform The platform to convert for
+ * @returns The path to open the database by
+ */
+export const toSqliteOpenPath = (
+  dbPath: string,
+  platform: string = process.platform,
+) => toWindowsLongPath(dbPath, platform, LONGEST_SQLITE_SUFFIX.length);
 
 interface SqliteWorkerResponse {
   cached?: boolean;
@@ -78,14 +102,14 @@ const closeOne = (dbPath) => {
   }
 };
 
-const runQuery = (dbPath, query, params) => {
+const runQuery = (dbPath, query, params, openPath) => {
   const cacheKey = dbPath + ':' + query + ':' + JSON.stringify(params);
   const cached = queryCache.get(cacheKey);
   if (cached) return { cached: true, result: cached };
 
   let db = connections.get(dbPath);
   if (!db) {
-    db = new DatabaseSync(dbPath, { readOnly: true });
+    db = new DatabaseSync(openPath || dbPath, { readOnly: true });
     connections.set(dbPath, db);
   }
 
@@ -130,6 +154,7 @@ parentPort.on('message', (message) => {
         message.dbPath,
         message.query,
         message.params || [],
+        message.openPath,
       );
       parentPort.postMessage({ cached, id: message.id, result });
     }
@@ -300,9 +325,10 @@ const stallWatchdog = createProgressWatchdog(SQLITE_TIMEOUT_MS, () => {
 });
 
 const postToWorkerWithTimeout = (
-  request: Omit<SqliteWorkerRequest, 'id'>,
+  request: Omit<SqliteWorkerRequest, 'id' | 'openPath'>,
 ): Promise<SqliteWorkerResponse> => {
   const id = nextRequestId++;
+  const openPath = request.dbPath ? toSqliteOpenPath(request.dbPath) : '';
 
   return new Promise((resolve, reject) => {
     pendingRequests.set(id, { reject, resolve });
@@ -311,7 +337,11 @@ const postToWorkerWithTimeout = (
     // working through a queue, each completed request re-arms it instead.
     if (!stallWatchdog.isArmed()) stallWatchdog.touch();
 
-    getWorker().postMessage({ ...request, id });
+    getWorker().postMessage({
+      ...request,
+      id,
+      openPath: openPath === request.dbPath ? undefined : openPath,
+    });
   });
 };
 

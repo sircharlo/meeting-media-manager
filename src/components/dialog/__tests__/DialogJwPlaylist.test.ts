@@ -85,8 +85,10 @@ describe('DialogJwPlaylist - loading a playlist', () => {
     const [firstOutput, secondOutput] = unzipMock.mock.calls.map(
       (call) => (call as unknown[])[1],
     );
-    expect(firstOutput).toMatch(/^\/tmp\/Talk\.jwlplaylist-/);
-    expect(secondOutput).toMatch(/^\/tmp\/Talk\.jwlplaylist-/);
+    // Not named after the playlist, whose long name could put its files past
+    // Windows' MAX_PATH (MMM-V2-3JJ).
+    expect(firstOutput).toMatch(/^\/tmp\/jwlplaylist-[\da-f-]{36}$/);
+    expect(secondOutput).toMatch(/^\/tmp\/jwlplaylist-[\da-f-]{36}$/);
     expect(firstOutput).not.toBe(secondOutput);
 
     expect(closeSqliteConnectionMock).toHaveBeenCalledTimes(2);
@@ -111,8 +113,8 @@ describe('DialogJwPlaylist - loading a playlist', () => {
     expect(executeQueryMock).not.toHaveBeenCalled();
   });
 
-  // The extraction folder is named after the playlist file, so a `#` in that
-  // name used to break the plain `'file://' + path` preview URL (everything
+  // The extraction folder used to be named after the playlist file, so a `#`
+  // in that name broke the plain `'file://' + path` preview URL (everything
   // after it was parsed as a URL fragment).
   it('builds a valid file URL for item previews when the playlist name has URL-reserved characters', async () => {
     const playlistQueryMock = vi.fn(async (_dbFile: string, query: string) => {
@@ -135,7 +137,7 @@ describe('DialogJwPlaylist - loading a playlist', () => {
 
     const previewSrc = wrapper?.findComponent(QImg).props('src');
     expect(previewSrc).toMatch(
-      /^file:\/\/\/.*\/Talk%20%233\.jwlplaylist-[^/]+\/thumb\.jpg$/,
+      /^file:\/\/\/.*\/jwlplaylist-[^/]+\/thumb\.jpg$/,
     );
   });
 });
