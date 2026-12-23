@@ -42,6 +42,11 @@ const TOOLBAR_HIDE_TIMEOUT_MS = 12_000;
 // though not every time.
 const SHARE_TOOLBAR_HIDE_TIMEOUT_MS = 40_000;
 const SHARE_TOOLBAR_CLASS = 'ZPFloatToolbarClass';
+// Windows used after the media window, which push it down Zoom's share
+// picker: past the nine windows Zoom 7.3 lists before its "Show more"
+// button, and far below what any picker shows, where a turn of the wheel
+// scrolls only 35 pixels (Zoom 7.2.5).
+const DECOY_WINDOWS = 24;
 
 describe.skipIf(!canRunLive)('Zoom helper, live edge cases', () => {
   const helper = createHelper();
@@ -183,7 +188,7 @@ describe.skipIf(!canRunLive)('Zoom helper, live edge cases', () => {
   });
 
   it('shares the media window wherever Zoom lists it, even out of sight or covered', async () => {
-    // Zoom's share picker lists the most recently used windows first: nine
+    // Zoom's share picker lists the most recently used windows first: the
     // newer windows push the media window below what it shows without
     // scrolling, where a click at its listed position lands elsewhere. They
     // sit beside the media window, so it stays visible to share. An
@@ -191,7 +196,7 @@ describe.skipIf(!canRunLive)('Zoom helper, live edge cases', () => {
     // covers the middle of the screen, where Zoom opens its share picker.
     const [screen] = getScreens();
     const decoys = [
-      ...Array.from({ length: 9 }, (_, i) =>
+      ...Array.from({ length: DECOY_WINDOWS }, (_, i) =>
         openFakeMediaWindow({
           title: `Decoy window ${i + 1}`,
           x: 760 + i * 25,
@@ -209,7 +214,7 @@ describe.skipIf(!canRunLive)('Zoom helper, live edge cases', () => {
     try {
       await sleep(5000);
       focusWindow(findWindowByTitle('Media Player - M'));
-      for (let i = 1; i <= 9; i++) {
+      for (let i = 1; i <= DECOY_WINDOWS; i++) {
         focusWindow(findWindowByTitle(`Decoy window ${i}`));
       }
 
