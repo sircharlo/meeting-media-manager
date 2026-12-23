@@ -5200,10 +5200,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"countries-and-timezones@npm:^3.11.0":
-  version: 3.11.0
-  resolution: "countries-and-timezones@npm:3.11.0"
-  checksum: 10c0/353b9f4aeb259938f4521caa69c69c2e1e5551f7d0f81912db35ce99f75eb9e404bc04b0940e59a1cfe53d9680f9469ba08f4617b9bc1fd81bfc12c09bcc380f
+"countries-and-timezones@npm:^3.13.0":
+  version: 3.13.0
+  resolution: "countries-and-timezones@npm:3.13.0"
+  checksum: 10c0/8e9dd868108db3835bd3a66ed7207cf77bb90ae2e36cbf2e0499073a7a42dc5594fba1d24ca97413077abd0437a209e06110bf3251db85e14d1d2b77b7dc6f92
   languageName: node
   linkType: hard
 
@@ -8292,7 +8292,7 @@ __metadata:
     check-disk-space: "npm:^4.0.0"
     cheerio: "npm:^1.2.0"
     chokidar: "npm:^6.0.1"
-    countries-and-timezones: "npm:^3.11.0"
+    countries-and-timezones: "npm:^3.13.0"
     depcheck: "npm:^1.4.7"
     dompurify: "npm:^3.5.2"
     electron: "npm:^45.8.2"
