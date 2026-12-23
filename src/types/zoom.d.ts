@@ -63,6 +63,13 @@ export interface ZoomCommandResult {
   meeting?: ZoomMeetingState;
   /** `share-entries`: Share candidates from the toolbar's "More" menu. */
   moreEntries?: string[];
+  /**
+   * `test-share-picker`: whether Zoom's share picker still kept windows
+   * behind its "Show more" button (Zoom 7.3+) once the test was done: as it
+   * should when the media window was listed above the button, a turned-down
+   * press of the button when it wasn't.
+   */
+  moreWindowsHidden?: boolean;
   ok: boolean;
   /** `test-share-picker`: whether Zoom's share picker opened. */
   opened?: boolean;
