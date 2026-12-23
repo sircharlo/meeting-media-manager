@@ -930,6 +930,7 @@ describe('testing the share window', () => {
     zoomCommandMock.mockResolvedValue({
       entryCount: 12,
       mediaWindowFound: true,
+      moreWindowsHidden: true,
       ok: true,
       opened: true,
       windowListed: false,
@@ -941,6 +942,7 @@ describe('testing the share window', () => {
       entryCount: 12,
       error: undefined,
       mediaWindowFound: true,
+      moreWindowsHidden: true,
       opened: true,
       pickerError: undefined,
       pressedVia: undefined,

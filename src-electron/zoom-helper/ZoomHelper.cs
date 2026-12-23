@@ -3581,7 +3581,9 @@ namespace M3.ZoomHelper
         // every entry as on screen, even one scrolled under its footer or past
         // its edge, where a click would select or share something else. So the
         // entry is found by its exact title, and its position is read afresh
-        // before every click.
+        // before every click. Zoom 7.3 lists only the first nine windows (its
+        // own two included) and the rest behind a button under them (see
+        // ShowMoreWindowsButton).
 
         /// <summary>Whether a share picker entry stands for the window: its
         /// name contains the window's title. Zoom adds the entry's place in
@@ -3619,11 +3621,51 @@ namespace M3.ZoomHelper
             return layout.ToString();
         }
 
+        /// <summary>The button under the picker's list of windows that lists
+        /// the rest of them (Zoom 7.3: "Show 23 more", in Zoom's language),
+        /// or null. Known by its place alone, the next thing after a list of
+        /// entries, never by its words: the picker's own Share button, which
+        /// shares at once, also has a number in its name ("Share Screen 3"),
+        /// but no list right before it. Read 2026-12-23 (7.3.0.55624): the
+        /// list, then a pane holding the button between two spacers.</summary>
+        static El ShowMoreWindowsButton(El picker)
+        {
+            var walker = Uia.Automation.ControlViewWalker;
+            foreach (var button in Uia.Descendants(picker, Uia.ButtonType))
+            {
+                try
+                {
+                    var ancestor = walker.GetParentElement(button.Raw);
+                    for (int level = 0; level < 2 && ancestor != null; level++)
+                    {
+                        var previous = walker.GetPreviousSiblingElement(ancestor);
+                        if (previous != null && previous.CurrentControlType == Uia.ListType &&
+                            walker.GetFirstChildElement(previous) != null) return button;
+                        ancestor = walker.GetParentElement(ancestor);
+                    }
+                }
+                catch (Exception) { } // the picker changed meanwhile
+            }
+            return null;
+        }
+
         /// <summary>Waits for the window to be listed, then for the picker to
-        /// stop adding and moving entries.</summary>
+        /// stop adding and moving entries. A window Zoom keeps behind its
+        /// "Show more" button (see ShowMoreWindowsButton) gets that button
+        /// pressed, without the mouse: it sits under the visible part of the
+        /// picker, where a click would land on something else.</summary>
         static El WaitForShareItem(El picker, string windowTitle)
         {
-            if (WaitFor(() => ShareItem(picker, windowTitle), found => found != null, 4000) == null) return null;
+            var showedMore = false;
+            var found = WaitFor(() =>
+            {
+                var item = ShareItem(picker, windowTitle);
+                if (item != null || showedMore) return item;
+                var more = ShowMoreWindowsButton(picker);
+                if (more != null) showedMore = TryInvoke(more) || TryDefaultAction(more);
+                return null;
+            }, item => item != null, 4000);
+            if (found == null) return null;
             string previous = null;
             WaitUntil(() =>
             {
@@ -4107,11 +4149,16 @@ namespace M3.ZoomHelper
             var entryCount = SharePickerEntryCount(picker);
             var windowListed = problem != "window-to-share-not-found";
             var mediaWindowFound = !string.IsNullOrEmpty(windowTitle) && TopWindowsTitled(windowTitle).Count > 0;
+            // Zoom still keeping windows behind its "Show more" button: as it
+            // should once the media window was listed above it, else Zoom
+            // turned the button's press down.
+            var moreWindowsHidden = ShowMoreWindowsButton(picker) != null;
             CloseSharePicker(picker);
             var result = new Dictionary<string, object>
             {
                 { "entryCount", entryCount },
                 { "mediaWindowFound", mediaWindowFound },
+                { "moreWindowsHidden", moreWindowsHidden },
                 { "opened", true },
                 { "windowListed", windowListed },
                 { "windowSelected", problem == null },
