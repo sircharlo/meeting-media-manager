@@ -1,4 +1,11 @@
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import {
+  copyFile,
+  mkdir,
+  mkdtemp,
+  readFile,
+  rm,
+  writeFile,
+} from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
@@ -22,6 +29,7 @@ import {
   executeQuery,
   isAllowedQuery,
   isDbCorrupt,
+  toSqliteOpenPath,
 } from '../sqlite';
 
 const tempDirs: string[] = [];
@@ -316,6 +324,55 @@ describe('executeQuery', () => {
         [1],
       ),
     ).toEqual([{ title: 'Second Song' }]);
+  });
+
+  // MMM-V2-3JJ: a .jwlplaylist with a long name, unpacked under the
+  // Microsoft Store app's LocalCache folder, put its userData.db past
+  // MAX_PATH. Node's fs could list and stat it, SQLite couldn't open it.
+  it.runIf(process.platform === 'win32')(
+    'reads a database whose path is longer than MAX_PATH on Windows',
+    async () => {
+      vi.mocked(captureElectronError).mockClear();
+      tempDirs.push(await mkdtemp(join(tmpdir(), 'mmm-sqlite-')));
+      const shortDbPath = createTestDb();
+      const longDir = join(
+        tempDirs.at(-1) ?? tmpdir(),
+        'n°_7_Imite_a_misericórdia_de_Jeová.jwlplaylist-2736e07e',
+        'x'.repeat(200),
+      );
+      await mkdir(longDir, { recursive: true });
+      const longDbPath = join(longDir, 'userData.db').replaceAll('\\', '/');
+      await copyFile(shortDbPath, longDbPath);
+      expect(longDbPath.length).toBeGreaterThan(260);
+
+      expect(
+        await executeQuery<{ title: string }>(
+          longDbPath,
+          'SELECT title FROM media WHERE id = ?',
+          [1],
+        ),
+      ).toEqual([{ title: 'Opening Song' }]);
+      expect(await isDbCorrupt(longDbPath)).toBe(false);
+      expect(captureElectronError).not.toHaveBeenCalled();
+    },
+  );
+});
+
+describe('toSqliteOpenPath', () => {
+  const folder = (length: number) => 'x'.repeat(length);
+
+  it('leaves a Windows path as it is while its -journal file fits in MAX_PATH', () => {
+    const dbPath = `C:/Users/user/${folder(225)}/userData.db`;
+    expect(dbPath).toHaveLength(251);
+    expect(toSqliteOpenPath(dbPath, 'win32')).toBe(dbPath);
+  });
+
+  it('opens a database through the \\\\?\\ prefix once its -journal file would not', () => {
+    const dbPath = `C:/Users/user/${folder(226)}/userData.db`;
+    expect(dbPath).toHaveLength(252);
+    expect(toSqliteOpenPath(dbPath, 'win32')).toBe(
+      `\\\\?\\C:\\Users\\user\\${folder(226)}\\userData.db`,
+    );
   });
 });
 

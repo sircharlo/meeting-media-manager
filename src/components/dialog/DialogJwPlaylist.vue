@@ -281,7 +281,6 @@ const currentState = useCurrentStateStore();
 const { selectedDate, selectedDateObject } = storeToRefs(currentState);
 
 const {
-  basename,
   closeSqliteConnection,
   dirname,
   executeQuery,
@@ -316,10 +315,11 @@ const loadPlaylistItems = async () => {
     // memory-maps userData.db-shm, which Windows then refuses to overwrite:
     // MMM-V2-3K5/3JT/3JY) - and could serve the previous version's cached
     // query results against the new files (MMM-V2-3JK).
-    outputPath = join(
-      await getTempPath(),
-      `${basename(props.jwPlaylistPath)}-${uuid()}`,
-    );
+    // Not named after the playlist: a long name put its files past
+    // Windows' MAX_PATH under the Microsoft Store app's LocalCache folder,
+    // where Chromium can't show its thumbnails (and SQLite couldn't open its
+    // database: MMM-V2-3JJ).
+    outputPath = join(await getTempPath(), `jwlplaylist-${uuid()}`);
     extractedPlaylistPath.value = outputPath;
 
     try {

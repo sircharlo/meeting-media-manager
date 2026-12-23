@@ -2092,6 +2092,7 @@ export const testZoomShareEntry = async (shareButtonTitle: null | string) => {
     entryCount: result.entryCount,
     error: result.error,
     mediaWindowFound: result.mediaWindowFound,
+    moreWindowsHidden: result.moreWindowsHidden,
     opened: !!result.opened,
     pickerError: result.pickerError,
     pressedVia: result.pressedVia,
