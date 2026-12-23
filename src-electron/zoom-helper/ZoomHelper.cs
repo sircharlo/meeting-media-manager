@@ -3698,10 +3698,18 @@ namespace M3.ZoomHelper
         /// <summary>Scrolls the picker until its entry for the window can be
         /// clicked: through UI Automation where the entry supports it, else by
         /// sending the picker turns of the mouse wheel, and only if it ignores
-        /// those, with the real wheel.</summary>
+        /// those, with the real wheel. A turn scrolls Zoom's picker little
+        /// (35 pixels in 7.2.5), and the entry can be listed far below what
+        /// the picker shows: windows are listed by when they were last used,
+        /// and nobody clicks M3's media window, so it sinks as others are
+        /// used ("23 of 33", 900 pixels down, took 26 turns). So once a turn
+        /// shows how far one goes, the picker gets as many turns at once as
+        /// the entry's distance from its middle takes (Zoom takes them all,
+        /// 33 settling within half a second).</summary>
         static El ScrollShareItemIntoReach(El picker, string windowTitle)
         {
             var item = ShareItem(picker, windowTitle);
+            var turns = 1;
             for (int i = 0; i < 12 && item != null; i++)
             {
                 if (IsClickable(item)) return item;
@@ -3716,10 +3724,16 @@ namespace M3.ZoomHelper
                 var middle = (area.top + area.bottom) / 2;
                 var delta = item.CenterY > middle ? -Native.WheelDelta : Native.WheelDelta;
                 var top = item.Rect.top;
-                PostWheel(picker.Raw.CurrentNativeWindowHandle, item.CenterX, middle, delta);
+                var handle = picker.Raw.CurrentNativeWindowHandle;
+                for (int turn = 0; turn < turns; turn++) PostWheel(handle, item.CenterX, middle, delta);
                 Thread.Sleep(300);
                 item = ShareItem(picker, windowTitle);
-                if (item == null || item.Rect.top != top) continue;
+                if (item == null) continue;
+                if (item.Rect.top != top)
+                {
+                    turns = WheelTurnsToMiddle(item, middle, Math.Abs(item.Rect.top - top) / turns);
+                    continue;
+                }
                 MoveCursor(item.CenterX, middle);
                 Thread.Sleep(50);
                 Native.mouse_event(Native.MouseWheel, 0, 0, unchecked((uint)delta), UIntPtr.Zero);
@@ -3727,6 +3741,16 @@ namespace M3.ZoomHelper
                 item = ShareItem(picker, windowTitle);
             }
             return item != null && IsClickable(item) ? item : null;
+        }
+
+        /// <summary>How many turns of the wheel bring the entry to the
+        /// picker's middle, at the pixels a turn just scrolled: at least one,
+        /// and no more than a long list takes, should Zoom have scrolled
+        /// unusually little.</summary>
+        static int WheelTurnsToMiddle(El item, int middle, int pixelsPerTurn)
+        {
+            if (pixelsPerTurn <= 0) return 1;
+            return Math.Max(1, Math.Min(60, Math.Abs(item.CenterY - middle) / pixelsPerTurn));
         }
 
         /// <summary>Whether the window is the picker's one selected entry. Zoom
