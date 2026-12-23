@@ -47,6 +47,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - 🐞 **Zoom Meeting Manager**: Keep sharing M³'s media window with Zoom 7.3, whose share window lists only the first nine windows and keeps the others behind a button under them: M³ presses that button when the media window isn't among those listed.
 - 🐞 **Documentation**: Call the media language and the secondary media language by the names the settings show, rather than "meeting language" and "fallback language", in the settings guide, the FAQ, the About page and the user guide.
 - 🐞 **Startup Files**: Keep M³ from leaving temporary files in its data folder each time it closes, while it saves the size and position of its windows. When it starts, M³ removes the ones left there before.
+- 🐞 **JW Library Playlists**: Guard against a playlist with a long file name that M³ couldn't read on Windows, or whose pictures it couldn't preview, as with the Microsoft Store version: once its contents were unpacked, their full paths ran past the 260 characters Windows allows by default. Keep publications saved in a deeply nested folder readable too.
 
 ### 🔧 Chores
 
