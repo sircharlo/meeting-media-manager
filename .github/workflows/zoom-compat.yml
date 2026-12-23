@@ -63,6 +63,10 @@ jobs:
     name: Pick the Zoom version
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      # Finds and downloads the last pass's artifact.
+      actions: read
+      contents: read
     outputs:
       last-passed: ${{ steps.decide.outputs.last-passed }}
       latest: ${{ steps.pick.outputs.latest }}
@@ -86,16 +90,26 @@ jobs:
           echo "latest=$latest" >> "$GITHUB_OUTPUT"
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
-      # A passed version leaves a cache entry (see the report job). The newest
-      # entry, whatever its version, is the last version that passed; reading
-      # it every day keeps it from expiring.
+      # A pass leaves a zoom-compat-passed artifact holding its version (see
+      # the report job), kept 90 days: the newest one from the default branch
+      # is the last version that passed. Not a cache entry: the repository's
+      # caches sit near their size limit, and GitHub evicted that small entry
+      # within a day, so the same version was tested again every day and the
+      # issue said no version had passed yet.
       - name: Look for an earlier pass
         id: passed
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: zoom-compat-passed
-          key: zoom-compat-passed-${{ steps.pick.outputs.version }}
-          restore-keys: zoom-compat-passed-
+        env:
+          BRANCH: ${{ github.event.repository.default_branch }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=zoom-compat-passed&per_page=50" |
+            jq -r --arg branch "$BRANCH" '[.artifacts[] | select((.expired | not) and .workflow_run.head_branch == $branch)] | sort_by(.created_at) | last | .workflow_run.id // empty') || run_id=''
+          last_passed=''
+          if [ -n "$run_id" ] && gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name zoom-compat-passed --dir zoom-compat-passed; then
+            last_passed=$(tr -cd '0-9.' < zoom-compat-passed/version.txt || true)
+          fi
+          echo "Last version that passed: ${last_passed:-none recorded} (run ${run_id:-none})."
+          echo "last-passed=$last_passed" >> "$GITHUB_OUTPUT"
 
       - name: Decide whether to test
         id: decide
@@ -103,17 +117,19 @@ jobs:
           EVENT: ${{ github.event_name }}
           FORCE: ${{ inputs.force }}
           HAS_SECRETS: ${{ secrets.ZOOM_TEST_MEETING_ID != '' && secrets.ZOOM_TEST_PASSCODE != '' && secrets.ZOOM_TEST_HOST_KEY != '' && secrets.ZOOM_CI_ARTIFACT_KEY != '' }}
-          PASSED: ${{ steps.passed.outputs.cache-hit }}
+          LAST_PASSED: ${{ steps.passed.outputs.last-passed }}
           VERSION: ${{ steps.pick.outputs.version }}
         run: |
-          last_passed=$(tr -cd '0-9.' 2>/dev/null < zoom-compat-passed/version.txt || true)
+          last_passed="$LAST_PASSED"
+          passed=false
+          if [ -n "$last_passed" ] && [ "$last_passed" = "$VERSION" ]; then passed=true; fi
           test=false
           if [ "$HAS_SECRETS" != true ]; then
             reason="the test meeting's secrets aren't available (pull requests from forks don't get them)"
           elif [ "$EVENT" = pull_request ]; then
             test=true
             reason='this pull request changes the check'
-          elif [ "$PASSED" = true ] && [ "$FORCE" != true ]; then
+          elif [ "$passed" = true ] && [ "$FORCE" != true ]; then
             reason="Zoom $VERSION already passed"
           else
             test=true
@@ -458,12 +474,16 @@ jobs:
           mkdir -p zoom-compat-passed
           echo "$VERSION" > zoom-compat-passed/version.txt
 
+      # Read back by the version job's "Look for an earlier pass", which only
+      # trusts passes on the default branch.
       - name: Save it for the next runs
         if: needs.test.outputs.result == 'passed'
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          path: zoom-compat-passed
-          key: zoom-compat-passed-${{ needs.version.outputs.version }}
+          name: zoom-compat-passed
+          path: zoom-compat-passed/version.txt
+          if-no-files-found: error
+          retention-days: 90
 
       - name: Open, update or close the issue, or try again
         env:
