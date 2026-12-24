@@ -24,6 +24,8 @@
   "demoTitle": "Demo of the Zoom setup in M³",
   "demoTv": "The TV in the hall",
   "demoTvShowsMedia": "The TV shows the media display.",
+  "demoTvShowsPicture": "The TV shows a picture.",
+  "demoTvShowsVideo": "The TV shows a video.",
   "demoTvShowsZoom": "The TV shows Zoom.",
   "demoVideoConversation": "Video: Starting a conversation",
   "demoVideoFollowingUp": "Video: Following up",
