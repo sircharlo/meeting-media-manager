@@ -685,7 +685,7 @@ I te taime o te putuputura’a, e hi’o M³ i te tāpura o te feiā i putuputu 
 
 Mai te peu ’ua fa’atupuhia te [fa’atere-hora nō te putuputura’a](#meeting-timer), e fa’aitehia ato’a te hō’ē rima rahi ’e te i’oa o te ta’ata i ni’a i te tapura hora nō te ti’a’au, ’e e fa’aite te pitopito **Tapao rima** i roto i te ha’amāramarama iti o te fa’atere-hora ’e o Zoom i te reira mā te rima. E tītau teie tuha’a i te tapura hora; e ha’a te mau fa’aarara’a ’e te mau pitopito noa atu ’aita te reira.
 
-E tāpa’o Zoom i te mau rima i fa’ateiteihia i tōna iho reo, nō reira e tītau na mua M³ i te ha’api’i e nāfea: ’ia vai matara tō ’oe putuputura’a i roto ia Zoom, ’a pata i **’A ha’api’i e nāfea Zoom e tāpa’o ai i te mau rima i fa’ateiteihia**. E fa’ateitei M³ i tō ’oe iho rima, e tai’o e nāfea Zoom e tāpa’o ai i te reira i roto i te tāpura o te feiā i putuputu mai ’e o tei hea te mea i roto i te tāpura e tu’u i te reira i raro, ’e e tu’u fa’ahou i te reira i raro. E hōro’a ato’a te tauturu fa’aineinera’a i teie ta’ahira’a.
+Zoom marks raised hands in its own language, so M³ first needs to learn how: with your meeting open in Zoom, click **Open setup assistant**, then **Raise and lower my hand** at its raised hands step. E fa’ateitei M³ i tō ’oe iho rima, e tai’o e nāfea Zoom e tāpa’o ai i te reira i roto i te tāpura o te feiā i putuputu mai ’e o tei hea te mea i roto i te tāpura e tu’u i te reira i raro, ’e e tu’u fa’ahou i te reira i raro.
 
 **Fa’anahora’a tumu**: `false`
 
