@@ -152,7 +152,7 @@ Voor de volledige lijst van wijzigingen tussen versies, zie ons CHANGELOG.md bes
 
 ### ✨ Nieuwe functies
 
-- ✨ **Mediavoorbeeld**: Live mediavoorbeeld toegevoegd dat je kunt in- of uitschakelen via de instellingen of het pop-upvenster voor de mediaweergave.
+- ✨ **Mediavoorbeeld**: Live mediavoorbeeld toegevoegd dat je kunt in- of uitschakelen via de instellingen of het pop-upvenster voor het mediavenster.
 - ✨ **Media zoeken**: Zoekvak toegevoegd in de medialijst waarmee je media snel op titel kunt vinden. Gebruik daarvoor gewoon de standaardsneltoets voor zoeken (Ctrl+F of Cmd+F).
 - ✨ **Instellingen filteren**: Filtervak toegevoegd op de instellingenpagina waarmee je instellingen op trefwoord of categorie kunt vinden. Klik daarvoor op de knop Zoeken in de rechterbovenhoek van de instellingenpagina, of gebruik de standaardsneltoets voor zoeken (Ctrl+F of Cmd+F).
 - ✨ **Waarschuwing bij overlap met achtergrondmuziek**: Er verschijnt een waarschuwing als media wordt gestart terwijl er achtergrondmuziek speelt. Gebruikers kunnen de achtergrondmuziek vanuit de melding stoppen.
@@ -245,7 +245,7 @@ Voor de volledige lijst van wijzigingen tussen versies, zie ons CHANGELOG.md bes
 - ✨ **Eenvoudig publicaties handmatig importeren**: Functionaliteit toegevoegd om eenvoudig publicaties van de officiële website te importeren, zoals tijdschriften, boeken, programma's en uitnodigingen.
 - ✨ **Verbeteringen voor gebarentaal**: Bevestiging toegevoegd vóór het afspelen van volledige bestanden in gebarentaal en ondersteuning voor het selecteren van meerdere clips, bijvoorbeeld wanneer meerdere alinea's achter elkaar gelezen moeten worden.
 - ✨ **Clipnavigatie**: Weergave van duur toegevoegd aan clips in de lijst en de clipnavigatie verbeterd.
-- 🛠️ **Mediaweergave**: Zorgt ervoor dat het mediavenster zichtbaar wordt zodra het afspelen begint, zelfs als het eerder verborgen was.
+- 🛠️ **Mediavenster**: Zorgt ervoor dat het mediavenster zichtbaar wordt zodra het afspelen begint, zelfs als het eerder verborgen was.
 
 ## v25.10.1
 
@@ -269,7 +269,7 @@ Voor de volledige lijst van wijzigingen tussen versies, zie ons CHANGELOG.md bes
 
 - ✨ **Mediavenster Altijd Boven & Volledig Scherm Gedrag**: Het altijd-boven-gedrag voor het mediavenster is opgelost en verbeterd, met dynamische aanpassingen gebaseerd op de volledig-scherm-status.
 - ✨ **Datumweergave Indelingsinstelling**: Er is een gebruikersinstelling toegevoegd om een datumweergave-indeling te configureren.
-- ✨ **Media Overvloeien**: Er zijn overvloei-overgangen geïmplementeerd voor mediaweergave, in plaats van de meer abrupte vervagen-naar-zwart overgang die eerder aanwezig was.
+- ✨ **Media Overvloeien**: Er zijn overvloei-overgangen geïmplementeerd voor het mediavenster, in plaats van de meer abrupte vervagen-naar-zwart overgang die eerder aanwezig was.
 - ✨ **Muziek automatisch stoppen**: Het automatisch stoppen van de achtergrondmuziek werkt nu hetzelfde, of de muziek nu automatisch is gestart of niet
 - ✨ **macOS Klikken Door op Inactieve Vensters**: Muisklikken doorgang ingeschakeld op het hoofdvenster voor macOS, wat het eenvoudiger moet maken om de app te bedienen zelfs wanneer het niet gefocust is.
 

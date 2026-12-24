@@ -221,7 +221,7 @@ M³ se lahko poveže z Zoomom za samodejno deljenje zaslona:
 
 ### Koraki za točke prek Zooma {#zoom-part-steps}
 
-Kdor točko predstavlja prek Zooma, je na televizorju viden v oknu Zooma, za multimedijskim zaslonom. Za vsako točko, ki je predstavljena prek Zooma, lahko M³ na seznam multimedijske vsebine doda dva koraka: **Skrij multimedijski zaslon**, ki ga klikneš, ko se točka začne, da televizor prikaže Zoom, in **Prikaži multimedijski zaslon**, ki ga klikneš, ko je točke konec. Ko klikneš prvega, je drugi označen kot **Naslednji**.
+Kdor točko predstavlja prek Zooma, je na televizorju viden v oknu Zooma, za multimedijskim zaslonom. Za vsako točko, ki je predstavljena prek Zooma, lahko M³ na seznam multimedijske vsebine doda dva koraka: **Skrij multimedijski zaslon**, ki ga klikneš, ko se točka začne, da televizor prikaže Zoom, in **Prikaži multimedijski zaslon**, ki ga klikneš, ko je točke konec. Ko klikneš prvega, je drugi označen kot **Naslednji**. To see how it works, [try the Zoom setup](/zoom-display-setup-demo) in your browser.
 
 - **Pred shodom** – Ko te M³ vpraša, ali bo kdo na Zoomu, odgovori **Da**, nato pa izberi točke. Gumba **Izberi vse običajne točke** in **Vse naloge učencev** izbereta več točk hkrati, gumb **Dodaj drugo točko** pa doda tvojo lastno točko, na primer intervju. Pred javnim shodom je javni govor že izbran. Točke so oštevilčene kot v delovnem zvezku: od 1 do 3 za točke dela **Zakladi iz Božje Besede** in od 4 naprej za naloge učencev. Točke dela **Krščansko življenje** in točka **Občinsko preučevanje Biblije** dobijo številke, ko je v časovniku shodov nastavljeno število točk za ta teden.
 - **Katera multimedijska vsebina spada k točki** – Pri shodu med tednom ima en del shoda več točk, zato M³ za vsako izbrano točko vpraša, katera multimedijska vsebina tega dela spada k njej, in njena koraka postavi okoli te vsebine. Izberi **Nič od tega**, da ju postaviš na konec multimedijske vsebine tega dela. M³ tega ne vpraša za javni govor, Preučevanje Stražnega stolpa ali govore okrajnega nadzornika, ki imajo svoj del, niti za Občinsko preučevanje Biblije, katerega multimedijsko vsebino že pozna.
@@ -312,7 +312,7 @@ M³ predvaja multimedijsko vsebino z zvokom na vašem računalniku, vendar se ta
 
 - Preizkusi konfiguracijo zvoka in deljenje vsebine pred shodom
 - Ustvari kontrolni seznam za nastavitev zvoka
-- Razmisli o uporabi možnosti "Share Computer Sound" kot rezervni možnosti
+- Razmisli o uporabi možnosti »Share Computer Sound« kot rezervni možnosti
 - Za enostavnejše upravljanje zvoka **razmisli o združevanju z Zoomom namesto z OBS Studio**
 - Poskrbi, da bodo vsi, ki sodelujejo pri ozvočenju, seznanjeni s temi nastavitvami
 
