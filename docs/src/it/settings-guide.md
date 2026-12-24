@@ -550,13 +550,13 @@ Il formato di conto alla rovescia **Orologio analogico con arco temporale** most
 
 Mostra un conto alla rovescia prima delle adunanze programmate e, se vuoi, indica se l'adunanza è in anticipo o in ritardo sul programma. Il conto alla rovescia dell'adunanza appare solo sul display del timer, non sulla visualizzazione principale dei media.
 
-### Shorten a Study That Starts Late {#timer-shorten-late-studies}
+### Accorcia uno studio che inizia in ritardo {#timer-shorten-late-studies}
 
 <!-- **Setting**: `timerShortenLateStudies` -->
 
-In countdown mode, count the Congregation Bible Study and the Watchtower Study down to the time they were scheduled to end, so a study that starts late is shortened and the meeting can still end on time. A study that starts 5 minutes late gets 25 minutes instead of 30, for example. A study that starts on time or early keeps its full time: it's never longer than planned. Other parts always get their full time.
+In modalità conto alla rovescia, il conto alla rovescia dello Studio biblico di congregazione e dello Studio Torre di Guardia arriva fino alla loro ora di fine prevista, così uno studio che inizia in ritardo viene accorciato e l'adunanza può comunque terminare in orario. Ad esempio, uno studio che inizia con 5 minuti di ritardo dura 25 minuti invece di 30. Uno studio che inizia in orario o in anticipo mantiene tutto il suo tempo: non dura mai più del previsto. Le altre parti mantengono sempre tutto il loro tempo.
 
-Without this setting, a study gets its full time however late it starts, unless you change its end time in the timer popup. An end time you change there is always used, with this setting on or off.
+Senza questa impostazione, uno studio mantiene tutto il suo tempo per quanto tardi inizi, a meno che tu non cambi la sua ora di fine nel popup del timer. Un'ora di fine modificata lì viene sempre usata, che questa impostazione sia attiva o no.
 
 **Predefinito**: `false`
 
@@ -564,7 +564,7 @@ Without this setting, a study gets its full time however late it starts, unless 
 
 <!-- **Settings**: `timerBackgroundColor`, `timerTextColor`, `timerTextSize`, `timerOvertimeIndicator`, `timerOvertimeBackgroundColor`, `timerOvertimeTextColor`, `timerOvertimeAnimation`, `timerOvertimeShowAmountOnly` -->
 
-Personalizza la dimensione e i colori del testo del timer e configura gli indicatori di tempo superato, come colori alternati, lampeggiamento e la visualizzazione del solo tempo superato trascorso in modalità conteggio in avanti.
+Personalizza la dimensione e i colori del testo del timer e configura gli indicatori di tempo superato, come colori alternati, lampeggiamento e la visualizzazione del solo tempo superato trascorso in modalità conto in avanti.
 
 Per avere le cifre più grandi possibile, imposta **Dimensione timer** su **Riempi la finestra**. L'ora, il timer delle parti e il conto alla rovescia diventano allora grandi quanto lo permette la finestra del timer, qualunque sia la sua dimensione.
 
