@@ -454,7 +454,7 @@ Ezek a beállítások az **Integrációk** kategóriában találhatók.
 
 Az M³ egy felhőtárhely-alkalmazás, például a Dropbox, a OneDrive, az iCloud Drive vagy a Google Drive által szinkronizált mappából is hozzá tud adni médiát az összejövetelekhez. Ez akkor hasznos, ha mások készítik elő a programrészeikhez tartozó médiát, és megosztják Önnel, vagy ha az M³-at több számítógépen is használják. Egy ezen a számítógépen vagy a hálózaton lévő mappa is megfelel.
 
-Az M³ a megosztott mappán belül minden közelgő összejövetelhez létrehoz egy mappát, amelynek neve az összejövetel dátuma év-hónap-nap formában, majd a hét napja (például `2026-03-25 szerda`). Tegyen fényképeket, videókat, hangfájlokat vagy JW Library lejátszási listákat egy összejövetel mappájába, és ezek automatikusan bekerülnek az adott összejövetel médialistájába. Ha egy másik napra szeretne fájlokat hozzáadni, hozzon létre neki egy ugyanígy elnevezett mappát. A megosztott mappában lévő minden más tartalmat az M³ figyelmen kívül hagy.
+Az M³ a megosztott mappán belül minden közelgő összejövetelhez létrehoz egy mappát, amelynek neve az összejövetel dátuma év-hónap-nap formában, majd a hét napja (például `2026-03-25 szerda`). Tegyen fényképeket, videókat, hangfájlokat vagy JW Library-lejátszási listákat egy összejövetel mappájába, és ezek automatikusan bekerülnek az adott összejövetel médialistájába. Ha egy másik napra szeretne fájlokat hozzáadni, hozzon létre neki egy ugyanígy elnevezett mappát. A megosztott mappában lévő minden más tartalmat az M³ figyelmen kívül hagy.
 
 :::tip Tipp
 
@@ -649,11 +649,11 @@ A Zoom-értekezletekkel való integráció funkcióinak engedélyezése.
 
 **Alapértelmezett**: `false`
 
-#### Billentyűparancs a Zoom képernyőmegosztáshoz {#screen-share-shortcut}
+#### Billentyűparancs a Zoom-képernyőmegosztáshoz {#screen-share-shortcut}
 
 <!-- **Setting**: `zoomScreenShareShortcut` -->
 
-A Zoom képernyőmegosztás elindításához használt billentyűparancs.
+A Zoom-képernyőmegosztás elindításához használt billentyűparancs.
 
 **Alapértelmezett**: Nincs
 
@@ -661,7 +661,7 @@ A Zoom képernyőmegosztás elindításához használt billentyűparancs.
 
 <!-- **Setting**: `zoomAutoFocusMediaWindow` -->
 
-A Zoom képernyőmegosztás elindítása után a médiaablak automatikusan fókuszba kerül. Erre általában nincs szükség, de egyes rendszereken segíthet, ha a médiaablak a képernyőmegosztás elindítása után rendszeresen elveszíti a fókuszt.
+A Zoom-képernyőmegosztás elindítása után a médiaablak automatikusan fókuszba kerül. Erre általában nincs szükség, de egyes rendszereken segíthet, ha a médiaablak a képernyőmegosztás elindítása után rendszeresen elveszíti a fókuszt.
 
 **Alapértelmezett**: `false`
 
@@ -681,11 +681,11 @@ A Zoom nem kínál megfelelő automatizálási felületet, ezért az M³ az akad
 
 <!-- **Settings**: `zoomMeetingManagerHandAlert` -->
 
-Összejövetel közben az M³ másodpercenként figyeli a Zoom résztvevőlistáját, hogy észlelje a felemelt kezeket. Amíg Ön a Zoomban megoszt, a Zoom elrejti az értekezletablakát, és vele a listát is: az M³ ilyenkor a Zoom megosztási eszköztáráról egy külön ablakban nyitja meg a listát, hogy tovább olvashassa. Amikor valaki felemeli a kezét, az M³ értesítésében egy kattintással **feloldhatja a résztvevő némítását**, majd amikor befejezte a hozzászólást, egy újabb kattintással **ismét némíthatja, és leengedheti a kezét**. A műveleti panel Zoom-gombja ugyanezekkel a gombokkal sorolja fel a felemelt kezeket. Minden művelet az adott résztvevő saját sorára vonatkozik a Zoomban, a pontos neve alapján; ha két résztvevőnek ugyanaz a neve, az M³ egyikükhöz sem nyúl.
+Összejövetel közben az M³ másodpercenként figyeli a Zoom résztvevőlistáját, hogy észlelje a felemelt kezeket. Amíg Ön a Zoomban megoszt, a Zoom elrejti az értekezletablakát, és vele a listát is: az M³ ilyenkor a Zoom megosztási eszköztáráról egy külön ablakban nyitja meg a listát, hogy tovább olvashassa. Amikor valaki felemeli a kezét, az M³ értesítésében egy kattintással feloldhatja a résztvevő némítását (**Némítás feloldása**), majd amikor befejezte a hozzászólást, egy újabb kattintással ismét némíthatja, és leengedheti a kezét (**Némítás és kéz leengedése**). A műveleti panel Zoom-gombja ugyanezekkel a gombokkal sorolja fel a felemelt kezeket. Minden művelet az adott résztvevő saját sorára vonatkozik a Zoomban, a pontos neve alapján; ha két résztvevőnek ugyanaz a neve, az M³ egyikükhöz sem nyúl.
 
 Ha az [összejöveteli időzítő](#meeting-timer) engedélyezve van, az elnök számára az időzítő kijelzőjén is megjelenik egy nagy kéz a résztvevő nevével, az időzítő és a Zoom felugró ablakában pedig a **Kézfelemelés-jelzés** gombbal kézzel is megjeleníthető. Ehhez a részhez szükség van az időzítő kijelzőjére; az értesítések és a gombok nélküle is működnek.
 
-A Zoom a saját nyelvén jelöli a felemelt kezeket, ezért az M³-nak először meg kell tanulnia, hogyan: miközben az értekezlet meg van nyitva a Zoomban, kattintson az **Annak betanítása, hogyan jelöli a Zoom a felemelt kezeket** gombra. Az M³ felemeli az Ön kezét, kiolvassa, hogyan jelöli ezt a Zoom a résztvevőlistában, és melyik menüpont engedi le, majd újra leengedi. A beállítási segéd is felkínálja ezt a lépést.
+Zoom marks raised hands in its own language, so M³ first needs to learn how: with your meeting open in Zoom, click **Open setup assistant**, then **Raise and lower my hand** at its raised hands step. Az M³ felemeli az Ön kezét, kiolvassa, hogyan jelöli ezt a Zoom a résztvevőlistában, és melyik menüpont engedi le, majd újra leengedi.
 
 **Alapértelmezett**: `false`
 
