@@ -81,7 +81,7 @@ Você pode importar mídias personalizadas de várias maneiras:
 - **Arrastar e soltar**: Arraste os arquivos diretamente para o M³
 - **Monitoramento de pasta**: Configure uma pasta monitorada para importações automáticas
 - **Arquivos e listas de reprodução JWPUB**: Importe publicações e listas de reprodução
-- **Mídias de discursos públicos**: Importe arquivos JWPUB S-34 ou S-34mp para obter as mídias dos discursos públicos
+- **Mídia do discurso público**: Importe arquivos JWPUB S-34 ou S-34mp para obter as mídias dos discursos públicos
 - **Ferramentas da Bíblia e da Bíblia de estudo**: Adicione gravações em áudio da Bíblia, mídias da Bíblia de estudo ou mídias da Bíblia em língua de sinais
 
 ### :speaker: Posso importar gravações de áudio da Bíblia? {#audio-bible}
@@ -260,7 +260,7 @@ Tente estas otimizações de desempenho:
 Verifique estas configurações de idioma:
 
 1. **Idioma da interface**: Verifique a configuração do idioma de exibição
-2. **Idioma da mídia**: Verifique o idioma de download da mídia
+2. **Idioma de mídia**: Verifique o idioma de download da mídia
 3. **Disponibilidade do idioma**: Certifique-se de que o idioma da mídia está disponível no site oficial das Testemunhas de Jeová
 4. **Idioma secundário de mídia**: Tente configurar um idioma secundário de mídia
 

@@ -30,7 +30,7 @@ Az M³ a tökéletes eszköz az összejöveteli média kezeléséhez, amely zök
 
 - **Megbízható és stabil**: Úgy tervezték, hogy akkor is megállja a helyét, amikor a legnagyobb szükség van rá. Találkozott egy hibával? Jelentse, és azonnal foglalkozunk vele.
 
-- **Fejlett prezentációs eszközök**: Fejlett médiavezérlők, nagyítás/eltolás funkciók, egyéni időzítés, valamint zökkenőmentes Zoom és OBS Studio integráció.
+- **Fejlett prezentációs eszközök**: Fejlett médiavezérlők, nagyítás/eltolás funkciók, egyéni időzítés, valamint zökkenőmentes Zoom- és OBS Studio-integráció.
 
 ## Mit tud az M³? {#what-can-m3-do}
 
@@ -73,7 +73,7 @@ Az M³ egy átfogó médiakezelő megoldás, amely lehetővé teszi az összes �
 ### Média importálása és kezelése {#about-media-import}
 
 - **JWPUB-fájlok**: JWPUB-fájlok egyszerű importálása és kezelése
-- **JWLPLAYLIST-fájlok**: A JW Library lejátszásilista-fájljainak támogatása
+- **JWLPLAYLIST-fájlok**: A JW Library-lejátszásilista-fájlok támogatása
 - **Egyéni média**: Egyéni videók, képek, hangfájlok és PDF-fájlok importálása
 - **Bibliai médiaanyagok**: A Magyarázatos Biblia médiaanyagainak, jelnyelvű bibliai médiaanyagoknak és az Új világ fordítás hangfelvételeinek importálása
 - **Nyilvános előadások**: Az S-34 importálóval mindig kéznél lehet a nyilvános előadások médiájának áttekintése
@@ -81,8 +81,8 @@ Az M³ egy átfogó médiakezelő megoldás, amely lehetővé teszi az összes �
 ### Fejlett funkciók {#about-advanced-features}
 
 - **Megosztott mappa**: Automatikusan hozzáadhat médiát az összejövetelekhez egy olyan mappából, amelyet a Dropbox, a OneDrive, az iCloud Drive vagy a Google Drive szinkronizál
-- **Médiaexportálás**: A média automatikus exportálása mappákba, dátum szerint rendezve
-- **Weboldal bemutatása**: A hivatalos weboldal bemutatása külső monitorokon
+- **Média exportálása**: A média automatikus exportálása mappákba, dátum szerint rendezve
+- **Weboldal megjelenítése**: A hivatalos weboldal bemutatása külső monitorokon
 - **Összejöveteli időzítő**: Opcionális időzítőablak az összejövetel programrészeinek időméréséhez
 - **Összejövetelek felvételének támogatása**: Az OBS-felvétel vagy egy külső felvevő alkalmazás vezérlése
 - **Billentyűparancsok**: Számos funkcióhoz testreszabható billentyűparancsok

@@ -10,10 +10,10 @@ Meeting Media Manager (M³) je brezplačna odprtokodna aplikacija, ki so jo izde
 
 M³ v svoji podatkovni mapi na tvojem računalniku hrani naslednje:
 
-- nastavitve vsake občine ali skupine, na primer njeno ime, urnik shodov, jezik in integracije;
+- nastavitve vsake občine ali skupine, na primer njeno ime, urnik shodov, jezik in povezave;
 - multimedijsko vsebino in publikacije, ki jih prenese, ter multimedijsko vsebino, ki jo dodaš;
 - geslo za OBS Studio, če ga uporabljaš. M³ geslo šifrira s shrambo gesel tvojega operacijskega sistema, kadar je ta na voljo; kadar ni, ga M³ shrani kot navadno besedilo in te o tem obvesti;
-- tvoje nastavitve integracije z Zoomom, če jo uporabljaš;
+- tvoje nastavitve povezave z Zoomom, če jo uporabljaš;
 - dnevnik tega, kar je M³ počel v zadnjih 5 sejah, za diagnostične pakete (glej spodaj). M³ iz njega izpusti imena tvojih map in datotek, spletne naslove, ki jih sam ne uporablja, ter ime tvojega računalnika in tvoje uporabniško ime.
 
 Poročila o napakah vsebujejo nekatere od teh nastavitev (glej spodaj), nikoli pa ne tistih, ki bi lahko identificirale tebe ali tvojo občino.

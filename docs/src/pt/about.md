@@ -82,7 +82,7 @@ Para reuniões congregacionais **híbridas** ou **presenciais**, o modo integrad
 
 - **Pasta compartilhada**: Adicione mídias às reuniões automaticamente a partir de uma pasta sincronizada pelo Dropbox, OneDrive, iCloud Drive ou Google Drive
 - **Exportação de mídia**: Exportar mídias automaticamente para pastas, organizadas por data
-- **Apresentação do site**: Apresente o site oficial em monitores externos
+- **Exibição do site**: Apresente o site oficial em monitores externos
 - **Temporizador da reunião**: Janela opcional de temporizador para controlar o tempo das partes da reunião
 - **Auxiliares de gravação da reunião**: Controle a gravação do OBS ou um aplicativo de gravação externo
 - **Atalhos de teclado**: Atalhos de teclado personalizáveis para muitas funções

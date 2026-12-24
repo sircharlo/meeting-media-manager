@@ -78,7 +78,7 @@ Da! M³ îți permite să:
 Poți importa conținut media personalizat în mai multe moduri:
 
 - **Import de fișiere**: folosește butonul de import pentru a adăuga fișiere video, imagini sau audio
-- **Tragere și plasare**: trage fișierele direct în M³
+- **Trage și plasează**: trage fișierele direct în M³
 - **Monitorizarea dosarelor**: configurează un dosar urmărit pentru importuri automate
 - **Fișiere JWPUB și liste de redare**: importă publicații și liste de redare
 - **Conținut media pentru discursul public**: importă fișiere JWPUB S-34 sau S-34mp pentru conținutul media al discursului public
@@ -250,7 +250,7 @@ M³ redă conținut media cu sunet pe computerul tău, dar acest sunet nu este t
 
 Încearcă aceste optimizări de performanță:
 
-1. **Stochează în cache fișierele video ale cântărilor**: stochează din timp în cache toate fișierele video ale cântărilor din setări
+1. **Salvează în cache videoclipurile din cartea de cântări**: stochează din timp în cache toate fișierele video ale cântărilor din setări
 2. **Închide alte aplicații**: închide aplicațiile inutile
 3. **Verifică spațiul pe disc**: asigură-te că ai suficient spațiu liber pe disc
 4. **Reduce rezoluția**: scade setarea rezoluției maxime

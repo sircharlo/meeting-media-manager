@@ -360,7 +360,7 @@ whether the media window feature is enabled at all). -->
 
 ### 자막 {#subtitles}
 
-#### 자막 활성화 {#enable-subtitles}
+#### 자막 표시 {#enable-subtitles}
 
 <!-- **Setting**: `enableSubtitles` -->
 
@@ -380,7 +380,7 @@ whether the media window feature is enabled at all). -->
 
 ### 캐시 관리 {#cache-management}
 
-#### 노래책 동영상 미리 저장 {#enable-extra-cache}
+#### 노래책 동영상 캐시 {#enable-extra-cache}
 
 <!-- **Setting**: `enableExtraCache` -->
 
@@ -685,7 +685,7 @@ Zoom에는 제대로 된 자동화 인터페이스가 없으므로 M³는 Zoom�
 
 [집회 타이머](#meeting-timer)가 활성화되어 있으면 사회자를 위해 타이머 화면에도 참여자의 이름과 함께 큰 손 모양이 표시되며, 타이머 팝업과 Zoom 팝업의 **손 들기 알림** 버튼으로 직접 표시할 수도 있습니다. 이 기능에는 타이머 화면이 필요하지만, 알림과 버튼은 타이머 화면 없이도 작동합니다.
 
-Zoom은 사용하는 언어로 손 든 참여자를 표시하므로 M³가 먼저 그 표시 방식을 학습해야 합니다. Zoom에서 회의를 연 상태로 **Zoom의 손 들기 표시 방식 학습**을 클릭하십시오. M³가 사용자의 손을 들고, Zoom이 참여자 목록에서 이를 어떻게 표시하는지와 어떤 메뉴 항목으로 손을 내리는지 읽은 다음, 다시 손을 내립니다. 설정 도우미에서도 이 단계를 진행할 수 있습니다.
+Zoom marks raised hands in its own language, so M³ first needs to learn how: with your meeting open in Zoom, click **Open setup assistant**, then **Raise and lower my hand** at its raised hands step. M³가 사용자의 손을 들고, Zoom이 참여자 목록에서 이를 어떻게 표시하는지와 어떤 메뉴 항목으로 손을 내리는지 읽은 다음, 다시 손을 내립니다.
 
 **기본값**: `false`
 
@@ -835,7 +835,7 @@ OBS 녹화 컨트롤이 활성화되어 있으면 이 옵션은 표시되지 않
 
 ### 키보드 단축키 {#settings-guide-keyboard-shortcuts}
 
-#### 키보드 단축키 활성화 {#enable-keyboard-shortcuts}
+#### 키보드 단축키 사용 {#enable-keyboard-shortcuts}
 
 <!-- **Setting**: `enableKeyboardShortcuts` -->
 

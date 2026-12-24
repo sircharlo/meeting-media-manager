@@ -86,7 +86,7 @@ O reprodutor de mídia oferece controles completos:
 <!-- - **Fullscreen** - Toggle fullscreen mode -->
 
 - **Zoom/deslocamento** - Mantenha Ctrl ou Shift pressionado e use a roda do mouse, ou faça o gesto de pinça no touchpad, para aplicar zoom; depois arraste para mover a imagem (em imagens; veja [Zoom e deslocamento](#zoom-pan) para mover em linha reta)
-- **Visualização ao vivo** - Quando ativado, mostra uma visualização da janela de mídia do público no aplicativo principal
+- **Pré-visualização ao vivo** - Quando ativado, mostra uma pré-visualização da janela de mídia do público no aplicativo principal
 - **Velocidade de reprodução** - Quando ativada nas configurações, ajuste a velocidade do áudio e do vídeo pelo menu de contexto do item de mídia
 
 ### Recursos avançados de apresentação {#advanced-presentation}
@@ -367,7 +367,7 @@ Adicione mídia de uma pasta sincronizada por um aplicativo de armazenamento em 
 
 Exporte automaticamente a mídia para pastas organizadas:
 
-1. **Ativar a exportação automática** - Ative a exportação de mídia nas configurações
+1. **Habilitar a exportação automática** - Ative a exportação de mídia nas configurações
 2. **Selecionar a pasta de exportação** - Escolha onde salvar os arquivos exportados
 3. **Organização automática** - Os arquivos são organizados por data e por seção
 4. **Opções de formato** - Converta os arquivos para MP4 para ter mais compatibilidade

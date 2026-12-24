@@ -685,7 +685,7 @@ Während einer Zusammenkunft prüft M³ jede Sekunde die Teilnehmerliste von Zoo
 
 Ist der [Zusammenkunfts-Timer](#meeting-timer) aktiviert, erscheint für den Vorsitzenden außerdem eine große Hand mit dem Namen des Teilnehmers auf der Timer-Anzeige, und die Schaltfläche **Handsignal** im Timer- und im Zoom-Popup blendet sie manuell ein. Dieser Teil erfordert die Timer-Anzeige; die Benachrichtigungen und Schaltflächen funktionieren auch ohne sie.
 
-Zoom kennzeichnet erhobene Hände in der jeweils eingestellten Sprache, deshalb muss M³ zuerst lernen, wie das aussieht: Öffnen Sie Ihre Zusammenkunft in Zoom und klicken Sie auf **Lernen, wie Zoom erhobene Hände kennzeichnet**. M³ hebt Ihre eigene Hand, liest aus, wie Zoom sie in der Teilnehmerliste kennzeichnet und mit welchem Menüeintrag sie gesenkt wird, und senkt sie dann wieder. Auch der Einrichtungsassistent bietet diesen Schritt an.
+Zoom marks raised hands in its own language, so M³ first needs to learn how: with your meeting open in Zoom, click **Open setup assistant**, then **Raise and lower my hand** at its raised hands step. M³ hebt Ihre eigene Hand, liest aus, wie Zoom sie in der Teilnehmerliste kennzeichnet und mit welchem Menüeintrag sie gesenkt wird, und senkt sie dann wieder.
 
 **Standard**: `false`
 

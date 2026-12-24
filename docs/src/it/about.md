@@ -81,8 +81,8 @@ Per le adunanze di congregazione **ibride** o **in presenza**, la modalità di p
 ### Funzionalità avanzate {#about-advanced-features}
 
 - **Cartella condivisa**: aggiungi automaticamente i media alle adunanze da una cartella sincronizzata da Dropbox, OneDrive, iCloud Drive o Google Drive
-- **Esportazione media**: Esporta automaticamente i media in cartelle, organizzati per data
-- **Presentazione del sito**: Presenta il sito ufficiale sui monitor esterni
+- **Esportazione dei media**: Esporta automaticamente i media in cartelle, organizzati per data
+- **Presentazione del sito web**: Presenta il sito ufficiale sui monitor esterni
 - **Timer dell'adunanza**: finestra timer facoltativa per cronometrare le parti dell'adunanza
 - **Strumenti per la registrazione dell'adunanza**: controlla la registrazione di OBS o un'applicazione di registrazione esterna
 - **Scorciatoie da tastiera**: Scorciatoie da tastiera personalizzabili per molte funzioni

@@ -326,7 +326,7 @@ Voeg je eigen mediabestanden toe aan M³:
 2. **Slepen en neerzetten** - Sleep bestanden rechtstreeks naar M³
 3. **Gedeelde map** - Voeg automatisch media toe uit een map die door Dropbox, OneDrive, iCloud Drive of Google Drive gesynchroniseerd wordt
 4. **JWPUB-bestanden en afspeellijsten** - Importeer publicaties en afspeellijsten
-5. **Media voor openbare lezingen (S-34 / S-34mp)** - Importeer media voor openbare lezingen met JWPUB-bestanden van de S‑34 of S‑34mp
+5. **Media voor de openbare lezing (S-34 / S-34mp)** - Importeer media voor openbare lezingen met JWPUB-bestanden van de S‑34 of S‑34mp
 6. **Video's van de officiële website** - Zoek naar video's en voeg ze toe aan de geselecteerde datum
 7. **Media uit de Studiebijbel en de Bijbel in gebarentaal** - Voeg afbeeldingen, video's, kaarten, historische verwijzingen of video's uit de Bijbel in gebarentaal toe voor geselecteerde passages
 
@@ -384,7 +384,7 @@ Deel de officiële website op externe schermen:
 
 ### Bediening van de website {#website-controls}
 
-- **Open website** - Open een apart websitevenster
+- **Website openen** - Open een apart websitevenster
 - **Beginnen met presenteren** - Toon het websitevenster in het mediavenster voor het publiek
 - **Stoppen met presenteren** - Stop met het tonen van de website en ga terug naar de jaartekst of de achtergrond van het mediavenster
 - **Navigatie** - Standaard navigatieknoppen van een browser

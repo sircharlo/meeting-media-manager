@@ -22,15 +22,15 @@ M³ je najboljše orodje za upravljanje multimedijske vsebine za shode, saj ponu
 
 - **Nezahtevno predvajanje multimedijske vsebine**: Enostavno zaženi M³ in vse deluje. Ni potrebno zahtevno nastavljanje ali dodatni koraki.
 
-- **Podpora za več občin**: V eni sami aplikaciji enostavno upravljajte nastavitve za več občin ali skupin.
+- **Podpora za več občin**: V eni sami aplikaciji enostavno upravljaj nastavitve za več občin ali skupin.
 
 - **Napredne zmožnosti**: Preprosto dodaj dodatno multimedijsko vsebino, uvozi prilagojeno vsebino in samodejno deli dogajanje v kraljestveni dvorani z udeleženci na Zoomu.
 
-- **Optimizirano delovanje na različnih platformah**: Uživajte v gladki in odzivni izkušnji v operacijskih sistemih Windows, macOS in Linux, tudi na starejših sistemih ali računalnikih z omejenimi viri.
+- **Optimizirano delovanje na različnih platformah**: Uživaj v gladki in odzivni izkušnji v operacijskih sistemih Windows, macOS in Linux, tudi na starejših sistemih ali računalnikih z omejenimi viri.
 
-- **Zanesljiv in stabilen**: Ustvarjen za delovanje, ko ga najbolj potrebujete. Ste naleteli na napako? Prijavite jo, pa jo bomo nemudoma obravnavali.
+- **Zanesljiv in stabilen**: Ustvarjen za delovanje, ko ga najbolj potrebuješ. Si naletel na napako? Prijavi jo, pa jo bomo nemudoma obravnavali.
 
-- **Napredna orodja za predstavitve**: Napredni nadzor nad multimedijsko vsebino, možnost približevanja in premikanja slike, prilagajanje časa prikaza ter brezhibno združevanje z Zoomom in OBS Studiem.
+- **Napredna orodja za predstavitve**: Napredni nadzor nad multimedijsko vsebino, možnost približevanja in premikanja slike, prilagajanje časa prikaza ter brezhibna povezava z Zoomom in programom OBS Studio.
 
 ## Kaj zmore M³? {#what-can-m3-do}
 
@@ -60,13 +60,13 @@ Za **hibridne** občinske shode ali za shode **v živo** aplikacija omogoča:
 - **Ponovni zagon z enim klikom**: Glasbo v ozadju lahko po shodu ponovno zaženeš z enim klikom
 - **Nadzor glasnosti**: Nastavljiva glasnost z možnostjo postopnega utišanja
 
-### Združevanje z Zoomom {#about-zoom-integration}
+### Povezava z Zoomom {#about-zoom-integration}
 
 - **Samodejno deljenje zaslona**: Deljenje zaslona v Zoomu se samodejno začne, ko predvajaš multimedijsko vsebino, in ustavi, ko jo zaključiš
 
-### Združevanje z OBS Studiem {#about-obs-integration}
+### Povezava s programom OBS Studio {#about-obs-integration}
 
-- **Samodejno preklapljanje prizorov**: Brezhibno združevanje z OBS Studiem za hibridne shode
+- **Samodejno preklapljanje prizorov**: Brezhibna povezava s programom OBS Studio za hibridne shode
 - **Upravljanje prizorov**: Samodejno preklapljanje med kamero, multimedijsko vsebino in drugimi prizori
 - **Nadzor snemanja**: Začni in ustavi OBS snemanje neposredno iz M³, kadar je to omogočeno
 
@@ -104,6 +104,6 @@ Podrobnosti o sekundarnem jeziku multimedijske vsebine in podnapisih najdeš med
 
 Za podprte operacijske sisteme in zahteve glej odgovore v [Pogostih vprašanjih](faq#technical-questions).
 
-**Preizkusite M³ še danes in se prepričajte, kaj vse zmore! Predvajanje multimedijske vsebina na občinskih shodih ni bilo še nikoli tako enostavno.**
+**Preizkusi M³ še danes in se prepričaj, kaj vse zmore! Predvajanje multimedijske vsebina na občinskih shodih ni bilo še nikoli tako enostavno.**
 
 ![M³ preview](./../assets/m3-preview.png)

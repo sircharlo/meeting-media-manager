@@ -49,5 +49,5 @@ features:
     details: Importă media personalizată, fișiere JWPUB, liste de redare, înregistrări audio ale Bibliei, media din Biblia de studiu, media pentru discursuri publice și gestionează mai multe congregații.
   - icon: ⏱️
     title: Cronometrul întrunirii și controalele de înregistrare
-    details: Folosește un afișaj opțional pentru cronometrarea participanților și controlează OBS sau aplicațiile externe de înregistrare din M³.
+    details: Folosește ecranul opțional al cronometrului pentru cronometrarea participanților și controlează OBS sau aplicațiile externe de înregistrare din M³.
 ---

@@ -6,7 +6,7 @@ title: 下载
 
 # 下载
 
-请根据您的操作系统，从下方链接下载最新版 Meeting Media Manager。这些链接始终指向最新的稳定版本。
+请根据你的操作系统，从下方链接下载最新版 Meeting Media Manager。这些链接始终指向最新的稳定版本。
 
 <script setup lang="ts">
 import { data as downloads } from '../../data/version.data.mts'
@@ -111,7 +111,7 @@ onMounted(async () => {
 <div v-if="recommended" style="margin: 1rem 0; padding: 1rem; border: 1px solid var(--vp-c-brand-1); border-radius: 8px; background: var(--vp-c-brand-soft);"><strong>{{ msg.recommendedFor }} {{ recommended.label }}</strong>
   <div style="margin-top: .5rem;"><a :href="recommended.href" style="display:inline-block; padding:.5rem 1rem; border-radius:6px; background: var(--vp-c-brand-1); color: white; text-decoration:none;">{{ msg.download }}</a>
   </div>
-  <div style="margin-top:.5rem; font-size: .9em; opacity:.8;">如果推荐的版本与您的系统不符，请从下方选项中手动选择。</div>
+  <div style="margin-top:.5rem; font-size: .9em; opacity:.8;">如果推荐的版本与你的系统不符，请从下方选项中手动选择。</div>
 </div>
 
 ## Windows

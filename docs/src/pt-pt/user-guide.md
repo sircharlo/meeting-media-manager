@@ -367,7 +367,7 @@ Adicione multimédia a partir de uma pasta mantida sincronizada por uma aplicaç
 
 Exporte automaticamente a multimédia para pastas organizadas:
 
-1. **Ativar a Exportação Automática** - Ative a exportação de multimédia nas definições
+1. **Ativar Exportação Automática** - Ative a exportação de multimédia nas definições
 2. **Selecionar a Pasta de Exportação** - Escolha onde guardar os ficheiros exportados
 3. **Organização Automática** - Os ficheiros são organizados por data e por secção
 4. **Opções de Formato** - Converta os ficheiros para MP4, para uma melhor compatibilidade
