@@ -22,6 +22,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - 🛠️ **Shared Folder**: Name each meeting's folder with its weekday after its date, such as `2026-12-27 Sunday`, so the folders are easy to follow and still sort by date. Folders named with just the date, or with anything else after it, keep working.
 - 🛠️ **Meeting Checklists**: Align the items of the before and after meeting checklists to the left, for easier reading.
 - 🛠️ **Zoom Meeting Manager**: Keep the warning that Zoom is older than the version M³ is tested with for Zoom 6 and older: M³ is tested with the newest release of each of Zoom's latest four minor versions, back to Zoom 7.0.
+- 🛠️ **Documentation**: Add a page to try the Zoom setup for remote participants in a browser, from the question before the meeting to the **Hide media display** and **Show media display** steps in the media list, with a sample midweek and weekend meeting. It runs M³'s own windows, so it shows just what M³ does, and its link can be sent to anyone to show them how it works. Nothing in it is saved or sent anywhere.
 
 ### 🐞 Bug Fixes
 

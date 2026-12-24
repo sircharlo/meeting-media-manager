@@ -99,6 +99,18 @@ describe('Locales', () => {
       readFile(resolve(__dirname, '../locales.ts'), 'utf-8'),
       readFile(resolve(__dirname, '../../.vitepress/config.mts'), 'utf-8'),
       readFile(resolve(__dirname, '../../src/en/download.md'), 'utf-8'),
+      // The interactive demos (docs/demos) and the theme's component for them.
+      readFile(
+        resolve(
+          __dirname,
+          '../../.vitepress/theme/components/ZoomSetupDemo.vue',
+        ),
+        'utf-8',
+      ),
+      readFile(
+        resolve(__dirname, '../../demos/zoom-display-setup/program.ts'),
+        'utf-8',
+      ),
     ]);
 
     if (!docsMessages.en) {

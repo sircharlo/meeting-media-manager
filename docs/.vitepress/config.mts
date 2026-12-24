@@ -14,6 +14,8 @@ import { camelToKebabCase, kebabToCamelCase } from './../utils/general.ts';
 import { mapLocales, mapSearch } from './../utils/locales.ts';
 
 const base = `/${GH_REPO}/`;
+// Pages that hold an interactive demo (docs/demos), in every language.
+const DEMO_PAGES = new Set(['zoom-display-setup-demo.md']);
 const srcExclude = localeOptions
   .filter((l) => l.value !== 'en' && !enabled.includes(l.value))
   .map((l) => `**/${camelToKebabCase(l.value)}/*.md`);
@@ -172,6 +174,13 @@ export default defineConfig({
     const pageLang = pageData.relativePath.split('/')[0];
     const messageLocale = kebabToCamelCase(pageLang) as LanguageValue;
     const isEnglish = pageData.relativePath.split('/').length === 1;
+
+    // The demo page gives the "On this page" column's room to the demo, for
+    // its text to stay readable. Set here, not in the page's frontmatter,
+    // which Crowdin translates.
+    if (DEMO_PAGES.has(pageData.relativePath.split('/').at(-1) ?? '')) {
+      pageData.frontmatter.aside = false;
+    }
 
     let createdDate: string | undefined;
     try {

@@ -1,0 +1,21 @@
+{
+  // The docs' demos run the app's renderer code (src/): checked like it,
+  // with its aliases and types (see the app's tsconfig.json), and checked by
+  // `yarn docs:lint` and the app's CI (see docs/demos/vite.config.mts).
+  "extends": "../../.quasar/tsconfig.json",
+  "compilerOptions": {
+    "exactOptionalPropertyTypes": false,
+    "noUncheckedSideEffectImports": false,
+    "types": ["node", "vite/client"]
+  },
+  "include": [
+    "../../.quasar/*.d.ts",
+    "../../src/global.d.ts",
+    "../../src/types/**/*.d.ts",
+    "./**/*.ts",
+    "./**/*.mts",
+    "./**/*.vue"
+  ],
+  // Not the app's exclusions, which leave out docs/.
+  "exclude": ["../../node_modules"]
+}
