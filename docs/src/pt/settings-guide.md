@@ -203,6 +203,8 @@ Com a opção **Meeting window view** do Zoom definida como **Dual window**, o Z
 
 O M³ pergunta uma vez por reunião, durante pouco mais de uma hora antes do início dela, e só enquanto a janela de mídia ocupa uma tela só para ela. Para desativar a pergunta, escolha **Não perguntar novamente** e depois **Desativar**.
 
+After **Yes**, M³ also asks which parts will be presented from Zoom, and adds a **Hide media display** and a **Show media display** step to the media list for each of them: see [Zoom Part Steps](/user-guide#zoom-part-steps).
+
 **Padrão**: `true`
 
 ## Mídia e reprodução {#media-retrieval-and-playback}
