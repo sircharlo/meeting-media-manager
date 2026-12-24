@@ -170,7 +170,7 @@ Vegye figyelembe, hogy az egyéni háttér ideiglenes, és az M³ bezárása ut�
 
 ### Összejöveteli időzítő {#user-guide-meeting-timer}
 
-Ha az összejöveteli időzítő engedélyezve van, az M³ külön időzítőablakot tud megjeleníteni a programot tartók programrészeinek időméréséhez. Az időzítő tud felfelé számlálni és visszaszámlálni, megjeleníti a pontos időt, a tervezett összejövetelek előtt visszaszámlálást mutat, és igény szerint jelzi az időtúllépést, illetve azt, hogy az összejövetel előrébb jár-e vagy le van-e maradva az ütemtervhez képest.
+Ha az összejöveteli időzítő engedélyezve van, az M³ külön időzítőablakot tud megjeleníteni a programot tartók programrészeinek időméréséhez. Az időzítő tud felfelé számlálni és visszaszámlálni, megjeleníti a pontos időt, a tervezett összejövetelek előtt visszaszámlálást mutat, és igény szerint jelzi az időtúllépést, illetve azt, hogy az összejövetel előrébb jár-e vagy le van-e maradva az ütemezéshez képest.
 
 Az időzítő béta funkció, és csak helyi jóváhagyással szabad használni.
 
@@ -192,7 +192,7 @@ Az időzítő felugró ablakában található **Kézfelemelés-jelzés** gomb eg
 
 #### Időzítő táblagépen {#user-guide-timer-remote}
 
-A választható [távoli nézet](/settings-guide#remote-view) a pulpitusnál lévő táblagépen vagy telefonon mutatja az időzítőt, az összejövetel kezdetéig tartó visszaszámlálást, a Zoomban felemelt kezeket és – béta funkcióként – a médiaablakban látható képeket és videókat, így az előadó csak saját maga látja a hátralévő időt, a vezérlők pedig mind az M³-ban maradnak. Párosítsa egyszer az eszközt az M³ által mutatott QR-kód beolvasásával vagy a megjelenő kód beírásával: a műveleti panelen lévő távoli nézet gomb megnyitja a felugró ablakát, az M³ pedig az összejövetelek előtt magától is megnyitja, amíg egy párosított eszköz nem csatlakozik. Fókuszált elrendezése folyamatjelző gyűrűben mutatja az időt, mellette pedig felsorolja a kezüket felemelő Zoom-résztvevők nevét; egy beállítással ezek a nevek mindig ebben a listában maradnak. Az oldal nyitva léte alatt ébren is tartja a táblagép képernyőjét, hogy az ne záródjon le egy programpont közben.
+A választható [távoli nézet](/settings-guide#remote-view) a pulpitusnál lévő táblagépen vagy telefonon mutatja az időzítőt, az összejövetel kezdetéig tartó visszaszámlálást, a Zoomban felemelt kezeket és – béta funkcióként – a médiaablakban látható képeket és videókat, így az előadó csak saját maga látja a hátralévő időt, a vezérlők pedig mind az M³-ban maradnak. Párosítsa egyszer az eszközt az M³ által mutatott QR-kód beolvasásával vagy a megjelenő kód beírásával: a műveleti panelen lévő távoli nézet gomb megnyitja a felugró ablakát, az M³ pedig az összejövetelek előtt magától is megnyitja, amíg egy párosított eszköz nem csatlakozik. Fókuszált elrendezése folyamatjelző gyűrűben mutatja az időt, mellette pedig felsorolja a kezüket felemelő Zoom-résztvevők nevét; egy beállítással ezek a nevek mindig ebben a listában maradnak. Az oldal nyitva léte alatt ébren is tartja a táblagép képernyőjét, hogy az ne záródjon le egy programrész közben.
 
 #### Gyors hozzáférés {#user-guide-timer-quick-access}
 
