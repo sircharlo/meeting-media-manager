@@ -221,7 +221,7 @@ Mabalin a maikonektar ti M³ iti Zoom para iti automatiko a panangi-share iti is
 
 ### Dagiti Addang para kadagiti Paset iti Zoom {#zoom-part-steps}
 
-Ti asinoman nga agar-aramid iti paset babaen ti Zoom ket makita iti TV babaen ti window ti Zoom, iti likudan ti iskrin ti media. Para iti tunggal paset a maaramid babaen ti Zoom, mabalin a mangnayon ti M³ iti dua nga addang iti listaan ti media: **Ilemmeng ti iskrin ti media**, nga i-click no mangrugi ti paset, tapno ipakita ti TV ti Zoom, ken **Ipakita ti iskrin ti media**, nga i-click no malpas dayta. Kalpasan a ma-click ti umuna, mamarkaan ti maikadua kas **Sumaruno**.
+Ti asinoman nga agar-aramid iti paset babaen ti Zoom ket makita iti TV babaen ti window ti Zoom, iti likudan ti iskrin ti media. Para iti tunggal paset a maaramid babaen ti Zoom, mabalin a mangnayon ti M³ iti dua nga addang iti listaan ti media: **Ilemmeng ti iskrin ti media**, nga i-click no mangrugi ti paset, tapno ipakita ti TV ti Zoom, ken **Ipakita ti iskrin ti media**, nga i-click no malpas dayta. Kalpasan a ma-click ti umuna, mamarkaan ti maikadua kas **Sumaruno**. To see how it works, [try the Zoom setup](/zoom-display-setup-demo) in your browser.
 
 - **Sakbay ti Gimong** - No damagen ti M³ no adda asinoman iti Zoom, sungbatam ti **Wen**, sa piliem dagiti paset. Mangpili ti **Pilien amin a kadawyan a paset** ken ti **Amin a paset ti estudiante** iti sumagmamano a paset iti maminsan, ken mangnayon ti **Inayon ti sabali a paset** iti bukodmo a paset, kas iti interbiu. Sakbay ti gimong iti ngudo ti lawas, napilin ti palawag publiko. Nanumeruan dagiti paset a kas iti Workbook iti Gimong: 1 agingga iti 3 para kadagiti paset ti **Gameng Manipud iti Sao ti Dios** ken manipud iti 4 para kadagiti paset ti estudiante. Manumeruan dagiti paset ti **Panagbiag kas Kristiano** ken ti **Panagadal ti Kongregasion iti Biblia** no naikabilen iti timer ti gimong ti bilang dagiti paset iti dayta a lawas.
 - **Ania a Media ti Para iti Paset** - Iti gimong iti tengnga ti lawas, adu ti paset ti maysa a seksion, isu a damagen ti M³ no ania kadagiti media ti seksion ti para iti tunggal napili a paset, ket ikabilna dagiti addangna iti sakbay ken kalpasan dagitoy. Piliem ti **Awan kadagitoy** tapno maikabil dagitoy iti ngudo ti media ti seksion. Saan nga agdamag ti M³ para iti palawag publiko, ti Panagadal iti Pagwanawanan wenno dagiti palawag ti manangaywan iti sirkito, nga addaan iti bukodda a seksion, wenno para iti Panagadal ti Kongregasion iti Biblia, ta ammona ti media dayta.
@@ -258,7 +258,7 @@ Automatiko a sukatan ti M³ dagiti scene ti OBS bayat ti panangipakita:
 I-enable daytoy nga opsion tapno maitantan ti panangi-share kadagiti ladawan iti OBS agingga nga i-share-mo dagita:
 
 1. I-enable ti "Saan nga automatiko nga i-share dagiti ladawan" kadagiti setting ti OBS
-2. Mai-share laeng dagiti ladawan no i-click-mo ti button a **Ipakita ti ladawan kadagiti participant iti Zoom** iti ladawan a maipakpakita. Makatulong daytoy no kayatmo nga ipakita nga umuna dagiti ladawan kadagiti personal a tumabtabuno.
+2. Mai-share laeng dagiti ladawan no i-click-mo ti button nga **Ipakita ti ladawan kadagiti participant iti Zoom** iti ladawan a maipakpakita. Makatulong daytoy no kayatmo nga ipakita nga umuna dagiti ladawan kadagiti personal a tumabtabuno.
 
 #### Wagas ti Panagsukat ti Scene {#user-guide-scene-switching}
 
