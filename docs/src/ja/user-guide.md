@@ -219,15 +219,15 @@ M³は，Zoomと連携して画面共有を自動化できます：
 3. **自動制御** - M³は必要に応じてZoomの画面共有を自動的に切り替えます
 4. **手動での上書き** - 必要に応じて，Zoomを使って画面共有を手動で操作することもできます
 
-### Zoom Part Steps {#zoom-part-steps}
+### Zoomパートのステップ {#zoom-part-steps}
 
-Someone presenting a part from Zoom is seen on the TV through the Zoom window, behind the media display. For each part presented from Zoom, M³ can add two steps to the media list: **Hide media display**, to click when the part starts, so the TV shows Zoom, and **Show media display**, to click once it's over. After the first is clicked, the second is marked **Next**.
+Zoomからパートを発表する人は，メディア画面の後ろにあるZoomのウィンドウを通してテレビに映ります。 M³は，Zoomから発表されるパートごとに，パートの開始時にクリックしてテレビにZoomを映す**メディア画面を隠す**と，パートが終わったらクリックする**メディア画面を表示**の2つのステップをメディアリストに追加できます。 1つ目をクリックすると，2つ目に**次**と表示されます。
 
-- **Before the meeting** - When M³ asks whether anyone will be on Zoom, answer **Yes**, then pick the parts. **Select all usual parts** and **All student parts** pick several at once, and **Add another part** adds a part of your own, such as an interview. Before the weekend meeting, the public talk is already picked. Parts are numbered as in the workbook: 1 to 3 for the **Treasures From God's Word** parts and from 4 for the student parts. The **Living as Christians** parts and the **Congregation Bible Study** are numbered once the week's number of parts is set in the meeting timer.
-- **Which media go with a part** - In the midweek meeting, a section has several parts, so M³ asks which of the section's media go with each part picked and puts its steps around them. Choose **None of these** to put them at the end of the section's media. M³ doesn't ask for the public talk, the Watchtower Study or the circuit overseer's talks, which have their own section, nor for the Congregation Bible Study, whose media it knows.
-- **Where they go** - The public talk's steps go after its opening song, around the talk's media. Drag a step, or use its arrows, to move it anywhere: a part's **Show media display** step always stays after its **Hide media display** step.
-- **Going through it again** - To go through the setup again for today's meeting, such as when a speaker turns out to be on Zoom, choose **Add media** › **Set up Zoom for remote participants**, or **More options** › **Set up Zoom for remote participants** in the Zoom Meeting Manager's window. It starts with the parts.
-- **Any day** - To change the parts of the selected day's meeting, choose **Add media** › **Zoom part steps**. Unticking a part removes its two steps; a part ticked gets its steps at the end of its section. The bin on a step also removes both of its part's steps.
+- **集会の前** - Zoomから参加する人がいるかどうかをM³が尋ねたら，**はい**と答えてからパートを選びます。**通常のパートをすべて選択**と**すべての生徒のパート**で複数のパートを一度に選択でき，**別のパートを追加**でインタビューなどの独自のパートを追加できます。週末の集会の前には，公開講演がすでに選択されています。パートには集会ワークブックと同じ番号が付き，**神の言葉の宝**のパートは1～3，生徒のパートは4からです。**クリスチャンとして生活する**のパートと**会衆の聖書研究**には，集会タイマーでその週のパートの数を設定すると番号が付きます。
+- **パートで使うメディア** - 週日の集会では1つのセクションに複数のパートがあるので，M³は選んだパートごとに，セクションのどのメディアを使うかを尋ね，その前後にステップを置きます。ステップをセクションのメディアの最後に置くには，**該当なし**を選びます。 M³は，独自のセクションがある公開講演，「ものみの塔」研究，巡回監督の話や，メディアが分かっている会衆の聖書研究については尋ねません。
+- **ステップの位置** - 公開講演のステップは，開会の歌の後，講演のメディアの前後に置かれます。ステップはドラッグするか矢印を使ってどこにでも移動できますが，パートの**メディア画面を表示**ステップは常に**メディア画面を隠す**ステップの後になります。
+- **もう一度行う** - 話し手がZoomから話すことになった場合など，今日の集会の設定をもう一度行うには，**メディアを追加** › **リモート参加者のためのZoom設定**を選ぶか，Zoomミーティングマネージャーのウィンドウで**その他のオプション** › **リモート参加者のためのZoom設定**を選びます。設定はパートの選択から始まります。
+- **いつでも** - 選択した日の集会のパートを変更するには，**メディアを追加** › **Zoomパートのステップ**を選びます。パートのチェックを外すとその2つのステップが削除され，パートにチェックを入れるとそのセクションの最後にステップが追加されます。ステップのごみ箱アイコンをクリックしても，そのパートの両方のステップが削除されます。
 
 ## OBS Studio連携 {#user-guide-obs-integration}
 
