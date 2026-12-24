@@ -54,6 +54,7 @@ export type FeatureNudgeId =
   | 'shared-folder'
   | 'songbook-videos'
   | 'timer-counsel'
+  | 'timer-late-studies'
   | 'zoom'
   | 'zoom-window-layout';
 

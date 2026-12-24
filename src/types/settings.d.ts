@@ -440,6 +440,12 @@ export interface SettingsValues {
    * Yourself part as a part of its own. The schedule stays the same.
    */
   timerSeparateCounsel: boolean;
+  /**
+   * Count the Congregation Bible Study and the Watchtower Study down to
+   * their scheduled end even when left at their default end time, so one
+   * that starts late is shortened. Never longer than the study's duration.
+   */
+  timerShortenLateStudies: boolean;
   timerShowOnActionIsland: boolean;
   timerShowPlannedStartTimes: boolean;
   timerTextColor: string;

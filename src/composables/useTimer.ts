@@ -153,21 +153,31 @@ const getCustomEndTimeCountdownTarget = (
   return Math.min(remainingWholeSeconds, maxDurationSeconds);
 };
 
+/**
+ * The countdown of the Congregation Bible Study or the Watchtower Study: up
+ * to its end time, never longer than its duration. Left at its default end
+ * time, the one it was scheduled to end at, the study gets its full duration
+ * however late it starts, unless `shortenLateStudies` (the
+ * timerShortenLateStudies setting) counts that time too.
+ */
 const getTimedEndCountdownTarget = (
   date: Date,
   configuredMeetingStartTime: null | string | undefined,
   customEndTime: string,
   adaptiveDefaultEndTime: string,
   maxDurationSeconds: number,
+  shortenLateStudies = false,
 ) => {
-  if (!customEndTime || customEndTime === adaptiveDefaultEndTime) {
+  const endTime = customEndTime || adaptiveDefaultEndTime;
+  const atDefault = endTime === adaptiveDefaultEndTime;
+  if (!endTime || (atDefault && !shortenLateStudies)) {
     return maxDurationSeconds;
   }
 
   return getCustomEndTimeCountdownTarget(
     date,
     configuredMeetingStartTime,
-    customEndTime,
+    endTime,
     maxDurationSeconds,
   );
 };
@@ -662,6 +672,7 @@ const createTimer = () => {
       wtCustomEndTime.value,
       wtAdaptiveDefaultEndTime.value,
       wtMaxDuration,
+      !!currentSettings.value?.timerShortenLateStudies,
     );
   };
 
@@ -677,6 +688,7 @@ const createTimer = () => {
       cbsCustomEndTime.value,
       cbsAdaptiveDefaultEndTime.value,
       cbsMaxDuration,
+      !!currentSettings.value?.timerShortenLateStudies,
     );
   };
 
