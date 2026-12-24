@@ -550,13 +550,13 @@ M³ 会在共享文件夹中为每个即将举行的聚会创建一个文件夹�
 
 在预定的聚会开始前显示倒计时，并可选择显示聚会整体是提前还是超时。聚会倒计时只显示在计时器窗口，不会显示在主媒体窗口上。
 
-### Shorten a Study That Starts Late {#timer-shorten-late-studies}
+### 缩短开始较晚的研究班 {#timer-shorten-late-studies}
 
 <!-- **Setting**: `timerShortenLateStudies` -->
 
-In countdown mode, count the Congregation Bible Study and the Watchtower Study down to the time they were scheduled to end, so a study that starts late is shortened and the meeting can still end on time. A study that starts 5 minutes late gets 25 minutes instead of 30, for example. A study that starts on time or early keeps its full time: it's never longer than planned. Other parts always get their full time.
+在倒计时模式下，让会众研经班和《守望台》研究班的倒计时在计划结束时间归零，这样开始较晚的研究班会被缩短，聚会仍能准时结束。例如，晚 5 分钟开始的研究班会有 25 分钟，而不是 30 分钟。准时或提前开始的研究班会保留完整的时间，但绝不会超过计划的时间。其他节目始终保留完整的时间。
 
-Without this setting, a study gets its full time however late it starts, unless you change its end time in the timer popup. An end time you change there is always used, with this setting on or off.
+如果不启用此设置，无论研究班开始得多晚，都会保留完整的时间，除非你在计时器弹出窗口中更改它的结束时间。在那里更改的结束时间始终会被采用，无论此设置是开启还是关闭。
 
 **默认**：`false`
 
