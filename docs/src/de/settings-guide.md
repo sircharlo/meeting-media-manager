@@ -550,6 +550,16 @@ Das Countdown-Format **Analoge Uhr mit Zeitbogen** zeigt die verbleibende Zeit e
 
 Zeigen Sie vor geplanten Zusammenkünften einen Countdown an und lassen Sie optional anzeigen, ob die Zusammenkunft dem Zeitplan voraus ist oder hinterherhinkt. Der Countdown bis zur Zusammenkunft erscheint nur auf der Timer-Anzeige, nicht auf der Medienanzeige.
 
+### Shorten a Study That Starts Late {#timer-shorten-late-studies}
+
+<!-- **Setting**: `timerShortenLateStudies` -->
+
+In countdown mode, count the Congregation Bible Study and the Watchtower Study down to the time they were scheduled to end, so a study that starts late is shortened and the meeting can still end on time. A study that starts 5 minutes late gets 25 minutes instead of 30, for example. A study that starts on time or early keeps its full time: it's never longer than planned. Other parts always get their full time.
+
+Without this setting, a study gets its full time however late it starts, unless you change its end time in the timer popup. An end time you change there is always used, with this setting on or off.
+
+**Standard**: `false`
+
 ### Timer-Darstellung und Überziehung {#timer-appearance-and-overtime}
 
 <!-- **Settings**: `timerBackgroundColor`, `timerTextColor`, `timerTextSize`, `timerOvertimeIndicator`, `timerOvertimeBackgroundColor`, `timerOvertimeTextColor`, `timerOvertimeAnimation`, `timerOvertimeShowAmountOnly` -->
