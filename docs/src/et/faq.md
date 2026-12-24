@@ -194,7 +194,7 @@ Kui nädal on läbi, kustutab M³ selle nädala kuupäevadega kaustad ja neis ol
 Meedia automaatne eksport:
 
 1. Ekspordib meediafailid kindlasse ettemääratud kausta
-2. Organiseerib failid kuupäeva ja koosoleku osa järgi
+2. Organiseerib failid kuupäeva ja koosoleku jaotise järgi
 3. Muudab failid MP4 formaati (valikuline)
 4. Säilitab organiseeritud tagavarakoopia koosoleku meediafailidest
 
