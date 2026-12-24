@@ -147,7 +147,7 @@ const immediateMembers = {
 // The few asynchronous answers the demos need.
 const fsAnswers = {
   // The demos' media are data: URLs, always there.
-  pathExists: async () => true,
+  pathExists: () => Promise.resolve(true),
 } satisfies Partial<ElectronFsApi>;
 
 const answers: Record<string, unknown> = {

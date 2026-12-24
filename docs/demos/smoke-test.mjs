@@ -136,6 +136,7 @@ async function runZoomDisplaySetup(browser, baseUrl, lang) {
   await page.addInitScript((type) => {
     globalThis.demoMessages = [];
     globalThis.addEventListener('message', (event) => {
+      if (event.origin !== globalThis.location.origin) return;
       if (event.data?.type === type) globalThis.demoMessages.push(event.data);
     });
   }, DEMO_MESSAGES.mediaWindow);
