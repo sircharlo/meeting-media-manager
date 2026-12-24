@@ -203,7 +203,7 @@ Kui Zoomi seade **Meeting window view** on väärtusel **Dual window**, näitab 
 
 M³ küsib iga koosoleku kohta ühe korra, alates veidi rohkem kui tund enne koosoleku algust kuni selle alguseni, ja ainult siis, kui meediaaken täidab terve eraldi ekraani. Küsimuse väljalülitamiseks vali **Ära enam küsi** ja seejärel **Lülita välja**.
 
-After **Yes**, M³ also asks which parts will be presented from Zoom, and adds a **Hide media display** and a **Show media display** step to the media list for each of them: see [Zoom Part Steps](/user-guide#zoom-part-steps).
+Pärast vastust **Jah** küsib M³ ka, milliseid osi esitatakse Zoomi kaudu, ja lisab igaühe jaoks meedialoendisse sammud **Peida meediaaken** ja **Näita meediaakent**: vaata jaotist [Zoomi osade sammud](/user-guide#zoom-part-steps).
 
 **Vaikimisi**: `lubatud`
 

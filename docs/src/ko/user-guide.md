@@ -219,15 +219,15 @@ M³를 Zoom과 연동하여 화면을 자동으로 공유할 수 있습니다.
 3. **자동 제어** - 필요에 따라 M³가 Zoom 화면 공유를 자동으로 시작하고 중지합니다.
 4. **직접 제어** - 필요한 경우 Zoom에서 화면 공유를 직접 제어할 수도 있습니다.
 
-### Zoom Part Steps {#zoom-part-steps}
+### Zoom 파트 단계 {#zoom-part-steps}
 
-Someone presenting a part from Zoom is seen on the TV through the Zoom window, behind the media display. For each part presented from Zoom, M³ can add two steps to the media list: **Hide media display**, to click when the part starts, so the TV shows Zoom, and **Show media display**, to click once it's over. After the first is clicked, the second is marked **Next**.
+Zoom으로 파트를 발표하는 사람은 미디어 화면 뒤에 있는 Zoom 창을 통해 TV에 표시됩니다. Zoom으로 발표하는 각 파트에 대해 M³는 미디어 목록에 두 단계, 즉 파트가 시작될 때 클릭하여 TV에 Zoom을 표시하는 **미디어 화면 숨기기**와 파트가 끝나면 클릭하는 **미디어 화면 표시**를 추가할 수 있습니다. 첫 번째 단계를 클릭하면 두 번째 단계에 **다음** 표시가 붙습니다.
 
-- **Before the meeting** - When M³ asks whether anyone will be on Zoom, answer **Yes**, then pick the parts. **Select all usual parts** and **All student parts** pick several at once, and **Add another part** adds a part of your own, such as an interview. Before the weekend meeting, the public talk is already picked. Parts are numbered as in the workbook: 1 to 3 for the **Treasures From God's Word** parts and from 4 for the student parts. The **Living as Christians** parts and the **Congregation Bible Study** are numbered once the week's number of parts is set in the meeting timer.
-- **Which media go with a part** - In the midweek meeting, a section has several parts, so M³ asks which of the section's media go with each part picked and puts its steps around them. Choose **None of these** to put them at the end of the section's media. M³ doesn't ask for the public talk, the Watchtower Study or the circuit overseer's talks, which have their own section, nor for the Congregation Bible Study, whose media it knows.
-- **Where they go** - The public talk's steps go after its opening song, around the talk's media. Drag a step, or use its arrows, to move it anywhere: a part's **Show media display** step always stays after its **Hide media display** step.
-- **Going through it again** - To go through the setup again for today's meeting, such as when a speaker turns out to be on Zoom, choose **Add media** › **Set up Zoom for remote participants**, or **More options** › **Set up Zoom for remote participants** in the Zoom Meeting Manager's window. It starts with the parts.
-- **Any day** - To change the parts of the selected day's meeting, choose **Add media** › **Zoom part steps**. Unticking a part removes its two steps; a part ticked gets its steps at the end of its section. The bin on a step also removes both of its part's steps.
+- **집회 전** - M³가 Zoom으로 참여하는 사람이 있는지 물으면 **예**라고 답한 다음 파트를 선택하십시오. **일반적인 파트 모두 선택**과 **모든 학생 과제**로 여러 파트를 한 번에 선택할 수 있고, **다른 파트 추가**로 회견 같은 파트를 직접 추가할 수 있습니다. 공개 집회 전에는 공개 강연이 이미 선택되어 있습니다. 파트 번호는 집회 교재와 같아서 **성경에 담긴 보물**의 파트는 1번부터 3번까지, 학생 과제는 4번부터 매겨집니다. **그리스도인 생활**의 파트와 **회중 성서 연구**는 집회 타이머에서 그 주의 파트 수를 설정하면 번호가 매겨집니다.
+- **파트에 해당하는 미디어** - 평일 집회에서는 한 섹션에 여러 파트가 있으므로, M³가 선택한 각 파트에 섹션의 어떤 미디어가 해당하는지 묻고 그 미디어 앞뒤에 단계를 넣습니다. 단계를 섹션의 미디어 끝에 넣으려면 **해당 없음**을 선택하십시오. M³는 별도의 섹션이 있는 공개 강연, 「파수대」 연구, 순회 감독자의 강연이나, 미디어를 이미 알고 있는 회중 성서 연구에 대해서는 묻지 않습니다.
+- **단계의 위치** - 공개 강연의 단계는 시작 노래 다음, 강연 미디어 앞뒤에 들어갑니다. 단계를 드래그하거나 화살표를 사용하여 어디로든 옮길 수 있지만, 파트의 **미디어 화면 표시** 단계는 항상 **미디어 화면 숨기기** 단계 뒤에 있습니다.
+- **다시 진행하기** - 연사가 Zoom으로 연설하게 된 경우처럼 오늘 집회의 준비 과정을 다시 진행하려면 **미디어 추가** › **원격 참여자를 위한 Zoom 준비하기**를 선택하거나, Zoom 회의 관리자 창에서 **추가 옵션** › **원격 참여자를 위한 Zoom 준비하기**를 선택하십시오. 이 과정은 파트 선택부터 시작합니다.
+- **언제든지** -선택한 날짜 집회의 파트를 변경하려면 **미디어 추가** › **Zoom 파트 단계**를 선택하십시오. 파트의 선택을 해제하면 그 파트의 두 단계가 제거되고, 파트를 선택하면 해당 섹션의 끝에 단계가 추가됩니다. 단계의 휴지통 아이콘을 클릭해도 그 파트의 두 단계가 모두 제거됩니다.
 
 ## OBS Studio 연동 {#user-guide-obs-integration}
 

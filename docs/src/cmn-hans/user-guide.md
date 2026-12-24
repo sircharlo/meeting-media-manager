@@ -219,15 +219,15 @@ M³ 可以与 Zoom 集成，以便自动触发屏幕共享：
 3. **自动控制** —— 当 M³ 开始或停止播放媒体时，会自动触发 Zoom 开始或停止屏幕共享
 4. **手动控制** —— 如有需要，仍可以在 Zoom 中手动控制屏幕共享
 
-### Zoom Part Steps {#zoom-part-steps}
+### Zoom 节目步骤 {#zoom-part-steps}
 
-Someone presenting a part from Zoom is seen on the TV through the Zoom window, behind the media display. For each part presented from Zoom, M³ can add two steps to the media list: **Hide media display**, to click when the part starts, so the TV shows Zoom, and **Show media display**, to click once it's over. After the first is clicked, the second is marked **Next**.
+通过 Zoom 负责节目的人会出现在电视上的 Zoom 窗口中，这个窗口位于媒体窗口后面。对于每个通过 Zoom 负责的节目，M³ 可以在媒体列表中添加两个步骤：**隐藏媒体窗口**，在节目开始时点击，让电视显示 Zoom；以及**显示媒体窗口**，在节目结束后点击。点击第一个步骤后，第二个步骤会标为**下一步**。
 
-- **Before the meeting** - When M³ asks whether anyone will be on Zoom, answer **Yes**, then pick the parts. **Select all usual parts** and **All student parts** pick several at once, and **Add another part** adds a part of your own, such as an interview. Before the weekend meeting, the public talk is already picked. Parts are numbered as in the workbook: 1 to 3 for the **Treasures From God's Word** parts and from 4 for the student parts. The **Living as Christians** parts and the **Congregation Bible Study** are numbered once the week's number of parts is set in the meeting timer.
-- **Which media go with a part** - In the midweek meeting, a section has several parts, so M³ asks which of the section's media go with each part picked and puts its steps around them. Choose **None of these** to put them at the end of the section's media. M³ doesn't ask for the public talk, the Watchtower Study or the circuit overseer's talks, which have their own section, nor for the Congregation Bible Study, whose media it knows.
-- **Where they go** - The public talk's steps go after its opening song, around the talk's media. Drag a step, or use its arrows, to move it anywhere: a part's **Show media display** step always stays after its **Hide media display** step.
-- **Going through it again** - To go through the setup again for today's meeting, such as when a speaker turns out to be on Zoom, choose **Add media** › **Set up Zoom for remote participants**, or **More options** › **Set up Zoom for remote participants** in the Zoom Meeting Manager's window. It starts with the parts.
-- **Any day** - To change the parts of the selected day's meeting, choose **Add media** › **Zoom part steps**. Unticking a part removes its two steps; a part ticked gets its steps at the end of its section. The bin on a step also removes both of its part's steps.
+- **聚会前** —— 当 M³ 询问是否有人会通过 Zoom 参加时，回答**是**，然后选择节目。**选择所有常规节目**和**所有学生作业**可以一次选择多个节目，**添加其他节目**可以添加你自己的节目，例如访问。周末聚会前，公众演讲已经选好。节目的编号与聚会手册相同：**上帝话语的宝藏**的节目为 1 到 3，学生作业从 4 开始。**基督徒的生活**的节目和**会众研经班**会在聚会计时器中设置好该周的节目数量后编号。
+- **哪些媒体属于某个节目** —— 在周中聚会中，一个部分有好几个节目，所以 M³ 会询问该部分的哪些媒体属于每个所选的节目，并把该节目的步骤放在这些媒体前后。选择**都不是**，就会把步骤放在该部分媒体的末尾。 M³ 不会为公众演讲、《守望台》研究班或分区监督的演讲询问，因为它们有自己的部分；也不会为会众研经班询问，因为 M³ 知道它的媒体。
+- **步骤的位置** —— 公众演讲的步骤会放在开始诗歌之后、演讲媒体的前后。拖动步骤或使用它的箭头，可以把它移到任何位置：节目的**显示媒体窗口**步骤始终位于它的**隐藏媒体窗口**步骤之后。
+- **重新设置** —— 如果要为今天的聚会重新进行设置，例如发现讲者会通过 Zoom 演讲时，请选择**添加媒体** › **为远程参与者设置 Zoom**，或在 Zoom 会议管理器窗口中选择**更多选项** › **为远程参与者设置 Zoom**。设置会从选择节目开始。
+- **任何一天** —— 如果要更改所选日期聚会的节目，请选择**添加媒体** › **Zoom 节目步骤**。取消勾选某个节目会移除它的两个步骤；勾选某个节目会把它的步骤添加到所属部分的末尾。点击步骤上的垃圾桶图标也会移除该节目的两个步骤。
 
 ## OBS Studio 集成 {#user-guide-obs-integration}
 

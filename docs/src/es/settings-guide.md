@@ -203,7 +203,7 @@ Cuando la opción **Meeting window view** de Zoom está en **Dual window**, Zoom
 
 M³ hace la pregunta una vez por reunión, desde algo más de una hora antes de que empiece hasta que empieza, y solo mientras la ventana de archivos multimedia ocupa una pantalla para ella sola. Para desactivar la pregunta, elige **No volver a preguntar** y luego **Desactivar**.
 
-After **Yes**, M³ also asks which parts will be presented from Zoom, and adds a **Hide media display** and a **Show media display** step to the media list for each of them: see [Zoom Part Steps](/user-guide#zoom-part-steps).
+Después de responder **Sí**, M³ también pregunta qué partes se presentarán desde Zoom y añade un paso **Ocultar ventana de archivos multimedia** y un paso **Mostrar ventana de archivos multimedia** a la lista de archivos multimedia para cada una de ellas: consulta [Pasos de las partes por Zoom](/user-guide#zoom-part-steps).
 
 **Predeterminado**: `true`
 
