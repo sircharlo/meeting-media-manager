@@ -50,7 +50,7 @@ Kwa mikutano ya kutaniko ya **mseto** au ya **ana kwa ana**, hali jumuishwa ya u
 - **Vidhibiti vya hali ya juu vya media**: Picha ndogo za media zenye uwezo wa kukuza na kusogeza
 - **Muda maalum**: Weka muda maalum wa kuanza na wa mwisho kwa uchezaji wa media
 - **Vidhibiti vya uchezaji**: Vitufe rahisi vya kusitisha/kucheza/kusimamisha pamoja na njia za mkato za kibodi
-- **Onyesho la awali la moja kwa moja na udhibiti wa kasi**: Onyesha onyesho la awali la skrini ya hadhira na kwa hiari rekebisha kasi ya uchezaji wa sauti au video
+- **Onyesho la awali la moja kwa moja na udhibiti wa kasi**: Onyesha onyesho la awali la skrini ya hadhira na kwa hiari rekebisha kasi ya kucheza ya sauti au video
 - **Msaada wa skrini nyingi**: Ugunduzi na usimamizi wa kiotomatiki wa skrini za nje
 - **Uonyeshaji safi**: Kiolesura cha uonyeshaji wa media kisicho na vikengeusha fikira
 
