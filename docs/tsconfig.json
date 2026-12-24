@@ -31,6 +31,7 @@
     "./src/**/*.md"
   ],
   "exclude": [
+    "demos",
     ".vitepress/dist",
     ".vitepress/cache",
     "node_modules",

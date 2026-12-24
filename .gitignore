@@ -113,3 +113,6 @@ yalc.lock
 __pycache__/
 test/playwright/debug-output/*
 .cloud-attachments/*
+
+# The docs' interactive demos, built from the app (yarn docs:demos:build)
+docs/src/public/demos/
