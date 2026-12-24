@@ -10,7 +10,7 @@ Meeting Media Manager (M³) je brezplačna odprtokodna aplikacija, ki so jo izde
 
 M³ v svoji podatkovni mapi na tvojem računalniku hrani naslednje:
 
-- nastavitve vsake občine ali skupine, na primer njeno ime, razpored shodov, jezik in integracije;
+- nastavitve vsake občine ali skupine, na primer njeno ime, urnik shodov, jezik in integracije;
 - multimedijsko vsebino in publikacije, ki jih prenese, ter multimedijsko vsebino, ki jo dodaš;
 - geslo za OBS Studio, če ga uporabljaš. M³ geslo šifrira s shrambo gesel tvojega operacijskega sistema, kadar je ta na voljo; kadar ni, ga M³ shrani kot navadno besedilo in te o tem obvesti;
 - tvoje nastavitve integracije z Zoomom, če jo uporabljaš;
@@ -72,7 +72,7 @@ Za svoje delovanje se M³ povezuje s spodaj navedenimi strežniki. Kot pri vsake
 
 - **Zoom:** M³ upravlja aplikacijo Zoom na tvojem računalniku. Sam ne pošilja ničesar na Zoomove strežnike.
 - **OBS Studio:** M³ se poveže s programom OBS Studio na tvojem računalniku ali v lokalnem omrežju.
-- **Oddaljeni prikaz:** M³ v tvojem lokalnem omrežju poganja majhen spletni strežnik, da lahko naprava, ki si jo seznanil z njim (tablica ali telefon), prikazuje časovnik shoda, odštevanje do začetka shoda, dvignjene roke v Zoomu in, če to vklopiš, sliko ali videoposnetek, ki ga prikazuje multimedijsko okno (samo to datoteko, samo seznanjenim napravam in samo, dokler je prikazana). Seznanjene naprave si zapomni samo tvoj računalnik.
+- **Oddaljeni prikaz:** M³ v tvojem lokalnem omrežju poganja majhen spletni strežnik, da lahko naprava, ki si jo seznanil z njim (tablica ali telefon), prikazuje časovnik shodov, odštevanje do začetka shoda, dvignjene roke v Zoomu in, če to vklopiš, sliko ali videoposnetek, ki ga prikazuje multimedijsko okno (samo to datoteko, samo seznanjenim napravam in samo, dokler je prikazana). Seznanjene naprave si zapomni samo tvoj računalnik.
 
 Ko uradno spletno mesto Jehovovih prič prikažeš v oknu spletnega mesta v M³, deluje enako kot v spletnem brskalniku.
 
