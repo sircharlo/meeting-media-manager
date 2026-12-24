@@ -81,8 +81,8 @@ Pour les réunions de l'assemblée locale **hybrides** ou **en personne**, le mo
 ### Fonctionnalités avancées {#about-advanced-features}
 
 - **Dossier partagé** : Ajoutez automatiquement des médias aux réunions depuis un dossier synchronisé par Dropbox, OneDrive, iCloud Drive ou Google Drive
-- **Exportation de médias** : Exportez automatiquement les médias vers des dossiers, organisés par date
-- **Présentation de sites web** : Présentez le site officiel sur des écrans externes
+- **Exportation des médias** : Exportez automatiquement les médias vers des dossiers, organisés par date
+- **Présentation du site web** : Présentez le site officiel sur des écrans externes
 - **Minuteur de réunion** : Fenêtre du minuteur facultative pour chronométrer les parties de la réunion
 - **Aide pour enregistrer les réunions** : Contrôlez l'enregistrement d'OBS Studio ou d'une autre application d'enregistrement externe
 - **Raccourcis clavier** : Raccourcis clavier personnalisables pour de nombreuses fonctions
