@@ -203,6 +203,8 @@ Ist in Zoom **Meeting window view** auf **Dual window** gestellt, zeigt Zoom die
 
 M³ fragt einmal pro Zusammenkunft, ab etwas mehr als einer Stunde vor ihrem Beginn bis zum Beginn, und nur, solange die Medienanzeige einen eigenen Bildschirm ausfüllt. Um die Frage auszuschalten, wählen Sie **Nicht mehr fragen** und dann **Ausschalten**.
 
+After **Yes**, M³ also asks which parts will be presented from Zoom, and adds a **Hide media display** and a **Show media display** step to the media list for each of them: see [Zoom Part Steps](/user-guide#zoom-part-steps).
+
 **Standard**: `true`
 
 ## Medien & Wiedergabe {#media-retrieval-and-playback}
