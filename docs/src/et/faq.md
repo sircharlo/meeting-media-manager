@@ -62,7 +62,7 @@ M³ laadib automaatselt alla meedia eelseisvate koosolekute jaoks järgmiselt:
 
 1. Kontrollib koosolekute ajakava
 2. Määrab kindlaks millist meediaüksusi on vaja
-3. Laeb alla meediaüksused Jehoova tunnistajate ametlikult veebilehelt valitud keeles
+3. Laeb alla meediaüksused Jehoova tunnistajate ametlikult veebisaidilt valitud keeles
 4. Organiseerib meediaüksused vatavalt kuupäevale ja koosolekule
 5. Failide salvestamine offline-kasutamiseks
 
@@ -78,7 +78,7 @@ Jah! M³ võimaldab sul:
 Sa saad importida kohandatud meediat mitmel viisil:
 
 - **Failide importimine**: Kasuta importimise nuppu, et lisada videoid, pilte või helifaile
-- **Lohistamine ja kleepimine**: Lohista failid otse M³-e
+- **Lohista ja aseta**: Lohista failid otse M³-e
 - **Kausta jälgimine**: seadista jälgitav kaust automaatseks importimiseks
 - **JWPUB-failid ja esitusloendid**: impordi väljaanded ja esitusloendid
 - **Avaliku kõne meedia**: S-34 või S-34mp JWPUB-failide importimine avaliku kõne meedia jaoks
@@ -105,9 +105,9 @@ Et esitada meediat:
 4. Kasuta piltide suumimise/panorameerimise funktsioone
 5. Vajadusel seadista kohandatud ajastus
 
-### :keyboard: Millised klaviatuurikombinatsioonid on saadaval? {#faq-keyboard-shortcuts}
+### :keyboard: Millised kiirklahvid on saadaval? {#faq-keyboard-shortcuts}
 
-M³ toetab kohandatavaid klaviatuurikombinatsioone järgmisteks toiminguteks:
+M³ toetab kohandatavaid kiirklahve järgmisteks toiminguteks:
 
 - Meediaakna avamine/sulgemine
 - Eelmise/järgmise meedia navigeerimine
@@ -137,7 +137,7 @@ Taimer on beetafunktsioon ja seda tuleks lubada ainult heakskiidu korral.
 Zoomiga koostöö:
 
 1. Luba Zoomiga koostöö M³ seadetes
-2. Seadista Zoomis ekraani jagamise otsetee. Veendu, et kiirklahv on Zoomi seadetes „globaalne“.
+2. Seadista Zoomis ekraani jagamise kiirklahv. Veendu, et kiirklahv on Zoomi seadetes „globaalne“.
 3. M³ käivitab ja peatab automaatselt Zoomi ekraani jagamise meedia esitluste ajal
 
 ## Koostöö OBS Studioga {#faq-obs-integration}
@@ -174,7 +174,7 @@ See seade lükkab piltide jagamise OBS-i edasi, kuni käivitad selle ise. See on
 M³-l pole sisseehitatud salvestusseadet, kuid see aitab salvestamist juhtida kahel viisil:
 
 - Kui kasutad OBS Studiot, lülita sisse OBS-i salvestusfunktsioonid ja alusta või lõpeta OBS-i salvestamine OBS-i hüpikaknas
-- Kui kasutad mõnda muud salvestusrakendust, seadista klahvikombinatsioonid nii, et M³ saaks saata koosolekute salvestuste hüpikaknas käsklusi salvestamise alustamiseks ja lõpetamiseks
+- Kui kasutad mõnda muud salvestusrakendust, seadista kiirklahvid nii, et M³ saaks saata koosolekute salvestuste hüpikaknas käsklusi salvestamise alustamiseks ja lõpetamiseks
 
 ## Lisasätted {#faq-advanced-features}
 
@@ -329,7 +329,7 @@ M³-l on järgmised riistvaranõuded:
 
 - **Minimaalselt**: 4 GB RAM, 6 GB vaba kettaruumi
 - **Soovitatav**: 8 GB RAM, 15 GB vaba kettaruumi meedia puhverdamiseks
-- **Internetiühendus**: Internetiühendus meedia allalaadimiseks
+- **Võrk**: Internetiühendus meedia allalaadimiseks
 
 Sõltuvalt kasutatavatest funktsioonidest vajab M³ ka järgmist lisatarkvara:
 
@@ -352,7 +352,7 @@ Tüüpiline kasutus ulatub 2–10Gb-ni, sõltuvalt seadistustest ja kasutusest.
 Jah! M³ on loodud turvalisust ja privaatsust silmas pidades:
 
 - **Kohalik salvestus**: Kõik koosoleku andmed salvestatakse kohalikult sinu arvutisse
-- **Otsene allalaadimine**: Meedia allalaadimine toimub otse Jehoova tunnistajate ametlikult veebilehelt
+- **Otsene allalaadimine**: Meedia allalaadimine toimub otse Jehoova tunnistajate ametlikult veebisaidilt
 - **Avatud lähtekood**: Kood on avatud läbivaatamiseks ja kontrollimiseks
 - **Veateated**: Veateadete esitamiseks võidakse koguda piiratud hulgal andmeid
 
