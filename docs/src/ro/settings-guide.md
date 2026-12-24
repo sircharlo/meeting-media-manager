@@ -332,11 +332,11 @@ Exclude imaginile din notele de subsol din descărcările de fișiere media, câ
 
 **Implicit**: `false`
 
-#### Exclude videoclipurile suplimentare pentru studiul Turnului de veghe {#exclude-additional-watchtower-study-videos}
+#### Exclude videoclipurile suplimentare pentru Studiul Turnului de veghe {#exclude-additional-watchtower-study-videos}
 
 <!-- **Setting**: `excludeWtParagraphVideos` -->
 
-Exclude videoclipurile suplimentare menționate în paragrafele studiului Turnului de veghe.
+Exclude videoclipurile suplimentare menționate în paragrafele Studiului Turnului de veghe.
 
 **Implicit**: `false`
 
@@ -522,13 +522,13 @@ Alege cum se ajunge la cronometru din fereastra principală:
 - **Comenzi rapide la trecerea cu mouse-ul peste butonul cronometrului**: trecerea cu mouse-ul peste butonul cronometrului din insula de acțiuni arată partea cronometrată, cu butoanele Începe, Pauză, Oprește și Partea următoare, fără a deschide fereastra pop-up completă a cronometrului. Activată în mod implicit.
 - **Afișează un panou al cronometrului în fereastra principală**: păstrează întreaga listă a părților întrunirii și comenzile cronometrului într-un panou fixat în partea dreaptă a ferestrei principale, mereu vizibil. Fereastra pop-up completă rămâne disponibilă din insula de acțiuni pentru setările ferestrei și ale ecranului.
 
-### Cronometrează sfatul separat {#timer-separate-counsel}
+### Cronometrează sfaturile separat {#timer-separate-counsel}
 
 <!-- **Setting**: `timerSeparateCounsel` -->
 
-Cronometrează minutul de sfat de după Citirea Bibliei și de după fiecare parte a secțiunii Să fim mai eficienți în predicare ca pe o parte separată. Este listat sub partea pe care o urmează, iar **Partea următoare** trece de la partea elevului la sfat, apoi la partea următoare. Astfel, președintele poate vedea cât mai rămâne din minut, în timp ce timpul elevului este în continuare înregistrat pentru raportul de cronometrare, unde sfatul are propria linie.
+Cronometrează minutul de sfaturi de după Citirea Bibliei și de după fiecare parte a secțiunii Să fim mai eficienți în predicare ca pe o parte separată. Este listat sub partea pe care o urmează, iar **Partea următoare** trece de la partea elevului la sfaturi, apoi la partea următoare. Astfel, președintele poate vedea cât mai rămâne din minut, în timp ce timpul elevului este în continuare înregistrat pentru raportul de cronometrare, unde sfaturile au propria linie.
 
-Sfatul durează întotdeauna un minut. Programul întrunirii, orele de începere planificate și indicatorul de avans/întârziere rămân la fel ca atunci când această setare este dezactivată.
+Sfaturile durează întotdeauna un minut. Programul întrunirii, orele de începere planificate și indicatorul de avans/întârziere rămân la fel ca atunci când această setare este dezactivată.
 
 **Implicit**: `false`
 
@@ -550,13 +550,13 @@ Formatul de numărătoare inversă **Ceas analogic cu arc de timp** arată timpu
 
 Afișează o numărătoare inversă înainte de întrunirile programate și, opțional, afișează dacă întrunirea este înainte sau în urma programului. Numărătoarea inversă a întrunirii apare doar pe ecranul cronometrului, nu pe ecranul media principal.
 
-### Shorten a Study That Starts Late {#timer-shorten-late-studies}
+### Scurtează studiul care începe cu întârziere {#timer-shorten-late-studies}
 
 <!-- **Setting**: `timerShortenLateStudies` -->
 
-In countdown mode, count the Congregation Bible Study and the Watchtower Study down to the time they were scheduled to end, so a study that starts late is shortened and the meeting can still end on time. A study that starts 5 minutes late gets 25 minutes instead of 30, for example. A study that starts on time or early keeps its full time: it's never longer than planned. Other parts always get their full time.
+În modul de numărătoare inversă, numără invers timpul Studiului Bibliei în congregație și al Studiului Turnului de veghe până la ora programată pentru încheierea lor, astfel încât un studiu care începe cu întârziere să fie scurtat, iar întrunirea să se poată încheia totuși la timp. De exemplu, un studiu care începe cu 5 minute întârziere primește 25 de minute în loc de 30. Un studiu care începe la timp sau mai devreme își păstrează tot timpul alocat: nu durează niciodată mai mult decât s-a planificat. Celelalte părți primesc întotdeauna tot timpul alocat.
 
-Without this setting, a study gets its full time however late it starts, unless you change its end time in the timer popup. An end time you change there is always used, with this setting on or off.
+Fără această setare, un studiu primește tot timpul alocat, oricât de târziu ar începe, dacă nu îi schimbi ora de încheiere în fereastra pop-up a cronometrului. O oră de încheiere pe care o schimbi acolo este folosită întotdeauna, indiferent dacă această setare este activată sau dezactivată.
 
 **Implicit**: `false`
 
