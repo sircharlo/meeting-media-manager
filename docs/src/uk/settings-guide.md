@@ -550,6 +550,16 @@ M³ створює у спільній папці папку для кожног
 
 Показує зворотний відлік перед запланованими зібраннями і за потреби — чи зібрання випереджає розклад, чи відстає від нього. Відлік до зібрання показується лише на екрані таймера, а не в основному вікні медіа.
 
+### Shorten a Study That Starts Late {#timer-shorten-late-studies}
+
+<!-- **Setting**: `timerShortenLateStudies` -->
+
+In countdown mode, count the Congregation Bible Study and the Watchtower Study down to the time they were scheduled to end, so a study that starts late is shortened and the meeting can still end on time. A study that starts 5 minutes late gets 25 minutes instead of 30, for example. A study that starts on time or early keeps its full time: it's never longer than planned. Other parts always get their full time.
+
+Without this setting, a study gets its full time however late it starts, unless you change its end time in the timer popup. An end time you change there is always used, with this setting on or off.
+
+**За замовчуванням**: `false`
+
 ### Вигляд таймера та перевищення часу {#timer-appearance-and-overtime}
 
 <!-- **Settings**: `timerBackgroundColor`, `timerTextColor`, `timerTextSize`, `timerOvertimeIndicator`, `timerOvertimeBackgroundColor`, `timerOvertimeTextColor`, `timerOvertimeAnimation`, `timerOvertimeShowAmountOnly` -->
