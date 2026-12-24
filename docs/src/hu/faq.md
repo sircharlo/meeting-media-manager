@@ -1,4 +1,4 @@
-# Gyakran Ismételt Kérdések {#frequently-asked-questions}
+# Gyakran ismételt kérdések {#frequently-asked-questions}
 
 ## Általános kérdések {#general-questions}
 
@@ -52,7 +52,7 @@ Az M³ tartalmaz egy beállítási varázslót, amely végigvezeti Önt a legfon
 2. Válassza ki a profil típusát (Általános vagy Egyéb)
 3. Adja meg a gyülekezet adatait
 4. Állítsa be az összejövetelek időpontjait
-5. Konfigurálja az opcionális funkciókat, például az OBS integrációt
+5. Konfigurálja az opcionális funkciókat, például az OBS-integrációt
 
 ## Médiakezelés {#faq-media-management}
 
@@ -78,10 +78,10 @@ Igen! Az M³ lehetővé teszi, hogy:
 Az egyéni médiát többféle módon importálhatja:
 
 - **Fájl importálása**: Az importálás gombbal videókat, képeket vagy hangfájlokat adhat hozzá
-- **Fogd és vidd**: Húzza a fájlokat közvetlenül az M³-ba
+- **Húzás**: Húzza a fájlokat közvetlenül az M³-ba
 - **Mappafigyelés**: Állítson be egy figyelt mappát az automatikus importáláshoz
 - **JWPUB-fájlok és lejátszási listák**: Kiadványok és lejátszási listák importálása
-- **Nyilvános előadások médiája**: S-34 vagy S-34mp JWPUB-fájlok importálása a nyilvános előadások médiájához
+- **Nyilvános előadás médiája**: S-34 vagy S-34mp JWPUB-fájlok importálása a nyilvános előadások médiájához
 - **Biblia és Magyarázatos Biblia eszközök**: Bibliai hangfelvételek, a Magyarázatos Biblia médiaanyagai vagy jelnyelvű bibliai médiaanyagok hozzáadása
 
 ### :speaker: Importálhatok hangfelvételeket a Bibliából? {#audio-bible}
@@ -144,11 +144,11 @@ A Zoom-integrációhoz:
 
 ### :video_camera: Hogyan állíthatom be az OBS Studio-integrációt? {#faq-obs-setup}
 
-Az OBS Studio-val történő integrációhoz:
+Az OBS Studióval történő integrációhoz:
 
-1. Telepítse az OBS Studiot és a WebSocket bővítményt
+1. Telepítse az OBS Studiót és a WebSocket-bővítményt
 2. Engedélyezze az OBS-integrációt az M³ beállításaiban
-3. Írja be az OBS portot és a jelszót
+3. Írja be az OBS-portot és a jelszót
 4. Konfigurálja a kamera, a média és a képek jeleneteit
 5. Tesztelje a lejátszást
 
@@ -173,7 +173,7 @@ Ez a beállítás késlelteti a képek OBS-ben való megosztását, amíg Ön k�
 
 Az M³ nem rendelkezik beépített felvevővel, de kétféle módon tudja segíteni a felvétel vezérlését:
 
-- Ha az OBS Studio programot használja, engedélyezze az OBS felvételi vezérlőelemeit, és az OBS felugró ablakából indítsa el vagy állítsa le az OBS felvételt
+- Ha az OBS Studio programot használja, engedélyezze az OBS felvételi vezérlőelemeit, és az OBS felugró ablakából indítsa el vagy állítsa le az OBS-felvételt
 - Ha másik felvételi alkalmazást használ, állítsa be a billentyűparancsokat úgy, hogy az M³ az összejövetel-felvételek párbeszédablakából küldhesse el a kezdés és leállítás parancsokat
 
 ## Fejlett funkciók {#faq-advanced-features}
@@ -215,7 +215,7 @@ A profilok JSON-fájlba is exportálhatók, majd egy másik számítógépen vag
 
 Ellenőrizze ezeket a gyakori problémákat:
 
-1. **Összejövetelek ütemezése**: Ellenőrizze, hogy az összejövetelek napjai és időpontjai helyesek-e
+1. **Összejöveteli időpontok**: Ellenőrizze, hogy az összejövetelek napjai és időpontjai helyesek-e
 2. **Nyelvi beállítások**: Győződjön meg arról, hogy a média nyelve helyesen van beállítva
 3. **Internetkapcsolat**: Ellenőrizze az internetkapcsolatát
 4. **Nyelvi elérhetőség**: Ellenőrizze, hogy a média elérhető-e a kiválasztott nyelven
@@ -227,8 +227,8 @@ Ellenőrizze ezeket a gyakori problémákat:
 Ellenőrizze ezeket az OBS-hez kapcsolódó problémákat:
 
 1. **OBS telepítése**: Győződjön meg arról, hogy az OBS Studio telepítve van és fut
-2. **WebSocket bővítmény**: Ellenőrizze, hogy a WebSocket bővítmény telepítve van-e
-3. **Port és jelszó**: Ellenőrizze az OBS port és jelszó beállításait
+2. **WebSocket-bővítmény**: Ellenőrizze, hogy a WebSocket-bővítmény telepítve van-e
+3. **Port és jelszó**: Ellenőrizze az OBS-port és -jelszó beállításait
 4. **Tűzfal**: Győződjön meg arról, hogy a tűzfal nem blokkolja a kapcsolatot
 
 ### :speaker: Az OBS Studio használata esetén a Meeting Media Manager automatikusan továbbítja a média hangját a Zoomnak? {#audio-to-zoom}
@@ -244,7 +244,7 @@ Ellenőrizze ezeket az OBS-hez kapcsolódó problémákat:
 - Alternatív megoldásként fontolja meg a Zoom-integráció használatát, mivel ez a Zoom saját képernyőmegosztását használja.
 
 **Miért van erre szükség?**
-Az M³ hanggal ellátott médiát játszik le a számítógépen, de ez az audio nem kerül automatikusan továbbításra a videó streamen keresztül a Zoomba, ha OBS Studio-t használ. Az Eredeti hang beállítás lehetővé teszi, hogy a Zoom képernyőmegosztás közben rögzítse a számítógépen lejátszott hangot, ha a számítógép megfelelően van beállítva (például ha a számítógépben van egy második hangkártya, amelyet a médialejátszáshoz használnak, és amelyet a Zoom mikrofonként figyel).
+Az M³ hanggal ellátott médiát játszik le a számítógépen, de ez az audio nem kerül automatikusan továbbításra a videó streamen keresztül a Zoomba, ha OBS Studiót használ. Az Eredeti hang beállítás lehetővé teszi, hogy a Zoom-képernyőmegosztás közben rögzítse a számítógépen lejátszott hangot, ha a számítógép megfelelően van beállítva (például ha a számítógépben van egy második hangkártya, amelyet a médialejátszáshoz használnak, és amelyet a Zoom mikrofonként figyel).
 
 ### :snail: Az M³ lassan fut. Hogyan javíthatom a teljesítményt? {#performance-issues}
 
