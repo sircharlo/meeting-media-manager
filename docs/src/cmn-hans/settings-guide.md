@@ -203,6 +203,8 @@
 
 M³ 每次聚会只询问一次，询问时间是从聚会开始前一个多小时到聚会开始为止，而且只在媒体窗口单独占满一个屏幕时才会询问。如果要关闭这个问题，请选择**不再询问**，然后选择**关闭**。
 
+After **Yes**, M³ also asks which parts will be presented from Zoom, and adds a **Hide media display** and a **Show media display** step to the media list for each of them: see [Zoom Part Steps](/user-guide#zoom-part-steps).
+
 **默认**：`true`
 
 ## 媒体和播放 {#media-retrieval-and-playback}

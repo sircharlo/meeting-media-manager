@@ -203,6 +203,8 @@ Mtu anayetoa sehemu kutoka Zoom huonekana kwenye TV kupitia dirisha la Zoom, amb
 
 M³ huuliza mara moja kwa kila mkutano, kuanzia muda kidogo zaidi ya saa moja kabla ya kuanza hadi unapoanza, na tu wakati skrini ya media inapojaza skrini yake yenyewe. Ili kuzima swali hilo, chagua **Usiniulize tena**, kisha **Zima hili**.
 
+After **Yes**, M³ also asks which parts will be presented from Zoom, and adds a **Hide media display** and a **Show media display** step to the media list for each of them: see [Zoom Part Steps](/user-guide#zoom-part-steps).
+
 **Chaguo-msingi**: `true`
 
 ## Media na Uchezaji {#media-retrieval-and-playback}

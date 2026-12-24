@@ -203,6 +203,8 @@
 
 M³ задает этот вопрос один раз для каждой встречи, в течение чуть более часа перед ее началом, и только если окно мультимедиа занимает отдельный экран. Чтобы отключить этот вопрос, выберите **Больше не спрашивать**, а затем **Отключить**.
 
+After **Yes**, M³ also asks which parts will be presented from Zoom, and adds a **Hide media display** and a **Show media display** step to the media list for each of them: see [Zoom Part Steps](/user-guide#zoom-part-steps).
+
 **По умолчанию**: `true`
 
 ## Медиа и воспроизведение {#media-retrieval-and-playback}

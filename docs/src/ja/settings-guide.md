@@ -203,6 +203,8 @@ Zoomの「**Meeting window view**」を「**Dual window**」に設定すると�
 
 M³は集会ごとに1回，開始の1時間少し前から開始までの間に，メディア画面が専用の画面を満たしている場合に限り尋ねます。この質問をオフにするには，**今後尋ねない** を選択してから，**オフにする** を選択します。
 
+After **Yes**, M³ also asks which parts will be presented from Zoom, and adds a **Hide media display** and a **Show media display** step to the media list for each of them: see [Zoom Part Steps](/user-guide#zoom-part-steps).
+
 **デフォルト**：`true`
 
 ## メディアと再生 {#media-retrieval-and-playback}
