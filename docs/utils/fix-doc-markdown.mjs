@@ -3,6 +3,7 @@ import fsx from 'fs-extra';
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { removeCjkSentenceSpaces } from './cjk-sentence-spaces.mjs';
 import {
   getTrailingHeadingAnchors,
   replaceHeadingAnchor,
@@ -18,6 +19,11 @@ const args = new Set(process.argv.slice(2));
 const checkOnly = args.has('--check');
 const verbose = args.has('--verbose');
 const LINK_LINE_RE = /^([ \t]*)link:[ \t]*(\S[^\n]*\S|\S)/gm;
+
+/** "1 link", "2 links": a count and its noun, for the console output. */
+function countOf(count, noun) {
+  return `${count} ${noun}${count === 1 ? '' : 's'}`;
+}
 
 /**
  * Rename duplicate trailing heading anchors so every anchor in a file is
@@ -54,6 +60,27 @@ function dedupeHeadingAnchors(lines) {
   }
 
   return { changed: changes > 0, changes, lines: updatedLines };
+}
+
+/**
+ * Remove the gap Crowdin leaves after a full-width sentence mark (。！？) when
+ * it joins translated sentences (see cjk-sentence-spaces.mjs).
+ */
+async function fixCjkSentenceSpaces(locale, markdownFile, totals) {
+  const localePath = resolve(DOCS_SRC_DIR, locale, markdownFile);
+  if (!(await pathExists(localePath))) return;
+
+  const original = await readFile(localePath, 'utf-8');
+  const { content, count } = removeCjkSentenceSpaces(original);
+  if (count === 0) return;
+
+  totals.spaceChanges += count;
+  if (verbose) {
+    console.log(
+      `[space] ${getRelativePath(localePath)}: ${countOf(count, 'space')} after 。！？`,
+    );
+  }
+  if (!checkOnly) await writeFile(localePath, content, 'utf-8');
 }
 
 async function fixIndexLinks(locale, totals) {
@@ -327,6 +354,7 @@ async function main() {
       anchorChanges: 0,
       anchorWarnings: 0,
       linkChanges: 0,
+      spaceChanges: 0,
     };
 
     for (const locale of localeDirs) {
@@ -336,11 +364,12 @@ async function main() {
 
       for (const markdownFile of englishMarkdownFiles) {
         await fixMarkdownAnchors(locale, markdownFile, totals); // NOSONAR: sequential - ordered console output
+        await fixCjkSentenceSpaces(locale, markdownFile, totals); // NOSONAR: sequential - after the anchor fix has written the file
       }
     }
 
     console.log(
-      `Done. ${checkOnly ? 'Found' : 'Fixed'} ${totals.linkChanges} link${totals.linkChanges === 1 ? '' : 's'} and ${totals.anchorChanges} anchor${totals.anchorChanges === 1 ? '' : 's'}.`,
+      `Done. ${checkOnly ? 'Found' : 'Fixed'} ${countOf(totals.linkChanges, 'link')}, ${countOf(totals.anchorChanges, 'anchor')} and ${countOf(totals.spaceChanges, 'space')} after 。！？.`,
     );
 
     if (totals.anchorWarnings > 0) {
@@ -355,8 +384,10 @@ async function main() {
     // prefixed, and there's nothing "wrong" for a human to fix. It's also
     // harmless: config.mts's transformPageData hook re-derives every hero
     // action link from its slug at build time regardless of what's stored
-    // here. So --check only fails the build on anchor drift, which is a
-    // real, human-fixable-in-Crowdin defect.
+    // here. The spaces after 。！？ can't be fixed in Crowdin either (no
+    // translation holds them), and the Crowdin auto-repair workflow removes
+    // them from every export. So --check only fails the build on anchor
+    // drift, which is a real, human-fixable-in-Crowdin defect.
     if (checkOnly && totals.anchorChanges > 0) {
       process.exit(1);
     }
