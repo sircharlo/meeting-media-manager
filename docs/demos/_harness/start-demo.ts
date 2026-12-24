@@ -5,11 +5,14 @@ import 'src/css/mmm-icons.css';
 import { createPinia } from 'pinia';
 import { Dark, Dialog, LocalStorage, Notify, Quasar } from 'quasar';
 import { mmmIconMapFn } from 'src/utils/icon-map';
-import { type Component, createApp } from 'vue';
+import { useCurrentStateStore } from 'stores/current-state';
+import { type Component, createApp, defineComponent, h } from 'vue';
 import { createMemoryHistory, createRouter } from 'vue-router';
 
-import { listenToDocsPage } from './docs-page';
+import DemoTvDock from './DemoTvDock.vue';
+import { isOnItsOwn, listenToDocsPage } from './docs-page';
 import { i18n } from './i18n';
+import { startMediaWindow } from './media-window';
 import { isAppLanguage, loadMessages } from './messages';
 import {
   DEMO_MESSAGES,
@@ -22,9 +25,10 @@ import {
 // What every demo starts with: the app's framework set up as its main
 // window has it (Quasar and its plugins, the mmm icons, Pinia, the app's
 // i18n, a router on the media calendar), with the options from the demo's
-// URL. Never the app's boot files: no Sentry, no session log, nothing that
-// sends anything anywhere. Pinia without its persistence plugin: nothing a
-// visitor does is kept.
+// URL, and a stand-in for its media window (see media-window.ts). Never the
+// app's boot files: no Sentry, no session log, nothing that sends anything
+// anywhere. Pinia without its persistence plugin: nothing a visitor does is
+// kept.
 
 /** The page's options, from its URL (see protocol.ts). */
 export const getDemoOptions = (): DemoOptions => {
@@ -49,7 +53,23 @@ export const startDemo = async (
   });
   await router.push('/');
 
-  const app = createApp(root, { ...props, options })
+  // The demo, its media window (see media-window.ts), and, opened on its
+  // own, the TV (on a docs page, the page has it).
+  const page = defineComponent(() => {
+    const currentState = useCurrentStateStore();
+    const display = startMediaWindow();
+    return () => [
+      h(root, { ...props, options }),
+      isOnItsOwn()
+        ? h(DemoTvDock, {
+            display,
+            showsZoom: !currentState.mediaWindowVisible,
+          })
+        : null,
+    ];
+  });
+
+  const app = createApp(page)
     .use(Quasar, {
       config: { dark: options.dark },
       plugins: { Dialog, LocalStorage, Notify },

@@ -1,3 +1,5 @@
+import type { IAudioMetadata } from 'music-metadata';
+import type { Stats } from 'node:fs';
 import type { ElectronApi, ElectronFsApi } from 'src/types';
 import type { ParsedPath } from 'upath';
 
@@ -10,7 +12,8 @@ import type { ParsedPath } from 'upath';
 //   one whose type changes, fails the demos' type check until it's
 //   implemented here too.
 // - Every other call resolves to nothing, and listeners ("on…") are never
-//   called. A demo that needs an answer from one gets it below (fsAnswers).
+//   called. A demo that needs an answer from one gets it below (fsAnswers,
+//   otherAnswers).
 
 /** What an ElectronApi member gives back when called (itself, for a value). */
 type Answer<T> = T extends (...args: never[]) => infer R ? R : T;
@@ -145,13 +148,43 @@ const immediateMembers = {
 } satisfies Pick<ElectronApi, ImmediateMember>;
 
 // The few asynchronous answers the demos need.
+
+/** No such file: the demos have no files but their media. */
+const noSuchFile = (path: string) =>
+  Object.assign(new Error(`ENOENT: no such file, stat '${path}'`), {
+    code: 'ENOENT',
+  });
+
 const fsAnswers = {
   // The demos' media are data: URLs, always there.
   pathExists: () => Promise.resolve(true),
+  // Downloaded, as far as the media list can tell (it reads their size, and
+  // their time to tell a changed file): played from the computer, then.
+  stat: (path: string) =>
+    path.startsWith('data:')
+      ? Promise.resolve({ mtimeMs: 0, size: path.length } as Stats)
+      : Promise.reject(noSuchFile(path)),
 } satisfies Partial<ElectronFsApi>;
+
+const otherAnswers = {
+  // Checked as the media list shows them, for tracks this computer can't
+  // play (see checkMediaPlayback): the demos' videos have none to read.
+  parseMediaFile: () =>
+    Promise.resolve<IAudioMetadata>({
+      common: {
+        getArtist: () => undefined,
+        getArtists: () => undefined,
+      },
+      format: { tagTypes: [], trackInfo: [] },
+      native: {},
+      nativeTyped: {},
+      quality: { warnings: [] },
+    }),
+} satisfies Partial<ElectronApi>;
 
 const answers: Record<string, unknown> = {
   ...immediateMembers,
+  ...otherAnswers,
   fs: fsAnswers,
 };
 
