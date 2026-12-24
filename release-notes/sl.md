@@ -2,13 +2,13 @@
 
 # Kaj je novega
 
-Za celoten seznam sprememb med različicami si oglejte našo datoteko CHANGELOG.md na GitHubu.
+Za celoten seznam sprememb med različicami si oglej našo datoteko CHANGELOG.md na GitHubu.
 
 ## PRIHAJAJOČA RAZLIČICA
 
 ### ✨ Nove funkcije
 
-- ✨ **OBS Studio in Zoom**: Nova nastavitev **Deli slike prek OBS Studia, videoposnetke pa prek Zooma** omogoča, da obe povezavi delujeta skupaj, kadar sta obe nastavljeni. Slike se v Zoomu prikazujejo prek OBS Studia, in sicer v prizoru za slike ali multimedijsko vsebino, medtem ko se videoposnetki in druga multimedijska vsebina delijo neposredno v Zoomu, OBS Studio pa ostane na prizoru kamere. Ta možnost je privzeto izklopljena in je na voljo v nastavitvah OBS Studia.
+- ✨ **OBS Studio in Zoom**: Nova nastavitev **Deli slike prek programa OBS Studio, videoposnetke pa prek Zooma** omogoča, da obe povezavi delujeta skupaj, kadar sta obe nastavljeni. Slike se v Zoomu prikazujejo prek programa OBS Studio, in sicer v prizoru za slike ali multimedijsko vsebino, medtem ko se videoposnetki in druga multimedijska vsebina delijo neposredno v Zoomu, OBS Studio pa ostane na prizoru kamere. Privzeto je izklopljena, najdeš pa jo v Nastavitvah, pod OBS Studio.
 - ✨ **Oddaljeni prikaz**: Z novo nastavitvijo **Dvignjene roke vedno prikaži kot seznam** so udeleženci Zooma, ki imajo dvignjeno roko, vedno na oštevilčenem seznamu ob časovniku, namesto velike rumene roke in vrstice z imeni, tudi brez osrednjega prikaza in brez slike ali videoposnetka. Privzeto je izklopljena, najdeš pa jo v Nastavitvah, pod Oddaljeni prikaz.
 - ✨ **Lokalna jezikovna različica**: Uporabi regionalno različico videoposnetka, kadar je na voljo na uradnem spletnem mestu, na primer kanadsko francoščino za francosko govorečo občino v Kanadi. M³ jo uporabi, če je enako dolga kot običajna različica, saj gre v tem primeru za isti videoposnetek z drugačnim zvokom. Če se dolžina razlikuje, gre za drug videoposnetek: M³ obdrži običajno različico in označi videoposnetek na seznamu multimedijske vsebine. Ta gumb odpre vzporedno primerjavo obeh različic s sličicami, zajetimi v istih trenutkih, da lahko izbereš želeno različico. Nova nastavitev **Lokalna jezikovna različica**, ki je na voljo pod jezikom multimedijske vsebine, izbere različico na podlagi časovnega pasu in regionalnih nastavitev računalnika, ne da bi preverjala njegovo lokacijo. Pri novih profilih je privzeto vklopljena. Pri obstoječih profilih ostane izklopljena, M³ pa predlaga njen vklop, kadar je za njihovo regijo na voljo ustrezna različica. Tudi brskalnik videoposnetkov označuje videoposnetke, ki so na voljo v lokalni jezikovni različici.
 - ✨ **Časovnik shodov**: Nova nastavitev **Skrajšaj preučevanje, ki se začne z zamudo** odšteva čas Občinskega preučevanja Biblije in Preučevanja Stražnega stolpa do trenutka, ko naj bi se po urniku končali, tako da se preučevanje, ki se začne z zamudo, skrajša, shod pa se lahko kljub temu konča pravočasno. Preučevanje nikoli ne dobi več časa, kot je načrtovano. Privzeto je izklopljena, najdeš pa jo v nastavitvah pod Časovnik shodov.
@@ -251,7 +251,7 @@ Za celoten seznam sprememb med različicami si oglejte našo datoteko CHANGELOG.
 
 ### ✨ Nove funkcije
 
-- ✨ **Čarovnik za nastavitev – korak za Zoom**: V čarovniku za nastavitev je bil dodan korak za povezovanje z Zoomom, kar omogoča lažjo začetno nastavitev.
+- ✨ **Čarovnik za nastavitev – korak za Zoom**: V čarovniku za nastavitev je bil dodan korak za povezavo z Zoomom, kar omogoča lažjo začetno nastavitev.
 - ✨ **Izboljšave izbirnika zaslona**: V pojavnem oknu za prikaz se zdaj prikaže natančna vizualna predstavitev vseh zaslonov ter trenutna velikost in položaj glavnega okna. To olajša izbiro ustreznega zaslona za prikaz multimedijskega okna.
 - ✨ **Prednostni zaslon za multimedijsko vsebino**: Aplikacija si bo zdaj zapomnila prednostni zaslon za prikaz multimedijskega okna, če ga uporabnik določi.
 
@@ -292,9 +292,9 @@ Za celoten seznam sprememb med različicami si oglejte našo datoteko CHANGELOG.
 ### ✨ Nove funkcije
 
 - ✨ **Prilagojeni multimedijski razdelki**: Popoln sistem za ustvarjanje, urejanje in upravljanje razdelkov z možnostjo barvne prilagoditve in razvrščanja z vlečenjem.
-- ✨ **Medijski ločilniki**: Dodajte naslovljene ločilnike znotraj seznama multimedijske vsebine za boljšo organizacijo, z možnostjo pozicioniranja zgoraj ali spodaj.
-- ✨ **Način ponavljanja razdelka**: Omogočite neprekinjeno predvajanje znotraj določenih razdelkov za nemoteno predvajanje multimedije v zanki.
-- ✨ **Združevanje z Zoomom**: Samodejna uskladitev začetka in konca deljenja zaslona predvajanjem multimedije.
+- ✨ **Medijski ločilniki**: Dodaj naslovljene ločilnike znotraj seznama multimedijske vsebine za boljšo organizacijo, z možnostjo pozicioniranja zgoraj ali spodaj.
+- ✨ **Način ponavljanja razdelka**: Omogoči neprekinjeno predvajanje znotraj določenih razdelkov za nemoteno predvajanje multimedije v zanki.
+- ✨ **Povezava z Zoomom**: Samodejna uskladitev začetka in konca deljenja zaslona predvajanjem multimedije.
 
 ## v25.7.0
 
