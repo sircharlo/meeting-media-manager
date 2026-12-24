@@ -70,7 +70,7 @@ Per presentare i media durante un'adunanza:
 
 1. Seleziona la data e il media che vuoi presentare
 2. Fai clic sul pulsante di riproduzione o usa la scorciatoia da tastiera
-3. Il media inizierà a essere riprodotto sullo schermo multimediale
+3. Il media inizierà a essere riprodotto nella finestra multimediale
 4. Usa i comandi per riprodurre, mettere in pausa o scorrere i media
 
 ### Comandi del lettore multimediale {#media-player-controls}
@@ -155,13 +155,13 @@ Configura scorciatoie da tastiera personalizzate per un accesso rapido. Tieni pr
 
 ## Strumenti di visualizzazione {#display-tools}
 
-### Finestra di visualizzazione dei media {#media-display-window}
+### Finestra multimediale {#media-display-window}
 
-La finestra di visualizzazione dei media è la finestra destinata al pubblico. Può essere posizionata su uno schermo esterno o usata in modalità finestra a seconda della tua attrezzatura.
+La finestra multimediale è la finestra destinata al pubblico. Può essere posizionata su uno schermo esterno o usata in modalità finestra a seconda della tua attrezzatura.
 
 Usa il popup di visualizzazione per:
 
-- Mostrare o nascondere la visualizzazione dei media
+- Mostrare o nascondere la finestra multimediale
 - Scegliere il tipo di schermo o di finestra
 - Selezionare uno sfondo personalizzato temporaneo al posto del testo dell'anno
 - Usare una videocamera disponibile come sfondo. Viene usata principalmente nelle congregazioni di lingua dei segni.
@@ -188,7 +188,7 @@ Il numero di parti, le durate modificate, le parti personalizzate e i tempi regi
 
 #### Avviso mano {#user-guide-timer-hand-alert}
 
-Un pulsante **Avviso mano** nel popup del timer mostra una grande mano sulla visualizzazione del timer per attirare l'attenzione del presidente, ad esempio quando qualcuno su Zoom ha alzato la mano. Con l'[assistente mani alzate di Zoom Meeting Manager](/settings-guide#zoom-meeting-manager-hand-alert), M³ la mostra automaticamente, insieme al nome della persona, ogni volta che qualcuno alza la mano in Zoom, e ti permette di riattivargli l'audio e poi di disattivarglielo e abbassargli la mano, con un clic per ciascuna azione.
+Un pulsante **Avviso mano** nel popup del timer mostra una grande mano sul display del timer per attirare l'attenzione del presidente, ad esempio quando qualcuno su Zoom ha alzato la mano. Con l'[assistente mani alzate di Zoom Meeting Manager](/settings-guide#zoom-meeting-manager-hand-alert), M³ la mostra automaticamente, insieme al nome della persona, ogni volta che qualcuno alza la mano in Zoom, e ti permette di riattivargli l'audio e poi di disattivarglielo e abbassargli la mano, con un clic per ciascuna azione.
 
 #### Timer su tablet {#user-guide-timer-remote}
 
@@ -221,7 +221,7 @@ M³ può integrarsi con Zoom per la condivisione automatica dello schermo:
 
 ### Passaggi delle parti da Zoom {#zoom-part-steps}
 
-Chi presenta una parte da Zoom si vede sulla TV nella finestra di Zoom, dietro la finestra multimediale. Per ogni parte presentata da Zoom, M³ può aggiungere due passaggi all'elenco dei media: **Nascondi finestra multimediale**, su cui fare clic quando inizia la parte, così la TV mostra Zoom, e **Mostra finestra multimediale**, su cui fare clic quando la parte è finita. Dopo il clic sul primo, il secondo viene contrassegnato come **Prossimo**.
+Chi presenta una parte da Zoom si vede sulla TV nella finestra di Zoom, dietro la finestra multimediale. Per ogni parte presentata da Zoom, M³ può aggiungere due passaggi all'elenco dei media: **Nascondi finestra multimediale**, su cui fare clic quando inizia la parte, così la TV mostra Zoom, e **Mostra finestra multimediale**, su cui fare clic quando la parte è finita. Dopo il clic sul primo, il secondo viene contrassegnato come **Prossimo**. To see how it works, [try the Zoom setup](/zoom-display-setup-demo) in your browser.
 
 - **Prima dell'adunanza** - Quando M³ chiede se qualcuno sarà su Zoom, rispondi **Sì**, poi scegli le parti. **Seleziona tutte le parti abituali** e **Tutte le parti degli studenti** ne scelgono diverse in una volta, e **Aggiungi un'altra parte** aggiunge una parte a tua scelta, come un'intervista. Prima dell'adunanza del fine settimana, il discorso pubblico è già scelto. Le parti sono numerate come nella Guida per l'adunanza: da 1 a 3 per le parti di **Tesori della Parola di Dio** e da 4 in poi per le parti degli studenti. Le parti di **Vita cristiana** e lo **Studio biblico di congregazione** vengono numerati una volta impostato nel timer dell'adunanza il numero di parti della settimana.
 - **Quali media vanno con una parte** - Nell'adunanza infrasettimanale una sezione ha più parti, quindi M³ chiede quali media della sezione vanno con ciascuna parte scelta e mette i suoi passaggi intorno a essi. Scegli **Nessuno di questi** per metterli alla fine dei media della sezione. M³ non lo chiede per il discorso pubblico, lo Studio Torre di Guardia o i discorsi del sorvegliante di circoscrizione, che hanno una sezione propria, né per lo Studio biblico di congregazione, di cui conosce i media.
@@ -385,8 +385,8 @@ Condividi il sito ufficiale sugli schermi esterni:
 ### Comandi del sito web {#website-controls}
 
 - **Apri sito web** - Apre una finestra separata per il sito web
-- **Avvia mirroring** - Mostra la finestra del sito web nella visualizzazione dei media per il pubblico
-- **Ferma mirroring** - Smette di mostrare il sito web e torna al testo dell'anno o allo sfondo della visualizzazione dei media
+- **Avvia mirroring** - Mostra la finestra del sito web nella finestra multimediale per il pubblico
+- **Ferma mirroring** - Smette di mostrare il sito web e torna al testo dell'anno o allo sfondo della finestra multimediale
 - **Navigazione** - Comandi di navigazione standard del browser
 - **Aggiorna** - Ricarica la pagina corrente
 - **Chiudi** - Esci dalla modalità di presentazione del sito web
