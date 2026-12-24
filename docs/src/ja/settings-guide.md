@@ -522,7 +522,7 @@ M³は，予定されている集会ごとに共有フォルダー内にフォ�
 - **タイマーボタンにカーソルを合わせたときのクイックコントロール**：アクションアイランドのタイマーボタンにカーソルを合わせると，完全なタイマーポップアップを開かずに，計測中のパートと，開始，一時停止，停止，次のパートの各ボタンが表示されます。デフォルトでオン。
 - **メインウィンドウにタイマーパネルを表示**：集会のパートのリスト全体とタイマーコントロールを，メインウィンドウの右側に固定されたパネルに常に表示します。完全なポップアップは，ウィンドウと表示の設定のためにアクションアイランドから引き続き利用できます。
 
-### 助言を別々に計る {#timer-separate-counsel}
+### 助言を別々に計時 {#timer-separate-counsel}
 
 <!-- **Setting**: `timerSeparateCounsel` -->
 
@@ -550,13 +550,13 @@ M³は，予定されている集会ごとに共有フォルダー内にフォ�
 
 予定された集会の前にカウントダウンを表示し，必要に応じて集会が予定より進んでいるか遅れているかを表示します。集会のカウントダウンはタイマー表示にのみ表示され，メインのメディア画面には表示されません。
 
-### Shorten a Study That Starts Late {#timer-shorten-late-studies}
+### 開始が遅れた研究を短縮 {#timer-shorten-late-studies}
 
 <!-- **Setting**: `timerShortenLateStudies` -->
 
-In countdown mode, count the Congregation Bible Study and the Watchtower Study down to the time they were scheduled to end, so a study that starts late is shortened and the meeting can still end on time. A study that starts 5 minutes late gets 25 minutes instead of 30, for example. A study that starts on time or early keeps its full time: it's never longer than planned. Other parts always get their full time.
+カウントダウンモードでは，会衆の聖書研究と「ものみの塔」研究を予定の終了時刻までカウントダウンするので，開始が遅れた研究は短縮され，集会を時間どおりに終えることができます。例えば，5分遅れて始まった研究には，30分ではなく25分が割り当てられます。予定どおりか予定より早く始まった研究は本来の時間のままで，予定より長くなることはありません。その他のパートは，常に本来の時間のままです。
 
-Without this setting, a study gets its full time however late it starts, unless you change its end time in the timer popup. An end time you change there is always used, with this setting on or off.
+この設定を使わない場合，タイマーポップアップで終了時刻を変更しない限り，研究はどれだけ遅れて始まっても本来の時間のままです。そこで変更した終了時刻は，この設定のオン／オフにかかわらず常に使用されます。
 
 **デフォルト**：`false`
 
