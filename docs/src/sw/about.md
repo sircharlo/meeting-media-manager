@@ -48,7 +48,7 @@ M³ ni suluhisho pana la kusimamia media linalokuwezesha kupakua, kusawazisha, k
 Kwa mikutano ya kutaniko ya **mseto** au ya **ana kwa ana**, hali jumuishwa ya uonyeshaji wa media inajumuisha:
 
 - **Vidhibiti vya hali ya juu vya media**: Picha ndogo za media zenye uwezo wa kukuza na kusogeza
-- **Muda maalum**: Weka muda maalum wa kuanza na kumaliza kwa uchezaji wa media
+- **Muda maalum**: Weka muda maalum wa kuanza na wa mwisho kwa uchezaji wa media
 - **Vidhibiti vya uchezaji**: Vitufe rahisi vya kusitisha/kucheza/kusimamisha pamoja na njia za mkato za kibodi
 - **Onyesho la awali la moja kwa moja na udhibiti wa kasi**: Onyesha onyesho la awali la skrini ya hadhira na kwa hiari rekebisha kasi ya uchezaji wa sauti au video
 - **Msaada wa skrini nyingi**: Ugunduzi na usimamizi wa kiotomatiki wa skrini za nje
