@@ -550,13 +550,13 @@ Le format de compte à rebours **Horloge analogique avec indicateur visuel de te
 
 Afficher un compte à rebours avant les réunions et, si désiré, indiquer si la réunion est en avance ou en retard par rapport à l'horaire prévu. Le compte à rebours de la réunion apparaît uniquement sur l'affichage du minuteur, et non dans la fenêtre multimédia.
 
-### Shorten a Study That Starts Late {#timer-shorten-late-studies}
+### Raccourcir une étude qui commence en retard {#timer-shorten-late-studies}
 
 <!-- **Setting**: `timerShortenLateStudies` -->
 
-In countdown mode, count the Congregation Bible Study and the Watchtower Study down to the time they were scheduled to end, so a study that starts late is shortened and the meeting can still end on time. A study that starts 5 minutes late gets 25 minutes instead of 30, for example. A study that starts on time or early keeps its full time: it's never longer than planned. Other parts always get their full time.
+En mode « Compte à rebours », faire courir le compte à rebours de l'étude biblique de l'assemblée et de l'étude de La Tour de Garde jusqu'à leur heure de fin prévue, pour qu'une étude qui commence en retard soit raccourcie et que la réunion puisse quand même se terminer à l'heure. Par exemple, une étude qui commence avec 5 minutes de retard dure 25 minutes au lieu de 30. Une étude qui commence à l'heure ou en avance garde toute sa durée : elle ne dure jamais plus longtemps que prévu. Les autres parties gardent toujours toute leur durée.
 
-Without this setting, a study gets its full time however late it starts, unless you change its end time in the timer popup. An end time you change there is always used, with this setting on or off.
+Sans ce paramètre, une étude garde toute sa durée, quel que soit son retard, sauf si vous modifiez son heure de fin dans la fenêtre contextuelle du minuteur. Une heure de fin modifiée dans cette fenêtre est toujours utilisée, que ce paramètre soit activé ou désactivé.
 
 **Par défaut** : `faux`
 
