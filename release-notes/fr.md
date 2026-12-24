@@ -152,7 +152,7 @@ Pour la liste complète des changements entre les versions, consultez notre fich
 
 ### ✨ Nouvelles fonctionnalités
 
-- ✨ **Aperçu multimédia** : Ajout d'un aperçu multimédia en direct sous forme de superposition, que l'on peut activer ou désactiver depuis les paramètres ou via la fenêtre contextuelle d'affichage.
+- ✨ **Aperçu des médias** : Ajout d'un aperçu des médias en direct sous forme de superposition, que l'on peut activer ou désactiver depuis les paramètres ou via la fenêtre contextuelle d'affichage.
 - ✨ **Recherche de fichiers multimédias** : Ajout d'un champ de recherche rapide dans la liste des fichiers multimédias qui vous permet de trouver rapidement des médias par leur titre. Pour l'utiliser, utilisez simplement le raccourci clavier standard pour rechercher (Ctrl+F ou Cmd+F).
 - ✨ **Filtrage des paramètres** : Ajout d'une zone de recherche sur la page des paramètres qui vous permet de trouver des paramètres par mot-clé ou par catégorie. Pour l'utiliser, il suffit de cliquer sur le bouton de recherche en haut à droite de la page des paramètres, ou bien d'utiliser le raccourci clavier standard pour rechercher (Ctrl+F ou Cmd+F).
 - ✨ **Avertissement concernant le chevauchement de la musique de fond** : Ajout d'une notification d'avertissement lorsqu'un fichier multimédia est lancé alors que la musique de fond est en cours de lecture. Les utilisateurs peuvent choisir d'arrêter la musique de fond depuis la notification.
@@ -245,7 +245,7 @@ Pour la liste complète des changements entre les versions, consultez notre fich
 - ✨ **Importation manuelle facile des publications** : Ajout d'une fonctionnalité permettant d'importer facilement des publications depuis le site officiel, telles que des revues, des livres, des programmes et des invitations.
 - ✨ **Améliorations apportées pour les langues des signes** : Ajout d'une confirmation avant la lecture intégrale des fichiers pour les langues des signes et prise en charge de la sélection de plusieurs clips, par exemple lorsque plusieurs paragraphes doivent être lus consécutivement.
 - ✨ **Navigation entre clips** : Ajout de l'affichage de la durée aux éléments de la liste des clips et amélioration de la navigation entre clips.
-- 🛠️ **Affichage multimédia** : L'affichage multimédia revient au premier plan lorsque la lecture des médias commence, même s'il était masqué auparavant.
+- 🛠️ **Fenêtre multimédia** : La fenêtre multimédia revient au premier plan lorsque la lecture des médias commence, même si elle était masquée auparavant.
 
 ## v25.10.1
 
@@ -259,7 +259,7 @@ Pour la liste complète des changements entre les versions, consultez notre fich
 
 ### ✨ Nouvelles fonctionnalités
 
-- ✨ **Démarrer la lecture en mode pause** : Ajout d'un nouveau paramètre permettant de démarrer la lecture en mode pause, ce qui peut être utile aux opérateurs audiovisuels, afin qu'ils puissent se préparer (par exemple, démarrer le partage Zoom) avant que le média ne commence à être lu dans la fenêtre multimédia.
+- ✨ **Démarrer la lecture en pause** : Ajout d'un nouveau paramètre permettant de démarrer la lecture en mode pause, ce qui peut être utile aux opérateurs audiovisuels, afin qu'ils puissent se préparer (par exemple, démarrer le partage Zoom) avant que le média ne commence à être lu dans la fenêtre multimédia.
 - ✨ **Notifications de mise à jour** : Les utilisateurs seront désormais informés des mises à jour via une bannière intégrée à l'application, qui leur permettra également d'installer les mises à jour immédiatement, sans avoir à attendre le prochain redémarrage de l'application.
 - ✨ **Événements personnalisés** : Ajout d'un système d'événements pouvant déclencher des raccourcis clavier lorsque certains événements sont détectés. Cela peut être utile pour les opérateurs audiovisuels afin d'exécuter automatiquement des actions en dehors de l'application. Par exemple, des lumières intelligentes pourraient être allumées et éteintes avant et après la lecture de médias dans les auditoriums où des projecteurs sont utilisés ; ou bien un script pourrait être lancé après la lecture du dernier cantique d'une réunion afin d'automatiser diverses actions dans une réunion Zoom.
 
