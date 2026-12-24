@@ -233,7 +233,7 @@ Näita meediaakna reaalajas eelvaadet pildi või video kuvamise ajal.
 
 **Vaikimisi**: `lubatud`
 
-#### Alusta taasesitust - peatatud {#begin-playback-paused}
+#### Alusta taasesitust pausitud olekus {#begin-playback-paused}
 
 <!-- **Setting**: `beginPlaybackPaused` -->
 
@@ -292,7 +292,7 @@ Luba üleminekuga varjamine või näitamine meediaaknas.
 
 **Vaikimisi**: `lubatud`
 
-#### Luba taasesituse kiiruse reguleerimine {#enable-playback-speed-control}
+#### Luba taasesituskiiruse reguleerimine {#enable-playback-speed-control}
 
 <!-- **Setting**: `enablePlaybackSpeedControl` -->
 
@@ -406,7 +406,7 @@ Kustuta automaatselt vanad vahemällu salvestatud failid, et säästa kettaruumi
 
 ### Pinyini laulupealkirjad {#pinyin-song-titles}
 
-#### Eelista pinyin laule {#enable-pinyin-songs}
+#### Eelista pinyini laule {#enable-pinyin-songs}
 
 <!-- **Setting**: `enablePinyinSongs` -->
 
@@ -422,9 +422,9 @@ Kaust, mis sisaldab pinyini videolaule (nt `sjjm_s-Pi_CHS_066_r720P.mp4`). Kui l
 
 **Vaikimisi**: Tühi
 
-### Media Export {#settings-guide-media-export}
+### Meedia eksport {#settings-guide-media-export}
 
-#### Luba meedia automaatne eksportimine {#enable-media-auto-export}
+#### Luba meedia automaatne eksport {#enable-media-auto-export}
 
 <!-- **Setting**: `enableMediaAutoExport` -->
 
@@ -685,7 +685,7 @@ Koosoleku ajal jälgib M³ iga sekund Zoomi osalejate loendit, et näha tõstetu
 
 Kui [koosoleku taimer](#meeting-timer) on sisse lülitatud, ilmub juhataja jaoks taimeri ekraanile ka suur käsi koos osaleja nimega ning taimeri ja Zoomi hüpikakende nupp **Käetõstmise märguanne** näitab seda käsitsi. See osa vajab taimeri ekraani; teated ja nupud töötavad ka ilma selleta.
 
-Zoom märgib tõstetud käsi oma keeles, seega peab M³ esmalt selgeks õppima, kuidas: kui sinu koosolek on Zoomis avatud, klõpsa **Õpi selgeks, kuidas Zoom tõstetud käsi märgib**. M³ tõstab sinu enda käe, loeb, kuidas Zoom seda osalejate loendis märgib ja milline menüükäsk selle langetab, ning langetab selle siis uuesti. Seda sammu pakub ka seadistusabiline.
+Zoom marks raised hands in its own language, so M³ first needs to learn how: with your meeting open in Zoom, click **Open setup assistant**, then **Raise and lower my hand** at its raised hands step. M³ tõstab sinu enda käe, loeb, kuidas Zoom seda osalejate loendis märgib ja milline menüükäsk selle langetab, ning langetab selle siis uuesti.
 
 **Vaikimisi**: `väljas`
 
@@ -775,41 +775,41 @@ Määra, milliseid OBS-stseene kasutada erinevateks eesmärkideks:
 
 <!-- **Setting**: `enableCustomEvents` -->
 
-Luba kohandatud otseteed, mis käivituvad, kui tuvastatakse teatud sündmus (nt meedia esitamine, pausile panemine või peatamine).
+Luba kohandatud kiirklahvid, mis käivituvad, kui tuvastatakse teatud sündmus (nt meedia esitamine, pausile panemine või peatamine).
 
 **Vaikimisi**: `väljas`
 
-#### Kohandatud sündmuste otseteed {#custom-event-shortcuts}
+#### Kohandatud sündmuste kiirklahvid {#custom-event-shortcuts}
 
-##### Esita meedia - otsetee {#custom-event-media-play-shortcut}
+##### Esita meedia - kiirklahv {#custom-event-media-play-shortcut}
 
 <!-- **Setting**: `customEventMediaPlayShortcut` -->
 
-Meedia mängimisel käivituv otsetee.
+Meedia mängimisel käivituv kiirklahv.
 
 **Vaikimisi**: Tühi
 
-##### Pausil meedia - otsetee {#custom-event-media-pause-shortcut}
+##### Pausil meedia - kiirklahv {#custom-event-media-pause-shortcut}
 
 <!-- **Setting**: `customEventMediaPauseShortcut` -->
 
-Meedia pausil käivituv otsetee.
+Meedia pausil käivituv kiirklahv.
 
 **Vaikimisi**: Tühi
 
-##### Peata meedia - otsetee {#custom-event-media-stop-shortcut}
+##### Peata meedia - kiirklahv {#custom-event-media-stop-shortcut}
 
 <!-- **Setting**: `customEventMediaStopShortcut` -->
 
-Meedia peatamisel käivituv otsetee.
+Meedia peatamisel käivituv kiirklahv.
 
 **Vaikimisi**: Tühi
 
-##### Viimane laul - otsetee {#custom-event-last-song-shortcut}
+##### Viimane laul - kiirklahv {#custom-event-last-song-shortcut}
 
 <!-- **Setting**: `customEventLastSongShortcut` -->
 
-Klahvide otsetee, mis käivitub, kui koosoleku ajal mängitakse viimane laul.
+Kiirklahv, mis käivitub, kui koosoleku ajal mängitakse viimane laul.
 
 **Vaikimisi**: Tühi
 
@@ -819,7 +819,7 @@ Klahvide otsetee, mis käivitub, kui koosoleku ajal mängitakse viimane laul.
 
 <!-- **Setting**: `recordingEnable` -->
 
-Luba M³ juhtida klahvikombinatsioonide abil eraldi salvestusrakendust. See ei salvestata M³-s; see saadab seadistatud kiirklahvid, kui vajutad koosoleku salvestuste hüpikaknas nuppu **Salvestamise alustamine** või **Salvestamise lõpetamine**.
+Luba M³ juhtida kiirklahvide abil eraldi salvestusrakendust. See ei salvesta M³-s; see saadab seadistatud kiirklahvid, kui vajutad koosoleku salvestuste hüpikaknas nuppu **Alusta salvestamist** või **Lõpeta salvestamine**.
 
 See valik on peidetud, kui OBS-i salvestusfunktsioonid on sisse lülitatud. Kui kasutad OBS Studiot, kasuta selle asemel OBS-i integratsiooni salvestusfunktsioone.
 
@@ -829,9 +829,9 @@ See valik on peidetud, kui OBS-i salvestusfunktsioonid on sisse lülitatud. Kui 
 
 <!-- **Settings**: `recordingStartShortcut`, `recordingStopShortcut`, `recordingFolder` -->
 
-Määra salvestamise alustamiseks vajalik klahvikombinatsioon, salvestamise lõpetamiseks vajalik valikuline klahvikombinatsioon ning kaust, kuhu välisrakendus salvestused salvestab. Kui peatamise kiirklahvi pole määratud, kasutab M³ uuesti käivitamise kiirklahvi. Kui kaust on seadistatud, kuvab M³ selle avamiseks nuppu.
+Määra salvestamise alustamiseks vajalik kiirklahv, salvestamise lõpetamiseks vajalik valikuline kiirklahv ning kaust, kuhu välisrakendus salvestused salvestab. Kui peatamise kiirklahvi pole määratud, kasutab M³ uuesti käivitamise kiirklahvi. Kui kaust on seadistatud, kuvab M³ selle avamiseks nuppu.
 
-## Kasutajaliides & otseteed {#interface-shortcuts}
+## Kasutajaliides & kiirklahvid {#interface-shortcuts}
 
 ### Kiirklahvid {#settings-guide-keyboard-shortcuts}
 
@@ -851,7 +851,7 @@ Meedia esitamise kiirklahvide seadistamine:
 - **Eelmine meedia**: Mine eelmise meediaelemendi juurde
 - **Järgmine meedia**: Mine järgmise meediaelemendi juurde
 - **Paus/Jätka**: Meedia esitamise paus või jätkamine
-- **Stop Media**: Peata meedia taasesitus
+- **Peata meedia esitamine**: Peata meedia taasesitus
 - **Taustamuusika lüliti**: Lülita taustamuusika sisse või välja
 
 ### Nupp meedia lisamiseks {#add-more-media-button}
@@ -912,7 +912,7 @@ Kui lohistad suurendatud pildi pisipilti, hoia all Shift-klahvi, et liigutada pi
 
 **Vaikimisi**: `väljas`
 
-### Tagasivõtmine {#undo}
+### Võta tagasi {#undo}
 
 #### Meedialoendi muudatuste tagasivõtmine {#enable-media-list-undo}
 
@@ -956,7 +956,7 @@ See säte on kõigil profiilidel ühine, seega on see märgitud kui **Kõik prof
 
 **Vaikimisi**: `lubatud`
 
-### Ohutsoon {#danger-zone}
+### Ohtlikud valikud {#danger-zone}
 
 :::warning Hoiatus
 
@@ -988,7 +988,7 @@ Vali, kuidas M³ selles arvutis GPU-d kasutab. See on kogu arvutit hõlmav seade
 
 **Vaikimisi**: Täiskiirendus
 
-#### Riistvarakiirenduse meeldetuletuse väljalülitamine {#suppress-hardware-acceleration-reminder}
+#### Riistvarakiirenduse meeldetuletuse summutamine {#suppress-hardware-acceleration-reminder}
 
 <!-- **Setting**: `suppressHardwareAccelerationReminder` -->
 
@@ -1016,7 +1016,7 @@ Lülita automaatne meedia allalaadimine täielikult välja. Kasuta seda ainult p
 ### Edasijõudnud kasutajatele {#advanced-users}
 
 1. Kasuta jagatud kausta, et lisada meediat pilvesalvestusest, näiteks Dropboxist või OneDrive'ist
-2. Luba meedia automaatne eksportimine varundamise eesmärgil
+2. Luba meedia automaatne eksport varundamise eesmärgil
 3. Seadista kiirklahvid tõhusaks tööks
 4. Zoom-koostöö seadistamine automaatseks ekraani jagamiseks
 
