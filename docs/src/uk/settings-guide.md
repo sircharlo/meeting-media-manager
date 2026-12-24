@@ -203,6 +203,8 @@
 
 M³ ставить це запитання один раз для кожного зібрання, протягом трохи більше ніж години перед його початком, і лише тоді, коли вікно медіа займає окремий екран. Щоб вимкнути це запитання, виберіть **Більше не питати**, а потім **Вимкнути**.
 
+After **Yes**, M³ also asks which parts will be presented from Zoom, and adds a **Hide media display** and a **Show media display** step to the media list for each of them: see [Zoom Part Steps](/user-guide#zoom-part-steps).
+
 **За замовчуванням**: `true`
 
 ## Медіа й відтворення {#media-retrieval-and-playback}
