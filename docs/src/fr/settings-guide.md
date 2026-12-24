@@ -203,7 +203,7 @@ Quand l'option **Vue de la fenêtre de réunion** de Zoom est réglée sur **Dou
 
 M³ pose la question une fois par réunion, à partir d'un peu plus d'une heure avant son début et jusqu'à ce qu'elle commence, et uniquement quand la fenêtre multimédia occupe à elle seule un écran. Pour désactiver la question, choisissez **Ne plus me demander**, puis **Désactiver**.
 
-Si vous répondez **Oui**, M³ demande aussi quelles parties seront présentées depuis Zoom, et ajoute pour chacune d'elles une étape **Masquer les médias** et une étape **Afficher les médias** à la liste des médias : voir [Étapes des parties sur Zoom](/user-guide#zoom-part-steps).
+Si vous répondez **Oui**, M³ demande aussi quelles parties seront présentées depuis Zoom, et ajoute pour chacune d'elles une étape **Masquer les médias** et une étape **Afficher les médias** à la liste des médias : voir [Étapes des parties sur Zoom](/user-guide#zoom-part-steps). You can also [try the Zoom setup](/zoom-display-setup-demo) in your browser.
 
 **Par défaut** : `vrai`
 
@@ -217,11 +217,11 @@ Activez ceci si vous êtes sur une connexion de données limitée pour réduire 
 
 **Par défaut** : `faux`
 
-### Affichage des médias {#media-display-button}
+### Fenêtre multimédia {#media-display-button}
 
 <!-- **Setting**: `enableMediaDisplayButton` -->
 
-Activez la fonctionnalité d'affichage des médias. Ceci est requis pour présenter les médias sur un deuxième écran.
+Activez la fonctionnalité de la fenêtre multimédia. Ceci est requis pour présenter les médias sur un deuxième écran.
 
 **Par défaut** : `faux`
 
@@ -528,7 +528,7 @@ Choisissez comment accéder au minuteur depuis la fenêtre principale :
 
 <!-- **Setting**: `timerSeparateCounsel` -->
 
-Chronométrer comme une partie à part entière la minute de conseils qui suit la lecture de la Bible et chaque partie de la section « Applique-toi au ministère ». Elle apparaît sous la partie qu'elle suit, et **Partie suivante** passe de la partie de l'élève aux conseils, puis à la partie suivante. Ainsi, le président peut voir combien de temps il lui reste, tandis que le temps de l'élève est toujours enregistré pour le rapport de chronométrage, où les conseils ont leur propre ligne.
+Chronométrer comme une partie à part entière la minute de conseils qui suit la lecture de la Bible et chaque partie de la section « Applique-toi au ministère ». Elle apparaît sous la partie qu'elle suit, et **Partie suivante** passe de l'exposé de l'élève aux conseils, puis à la partie suivante. Ainsi, le président peut voir combien de temps il lui reste, tandis que le temps de l'élève est toujours enregistré pour le rapport de chronométrage, où les conseils ont leur propre ligne.
 
 Les conseils durent toujours une minute. L'horaire de la réunion, les heures de début prévues et l'indicateur d'avance ou de retard restent les mêmes que lorsque ce paramètre est désactivé.
 

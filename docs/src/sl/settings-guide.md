@@ -203,7 +203,7 @@ Ko je v Zoomu nastavitev **Meeting window view** nastavljena na **Dual window**,
 
 M³ vpraša enkrat za vsak shod, od nekaj več kot ure pred začetkom shoda do njegovega začetka, in samo, kadar multimedijski zaslon v celoti zapolnjuje ločen zaslon. Če želiš vprašanje izklopiti, izberi **Ne sprašuj me več**, nato pa **Izklopi ga**.
 
-Po odgovoru **Da** M³ vpraša tudi, katere točke bodo predstavljene prek Zooma, in za vsako od njih na seznam multimedijske vsebine doda korak **Skrij multimedijski zaslon** in korak **Prikaži multimedijski zaslon**: glej [Koraki za točke prek Zooma](/user-guide#zoom-part-steps).
+Po odgovoru **Da** M³ vpraša tudi, katere točke bodo predstavljene prek Zooma, in za vsako od njih na seznam multimedijske vsebine doda korak **Skrij multimedijski zaslon** in korak **Prikaži multimedijski zaslon**: glej [Koraki za točke prek Zooma](/user-guide#zoom-part-steps). You can also [try the Zoom setup](/zoom-display-setup-demo) in your browser.
 
 **Privzeto**: `true`
 

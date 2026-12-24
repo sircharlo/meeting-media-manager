@@ -12,11 +12,11 @@ A legújabb verziót a [Letöltési oldalról](download) szerezheti be. Az oldal
 
 Amikor először indítja el az M³ programot, egy beállítási varázsló végigvezeti Önt a gyülekezetéhez szükséges alapvető beállítások konfigurálásán:
 
-1. **A felület nyelvének kiválasztása** - Ez határozza meg, hogy az M³ menüi és gombjai milyen nyelven jelenjenek meg
-2. **Profil típus kiválasztása** - Normál gyülekezeti használatra válassza a „Normál” lehetőséget, különleges eseményekre pedig az „Egyéb” lehetőséget
-3. **Gyülekezeti adatok beállítása** - Adja meg a gyülekezeti adatokat, vagy használja az automatikus keresési funkciót
-4. **Az összejövetelek időpontjainak beállítása** - Állítsa be a hét közbeni és a hétvégi összejövetel időpontját
-5. **Választható funkciók** - Az OBS-integráció, a háttérzene és más haladó funkciók beállítása
+1. **A felület nyelvének kiválasztása** – Ez határozza meg, hogy az M³ menüi és gombjai milyen nyelven jelenjenek meg
+2. **Profil típus kiválasztása** – Normál gyülekezeti használatra válassza a „Normál” lehetőséget, különleges eseményekre pedig az „Egyéb” lehetőséget
+3. **Gyülekezeti adatok beállítása** – Adja meg a gyülekezeti adatokat, vagy használja az automatikus keresési funkciót
+4. **Az összejövetelek időpontjainak beállítása** – Állítsa be a hét közbeni és a hétvégi összejövetel időpontját
+5. **Választható funkciók** – Az OBS-integráció, a háttérzene és más haladó funkciók beállítása
 
 :::tip Tipp
 
@@ -28,11 +28,11 @@ A beállítás során ne spóroljon az idővel – később ezeket a beállítá
 
 Az M³ fő felülete több fontos részből áll:
 
-- **Navigációs menü** - Hozzáférés a különböző menüpontokhoz és beállításokhoz
-- **Naptárnézet** - Média böngészése dátum szerint
+- **Navigációs menü** – Hozzáférés a különböző menüpontokhoz és beállításokhoz
+- **Naptárnézet** – Média böngészése dátum szerint
 - **Médialista** – A kiválasztott dátumokhoz tartozó média megtekintése és kezelése
-- **Eszköztár** - Gyors hozzáférés a gyakori funkciókhoz
-- **Állapotjelző sáv** - Megjeleníti a letöltések állását, valamint a háttérzene és az OBS Studio-kapcsolat állapotát
+- **Eszköztár** – Gyors hozzáférés a gyakori funkciókhoz
+- **Állapotjelző sáv** – Megjeleníti a letöltések állását, valamint a háttérzene és az OBS Studio-kapcsolat állapotát
 
 ## Médiakezelés {#user-guide-media-management}
 
@@ -40,21 +40,21 @@ Az M³ fő felülete több fontos részből áll:
 
 Kattintson az ablak tetején lévő dátumra a naptár megnyitásához. Megjeleníti az összes hetet, amelyhez az M³ médiát készít elő, az aktuális héttel kezdve:
 
-- **Hetek** - Minden sor egy hétfőtől vasárnapig tartó hét a dátumaival, „Ez a hét”, „Jövő hét”, „2 hét múlva” stb. néven
-- **Összejövetelek napjai** - Az összejöveteli napok színe az állapotukat jelzi: zöld, ha a médiájuk kész, narancssárga, ha még nincs kész, és piros, ha nem sikerült letölteni. Azok a napok, amelyekhez Ön adott hozzá médiát, lilák. A naptár alatt jelmagyarázat mutatja a színek jelentését
-- **Különleges hetek** - A körzetfelvigyázó látogatása alatt és az emlékünnep hetében az adott hét összejöveteli napjai a hét színét kapják, és a hét neve a dátumai alatt jelenik meg. Az ablak tetején, a dátum mellett egy címke jelzi, mi változik a kiválasztott napon
-- **Billentyűzet** - A nyílbillentyűkkel lépkedhet a napok között, az Enterrel pedig kiválaszthatja a kívánt napot
+- **Hetek** – Minden sor egy hétfőtől vasárnapig tartó hét a dátumaival, „Ez a hét”, „Jövő hét”, „2 hét múlva” stb. néven
+- **Összejövetelek napjai** – Az összejöveteli napok színe az állapotukat jelzi: zöld, ha a médiájuk kész, narancssárga, ha még nincs kész, és piros, ha nem sikerült letölteni. Azok a napok, amelyekhez Ön adott hozzá médiát, lilák. A naptár alatt jelmagyarázat mutatja a színek jelentését
+- **Különleges hetek** – A körzetfelvigyázó látogatása alatt és az emlékünnep hetében az adott hét összejöveteli napjai a hét színét kapják, és a hét neve a dátumai alatt jelenik meg. Az ablak tetején, a dátum mellett egy címke jelzi, mi változik a kiválasztott napon
+- **Billentyűzet** – A nyílbillentyűkkel lépkedhet a napok között, az Enterrel pedig kiválaszthatja a kívánt napot
 
 ### A média rendszerezése {#organizing-media}
 
 Az M³ automatikusan rendezi a médiát az összejövetel típusa és szakaszai szerint:
 
-- **Összejöveteli szakaszok** - A média az összejövetel programrészei szerint van csoportosítva (Nyilvános előadás, Gyöngyszemek Isten Szavából stb.)
+- **Összejöveteli szakaszok** – A média az összejövetel programrészei szerint van csoportosítva (Nyilvános előadás, Gyöngyszemek Isten Szavából stb.)
 - **Egyéni szakaszok** – Ha az adott napon nincs tervezett összejövetel, egyéni szakaszokat hozhat létre további médiaelemek számára
-- **Kézi sorrend** - Húzza a médiaelemeket a kívánt sorrendbe, vagy szükség esetén állítsa vissza az eredeti sorrendet
-- **Visszavonás** - Kapcsolja be a beállításokban a **Médialista módosításainak visszavonása** beállítást, hogy visszavonhassa a média elrejtését, törlését vagy áthelyezését az M³ által néhány másodpercig megjelenített **Visszavonás** gombbal vagy a Ctrl+Z (Macen Cmd+Z) billentyűkombinációval
-- **Ismételt lejátszás** - Ismételtessen egyetlen médiaelemet vagy egy szakasz összes elemét, amíg kézzel le nem állítja a lejátszást
-- **Jegyzetek a médiakezelő számára** - Ha a beállításokban be van kapcsolva a **Jegyzetek a médiaelemekhez** beállítás, egy médiaelem menüjéből rövid jegyzetet adhat hozzá, például azt a szót, amelyet az előadó akkor mond ki, amikor meg kell jeleníteni az elemet. A jegyzet az elem neve alatt jelenik meg, csak az M³-ban: a hallgatóság soha nem látja
+- **Kézi sorrend** – Húzza a médiaelemeket a kívánt sorrendbe, vagy szükség esetén állítsa vissza az eredeti sorrendet
+- **Visszavonás** – Kapcsolja be a beállításokban a **Médialista módosításainak visszavonása** beállítást, hogy visszavonhassa a média elrejtését, törlését vagy áthelyezését az M³ által néhány másodpercig megjelenített **Visszavonás** gombbal vagy a Ctrl+Z (Macen Cmd+Z) billentyűkombinációval
+- **Ismételt lejátszás** – Ismételtessen egyetlen médiaelemet vagy egy szakasz összes elemét, amíg kézzel le nem állítja a lejátszást
+- **Jegyzetek a médiakezelő számára** – Ha a beállításokban be van kapcsolva a **Jegyzetek a médiaelemekhez** beállítás, egy médiaelem menüjéből rövid jegyzetet adhat hozzá, például azt a szót, amelyet az előadó akkor mond ki, amikor meg kell jeleníteni az elemet. A jegyzet az elem neve alatt jelenik meg, csak az M³-ban: a hallgatóság soha nem látja
 
 ### Rejtett és hiányzó média {#hidden-and-missing-media}
 
@@ -77,17 +77,17 @@ A média bemutatása egy összejövetelen:
 
 A médialejátszó többféle vezérlést biztosít:
 
-- **Lejátszás/Szünet** - A média lejátszásának elindítása vagy szüneteltetése
-- **Leállítás** - A lejátszás leállítása
+- **Lejátszás/Szünet** – A média lejátszásának elindítása vagy szüneteltetése
+- **Leállítás** – A lejátszás leállítása
 
 <!-- - **Previous/Next** - Navigate between media items
 - **Volume** - Adjust playback volume -->
 
 <!-- - **Fullscreen** - Toggle fullscreen mode -->
 
-- **Nagyítás/mozgatás** - Nagyításhoz tartsa lenyomva a Ctrl vagy a Shift billentyűt, és görgessen az egérrel, vagy használjon csippentő mozdulatot az érintőpadon, majd húzással mozgassa a képet (képeknél; az egyenes vonalú mozgatáshoz lásd: [Nagyítás és mozgatás](#zoom-pan))
-- **Élő előnézet** - Ha engedélyezve van, a főablakban megjelenik a hallgatóság felé mutatott médiaablak előnézete
-- **Lejátszási sebesség** - Ha a beállításokban engedélyezve van, a médiaelem helyi menüjéből módosíthatja a hang- és videofájlok lejátszási sebességét
+- **Nagyítás/mozgatás** – Nagyításhoz tartsa lenyomva a Ctrl vagy a Shift billentyűt, és görgessen az egérrel, vagy használjon csippentő mozdulatot az érintőpadon, majd húzással mozgassa a képet (képeknél; az egyenes vonalú mozgatáshoz lásd: [Nagyítás és mozgatás](#zoom-pan))
+- **Élő előnézet** – Ha engedélyezve van, a főablakban megjelenik a hallgatóság felé mutatott médiaablak előnézete
+- **Lejátszási sebesség** – Ha a beállításokban engedélyezve van, a médiaelem helyi menüjéből módosíthatja a hang- és videofájlok lejátszási sebességét
 
 ### Haladó bemutatási funkciók {#advanced-presentation}
 
@@ -105,12 +105,12 @@ A miniatűrön lévő időtartam ezután a kezdési és befejezési időpontot m
 
 Képek esetén:
 
-- **Nagyítás/kicsinyítés** - Tartsa lenyomva a Ctrl vagy a Shift billentyűt, és görgessen az egérrel, használjon csippentő mozdulatot az érintőpadon, vagy használja a miniatűrön lévő nagyítási vezérlőket
-- **Mozgatás** - Nagyítás után kattintson a miniatűrre, és húzással mozgassa a képet (az elem átrendezéséhez a sor többi részét húzza)
-- **Mozgatás egyenes vonalban** - Ha egy nagyított képet pontosan oldalirányban vagy fel-le szeretne mozgatni, kapcsolja be az alábbi beállítások egyikét vagy mindkettőt a Felület és billentyűparancsok alatt:
+- **Nagyítás/kicsinyítés** – Tartsa lenyomva a Ctrl vagy a Shift billentyűt, és görgessen az egérrel, használjon csippentő mozdulatot az érintőpadon, vagy használja a miniatűrön lévő nagyítási vezérlőket
+- **Mozgatás** – Nagyítás után kattintson a miniatűrre, és húzással mozgassa a képet (az elem átrendezéséhez a sor többi részét húzza)
+- **Mozgatás egyenes vonalban** – Ha egy nagyított képet pontosan oldalirányban vagy fel-le szeretne mozgatni, kapcsolja be az alábbi beállítások egyikét vagy mindkettőt a Felület és billentyűparancsok alatt:
   - [**Nagyított képek egyenes vonalú mozgatása a Shift lenyomva tartásával**](/settings-guide#enable-image-pan-axis-lock): a miniatűr húzása közben tartsa lenyomva a Shift billentyűt, és a kép csak abba az irányba mozog, amerre leginkább húzza
   - [**Nyilak megjelenítése a nagyított képeken**](/settings-guide#show-image-pan-buttons): a miniatűr jobb felső sarkában nyilak jelennek meg, amikor az egérmutató rajta van. Kattintson egy nyílra, hogy a kép egy kicsit elmozduljon abba az irányba, vagy tartsa lenyomva a folyamatos mozgatáshoz
-- **Nagyítás visszaállítása** - Kattintással visszatérhet az eredeti nagyításhoz
+- **Nagyítás visszaállítása** – Kattintással visszatérhet az eredeti nagyításhoz
 
 #### Média előkészítése a megjelenítés előtt {#prepare-media}
 
@@ -118,13 +118,13 @@ Egy videó, hangfájl vagy kép a főablakban előkészíthető, mielőtt bárki
 
 Videók és hangfájlok esetén:
 
-- **Idősáv** - Húzza, hogy megtaláljon egy adott pillanatot a médiában
-- **Előző/következő képkocka** - Lépjen képkockánként hátra vagy előre a nyílgombokkal, vagy a **←** és a **→** billentyűvel (tartsa lenyomva a **Shift** billentyűt, hogy egy másodpercet lépjen). Hangfájloknál ehelyett kis lépésekben halad
-- **Zöld sáv** - Az a rész, amely a képernyőn lejátszódik. Húzza a fogantyúit a kezdés vagy a befejezés mozgatásához, és a média megmutatja, hol vannak. A fókuszban lévő fogantyú a **←** és a **→** billentyűvel egy képkockát mozdul (a **Shift** billentyűvel egy másodpercet)
-- **Kezdés itt / Befejezés itt** - Az aktuális pozíció lesz az a pont, ahol a média a képernyőn elindul vagy megáll
-- **Kezdés / Befejezés mezők** - Írjon be egy pontos időt, például `1:05.5` (vagy `65.5` másodperc), majd nyomja meg az **Enter** billentyűt. A befejezés utáni kezdés a fájl végéig játszik le, a kezdés előtti befejezés pedig az elejétől. Az olyan időpont, amely a médiában nem létezhet, visszaáll
-- **Időtartam** - Mennyi ideig játszódik le a média a képernyőn. A **Visszaállítás** ismét az egész fájlt lejátssza
-- **Képkockasebesség** - Amíg egy videó ebben a nézetben egy pillanatig le nem játszódott, az M³ másodpercenként 24 képkockát feltételez. Játssza le röviden, és a képkockagombok pontosan a videó saját képkockáinak megfelelően lépnek
+- **Idősáv** – Húzza, hogy megtaláljon egy adott pillanatot a médiában
+- **Előző/következő képkocka** – Lépjen képkockánként hátra vagy előre a nyílgombokkal, vagy a **←** és a **→** billentyűvel (tartsa lenyomva a **Shift** billentyűt, hogy egy másodpercet lépjen). Hangfájloknál ehelyett kis lépésekben halad
+- **Zöld sáv** – Az a rész, amely a képernyőn lejátszódik. Húzza a fogantyúit a kezdés vagy a befejezés mozgatásához, és a média megmutatja, hol vannak. A fókuszban lévő fogantyú a **←** és a **→** billentyűvel egy képkockát mozdul (a **Shift** billentyűvel egy másodpercet)
+- **Kezdés itt / Befejezés itt** – Az aktuális pozíció lesz az a pont, ahol a média a képernyőn elindul vagy megáll
+- **Kezdés / Befejezés mezők** – Írjon be egy pontos időt, például `1:05.5` (vagy `65.5` másodperc), majd nyomja meg az **Enter** billentyűt. A befejezés utáni kezdés a fájl végéig játszik le, a kezdés előtti befejezés pedig az elejétől. Az olyan időpont, amely a médiában nem létezhet, visszaáll
+- **Időtartam** – Mennyi ideig játszódik le a média a képernyőn. A **Visszaállítás** ismét az egész fájlt lejátssza
+- **Képkockasebesség** – Amíg egy videó ebben a nézetben egy pillanatig le nem játszódott, az M³ másodpercenként 24 képkockát feltételez. Játssza le röviden, és a képkockagombok pontosan a videó saját képkockáinak megfelelően lépnek
 
 A módosítások azonnal érvénybe lépnek, és a miniatűrön lévő időtartam is követi őket. A **Módosítások visszavonása** visszaállítja azt a kezdést, befejezést, nagyítást és pozíciót, amely az elemnek a nézet megnyitásakor volt. Ha egy fájl hiányzik, a kezdése és a befejezése akkor is beállítható, beírással vagy a zöld sávval.
 
@@ -138,18 +138,18 @@ Konfiguráljon egyéni billentyűparancsokat a gyors hozzáféréshez. Ne feledj
 
 **Beépített médiavezérlők** (amikor a főablak aktív, és a médialista látható):
 
-- **Tab/Shift+Tab** - Navigálás a médiaelemek között
-- **Fel/le nyíl** - Navigálás a médiaelemek között
-- **Szóköz** - Média lejátszása/szüneteltetése
-- **Escape** - Média leállítása
+- **Tab/Shift+Tab** – Navigálás a médiaelemek között
+- **Fel/le nyíl** – Navigálás a médiaelemek között
+- **Szóköz** – Média lejátszása/szüneteltetése
+- **Escape** – Média leállítása
 
 **Testreszabható billentyűparancsok** (ha engedélyezve vannak a beállításokban):
 
-- **Médiaablak** - Médiaablak megnyitása/bezárása
-- **Előző/Következő média** - Navigálás a médiaelemek között
-- **Szünet/Folytatás** - A média lejátszásának vezérlése
-- **Média leállítása** - A média lejátszásának leállítása
-- **Zene be-/kikapcsolása** - A háttérzene vezérlése
+- **Médiaablak** – Médiaablak megnyitása/bezárása
+- **Előző/Következő média** – Navigálás a médiaelemek között
+- **Szünet/Folytatás** – A média lejátszásának vezérlése
+- **Média leállítása** – A média lejátszásának leállítása
+- **Zene be-/kikapcsolása** – A háttérzene vezérlése
 
 **Megjegyzés (\*):** Globális billentyűparancs - akkor is elérhető, ha az alkalmazás nincs fókuszban
 
@@ -204,9 +204,9 @@ Ha a műveleti panel időzítőgombja fölé viszi az egeret, megjelenik az épp
 
 A háttérzene automatikusan elindul az összejövetel előtt és a megfelelő időben leáll:
 
-1. **Zene engedélyezése** - A háttérzene engedélyezése a beállításokban
-2. **Automatikus indítás** - Ha indokolt, a zene automatikusan elindul az M³ indításakor
-3. **Leállás az összejövetel előtt** - A zene automatikusan leáll az összejövetel kezdete előtt
+1. **Zene engedélyezése** – A háttérzene engedélyezése a beállításokban
+2. **Automatikus indítás** – Ha indokolt, a zene automatikusan elindul az M³ indításakor
+3. **Leállás az összejövetel előtt** – A zene automatikusan leáll az összejövetel kezdete előtt
 4. **Kézi vezérlés** – Az állapotjelző sávon található zene gombbal indíthatja el/állíthatja le kézzel a lejátszást
 5. **Újraindítás** – Egy kattintással folytathatja a zene lejátszását az összejövetel után
 
@@ -215,13 +215,13 @@ A háttérzene automatikusan elindul az összejövetel előtt és a megfelelő i
 Az M³ integrálható a Zoommal az automatikus képernyőmegosztáshoz:
 
 1. **Integráció engedélyezése** – Engedélyezze a Zoom-integrációt a beállításokban
-2. **Gyorsbillentyű beállítása** – Állítsa be a Zoom-ban beállított képernyőmegosztási gyorsbillentyűt. Győződjön meg arról, hogy a Zoom alkalmazásban be van jelölve a "global" jelölőnégyzet.
+2. **Gyorsbillentyű beállítása** – Állítsa be a Zoomban beállított képernyőmegosztási gyorsbillentyűt. Győződjön meg arról, hogy a Zoom alkalmazásban be van jelölve a "global" jelölőnégyzet.
 3. **Automatikus vezérlés** – Az M³ szükség szerint automatikusan be- és kikapcsolja a képernyőmegosztást a Zoom alkalmazásban
 4. **Kézi vezérlés** – Szükség esetén továbbra is kézzel vezérelheti a képernyőmegosztást a Zoom segítségével
 
 ### Zoomos programrészek lépései {#zoom-part-steps}
 
-Aki a Zoomon keresztül tart programrészt, azt a tévén a Zoom ablakában látják, a médiamegjelenítés mögött. Az M³ minden Zoomon keresztül tartott programrészhez két lépést adhat hozzá a médialistához: a **Médiamegjelenítés elrejtése** lépést, amelyre a programrész kezdetekor kell kattintani, hogy a tévén a Zoom látsszon, és a **Médiamegjelenítés megjelenítése** lépést, amelyre akkor kell kattintani, amikor a programrész véget ért. Miután az elsőre rákattintott, a második a **Következő** jelölést kapja.
+Aki a Zoomon keresztül tart programrészt, azt a tévén a Zoom ablakában látják, a médiamegjelenítés mögött. Az M³ minden Zoomon keresztül tartott programrészhez két lépést adhat hozzá a médialistához: a **Médiamegjelenítés elrejtése** lépést, amelyre a programrész kezdetekor kell kattintani, hogy a tévén a Zoom látsszon, és a **Médiamegjelenítés megjelenítése** lépést, amelyre akkor kell kattintani, amikor a programrész véget ért. Miután az elsőre rákattintott, a második a **Következő** jelölést kapja. To see how it works, [try the Zoom setup](/zoom-display-setup-demo) in your browser.
 
 - **Az összejövetel előtt** – Amikor az M³ megkérdezi, hogy lesz-e valaki a Zoomon, válassza az **Igen** lehetőséget, majd jelölje be a programrészeket. Az **Összes szokásos programrész kijelölése** és az **Összes tanulói feladat** gombbal egyszerre többet is kijelölhet, a **Másik programrész hozzáadása** gombbal pedig saját programrészt adhat hozzá, például egy interjút. A hétvégi összejövetel előtt a nyilvános előadás már ki van jelölve. A programrészek ugyanúgy vannak számozva, mint a munkafüzetben: a **Gyöngyszemek Isten Szavából** programrészei 1-től 3-ig, a tanulói feladatok pedig 4-től. A **Keresztényi életünk** programrészei és a **Gyülekezeti bibliatanulmányozás** akkor kapnak számot, amikor az összejöveteli időzítőben be van állítva, hány programrész van az adott héten.
 - **Mely médiaelemek tartoznak egy programrészhez** – A hét közbeni összejövetelen egy szakaszban több programrész is van, ezért az M³ minden kijelölt programrésznél megkérdezi, hogy a szakasz médiaelemei közül melyek tartoznak hozzá, és ezek köré helyezi a lépéseit. Az **Egyik sem** lehetőséget választva a lépések a szakasz médiaelemeinek végére kerülnek. A nyilvános előadásnál, az Őrtorony-tanulmányozásnál és a körzetfelvigyázó előadásainál, amelyeknek saját szakaszuk van, az M³ ezt nem kérdezi meg, ahogy a gyülekezeti bibliatanulmányozásnál sem, amelynek ismeri a médiaelemeit.
@@ -235,21 +235,21 @@ Aki a Zoomon keresztül tart programrészt, azt a tévén a Zoom ablakában lát
 
 Az M³ használata az OBS Studio programmal hibrid összejövetelekhez:
 
-1. **OBS Studio telepítése** - Töltse le és telepítse az OBS Studio programot
-2. **WebSocket engedélyezése** - Telepítse a WebSocket bővítményt az OBS programban
-3. **M³ konfigurálása** - Adja meg az OBS portot és jelszót az M³ beállításaiban
+1. **OBS Studio telepítése** – Töltse le és telepítse az OBS Studio programot
+2. **WebSocket engedélyezése** – Telepítse a WebSocket bővítményt az OBS programban
+3. **M³ konfigurálása** – Adja meg az OBS portot és jelszót az M³ beállításaiban
 4. **Jelenetek beállítása** – Jelenetek létrehozása kamerához, médiához és egyéb tartalmakhoz
-5. **Teszt** - Ellenőrizze, hogy a lejátszás megfelelően működik-e
+5. **Teszt** – Ellenőrizze, hogy a lejátszás megfelelően működik-e
 
 ### OBS jelenetkezelés {#obs-scene-management}
 
 Az M³ a bemutatás során automatikusan vált az OBS-jelenetek között:
 
-- **Kamerajelenet** - A pulpitus/kamera képét mutatja
-- **Médiajelenet** - A médiatartalom megjelenítése
-- **Képjelenet** - Képek megjelenítése (késleltethető, ha engedélyezve van)
+- **Kamerajelenet** – A pulpitus/kamera képét mutatja
+- **Médiajelenet** – A médiatartalom megjelenítése
+- **Képjelenet** – Képek megjelenítése (késleltethető, ha engedélyezve van)
 - **Automatikus váltás** – A jelenetek a médiatípus és a beállítások alapján cserélődnek
-- **Felvételvezérlők** - Ha engedélyezve vannak, az M³ az OBS felugró ablakából el tudja indítani és le tudja állítani az OBS-felvételt
+- **Felvételvezérlők** – Ha engedélyezve vannak, az M³ az OBS felugró ablakából el tudja indítani és le tudja állítani az OBS-felvételt
 
 ### Haladó OBS funkciók {#advanced-obs}
 
@@ -258,14 +258,14 @@ Az M³ a bemutatás során automatikusan vált az OBS-jelenetek között:
 Engedélyezze ezt az opciót, ha késleltetni szeretné a képek OBS-hez való továbbítását, amíg azt manuálisan el nem indítja:
 
 1. Kapcsolja be az OBS-beállítások között a „Ne osszon meg automatikusan képeket” lehetőséget
-2. A képek csak akkor lesznek megosztva, ha a megjelenített képen a **Kép megjelenítése a Zoom-on résztvevők számára** gombra kattint. Ez akkor hasznos, ha a képeket először a személyesen jelen lévőknek szeretné megmutatni.
+2. A képek csak akkor lesznek megosztva, ha a megjelenített képen a **Kép megjelenítése a Zoomon résztvevők számára** gombra kattint. Ez akkor hasznos, ha a képeket először a személyesen jelen lévőknek szeretné megmutatni.
 
 #### Jelenetváltási viselkedés {#user-guide-scene-switching}
 
 Állítsa be, hogy az M³ hogyan kezelje a jelenetváltásokat:
 
-- **Váltás a média után** - Automatikus visszatérés az előző jelenetre
-- **Előző jelenet megjegyzése** - A média előtt aktív jelenet visszaállítása
+- **Váltás a média után** – Automatikus visszatérés az előző jelenetre
+- **Előző jelenet megjegyzése** – A média előtt aktív jelenet visszaállítása
 
 ### Hangbeállítások hibrid összejövetelekhez {#audio-configuration}
 
@@ -296,7 +296,7 @@ Ha az Original Audio nem működik jól az Ön rendszerében:
 
 Az M³ a számítógépen hanggal együtt játssza le a médiát, de ez a hang **nem kerül automatikusan továbbításra** a videofolyamon keresztül az OBS Studióba. Hasonló viselkedést tapasztalhat bármely más médialejátszóval is.
 
-**A hangprobléma nem az M³ hibája** - ez abból adódik, ahogyan az OBS Studio videoközvetítése a Zoommal működik. A videofolyam úgy működik, mint egy hang nélküli virtuális kamera, akárcsak egy webkamera, ezért a Zoomot külön be kell állítani, hogy átvegye a számítógép hangját. Ehhez a számítógépben két hangkártyára van szükség; ha ez nincs meg, valószínűleg nem fogja tudni sikeresen használni az OBS Studio-integrációt.
+**A hangprobléma nem az M³ hibája** – ez abból adódik, ahogyan az OBS Studio videoközvetítése a Zoommal működik. A videofolyam úgy működik, mint egy hang nélküli virtuális kamera, akárcsak egy webkamera, ezért a Zoomot külön be kell állítani, hogy átvegye a számítógép hangját. Ehhez a számítógépben két hangkártyára van szükség; ha ez nincs meg, valószínűleg nem fogja tudni sikeresen használni az OBS Studio-integrációt.
 
 **Alternatív megoldás**: Fontolja meg inkább a Zoom-integráció használatát, mivel az a Zoom saját képernyő- és hangmegosztását használja, amely gördülékenyebben kezeli a hangot.
 
@@ -322,20 +322,20 @@ Az M³ a számítógépen hanggal együtt játssza le a médiát, de ez a hang *
 
 Adja hozzá saját médiafájljait az M³-hoz:
 
-1. **Fájl importálása** - Az importálás gombbal videókat, képeket vagy hangfájlokat adhat hozzá
-2. **Húzás és elhelyezés** - Húzza a fájlokat közvetlenül az M³-ba
-3. **Megosztott mappa** - Média automatikus hozzáadása egy olyan mappából, amelyet a Dropbox, a OneDrive, az iCloud Drive vagy a Google Drive szinkronizál
-4. **JWPUB-fájlok és lejátszási listák** - Kiadványok és lejátszási listák importálása
-5. **Nyilvános előadások médiája (S-34 / S-34mp)** - A nyilvános előadások médiájának importálása S‑34 vagy S‑34mp JWPUB-fájlokból
-6. **Videók a hivatalos weboldalról** - Keressen videókat, és adja hozzá őket a kiválasztott dátumhoz
-7. **A Magyarázatos Biblia és a jelnyelvű Biblia médiája** - Képek, videók, térképek, történelmi utalások vagy jelnyelvű bibliai videók hozzáadása a kiválasztott bibliaszakaszokhoz
+1. **Fájl importálása** – Az importálás gombbal videókat, képeket vagy hangfájlokat adhat hozzá
+2. **Húzás és elhelyezés** – Húzza a fájlokat közvetlenül az M³-ba
+3. **Megosztott mappa** – Média automatikus hozzáadása egy olyan mappából, amelyet a Dropbox, a OneDrive, az iCloud Drive vagy a Google Drive szinkronizál
+4. **JWPUB-fájlok és lejátszási listák** – Kiadványok és lejátszási listák importálása
+5. **Nyilvános előadások médiája (S-34 / S-34mp)** – A nyilvános előadások médiájának importálása S‑34 vagy S‑34mp JWPUB-fájlokból
+6. **Videók a hivatalos weboldalról** – Keressen videókat, és adja hozzá őket a kiválasztott dátumhoz
+7. **A Magyarázatos Biblia és a jelnyelvű Biblia médiája** – Képek, videók, térképek, történelmi utalások vagy jelnyelvű bibliai videók hozzáadása a kiválasztott bibliaszakaszokhoz
 
 ### Importált média kezelése {#managing-imported-media}
 
-- **Rendezés dátum szerint** - Az importált médiafájlok hozzárendelése meghatározott dátumokhoz
-- **Egyéni szakaszok** - Egyéni szakaszok létrehozása a szervezéshez
+- **Rendezés dátum szerint** – Az importált médiafájlok hozzárendelése meghatározott dátumokhoz
+- **Egyéni szakaszok** – Egyéni szakaszok létrehozása a szervezéshez
 - **Tulajdonságok szerkesztése** – Címek, leírások és időzítés módosítása
-- **Média eltávolítása** - A nem kívánt médiaelemek törlése
+- **Média eltávolítása** – A nem kívánt médiaelemek törlése
 
 ### Hangos Biblia importálása {#audio-bible-import}
 
@@ -357,20 +357,20 @@ Az egyes profilok beállításai a Beállítások menüből JSON-fájlba export�
 
 Adjon hozzá médiát egy olyan mappából, amelyet egy felhőtárhely-alkalmazás, például a Dropbox, a OneDrive, az iCloud Drive vagy a Google Drive szinkronizál:
 
-1. **Bekapcsolás** - Válaszoljon „Igen”-nel, amikor a beállítási varázsló a felhőtárhely-alkalmazásokról kérdez, vagy lépjen a **Beállítások** > **Integrációk** > **Megosztott mappa** menüpontra, és kapcsolja be a **Média hozzáadása megosztott mappából** beállítást
-2. **A mappa kiválasztása** - Válasszon egy mappát a felhőtárhely-alkalmazásában, lehetőleg egy új mappát, amelyet csak erre használ
-3. **Dátummal ellátott mappák** - Az M³ minden közelgő összejövetelhez létrehoz benne egy mappát, amelynek neve az összejövetel dátuma év-hónap-nap formában, majd a hét napja (például `2026-03-25 szerda`)
-4. **Fájlok hozzáadása** - Tegyen fényképeket, videókat, hangfájlokat vagy JW Library lejátszási listákat egy összejövetel mappájába, és ezek automatikusan bekerülnek az adott összejövetel médialistájába. Másik naphoz hozzon létre egy ugyanígy elnevezett mappát
-5. **Korábbi mappák** - Ha egy hét véget ért, az M³ törli az adott hét mappáit és a bennük lévő fájlokat mindenki számára, aki a megosztott mappát használja. Ha meg szeretné tartani őket, kapcsolja ki a **Korábbi összejövetelek mappáinak törlése** beállítást
+1. **Bekapcsolás** – Válaszoljon „Igen”-nel, amikor a beállítási varázsló a felhőtárhely-alkalmazásokról kérdez, vagy lépjen a **Beállítások** > **Integrációk** > **Megosztott mappa** menüpontra, és kapcsolja be a **Média hozzáadása megosztott mappából** beállítást
+2. **A mappa kiválasztása** – Válasszon egy mappát a felhőtárhely-alkalmazásában, lehetőleg egy új mappát, amelyet csak erre használ
+3. **Dátummal ellátott mappák** – Az M³ minden közelgő összejövetelhez létrehoz benne egy mappát, amelynek neve az összejövetel dátuma év-hónap-nap formában, majd a hét napja (például `2026-03-25 szerda`)
+4. **Fájlok hozzáadása** – Tegyen fényképeket, videókat, hangfájlokat vagy JW Library lejátszási listákat egy összejövetel mappájába, és ezek automatikusan bekerülnek az adott összejövetel médialistájába. Másik naphoz hozzon létre egy ugyanígy elnevezett mappát
+5. **Korábbi mappák** – Ha egy hét véget ért, az M³ törli az adott hét mappáit és a bennük lévő fájlokat mindenki számára, aki a megosztott mappát használja. Ha meg szeretné tartani őket, kapcsolja ki a **Korábbi összejövetelek mappáinak törlése** beállítást
 
 ### Médiaexport {#user-guide-media-export}
 
 A média automatikus exportálása rendezett mappákba:
 
-1. **Automatikus exportálás engedélyezése** - Kapcsolja be a médiaexportálást a beállításokban
-2. **Exportálási mappa kiválasztása** - Válassza ki, hová kerüljenek az exportált fájlok
+1. **Automatikus exportálás engedélyezése** – Kapcsolja be a médiaexportálást a beállításokban
+2. **Exportálási mappa kiválasztása** – Válassza ki, hová kerüljenek az exportált fájlok
 3. **Automatikus rendezés** – A fájlok dátum és szakasz szerint vannak rendezve
-4. **Formátumbeállítások** - Konvertálja a fájlokat MP4 formátumba a jobb kompatibilitás érdekében
+4. **Formátumbeállítások** – Konvertálja a fájlokat MP4 formátumba a jobb kompatibilitás érdekében
 
 ## Weboldal Prezentációja {#website-presentation}
 
@@ -378,27 +378,27 @@ A média automatikus exportálása rendezett mappákba:
 
 Ossza meg a hivatalos weboldalt külső kijelzőkön:
 
-1. **Weboldal mód** - Kattintson a weboldal megjelenítése gombra
-2. **Külső kijelző** - A weboldal új ablakban nyílik meg
-3. **Navigáció** - A böngésző vezérlőivel navigálhat
+1. **Weboldal mód** – Kattintson a weboldal megjelenítése gombra
+2. **Külső kijelző** – A weboldal új ablakban nyílik meg
+3. **Navigáció** – A böngésző vezérlőivel navigálhat
 
 ### A weboldal vezérlői {#website-controls}
 
-- **Weboldal megnyitása** - Külön weboldalablak megnyitása
-- **Tükrözés indítása** - A weboldal ablakának megjelenítése a médiamegjelenítésen a hallgatóság számára
-- **Tükrözés leállítása** - A weboldal megjelenítésének leállítása és visszatérés az éviszöveghez vagy a médiamegjelenítés hátteréhez
-- **Navigáció** - Szabványos böngésző navigációs vezérlők
-- **Frissítés** - Az aktuális oldal újratöltése
-- **Bezárás** - Kilépés a weboldal prezentációs módjából
-- **Automatikus visszatérés** - Igény szerint automatikus visszatérés a médialistához a weboldal tükrözésének leállítása után
+- **Weboldal megnyitása** – Külön weboldalablak megnyitása
+- **Tükrözés indítása** – A weboldal ablakának megjelenítése a médiamegjelenítésen a hallgatóság számára
+- **Tükrözés leállítása** – A weboldal megjelenítésének leállítása és visszatérés az éviszöveghez vagy a médiamegjelenítés hátteréhez
+- **Navigáció** – Szabványos böngésző navigációs vezérlők
+- **Frissítés** – Az aktuális oldal újratöltése
+- **Bezárás** – Kilépés a weboldal prezentációs módjából
+- **Automatikus visszatérés** – Igény szerint automatikus visszatérés a médialistához a weboldal tükrözésének leállítása után
 
 ## Összejövetel-felvételek {#meeting-recordings}
 
 Az M³ segíthet az összejövetelek felvételének vezérlésében, de nincs beépített felvevője.
 
-- **OBS-felvétel** - Ha az OBS felvételvezérlői engedélyezve vannak, az OBS felugró ablakával indíthatja el és állíthatja le az OBS-felvételt
-- **Külső felvevőalkalmazás** - Állítson be billentyűparancsokat egy külön felvevőalkalmazáshoz, majd az Összejövetel-felvételek felugró ablakkal küldje el ezeket a billentyűparancsokat
-- **Felvételek mappája** - Ha beállítja a felvételek mappáját, megjelenik egy gomb, amellyel gyorsan megnyithatja azt a mappát, ahová a felvételek mentődnek
+- **OBS-felvétel** – Ha az OBS felvételvezérlői engedélyezve vannak, az OBS felugró ablakával indíthatja el és állíthatja le az OBS-felvételt
+- **Külső felvevőalkalmazás** – Állítson be billentyűparancsokat egy külön felvevőalkalmazáshoz, majd az Összejövetel-felvételek felugró ablakkal küldje el ezeket a billentyűparancsokat
+- **Felvételek mappája** – Ha beállítja a felvételek mappáját, megjelenik egy gomb, amellyel gyorsan megnyithatja azt a mappát, ahová a felvételek mentődnek
 
 ## Haladó funkciók {#user-guide-advanced-features}
 
@@ -406,8 +406,8 @@ Az M³ segíthet az összejövetelek felvételének vezérlésében, de nincs be
 
 Kezeljen több gyülekezetet vagy csoportot:
 
-1. **Profilok létrehozása** - Külön profilok beállítása a különböző gyülekezetek számára
-2. **Profilok váltása** - A gyülekezetválasztóval válthat a profilok között
+1. **Profilok létrehozása** – Külön profilok beállítása a különböző gyülekezetek számára
+2. **Profilok váltása** – A gyülekezetválasztóval válthat a profilok között
 3. **Külön beállítások** – Minden profilnak saját beállításai és médiatartalmai vannak
 4. **Megosztott erőforrások** – A médiafájlok lehetőség szerint megosztásra kerülnek a profilok között
 
@@ -415,10 +415,10 @@ Kezeljen több gyülekezetet vagy csoportot:
 
 Konfiguráljon egyéni billentyűparancsokat a hatékony működés érdekében:
 
-1. **Billentyűparancsok engedélyezése** - Kapcsolja be a billentyűparancsokat a beállításokban
-2. **Billentyűparancsok beállítása** - Billentyűparancsok beállítása a gyakori műveletekhez
-3. **Gyakorlás** - Tanulja meg a billentyűparancsokat a gyorsabb munkához
-4. **Testreszabás** - A billentyűparancsokat az Ön igényeihez igazíthatja
+1. **Billentyűparancsok engedélyezése** – Kapcsolja be a billentyűparancsokat a beállításokban
+2. **Billentyűparancsok beállítása** – Billentyűparancsok beállítása a gyakori műveletekhez
+3. **Gyakorlás** – Tanulja meg a billentyűparancsokat a gyorsabb munkához
+4. **Testreszabás** – A billentyűparancsokat az Ön igényeihez igazíthatja
 
 ## Hibaelhárítás {#troubleshooting-guide}
 
@@ -473,35 +473,35 @@ Az M³ ezután eltávolítja a PIN-kódot, és törli a fájlt. A beállítások
 
 Ha problémákba ütközik:
 
-1. **Ellenőrizze a dokumentációt** - Olvassa el ezt az útmutatót és az egyéb rendelkezésre álló dokumentációt
-2. **Keressen problémákat** - Keressen hasonló problémákat a GitHubon
-3. **Problémák jelentése** - Hozzon létre egy új problémát (New Issue) részletes leírással
+1. **Ellenőrizze a dokumentációt** – Olvassa el ezt az útmutatót és az egyéb rendelkezésre álló dokumentációt
+2. **Keressen problémákat** – Keressen hasonló problémákat a GitHubon
+3. **Problémák jelentése** – Hozzon létre egy új problémát (New Issue) részletes leírással
 
 ## Bevált Gyakorlatok {#best-practices}
 
 ### Összejövetelek Előtt {#before-meetings}
 
-1. **Letöltések ellenőrzése** - Győződjön meg arról, hogy minden média letöltésre került
-2. **Berendezések tesztelése** - Ellenőrizze a kijelzők és a hang működését
-3. **Média előkészítése** - Ellenőrizze és rendszerezze az összejövetelhez szükséges médiát; győződjön meg arról, hogy egyetlen médiafájl sem hiányzik
-4. **A hang beállítása** - Hibrid összejövetelek esetén kapcsolja be az Original Audio funkciót a Zoomban, vagy állítsa be a „Share Computer Sound” (Számítógép hangjának megosztása) funkciót
+1. **Letöltések ellenőrzése** – Győződjön meg arról, hogy minden média letöltésre került
+2. **Berendezések tesztelése** – Ellenőrizze a kijelzők és a hang működését
+3. **Média előkészítése** – Ellenőrizze és rendszerezze az összejövetelhez szükséges médiát; győződjön meg arról, hogy egyetlen médiafájl sem hiányzik
+4. **A hang beállítása** – Hibrid összejövetelek esetén kapcsolja be az Original Audio funkciót a Zoomban, vagy állítsa be a „Share Computer Sound” (Számítógép hangjának megosztása) funkciót
 
 ### Összejövetelek alatt {#during-meetings}
 
-1. **Koncentráljon a feladatra** - Használja a letisztult, zavaró tényezőktől mentes felületet
-2. **Használjon billentyűparancsokat** - Sajátítsa el a billentyűparancsokat a gördülékeny munkához
-3. **A hang figyelése** - Figyeljen a hangerőre, ha ez az Ön feladatkörébe tartozik
-4. **Álljon készen** - Készítse elő a következő médiaelemet
-5. **A hang ellenőrzése** - Hibrid összejövetelek esetén győződjön meg arról, hogy a Zoom-résztvevők hallják a médiát
+1. **Koncentráljon a feladatra** – Használja a letisztult, zavaró tényezőktől mentes felületet
+2. **Használjon billentyűparancsokat** – Sajátítsa el a billentyűparancsokat a gördülékeny munkához
+3. **A hang figyelése** – Figyeljen a hangerőre, ha ez az Ön feladatkörébe tartozik
+4. **Álljon készen** – Készítse elő a következő médiaelemet
+5. **A hang ellenőrzése** – Hibrid összejövetelek esetén győződjön meg arról, hogy a Zoom-résztvevők hallják a médiát
 
 ### Összejövetelek után {#after-meetings}
 
-1. **Háttérzene indítása** - Indítsa el a háttérzene lejátszását
-2. **Tervezzen előre** - Készüljön fel a következő összejövetelre úgy, hogy minden készen álljon
-3. **Takarítás** - Zárja be a médialejátszót, amikor végzett
+1. **Háttérzene indítása** – Indítsa el a háttérzene lejátszását
+2. **Tervezzen előre** – Készüljön fel a következő összejövetelre úgy, hogy minden készen álljon
+3. **Takarítás** – Zárja be a médialejátszót, amikor végzett
 
 ### Rendszeres karbantartás {#regular-maintenance}
 
-1. **M³ frissítése** - Tartsa naprakészen az alkalmazást
-2. **Gyorsítótár törlése** - Rendszeresen törölje a régi gyorsítótár-fájlokat
-3. **Beállítások ellenőrzése** - A beállítások áttekintése és szükség szerinti frissítése
+1. **M³ frissítése** – Tartsa naprakészen az alkalmazást
+2. **Gyorsítótár törlése** – Rendszeresen törölje a régi gyorsítótár-fájlokat
+3. **Beállítások ellenőrzése** – A beállítások áttekintése és szükség szerinti frissítése

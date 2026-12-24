@@ -203,7 +203,7 @@ Cuando la opción **Meeting window view** de Zoom está en **Dual window**, Zoom
 
 M³ hace la pregunta una vez por reunión, desde algo más de una hora antes de que empiece hasta que empieza, y solo mientras la ventana de archivos multimedia ocupa una pantalla para ella sola. Para desactivar la pregunta, elige **No volver a preguntar** y luego **Desactivar**.
 
-Después de responder **Sí**, M³ también pregunta qué partes se presentarán desde Zoom y añade un paso **Ocultar ventana de archivos multimedia** y un paso **Mostrar ventana de archivos multimedia** a la lista de archivos multimedia para cada una de ellas: consulta [Pasos de las partes por Zoom](/user-guide#zoom-part-steps).
+Después de responder **Sí**, M³ también pregunta qué partes se presentarán desde Zoom y añade un paso **Ocultar ventana de archivos multimedia** y un paso **Mostrar ventana de archivos multimedia** a la lista de archivos multimedia para cada una de ellas: consulta [Pasos de las partes por Zoom](/user-guide#zoom-part-steps). You can also [try the Zoom setup](/zoom-display-setup-demo) in your browser.
 
 **Predeterminado**: `true`
 
@@ -528,7 +528,7 @@ Elige cómo acceder al cronómetro desde la ventana principal:
 
 <!-- **Setting**: `timerSeparateCounsel` -->
 
-Cronometra como una parte independiente el minuto de consejos que sigue a la Lectura de la Biblia y a cada parte de Seamos mejores maestros. Aparece debajo de la parte a la que sigue, y **Siguiente parte** pasa de la parte del estudiante a los consejos y luego a la siguiente parte. Así, el presidente puede ver cuánto le queda del minuto, mientras que el tiempo del estudiante se sigue registrando para el informe de tiempos, donde los consejos tienen su propia línea.
+Cronometra como una parte independiente el minuto de consejos que sigue a la Lectura de la Biblia y a cada parte de Seamos mejores maestros. Aparece debajo de la parte a la que sigue, y **Siguiente parte** pasa de la asignación del estudiante a los consejos y luego a la siguiente parte. Así, el presidente puede ver cuánto le queda del minuto, mientras que el tiempo del estudiante se sigue registrando para el informe de tiempos, donde los consejos tienen su propia línea.
 
 Los consejos siempre duran un minuto. El programa de la reunión, las horas de inicio programadas y el indicador de adelanto o retraso siguen siendo los mismos que con esta opción desactivada.
 

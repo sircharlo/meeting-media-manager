@@ -78,10 +78,10 @@ E tōviri noa te fa’anahora’a M³ i te mau ha’apararura’a nō te mau put
 E nehenehe tā ’oe e fa’ahu’e mai i te mau ha’apararura’a i mā’itihia nā roto i te tahi atu mau rāve’a:
 
 - **Fa’ahu’era’a rorou**: A pata i ni’a i te tōpata fa’ahu’e nō te tāmau mai i te mau tōfamamāte, te mau tōfata’a, ’aore rā te mau rorou fa’aro’o
-- **’Ūto’ira’a e tōmura’a**: A ’ūtoi i te mau rorou na roto tonu i te fa’anahora’a M³
+- **Tāhuti e tu’u**: A tāhuti i te mau rorou na roto tonu i te fa’anahora’a M³
 - **Ara’ira’a pu’era’a rorou**: A fa’anaho i te hō’ē pu’era’a rorou ara’ihia nō te mau fa’ahu’era’a noa
 - **Mau rorou JWPUB e te mau ’āfata hīmene**: A fa’ahu’e mai i te mau puta e te mau ’āfata hīmene
-- **Te mau ve’a nō te Orerora’a parau i mua i te ta’ata rahi**: A tāvaha i te mau pu’e parau JWPUB S-34 aore rā S-34mp nō te mau ve’a o te orerora’a parau
+- **Te mau ve’a nō te ’ōrerora’a parau huira’atira**: A tāvaha i te mau pu’e parau JWPUB S-34 aore rā S-34mp nō te mau ve’a o te ’ōrerora’a parau huira’atira
 - **Te mau mauihaa nō te Bibilia e te Bibilia ha’api’ira’a**: A tu’u atu i te mau haruharu-reo o te Bibilia, te mau ve’a Bibilia ha’api’ira’a, aore rā te mau ve’a Bibilia reo o te rima
 
 ### :speaker: E nehenehe ānei iā’u e fa’ahu’e mai i te mau haruharura’a pātere reo o te Bibilia? {#audio-bible}
@@ -331,10 +331,10 @@ Teie te mau titaura’a nō ni’a i te matini nō M³:
 - **Tei tauto’ohia**: 8GB RAM, 15GB te vāhi tā’ati ’ore i te matini ta’i’i nō te ha’aputu-maitai-ra’a i te mau nota-ata
 - **Te reni natirara**: E titauhia te fārereira’a i te natirara nō te tāviri i te mau nota-ata
 
-Ia au i te mau tuhaa e fa’a’ohipa-’oe, e titau ato’a te M³ i te tahi atu mau anairaa porotarama tei raro a’e:
+Ia au i te mau tuha’a e fa’a’ohipa-’oe, e titau ato’a te M³ i te tahi atu mau anairaa porotarama tei raro a’e:
 
-- **Zoom**: E titau-noa-hia mai te mea e fa’a’ohipa-’oe i te mau tuhaa tōtōā nō te Zoom
-- **OBS Studio**: E titau-noa-hia mai te mea e fa’a’ohipa-’oe i te mau tuhaa tōtōā nō te OBS
+- **Zoom**: E titau-noa-hia mai te mea e fa’a’ohipa-’oe i te mau tuha’a tōtōā nō te Zoom
+- **OBS Studio**: E titau-noa-hia mai te mea e fa’a’ohipa-’oe i te mau tuha’a tōtōā nō te OBS
 
 ### :floppy_disk: Ehia rahiraa vāhi i ni’a i te matini ta’i’i te fa’a’ohipahia e te M³? {#disk-space}
 
@@ -343,7 +343,7 @@ Te rahiraa vāhi tei fa’a’ohipahia i ni’a i te matini ta’i’i, tei ni�
 - **Te maita’i o te nota-ata**: E rahi a’e te vāhi e fa’a’ohipahia e te mau nota-ata maita’i roa
 - **Te mau nota-ata i ha’aputu-maitai-hia**: E ha’aputu-maitai-hia te mau reni nota-ata i ni’a i te matini
 - **Ha’aputu-maitai-ra’a hau**: E nehenehe te ha’aputu-maitai-ra’a hau e fa’arahi i te vāhi i fa’a’ohipahia
-- **Te mau nota-ata i fa’ata’ahia**: E fa’a’ohipa te mau tuhaa fa’ata’a-haere-noa i te vāhi hau
+- **Te mau nota-ata i fa’ata’ahia**: E fa’a’ohipa te mau tuha’a fa’ata’a-haere-noa i te vāhi hau
 
 Te fa’a’ohipara’a matauhia e vai noa ïa i rotopū i te 2 e te 10GB, ia au i te mau fa’anahora’a e te huru o te fa’a’ohipara’a.
 

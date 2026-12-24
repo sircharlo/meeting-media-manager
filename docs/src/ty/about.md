@@ -76,7 +76,7 @@ Nō te mau putuputura’a a te amuiraa **’āmui (i te Piha ’e nā roto ia Zo
 - **Mau putu’ite JWLPLAYLIST**: Tōturu nō te mau putu’ite rāpahu pehe a te JW Library
 - **Media i’oti**: ’A tō mai i te mau tōta’ira’a pata, te mau hōho’a, te mau putu’ite fa’aro’o, ’e te mau putu’ite PDF i’oti
 - **Te mau ve’a Bibilia**: A tāvaha i te mau ve’a Bibilia ha’api’ira’a, te mau ve’a Bibilia reo o te rima, e te mau haruharu-reo o te Huriraa o te ao apī
-- **Mau orara’a parau i te ta’ata**: ’A vaiiho noa i te hi’o-fa’ahou-ra’a media o te mau orara’a parau i te ta’ata ia ineine nō te fa’ahana’a ’e te tō mai S-34
+- **Mau ’ōrerora’a parau huira’atira**: ’A vaiiho noa i te hi’o-fa’ahou-ra’a media o te mau ’ōrerora’a parau huira’atira ia ineine nō te fa’ahana’a ’e te tō mai S-34
 
 ### Mau rāve’a hōhonu {#about-advanced-features}
 

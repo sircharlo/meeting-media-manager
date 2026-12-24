@@ -75,7 +75,7 @@ Täielik nimekiri versioonide vahelistest muudatustest on esitatud failis CHANGE
 ### ✨ Uued funktsioonid
 
 - ✨ **Taimeri kaugkuva**: Kõnepuldi tahvelarvuti taimerilehel on valikuline fookusvaade, mille saad sisse lülitada seadetes. See näitab aega suures edenemisrõngas, mis muutub viimasel minutil kollaseks ja seejärel üleaja korral punaseks koos üleaja näiduga (+02:18), ning loetleb selle kõrval Zoomi osalejad, kes on käe tõstnud, selles järjekorras, nagu nad seda tegid: esimesed neli nimepidi, ülejäänud arvuna. Iga uus käsi vilgub kolm sekundit tekstiga „Käsi tõstetud“ ja loend uueneb, kui käed tõusevad ja langevad. Praegune vaade jääb vaikeväärtuseks.
-- ✨ **Zoomi koosolekuhaldur (beeta, Windows)**: Nüüd on võimalik tõstetud käsi märkida ilma osalejate üle kontrolli omamata. Kui valik „Näita ainult käe tõstmisi“ on sisse lülitatud (seadete jaotises „Käe tõstmise abivahend“), märkab M³ endiselt, kes tõstab käe – nii teavituses kui ka juhatajale mõeldud ajamõõturi ekraanil –, kuid ei näita nuppe, millega osaleja mikrofoni sisse lülitada või käsi alla lasta: need ülesanded jäävad Zoomis endas audio-video operaatori ülesandeks. See on kasulik juhul, kui Zoom ei kuva M³-le vajalikke osalejate juhtnuppe või kui operaator eelistab ise juhtimist enda käes hoida.
+- ✨ **Zoomi koosolekuhaldur (beeta, Windows)**: Nüüd on võimalik tõstetud käsi märkida ilma osalejate üle kontrolli omamata. Kui valik „Näita ainult käe tõstmisi“ on sisse lülitatud (seadete jaotises „Käe tõstmise abivahend“), märkab M³ endiselt, kes tõstab käe – nii teavituses kui ka juhatajale mõeldud taimeri ekraanil –, kuid ei näita nuppe, millega osaleja mikrofoni sisse lülitada või käsi alla lasta: need ülesanded jäävad Zoomis endas audio-video operaatori ülesandeks. See on kasulik juhul, kui Zoom ei kuva M³-le vajalikke osalejate juhtnuppe või kui operaator eelistab ise juhtimist enda käes hoida.
 
 ## v26.10.2
 
@@ -116,7 +116,7 @@ Täielik nimekiri versioonide vahelistest muudatustest on esitatud failis CHANGE
 
 ### ✨ Uued funktsioonid
 
-- ✨ **Kogu rakenduse ümberkujundus**: Ulatuslik visuaalne ja kasutuskogemuse värskendus dialoogiakendes, meedialistis/-pealkirjas, seadetes ja seadistusviisardis. Seadistusviisard on nüüd üles ehitatud nii, et igal ekraanil kuvatakse üks küsimus ning ekraani allosas on edenemisriba. Kõik sisestusaknad asendati ühtse, rakenduse kujundusega dialoogiaknaga ning PDF-i lehekülgede vahemiku valimiseks (väljaannetest ja lohistamise teel importimisel) kasutatakse nüüd vaba teksti sisestamise asemel pisipiltide ruudustikuga valijat. Lisati uus kiirjuhendi ringkäik, mis algab pärast seadistusviisardi lõpetamist. Samuti on värskendatud kaartide ja päiste kujundust koos tumedat režiimi arvestavate varjudega ning parandatud mitut tumeda režiimi kontrastiprobleemi (aktiivsete väljade sildid, allalaadimise edenemise protsendid).
+- ✨ **Kogu rakenduse ümberkujundus**: Ulatuslik visuaalne ja kasutuskogemuse värskendus dialoogiakendes, meedialoendis/-pealkirjas, seadetes ja seadistusviisardis. Seadistusviisard on nüüd üles ehitatud nii, et igal ekraanil kuvatakse üks küsimus ning ekraani allosas on edenemisriba. Kõik sisestusaknad asendati ühtse, rakenduse kujundusega dialoogiaknaga ning PDF-i lehekülgede vahemiku valimiseks (väljaannetest ja lohistamise teel importimisel) kasutatakse nüüd vaba teksti sisestamise asemel pisipiltide ruudustikuga valijat. Lisati uus kiirjuhendi ringkäik, mis algab pärast seadistusviisardi lõpetamist. Samuti on värskendatud kaartide ja päiste kujundust koos tumedat režiimi arvestavate varjudega ning parandatud mitut tumeda režiimi kontrastiprobleemi (aktiivsete väljade sildid, allalaadimise edenemise protsendid).
 - ✨ **Seadete leht**: Leht on ümber kujundatud kahepaneeliliseks ning sellel on uus jaotis „Globaalsed eelistused“, kuhu tõsteti automaatse uuendamise ja beetauuenduste lülitid dialoogiaknast „Sellest rakendusest“ (mis on nüüd puhtalt informatiivne).
 - ✨ **Nupp „Lisa juurde meediafaile“**: Lisati seade, millega saab täpselt valida, millistes koosoleku jaotistes kuvatakse otseteenupp „Lisa juurde meediafaile“, ning seade nupu kompaktse (ainult ikooniga) režiimi jaoks.
 - ✨ **Meedialoend**: Lisatavad elemendid näitavad nüüd tühja ala asemel laadimise kohatäiteid, meediarühmade märgil näidatakse peidetud elementide arvu (nt „9 kirjet (2 peidetud)“), rühma sees olevaid elemente saab lohistades ümber järjestada ning väga kitsa akna korral muutuvad elemendid kompaktseteks kohtspikriga kiipideks, et rida ei oleks liiga täis.
@@ -146,14 +146,14 @@ Täielik nimekiri versioonide vahelistest muudatustest on esitatud failis CHANGE
 ### ✨ Uued funktsioonid
 
 - ✨ **Seotud heliesitus**: Lisati tugi ühe faili heli ja teise faili video üheaegseks esitamiseks. See võib olla kasulik muusikaga saadetud slaidide esitamisel.
-- ✨ **Vaadatud meedia paigutused**: Lisati vaadatud meediaelementide ja jaotiste järjekorra salvestamine vaadatud kaustade vahel. See tagab, et meedianimekiri kuvatakse ühtmoodi ka siis, kui jälgitav kaust sünkroonitakse eri seadmete vahel.
+- ✨ **Vaadatud meedia paigutused**: Lisati vaadatud meediaelementide ja jaotiste järjekorra salvestamine vaadatud kaustade vahel. See tagab, et meedialoend kuvatakse ühtmoodi ka siis, kui jälgitav kaust sünkroonitakse eri seadmete vahel.
 
 ## v26.6.1
 
 ### ✨ Uued funktsioonid
 
 - ✨ **Meediaeelvaade**: Lisati reaalajas töötav meediaeelvaate kiht, mida saab sisse ja välja lülitada seadete menüüs või ekraanil kuvatavas hüpikaknas.
-- ✨ **Meedia otsimine**: Meedia nimekirja on lisatud kiirotsingukast, mis võimaldab meediat pealkirja järgi kiiresti üles leida. Selle kasutamiseks piisab, kui kasutada otsingu jaoks tavapärast klahvikombinatsiooni (Ctrl+F või Cmd+F).
+- ✨ **Meedia otsimine**: Meedialoendisse on lisatud kiirotsingukast, mis võimaldab meediat pealkirja järgi kiiresti üles leida. Selle kasutamiseks piisab, kui kasutada otsingu jaoks tavapärast klahvikombinatsiooni (Ctrl+F või Cmd+F).
 - ✨ **Seadete filtreerimine**: Seadete lehele on lisatud filtri lahter, mis võimaldab seadeid otsida märksõna või kategooria järgi. Selle kasutamiseks klõpsa lihtsalt seadete lehe paremas ülemises nurgas asuvat otsingunuppu või kasuta otsinguks tavapärast klahvikombinatsiooni (Ctrl+F või Cmd+F). See võimaldab sul leida seadeid märksõna või kategooria järgi.
 - ✨ **Hoiatus taustamuusika kattumise kohta**: Lisati hoiatus, kui meedia käivitatakse ajal, mil taustamuusika juba mängib. Kasutajad saavad teate kaudu taustamuusika peatada.
 
@@ -181,7 +181,7 @@ Täielik nimekiri versioonide vahelistest muudatustest on esitatud failis CHANGE
 
 ### ✨ Uued funktsioonid
 
-- ✨ **Koosoleku ajamõõtja**: Lisatud on uus koosoleku taimeri funktsioon. See on vabatahtlik ja soovi korral saab selle lülitada sisse täpsemates seadetes. Taimerit saab kasutada selleks, et meediaoperaator saaks jälgida koosoleku osade kestust, või selleks, et kuvada praeguse koosoleku osa kestus spetsiaalsel ekraanil, mida näeb ainult kõnepidaja.
+- ✨ **Koosoleku taimer**: Lisatud on uus koosoleku taimeri funktsioon. See on vabatahtlik ja soovi korral saab selle lülitada sisse täpsemates seadetes. Taimerit saab kasutada selleks, et meediaoperaator saaks jälgida koosoleku osade kestust, või selleks, et kuvada praeguse koosoleku osa kestus spetsiaalsel ekraanil, mida näeb ainult kõnepidaja.
 
 ## v26.3.0
 
@@ -224,7 +224,7 @@ Täielik nimekiri versioonide vahelistest muudatustest on esitatud failis CHANGE
 - ✨ **Mitme valiku kontekstimenüü**: Lisatud tugi parema hiireklõpsuga menüü toimingutele, kui on valitud mitu meediaelementi.
 - ✨ **Klaviatuuri kiirklahvid**: Lisatud `Ctrl/Cmd+A` kõigi meediumite valimiseks, `H` valitud meediumite peitmiseks ja `Shift+Üles/Alla` klaviatuuri valikute navigeerimiseks.
 - ✨ **Vahitorni-uurimise videote seaded**: Lisatud säte, mis võimaldab välistada Vahitorni-uurimise lisavideod.
-- ✨ **Kokkuvõtlikud osad**: Lisatud võimalus kokku võtta osad, mis ei ole seotud koosolekute päevadega, et saada selgem ülevaade.
+- ✨ **Ahendatavad jaotised**: Lisatud võimalus ahendada jaotised, mis ei ole seotud koosolekute päevadega, et saada selgem ülevaade.
 - ✨ **JW Events veebisait**: Lisati võimalus esitada JW Events veebisait lisaks peamisele ametlikule veebisaidile.
 - ✨ **Esitusloendi importimise kohandamine**: võimaldab kohandada eesliidet, mis lisatakse meediaelementidele JW esitusloendite importimisel.
 - ✨ **Veebisaidi peegeldamise navigeerimine**: Lisatud lüliti, mis navigeerib automaatselt meedialoendisse pärast veebisaidi peegeldamise peatamist.
@@ -285,14 +285,14 @@ Täielik nimekiri versioonide vahelistest muudatustest on esitatud failis CHANGE
 ### ✨ Uued funktsioonid
 
 - ✨ **Meediaakna üleminekud**: Lisatud on uus täiustatud säte, mis võimaldab meediaaknal sujuvalt sisse ja välja tuhmuda, pakkudes sõbralikumat visuaalseid üleminekuid.
-- ✨ **Pildi kestuse kontroll ja esituse jälgimine**: Lisatud pildi kestuse kontroll ja esituse jälgimise võimalus korduvate osade jaoks.
+- ✨ **Pildi kestuse kontroll ja esituse jälgimine**: Lisatud pildi kestuse kontroll ja esituse jälgimise võimalus korduvate jaotiste jaoks.
 
 ## v25.8.1
 
 ### ✨ Uued funktsioonid
 
 - ✨ **Kohandatud meediajaotised**: Täielik süsteem kohandatud meediajaotiste loomiseks, redigeerimiseks ja haldamiseks, värvide kohandamise ja drag-and-drop-funktsiooniga ümberjärjestamise võimalusega.
-- ✨ **Meedia jaotised**: Lisa meedia nimekirjadesse pealkirjadega jaotised, et neid paremini organiseerida, kasutades ülemise/alumise paigutuse valikuid.
+- ✨ **Meedia eraldajad**: Lisa meedialoenditesse pealkirjadega eraldajad, et neid paremini organiseerida, kasutades ülemise/alumise paigutuse valikuid.
 - ✨ **Jaotise kordusrežiim**: võimaldab pidevat taasesitust kindlate jaotiste piires, et saavutada sujuv meedia esitus.
 - ✨ **Zoom-koostöö**: ekraani jagamise automaatne käivitamine/peatamine kooskõlas meedia taasesitusega.
 
