@@ -48,7 +48,7 @@ I mātua pi’ihia na teie fa’anahora’a iā JWMMF (JW Meeting Media Fetcher)
 Nō te mau putuputura’a a te amuiraa **’āmui (i te Piha ’e nā roto ia Zoom)** ’aore rā **i te Piha ana’e**, tē vai ra i roto i te rāve’a fa’aitera’a media:
 
 - **Mau fa’aterera’a media hōhonu**: Mau ho’ho’a media ri’i ’e te rāve’a fa’arahi ’e te fa’ahu’e
-- **Fa’aa’ano i te taime**: ’A fa’anaho i te taime ha’amatara’a ’e te taime fa’ahope’ara’a ta’a ’ē nō te fa’ata’ira’a media
+- **Fa’aa’ano i te taime**: ’A fa’anaho i te taime ha’amatara’a ’e te taime fa’a’otira’a ta’a ’ē nō te fa’ata’ira’a media
 - **Mau fa’aterera’a fa’ata’ira’a**: Mau pitopito fa’ahoromāha/fa’ata’i/fa’ahope ’ōhie ma te mau rāve’a ’ōpau o te pitopitora’a parau
 - **Hi’opo’a-mua-ra’a ora e te fa’atere-re’a**: A hi’opo’a-mua i te fa’a’ite-ra’a i te feiā mata’ita’i, e mai te peu e hina’aro ’oe, a fa’atere i te vitiviti o te fa’aro’o aore rā o te video
 - **Tōturu nō te tahi mau pāpau uira**: ’Ite-i’oa-noa-ra’a ’e te fa’aterera’a o te pāpau uira nō rati
@@ -83,7 +83,7 @@ Nō te mau putuputura’a a te amuiraa **’āmui (i te Piha ’e nā roto ia Zo
 - **Fā’ari parau tufahia**: ’A ’āmui otometi i te media i te mau putuputura’a mai roto mai i te hō’ē fā’ari parau e tū’ati-noa-hia e Dropbox, OneDrive, iCloud Drive ’aore rā Google Drive
 - **Hāpono-fa’aho’i-ra’a media**: E hāpono-fa’aho’i i’oa-noa i te media i roto i te mau rāfao, fa’anahohia mā te tai’o mahana
 - **Te fa’a’itera’a pae natirara**: Fa’a’ite i te pae natirara mana i ni’a i te mau piha hi’o nō rāpae
-- **Te taime o te putuputura’a**: Tei mā’itihia te ha’amaramarama taime no te faito i te mau tuha’a o te putuputura’a
+- **Te fa’atere-hora nō te putuputura’a**: Tei mā’itihia te ha’amaramarama taime no te faito i te mau tuha’a o te putuputura’a
 - **Te mau tauturu nō te haruharu-reo i te putuputura’a**: A fa’atere i te haruharu-reo OBS aore rā i te tahi atu fa’anahora’a haruharu-reo i rapae
 - **Mau rāve’a ’atuna’o**: E nehenehe e fa’anaho i te mau rāve’a ’atuna’o nō te tahi atu mau ’ohipa
 - **Te mau ti’ara’a taata rau**: A fa’atere i te mau amuira’a aore rā te mau pǔpǔ taa ’ē ma te mau ti’ara’a taata taa ’ē, ia amui ato’a te tāvaha-ra’a e te fa’ahapono-ra’a i te mau fa’anahora’a o te ti’ara’a taata
