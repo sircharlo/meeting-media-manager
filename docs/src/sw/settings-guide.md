@@ -187,17 +187,17 @@ Hii inafanya kazi tu kwa wasifu ulioongezwa kupitia utafutaji wa kutaniko na amb
 
 Huunganisha tena wasifu wa sasa na utafutaji wa kutaniko ili masasisho ya kiotomatiki ya siku na muda wa mkutano yaweze kuendelea. Huonekana tu baada ya jina la kutaniko kubadilishwa kwa mkono, kwa kuwa hilo ndilo huwa huvunja kiungo.
 
-#### Onyesha Upya Ratiba ya Mkutano {#refresh-meeting-schedule}
+#### Sasisha Ratiba ya Mkutano {#refresh-meeting-schedule}
 
 <!-- **Setting**: `reSyncMeetingScheduleButton` -->
 
 Sawazisha kwa mkono ratiba ya mkutano ya sasa na ya baadaye na taarifa kutoka tovuti rasmi.
 
-### Usaidizi wa Kusanidi Zoom kwa Washiriki wa Mbali {#zoom-display-setup-help}
+### Saidia Kusanidi Zoom kwa Washiriki wa Mbali {#zoom-display-setup-help}
 
 <!-- **Setting**: `zoomDisplaySetupHelp` -->
 
-Mtu anayetoa sehemu kutoka Zoom huonekana kwenye TV kupitia dirisha la Zoom, ambalo kwa kawaida hufichwa nyuma ya skrini ya media: ficha skrini ya media ili ulionyeshe. Kabla ya kila mkutano, M³ huuliza ikiwa kuna sehemu yoyote ya siku hiyo itakayotolewa na mtu aliye kwenye Zoom (kabla ya Mkutano wa Watu Wote, ikiwa mzungumzaji atakuwa kwenye Zoom). Ikiwa ndivyo, hukusaidia kuandaa dirisha la Zoom kwenye TV: huficha skrini ya media kwa muda mfupi ili uangalie kwamba dirisha la Zoom liko kwenye TV na linajaza skrini nzima, hueleza jinsi ya kulifanya liwe skrini nzima ikiwa haliko (bofya mara mbili katikati ya dirisha la Zoom), huonyesha tena skrini ya media juu ya dirisha la Zoom, hukuelekeza kwenye vitufe vinavyoficha na kuonyesha dirisha la Zoom wakati wa kulionyesha, kisha hukujulisha kila kitu kikiwa tayari.
+Mtu anayewasilisha sehemu kutoka Zoom huonekana kwenye TV kupitia dirisha la Zoom, ambalo kwa kawaida hufichwa nyuma ya skrini ya media: ficha skrini ya media ili ulionyeshe. Kabla ya kila mkutano, M³ huuliza ikiwa kuna sehemu yoyote ya siku hiyo itakayowasilishwa na mtu aliye kwenye Zoom (kabla ya Mkutano wa Watu Wote, ikiwa mzungumzaji atakuwa kwenye Zoom). Ikiwa ndivyo, hukusaidia kuandaa dirisha la Zoom kwenye TV: huficha skrini ya media kwa muda mfupi ili uangalie kwamba dirisha la Zoom liko kwenye TV na linajaza skrini nzima, hueleza jinsi ya kulifanya liwe skrini nzima ikiwa haliko (bofya mara mbili katikati ya dirisha la Zoom), huonyesha tena skrini ya media juu ya dirisha la Zoom, hukuelekeza kwenye vitufe vinavyoficha na kuonyesha dirisha la Zoom wakati wa kulionyesha, kisha hukujulisha kila kitu kikiwa tayari.
 
 **Meeting window view** ya Zoom ikiwekwa kwenye **Dual window**, Zoom huonyesha washiriki katika dirisha la pili linaloweza kubaki kwenye TV. [Kidhibiti cha Mikutano cha Zoom](#zoom-meeting-manager) kikiwa kimewashwa, M³ pia husogeza dirisha hilo hadi kwenye TV na kulifanya liwe skrini nzima kwa ajili yako.
 
@@ -225,11 +225,11 @@ Wezesha kipengele cha skrini ya media. Hili linahitajika ili kuonyesha media kwe
 
 **Chaguo-msingi**: `false`
 
-#### Wezesha Kionyeshi cha Media {#enable-media-preview}
+#### Wezesha Onyesho la Awali la Media {#enable-media-preview}
 
 <!-- **Setting**: `enableMediaPreview` -->
 
-Onyesha kionyeshi cha moja kwa moja cha dirisha la media wakati picha au video inaonyeshwa.
+Onyesha onyesho la awali la moja kwa moja la dirisha la media wakati picha au video inaonyeshwa.
 
 **Chaguo-msingi**: `true`
 
@@ -292,11 +292,11 @@ Wezesha mpito wa kufifia kuingia/kutoka dirisha la media linapoonyeshwa au kufic
 
 **Chaguo-msingi**: `true`
 
-#### Wezesha Udhibiti wa Kasi ya Uchezaji {#enable-playback-speed-control}
+#### Wezesha Udhibiti wa Kasi ya Kucheza {#enable-playback-speed-control}
 
 <!-- **Setting**: `enablePlaybackSpeedControl` -->
 
-Ruhusu kasi ya uchezaji wa sauti na video irekebishwe kutoka kwenye menyu ya muktadha ya kipengele cha media.
+Ruhusu kasi ya kucheza ya sauti na video irekebishwe kutoka kwenye menyu ya muktadha ya kipengele cha media.
 
 **Chaguo-msingi**: `false`
 
@@ -334,11 +334,11 @@ Usijumuishe picha za tanbihi za chini kwenye upakuaji wa media inapowezekana.
 
 **Chaguo-msingi**: `false`
 
-#### Ondoa Video Zaidi za Funzo la Mnara wa Mlinzi {#exclude-additional-watchtower-study-videos}
+#### Ondoa Video za Ziada za Funzo la Mnara wa Mlinzi {#exclude-additional-watchtower-study-videos}
 
 <!-- **Setting**: `excludeWtParagraphVideos` -->
 
-Ondoa video zaidi zinazorejelewa katika aya za Funzo la Mnara wa Mlinzi.
+Ondoa video za ziada zinazorejelewa katika aya za Funzo la Mnara wa Mlinzi.
 
 **Chaguo-msingi**: `false`
 
@@ -422,7 +422,7 @@ Folda inayojumuisha video za nyimbo za pinyin (k.m. `sjjm_s-Pi_CHS_066_r720P.mp4
 
 **Chaguo-msingi**: Tupu
 
-### Kuhamisha Media {#settings-guide-media-export}
+### Uhamishaji wa Media {#settings-guide-media-export}
 
 #### Wezesha Kuhamisha Media Kiotomatiki {#enable-media-auto-export}
 
@@ -536,7 +536,7 @@ Ushauri huchukua dakika moja kila mara. Ratiba ya mkutano, nyakati zilizopangwa 
 
 ### Rimoti ya Kipima Muda {#timer-remote}
 
-Kidhibiti cha mbali cha kipima muda sasa ni [mwonekano wa mbali](#remote-view), ukiwa na sehemu yake katika Mipangilio: mbali na kipima muda, unaweza kuonyesha hesabu ya kushuka hadi mkutano na mikono iliyoinuliwa ya Zoom. Wasifu uliokuwa na kidhibiti cha mbali cha kipima muda kimewashwa una mwonekano wa mbali umewashwa, unaoonyesha kipima muda, kwenye bandari hiyo hiyo. Kompyuta kibao huunganishwa mara moja kwa kutumia msimbo (ona [Uoanishaji wa Vifaa](#remote-view-pairing)).
+Kidhibiti cha mbali cha kipima muda sasa ni [mwonekano wa mbali](#remote-view), ukiwa na sehemu yake katika Mipangilio: mbali na kipima muda, unaweza kuonyesha hesabu kushuka hadi mkutano na mikono iliyoinuliwa ya Zoom. Wasifu uliokuwa na kidhibiti cha mbali cha kipima muda kimewashwa una mwonekano wa mbali umewashwa, unaoonyesha kipima muda, kwenye bandari hiyo hiyo. Kompyuta kibao huunganishwa mara moja kwa kutumia msimbo (ona [Uoanishaji wa Vifaa](#remote-view-pairing)).
 
 ### Miundo ya Onyesho la Kipima Muda {#timer-display-formats}
 
@@ -568,7 +568,7 @@ Bila mpangilio huu, funzo hupata muda wake wote hata likichelewa kuanza kwa kias
 
 Rekebisha ukubwa wa maandishi na rangi za kipima muda, na weka viashiria vya muda wa ziada kama vile rangi mbadala, kumeta-meta, na kuonyesha tu kiasi cha muda wa ziada uliopita katika hali ya kuhesabu kupanda.
 
-Ili tarakimu ziwe kubwa iwezekanavyo, weka **Ukubwa wa kipima muda** kuwa **Jaza dirisha**. Kisha muda wa siku, kipima muda cha sehemu na hesabu ya kushuka huwa vikubwa kadiri dirisha la kipima muda linavyoruhusu, bila kujali ukubwa wake.
+Ili tarakimu ziwe kubwa iwezekanavyo, weka **Ukubwa wa kipima muda** kuwa **Jaza dirisha**. Kisha muda wa siku, kipima muda cha sehemu na hesabu kushuka huwa vikubwa kadiri dirisha la kipima muda linavyoruhusu, bila kujali ukubwa wake.
 
 ## Mwonekano wa Mbali {#remote-view}
 
@@ -581,14 +581,14 @@ Ukiwashwa, M³ hutoa skrini ya kusoma tu kwenye mtandao wako wa ndani kwa ajili 
 Kinachoonyesha kina mpangilio wake kwa kila sehemu:
 
 - **Onyesha kipima muda cha mkutano**: sehemu inayopimwa muda, muda uliobaki na muda wa ziada, wakati wa mkutano. Hutolewa tu wakati kipima muda cha mkutano kikiwa kimewashwa.
-- **Onyesha hesabu ya kushuka hadi mkutano**: kabla ya mkutano, hesabu ya kushuka hadi muda wake wa kuanza, kutoka kwa ratiba ya mkutano. **Anza hesabu ya kushuka dakika hizi kabla** huweka wakati inapoonekana.
+- **Onyesha hesabu kushuka hadi mkutano**: kabla ya mkutano, hesabu kushuka hadi muda wake wa kuanza, kutoka kwa ratiba ya mkutano. **Anza hesabu kushuka dakika hizi kabla** huweka wakati inapoonekana.
 - **Onyesha mikono iliyoinuliwa kutoka Zoom**: washiriki wa Zoom ambao mkono wao umeinuliwa, kwa mpangilio walioinua. Hutolewa tu wakati tahadhari ya mikono iliyoinuliwa ya Kidhibiti cha Mikutano cha Zoom ikiwa imewashwa (Windows).
 - **Onyesha mikono iliyoinuliwa kama orodha kila wakati**: huonyesha mikono hiyo iliyoinuliwa kwenye orodha yenye nambari kando ya kipima muda hata bila **Mpangilio wa umakini** na bila picha au video, badala ya mkono mkubwa wa njano na mstari wa majina. Imezimwa kwa chaguo-msingi. Hutolewa tu wakati **Onyesha mikono iliyoinuliwa kutoka Zoom** imewashwa na **Mpangilio wa umakini**, ambao huiorodhesha kila wakati, umezimwa.
 - **Onyesha dirisha la media** (beta): picha na video ambazo dirisha la media huonyesha (ona [Dirisha la Media](#remote-view-media)).
 
 Wakati hakuna kitu kingine cha kuonyesha, skrini huonyesha muda wa siku. **Weka skrini imewaka** (imewashwa kwa chaguo-msingi) ikiwa imewashwa, ukurasa huweka skrini ya kifaa ikiwa macho wakati umeufungua, ili kompyuta kibao iliyo kwenye stendi ya hotuba isizime au kutiwa giza katikati ya sehemu. Hili huwekwa hapa, kwenye M³, si kwenye kifaa. Kivinjari kisiporuhusu hilo kwenye anwani ya kawaida ya HTTP ya ukurasa, hucheza video isiyo na sauti ili kuweka skrini imewaka badala yake.
 
-**Chaguo-msingi**: `false`; ikiwashwa, kipima muda, hesabu ya kushuka (kuanzia dakika 10 kabla) na mikono iliyoinuliwa huonyeshwa.
+**Chaguo-msingi**: `false`; ikiwashwa, kipima muda, hesabu kushuka (kuanzia dakika 10 kabla) na mikono iliyoinuliwa huonyeshwa.
 
 ### Dirisha la Media (Beta) {#remote-view-media}
 
@@ -631,7 +631,7 @@ Kwenye iPad au iPhone, mwonekano wa mbali ulioongezwa kwenye Skrini ya Mwanzo hu
 
 Bandari ya mtandao ambayo mwonekano wa mbali hutolewa kwayo. Ibadilisha tu ikiwa programu nyingine tayari inaitumia. Anwani za kufungua kwenye kifaa zimeorodheshwa chini ya mpangilio huu, pamoja na kitufe cha kunakili, na ya kwanza ni ile ambayo kompyuta hii inatumia kwenye mtandao (si ile ya adapta pepe, kama vile ya WSL, ya mashine pepe au ya VPN).
 
-Ikiwa ukurasa unafunguka kwenye kompyuta hii lakini si kwenye kompyuta kibao, kuna uwezekano mkubwa kwamba Firewall ya Windows inaizuia. Windows huuliza mara moja ikiwa M³ inaweza kupokea miunganisho, na ikiwa swali hilo lilipuuzwa, au M³ iliruhusiwa tu kwenye mitandao ya kibinafsi wakati mtandao wa kompyuta ni wa umma, itaendelea kuizuia bila kuuliza tena. Kwenye Windows, M³ huonya kuhusu hilo chini ya anwani, na **Ruhusu katika Firewall ya Windows** huruhusu ukurasa kupita baada ya Windows kuomba ruhusa ya msimamizi. Toleo la Microsoft Store huruhusu hilo linaposakinishwa.
+Ikiwa ukurasa unafunguka kwenye kompyuta hii lakini si kwenye kompyuta kibao, kuna uwezekano mkubwa kwamba Windows Firewall inaizuia. Windows huuliza mara moja ikiwa M³ inaweza kupokea miunganisho, na ikiwa swali hilo lilipuuzwa, au M³ iliruhusiwa tu kwenye mitandao ya kibinafsi wakati mtandao wa kompyuta ni wa umma, itaendelea kuizuia bila kuuliza tena. Kwenye Windows, M³ huonya kuhusu hilo chini ya anwani, na **Ruhusu kwenye Windows Firewall** huruhusu ukurasa kupita baada ya Windows kuomba ruhusa ya msimamizi. Toleo la Microsoft Store huruhusu hilo linaposakinishwa.
 
 **Chaguo-msingi**: `8787`
 
@@ -677,15 +677,15 @@ Zoom haitoi kiolesura sahihi cha kazi za kiotomatiki, kwa hiyo M³ huendesha pro
 
 **Chaguo-msingi**: `Ctrl+Alt+Escape`
 
-#### Msaidizi wa Mkono Uliyoinuliwa {#zoom-meeting-manager-hand-alert}
+#### Msaidizi wa Mikono Iliyoinuliwa {#zoom-meeting-manager-hand-alert}
 
 <!-- **Settings**: `zoomMeetingManagerHandAlert` -->
 
-Wakati wa mkutano, M³ hufuatilia orodha ya washiriki wa Zoom kutafuta mikono iliyoinuliwa, kila sekunde. Unaposhiriki kwenye Zoom, Zoom huficha dirisha lake la mkutano pamoja na orodha hiyo: M³ kisha hufungua orodha hiyo katika dirisha lake lenyewe kutoka kwenye upau wa kushiriki wa Zoom, ili kuendelea kuisoma. Mtu anapoinua mkono, arifa katika M³ hukuruhusu **kuondoa ukimya** wa mshiriki huyo kwa mbofyo mmoja, na akimaliza kuzungumza, **kumnyamazisha tena na kushusha mkono wake** kwa mbofyo mwingine. Kitufe cha Zoom kwenye kisiwa cha vitendo huorodhesha mikono iliyoinuliwa vikiwa na vitufe sawa. Kila kitendo huenda kwenye safu ya mshiriki huyo mwenyewe katika Zoom, kwa jina lake kamili; ikiwa washiriki wawili wana jina moja, M³ haimgusi yeyote.
+Wakati wa mkutano, M³ hufuatilia orodha ya washiriki wa Zoom kutafuta mikono iliyoinuliwa, kila sekunde. Unaposhiriki kwenye Zoom, Zoom huficha dirisha lake la mkutano pamoja na orodha hiyo: M³ kisha hufungua orodha hiyo katika dirisha lake lenyewe kutoka kwenye upau wa kushiriki wa Zoom, ili kuendelea kuisoma. Mtu anapoinua mkono, arifa katika M³ hukuruhusu kuondoa ukimya wa mshiriki huyo kwa mbofyo mmoja (**Ondoa ukimya**), na akimaliza kuzungumza, kumnyamazisha tena na kushusha mkono wake kwa mbofyo mwingine (**Nyamazisha na shusha mkono**). Kitufe cha Zoom kwenye kisiwa cha vitendo huorodhesha mikono iliyoinuliwa vikiwa na vitufe sawa. Kila kitendo huenda kwenye safu ya mshiriki huyo mwenyewe katika Zoom, kwa jina lake kamili; ikiwa washiriki wawili wana jina moja, M³ haimgusi yeyote.
 
 Ikiwa [kipima muda cha mkutano](#meeting-timer) kimewezeshwa, mkono mkubwa wenye jina la mshiriki pia huonekana kwenye onyesho la kipima muda kwa ajili ya mwenyekiti, na kitufe cha **Tahadhari ya mkono** kwenye vidirisha vya kipima muda na Zoom huuonyesha kwa mkono. Sehemu hii inahitaji onyesho la kipima muda; arifa na vitufe hufanya kazi bila hilo.
 
-Zoom huweka alama ya mikono iliyoinuliwa kwa lugha yake, kwa hiyo M³ kwanza inahitaji kujifunza jinsi: ukiwa na mkutano wako wazi katika Zoom, bonyeza **Jifunze jinsi Zoom inavyoweka alama ya mikono iliyoinuliwa**. M³ huinua mkono wako wenyewe, husoma jinsi Zoom inavyoonyesha alama yake kwenye orodha ya washiriki na chaguo lipi la menyu hushusha, kisha huushusha tena. Msaidizi wa usanidi hutoa pia hatua hii.
+Zoom marks raised hands in its own language, so M³ first needs to learn how: with your meeting open in Zoom, click **Open setup assistant**, then **Raise and lower my hand** at its raised hands step. M³ huinua mkono wako wenyewe, husoma jinsi Zoom inavyoonyesha alama yake kwenye orodha ya washiriki na chaguo lipi la menyu hushusha, kisha huushusha tena.
 
 **Chaguo-msingi**: `false`
 
@@ -698,7 +698,7 @@ M³ inaweza kuweka dirisha la mkutano la Zoom, na dirisha lake kuu mwenyewe, mah
 1. Kwenye ramani ya skrini zako jinsi zilivyopangwa, chagua skrini kwa ajili ya mkutano wa Zoom. Skrini ambayo dirisha la media huijaza haitolewi kamwe. Ikiwa skrini ya Zoom si ile ambayo M³ ipo, chagua kama Zoom inayo yenyewe au inaishiriki na M³ (M³ basi huhamia huko pia).
 2. Kwenye mchoro wa skrini hiyo kwa umbo lake halisi, buruta kigawanyaji ili kuishiriki kati ya M³ na Zoom. Inashikilia uwiano wa kawaida (nusu, theluthi, robo na kadhalika); shikilia `Alt` ili kuiburuta kwa uhuru. Kigawanyaji hakiweki dirisha kuwa dogo kuliko kiasi kinachowezekana: Zoom huhitaji nafasi zaidi wakati orodha yake ya washiriki ikiwa wazi. Kwenye skrini ya wima, madirisha mawili huwekwa moja juu ya jingine.
 
-Mara mkutano unapoanza, M³ hufungua orodha ya washiriki wa Zoom ikiwa uliomba hivyo, kisha huweka madirisha yote mawili mahali pake. Tangu hapo, huweka Zoom mahali inapostahili: Zoom inaposogeza au kubadilisha ukubwa wa dirisha lake lenyewe, baada ya kushiriki skrini au orodha yake ya washiriki inapofungwa au kufunguliwa, M³ hurudisha mahali pake. Ikiwa wewe mwenyewe unasogeza au kubadilisha ukubwa wa Zoom, M³ huiacha mahali ulipo iweka hadi mkutano unaofuata. Kila mara M³ inaposogeza Zoom yenyewe, arifa hufahamisha hivyo, ikiwa na vitufe viwili ikiwa hilo linaweza kukusumbua: **Acha Zoom kama ilivyo** huacha kufanya hivyo hadi M³ ianzishwe upya, na **Zima hili** huzima mpangilio wa madirisha hadi uiwashwe tena hapa. Skrini zinapounganishwa au kuondolewa, M³ hupanga madirisha tena; ikiwa skrini ya Zoom haipo tena, Zoom hushiriki skrini ya M³ na M³ hukujulisha hivyo.
+Mara mkutano unapoanza, M³ hufungua orodha ya washiriki wa Zoom ikiwa uliomba hivyo, kisha huweka madirisha yote mawili mahali pake. Tangu hapo, huweka Zoom mahali inapostahili: Zoom inaposogeza au kubadilisha ukubwa wa dirisha lake lenyewe, baada ya kushiriki skrini au orodha yake ya washiriki inapofungwa au kufunguliwa, M³ hurudisha mahali pake. Ikiwa wewe mwenyewe unasogeza au kubadilisha ukubwa wa Zoom, M³ huiacha mahali ulipo iweka hadi mkutano unaofuata. Kila mara M³ inaposogeza Zoom yenyewe, arifa hufahamisha hivyo, ikiwa na vitufe viwili ikiwa hilo linaweza kukusumbua: **Acha Zoom kama ilivyo** huacha kufanya hivyo hadi M³ ianzishwe upya, na **Zima** huzima mpangilio wa madirisha hadi uiwashwe tena hapa. Skrini zinapounganishwa au kuondolewa, M³ hupanga madirisha tena; ikiwa skrini ya Zoom haipo tena, Zoom hushiriki skrini ya M³ na M³ hukujulisha hivyo.
 
 Wakati Zoom inaposhiriki dirisha la media, huficha dirisha lake la mkutano, kutia ndani orodha ya washiriki. **Onyesha orodha ya washiriki wakati wa kushiriki** ikiwa imewashwa, M³ hufungua orodha ya washiriki ya Zoom katika dirisha lake lenyewe, mahali pa Zoom, ili uone kama kuna mtu anayeinua mkono ili kutoa maoni. Ikiwa utaifunga, hubaki imefungwa hadi kushiriki kunakofuata; Zoom huiweka imefungwa yenyewe kushiriki kunapoisha, na dirisha lake la mkutano hurudi mahali pake.
 
@@ -724,7 +724,7 @@ Wezesha miunganisho ya OBS Studio kwa kubadilisha scene kiotomatiki.
 
 **Usanidi wa Sauti Unahitajika**: Miunganisho ya OBS Studio hushughulikia kushiriki skrini tu. Sauti kutoka media ya M³ **haisambazwi kiotomatiki** kwa washiriki wa Zoom unapotumia OBS Studio. Lazima usanidi mipangilio ya Sauti Asili ya Zoom au utumie “Share Computer Sound” ili kuhakikisha washiriki wa mkutano wanaweza kusikia media. Tazama [Mwongozo wa Mtumiaji](/user-guide#audio-configuration) kwa maelekezo ya kina ya usanidi wa sauti.
 
-**Dokezo**: Miunganisho ya Zoom hutumia kushiriki skrini asili ya Zoom, ambayo hushughulikia sauti kwa urahisi zaidi kuliko miunganisho ya OBS Studio.
+**Kumbuka**: Miunganisho ya Zoom hutumia kushiriki skrini asili ya Zoom, ambayo hushughulikia sauti kwa urahisi zaidi kuliko miunganisho ya OBS Studio.
 
 :::
 
@@ -882,13 +882,13 @@ Onyesha kishikio kidogo kwenye kila kipengele cha media ili kukiburuta ukipange 
 
 **Chaguo-msingi**: `true`
 
-### Maelezo ya Media {#media-notes}
+### Madokezo ya Media {#media-notes}
 
-#### Maelezo kwenye Vipengele vya Media {#enable-media-item-notes}
+#### Madokezo kwenye Vipengele vya Media {#enable-media-item-notes}
 
 <!-- **Setting**: `enableMediaItemNotes` -->
 
-Ongeza dokezo fupi kwenye kipengele chochote cha media, kwa **Ongeza dokezo** kwenye menyu yake: kwa mfano, neno au kirai ambacho mzungumzaji atatumia kama ishara ya kuonyesha picha au video wakati wa hotuba ya watu wote. Dokezo huonekana chini ya jina la kipengele, kwenye M³ tu. Halionyeshwi kamwe kwenye skrini ya media au mwonekano wa mbali, halitumiki kamwe kwa majina ya faili zinazohamishwa, na haliingizwi kamwe kwenye ripoti za hitilafu. Jina la kipengele chenyewe husalia kama lilivyo. Kuzima mpangilio huu huficha maelezo bila kuyafuta.
+Ongeza dokezo fupi kwenye kipengele chochote cha media, kwa **Ongeza dokezo** kwenye menyu yake: kwa mfano, neno au kirai ambacho mzungumzaji atatumia kama ishara ya kuonyesha picha au video wakati wa hotuba ya watu wote. Dokezo huonekana chini ya jina la kipengele, kwenye M³ tu. Halionyeshwi kamwe kwenye skrini ya media au mwonekano wa mbali, halitumiki kamwe kwa majina ya faili zinazohamishwa, na haliingizwi kamwe kwenye ripoti za hitilafu. Jina la kipengele chenyewe husalia kama lilivyo. Kuzima mpangilio huu huficha madokezo bila kuyafuta.
 
 **Chaguo-msingi**: `false`
 
@@ -956,7 +956,7 @@ Mpangilio huu hutumiwa na wasifu wote, hivyo umewekwa alama **Wasifu wote**. Kat
 
 **Chaguo-msingi**: `true`
 
-### Eneo la Hatari {#danger-zone}
+### Eneo Hatari {#danger-zone}
 
 :::warning Onyo
 
@@ -964,7 +964,7 @@ Mipangilio hii inapaswa kubadilishwa tu ikiwa unaelewa athari zake.
 
 :::
 
-Mpangilio wa uharakishaji wa picha ulio hapa chini hutumiwa na wasifu wote, hivyo umewekwa alama **Wasifu wote**. Katika Mipangilio ya M³, upo kwenye kadi ya **Mapendeleo ya jumla**.
+Mpangilio wa uharakishaji wa michoro ulio hapa chini hutumiwa na wasifu wote, hivyo umewekwa alama **Wasifu wote**. Katika Mipangilio ya M³, upo kwenye kadi ya **Mapendeleo ya jumla**.
 
 #### URL ya Msingi {#base-url}
 
@@ -974,7 +974,7 @@ Kikoa cha msingi kinachotumiwa kupakua machapisho na media.
 
 **Chaguo-msingi**: `jw.org`
 
-#### Uharakishaji wa Picha {#disable-hardware-acceleration}
+#### Uharakishaji wa Michoro {#disable-hardware-acceleration}
 
 <!-- **Setting**: `graphicsMode` -->
 
@@ -982,17 +982,17 @@ Chagua jinsi M³ inavyotumia GPU kwenye kompyuta hii. Huu ni mpangilio wa kompyu
 
 **Chaguo**:
 
-- **Uharakishaji kamili**: kila kitu huchorwa na kusimbuliwa na GPU. Utendaji bora; tumia hii usipoona hitilafu za picha.
-- **Kiolesura cha programu, video kwa maunzi**: kiolesura huchorwa kwenye CPU huku usimbuaji na uonyeshaji wa video vikibaki kwenye GPU. Huifanya video iende laini, lakini kusogeza ukurasa na kuhamisha madirisha kunaweza kuwa polepole zaidi. Hili ndilo suluhisho linalopendekezwa kwa hitilafu za picha, kumeremeta au skrini nyeusi.
+- **Uharakishaji kamili**: kila kitu huchorwa na kusimbuliwa na GPU. Utendaji bora; tumia hii usipoona hitilafu za michoro.
+- **Kiolesura cha programu, video kwa maunzi**: kiolesura huchorwa kwenye CPU huku usimbuaji na uonyeshaji wa video vikibaki kwenye GPU. Huifanya video iende laini, lakini kusogeza ukurasa na kuhamisha madirisha kunaweza kuwa polepole zaidi. Hili ndilo suluhisho linalopendekezwa kwa hitilafu za michoro, kumulika au skrini nyeusi.
 - **Kwa programu tu**: haitumii GPU kabisa. Chaguo la polepole zaidi kwa video; litumie tu ikiwa hali nyingine bado zinaonyesha matatizo.
 
 **Chaguo-msingi**: Uharakishaji kamili
 
-#### Ficha Kikumbusho cha Uongezaji Kasi wa Maunzi {#suppress-hardware-acceleration-reminder}
+#### Zima Kikumbusho cha Uharakishaji wa Maunzi {#suppress-hardware-acceleration-reminder}
 
 <!-- **Setting**: `suppressHardwareAccelerationReminder` -->
 
-Ficha kikumbusho kwamba hali ya picha ya programu imewashwa. Kikumbusho huelekeza kwenye mpangilio wa picha, ambapo uharakishaji unaweza kuwashwa tena.
+Ficha kikumbusho kwamba hali ya michoro ya programu imewashwa. Kikumbusho huelekeza kwenye mpangilio wa michoro, ambapo uharakishaji unaweza kuwashwa tena.
 
 **Chaguo-msingi**: `false`
 
@@ -1034,4 +1034,4 @@ Zima kabisa upakuaji wa media kiotomatiki. Tumia hili tu kwa wasifu ambao utatum
 - Ikiwa utendaji ni wa polepole, jaribu kuwezesha kache ya ziada au kupunguza azimio
 - Ikiwa unakumbana na matatizo ya lugha, angalia mipangilio ya lugha ya kiolesura na ya media
 - Ikiwa washiriki wa Zoom hawasikii sauti ya media, sanidi mipangilio ya Sauti Asili ya Zoom au tumia “Share Computer Sound”
-- **Dokezo**: Fikiria kutumia miunganisho ya Zoom badala ya OBS Studio kwa ushughulikiaji rahisi wa sauti
+- **Kidokezo**: Fikiria kutumia miunganisho ya Zoom badala ya OBS Studio kwa ushughulikiaji rahisi wa sauti
