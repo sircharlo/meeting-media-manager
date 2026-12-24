@@ -13,4 +13,4 @@
 
 这里的任何操作都不会被保存，也不会被发送到任何地方。点击**重新开始**可以从头再来，也可以试试周末聚会。如果想给别人看这个演示，把这个页面的链接发给他们就可以了。
 
-要了解更多，请参阅[Zoom 节目步骤](/user-guide#zoom-part-steps)和[协助为远程参与者设置 Zoom](/settings-guide#zoom-display-setup-help)。
+要了解更多，请参阅 [Zoom 节目步骤](/user-guide#zoom-part-steps)和[协助为远程参与者设置 Zoom](/settings-guide#zoom-display-setup-help)。

@@ -39,8 +39,8 @@ features:
     title: Večjezična podpora
     details: Multimedijsko vsebino za shode je mogoče prenesti v več sto jezikih in za jezik vmesnika M³ uporabiti katerega koli od številnih razpoložljivih jezikov.
   - icon: 🧩
-    title: Združevanje
-    details: Brezhibno združevanje z Zoomom ali OBS Studiem za izboljšano upravljanje in predvajanje multimedijske vsebine med shodi.
+    title: Povezave
+    details: Brezhibna povezava z Zoomom ali programom OBS Studio za izboljšano upravljanje in predvajanje multimedijske vsebine med shodi.
   - icon: 📁
     title: Nadzor map
     details: Samodejno sinhronizira multimedijsko vsebino iz nadzorovanih map (na primer Dropbox ali OneDrive) ter omogoča izvoz multimedijske vsebine v izbrane mape.

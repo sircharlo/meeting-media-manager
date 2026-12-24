@@ -81,7 +81,7 @@ Vous pouvez importer des médias personnalisés de plusieurs façons :
 - **Glisser-déposer** : Faites glisser les fichiers directement dans M³
 - **Surveillance de dossiers** : Configurez un dossier surveillé pour les imports automatiques
 - **Fichiers JWPUB et listes de lecture** : Importez des publications et des listes de lecture
-- **Fichiers multimédias pour les discours publics** : Importez des fichiers JWPUB au format S-34 ou S-34mp pour les discours publics
+- **Médias du discours public** : Importez des fichiers JWPUB au format S-34 ou S-34mp pour les discours publics
 - **Outils pour la Bible et l'édition d'étude de la Bible** : Ajoutez des enregistrements audio de la Bible, des ressources multimédias depuis l'édition d'étude de la Bible ou des ressources multimédias de la Bible en langue des signes
 
 ### :speaker: Puis-je importer des enregistrements audio de la Bible ? {#audio-bible}

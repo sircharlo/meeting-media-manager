@@ -81,7 +81,7 @@ Puedes importar archivos multimedia personalizados de varias maneras:
 - **Arrastrar y soltar**: Arrastra archivos directamente a M³
 - **Supervisión de carpetas**: Configura una carpeta supervisada para importar archivos automáticamente
 - **Archivos JWPUB y listas de reproducción**: Importa publicaciones y listas de reproducción
-- **Archivos multimedia de discursos públicos**: Importa archivos JWPUB S-34 o S-34mp para los archivos multimedia de discursos públicos
+- **Archivos multimedia del discurso público**: Importa archivos JWPUB S-34 o S-34mp para los archivos multimedia de discursos públicos
 - **Herramientas de la Biblia y la Biblia de estudio**: Añade grabaciones de audio de la Biblia, archivos multimedia de la Biblia de estudio o de la Biblia en lenguaje de señas
 
 ### :speaker: ¿Puedo importar grabaciones de audio de la Biblia? {#audio-bible}

@@ -210,7 +210,7 @@ A háttérzene automatikusan elindul az összejövetel előtt és a megfelelő i
 4. **Kézi vezérlés** – Az állapotjelző sávon található zene gombbal indíthatja el/állíthatja le kézzel a lejátszást
 5. **Újraindítás** – Egy kattintással folytathatja a zene lejátszását az összejövetel után
 
-## Zoom integráció {#user-guide-zoom-integration}
+## Zoom-integráció {#user-guide-zoom-integration}
 
 Az M³ integrálható a Zoommal az automatikus képernyőmegosztáshoz:
 
@@ -229,19 +229,19 @@ Aki a Zoomon keresztül tart programrészt, azt a tévén a Zoom ablakában lát
 - **A beállítás megismétlése** – Ha a mai összejövetelhez újra végig szeretne menni a beállításon, például mert kiderül, hogy egy előadó a Zoomon keresztül csatlakozik, válassza a **Média hozzáadása** › **Zoom beállítása a távoli résztvevők számára** lehetőséget, vagy a Zoom-értekezletkezelő ablakában a **További lehetőségek** › **Zoom beállítása a távoli résztvevők számára** lehetőséget. Ez a programrészekkel kezdődik.
 - **Bármelyik napon** – A kiválasztott nap összejövetelének programrészeit a **Média hozzáadása** › **Zoomos programrészek lépései** menüpontban módosíthatja. Ha egy programrész jelölését megszünteti, a két lépése törlődik; a bejelölt programrész a szakasza végén kapja meg a lépéseit. Egy lépés kuka ikonja is törli a hozzá tartozó programrész mindkét lépését.
 
-## OBS Studio integráció {#user-guide-obs-integration}
+## OBS Studio-integráció {#user-guide-obs-integration}
 
 ### Az OBS-integráció beállítása {#user-guide-obs-setup}
 
 Az M³ használata az OBS Studio programmal hibrid összejövetelekhez:
 
 1. **OBS Studio telepítése** – Töltse le és telepítse az OBS Studio programot
-2. **WebSocket engedélyezése** – Telepítse a WebSocket bővítményt az OBS programban
-3. **M³ konfigurálása** – Adja meg az OBS portot és jelszót az M³ beállításaiban
+2. **WebSocket engedélyezése** – Telepítse a WebSocket-bővítményt az OBS programban
+3. **M³ konfigurálása** – Adja meg az OBS-portot és -jelszót az M³ beállításaiban
 4. **Jelenetek beállítása** – Jelenetek létrehozása kamerához, médiához és egyéb tartalmakhoz
 5. **Teszt** – Ellenőrizze, hogy a lejátszás megfelelően működik-e
 
-### OBS jelenetkezelés {#obs-scene-management}
+### OBS-jelenetkezelés {#obs-scene-management}
 
 Az M³ a bemutatás során automatikusan vált az OBS-jelenetek között:
 
@@ -251,7 +251,7 @@ Az M³ a bemutatás során automatikusan vált az OBS-jelenetek között:
 - **Automatikus váltás** – A jelenetek a médiatípus és a beállítások alapján cserélődnek
 - **Felvételvezérlők** – Ha engedélyezve vannak, az M³ az OBS felugró ablakából el tudja indítani és le tudja állítani az OBS-felvételt
 
-### Haladó OBS funkciók {#advanced-obs}
+### Haladó OBS-funkciók {#advanced-obs}
 
 #### Ne osszon meg automatikusan képeket {#user-guide-postpone-images}
 
@@ -323,7 +323,7 @@ Az M³ a számítógépen hanggal együtt játssza le a médiát, de ez a hang *
 Adja hozzá saját médiafájljait az M³-hoz:
 
 1. **Fájl importálása** – Az importálás gombbal videókat, képeket vagy hangfájlokat adhat hozzá
-2. **Húzás és elhelyezés** – Húzza a fájlokat közvetlenül az M³-ba
+2. **Húzás** – Húzza a fájlokat közvetlenül az M³-ba
 3. **Megosztott mappa** – Média automatikus hozzáadása egy olyan mappából, amelyet a Dropbox, a OneDrive, az iCloud Drive vagy a Google Drive szinkronizál
 4. **JWPUB-fájlok és lejátszási listák** – Kiadványok és lejátszási listák importálása
 5. **Nyilvános előadások médiája (S-34 / S-34mp)** – A nyilvános előadások médiájának importálása S‑34 vagy S‑34mp JWPUB-fájlokból
@@ -360,10 +360,10 @@ Adjon hozzá médiát egy olyan mappából, amelyet egy felhőtárhely-alkalmaz�
 1. **Bekapcsolás** – Válaszoljon „Igen”-nel, amikor a beállítási varázsló a felhőtárhely-alkalmazásokról kérdez, vagy lépjen a **Beállítások** > **Integrációk** > **Megosztott mappa** menüpontra, és kapcsolja be a **Média hozzáadása megosztott mappából** beállítást
 2. **A mappa kiválasztása** – Válasszon egy mappát a felhőtárhely-alkalmazásában, lehetőleg egy új mappát, amelyet csak erre használ
 3. **Dátummal ellátott mappák** – Az M³ minden közelgő összejövetelhez létrehoz benne egy mappát, amelynek neve az összejövetel dátuma év-hónap-nap formában, majd a hét napja (például `2026-03-25 szerda`)
-4. **Fájlok hozzáadása** – Tegyen fényképeket, videókat, hangfájlokat vagy JW Library lejátszási listákat egy összejövetel mappájába, és ezek automatikusan bekerülnek az adott összejövetel médialistájába. Másik naphoz hozzon létre egy ugyanígy elnevezett mappát
+4. **Fájlok hozzáadása** – Tegyen fényképeket, videókat, hangfájlokat vagy JW Library-lejátszási listákat egy összejövetel mappájába, és ezek automatikusan bekerülnek az adott összejövetel médialistájába. Másik naphoz hozzon létre egy ugyanígy elnevezett mappát
 5. **Korábbi mappák** – Ha egy hét véget ért, az M³ törli az adott hét mappáit és a bennük lévő fájlokat mindenki számára, aki a megosztott mappát használja. Ha meg szeretné tartani őket, kapcsolja ki a **Korábbi összejövetelek mappáinak törlése** beállítást
 
-### Médiaexport {#user-guide-media-export}
+### Média exportálása {#user-guide-media-export}
 
 A média automatikus exportálása rendezett mappákba:
 
@@ -372,7 +372,7 @@ A média automatikus exportálása rendezett mappákba:
 3. **Automatikus rendezés** – A fájlok dátum és szakasz szerint vannak rendezve
 4. **Formátumbeállítások** – Konvertálja a fájlokat MP4 formátumba a jobb kompatibilitás érdekében
 
-## Weboldal Prezentációja {#website-presentation}
+## Weboldal megjelenítése {#website-presentation}
 
 ### A hivatalos weboldal bemutatása {#presenting-the-website}
 
@@ -388,8 +388,8 @@ Ossza meg a hivatalos weboldalt külső kijelzőkön:
 - **Tükrözés indítása** – A weboldal ablakának megjelenítése a médiamegjelenítésen a hallgatóság számára
 - **Tükrözés leállítása** – A weboldal megjelenítésének leállítása és visszatérés az éviszöveghez vagy a médiamegjelenítés hátteréhez
 - **Navigáció** – Szabványos böngésző navigációs vezérlők
-- **Frissítés** – Az aktuális oldal újratöltése
-- **Bezárás** – Kilépés a weboldal prezentációs módjából
+- **Frissít** – Az aktuális oldal újratöltése
+- **Bezár** – Kilépés a weboldal prezentációs módjából
 - **Automatikus visszatérés** – Igény szerint automatikus visszatérés a médialistához a weboldal tükrözésének leállítása után
 
 ## Összejövetel-felvételek {#meeting-recordings}
@@ -430,9 +430,9 @@ Konfiguráljon egyéni billentyűparancsokat a hatékony működés érdekében:
 - Ellenőrizze az internetkapcsolatot
 - Ellenőrizze, hogy a média elérhető-e a kiválasztott nyelven
 
-#### Az OBS integráció nem működik {#user-guide-obs-not-working}
+#### Az OBS-integráció nem működik {#user-guide-obs-not-working}
 
-- Ellenőrizze, hogy az OBS WebSocket bővítmény telepítve van-e
+- Ellenőrizze, hogy az OBS WebSocket-bővítmény telepítve van-e
 - Ellenőrizze a port és a jelszó beállításait
 - Győződjön meg arról, hogy az OBS fut
 
@@ -477,9 +477,9 @@ Ha problémákba ütközik:
 2. **Keressen problémákat** – Keressen hasonló problémákat a GitHubon
 3. **Problémák jelentése** – Hozzon létre egy új problémát (New Issue) részletes leírással
 
-## Bevált Gyakorlatok {#best-practices}
+## Bevált gyakorlatok {#best-practices}
 
-### Összejövetelek Előtt {#before-meetings}
+### Összejövetelek előtt {#before-meetings}
 
 1. **Letöltések ellenőrzése** – Győződjön meg arról, hogy minden média letöltésre került
 2. **Berendezések tesztelése** – Ellenőrizze a kijelzők és a hang működését

@@ -58,7 +58,7 @@ Avvia automaticamente M³ all'accensione del computer.
 
 **Predefinito**: `false`
 
-## Adunanze di congregazione {#congregation-meetings}
+## Adunanze della congregazione {#congregation-meetings}
 
 ### Nome della congregazione {#congregation-name}
 
@@ -162,9 +162,9 @@ La data della prossima Commemorazione.
 
 **Predefinito**: recuperato automaticamente a intervalli regolari
 
-### Modifiche al programma delle adunanze {#meeting-schedule-changes}
+### Modifica dell'orario delle adunanze {#meeting-schedule-changes}
 
-Queste impostazioni ti permettono di configurare modifiche temporanee al programma delle adunanze:
+Queste impostazioni ti permettono di configurare modifiche temporanee all'orario delle adunanze:
 
 - **Data della modifica**: quando la modifica ha effetto
 - **Modifica una tantum**: se si tratta di una modifica permanente o temporanea
@@ -521,7 +521,7 @@ Quando i secondi sono visibili, **Mostra i secondi più piccoli** li rende più 
 
 Scegli come accedere al timer dalla finestra principale:
 
-- **Controlli rapidi al passaggio sul pulsante del timer**: passando il mouse sul pulsante del timer nell'isola di azione viene mostrata la parte cronometrata, con i pulsanti Inizia, Pausa, Ferma e Prossima parte, senza aprire il popup completo del timer. Attivo per impostazione predefinita.
+- **Controlli rapidi al passaggio del mouse sul pulsante del timer**: passando il mouse sul pulsante del timer nell'isola di azione viene mostrata la parte cronometrata, con i pulsanti Inizia, Pausa, Ferma e Prossima parte, senza aprire il popup completo del timer. Attivo per impostazione predefinita.
 - **Mostra un pannello timer nella finestra principale**: mantiene l'intero elenco delle parti dell'adunanza e i comandi del timer in un pannello agganciato sul lato destro della finestra principale, sempre visibile. Il popup completo resta disponibile dall'isola di azione per le impostazioni della finestra e della visualizzazione.
 
 ### Cronometra i consigli separatamente {#timer-separate-counsel}
@@ -677,7 +677,7 @@ Zoom non offre un'interfaccia di automazione adeguata, quindi M³ controlla l'ap
 
 **Predefinito**: `Ctrl+Alt+Escape`
 
-#### Assistente mani alzate {#zoom-meeting-manager-hand-alert}
+#### Assistente per le mani alzate {#zoom-meeting-manager-hand-alert}
 
 <!-- **Settings**: `zoomMeetingManagerHandAlert` -->
 
@@ -685,7 +685,7 @@ Durante un'adunanza, M³ controlla ogni secondo l'elenco dei partecipanti di Zoo
 
 Se il [timer dell'adunanza](#meeting-timer) è abilitato, sul display del timer per il presidente appare anche una grande mano con il nome del partecipante, e un pulsante **Avviso mano** nei popup del timer e di Zoom permette di mostrarla manualmente. Questa parte ha bisogno del display del timer; le notifiche e i pulsanti funzionano senza di esso.
 
-Zoom indica le mani alzate nella propria lingua, quindi M³ deve prima impararlo: con la tua adunanza aperta in Zoom, fai clic su **Scopri come Zoom indica le mani alzate**. M³ alza la tua mano, rileva come Zoom la indica nell'elenco dei partecipanti e quale voce di menu la abbassa, poi la abbassa di nuovo. L'assistente di configurazione offre anche questo passaggio.
+Zoom marks raised hands in its own language, so M³ first needs to learn how: with your meeting open in Zoom, click **Open setup assistant**, then **Raise and lower my hand** at its raised hands step. M³ alza la tua mano, rileva come Zoom la indica nell'elenco dei partecipanti e quale voce di menu la abbassa, poi la abbassa di nuovo.
 
 **Predefinito**: `false`
 
@@ -892,7 +892,7 @@ Aggiungi una breve nota a qualsiasi elemento multimediale con **Aggiungi una not
 
 **Predefinito**: `false`
 
-### Immagini Ingrandite {#image-zoom-pan}
+### Immagini ingrandite {#image-zoom-pan}
 
 Una volta ingrandita un'immagine, trascinandone la miniatura si sposta l'immagine. Queste impostazioni aiutano a spostarla esattamente in orizzontale o in verticale, cosa difficile da ottenere trascinando, soprattutto quando è molto ingrandita. Vedi [Zoom e Pan](/user-guide#zoom-pan).
 
@@ -938,7 +938,7 @@ Mostra un pannello prima dell'adunanza e un pannello dopo l'adunanza con comandi
 
 Le categorie e le attività delle liste di controllo per i pannelli prima e dopo l'adunanza si gestiscono da questa stessa sezione delle impostazioni: aggiungi, rinomina, riordina o elimina categorie e attività secondo le esigenze della tua congregazione.
 
-## Impostazioni avanzate {#advanced-settings}
+## Avanzate {#advanced-settings}
 
 ### Trasferimento delle impostazioni del profilo {#profile-settings-transfer}
 
@@ -956,7 +956,7 @@ Questa impostazione è condivisa da tutti i profili, quindi è contrassegnata da
 
 **Predefinito**: `true`
 
-### Zona pericolosa {#danger-zone}
+### Zona critica {#danger-zone}
 
 :::warning Attenzione
 

@@ -1,8 +1,8 @@
 # Vodnik po nastavitvah {#settings-guide}
 
-Ta izčrpen vodnik pojasnjuje vse nastavitve, ki so na voljo v M³, razvrščene po kategorijah. Razumevanje teh nastavitev vam bo pomagalo nastaviti M³ tako, da bo popolnoma ustrezal potrebam vaše občine.
+Ta izčrpen vodnik pojasnjuje vse nastavitve, ki so na voljo v M³, razvrščene po kategorijah. Razumevanje teh nastavitev ti bo pomagalo nastaviti M³ tako, da bo popolnoma ustrezal potrebam tvoje občine.
 
-Večina nastavitev pripada profilu, ki ga uporabljate. Redke nastavitve, ki so v nastavitvah M³ označene z **Vsi profili**, si delijo vsi profili: če spremenite eno od njih, se spremeni za vse profile.
+Večina nastavitev pripada profilu, ki ga uporabljaš. Redke nastavitve, ki so v nastavitvah M³ označene z **Vsi profili**, si delijo vsi profili: če spremeniš eno od njih, se spremeni za vse profile.
 
 ## Splošno {#application-configuration}
 
@@ -10,7 +10,7 @@ Večina nastavitev pripada profilu, ki ga uporabljate. Redke nastavitve, ki so v
 
 <!-- **Setting**: `localAppLang` -->
 
-Izberite jezik za uporabniški vmesnik M³. Ta je neodvisen od jezika, ki se uporablja za prenos multimedijske vsebine.
+Izberi jezik za uporabniški vmesnik M³. Ta je neodvisen od jezika, ki se uporablja za prenos multimedijske vsebine.
 
 **Možnosti**: Vsi razpoložljivi jeziki uporabniškega vmesnika (angleščina, španščina, francoščina itd.)
 
@@ -20,13 +20,13 @@ Izberite jezik za uporabniški vmesnik M³. Ta je neodvisen od jezika, ki se upo
 
 <!-- **Setting**: `darkMode` -->
 
-Nadzorujte temo aplikacije M³.
+Nadzoruj temo aplikacije M³.
 
 **Možnosti**:
 
-- Samodejno preklopite glede na nastavitve sistema
-- Vedno uporabljajte temni način
-- Vedno uporabljajte svetli način
+- Samodejno preklopi glede na nastavitve sistema
+- Vedno uporabljaj temni način
+- Vedno uporabljaj svetli način
 
 **Privzeto**: Samodejno
 
@@ -64,7 +64,7 @@ Samodejno zaženi M³ ob zagonu računalnika.
 
 <!-- **Setting**: `congregationName` -->
 
-Ime vaše občine. To se uporablja za organizacijske in predstavitvene namene.
+Ime tvoje občine. To se uporablja za organizacijske in predstavitvene namene.
 
 **Privzeto**: Prazno (treba nastaviti med nastavitvijo)
 
@@ -72,7 +72,7 @@ Ime vaše občine. To se uporablja za organizacijske in predstavitvene namene.
 
 <!-- **Setting**: `lang` -->
 
-Glavni jezik za prenos multimedijske vsebine. To bi moralo ustrezati jeziku, ki se uporablja na shodih vaše občine.
+Glavni jezik za prenos multimedijske vsebine. To bi moralo ustrezati jeziku, ki se uporablja na shodih tvoje občine.
 
 **Možnosti**: Vsi jeziki, ki so na voljo na uradnem spletnem mestu Jehovovih prič.
 
@@ -106,7 +106,7 @@ Kadar gre pri lokalni različici za isti videoposnetek (ali kadar jo izbereš ro
 
 <!-- **Setting**: `mwDay` -->
 
-Dan v tednu, ko poteka vaš shod med tednom.
+Dan v tednu, ko poteka tvoj shod med tednom.
 
 **Možnosti**: od nedelje do sobote
 
@@ -116,7 +116,7 @@ Dan v tednu, ko poteka vaš shod med tednom.
 
 <!-- **Setting**: `mwStartTime` -->
 
-Ura začetka vašega shoda med tednom.
+Ura začetka tvojega shoda med tednom.
 
 **Oblika**: HH:MM (24-urni format)
 
@@ -126,7 +126,7 @@ Ura začetka vašega shoda med tednom.
 
 <!-- **Setting**: `weDay` -->
 
-Dan v tednu, ko poteka vaš javni shod.
+Dan v tednu, ko poteka tvoj javni shod.
 
 **Možnosti**: od nedelje do sobote
 
@@ -136,7 +136,7 @@ Dan v tednu, ko poteka vaš javni shod.
 
 <!-- **Setting**: `weStartTime` -->
 
-Ura začetka vašega javnega shoda.
+Ura začetka tvojega javnega shoda.
 
 **Oblika**: HH:MM (24-urni format)
 
@@ -164,7 +164,7 @@ Datum naslednje spominske slovesnosti.
 
 ### Spremembe urnika shodov {#meeting-schedule-changes}
 
-Te nastavitve vam omogočajo nastavitev začasnih sprememb urnika shodov:
+Te nastavitve ti omogočajo nastavitev začasnih sprememb urnika shodov:
 
 - **Datum spremembe**: Ko sprememba začne veljati
 - **Enkratna sprememba**: Ali gre za trajno ali začasno spremembo
@@ -207,13 +207,13 @@ Po odgovoru **Da** M³ vpraša tudi, katere točke bodo predstavljene prek Zooma
 
 **Privzeto**: `true`
 
-## Predogled in predvajanje {#media-retrieval-and-playback}
+## Multimedijska vsebina in predvajanje {#media-retrieval-and-playback}
 
 ### Merjena povezava {#metered-connection}
 
 <!-- **Setting**: `meteredConnection` -->
 
-To možnost vklopite, če imate omejeno podatkovno povezavo, da zmanjšate porabo pasovne širine.
+To možnost vklopi, če imaš omejeno podatkovno povezavo, da zmanjšaš porabo pasovne širine.
 
 **Privzeto**: `false`
 
@@ -450,7 +450,7 @@ Pretvori izvoženo multimedijsko vsebino v format MP4 za boljšo združljivost.
 
 ### Mapa v skupni rabi (Dropbox, OneDrive, iCloud Drive, Google Drive) {#settings-guide-folder-monitoring}
 
-Te nastavitve so v kategoriji **Povezovanje**.
+Te nastavitve so v kategoriji **Povezave**.
 
 M³ lahko doda multimedijsko vsebino k tvojim shodom iz mape, ki jo sinhronizira aplikacija za shranjevanje v oblaku, kot je Dropbox, OneDrive, iCloud Drive ali Google Drive. To je uporabno, kadar drugi pripravijo multimedijsko vsebino za svoje točke in jo delijo s teboj, ali kadar se M³ uporablja na več kot enem računalniku. Deluje tudi mapa na tem računalniku ali v tvojem omrežju.
 
@@ -521,7 +521,7 @@ Kadar so sekunde prikazane, jih možnost **Prikaži manjše sekunde** pomanjša,
 
 Izberi, kako dostopaš do časovnika iz glavnega okna:
 
-- **Hitre kontrole, ko se z miško ustaviš na gumbu časovnika**: ko se z miško ustaviš na gumbu časovnika v orodni vrstici, se prikaže točka, ki se trenutno meri, skupaj z gumbi Začni, Premor, Ustavi in Naslednja točka — brez odpiranja celotnega pojavnega okna časovnika. Ta možnost je privzeto vklopljena.
+- **Hitre kontrole, ko se z miško pomakneš nad gumb časovnika**: ko se z miško ustaviš na gumbu časovnika v orodni vrstici, se prikaže točka, ki se trenutno meri, skupaj z gumbi Začni, Premor, Ustavi in Naslednja točka — brez odpiranja celotnega pojavnega okna časovnika. Ta možnost je privzeto vklopljena.
 - **Prikaži časovni panel v glavnem oknu**: ohrani celoten seznam točk shoda in kontrole časovnika v panelu, pripetem na desni strani glavnega okna, vedno viden. Celotno pojavno okno ostane na voljo v orodni vrstici za nastavitve okna in prikaza.
 
 ### Ločeno meri čas za nasvete {#timer-separate-counsel}
@@ -544,7 +544,7 @@ Oddaljeni časovnik je zdaj [oddaljeni prikaz](#remote-view), z lastnim razdelko
 
 Izberi analogni ali digitalni prikaz za prikaz trenutnega časa in odštevalne časovnike. Opozorilni indikator odštevanja lahko med zadnjo minuto postopoma obarva analogni odštevalni krog v opozorilno barvo.
 
-Prikaz odštevanja »Analogna ura z lokom trajanja« pokaže preostali čas točke kot segment na analogni uri — od minutnega kazalca do načrtovanega konca — tako da en sam pogled pokaže tako uro kot preostanek časa. Prekoračitev se prikaže kot drugi segment v barvi za prekoračitev. Prikaz velja tudi za odštevanje pred shodom in deluje v načinu štetja navzgor.
+Prikaz odštevanja **Analogna ura z lokom trajanja** pokaže preostali čas točke kot segment na analogni uri — od minutnega kazalca do načrtovanega konca — tako da en sam pogled pokaže tako uro kot preostanek časa. Prekoračitev se prikaže kot drugi segment v barvi za prekoračitev. Prikaz velja tudi za odštevanje pred shodom in deluje v načinu štetja navzgor.
 
 ### Odštevalnik do shoda in stanje urnika {#meeting-countdown-and-schedule-status}
 
@@ -583,7 +583,7 @@ Vse, kar prikazuje, ima svojo nastavitev:
 - **Prikaži časovnik shodov**: točka, ki se ji meri čas, preostali čas in prekoračitev, med shodom. Na voljo je le, ko je časovnik shodov vklopljen.
 - **Prikaži odštevanje do začetka shoda**: pred shodom odštevanje do njegovega začetka glede na urnik shodov. **Odštevanje začni toliko minut prej** določa, kdaj se prikaže.
 - **Prikaži dvignjene roke iz Zooma**: udeleženci Zooma, ki imajo dvignjeno roko, po vrstnem redu, kot so jo dvignili. Na voljo je le, ko je vklopljen pomočnik za dvignjene roke v Upravitelju Zoom shoda (Windows).
-- **Dvignjene roke vedno prikaži kot seznam**: dvignjene roke prikaže na oštevilčenem seznamu ob časovniku tudi brez **osrednjega prikaza** in brez slike ali videoposnetka, namesto velike rumene roke in vrstice z imeni. Privzeto je izklopljena. Na voljo je le, ko je vklopljena nastavitev **Prikaži dvignjene roke iz Zooma**, **Osrednji prikaz**, ki jih vedno našteje, pa je izklopljen.
+- **Dvignjene roke vedno prikaži kot seznam**: dvignjene roke prikaže na oštevilčenem seznamu ob časovniku, tudi kadar je **Osrednji prikaz** izklopljen in ni slike ali videoposnetka, namesto velike rumene roke in vrstice z imeni. Privzeto je izklopljena. Na voljo je le, ko je vklopljena nastavitev **Prikaži dvignjene roke iz Zooma**, **Osrednji prikaz**, ki jih vedno našteje, pa je izklopljen.
 - **Prikaži multimedijsko okno** (beta): slike in videoposnetki, ki jih prikazuje multimedijsko okno (glej [Multimedijsko okno](#remote-view-media)).
 
 Ko ni ničesar drugega za prikaz, zaslon prikazuje trenutni čas. Z možnostjo **Zaslon naj ostane vklopljen** (privzeto vklopljena) stran ohranja zaslon naprave vklopljen, dokler je odprta, da se tablica na govorniškem pultu med točko ne zaklene ali zatemni. To se nastavi tukaj, v M³, ne na napravi. Kjer brskalnik tega na preprostem naslovu HTTP strani ne dovoli, predvaja nem video, da zaslon ostane vklopljen.
@@ -635,17 +635,17 @@ Omrežna vrata, na katerih se streže oddaljeni prikaz. Spremeni jih le, če jih
 
 **Privzeto**: `8787`
 
-## Povezovanje {#integrations}
+## Povezave {#integrations}
 
 Ta kategorija vsebuje tudi nastavitve za [mapo v skupni rabi](#settings-guide-folder-monitoring) za dodajanje multimedijske vsebine iz Dropboxa, OneDrivea, iCloud Drivea ali Google Drivea.
 
-### Združevanje z Zoomom {#settings-guide-zoom-integration}
+### Povezava z Zoomom {#settings-guide-zoom-integration}
 
 #### Omogoči Zoom {#enable-zoom}
 
 <!-- **Setting**: `zoomEnable` -->
 
-Omogoči združevanje funkcij za shode po Zoomu.
+Omogoči funkcije povezave z Zoomom za shode.
 
 **Privzeto**: `false`
 
@@ -673,7 +673,7 @@ Upravitelj Zoom shoda (beta, samo za Windows) upravlja namizno aplikacijo Zoom m
 
 <!-- **Setting**: `zoomCancelAutomationShortcut` -->
 
-Zoom ne ponuja ustreznega vmesnika za avtomatizacijo, zato M³ upravlja aplikacijo Zoom prek njenega dostopnostnega vmesnika, ki deluje brez premikanja miške, tudi ko Zoom skrije svojo orodno vrstico. Ko M³ pritisne njegove gumbe, Zoom vseeno za trenutek postavi svoje okno v ospredje, miška pa se premakne le v skrajnem primeru, če se Zoom ne odzove na noben drug način. Kadar M³ upravlja Zoom, prekrije svoje okno z obvestilom »M³ upravlja Zoom«, ki pove, kaj se dogaja, in ponudi gumb »Prekliči to avtomatizacijo«. Enako obvestilo se prikaže med preverjanji nastavitvenega pomočnika in med samopreizkusom. Globalna tipkovna bližnjica (privzeto Ctrl+Alt+Escape), ki je aktivna samo med avtomatizacijo, jo prekliče od koder koli, tudi ko je Zoom v ospredju. Preklic takoj ustavi M³; Zoom lahko zato ostane v vmesnem stanju, zato ga preveri.
+Zoom ne ponuja ustreznega vmesnika za avtomatizacijo, zato M³ upravlja aplikacijo Zoom prek njenega dostopnostnega vmesnika, ki deluje brez premikanja miške, tudi ko Zoom skrije svojo orodno vrstico. Ko M³ pritisne njegove gumbe, Zoom vseeno za trenutek postavi svoje okno v ospredje, miška pa se premakne le v skrajnem primeru, če se Zoom ne odzove na noben drug način. Kadar M³ upravlja Zoom, prekrije svoje okno z obvestilom »M³ upravlja Zoom«, ki pove, kaj se dogaja, in ponudi gumb **Prekliči to avtomatizacijo**. Enako obvestilo se prikaže med preverjanji nastavitvenega pomočnika in med samopreizkusom. Globalna tipkovna bližnjica (privzeto Ctrl+Alt+Escape), ki je aktivna samo med avtomatizacijo, jo prekliče od koder koli, tudi ko je Zoom v ospredju. Preklic takoj ustavi M³; Zoom lahko zato ostane v vmesnem stanju, zato ga preveri.
 
 **Privzeto**: Ctrl+Alt+Escape
 
@@ -681,11 +681,11 @@ Zoom ne ponuja ustreznega vmesnika za avtomatizacijo, zato M³ upravlja aplikaci
 
 <!-- **Settings**: `zoomMeetingManagerHandAlert` -->
 
-Med shodom M³ vsako sekundo pregleda Zoomov seznam udeležencev, da zazna dvignjene roke. Medtem ko deliš v Zoomu, Zoom skrije svoje okno shoda in z njim seznam: M³ takrat odpre seznam v ločenem oknu prek Zoomove orodne vrstice za deljenje, da ga lahko še naprej bere. Ko nekdo dvigne roko, te M³ z obvestilom opozori, da lahko tega udeleženca z enim klikom povabiš, naj si vklopi mikrofon, in ko neha govoriti, ga z drugim klikom znova utišaš ter spustiš njegovo roko. Gumb za Zoom na orodni vrstici prikazuje dvignjene roke z enakimi gumbi. Vsako dejanje se izvede v vrstici tega udeleženca v Zoomu, po njegovem natančnem imenu; če imata dva udeleženca enako ime, se M³ ne dotakne nobenega.
+Med shodom M³ vsako sekundo pregleda Zoomov seznam udeležencev, da zazna dvignjene roke. Medtem ko deliš v Zoomu, Zoom skrije svoje okno shoda in z njim seznam: M³ takrat odpre seznam v ločenem oknu prek Zoomove orodne vrstice za deljenje, da ga lahko še naprej bere. Ko nekdo dvigne roko, te M³ z obvestilom opozori, da lahko tega udeleženca z enim klikom na **Vklopi mikrofon** povabiš, naj si vklopi mikrofon, in ko neha govoriti, ga s klikom na **Utišaj in spusti roko** znova utišaš ter spustiš njegovo roko. Gumb za Zoom na orodni vrstici prikazuje dvignjene roke z enakimi gumbi. Vsako dejanje se izvede v vrstici tega udeleženca v Zoomu, po njegovem natančnem imenu; če imata dva udeleženca enako ime, se M³ ne dotakne nobenega.
 
 Če je [časovnik shodov](#meeting-timer) omogočen, se na prikazu časovnika za predsedujočega pojavi velika roka z imenom udeleženca, gumb **Opozorilo glede dvignjene roke** v časovniku in pojavnih oknih Zooma pa jo lahko prikaže ročno. Ta del potrebuje prikaz časovnika; obvestila in gumbi delujejo tudi brez njega.
 
-Zoom označuje dvignjene roke v svojem jeziku, zato se mora M³ najprej naučiti, kako: ko je vaš shod odprt v Zoomu, klikni »Nauči se, kako Zoom označuje dvignjene roke«. M³ dvigne tvojo roko, prebere, kako jo Zoom označi na seznamu udeležencev in kateri meni jo spusti, nato pa jo spusti. Ta korak ponudi tudi nastavitveni pomočnik.
+Zoom marks raised hands in its own language, so M³ first needs to learn how: with your meeting open in Zoom, click **Open setup assistant**, then **Raise and lower my hand** at its raised hands step. M³ dvigne tvojo roko, prebere, kako jo Zoom označi na seznamu udeležencev in kateri meni jo spusti, nato pa jo spusti.
 
 **Privzeto**: `false`
 
@@ -710,21 +710,21 @@ Gumb **Razporedi okna** v Zoomovem pojavnem oknu kadar koli vse vrne na mesto. P
 
 **Privzeto**: izklopljeno
 
-### Združevanje s programom OBS Studio {#settings-guide-obs-integration}
+### Povezava s programom OBS Studio {#settings-guide-obs-integration}
 
 #### Omogoči OBS {#enable-obs}
 
 <!-- **Setting**: `obsEnable` -->
 
-Omogoči združevanje s programom OBS Studio za samodejno preklapljanje prizorov.
+Omogoči povezavo s programom OBS Studio za samodejno preklapljanje prizorov.
 
 **Privzeto**: `false`
 
 :::warning Pomembno obvestilo
 
-**Potrebna je prilagoditev zvoka**: Združevanje s programom OBS Studio podpira samo deljenje zaslona. Zvok multimedijske vsebine v M³ se ne prenaša samodejno udeležencem na Zoomu. Da bi lahko udeleženci shoda slišali zvok, morate nastaviti avdionastavitve v Zoomu ali uporabiti možnost »Share Computer Sound«. Podrobna navodila najdete v [uporabniškem priročniku](/user-guide#audio-configuration).
+**Potrebna je prilagoditev zvoka**: Povezava s programom OBS Studio podpira samo deljenje zaslona. Zvok multimedijske vsebine v M³ se pri uporabi programa OBS Studio **ne prenaša samodejno** udeležencem na Zoomu. Da bi lahko udeleženci shoda slišali zvok, moraš nastaviti avdionastavitve v Zoomu ali uporabiti možnost »Share Computer Sound«. Podrobna navodila najdeš v [uporabniškem priročniku](/user-guide#audio-configuration).
 
-**Opomba**: Združevanje z Zoomom uporablja Zoomovo lastno deljenje zaslona, ki zvok obdeluje bolje kot združevanje s programom OBS Studio.
+**Opomba**: Povezava z Zoomom uporablja Zoomovo lastno deljenje zaslona, ki zvok obdeluje bolje kot povezava s programom OBS Studio.
 
 :::
 
@@ -732,7 +732,7 @@ Omogoči združevanje s programom OBS Studio za samodejno preklapljanje prizorov
 
 <!-- **Setting**: `obsPort` -->
 
-Številka vrat za povezavo z OBS Studio WebSocket.
+Številka vrat za povezavo z vtičnikom WebSocket programa OBS Studio.
 
 **Privzeto**: Prazno
 
@@ -740,13 +740,13 @@ Omogoči združevanje s programom OBS Studio za samodejno preklapljanje prizorov
 
 <!-- **Setting**: `obsPassword` -->
 
-Geslo za povezavo z OBS Studio WebSocket.
+Geslo za povezavo z vtičnikom WebSocket programa OBS Studio.
 
 **Privzeto**: Prazno
 
 #### Prizori OBS {#obs-scenes}
 
-Nastavite, kateri prizori OBS se uporabljajo za različne namene:
+Nastavi, kateri prizori OBS se uporabljajo za različne namene:
 
 - **Prizor kamere**: Prikazuje kamero/govorniški pult
 - **Prizor multimedijske vsebine**: Prikazuje multimedijsko vsebino
@@ -755,7 +755,7 @@ Nastavite, kateri prizori OBS se uporabljajo za različne namene:
 #### Napredne možnosti OBS {#obs-advanced-options}
 
 - **Slik ne deli samodejno**: Odloži deljenje slik v OBS, dokler jih ne sprožiš ročno
-- **Hitro preklapljanje**: Omogoči hiter vklop/izklop za združevanje z OBS
+- **Hitro preklapljanje**: Omogoči hiter vklop/izklop za povezavo z OBS
 - **Preklopi prizor po predvajanju multimedijske vsebine**: Samodejno se vrne na prejšnji prizor po predvajanju multimedijske vsebine
 - **Zapomni si prejšnji prizor**: Shrani in obnovi prejšnji prizor
 - **Skrij ikone**: V uporabniškem vmesniku skrije ikone, povezane z OBS
@@ -763,9 +763,9 @@ Nastavite, kateri prizori OBS se uporabljajo za različne namene:
 
 :::warning Pomembno obvestilo
 
-**Potrebna je prilagoditev zvoka**: Združevanje z OBS Studio podpira le preklapljanje prizorov. Zvok multimedijske vsebine v M³ se ne prenaša samodejno v Zoom ali OBS. Video prenos deluje kot virtualna kamera brez zvoka, podobno kot spletna kamera. Da bi lahko udeleženci shoda slišali zvok, morate nastaviti avdionastavitve v Zoomu ali uporabiti možnost »Share Computer Sound«. Podrobna navodila najdete v [uporabniškem priročniku](/user-guide#audio-configuration).
+**Potrebna je prilagoditev zvoka**: Povezava s programom OBS Studio podpira le preklapljanje prizorov. Zvok multimedijske vsebine v M³ se **ne prenaša samodejno** v Zoom ali OBS. Video prenos deluje kot virtualna kamera brez zvoka, podobno kot spletna kamera. Da bi lahko udeleženci shoda slišali zvok, moraš nastaviti avdionastavitve v Zoomu ali uporabiti možnost »Share Computer Sound«. Podrobna navodila najdeš v [uporabniškem priročniku](/user-guide#audio-configuration).
 
-**Alternativa**: Razmislite raje o združevanju z Zoomom, saj ta uporablja Zoomovo lastno deljenje zaslona, ki zvok obdeluje bolj brezhibno.
+**Alternativa**: Razmisli raje o povezavi z Zoomom, saj ta uporablja Zoomovo lastno deljenje zaslona, ki zvok obdeluje bolj brezhibno.
 
 :::
 
@@ -815,13 +815,13 @@ Bližnjica, ki se sproži, ko je med shodom predvajana zadnja pesem.
 
 ### Posnetki shodov {#meeting-recordings}
 
-#### Omogoči združevanje z zunanjo aplikacijo za snemanje {#enable-external-recording-app-integration}
+#### Omogoči povezavo z zunanjo aplikacijo za snemanje {#enable-external-recording-app-integration}
 
 <!-- **Setting**: `recordingEnable` -->
 
 Dovoli, da M³ upravlja ločeno aplikacijo za snemanje s pomočjo tipkovnih bližnjic. To ne snema znotraj M³. Ko v pojavnem oknu za snemanje shoda pritisneš na **Začni snemanje** ali **Ustavi snemanje**, M³ pošlje nastavljene bližnjice.
 
-Ta možnost je skrita, kadar je omogočen OBS nadzor snemanja. Če uporabljaš OBS Studio, uporabi OBS nadzor snemanja v OBS združevanju.
+Ta možnost je skrita, kadar je omogočen OBS nadzor snemanja. Če uporabljaš OBS Studio, uporabi OBS nadzor snemanja v povezavi z OBS.
 
 **Privzeto**: `false`
 
@@ -845,13 +845,13 @@ Omogoči prilagodljive bližnjice na tipkovnici za nadzor multimedijske vsebine.
 
 #### Bližnjice za upravljanje multimedijske vsebine {#media-control-shortcuts}
 
-Nastavite bližnjice za predvajanje multimedijske vsebine:
+Nastavi bližnjice za predvajanje multimedijske vsebine:
 
 - **Multimedijsko okno**: Odpri/zapri multimedijsko okno
 - **Prejšnja multimedijska datoteka**: Pojdi na prejšnjo multimedijsko datoteko
 - **Naslednja multimedijska datoteka**: Pojdi na naslednjo multimedijsko datoteko
 - **Premor/Nadaljuj**: Začasno ustavi ali nadaljuj predvajanje
-- **Ustavi predvajanje**: Ustavi predvajanje multimedijske vsebine
+- **Ustavi predvajanje multimedijske vsebine**: Ustavi predvajanje multimedijske vsebine
 - **Vklop/izklop glasbe**: Vklopi/izklopi glasbo v ozadju
 
 ### Gumb Dodaj več multimedijske vsebine {#add-more-media-button}
@@ -948,9 +948,9 @@ Izvozi nastavitve trenutnega profila v datoteko JSON ali uvozi predhodno izvože
 
 <!-- **Setting**: `correctClock` -->
 
-Če ura tega računalnika zaostaja ali prehiteva za 30 sekund do 15 minut, M³ namesto nje upošteva točen čas, ki ga preveri na spletu, in vas o tem obvesti. Po točnem času se ravnajo odštevanje do shoda, časovnik shodov, glasba v ozadju, Zoom avtomatizacije in oddaljeni prikaz. Storiti vam ni treba ničesar, M³ pa ure računalnika nikoli ne spremeni.
+Če ura tega računalnika zaostaja ali prehiteva za 30 sekund do 15 minut, M³ namesto nje upošteva točen čas, ki ga preveri na spletu, in te o tem obvesti. Po točnem času se ravnajo odštevanje do shoda, časovnik shodov, glasba v ozadju, Zoom avtomatizacije in oddaljeni prikaz. Storiti ti ni treba ničesar, M³ pa ure računalnika nikoli ne spremeni.
 
-Če je odstopanje večje, datum, čas ali časovni pas ni pravilno nastavljen: M³ vas takrat o tem obvesti in upošteva uro računalnika. Tudi brez internetne povezave M³ upošteva uro računalnika.
+Če je odstopanje večje, datum, čas ali časovni pas ni pravilno nastavljen: M³ te takrat o tem obvesti in upošteva uro računalnika. Tudi brez internetne povezave M³ upošteva uro računalnika.
 
 To nastavitev si delijo vsi profili, zato je označena z **Vsi profili**. V nastavitvah M³ je na kartici **Globalne nastavitve**.
 
@@ -960,7 +960,7 @@ To nastavitev si delijo vsi profili, zato je označena z **Vsi profili**. V nast
 
 :::warning Opozorilo
 
-Te nastavitve spreminjajte le, če razumete njihove posledice.
+Te nastavitve spreminjaj le, če razumeš njihove posledice.
 
 :::
 
@@ -1008,30 +1008,30 @@ Popolnoma onemogoči samodejni prenos multimedijske vsebine. To možnost uporabi
 
 ### Za nove uporabnike {#new-users}
 
-1. Da bi nastavili osnovne nastavitve, začnite z nastavitvenim čarovnikom
+1. Da bi nastavil osnovne nastavitve, začni z nastavitvenim čarovnikom
 2. Vklopi »Omogoči predvajanje multimedijske vsebine«, da dostopaš do predstavitvenih funkcij
-3. Natančno nastavite urnik shodov
-4. Nastavite združevanje s programom OBS, če uporabljate hibridne shode
+3. Natančno nastavi urnik shodov
+4. Nastavi povezavo s programom OBS, če uporabljaš hibridne shode
 
 ### Za napredne uporabnike {#advanced-users}
 
 1. Uporabi mapo v skupni rabi za dodajanje multimedijske vsebine iz shrambe v oblaku, kot sta Dropbox ali OneDrive
-2. Omogočite samodejni izvoz multimedijske vsebine zaradi varnostnega kopiranja
-3. Nastavite bližnjice na tipkovnici za učinkovito upravljanje
-4. Nastavite združevanje z Zoomom za samodejno deljenje zaslona
+2. Omogoči samodejni izvoz multimedijske vsebine zaradi varnostnega kopiranja
+3. Nastavi bližnjice na tipkovnici za učinkovito upravljanje
+4. Nastavi povezavo z Zoomom za samodejno deljenje zaslona
 
 ### Optimizacija zmogljivosti {#performance-optimization}
 
 1. Predpomni video datoteke pesmarice za boljše delovanje
-2. Uporabite ustrezno največjo ločljivost glede na vaše potrebe
-3. Nastavite samodejno čiščenje predpomnilnika, da varčujete s prostorom na disku
-4. Razmislite o omejeni povezavi, če imate omejeno pasovno širino
+2. Uporabi ustrezno največjo ločljivost glede na svoje potrebe
+3. Nastavi samodejno čiščenje predpomnilnika, da varčuješ s prostorom na disku
+4. Razmisli o omejeni povezavi, če imaš omejeno pasovno širino
 
 ### Odpravljanje težav {#settings-guide-troubleshooting}
 
-- Če se multimedijska vsebina ne prenaša, preverite nastavitve urnika shodov
-- Če združevanje z OBS ne deluje, preverite nastavitve vrat in gesla
-- Če je delovanje počasno, poskusite omogočiti dodatni predpomnilnik ali zmanjšati ločljivost
-- Če imate težave z jezikom, preverite tako jezik uporabniškega vmesnika kot jezik multimedijske vsebine
-- Če udeleženci na Zoomu ne slišijo zvoka multimedijske vsebine, nastavite avdio nastavitve Zooma ali uporabite možnost »Share Computer Sound«
-- **Nasvet**: Razmislite o združevanju z Zoomom namesto s programom OBS Studio, saj je upravljanje zvoka pri Zoomu enostavnejše
+- Če se multimedijska vsebina ne prenaša, preveri nastavitve urnika shodov
+- Če povezava z OBS ne deluje, preveri nastavitve vrat in gesla
+- Če je delovanje počasno, poskusi omogočiti dodatni predpomnilnik ali zmanjšati ločljivost
+- Če imaš težave z jezikom, preveri tako jezik uporabniškega vmesnika kot jezik multimedijske vsebine
+- Če udeleženci na Zoomu ne slišijo zvoka multimedijske vsebine, nastavi avdio nastavitve Zooma ali uporabi možnost »Share Computer Sound«
+- **Nasvet**: Razmisli o povezavi z Zoomom namesto s programom OBS Studio, saj je upravljanje zvoka pri Zoomu enostavnejše

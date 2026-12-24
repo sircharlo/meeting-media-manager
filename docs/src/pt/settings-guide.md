@@ -201,7 +201,7 @@ Quem apresenta uma parte pelo Zoom aparece na TV pela janela do Zoom, que normal
 
 Com a opção **Meeting window view** do Zoom definida como **Dual window**, o Zoom mostra os participantes em uma segunda janela que pode ficar na TV. Com o [Gerenciador de Reuniões do Zoom](#zoom-meeting-manager) ativado, o M³ também move essa janela para a TV e a coloca em tela cheia para você.
 
-O M³ pergunta uma vez por reunião, durante pouco mais de uma hora antes do início dela, e só enquanto a janela de mídia ocupa uma tela só para ela. Para desativar a pergunta, escolha **Não perguntar novamente** e depois **Desativar**.
+O M³ pergunta uma vez por reunião, desde pouco mais de uma hora antes do início até a reunião começar, e só enquanto a janela de mídia ocupa uma tela só para ela. Para desativar a pergunta, escolha **Não perguntar novamente** e depois **Desativar**.
 
 Depois de **Sim**, o M³ também pergunta quais partes vão ser apresentadas pelo Zoom e adiciona uma etapa **Ocultar janela de mídia** e uma etapa **Mostrar janela de mídia** à lista de mídias para cada uma delas: veja [Etapas das partes no Zoom](/user-guide#zoom-part-steps). Você também pode [experimentar a configuração do Zoom](/zoom-display-setup-demo) no seu navegador.
 
@@ -685,7 +685,7 @@ Durante uma reunião, o M³ verifica a cada segundo a lista de participantes do 
 
 Se o [temporizador da reunião](#meeting-timer) estiver ativado, uma mão grande com o nome do participante também aparece na tela do temporizador para o presidente, e um botão **Alerta de mão levantada** nos pop-ups do temporizador e do Zoom mostra o alerta manualmente. Essa parte precisa da tela do temporizador; as notificações e os botões funcionam sem ela.
 
-O Zoom marca as mãos levantadas no idioma em que está configurado, por isso primeiro o M³ precisa aprender como: com sua reunião aberta no Zoom, clique em **Aprender como o Zoom marca as mãos levantadas**. O M³ levanta sua própria mão, lê como o Zoom a marca na lista de participantes e qual item do menu a abaixa, e depois a abaixa novamente. O assistente de configuração também oferece essa etapa.
+Zoom marks raised hands in its own language, so M³ first needs to learn how: with your meeting open in Zoom, click **Open setup assistant**, then **Raise and lower my hand** at its raised hands step. O M³ levanta sua própria mão, lê como o Zoom a marca na lista de participantes e qual item do menu a abaixa, e depois a abaixa novamente.
 
 **Padrão**: `false`
 

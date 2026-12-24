@@ -258,7 +258,7 @@ M³ cambia automáticamente las escenas de OBS durante las presentaciones:
 Activa esta opción para retrasar el envío de imágenes a OBS hasta que se active manualmente:
 
 1. Activa "No compartir imágenes automáticamente" en los ajustes de OBS
-2. Las imágenes solo se compartirán cuando hagas clic en el botón **Mostrar imagen a los participantes de Zoom** sobre la imagen en pantalla. Esto es útil para mostrar primero las imágenes al auditorio presencial.
+2. Las imágenes solo se compartirán cuando hagas clic en el botón **Mostrar imagen para los participantes de Zoom** sobre la imagen en pantalla. Esto es útil para mostrar primero las imágenes al auditorio presencial.
 
 #### Comportamiento del cambio de escenas {#user-guide-scene-switching}
 
@@ -326,7 +326,7 @@ Añade tus propios archivos multimedia a M³:
 2. **Arrastrar y soltar** - Arrastra archivos directamente a M³
 3. **Carpeta compartida** - Añade archivos multimedia automáticamente desde una carpeta sincronizada con Dropbox, OneDrive, iCloud Drive o Google Drive
 4. **Archivos JWPUB y listas de reproducción** - Importa publicaciones y listas de reproducción
-5. **Archivos multimedia de discursos públicos (S-34 / S-34mp)** - Importa archivos multimedia de discursos públicos mediante archivos JWPUB S‑34 o S‑34mp
+5. **Archivos multimedia del discurso público (S-34 / S-34mp)** - Importa archivos multimedia de discursos públicos mediante archivos JWPUB S‑34 o S‑34mp
 6. **Videos del sitio web oficial** - Busca videos y añádelos a la fecha seleccionada
 7. **Archivos multimedia de la Biblia de estudio y la Biblia en lenguaje de señas** - Añade imágenes, videos, mapas, referencias históricas o videos de la Biblia en lenguaje de señas para los pasajes seleccionados
 
@@ -445,7 +445,7 @@ Configura atajos de teclado personalizados para trabajar con eficiencia:
 
 #### Problemas de rendimiento {#user-guide-performance-issues}
 
-- Guardar en caché los archivos de video del cancionero
+- Guardar en caché los videos del cancionero
 - Reduce la resolución máxima
 - Borra archivos antiguos de la caché
 - Comprueba el espacio disponible en disco

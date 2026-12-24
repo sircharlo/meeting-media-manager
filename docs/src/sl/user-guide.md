@@ -10,13 +10,13 @@ Najnovejšo različico lahko preneseš s [strani za prenos](download). Stran ti 
 
 ### Prvi zagon {#first-launch}
 
-Ko boš prvič zagnal M³, te bo vodil čarovnik za nastavitev, ki bo nastavil bistvene nastavitve za vašo občino:
+Ko boš prvič zagnal M³, te bo vodil čarovnik za nastavitev, ki bo nastavil bistvene nastavitve za tvojo občino:
 
 1. **Izberi jezik vmesnika** – to določa, v katerem jeziku se bodo prikazovali meniji in gumbi v M³.
 2. **Izberi vrsto profila** – izberi »Običajno« za običajno občinsko uporabo ali »Drugo« za posebne dogodke.
-3. **Nastavi občinske podatke** – vnesi podatke o vaši občini ali uporabi funkcijo samodejnega iskanja.
+3. **Nastavi občinske podatke** – vnesi podatke o tvoji občini ali uporabi funkcijo samodejnega iskanja.
 4. **Nastavi urnik shodov** – nastavi urnik shoda med tednom in javnega shoda.
-5. **Izbirne funkcije** – nastavi povezovanje s programom OBS, glasbo v ozadju in druge napredne funkcije.
+5. **Izbirne funkcije** – nastavi povezavo s programom OBS, glasbo v ozadju in druge napredne funkcije.
 
 :::tip Namig
 
@@ -50,7 +50,7 @@ Klikni datum na vrhu okna, da odpreš koledar. Prikazuje vse tedne, za katere M�
 M³ samodejno organizira multimedijsko vsebino glede na vrsto shoda in razdelek:
 
 - **Deli shodov** – multimedijska vsebina je razvrščena po delih shoda (javni govor, Zakladi iz Božje Besede itd.).
-- **Deli po meri** – ustvarite lahko dele po meri za dodatne multimedijsko vsebino, če na določen dan ni načrtovan noben shod.
+- **Deli po meri** – ustvariš lahko dele po meri za dodatno multimedijsko vsebino, če na določen dan ni načrtovan noben shod.
 - **Ročno razvrščanje** – Povleci multimedijske elemente v želeni vrstni red ali po potrebi ponastavi vrstni red
 - **Razveljavljanje sprememb** – V nastavitvah vklopi **Razveljavi spremembe na seznamu multimedijske vsebine**, da lahko skrivanje, brisanje ali premikanje multimedijske vsebine razveljaviš z gumbom **Razveljavi**, ki ga M³ prikaže za nekaj sekund, ali s Ctrl+Z (Cmd+Z na Macu)
 - **Ponavljajoče predvajanje** – Ponavljaj posamezen multimedijski element v zanki ali ponavljaj vse elemente v razdelku, dokler predvajanje ni ročno ustavljeno
@@ -78,7 +78,7 @@ Za predvajanje multimedijske vsebine med shodom:
 Multimedijski predvajalnik omogoča celovito upravljanje:
 
 - **Predvajanje/premor** – začetek ali začasna prekinitev predvajanja multimedijske datoteke
-- **Stop** – zaustavitev predvajanja
+- **Ustavi** – zaustavitev predvajanja
 
 <!-- - **Previous/Next** - Navigate between media items
 - **Volume** - Adjust playback volume -->
@@ -176,7 +176,7 @@ Ko je časovnik shodov omogočen, lahko M³ prikaže ločeno okno časovnika za 
 
 #### Točke shoda {#user-guide-timer-parts}
 
-Pojavno okno časovnika v orodni vrstici prikaže točke izbranega dne shoda. Pri shodih med tednom izberi, koliko točk Izurimo se v oznanjevanju in Krščansko življenje je na sporedu; minute posameznega dela se razdelijo enakomerno, vsako točko pa je nato mogoče prosto prilagajati z gumboma + in − ali s klikom na točko. Vsako točko je mogoče nastaviti na poljubno število minut, tudi na 0, če jo želiš preskočiti. Opozorilna ikona označi razdelke, pri katerih se trajanja točk ne ujemajo z dodeljenim časom, vendar se nič ne popravi samo od sebe.
+Pojavno okno časovnika v orodni vrstici prikaže točke izbranega dne shoda. Pri shodih med tednom izberi, koliko točk Izurimo se v oznanjevanju in Krščansko življenje je na sporedu; minute posameznega dela se razdelijo enakomerno, vsako točko pa je nato mogoče prosto prilagajati z gumboma **+** in **−** ali s klikom na točko. Vsako točko je mogoče nastaviti na poljubno število minut, tudi na 0, če jo želiš preskočiti. Opozorilna ikona označi razdelke, pri katerih se trajanja točk ne ujemajo z dodeljenim časom, vendar se nič ne popravi samo od sebe.
 
 Če število točk še ni izbrano, ko se začne točka shoda med tednom, M³ najprej vpraša zanj, enkrat za vsak shod. Čas točke se meri od trenutka, ko se je začela, tudi medtem ko M³ sprašuje.
 
@@ -184,7 +184,7 @@ Ko je [**Ločeno meri čas za nasvete**](/settings-guide#timer-separate-counsel)
 
 **Prilagojene točke** je mogoče dodati na kateri koli dan — za poročila Vodstvenega organa, posebne programe ali kar koli drugega, kar ni na rednem urniku. Na dneve brez shoda časovnik začne z eno prilagojeno točko na vsak razdelek s prilagojeno multimedijsko vsebino.
 
-Število točk, spremenjene dolžine točk, prilagojene točke in zabeleženi časi se shranijo za vsak dan posebej, zato se ohranijo tudi po ponovnem zagonu M³ in se nikoli ne pomešajo z drugimi shodi. Zabeležene čase posameznega dne je mogoče izbrisati naenkrat z možnostjo »Ponastavi vse časovne meritve za ta dan«, časovno poročilo v obliki PDF pa je mogoče izvoziti kadar koli.
+Število točk, spremenjene dolžine točk, prilagojene točke in zabeleženi časi se shranijo za vsak dan posebej, zato se ohranijo tudi po ponovnem zagonu M³ in se nikoli ne pomešajo z drugimi shodi. Zabeležene čase posameznega dne je mogoče izbrisati naenkrat z možnostjo **Ponastavi vse časovne meritve za ta dan**, časovno poročilo v obliki PDF pa je mogoče izvoziti kadar koli.
 
 #### Opozorilo glede dvignjene roke {#user-guide-timer-hand-alert}
 
@@ -229,11 +229,11 @@ Kdor točko predstavlja prek Zooma, je na televizorju viden v oknu Zooma, za mul
 - **Ponovna nastavitev** – Če želiš nastavitev za današnji shod opraviti znova, na primer če se izkaže, da bo govornik na Zoomu, izberi **Dodaj multimedijo** › **Nastavi Zoom za udeležence na daljavo** ali v oknu Upravitelja Zoom shoda **Več možnosti** › **Nastavi Zoom za udeležence na daljavo**. Začne se z izbiro točk.
 - **Kateri koli dan** – Če želiš spremeniti točke shoda na izbrani dan, izberi **Dodaj multimedijo** › **Koraki za točke prek Zooma**. Če točko odznačiš, se njena dva koraka odstranita; označena točka dobi svoja koraka na koncu svojega dela. Ikona koša na koraku prav tako odstrani oba koraka njegove točke.
 
-## Združevanje z OBS Studiem {#user-guide-obs-integration}
+## Povezava s programom OBS Studio {#user-guide-obs-integration}
 
 ### Nastavitev povezave z OBS {#user-guide-obs-setup}
 
-Če želiš pri hibridnih shodih uporabljati M³ skupaj z OBS Studio:
+Če želiš pri hibridnih shodih uporabljati M³ skupaj s programom OBS Studio:
 
 1. **Namesti OBS Studio** – Prenesi in namesti OBS Studio
 2. **Omogoči WebSocket** – Namesti vtičnik WebSocket v OBS
@@ -269,7 +269,7 @@ Nastavi, kako naj M³ spreminja scene:
 
 ### Nastavitev zvoka za hibridne shode {#audio-configuration}
 
-Ko uporabljaš M³ skupaj z OBS Studiem za hibridne shode (v živo v dvorani + Zoom), moraš pravilno nastaviti zvok, da udeleženci v Zoomu slišijo multimedijsko vsebino.
+Ko uporabljaš M³ skupaj s programom OBS Studio za hibridne shode (v živo v dvorani + Zoom), moraš pravilno nastaviti zvok, da udeleženci v Zoomu slišijo multimedijsko vsebino.
 
 #### Zoom nastavitve zvoka {#zoom-audio-settings}
 
@@ -290,15 +290,15 @@ Ko uporabljaš M³ skupaj z OBS Studiem za hibridne shode (v živo v dvorani + Z
 2. **Označi »Share computer sound«**
 3. **Opomba**: to možnost moraš omogočiti vsakič, ko začneš novo Zoom videokonferenco
 
-**Najboljša alternativa**: Razmisli o uporabi Zoom združevanja v M³ namesto OBS Studia, saj uporablja Zoomovo lastno deljenje zaslona, ki veliko bolj zanesljivo obravnava zvok in ne zahteva zapletene zvočne konfiguracije.
+**Najboljša alternativa**: Razmisli o uporabi povezave z Zoomom v M³ namesto programa OBS Studio, saj uporablja Zoomovo lastno deljenje zaslona, ki veliko bolj zanesljivo obravnava zvok in ne zahteva zapletene zvočne konfiguracije.
 
 #### Zakaj je nastavitev zvoka potrebna {#why-audio-config}
 
-M³ predvaja multimedijsko vsebino z zvokom na vašem računalniku, vendar se ta zvok **ne prenaša samodejno** prek video prenosa v OBS Studio. To velja za vse predvajalnike multimedijskih datotek.
+M³ predvaja multimedijsko vsebino z zvokom na tvojem računalniku, vendar se ta zvok **ne prenaša samodejno** prek video prenosa v OBS Studio. To velja za vse predvajalnike multimedijskih datotek.
 
-**Težava z zvokom ni povezana z M³** – gre za omejitev delovanja video prenosa OBS Studio z Zoom. Video tok deluje kot virtualna kamera brez zvoka, podobno kot spletna kamera, zato morate Zoom izrecno nastaviti tako, da zajema zvok računalnika. To kaže na to, da ima vaš računalnik dve zvočni kartici. Če jih nima, verjetno ne boste mogli uspešno uporabljati integracije z OBS Studio.
+**Težava z zvokom ni povezana z M³** – gre za omejitev delovanja video prenosa programa OBS Studio z Zoomom. Video tok deluje kot virtualna kamera brez zvoka, podobno kot spletna kamera, zato moraš Zoom izrecno nastaviti tako, da zajema zvok računalnika. To kaže na to, da ima tvoj računalnik dve zvočni kartici. Če jih nima, verjetno ne boš mogel uspešno uporabljati povezave s programom OBS Studio.
 
-**Alternativna rešitev**: Razmisli o uporabi združevanja z Zoomom, saj uporablja Zoomovo lastno deljenje zaslona in zvoka, ki veliko bolj zanesljivo obravnava zvok in ne zahteva zapletenih nastavitev.
+**Alternativna rešitev**: Razmisli o uporabi povezave z Zoomom, saj uporablja Zoomovo lastno deljenje zaslona in zvoka, ki veliko bolj zanesljivo obravnava zvok in ne zahteva zapletenih nastavitev.
 
 #### Odpravljanje težav z zvokom {#audio-troubleshooting}
 
@@ -313,7 +313,7 @@ M³ predvaja multimedijsko vsebino z zvokom na vašem računalniku, vendar se ta
 - Preizkusi konfiguracijo zvoka in deljenje vsebine pred shodom
 - Ustvari kontrolni seznam za nastavitev zvoka
 - Razmisli o uporabi možnosti »Share Computer Sound« kot rezervni možnosti
-- Za enostavnejše upravljanje zvoka **razmisli o združevanju z Zoomom namesto z OBS Studio**
+- Za enostavnejše upravljanje zvoka **razmisli o povezavi z Zoomom namesto s programom OBS Studio**
 - Poskrbi, da bodo vsi, ki sodelujejo pri ozvočenju, seznanjeni s temi nastavitvami
 
 ## Uvoz in upravljanje multimedijske vsebine {#media-import}
@@ -357,7 +357,7 @@ Nastavitve posameznega profila lahko iz nastavitev izvoziš v datoteko JSON. Uvo
 
 Dodajaj multimedijsko vsebino iz mape, ki je sinhronizirana z aplikacijo za shranjevanje v oblaku, kot je Dropbox, OneDrive, iCloud Drive ali Google Drive:
 
-1. **Vklopi možnost** – Odgovori »Da«, ko te čarovnik za nastavitev vpraša o aplikacijah za shranjevanje v oblaku, ali pa pojdi v **Nastavitve** > **Povezovanje** > **Mapa v skupni rabi** in vklopi možnost **Dodajanje multimedijske vsebine iz mape v skupni rabi**.
+1. **Vklopi možnost** – Odgovori »Da«, ko te čarovnik za nastavitev vpraša o aplikacijah za shranjevanje v oblaku, ali pa pojdi v **Nastavitve** > **Povezave** > **Mapa v skupni rabi** in vklopi možnost **Dodaj multimedijsko vsebino iz mape v skupni rabi**.
 2. **Izberi mapo** – Izberi mapo znotraj svoje aplikacije za shranjevanje v oblaku, najbolje novo, ki se uporablja samo za to.
 3. **Datumske mape** – M³ v njej ustvari mapo za vsak prihajajoči shod, poimenovano z datumom shoda, zapisanim kot leto-mesec-dan, ki mu sledi dan v tednu (na primer `2026-03-25 sreda`)
 4. **Dodaj datoteke** – Daj fotografije, videoposnetke, avdiodatoteke ali sezname predvajanja iz JW Library v mapo posameznega shoda in samodejno bodo dodani na seznam multimedijske vsebine za ta shod. Za kak drug dan ustvari mapo, poimenovano na enak način.
@@ -399,7 +399,7 @@ M³ lahko pomaga pri nadzoru snemanja shoda, vendar ne vsebuje vgrajenega snemal
 
 - **OBS snemanje** – Če je omogočen nadzor snemanja prek OBS, uporabi pojavno okno OBS za začetek in ustavitev OBS snemanja
 - **Zunanji snemalni program** – Nastavi tipkovne bližnjice za ločen snemalni program, nato uporabi pojavno okno snemanja shoda, da pošlješ te bližnjice
-- **Mapa za posnetke** – Nastavi mapo za snemanje, da se prikaže hiter gumb, ki odpre mapo, kjer so shranjeni posnetki
+- **Mapa s posnetki** – Nastavi mapo za snemanje, da se prikaže hiter gumb, ki odpre mapo, kjer so shranjeni posnetki
 
 ## Napredne funkcije {#user-guide-advanced-features}
 
@@ -431,7 +431,7 @@ Nastavi lastne bližnjice na tipkovnici za učinkovitejše upravljanje:
 - Preveri internetno povezavo
 - Preveri, ali je multimedijska vsebina na voljo v izbranem jeziku
 
-#### OBS združevanje ne deluje {#user-guide-obs-not-working}
+#### Povezava z OBS ne deluje {#user-guide-obs-not-working}
 
 - Preveri, ali je nameščen vtičnik OBS WebSocket
 - Preveri nastavitve vrat (port) in gesla
