@@ -203,7 +203,7 @@ Când opțiunea **Meeting window view** din Zoom este setată pe **Dual window**
 
 M³ întreabă o dată pe întrunire, de la cu puțin peste o oră înainte de începerea ei până la începerea ei, și doar cât timp ecranul media umple un ecran al său. Pentru a dezactiva întrebarea, alege **Nu mă mai întreba**, apoi **Oprește**.
 
-After **Yes**, M³ also asks which parts will be presented from Zoom, and adds a **Hide media display** and a **Show media display** step to the media list for each of them: see [Zoom Part Steps](/user-guide#zoom-part-steps).
+După **Da**, M³ întreabă și ce părți vor fi prezentate de pe Zoom și adaugă în lista elementelor media un pas **Ascunde ecranul media** și un pas **Afișează ecranul media** pentru fiecare dintre ele: vezi [Pașii pentru părțile de pe Zoom](/user-guide#zoom-part-steps).
 
 **Implicit**: `true`
 
