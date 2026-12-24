@@ -168,9 +168,9 @@ Uporabi pojavno okno za prikaz, da:
 
 Upoštevaj, da so poljubna ozadja začasna in se po izhodu iz M³ ne shranijo.
 
-### Časovnik shoda {#user-guide-meeting-timer}
+### Časovnik shodov {#user-guide-meeting-timer}
 
-Ko je časovnik shoda omogočen, lahko M³ prikaže ločeno okno časovnika za merjenje časa posameznih delov. Časovnik lahko šteje navzgor ali navzdol, prikazuje trenutni čas, prikaže odštevalnik do začetka načrtovanega shoda in po želji označi prekoračitev časa ali to, ali program shoda poteka zaostaja ali prehiteva.
+Ko je časovnik shodov omogočen, lahko M³ prikaže ločeno okno časovnika za merjenje časa posameznih delov. Časovnik lahko šteje navzgor ali navzdol, prikazuje trenutni čas, prikaže odštevalnik do začetka načrtovanega shoda in po želji označi prekoračitev časa ali to, ali shod prehiteva urnik ali zaostaja za njim.
 
 Časovnik je funkcija v beta fazi in se sme uporabljati samo, če je lokalno odobrena.
 
@@ -182,7 +182,7 @@ Pojavno okno časovnika v orodni vrstici prikaže točke izbranega dne shoda. Pr
 
 Ko je [**Ločeno meri čas za nasvete**](/settings-guide#timer-separate-counsel) vklopljeno, je minuta nasvetov po branju Svetega pisma in vsaki točki v delu Izurimo se v oznanjevanju navedena pod to točko in se meri ločeno, da predsedujoči vidi, koliko je še ostalo.
 
-**Prilagojene točke** je mogoče dodati na kateri koli dan — za poročila Vodstvenega organa, posebne programe ali kar koli drugega, kar ni na rednem razporedu. Na dneve brez shoda časovnik začne z eno prilagojeno točko na vsak razdelek s prilagojeno multimedijsko vsebino.
+**Prilagojene točke** je mogoče dodati na kateri koli dan — za poročila Vodstvenega organa, posebne programe ali kar koli drugega, kar ni na rednem urniku. Na dneve brez shoda časovnik začne z eno prilagojeno točko na vsak razdelek s prilagojeno multimedijsko vsebino.
 
 Število točk, spremenjene dolžine točk, prilagojene točke in zabeleženi časi se shranijo za vsak dan posebej, zato se ohranijo tudi po ponovnem zagonu M³ in se nikoli ne pomešajo z drugimi shodi. Zabeležene čase posameznega dne je mogoče izbrisati naenkrat z možnostjo »Ponastavi vse časovne meritve za ta dan«, časovno poročilo v obliki PDF pa je mogoče izvoziti kadar koli.
 
