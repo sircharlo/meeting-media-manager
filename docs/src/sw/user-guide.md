@@ -93,13 +93,13 @@ Kicheza cha media kinatoa vidhibiti vya kina:
 
 #### Muda Maalum {#custom-timing}
 
-Weka muda maalum wa kuanza na wa kuisha kwa video na faili za sauti, ili sehemu yake tu ichezwe kwenye skrini. Hii hufanyika katika onyesho la Tayarisha (ona [Tayarisha Media Kabla ya Kuionyesha](#prepare-media)):
+Weka muda maalum wa kuanza na wa mwisho kwa video na faili za sauti, ili sehemu yake tu ichezwe kwenye skrini. Hii hufanyika katika onyesho la Tayarisha (ona [Tayarisha Media Kabla ya Kuionyesha](#prepare-media)):
 
 1. Bofya muda ulio juu kushoto kwenye kijipicha cha kipengele, au chagua **Tayarisha** kwenye menyu yake
 2. Weka mwanzo na mwisho: buruta vipini vya upau wa kijani, andika nyakati, au nenda kwenye fremu sahihi na ubofye **Mwanzo hapa** au **Mwisho hapa**
 3. Funga onyesho. Mabadiliko hutumika unapoyafanya: **Tendua mabadiliko** hurudisha kile kipengele kilichokuwa nacho onyesho lilipofunguka, na **Weka upya** hucheza faili zima tena
 
-Kisha muda kwenye kijipicha huonyesha nyakati za kuanza na kuisha.
+Kisha muda kwenye kijipicha huonyesha nyakati za kuanza na za mwisho.
 
 #### Kukuza na Kusogeza {#zoom-pan}
 

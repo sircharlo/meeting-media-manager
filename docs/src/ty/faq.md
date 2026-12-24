@@ -126,9 +126,9 @@ Teie te mau rāve’a nō te hīmene aratō:
 - Te fa’atere-ano’i-’ō’oā o te pūai reo
 - Te taime fa’ata’ara’a-tāpū-muri e nehenehe e fa’ahuru ’ē
 
-### :stopwatch: Te vai ra anei te ho’ē taime putuputura’a i roto i te M³? {#faq-meeting-timer}
+### :stopwatch: Te vai ra anei te ho’ē fa’atere-hora nō te putuputura’a i roto i te M³? {#faq-meeting-timer}
 
-E. Ia ha’amā-hia, e nehenehe te M³ e fa’a’ite i te ho’ē ha’amaramarama taime taa ’ē nō te faito i te taime o te feiā e paraparau ra. E nehenehe te reira e taio i ni’a aore rā i raro, e fa’a’ite i te hora mau, e fa’a’ite i te taime fa’ataime nō te putuputura’a, e mai te peu e hina’aro ’oe, e fa’a’ite i te taime hau aore rā mai te peu e te mua ra te putuputura’a aore rā te muri ra i ni’a i te porotarama. E nehenehe e taui noa i te roara’a o te mau tuha’a, e nehenehe e ’āmui i te mau tuha’a ta’a ’ē nō te mau porotarama ta’a ’ē, ’e e nehenehe e fa’atere i te fa’atere-hora nā ni’a i te motu ha’atere (noa atu ’ia tu’uhia te ’iore i ni’a iho) ’aore rā nā roto i te hō’ē ’api i tāpirihia i roto i te ha’amāramarama matamua.
+E. Ia ha’amā-hia, e nehenehe te M³ e fa’a’ite i te ho’ē ha’amaramarama taime taa ’ē nō te faito i te taime o te feiā e paraparau ra. E nehenehe te reira e tatau i ni’a aore rā i raro, e fa’a’ite i te hora mau, e fa’a’ite i te tatau-i-raro nō te putuputura’a, e mai te peu e hina’aro ’oe, e fa’a’ite i te taime hau aore rā mai te peu e te mua ra te putuputura’a aore rā te muri ra i ni’a i te porotarama. E nehenehe e taui noa i te roara’a o te mau tuha’a, e nehenehe e ’āmui i te mau tuha’a ta’a ’ē nō te mau porotarama ta’a ’ē, ’e e nehenehe e fa’atere i te fa’atere-hora nā ni’a i te motu ha’atere (noa atu ’ia tu’uhia te ’iore i ni’a iho) ’aore rā nā roto i te hō’ē ’api i tāpirihia i roto i te ha’amāramarama matamua.
 
 E hoho’a-taata beta teie ha’amaramarama taime, eiaha e fa’a’ohipa i te reira ma te ’ore e fāriihia e te mau ti’a o te amuira’a.
 

@@ -74,7 +74,7 @@
 
 下载聚会媒体时使用的主要语言。这应与你的会众聚会所使用的语言一致。
 
-**选项**：耶和华见证人官方网站上提供的所有语言
+**选项**：耶和华见证人官方网站提供的所有语言
 
 **默认**：英语
 
@@ -110,7 +110,7 @@
 
 **选项**：星期日至星期六
 
-**默认**：无（需在设置向导中设置）
+**默认**：无（需在初始设置中设置）
 
 ### 周中聚会时间 {#midweek-meeting-time}
 
@@ -120,7 +120,7 @@
 
 **格式**：HH:MM（24 小时制）
 
-**Default**: 无（需在设置向导中设定）
+**默认**：无（需在初始设置中设置）
 
 ### 周末聚会日 {#weekend-meeting-day}
 
@@ -130,7 +130,7 @@
 
 **选项**：星期日至星期六
 
-**默认**：无（需在设置向导中设置）
+**默认**：无（需在初始设置中设置）
 
 ### 周末聚会时间 {#weekend-meeting-time}
 
@@ -138,7 +138,7 @@
 
 选择周末聚会开始的时间。
 
-**Format**: HH:MM（24小时制）
+**格式**：HH:MM（24 小时制）
 
 **默认**：无（需在初始设置中设置）
 
@@ -213,7 +213,7 @@ M³ 每次聚会只询问一次，询问时间是从聚会开始前一个多小�
 
 如果当前网络流量有限，例如使用移动数据，可以启用此选项以减少数据使用量。
 
-**Default**: `false`
+**默认**：`false`
 
 ### 启用媒体显示 {#media-display-button}
 
@@ -221,7 +221,7 @@ M³ 每次聚会只询问一次，询问时间是从聚会开始前一个多小�
 
 启用媒体显示功能。如果要在第二个显示器上显示媒体，必须启用此功能。
 
-**Default**: `false`
+**默认**：`false`
 
 #### 启用媒体预览 {#enable-media-preview}
 
@@ -237,7 +237,7 @@ M³ 每次聚会只询问一次，询问时间是从聚会开始前一个多小�
 
 开始播放音频或视频时，先保持暂停状态。
 
-**Default**: `false`
+**默认**：`false`
 
 ### 背景音乐 {#settings-guide-background-music}
 
@@ -330,7 +330,7 @@ whether the media window feature is enabled at all). -->
 
 尽可能在媒体下载中排除脚注图像。
 
-**Default**: `false`
+**默认**：`false`
 
 #### 排除《守望台》研究班段落中额外提到的视频 {#exclude-additional-watchtower-study-videos}
 
@@ -338,7 +338,7 @@ whether the media window feature is enabled at all). -->
 
 不包括《守望台》研究班文章段落中额外提到的视频。
 
-**Default**: `false`
+**默认**：`false`
 
 #### 排除会众研经班出版物中的视频 {#exclude-cbs-pubs}
 
@@ -372,7 +372,7 @@ whether the media window feature is enabled at all). -->
 
 设置字幕的语言，可以与媒体语言不同。
 
-**选项**：耶和华见证人官方网站上提供的所有语言
+**选项**：耶和华见证人官方网站提供的所有语言
 
 **默认**：无
 
@@ -384,7 +384,7 @@ whether the media window feature is enabled at all). -->
 
 预先缓存所有诗歌视频，以提升性能。请注意，这会增加媒体缓存的大小。
 
-**Default**: `false`
+**默认**：`false`
 
 #### 缓存文件夹 {#cache-folder}
 
@@ -410,7 +410,7 @@ whether the media window feature is enabled at all). -->
 
 如果在拼音诗歌文件夹中找到相应的聚会诗歌拼音版，就优先使用拼音版，而不是标准版。
 
-**Default**: `false`
+**默认**：`false`
 
 #### 拼音诗歌文件夹 {#pinyin-song-folder}
 
@@ -428,7 +428,7 @@ whether the media window feature is enabled at all). -->
 
 按照日期安排，自动将媒体导出到指定的文件夹。
 
-**Default**: `false`
+**默认**：`false`
 
 #### 媒体导出文件夹 {#media-export-folder}
 
@@ -444,7 +444,7 @@ whether the media window feature is enabled at all). -->
 
 启用后，非视频文件会在导出前转换为 MP4 格式，以提高兼容性。
 
-**Default**: `false`
+**默认**：`false`
 
 ### 共享文件夹（Dropbox、OneDrive、iCloud Drive、Google Drive） {#settings-guide-folder-monitoring}
 
@@ -466,7 +466,7 @@ M³ 会在共享文件夹中为每个即将举行的聚会创建一个文件夹�
 
 自动将放入共享文件夹的文件添加到对应的聚会。
 
-**Default**: `false`
+**默认**：`false`
 
 #### 共享文件夹 {#folder-to-watch}
 
@@ -492,7 +492,7 @@ M³ 会在共享文件夹中为每个即将举行的聚会创建一个文件夹�
 
 启用一个单独的计时器窗口，用于为聚会节目计时。这是一项测试功能，只有得到当地批准后才应启用。
 
-**Default**: `false`
+**默认**：`false`
 
 ### 计时器窗口行为 {#timer-window-behavior}
 

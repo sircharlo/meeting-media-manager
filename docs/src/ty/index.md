@@ -48,6 +48,6 @@ features:
     title: Mau rāve’a tātara hōhonu
     details: A tāvaha i te mau ve’a taa ’ē, te mau pu’e parau JWPUB, te mau tāpura upa, te mau haruharu-reo Bibilia, te mau ve’a Bibilia ha’api’ira’a, te mau ve’a nō te orerora’a parau i mua i te ta’ata rahi, e a fa’atere i te mau amuira’a rau.
   - icon: ⏱️
-    title: Te Taime nō te Putuputura’a e te mau Fa’atere-ra’a Haruharu-reo
+    title: Te Fa’atere-hora nō te Putuputura’a e te mau Fa’atere-ra’a Haruharu-reo
     details: A fa’a’ohipa i te ho’ē ha’amaramarama taime nō te faito i te taime o te feiā e paraparau ra, e a fa’atere i te OBS aore rā i te tahi atu mau fa’anahora’a haruharu-reo mai roto mai i te M³.
 ---
