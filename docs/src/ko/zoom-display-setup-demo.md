@@ -1,16 +1,16 @@
-# Try the Zoom Setup {#try-the-zoom-setup}
+# Zoom 준비 과정 체험하기 {#try-the-zoom-setup}
 
-Before a meeting where someone will present a part from Zoom, M³ helps get the Zoom window ready on the TV, and adds steps to the media list to switch the TV between the media display and Zoom. Below is M³'s own setup, with a sample meeting for today, as it opens before the meeting. Click through it as you would in M³: the TV under the computer shows what the hall would see.
+누군가 Zoom으로 파트를 발표하는 집회 전에, M³는 TV에 Zoom 창을 준비하도록 돕고 TV를 미디어 화면과 Zoom 사이에서 전환하는 단계를 미디어 목록에 추가합니다. 아래는 오늘 열리는 예시 집회가 들어 있는 M³의 실제 준비 과정으로, 집회 전에 열리는 모습 그대로입니다. M³에서 하듯이 클릭하며 진행하면, 컴퓨터 아래에 있는 TV에 왕국회관에서 보게 될 화면이 표시됩니다.
 
 <ZoomSetupDemo />
 
-## What to Try {#what-to-try}
+## 체험해 볼 내용 {#what-to-try}
 
-1. Answer **Yes**, then pick the parts that will be presented from Zoom, such as a student part.
-2. When M³ asks which media go with a part, pick them, or choose **None of these**.
-3. Click **Hide the media display**: the TV now shows Zoom. In the hall, this is when you check that the Zoom window fills the TV.
-4. Finish the setup, then look at the media list: each part you picked has a **Hide media display** step and a **Show media display** step. Click them as you would during the meeting, and watch the TV.
+1. **예**라고 답한 다음, 학생 과제 등 Zoom으로 발표하는 파트를 선택하십시오.
+2. M³가 파트에 해당하는 미디어를 물으면 해당 미디어를 선택하거나 **해당 없음**을 선택하십시오.
+3. **미디어 화면 숨기기**를 클릭하면 TV에 Zoom이 표시됩니다. 왕국회관에서는 이때 Zoom 창이 TV 화면을 가득 채우는지 확인합니다.
+4. 준비 과정을 마친 다음 미디어 목록을 보면, 선택한 각 파트에 **미디어 화면 숨기기** 단계와 **미디어 화면 표시** 단계가 있습니다. 집회 중에 하듯이 이 단계들을 클릭하면서 TV를 지켜보십시오.
 
-Nothing here is saved, and nothing is sent anywhere. **Start again** starts over, and the weekend meeting can be tried too. To show someone this demo, send them the link to this page.
+여기서는 아무것도 저장되지 않으며 어디로도 전송되지 않습니다. **처음으로**를 클릭하면 데모를 처음부터 다시 시작할 수 있으며, 공개 집회도 체험해 볼 수 있습니다. 이 데모를 다른 사람에게 보여 주려면 이 페이지의 링크를 보내십시오.
 
-To learn more, see [Zoom Part Steps](/user-guide#zoom-part-steps) and [Help Set Up Zoom for Remote Participants](/settings-guide#zoom-display-setup-help).
+자세한 내용은 [Zoom 파트 단계](/user-guide#zoom-part-steps)와 [원격 참여자를 위한 Zoom 준비 돕기](/settings-guide#zoom-display-setup-help)를 참조하십시오.
