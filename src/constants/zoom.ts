@@ -1,12 +1,16 @@
 export const MEDIA_WINDOW_TITLE = 'Media Player - M³';
 
 /**
- * The Zoom version the Zoom Meeting Manager is tested with (test/zoom-live).
+ * The oldest Zoom the Zoom Meeting Manager is tested with (test/zoom-live).
  * An older Zoom gets a warning: its controls can differ (Original sound
- * moved from 6.5's top bar to 7's audio menu, for one). Raise it once a
- * newer Zoom passes the live tests.
+ * moved from 6.5's top bar to 7's audio menu, for one). The compatibility
+ * check tests the newest release of each of Zoom's latest minor versions
+ * (ZOOM_MINOR_VERSIONS in .github/workflows/zoom-compat.yml), so this is
+ * the oldest of those minor versions, any release of it counting as tested:
+ * 7.0 since 7.0.5 passed on 2026-12-23. Raise it as that window moves on.
+ * Three numbers, as isOlderZoomVersion reads no fewer.
  */
-export const ZOOM_TESTED_VERSION = '7.2.1';
+export const ZOOM_TESTED_VERSION = '7.0.0';
 
 /**
  * While M³ shares a video or an audio file in Zoom, the host microphone is
