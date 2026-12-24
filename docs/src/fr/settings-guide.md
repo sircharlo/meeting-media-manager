@@ -685,7 +685,7 @@ Pendant une réunion, M³ surveille chaque seconde la liste des participants de 
 
 Si le [minuteur de réunion](#meeting-timer) est activé, une grande main accompagnée du nom du participant apparaît également sur l'affichage du minuteur, à l'intention du président, et un bouton **Alerte main levée** dans les fenêtres contextuelles du minuteur et de Zoom permet de l'afficher manuellement. La grande main nécessite l'affichage du minuteur ; les notifications et les boutons fonctionnent sans celui-ci.
 
-Zoom signale les mains levées dans sa propre langue ; M³ doit donc d'abord apprendre comment il le fait : lorsque votre réunion est ouverte dans Zoom, cliquez sur **Apprendre comment Zoom signale les mains levées**. M³ lève votre propre main, repère comment Zoom la signale dans la liste des participants et quelle entrée de menu permet de la baisser, puis la baisse. L'assistant de configuration propose également cette étape.
+Zoom marks raised hands in its own language, so M³ first needs to learn how: with your meeting open in Zoom, click **Open setup assistant**, then **Raise and lower my hand** at its raised hands step. M³ lève votre propre main, repère comment Zoom la signale dans la liste des participants et quelle entrée de menu permet de la baisser, puis la baisse.
 
 **Par défaut** : `faux`
 
@@ -851,7 +851,7 @@ Configurez les raccourcis pour la lecture des médias :
 - **Média précédent** : Aller à l'élément multimédia précédent
 - **Média suivant** : Aller à l'élément multimédia suivant
 - **Pause/Reprendre** : Mettre en pause ou reprendre la lecture des médias
-- **Arrêter les médias** : Arrêter la lecture des médias
+- **Arrêter la lecture** : Arrêter la lecture des médias
 - **Basculement de la musique** : Basculer la musique de fond
 
 ### Bouton « Ajouter des médias » {#add-more-media-button}
