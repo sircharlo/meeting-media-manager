@@ -363,7 +363,7 @@ Magdagdag ng media mula sa isang folder na naka-sync sa isang cloud storage app,
 4. **Magdagdag ng mga file** - Maglagay ng mga larawan, video, audio file, o JW Library playlist sa folder ng isang pulong, at awtomatikong idadagdag ang mga ito sa listahan ng media ng pulong na iyon. Para sa ibang araw, gumawa ng folder na pinangalanan sa ganoon ding paraan
 5. **Mga nakaraang folder** - Kapag tapos na ang isang linggo, dine-delete ng M³ ang mga folder ng linggong iyon at ang mga file sa loob nito, para sa lahat ng gumagamit ng naka-share na folder. I-off ang **I-delete ang mga folder ng nakaraang mga pulong** para maitabi ang mga ito
 
-### Pag-export ng Media {#user-guide-media-export}
+### Mag-export ng Media {#user-guide-media-export}
 
 Awtomatikong i-export ang media sa mga organisadong folder:
 
