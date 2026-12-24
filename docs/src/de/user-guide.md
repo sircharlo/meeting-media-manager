@@ -170,7 +170,7 @@ Bitte beachten Sie, dass eigene Hintergründe nur vorübergehend gelten und nich
 
 ### Zusammenkunfts-Timer {#user-guide-meeting-timer}
 
-Wenn der Zusammenkunfts-Timer aktiviert ist, kann M³ ein separates Timer-Fenster anzeigen, um die Zeit der Programmteile von Teilnehmern zu messen. Der Timer kann hoch- oder runterzählen, die aktuelle Uhrzeit anzeigen, vor geplanten Zusammenkünften einen Countdown einblenden und optional Überziehungen kennzeichnen oder anzeigen, ob die Zusammenkunft dem Zeitplan voraus ist oder hinter ihm zurückliegt.
+Wenn der Zusammenkunfts-Timer aktiviert ist, kann M³ ein separates Timer-Fenster anzeigen, um die Zeit der Programmpunkte von Teilnehmern zu messen. Der Timer kann hoch- oder runterzählen, die aktuelle Uhrzeit anzeigen, vor geplanten Zusammenkünften einen Countdown einblenden und optional Überziehungen kennzeichnen oder anzeigen, ob die Zusammenkunft dem Zeitplan voraus ist oder im Rückstand liegt.
 
 Der Timer ist eine Beta-Funktion und sollte nur verwendet werden, wenn dies vor Ort genehmigt wurde.
 
