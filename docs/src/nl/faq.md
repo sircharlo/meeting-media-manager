@@ -81,7 +81,7 @@ Je kunt op verschillende manieren eigen media importeren:
 - **Slepen en neerzetten**: Sleep bestanden rechtstreeks in M³
 - **Mapbewaking**: Stel een bewaakte map in voor automatische import
 - **JWPUB-bestanden en afspeellijsten**: Importeer publicaties en afspeellijsten vanuit JW Library
-- **Media voor openbare lezingen**: Importeer S-34- of S-34mp-JWPUB-bestanden voor de media van openbare lezingen
+- **Media voor de openbare lezing**: Importeer S-34- of S-34mp-JWPUB-bestanden voor de media van openbare lezingen
 - **Hulpmiddelen voor de Bijbel en de Studiebijbel**: Voeg audio-opnamen van de Bijbel, media uit de Studiebijbel of media uit de Bijbel in gebarentaal toe
 
 ### :speaker: Kan ik audio-opnames van de Bijbel importeren? {#audio-bible}
