@@ -128,7 +128,7 @@ Die Hintergrundmusikfunktionen umfassen:
 
 ### :stopwatch: Enthält M³ einen Zusammenkunfts-Timer? {#faq-meeting-timer}
 
-Ja. Wenn aktiviert, kann M³ ein separates Timer-Fenster für die Zeitmessung der Mitwirkenden anzeigen. Der Timer kann hoch- oder herunterzählen, die aktuelle Uhrzeit anzeigen, vor der Zusammenkunft einen Countdown einblenden und optional Überziehungen anzeigen oder ob die Zusammenkunft dem Zeitplan voraus ist oder hinterherhinkt. Die Dauer der Programmpunkte lässt sich frei anpassen, für besondere Programme können eigene Programmpunkte hinzugefügt werden, und der Timer lässt sich über die Aktionsinsel (auch beim Überfahren mit der Maus) oder über ein im Hauptfenster angedocktes Panel steuern.
+Ja. Wenn aktiviert, kann M³ ein separates Timer-Fenster für die Zeitmessung der Mitwirkenden anzeigen. Der Timer kann hoch- oder herunterzählen, die aktuelle Uhrzeit anzeigen, vor der Zusammenkunft einen Countdown einblenden und optional Überziehungen anzeigen oder ob die Zusammenkunft dem Zeitplan voraus ist oder im Rückstand liegt. Die Dauer der Programmpunkte lässt sich frei anpassen, für besondere Programme können eigene Programmpunkte hinzugefügt werden, und der Timer lässt sich über die Aktionsinsel (auch beim Überfahren mit der Maus) oder über ein im Hauptfenster angedocktes Panel steuern.
 
 Der Timer ist eine Beta-Funktion und sollte nur aktiviert werden, wenn dies vor Ort genehmigt wurde.
 

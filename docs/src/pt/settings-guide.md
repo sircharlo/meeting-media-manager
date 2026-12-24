@@ -550,13 +550,13 @@ O formato de contagem regressiva **Relógio analógico com arco de tempo** mostr
 
 Mostra uma contagem regressiva antes das reuniões programadas e, opcionalmente, indica se a reunião está adiantada ou atrasada. A contagem regressiva da reunião aparece apenas na tela do temporizador, não na exibição de mídia principal.
 
-### Shorten a Study That Starts Late {#timer-shorten-late-studies}
+### Encurtar um estudo que começar atrasado {#timer-shorten-late-studies}
 
 <!-- **Setting**: `timerShortenLateStudies` -->
 
-In countdown mode, count the Congregation Bible Study and the Watchtower Study down to the time they were scheduled to end, so a study that starts late is shortened and the meeting can still end on time. A study that starts 5 minutes late gets 25 minutes instead of 30, for example. A study that starts on time or early keeps its full time: it's never longer than planned. Other parts always get their full time.
+No modo de contagem regressiva, faz a contagem do Estudo bíblico de congregação e do Estudo de A Sentinela até o horário programado para o fim de cada um, para que um estudo que começar atrasado seja encurtado e a reunião ainda possa terminar na hora. Por exemplo, um estudo que começar 5 minutos atrasado fica com 25 minutos em vez de 30. Um estudo que começar na hora ou antes mantém todo o seu tempo: ele nunca dura mais do que o planejado. As outras partes sempre ficam com todo o seu tempo.
 
-Without this setting, a study gets its full time however late it starts, unless you change its end time in the timer popup. An end time you change there is always used, with this setting on or off.
+Sem esta configuração, um estudo fica com todo o seu tempo, por mais atrasado que comece, a menos que você altere a hora de término dele no pop-up do temporizador. Uma hora de término alterada ali é sempre usada, com esta configuração ativada ou desativada.
 
 **Padrão**: `false`
 

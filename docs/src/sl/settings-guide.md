@@ -162,7 +162,7 @@ Datum naslednje spominske slovesnosti.
 
 **Privzeto**: Samodejno občasno pridobljeno
 
-### Spremembe razporeda shodov {#meeting-schedule-changes}
+### Spremembe urnika shodov {#meeting-schedule-changes}
 
 Te nastavitve vam omogočajo nastavitev začasnih sprememb urnika shodov:
 
@@ -528,7 +528,7 @@ Izberi, kako dostopaš do časovnika iz glavnega okna:
 
 Minuto nasvetov po branju Svetega pisma in vsaki točki v delu Izurimo se v oznanjevanju meri kot samostojno točko. Nasveti so navedeni pod točko, ki ji sledijo, gumb **Naslednja točka** pa preide z učenčeve točke na nasvete in nato na naslednjo točko. Tako predsedujoči vidi, koliko minute je še ostalo, čas samega učenca pa se še vedno beleži za poročilo o časovnem poteku, kjer imajo nasveti svojo vrstico.
 
-Nasveti vedno trajajo eno minuto. Razpored shoda, načrtovani začetki točk in prikaz, ali je shod pred časovnim načrtom ali za njim, ostanejo enaki kot pri izklopljeni nastavitvi.
+Nasveti vedno trajajo eno minuto. Urnik shoda, načrtovani začetki točk in prikaz, ali je shod pred urnikom ali za njim, ostanejo enaki kot pri izklopljeni nastavitvi.
 
 **Privzeto**: `false`
 
@@ -548,15 +548,15 @@ Prikaz odštevanja »Analogna ura z lokom trajanja« pokaže preostali čas toč
 
 <!-- **Settings**: `timerEnableMeetingCountdown`, `timerMeetingCountdownMinutes`, `timerEnableMeetingAheadBehind` -->
 
-Prikaži odštevalnik pred načrtovanimi shodi in po želji prikazuj, ali program shoda prehiteva ali zaostaja. Odštevalnik shoda je prikazan samo na prikazu časovnika, ne pa na glavnem multimedijskem zaslonu.
+Prikaži odštevalnik pred načrtovanimi shodi in po želji prikazuj, ali shod prehiteva urnik ali zaostaja za njim. Odštevalnik shoda je prikazan samo na prikazu časovnika, ne pa na glavnem multimedijskem zaslonu.
 
-### Shorten a Study That Starts Late {#timer-shorten-late-studies}
+### Skrajšaj preučevanje, ki se začne z zamudo {#timer-shorten-late-studies}
 
 <!-- **Setting**: `timerShortenLateStudies` -->
 
-In countdown mode, count the Congregation Bible Study and the Watchtower Study down to the time they were scheduled to end, so a study that starts late is shortened and the meeting can still end on time. A study that starts 5 minutes late gets 25 minutes instead of 30, for example. A study that starts on time or early keeps its full time: it's never longer than planned. Other parts always get their full time.
+V načinu odštevanja meri čas Občinskega preučevanja Biblije in Preučevanja Stražnega stolpa do trenutka, ko naj bi se po urniku končali, tako da se preučevanje, ki se začne z zamudo, skrajša, shod pa se lahko kljub temu konča pravočasno. Preučevanje, ki se začne s 5-minutno zamudo, ima na primer na voljo 25 minut namesto 30. Preučevanje, ki se začne pravočasno ali prej, ohrani ves svoj čas: nikoli ni daljše od načrtovanega. Druge točke vedno dobijo ves svoj čas.
 
-Without this setting, a study gets its full time however late it starts, unless you change its end time in the timer popup. An end time you change there is always used, with this setting on or off.
+Brez te nastavitve preučevanje dobi ves svoj čas, pa naj se začne še tako pozno, razen če v pojavnem oknu časovnika spremeniš njegov končni čas. Končni čas, ki ga tam spremeniš, se vedno upošteva, ne glede na to, ali je ta nastavitev vklopljena ali izklopljena.
 
 **Privzeto**: `false`
 
@@ -578,8 +578,8 @@ Ko je ta možnost vklopljena, M³ v tvojem lokalnem omrežju streže zaslon samo
 
 Vse, kar prikazuje, ima svojo nastavitev:
 
-- **Prikaži časovnik shoda**: točka, ki se ji meri čas, preostali čas in prekoračitev, med shodom. Na voljo je le, ko je časovnik shoda vklopljen.
-- **Prikaži odštevanje do začetka shoda**: pred shodom odštevanje do njegovega začetka glede na razpored shodov. **Odštevanje začni toliko minut prej** določa, kdaj se prikaže.
+- **Prikaži časovnik shodov**: točka, ki se ji meri čas, preostali čas in prekoračitev, med shodom. Na voljo je le, ko je časovnik shodov vklopljen.
+- **Prikaži odštevanje do začetka shoda**: pred shodom odštevanje do njegovega začetka glede na urnik shodov. **Odštevanje začni toliko minut prej** določa, kdaj se prikaže.
 - **Prikaži dvignjene roke iz Zooma**: udeleženci Zooma, ki imajo dvignjeno roko, po vrstnem redu, kot so jo dvignili. Na voljo je le, ko je vklopljen pomočnik za dvignjene roke v Upravitelju Zoom shoda (Windows).
 - **Dvignjene roke vedno prikaži kot seznam**: dvignjene roke prikaže na oštevilčenem seznamu ob časovniku tudi brez **osrednjega prikaza** in brez slike ali videoposnetka, namesto velike rumene roke in vrstice z imeni. Privzeto je izklopljena. Na voljo je le, ko je vklopljena nastavitev **Prikaži dvignjene roke iz Zooma**, **Osrednji prikaz**, ki jih vedno našteje, pa je izklopljen.
 - **Prikaži multimedijsko okno** (beta): slike in videoposnetki, ki jih prikazuje multimedijsko okno (glej [Multimedijsko okno](#remote-view-media)).
@@ -681,7 +681,7 @@ Zoom ne ponuja ustreznega vmesnika za avtomatizacijo, zato M³ upravlja aplikaci
 
 Med shodom M³ vsako sekundo pregleda Zoomov seznam udeležencev, da zazna dvignjene roke. Medtem ko deliš v Zoomu, Zoom skrije svoje okno shoda in z njim seznam: M³ takrat odpre seznam v ločenem oknu prek Zoomove orodne vrstice za deljenje, da ga lahko še naprej bere. Ko nekdo dvigne roko, te M³ z obvestilom opozori, da lahko tega udeleženca z enim klikom povabiš, naj si vklopi mikrofon, in ko neha govoriti, ga z drugim klikom znova utišaš ter spustiš njegovo roko. Gumb za Zoom na orodni vrstici prikazuje dvignjene roke z enakimi gumbi. Vsako dejanje se izvede v vrstici tega udeleženca v Zoomu, po njegovem natančnem imenu; če imata dva udeleženca enako ime, se M³ ne dotakne nobenega.
 
-Če je [časovnik shoda](#meeting-timer) omogočen, se na prikazu časovnika za predsedujočega pojavi velika roka z imenom udeleženca, gumb »Opozorilo glede roka« v časovniku in pojavnih oknih Zooma pa jo lahko prikaže ročno. Ta del potrebuje prikaz časovnika; obvestila in gumbi delujejo tudi brez njega.
+Če je [časovnik shodov](#meeting-timer) omogočen, se na prikazu časovnika za predsedujočega pojavi velika roka z imenom udeleženca, gumb **Opozorilo glede dvignjene roke** v časovniku in pojavnih oknih Zooma pa jo lahko prikaže ročno. Ta del potrebuje prikaz časovnika; obvestila in gumbi delujejo tudi brez njega.
 
 Zoom označuje dvignjene roke v svojem jeziku, zato se mora M³ najprej naučiti, kako: ko je vaš shod odprt v Zoomu, klikni »Nauči se, kako Zoom označuje dvignjene roke«. M³ dvigne tvojo roko, prebere, kako jo Zoom označi na seznamu udeležencev in kateri meni jo spusti, nato pa jo spusti. Ta korak ponudi tudi nastavitveni pomočnik.
 

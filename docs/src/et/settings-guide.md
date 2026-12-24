@@ -332,11 +332,11 @@ Võimaluse korral jäta allmärkuste pildid meedia allalaadimistest välja.
 
 **Vaikimisi**: `väljas`
 
-#### Jäta välja täiendavad Vahitorni õppevideod {#exclude-additional-watchtower-study-videos}
+#### Jäta välja täiendavad Vahitorni-uurimise videod {#exclude-additional-watchtower-study-videos}
 
 <!-- **Setting**: `excludeWtParagraphVideos` -->
 
-Ära lisa videoid, millele viidatakse Vahitorni uurimise lõikudes.
+Ära lisa videoid, millele viidatakse Vahitorni-uurimise lõikudes.
 
 **Vaikimisi**: `väljas`
 
@@ -550,13 +550,13 @@ Loendurivorming **Analoogkell ajakaarega** näitab osa järelejäänud aega anal
 
 Näita enne planeeritud koosolekuid tagasiarvestust ja vajaduse korral ka seda, kas koosolek on graafikust ees või maha jäänud. Koosoleku alguseni jäänud aeg kuvatakse ainult taimeriekraanil, mitte peamises meediaaknas.
 
-### Shorten a Study That Starts Late {#timer-shorten-late-studies}
+### Lühenda hilja alanud uurimist {#timer-shorten-late-studies}
 
 <!-- **Setting**: `timerShortenLateStudies` -->
 
-In countdown mode, count the Congregation Bible Study and the Watchtower Study down to the time they were scheduled to end, so a study that starts late is shortened and the meeting can still end on time. A study that starts 5 minutes late gets 25 minutes instead of 30, for example. A study that starts on time or early keeps its full time: it's never longer than planned. Other parts always get their full time.
+Allapoole loendamise režiimis kestab koguduse piibliuurimise ja Vahitorni-uurimise tagasilugemine kuni nende planeeritud lõpuajani, nii et hilja alanud uurimist lühendatakse ja koosolek saab siiski õigel ajal lõppeda. Näiteks 5 minutit hiljem alanud uurimine saab 30 minuti asemel 25 minutit. Õigel ajal või varem alanud uurimine saab kogu oma aja: see ei ole kunagi planeeritust pikem. Teised osad saavad alati kogu oma aja.
 
-Without this setting, a study gets its full time however late it starts, unless you change its end time in the timer popup. An end time you change there is always used, with this setting on or off.
+Ilma selle seadeta saab uurimine kogu oma aja, ükskõik kui hilja see algab, välja arvatud juhul, kui muudad taimeri hüpikaknas selle lõpuaega. Seal muudetud lõpuaega kasutatakse alati, olenemata sellest, kas see seade on sisse või välja lülitatud.
 
 **Vaikimisi**: `väljas`
 

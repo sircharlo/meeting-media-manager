@@ -130,7 +130,7 @@ Os recursos de música de fundo incluem:
 
 Sim. Quando ativado, o M³ pode mostrar uma janela de temporizador separada para controlar o tempo dos oradores. Ele pode fazer contagem progressiva ou regressiva, mostrar a hora atual e uma contagem regressiva antes da reunião e, se você quiser, indicar o tempo excedido ou se a reunião está adiantada ou atrasada em relação ao programa. A duração das partes pode ser ajustada livremente, partes personalizadas podem ser adicionadas para programas especiais, e o temporizador pode ser controlado pela barra de ações (inclusive ao passar o mouse) ou por um painel fixo na janela principal.
 
-O temporizador é um recurso beta e só deve ser habilitado se aprovado localmente.
+O temporizador é um recurso beta e só deve ser ativado se aprovado localmente.
 
 ### :video_camera: Como faço para configurar a integração com o Zoom? {#zoom-setup}
 

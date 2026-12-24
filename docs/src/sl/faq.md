@@ -126,9 +126,9 @@ Funkcije glasbe v ozadju vključujejo:
 - neodvisen nadzor glasnosti,
 - nastavljiv časovni zamik za zaustavitev.
 
-### :stopwatch: Ali M³ vključuje časovnik za shode? {#faq-meeting-timer}
+### :stopwatch: Ali M³ vključuje časovnik shodov? {#faq-meeting-timer}
 
-Da. Ko je ta funkcija omogočena, lahko M³ prikaže ločeno okno časovnika za merjenje časa udeležencev. Časovnik lahko šteje navzgor ali navzdol, prikazuje lahko trenutni čas, odšteva do začetka shoda in po želji označi prekoračitev časa in to, ali program shoda prehiteva ali zaostaja. Trajanje posameznih točk je mogoče prosto prilagajati, za posebne programe je mogoče dodati prilagojene točke, časomerilnik pa je mogoče upravljati iz orodne vrstice (tudi ko se z miško ustaviš na gumbu) ali iz panela, pripetega v glavnem oknu.
+Da. Ko je ta funkcija omogočena, lahko M³ prikaže ločeno okno časovnika za merjenje časa udeležencev. Časovnik lahko šteje navzgor ali navzdol, prikazuje lahko trenutni čas, odšteva do začetka shoda in po želji označi prekoračitev časa in to, ali shod prehiteva urnik ali zaostaja za njim. Trajanje posameznih točk je mogoče prosto prilagajati, za posebne programe je mogoče dodati prilagojene točke, časomerilnik pa je mogoče upravljati iz orodne vrstice (tudi ko se z miško ustaviš na gumbu) ali iz panela, pripetega v glavnem oknu.
 
 Časovnik je funkcija v beta fazi in jo je treba omogočiti samo, če je lokalno odobrena.
 
@@ -215,7 +215,7 @@ Profile lahko izvoziš tudi v datoteko JSON in ga uvoziš na drug računalnik al
 
 Preveri naslednje pogoste težave:
 
-1. **Razpored shodov**: Preveri, ali so dnevi in ure shodov pravilno nastavljeni
+1. **Urnik shodov**: Preveri, ali so dnevi in ure shodov pravilno nastavljeni
 2. **Jezikovne nastavitve**: Preveri, ali je izbran pravilen jezik multimedijske vsebine
 3. **Internetna povezava**: Preveri internetno povezavo
 4. **Razpoložljivost jezika**: Preveri, ali je vsebina na voljo v izbranem jeziku

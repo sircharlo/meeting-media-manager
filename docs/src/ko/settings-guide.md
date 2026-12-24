@@ -550,13 +550,13 @@ M³는 공유 폴더 안에 예정된 집회마다 폴더를 만들고, 집회 �
 
 예정된 집회 전에 카운트다운을 표시하고, 필요에 따라 집회가 예정보다 빠르게 또는 늦게 진행되고 있는지 표시합니다. 집회 시작 카운트다운은 타이머 화면에만 표시되며 기본 미디어 화면에는 표시되지 않습니다.
 
-### Shorten a Study That Starts Late {#timer-shorten-late-studies}
+### 늦게 시작한 연구 시간 단축 {#timer-shorten-late-studies}
 
 <!-- **Setting**: `timerShortenLateStudies` -->
 
-In countdown mode, count the Congregation Bible Study and the Watchtower Study down to the time they were scheduled to end, so a study that starts late is shortened and the meeting can still end on time. A study that starts 5 minutes late gets 25 minutes instead of 30, for example. A study that starts on time or early keeps its full time: it's never longer than planned. Other parts always get their full time.
+카운트다운 모드에서 회중 성서 연구와 「파수대」 연구를 예정된 종료 시간까지 카운트다운하여, 늦게 시작한 연구는 시간이 단축되고 집회를 제시간에 마칠 수 있게 합니다. 예를 들어, 5분 늦게 시작한 연구에는 30분 대신 25분이 주어집니다. 제시간에 시작하거나 더 일찍 시작한 연구는 배정된 시간을 모두 사용하며, 예정보다 길어지지는 않습니다. 다른 파트는 항상 배정된 시간을 모두 사용합니다.
 
-Without this setting, a study gets its full time however late it starts, unless you change its end time in the timer popup. An end time you change there is always used, with this setting on or off.
+이 설정을 사용하지 않으면, 타이머 팝업에서 종료 시간을 변경하지 않는 한 연구가 아무리 늦게 시작해도 배정된 시간을 모두 사용합니다. 그곳에서 변경한 종료 시간은 이 설정을 켜든 끄든 항상 사용됩니다.
 
 **기본값**: `false`
 

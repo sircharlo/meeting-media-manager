@@ -484,9 +484,9 @@ Te fā’ari parau e ’āmuihia mai ai te media. E hōro’a te tauturu fa’ai
 
 **Fa’anahora’a tumu**: `true`
 
-## Taime nō te Putuputura’a {#meeting-timer}
+## Fa’atere-hora nō te putuputura’a {#meeting-timer}
 
-### Ha’amatinata i te tāime o te putuputura’a {#enable-meeting-timer}
+### Ha’amatinata i te fa’atere-hora nō te putuputura’a {#enable-meeting-timer}
 
 <!-- **Setting**: `enableTimerDisplay` -->
 
@@ -498,7 +498,7 @@ Ha’amatinata i te ho’e ha’amāramarama tāime ta’a ’ē nō te faito i 
 
 <!-- **Settings**: `timerAutoOpen`, `timerMode`, `timerHourFormat`, `timerShowOnActionIsland` -->
 
-A fa’anaho i te huru o te ha’amāramarama tāime: ia ’īrava ’ōpani-’ore-hia anei te reira, ia faito i ni’a a’e aore rā i raro te tāime o te mau ta’ata ’orero, ia fa’a’ohipa i te hora 12 aore rā 24, e ia fa’a’ite-hia anei te tāime i ni’a i te tuha’a fa’a’itera’a o te tāime.
+A fa’anaho i te huru o te ha’amāramarama tāime: ia ’īrava ’ōpani-’ore-hia anei te reira, ia tatau i ni’a aore rā i raro te tāime o te mau ta’ata ’orero, ia fa’a’ohipa i te hora 12 aore rā 24, e ia fa’a’ite-hia anei te tāime i ni’a i te tuha’a fa’a’itera’a o te tāime.
 
 ### Uati {#timer-clock}
 
@@ -507,7 +507,7 @@ A fa’anaho i te huru o te ha’amāramarama tāime: ia ’īrava ’ōpani-’
 ’A mā’iti e nāfea te uati e fa’a’ite ai i te hora, i roto i te ha’amāramarama nō te tai’ora’a ’e i ni’a i te Hi’ora’a mai te ātea:
 
 - **E fa’a’ite i te AM/PM i ni’a i te uati**: e fa’a’ite i te AM ’aore rā te PM i pīha’i iho i te hora. ’A tāpohe i te reira nō te hō’ē uati poto a’e e fa’a’ite noa i te hora. E fa’a’itehia noa teie mā’itira’a ’ia fa’a’ohipa te uati i te hora 12.
-- **E fa’a’ite i te mau tētoni i ni’a i te uati**: e fa’a’ite i te mau tētoni o te hora, ’aore rā te rima tētoni i ni’a i te uati rima. E fa’a’ite noa te tai’ora’a o te mau tuha’a ’e te mau tai’ora’a i raro i tō rātou mau tētoni.
+- **E fa’a’ite i te mau tētoni i ni’a i te uati**: e fa’a’ite i te mau tētoni o te hora, ’aore rā te rima tētoni i ni’a i te uati rima. E fa’a’ite noa te tai’ora’a o te mau tuha’a ’e te mau tatau-i-raro i tō rātou mau tētoni.
 
 Ua fa’atupuhia mai nā mā’itira’a e piti mai te mātauhia.
 
@@ -534,29 +534,29 @@ Hō’ē noa minuti te a’o i te mau taime ato’a. E vai noa te fa’anahora�
 
 ### Haapa’oraa taime mai te ātea {#timer-remote}
 
-Ua riro te Fa’atere taime ātea ei [Hi’ora’a mai te ātea](#remote-view), ma tōna tuha’a iho i roto i te mau fa’anahora’a: hau atu i te fa’atere-hora, e nehenehe tāna e fa’a’ite i te tāpūra’a-muri nō te putuputura’a ’e te mau rima i fa’ateiteihia i roto ia Zoom. I roto i te mau ti’ara’a taata i ama ai te Fa’atere taime ātea, e ama te Hi’ora’a mai te ātea, ma te fa’a’ite i te fa’atere-hora, i ni’a i te port hō’ē ā. Hō’ē noa taime e tā’amuhia ai te tablet nā roto i te hō’ē tāpa’o (’a hi’o [Tā’amura’a i te mau mātini](#remote-view-pairing)).
+Ua riro te Fa’atere taime ātea ei [Hi’ora’a mai te ātea](#remote-view), ma tōna tuha’a iho i roto i te mau fa’anahora’a: hau atu i te fa’atere-hora, e nehenehe tāna e fa’a’ite i te tatau-i-raro nō te putuputura’a ’e te mau rima i fa’ateiteihia i roto ia Zoom. I roto i te mau ti’ara’a taata i ama ai te Fa’atere taime ātea, e ama te Hi’ora’a mai te ātea, ma te fa’a’ite i te fa’atere-hora, i ni’a i te port hō’ē ā. Hō’ē noa taime e tā’amuhia ai te tablet nā roto i te hō’ē tāpa’o (’a hi’o [Tā’amura’a i te mau mātini](#remote-view-pairing)).
 
 ### Te mau huru fa’a’itera’a o te tāime {#timer-display-formats}
 
 <!-- **Settings**: `timerTimeOfDayDisplay`, `timerCountdownDisplay`, `timerCountdownWarningIndicator` -->
 
-A mā’iti i te huru fa’a’itera’a, ’aiguille’ aore rā ’digital’, nō te hora o te mahana e nō te mau tāime tāta’u ha’amau. E nehenehe te tā’u ha’amau fa’aara e fa’ahuri i te rōpī ’analog’ o te tā’u i ni’a i te ho’e hoho’a fa’aara i te roara’a o te minuti hope’a.
+A mā’iti i te huru fa’a’itera’a, ’aiguille’ aore rā ’digital’, nō te hora o te mahana e nō te mau tatau-i-raro. E nehenehe te fa’aara o te tatau-i-raro e fa’ahuri i te rōpī ’analog’ o te tatau-i-raro i ni’a i te ho’e hoho’a fa’aara i te roara’a o te minuti hope’a.
 
-Te huru fa’aitera’a taime **Uati rima e te fana hora** e fa’aite i te taime e toe ra nō te hō’ē tuha’a mai te hō’ē tuha’a ’ōpe’a i ni’a i te hō’ē uati rima, mai te rima minuti e tae atu i te hope’a i fa’anahohia, nō reira hō’ē noa hi’ora’a e ’ite ai ’oe i te hora ’e te taime e toe ra. E fa’aitehia te taime hau mai te piti o te tuha’a ’ōpe’a i te ’ū o te taime hau. E tano ato’a te reira nō te taime fa’ataime hou te putuputura’a ’e e ha’a ato’a i roto i te huru tai’ora’a i ni’a.
+Te huru fa’aitera’a taime **Uati rima e te fana hora** e fa’aite i te taime e toe ra nō te hō’ē tuha’a mai te hō’ē tuha’a ’ōpe’a i ni’a i te hō’ē uati rima, mai te rima minuti e tae atu i te hope’a i fa’anahohia, nō reira hō’ē noa hi’ora’a e ’ite ai ’oe i te hora ’e te taime e toe ra. E fa’aitehia te taime hau mai te piti o te tuha’a ’ōpe’a i te ’ū o te taime hau. E tano ato’a te reira nō te tatau-i-raro hou te putuputura’a ’e e ha’a ato’a i roto i te huru tatau-i-ni’a.
 
-### Tāime tāta’u o te putuputura’a e te huru o te porotarama {#meeting-countdown-and-schedule-status}
+### Tatau-i-raro nō te putuputura’a e te huru o te porotarama {#meeting-countdown-and-schedule-status}
 
 <!-- **Settings**: `timerEnableMeetingCountdown`, `timerMeetingCountdownMinutes`, `timerEnableMeetingAheadBehind` -->
 
-A fa’a’ite i te tāime tāta’u hou te mau putuputura’a i fa’anahohia, e a fa’a’ite atu (mai te mea e hina’aro-hia) e te ’ōhie ra anei aore rā te tāere ra anei te porotarama. E fa’a’ite-noa-hia te tāime tāta’u o te putuputura’a i ni’a i te ha’amāramarama tāime, eiaha râ i ni’a i te fa’a’itera’a media matamua.
+A fa’a’ite i te tatau-i-raro hou te mau putuputura’a i fa’anahohia, e a fa’a’ite atu (mai te mea e hina’aro-hia) e nā mua anei aore rā nā muri anei te putuputura’a i te porotarama. E fa’a’ite-noa-hia te tatau-i-raro nō te putuputura’a i ni’a i te ha’amāramarama tāime, eiaha râ i ni’a i te fa’a’itera’a media matamua.
 
-### Shorten a Study That Starts Late {#timer-shorten-late-studies}
+### E fa’apoto i te ha’api’ira’a ’ia taere i te ha’amata {#timer-shorten-late-studies}
 
 <!-- **Setting**: `timerShortenLateStudies` -->
 
-In countdown mode, count the Congregation Bible Study and the Watchtower Study down to the time they were scheduled to end, so a study that starts late is shortened and the meeting can still end on time. A study that starts 5 minutes late gets 25 minutes instead of 30, for example. A study that starts on time or early keeps its full time: it's never longer than planned. Other parts always get their full time.
+I te huru tatau-i-raro, e tatau i raro i te taime o te Ha’api’ira’a Bibilia a te Amuira’a ’e o te Ha’api’ira’a o Te Pare Tia’ira’a e tae atu i te hora hope’a i fa’anahohia nō rāua, nō reira e fa’apotohia te ha’api’ira’a tei taere i te ha’amata, ’e e hope noa ā te putuputura’a i te hora tano. Ei hi’ora’a, ’ia taere te hō’ē ha’api’ira’a e 5 minuti i te ha’amata, e 25 minuti tōna taime eiaha rā e 30. E vai noa te taime tā’āto’a o te ha’api’ira’a e ha’amata i te hora tano ’aore rā nā mua a’e: e’ita roa ’oia e hau atu i tei fa’anahohia. E fāna’o noa te tahi atu mau tuha’a i tō rātou taime tā’āto’a.
 
-Without this setting, a study gets its full time however late it starts, unless you change its end time in the timer popup. An end time you change there is always used, with this setting on or off.
+’Ia tāpūhia teie fa’anahora’a, e fāna’o te ha’api’ira’a i tōna taime tā’āto’a noa atu e taere roa ’oia i te ha’amata, maori rā ’ia taui ’oe i tōna hora hope’a i roto i te ha’amāramarama iti o te fa’atere-hora. E fa’a’ohipahia i te mau taime ato’a te hora hope’a tā ’oe i taui i reira, noa atu ’ua fa’atupuhia ’aore rā ’ua tāpūhia teie fa’anahora’a.
 
 **Fa’anahora’a tumu**: `false`
 
@@ -564,9 +564,9 @@ Without this setting, a study gets its full time however late it starts, unless 
 
 <!-- **Settings**: `timerBackgroundColor`, `timerTextColor`, `timerTextSize`, `timerOvertimeIndicator`, `timerOvertimeBackgroundColor`, `timerOvertimeTextColor`, `timerOvertimeAnimation`, `timerOvertimeShowAmountOnly` -->
 
-A fa’anaho i te rahi e te mau fa’a’ine’ine o te tāreta tāime, e a fa’anaho i te mau fa’aara tāime hau mai te mau fa’a’ine’ine ta’a ’ē, te ’ana’anatae, e te fa’a’itera’a i te tāime hau i ravehia noa i roto i te huru tāta’u i ni’a.
+A fa’anaho i te rahi e te mau fa’a’ine’ine o te tāreta tāime, e a fa’anaho i te mau fa’aara tāime hau mai te mau fa’a’ine’ine ta’a ’ē, te ’ana’anatae, e te fa’a’itera’a i te tāime hau i ravehia noa i roto i te huru tatau-i-ni’a.
 
-Nō te mau nūmera rahi roa a’e, ’a mā’iti i te **E fa’a’ī i te ha’amāramarama** i roto i te **Fā’itera’a rahi o te fa’atere-hora**. E riro ïa te hora, te tai’ora’a o te mau tuha’a ’e te tai’ora’a i raro ’ei mea rahi mai te au i te ha’amāramarama nō te tai’ora’a, noa atu tōna rahi.
+Nō te mau nūmera rahi roa a’e, ’a mā’iti i te **E fa’a’ī i te ha’amāramarama** i roto i te **Fā’itera’a rahi o te fa’atere-hora**. E riro ïa te hora, te tai’ora’a o te mau tuha’a ’e te tatau-i-raro ’ei mea rahi mai te au i te ha’amāramarama nō te tai’ora’a, noa atu tōna rahi.
 
 ## Hi’ora’a mai te ātea {#remote-view}
 
@@ -579,14 +579,14 @@ Nō te mau nūmera rahi roa a’e, ’a mā’iti i te **E fa’a’ī i te ha�
 Tē vai ra tāna iho fa’anahora’a nō te tuha’a tāta’itahi e fa’a’itehia:
 
 - **’A fa’a’ite i te fa’atere-hora nō te putuputura’a**: te tuha’a e fāitohia ra te taime, te taime e toe ra ’e te taime hau, i te roara’a o te putuputura’a. E hōro’ahia noa te reira ’ia ama te fa’atere-hora nō te putuputura’a.
-- **’A fa’a’ite i te tāpūra’a-muri nō te putuputura’a**: hou te putuputura’a, te hō’ē tāpūra’a-muri e tae roa i tōna hora ha’amatara’a, mai te tāpura o te mau putuputura’a. Nā **’A ha’amata i te tāpūra’a-muri teie mau minuti na mua** e fa’aoti āfea te reira e fa’a’itehia ai.
+- **’A fa’a’ite i te tatau-i-raro nō te putuputura’a**: hou te putuputura’a, te hō’ē tatau-i-raro e tae roa i tōna hora ha’amatara’a, mai te tāpura o te mau putuputura’a. Nā **’A ha’amata i te tatau-i-raro teie mau minuti na mua** e fa’aoti āfea te reira e fa’a’itehia ai.
 - **’A fa’a’ite i te mau rima i fa’ateiteihia nō Zoom**: te mau ta’ata o Zoom tei fa’ateitei i tō rātou rima, mai te huru i fa’ateitei ai rātou. E hōro’ahia noa te reira ’ia ama te Tauturu nō te mau rima i fa’ateiteihia a te Fa’atere Putuputura’a Zoom (Windows).
 - **’A fa’a’ite noa i te mau rima i fa’ateiteihia ’ei tāpura**: e fa’a’ite i te reira mau rima i roto i te tāpura nūmerahia i te taha o te fa’atere-hora, noa atu ’aita te **Fa’anahora’a fa’atāpū** ’e ’aita e hōho’a ’aore rā e video, eiaha te rima re’are’a rahi ’e te reni i’oa. Ua tāpohehia te reira mai te mātāmua mai. E hōro’ahia noa te reira ’ia ama te **’A fa’a’ite i te mau rima i fa’ateiteihia nō Zoom** ’e ’ia tāpohehia te **Fa’anahora’a fa’atāpū**, ’o tē tāpura noa i te reira.
 - **’A fa’a’ite i te ha’amāramarama media** (beta): te mau hōho’a ’e te mau video e fa’a’itehia e te ha’amāramarama media (’a hi’o [Ha’amāramarama media](#remote-view-media)).
 
 ’Ia ’ore e mea ’ē atu e fa’a’ite, e fa’a’ite te paruai i te hora. Nā roto i te **’A tāpe’a i te paruai ’ia ama noa** (e ama mai te mātāmua), e tāpe’a te ’api i te paruai o te mātini ’ia ama noa i te taime e matara ra te reira, ’ia ’ore te tablet i te ’amura’i ’ōrero e ponohia ’aore rā e pōiri i roto i te hō’ē tuha’a. E fa’anahohia te reira i ’ō nei, i roto ia M³, ’eiaha i ni’a i te mātini. I reira te porotarama e ’ore e fa’ati’a i te reira i nia i te vāhi HTTP māmā o te ’api, e fa’a’oti te reira i te hō’ē video māma no te fa’aara i te paruai.
 
-**Fa’anahora’a tumu**: `false`; ’ia ama, e fa’a’itehia te fa’atere-hora, te tāpūra’a-muri (mai te 10 minuti na mua) ’e te mau rima i fa’ateiteihia.
+**Fa’anahora’a tumu**: `false`; ’ia ama, e fa’a’itehia te fa’atere-hora, te tatau-i-raro (mai te 10 minuti na mua) ’e te mau rima i fa’ateiteihia.
 
 ### Ha’amāramarama media (Beta) {#remote-view-media}
 
@@ -946,7 +946,7 @@ A hōro’a i te mau fa’anahora’a o te ti’ara’a taata i teie nei i roto 
 
 <!-- **Setting**: `correctClock` -->
 
-Mai te mea ’ua taere ’aore rā ’ua vitiviti te hora o teie roro uira, mai te 30 tētoni e tae atu i te 15 miniti, e pe’e M³ i te hora tano tāna e hi’opo’a nā ni’a i te itenati, ’e e fa’a’ite mai ’oia ia ’oe. E pe’e te tāpūra’a-muri nō te putuputura’a, te tauatini nō te putuputura’a, te pehe i muri, te mau ’ohipa taime nō Zoom ’e te hi’ora’a mai te ātea i te hora tano. ’Aita e mea e rave nā ’oe, ’e e’ita roa atu M³ e taui i te hora o te roro uira iho.
+Mai te mea ’ua taere ’aore rā ’ua vitiviti te hora o teie roro uira, mai te 30 tētoni e tae atu i te 15 miniti, e pe’e M³ i te hora tano tāna e hi’opo’a nā ni’a i te itenati, ’e e fa’a’ite mai ’oia ia ’oe. E pe’e te tatau-i-raro nō te putuputura’a, te fa’atere-hora nō te putuputura’a, te pehe i muri, te mau ’ohipa taime nō Zoom ’e te hi’ora’a mai te ātea i te hora tano. ’Aita e mea e rave nā ’oe, ’e e’ita roa atu M³ e taui i te hora o te roro uira iho.
 
 Mai te mea ’ua rahi atu ā te ta’a-’ē-ra’a, ’aita ïa te tai’o mahana, te hora ’aore rā te vāhi hora i tano: e fa’a’ite mai M³ ia ’oe, ’e e pe’e ’oia i te hora o te roro uira. Ia ’ore te itenati, e pe’e ato’a M³ i te hora o te roro uira.
 
