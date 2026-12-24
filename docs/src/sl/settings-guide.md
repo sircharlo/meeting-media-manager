@@ -203,6 +203,8 @@ Ko je v Zoomu nastavitev **Meeting window view** nastavljena na **Dual window**,
 
 M³ vpraša enkrat za vsak shod, od nekaj več kot ure pred začetkom shoda do njegovega začetka, in samo, kadar multimedijski zaslon v celoti zapolnjuje ločen zaslon. Če želiš vprašanje izklopiti, izberi **Ne sprašuj me več**, nato pa **Izklopi ga**.
 
+After **Yes**, M³ also asks which parts will be presented from Zoom, and adds a **Hide media display** and a **Show media display** step to the media list for each of them: see [Zoom Part Steps](/user-guide#zoom-part-steps).
+
 **Privzeto**: `true`
 
 ## Predogled in predvajanje {#media-retrieval-and-playback}
