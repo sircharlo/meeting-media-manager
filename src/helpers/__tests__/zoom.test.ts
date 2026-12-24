@@ -2455,7 +2455,7 @@ describe('warning about an older Zoom', () => {
           group: 'zoom-outdated-version',
           icon: 'mmm-warning',
           message:
-            'Zoom 6.5.12 is older than Zoom 7.2.1, the version M³ is tested with',
+            'Zoom 6.5.12 is older than Zoom 7.0.0, the version M³ is tested with',
           timeout: 15_000,
           type: 'warning',
         },
@@ -2468,13 +2468,13 @@ describe('warning about an older Zoom', () => {
 
     zoomSays('6.5.12.14128');
     await getZoomMeetingState();
-    zoomSays('7.1.9.48550');
+    zoomSays('6.7.8.32670');
     await getZoomMeetingState();
 
     expect(versionWarnings()).toHaveLength(2);
   });
 
-  it.each(['7.2.1.48556', '7.3.0.100'])(
+  it.each(['7.0.0.30000', '7.0.5.38856', '7.2.1.48556', '7.3.0.100'])(
     'says nothing about Zoom %s',
     async (version) => {
       zoomSays(version);
@@ -2532,7 +2532,7 @@ describe('warning about an older Zoom', () => {
         expect(versionWarnings()).toHaveLength(1);
         expect(versionWarnings()[0]?.[0]).toMatchObject({
           message:
-            'Zoom 6.5.12 is older than Zoom 7.2.1, the version M³ is tested with',
+            'Zoom 6.5.12 is older than Zoom 7.0.0, the version M³ is tested with',
         });
         expect(commandTypes()).toEqual([]);
       },
@@ -2546,7 +2546,7 @@ describe('warning about an older Zoom', () => {
 
       expect(versionWarnings()[0]?.[0]).toMatchObject({
         message:
-          'Zoom 6.5.12 is older than Zoom 7.2.1, the version M³ is tested with',
+          'Zoom 6.5.12 is older than Zoom 7.0.0, the version M³ is tested with',
       });
     });
 
