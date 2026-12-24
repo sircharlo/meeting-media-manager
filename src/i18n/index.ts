@@ -71,7 +71,7 @@ import ilo from './ilo.json' with { type: 'json' };
 // 97.6% translated as of 2026-12-24
 import tl from './tl.json' with { type: 'json' };
 
-// 1.1% translated as of 2026-12-24
+// 1.2% translated as of 2026-12-24
 // import bzs from './bzs.json' with { type: 'json' };
 
 // 0.9% translated as of 2026-12-24
