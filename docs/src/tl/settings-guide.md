@@ -203,6 +203,8 @@ Kapag naka-set sa **Dual window** ang **Meeting window view** ng Zoom, ipinapaki
 
 Isang beses itong itinatanong ng M³ sa bawat pulong, mula mahigit isang oras bago ito magsimula hanggang sa magsimula ito, at habang sakop lang ng media display ang isang screen na para rito lang. Para i-off ang tanong, piliin ang **Huwag nang itanong uli**, at saka ang **I-off ito**.
 
+After **Yes**, M³ also asks which parts will be presented from Zoom, and adds a **Hide media display** and a **Show media display** step to the media list for each of them: see [Zoom Part Steps](/user-guide#zoom-part-steps).
+
 **Default**: `true`
 
 ## Media at Playback {#media-retrieval-and-playback}
