@@ -245,7 +245,7 @@ Para obter a lista completa das mudanças entre versões, consulte nosso arquivo
 - ✨ **Importação manual fácil de publicações**: Adicionada a possibilidade de importar facilmente publicações do site oficial, como revistas, livros, programas e convites.
 - ✨ **Melhorias em língua de sinais**: Adicionada confirmação antes de reproduzir arquivos inteiros para línguas de sinais e suporte para selecionar vários clipes, como para quando vários parágrafos devem ser lidos consecutivamente.
 - ✨ **Navegação de clipes**: Adicionada exibição de duração aos itens da lista de clipes e melhorada a navegação de clipes.
-- 🛠️ **Exibição de mídia**: Garantido que a exibição de mídia se torne visível quando a reprodução iniciar, mesmo que estivesse oculta antes.
+- 🛠️ **Janela de mídia**: Garantido que a janela de mídia se torne visível quando a reprodução iniciar, mesmo que estivesse oculta antes.
 
 ## v25.10.1
 
