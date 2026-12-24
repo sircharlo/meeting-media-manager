@@ -550,13 +550,13 @@ Ipinapakita ng countdown format na **Analog na orasan na may arc ng oras** ang n
 
 Magpakita ng countdown bago ang mga nakaiskedyul na pulong, at kung gusto mo, ipakita kung maaga o atrasado ang pulong sa iskedyul. Sa timer display lang lumalabas ang countdown bago ang pulong, hindi sa pangunahing media display.
 
-### Shorten a Study That Starts Late {#timer-shorten-late-studies}
+### Paikliin ang Pag-aaral na Nahuling Magsimula {#timer-shorten-late-studies}
 
 <!-- **Setting**: `timerShortenLateStudies` -->
 
-In countdown mode, count the Congregation Bible Study and the Watchtower Study down to the time they were scheduled to end, so a study that starts late is shortened and the meeting can still end on time. A study that starts 5 minutes late gets 25 minutes instead of 30, for example. A study that starts on time or early keeps its full time: it's never longer than planned. Other parts always get their full time.
+Kapag pababa ang bilang, tatakbo lang ang countdown ng Pag-aaral ng Kongregasyon sa Bibliya at ng Pag-aaral sa Bantayan hanggang sa nakaiskedyul na oras ng pagtatapos ng mga ito, para mapaikli ang pag-aaral na nahuling magsimula at matapos pa rin sa oras ang pulong. Halimbawa, kapag nahuli nang 5 minuto ang pagsisimula ng isang pag-aaral, 25 minuto ang makukuha nito sa halip na 30. Buo pa rin ang oras ng pag-aaral na nagsimula sa oras o mas maaga: hindi ito kailanman lalampas sa nakaplanong haba. Laging buo ang oras ng ibang bahagi.
 
-Without this setting, a study gets its full time however late it starts, unless you change its end time in the timer popup. An end time you change there is always used, with this setting on or off.
+Kapag naka-off ang setting na ito, buo ang oras ng pag-aaral gaano man ito kahuling magsimula, maliban kung babaguhin mo ang oras ng pagtatapos nito sa popup ng timer. Laging ginagamit ang oras ng pagtatapos na binago mo roon, naka-on man o naka-off ang setting na ito.
 
 **Default**: `false`
 
