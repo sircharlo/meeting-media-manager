@@ -203,7 +203,7 @@ Kapag naka-set sa **Dual window** ang **Meeting window view** ng Zoom, ipinapaki
 
 Isang beses itong itinatanong ng M³ sa bawat pulong, mula mahigit isang oras bago ito magsimula hanggang sa magsimula ito, at habang sakop lang ng media display ang isang screen na para rito lang. Para i-off ang tanong, piliin ang **Huwag nang itanong uli**, at saka ang **I-off ito**.
 
-Pagkatapos ng **Oo**, itatanong din ng M³ kung aling mga bahagi ang gagampanan mula sa Zoom, at magdadagdag ito ng hakbang na **Itago ang media display** at **Ipakita ang media display** sa listahan ng media para sa bawat isa sa mga iyon: tingnan ang [Mga Hakbang Para sa Bahagi sa Zoom](/user-guide#zoom-part-steps). You can also [try the Zoom setup](/zoom-display-setup-demo) in your browser.
+Pagkatapos ng **Oo**, itatanong din ng M³ kung aling mga bahagi ang gagampanan mula sa Zoom, at magdadagdag ito ng hakbang na **Itago ang media display** at **Ipakita ang media display** sa listahan ng media para sa bawat isa sa mga iyon: tingnan ang [Mga Hakbang Para sa Bahagi sa Zoom](/user-guide#zoom-part-steps). Puwede mo ring [subukan ang setup ng Zoom](/zoom-display-setup-demo) sa browser mo.
 
 **Default**: `true`
 

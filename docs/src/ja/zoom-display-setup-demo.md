@@ -1,16 +1,16 @@
-# Try the Zoom Setup {#try-the-zoom-setup}
+# Zoom設定を試す {#try-the-zoom-setup}
 
-Before a meeting where someone will present a part from Zoom, M³ helps get the Zoom window ready on the TV, and adds steps to the media list to switch the TV between the media display and Zoom. Below is M³'s own setup, with a sample meeting for today, as it opens before the meeting. Click through it as you would in M³: the TV under the computer shows what the hall would see.
+Zoomからパートを発表する人がいる集会の前に，M³はテレビでZoomのウィンドウを準備するのを手伝い，テレビの表示をメディア画面とZoomの間で切り替えるステップをメディアリストに追加します。下にあるのは，今日のサンプルの集会を使った，集会前に開くときと同じM³の設定画面です。 M³と同じようにクリックして進めると，コンピューターの下のテレビに，会場の人たちに見える画面が表示されます。
 
 <ZoomSetupDemo />
 
-## What to Try {#what-to-try}
+## 試してみること {#what-to-try}
 
-1. Answer **Yes**, then pick the parts that will be presented from Zoom, such as a student part.
-2. When M³ asks which media go with a part, pick them, or choose **None of these**.
-3. Click **Hide the media display**: the TV now shows Zoom. In the hall, this is when you check that the Zoom window fills the TV.
-4. Finish the setup, then look at the media list: each part you picked has a **Hide media display** step and a **Show media display** step. Click them as you would during the meeting, and watch the TV.
+1. **はい**と答えてから，生徒のパートなど，Zoomから発表されるパートを選んでください。
+2. パートで使うメディアをM³が尋ねたら，メディアを選ぶか，**該当なし**を選んでください。
+3. **メディア画面を非表示**をクリックすると，テレビにZoomが表示されます。会場では，このときにZoomのウィンドウがテレビの画面全体に表示されているかを確認します。
+4. 設定を終えてからメディアリストを見ると，選んだパートごとに**メディア画面を隠す**ステップと**メディア画面を表示**ステップがあります。集会中と同じようにそれらのステップをクリックして，テレビを見てください。
 
-Nothing here is saved, and nothing is sent anywhere. **Start again** starts over, and the weekend meeting can be tried too. To show someone this demo, send them the link to this page.
+ここでは何も保存されず，どこにも送信されません。**最初からやり直す**をクリックすると始めに戻り，週末の集会も試せます。このデモを誰かに見せるには，このページのリンクを送ってください。
 
-To learn more, see [Zoom Part Steps](/user-guide#zoom-part-steps) and [Help Set Up Zoom for Remote Participants](/settings-guide#zoom-display-setup-help).
+詳しくは，[Zoomパートのステップ](/user-guide#zoom-part-steps)と[リモート参加者のためのZoom設定を手伝う](/settings-guide#zoom-display-setup-help)をご覧ください。

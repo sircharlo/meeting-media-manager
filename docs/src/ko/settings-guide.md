@@ -203,7 +203,7 @@ Zoom의 **Meeting window view** 설정이 **Dual window**로 되어 있으면 Zo
 
 M³는 집회마다 한 번, 집회가 시작되기 1시간여 전부터 시작될 때까지, 그리고 미디어 화면이 별도의 화면 하나를 전부 차지하고 있을 때만 묻습니다. 이 질문을 끄려면 **다시 묻지 않기**를 선택한 다음 **끄기**를 선택하십시오.
 
-**예**를 선택하면 M³가 Zoom으로 발표하는 파트도 묻고, 각 파트마다 미디어 목록에 **미디어 화면 숨기기** 단계와 **미디어 화면 표시** 단계를 추가합니다. 자세한 내용은 [Zoom 파트 단계](/user-guide#zoom-part-steps)를 참조하십시오. You can also [try the Zoom setup](/zoom-display-setup-demo) in your browser.
+**예**를 선택하면 M³가 Zoom으로 발표하는 파트도 묻고, 각 파트마다 미디어 목록에 **미디어 화면 숨기기** 단계와 **미디어 화면 표시** 단계를 추가합니다. 자세한 내용은 [Zoom 파트 단계](/user-guide#zoom-part-steps)를 참조하십시오. 브라우저에서 [Zoom 준비 과정 체험](/zoom-display-setup-demo)을 해 볼 수도 있습니다.
 
 **기본값**: `true`
 

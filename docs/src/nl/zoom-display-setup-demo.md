@@ -1,16 +1,16 @@
-# Try the Zoom Setup {#try-the-zoom-setup}
+# De Zoom-configuratie uitproberen {#try-the-zoom-setup}
 
-Before a meeting where someone will present a part from Zoom, M³ helps get the Zoom window ready on the TV, and adds steps to the media list to switch the TV between the media display and Zoom. Below is M³'s own setup, with a sample meeting for today, as it opens before the meeting. Click through it as you would in M³: the TV under the computer shows what the hall would see.
+Vóór een vergadering waarin iemand een onderdeel via Zoom heeft, helpt M³ om het Zoom-venster op de tv klaar te zetten, en voegt het stappen toe aan de medialijst om de tv te laten wisselen tussen het mediavenster en Zoom. Hieronder zie je de echte configuratie van M³, met een voorbeeldvergadering voor vandaag, zoals die vóór de vergadering opent. Klik erdoorheen zoals je dat in M³ zou doen: de tv onder de computer laat zien wat de aanwezigen in de zaal zouden zien.
 
 <ZoomSetupDemo />
 
-## What to Try {#what-to-try}
+## Wat je kunt uitproberen {#what-to-try}
 
-1. Answer **Yes**, then pick the parts that will be presented from Zoom, such as a student part.
-2. When M³ asks which media go with a part, pick them, or choose **None of these**.
-3. Click **Hide the media display**: the TV now shows Zoom. In the hall, this is when you check that the Zoom window fills the TV.
-4. Finish the setup, then look at the media list: each part you picked has a **Hide media display** step and a **Show media display** step. Click them as you would during the meeting, and watch the TV.
+1. Antwoord **Ja** en kies daarna de onderdelen die via Zoom worden verzorgd, zoals een leerlingtoewijzing.
+2. Als M³ vraagt welke media bij een onderdeel horen, kies die dan, of kies **Geen van deze**.
+3. Klik op **Het mediavenster verbergen**: de tv toont nu Zoom. In de zaal controleer je op dit moment of het Zoom-venster de hele tv vult.
+4. Rond de configuratie af en bekijk daarna de medialijst: elk onderdeel dat je hebt gekozen, heeft een stap **Mediavenster verbergen** en een stap **Mediavenster tonen**. Klik erop zoals je dat tijdens de vergadering zou doen, en kijk naar de tv.
 
-Nothing here is saved, and nothing is sent anywhere. **Start again** starts over, and the weekend meeting can be tried too. To show someone this demo, send them the link to this page.
+Hier wordt niets opgeslagen en niets verstuurd. Met **Opnieuw beginnen** start je de demo opnieuw, en je kunt ook de weekendvergadering uitproberen. Om iemand deze demo te laten zien, stuur je diegene de link naar deze pagina.
 
-To learn more, see [Zoom Part Steps](/user-guide#zoom-part-steps) and [Help Set Up Zoom for Remote Participants](/settings-guide#zoom-display-setup-help).
+Zie voor meer informatie [Stappen voor onderdelen via Zoom](/user-guide#zoom-part-steps) en [Hulp bij het instellen van Zoom voor deelnemers op afstand](/settings-guide#zoom-display-setup-help).

@@ -1,16 +1,16 @@
-# Try the Zoom Setup {#try-the-zoom-setup}
+# Preizkusi nastavitev Zooma {#try-the-zoom-setup}
 
-Before a meeting where someone will present a part from Zoom, M³ helps get the Zoom window ready on the TV, and adds steps to the media list to switch the TV between the media display and Zoom. Below is M³'s own setup, with a sample meeting for today, as it opens before the meeting. Click through it as you would in M³: the TV under the computer shows what the hall would see.
+Pred shodom, na katerem bo kdo točko predstavil prek Zooma, ti M³ pomaga pripraviti okno Zooma na televizorju, na seznam multimedijske vsebine pa doda korake, s katerimi televizor preklapljaš med multimedijskim zaslonom in Zoomom. Spodaj je prava nastavitev iz M³ z vzorčnim shodom za danes, prikazana tako, kot se odpre pred shodom. Klikaj po njej tako kot v M³: televizor pod računalnikom prikazuje, kar bi videli v dvorani.
 
 <ZoomSetupDemo />
 
-## What to Try {#what-to-try}
+## Kaj preizkusiti {#what-to-try}
 
-1. Answer **Yes**, then pick the parts that will be presented from Zoom, such as a student part.
-2. When M³ asks which media go with a part, pick them, or choose **None of these**.
-3. Click **Hide the media display**: the TV now shows Zoom. In the hall, this is when you check that the Zoom window fills the TV.
-4. Finish the setup, then look at the media list: each part you picked has a **Hide media display** step and a **Show media display** step. Click them as you would during the meeting, and watch the TV.
+1. Odgovori **Da**, nato pa izberi točke, ki bodo predstavljene prek Zooma, na primer učenčevo nalogo.
+2. Ko te M³ vpraša, katera multimedijska vsebina spada k točki, jo označi ali pa izberi **Nič od tega**.
+3. Klikni **Skrij multimedijski zaslon**: televizor zdaj prikazuje Zoom. V dvorani v tem trenutku preveriš, ali okno Zooma zapolnjuje cel zaslon televizorja.
+4. Dokončaj nastavitev in si nato oglej seznam multimedijske vsebine: vsaka točka, ki si jo izbral, ima korak **Skrij multimedijski zaslon** in korak **Prikaži multimedijski zaslon**. Klikaj jih tako kot med shodom in opazuj televizor.
 
-Nothing here is saved, and nothing is sent anywhere. **Start again** starts over, and the weekend meeting can be tried too. To show someone this demo, send them the link to this page.
+Tu se nič ne shrani in nič se nikamor ne pošlje. Z gumbom **Začni znova** začneš od začetka, preizkusiš pa lahko tudi javni shod. Če želiš to predstavitev pokazati komu drugemu, mu pošlji povezavo do te strani.
 
-To learn more, see [Zoom Part Steps](/user-guide#zoom-part-steps) and [Help Set Up Zoom for Remote Participants](/settings-guide#zoom-display-setup-help).
+Za več informacij glej [Koraki za točke prek Zooma](/user-guide#zoom-part-steps) in [Pomoč pri nastavitvi Zooma za udeležence na daljavo](/settings-guide#zoom-display-setup-help).
