@@ -90,8 +90,8 @@
         </p>
         <ZoomPartPicker
           v-model="parts"
+          :counts="today?.timerPartCounts"
           dark
-          :lac-count="lacCount"
           :options="partOptions"
         />
         <div class="zoom-display-setup__actions">
@@ -118,8 +118,11 @@
            part's, for its steps to go around them. -->
       <template v-else-if="step === 'part-media' && mediaQuestion">
         <q-icon color="primary" name="mmm-media" size="64px" />
-        <div class="text-h5 text-weight-medium q-mt-lg">
-          {{ t('zoom-part-media-title', { part: mediaQuestion.name }) }}
+        <div class="zoom-display-setup__part-name text-subtitle1 q-mt-lg">
+          {{ mediaQuestion.name }}
+        </div>
+        <div class="text-h5 text-weight-medium">
+          {{ t('zoom-part-media-title') }}
         </div>
         <p class="zoom-display-setup__text q-mt-md">
           {{ t('zoom-part-media-explain') }}
@@ -134,13 +137,13 @@
           >
             <template #before>
               <img
-                v-if="item.thumbnailUrl"
+                v-if="thumbnailOf(item)"
                 alt=""
                 class="zoom-display-setup__thumb"
-                :src="item.thumbnailUrl"
+                :src="thumbnailOf(item)"
               />
             </template>
-            {{ item.title }}
+            {{ labelOf(item) }}
             <template v-if="takenMedia.has(item.uniqueId)" #side>
               {{
                 t('zoom-part-media-taken', {
@@ -352,7 +355,7 @@
             :label="t('zoom-display-setup-fix-skip')"
             no-caps
             outline
-            @click="finish(true, 'later')"
+            @click="finish(!stepParts.length, 'later')"
           />
         </div>
       </template>
@@ -365,15 +368,15 @@
         <p class="zoom-display-setup__text q-mt-md">
           {{
             t(
-              addedParts.length
+              stepParts.length
                 ? 'zoom-display-setup-done-steps'
                 : 'zoom-display-setup-done-explain',
             )
           }}
         </p>
-        <div v-if="addedParts.length" class="zoom-display-setup__steps">
+        <div v-if="stepParts.length" class="zoom-display-setup__steps">
           <div
-            v-for="name in addedParts"
+            v-for="name in stepParts"
             :key="name"
             class="zoom-display-setup__step-line"
           >
@@ -395,7 +398,18 @@
             </span>
           </div>
         </div>
-        <div class="zoom-display-setup__actions">
+        <!-- With part steps, those are the reminder: no tour of the media
+             display buttons then. -->
+        <div v-if="stepParts.length" class="zoom-display-setup__actions">
+          <q-btn
+            color="primary"
+            :label="t('close')"
+            no-caps
+            unelevated
+            @click="finish(false, 'ready')"
+          />
+        </div>
+        <div v-else class="zoom-display-setup__actions">
           <q-btn
             color="primary"
             :label="t('zoom-display-setup-show-me')"
@@ -444,7 +458,6 @@ import { isCoWeek } from 'src/helpers/date';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { wasSetUpThisSession } from 'src/helpers/feature-nudges';
 import { MEDIA_LIST_RESTORED_EVENT } from 'src/helpers/media-undo';
-import { defaultPartCounts } from 'src/helpers/meeting-parts';
 import { ZOOM_MEDIA_SHARE_STOPPED_EVENT } from 'src/helpers/zoom';
 import {
   askZoomDisplaySetup,
@@ -691,10 +704,6 @@ const jwStore = useJwStore();
 const today = ref<DateInfo>();
 const parts = ref<ZoomPartChoice[]>([]);
 
-const lacCount = computed(
-  () => today.value?.timerPartCounts?.lac ?? defaultPartCounts.lac,
-);
-
 const partOptions = computed(() =>
   meeting.value
     ? getZoomPartOptions(meeting.value, {
@@ -733,13 +742,38 @@ const mediaQuestions = ref<MediaQuestion[]>([]);
 const questionIndex = ref(0);
 const mediaAnswers = new Map<string, string[]>();
 const pickedMedia = ref<string[]>([]);
-// The names of the parts whose steps were added, for the closing screen.
-const addedParts = ref<string[]>([]);
 
 const mediaQuestion = computed(() => mediaQuestions.value[questionIndex.value]);
 
 const nameOf = (choice: Pick<ZoomPartChoice, 'part' | 'partName'>) =>
-  formatZoomPartName(t, choice, lacCount.value);
+  formatZoomPartName(t, choice, today.value?.timerPartCounts);
+
+// The names of the parts with steps in today's media list, in its order,
+// for the closing screen: added now or earlier, they replace its tour.
+const stepParts = computed(() =>
+  [...getZoomStepParts(today.value?.mediaSections).values()].map(nameOf),
+);
+
+// A media item as the media list names it, as plain text: an extract's
+// caption has markup (see MediaGroup), which the document parsed here
+// neither runs nor loads.
+const labelOf = (item: MediaItem) => {
+  const raw = item.children?.length
+    ? item.extractCaption || item.title // NOSONAR: '' means not set
+    : item.title || item.extractCaption; // NOSONAR: '' means not set
+  const fileName = item.fileUrl
+    ? globalThis.electronApi.basename(item.fileUrl)
+    : '';
+  const html = raw || fileName; // NOSONAR: '' means not set
+  return (
+    new DOMParser().parseFromString(html, 'text/html').body.textContent ?? ''
+  ).trim();
+};
+
+// An extract shows its first media's thumbnail.
+const thumbnailOf = (item: MediaItem) =>
+  item.thumbnailUrl ||
+  item.children?.find((child) => child.thumbnailUrl)?.thumbnailUrl; // NOSONAR: '' means not set
 
 // The media already the steps' of another part, by the part's name: those
 // of the steps already in the list, and those picked for earlier parts.
@@ -809,9 +843,6 @@ const applyParts = () => {
     });
     const { added, removed } = syncZoomPartSteps(day.mediaSections, choices);
     log('Zoom display setup: part steps', 'zoom', 'info', { added, removed });
-    addedParts.value = choices
-      .filter((choice) => added.includes(choice.part))
-      .map(nameOf);
     if (added.length || removed.length) {
       globalThis.dispatchEvent(new CustomEvent(MEDIA_LIST_RESTORED_EVENT));
     }
@@ -978,8 +1009,9 @@ const tryToAsk = async () => {
 };
 
 const tick = () => {
-  // Unanswered, the question makes way for the meeting once it starts.
-  if (meeting.value !== null && step.value === 'ask') {
+  // Unanswered, the question makes way for the meeting once it starts
+  // (not when opened again from a menu: the user asked for it then).
+  if (meeting.value !== null && step.value === 'ask' && !store.again) {
     if (hasMeetingStarted()) {
       log('Zoom display setup: unanswered by meeting time', 'zoom', 'info');
       finish(false);
@@ -1052,7 +1084,8 @@ watch(meeting, (value) => {
   parts.value = [];
   mediaQuestions.value = [];
   mediaAnswers.clear();
-  addedParts.value = [];
+  // Opened again from a menu: the user's answer is yes.
+  if (store.again) answerYes();
 });
 
 // The tour is over, however it ended: then comes the closing screen.
@@ -1079,6 +1112,11 @@ watch(
 .zoom-display-setup__text {
   max-width: 560px;
   opacity: 0.9;
+}
+
+.zoom-display-setup__part-name {
+  color: var(--q-primary);
+  font-weight: 600;
 }
 
 .zoom-display-setup__tip {

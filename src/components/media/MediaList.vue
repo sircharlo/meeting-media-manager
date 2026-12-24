@@ -325,7 +325,7 @@ function checkZoomStepOrder() {
       part: formatZoomPartName(
         t,
         first.zoomStep,
-        selectedDateObject.value?.timerPartCounts?.lac,
+        selectedDateObject.value?.timerPartCounts,
       ),
     }),
     type: 'info',

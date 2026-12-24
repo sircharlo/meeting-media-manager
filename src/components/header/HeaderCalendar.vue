@@ -255,6 +255,27 @@
         </template>
         <template v-if="selectedDayHasMeeting">
           <q-item-label header>{{ t('for-remote-participants') }}</q-item-label>
+          <q-item
+            v-if="canRunZoomSetupAgain()"
+            v-close-popup
+            clickable
+            @click="runZoomDisplaySetupAgain"
+          >
+            <q-item-section avatar>
+              <q-icon
+                color="primary"
+                name="mmm-picture-for-zoom-participants"
+              />
+            </q-item-section>
+            <q-item-section>
+              <q-item-label>{{
+                t('zoom-display-setup-run-again')
+              }}</q-item-label>
+              <q-item-label caption>
+                {{ t('zoom-display-setup-run-again-explain') }}
+              </q-item-label>
+            </q-item-section>
+          </q-item>
           <q-item v-close-popup clickable @click="showZoomPartSteps = true">
             <q-item-section avatar>
               <q-icon color="primary" name="mmm-video-meeting" />
@@ -487,8 +508,13 @@ import { trackMediaListChange } from 'src/helpers/media-undo';
 import { findVersionsOfVideo } from 'src/helpers/media-versions';
 import { withPendingSectionImport } from 'src/helpers/pending-section-imports';
 import { getSpecialWeek } from 'src/helpers/special-weeks';
+import {
+  getZoomDisplaySetupToRunAgain,
+  runZoomDisplaySetupAgain,
+} from 'src/helpers/zoom-display-setup';
 import { convertImageIfNeeded } from 'src/utils/converters';
-import { formatDate, getLocalDate } from 'src/utils/date';
+import { correctDate } from 'src/utils/correct-time';
+import { datesAreSame, formatDate, getLocalDate } from 'src/utils/date';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useDemoModeStore } from 'stores/demo-mode';
 import { useJwStore } from 'stores/jw';
@@ -551,6 +577,17 @@ const showSongPicker = ref(false);
 const showPublicTalkMediaPicker = ref(false);
 const showJwPlaylist = ref(false);
 const showZoomPartSteps = ref(false);
+
+// Today, with its meeting: the Zoom display setup can be gone through again
+// (read as the menu opens).
+const canRunZoomSetupAgain = () => {
+  const date = selectedDateObject.value?.date;
+  return (
+    !!date &&
+    datesAreSame(date, correctDate()) &&
+    !!getZoomDisplaySetupToRunAgain()
+  );
+};
 
 // The selected day has a meeting, whose parts may be presented from Zoom.
 const selectedDayHasMeeting = computed(() => {

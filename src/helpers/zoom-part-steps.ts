@@ -135,39 +135,149 @@ export const getZoomPartOptions = (
   return options;
 };
 
+// The Treasures parts' numbers in the midweek program.
+const TREASURES_NUMBERS: Record<string, number> = {
+  'bible-reading': 3,
+  gems: 2,
+  treasures: 1,
+};
+
+const SECTION_PART = /^(ayfm|lac)-(\d+)$/;
+
 /**
- * The i18n key and values naming a part.
+ * A part's number in the midweek program, as the workbook numbers it: always
+ * for the Treasures parts (1 to 3) and the student parts (from 4), but for
+ * the Living as Christians parts and the study only with the day's part
+ * counts, since they come after however many student parts there are. None
+ * for the other parts.
+ * @param part The part.
+ * @param counts The day's part counts, if known (set in the meeting timer).
+ */
+export const getZoomPartNumber = (
+  part: string,
+  counts?: TimerPartCounts,
+): number | undefined => {
+  const treasures = TREASURES_NUMBERS[part];
+  if (treasures) return treasures;
+  const [, section, index] = SECTION_PART.exec(part) ?? [];
+  const treasuresCount = Object.keys(TREASURES_NUMBERS).length;
+  if (section === 'ayfm') return treasuresCount + Number(index);
+  if (!counts) return undefined;
+  if (section === 'lac') return treasuresCount + counts.ayfm + Number(index);
+  if (part === 'cbs') return treasuresCount + counts.ayfm + counts.lac + 1;
+  return undefined;
+};
+
+/**
+ * The i18n key and values naming a part, and its number in the program, if
+ * it has one (see getZoomPartNumber).
  * @param part The part.
  * @param partName The name of a part of the user's own.
- * @param lacCount The day's number of Living as Christians parts: with only
- * one, it's named like the section.
+ * @param counts The day's part counts, if known.
  */
 export const getZoomPartLabel = (
   part: string,
   partName?: string,
-  lacCount?: number,
-): { key: string; name?: string; values?: Record<string, number> } => {
+  counts?: TimerPartCounts,
+): {
+  key: string;
+  name?: string;
+  number?: number;
+  values?: Record<string, number>;
+} => {
   if (partName) return { key: '', name: partName };
-  const numbered = /^(ayfm|lac)-(\d+)$/.exec(part);
-  if (numbered?.[1] === 'ayfm') {
-    return { key: 'zoom-part-student', values: { part: Number(numbered[2]) } };
+  const number = getZoomPartNumber(part, counts);
+  const [, section, index] = SECTION_PART.exec(part) ?? [];
+  if (section === 'ayfm') return { key: 'zoom-part-student', number };
+  if (section === 'lac') {
+    // Numbered, it's named like the section ("7. Living as Christians").
+    if (number) return { key: 'lac', number };
+    return { key: 'lac-part-name', values: { part: Number(index) } };
   }
-  if (numbered?.[1] === 'lac') {
-    if (lacCount === 1) return { key: 'lac' };
-    return { key: 'lac-part-name', values: { part: Number(numbered[2]) } };
-  }
-  if (part === 'treasures') return { key: 'treasures-talk' };
-  return { key: part };
+  if (part === 'treasures') return { key: 'treasures-talk', number };
+  return { key: part, number };
 };
 
-/** A part's name, as M³ shows it. */
+/** How a part looks on its steps' tiles in the media list. */
+export interface ZoomPartLook {
+  /** Its mmm icon: the badge's, without the JW icon font. */
+  icon: string;
+  /** Its glyph's keyword in the JW icon font, as the timer's parts use. */
+  jwKeyword?: string;
+  /** Its number in the program, if it has one (see getZoomPartNumber). */
+  number?: number;
+  scene: ZoomPartScene;
+}
+
+/**
+ * What a part's Hide step shows on its tile, as Zoom would show it on the
+ * TV: a brother holding his open Bible (the Bible reading), two students side
+ * by side, a brother giving a talk at a lectern, a brother on his own, or
+ * anyone (a part of the user's own).
+ */
+export type ZoomPartScene = 'bible' | 'brother' | 'person' | 'speaker' | 'two';
+
+const ZOOM_PART_LOOKS: Record<string, Omit<ZoomPartLook, 'number'>> = {
+  'bible-reading': {
+    icon: 'mmm-bible',
+    jwKeyword: 'bible-reading',
+    scene: 'bible',
+  },
+  cbs: { icon: 'mmm-bookshelf', jwKeyword: 'cbs', scene: 'brother' },
+  'co-final-talk': {
+    icon: 'mmm-lectern',
+    jwKeyword: 'co-final-talk',
+    scene: 'speaker',
+  },
+  'co-service-talk': {
+    icon: 'mmm-lectern',
+    jwKeyword: 'co-service-talk',
+    scene: 'speaker',
+  },
+  gems: { icon: 'mmm-shimmer', jwKeyword: 'gems', scene: 'brother' },
+  'public-talk': {
+    icon: 'mmm-lectern',
+    jwKeyword: 'public-talk',
+    scene: 'speaker',
+  },
+  treasures: { icon: 'mmm-lectern', jwKeyword: 'treasures', scene: 'speaker' },
+  wt: { icon: 'mmm-paragraph', jwKeyword: 'wt', scene: 'brother' },
+};
+
+const SECTION_PART_LOOKS: Record<string, Omit<ZoomPartLook, 'number'>> = {
+  ayfm: { icon: 'mmm-groups', jwKeyword: 'ayfm-part', scene: 'two' },
+  lac: { icon: 'mmm-microphone', jwKeyword: 'lac-part', scene: 'brother' },
+};
+
+/**
+ * How a part looks on its steps' tiles (see MediaZoomStepTile.vue), with its
+ * number in the program, as in its name (see getZoomPartLabel).
+ */
+export const getZoomPartLook = (
+  part: string,
+  counts?: TimerPartCounts,
+): ZoomPartLook => {
+  const [, section = ''] = SECTION_PART.exec(part) ?? [];
+  const look = SECTION_PART_LOOKS[section] ??
+    ZOOM_PART_LOOKS[part] ?? { icon: 'mmm-video-meeting', scene: 'person' };
+  const number = getZoomPartNumber(part, counts);
+  return number ? { ...look, number } : { ...look };
+};
+
+/**
+ * A part's name, as M³ shows it: with its number in the program, if it has
+ * one (see getZoomPartNumber).
+ */
 export const formatZoomPartName = (
   t: (key: string, values: Record<string, unknown>) => string,
   step: { part: string; partName?: string },
-  lacCount?: number,
+  counts?: TimerPartCounts,
 ) => {
-  const label = getZoomPartLabel(step.part, step.partName, lacCount);
-  return label.name ?? t(label.key, label.values ?? {});
+  const label = getZoomPartLabel(step.part, step.partName, counts);
+  if (label.name) return label.name;
+  const name = t(label.key, label.values ?? {});
+  if (!label.number) return name;
+  return t('zoom-part-numbered', { name, number: label.number });
 };
 
 /**

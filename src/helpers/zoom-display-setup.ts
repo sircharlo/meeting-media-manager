@@ -121,6 +121,41 @@ export const askZoomDisplaySetup = (due: DueZoomDisplaySetup) => {
 };
 
 /**
+ * Today's meeting, for the user to go through the setup again from a menu:
+ * at any time of a day with a meeting, asked already or not, the question
+ * turned off or not. Null without one, or without the media display button
+ * the setup hides the media display with.
+ */
+export const getZoomDisplaySetupToRunAgain = (
+  now = correctDate(),
+): DueZoomDisplaySetup | null => {
+  if (!useCurrentStateStore().currentSettings?.enableMediaDisplayButton) {
+    return null;
+  }
+  const key = todaysMeetingKey(now);
+  if (!key) return null;
+  return { key, meeting: isMwMeetingDay(now) ? 'mw' : 'we' };
+};
+
+/**
+ * Goes through the setup again for today's meeting, the user having asked
+ * for it: from its parts on, without its question. False without a meeting
+ * to set up (see getZoomDisplaySetupToRunAgain).
+ */
+export const runZoomDisplaySetupAgain = () => {
+  const due = getZoomDisplaySetupToRunAgain();
+  if (!due) return false;
+  askedMeetings.add(due.key);
+  askedFor = due.key;
+  lastPlacement = null;
+  log('Going through the Zoom display setup again', 'zoom', 'info', {
+    meeting: due.meeting,
+  });
+  useZoomDisplaySetupStore().open(due.meeting, { again: true });
+  return true;
+};
+
+/**
  * Whether the media window fills a screen of its own (the TV), for Zoom's
  * window to go behind it: not with a single screen, nor with the media
  * window set to show in a window.

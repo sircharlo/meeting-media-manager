@@ -7,7 +7,9 @@ import {
   formatZoomPartName,
   getZoomPartCandidates,
   getZoomPartLabel,
+  getZoomPartLook,
   getZoomPartMediaRange,
+  getZoomPartNumber,
   getZoomPartOptions,
   getZoomStepCoveredMedia,
   getZoomStepParts,
@@ -100,33 +102,118 @@ describe('getZoomPartOptions', () => {
   });
 });
 
+describe('getZoomPartNumber', () => {
+  const counts = { ayfm: 4, lac: 2 };
+
+  it('numbers the Treasures and student parts as the workbook does', () => {
+    expect(getZoomPartNumber('treasures')).toBe(1);
+    expect(getZoomPartNumber('gems')).toBe(2);
+    expect(getZoomPartNumber('bible-reading')).toBe(3);
+    expect(getZoomPartNumber('ayfm-1')).toBe(4);
+    expect(getZoomPartNumber('ayfm-4')).toBe(7);
+  });
+
+  it('numbers the Living as Christians parts and the study after the student parts, if the counts are known', () => {
+    expect(getZoomPartNumber('lac-1', counts)).toBe(8);
+    expect(getZoomPartNumber('lac-2', counts)).toBe(9);
+    expect(getZoomPartNumber('cbs', counts)).toBe(10);
+    expect(getZoomPartNumber('lac-1')).toBeUndefined();
+    expect(getZoomPartNumber('cbs')).toBeUndefined();
+  });
+
+  it("doesn't number the other parts", () => {
+    for (const part of [
+      'public-talk',
+      'wt',
+      'co-service-talk',
+      'zoom-part-x',
+    ]) {
+      expect(getZoomPartNumber(part, counts)).toBeUndefined();
+    }
+  });
+});
+
 describe('getZoomPartLabel', () => {
-  it('names parts like the timer, and student parts by their number', () => {
-    expect(getZoomPartLabel('treasures')).toEqual({ key: 'treasures-talk' });
+  it('names parts like the timer, with their number in the program', () => {
+    expect(getZoomPartLabel('treasures')).toEqual({
+      key: 'treasures-talk',
+      number: 1,
+    });
     expect(getZoomPartLabel('ayfm-2')).toEqual({
       key: 'zoom-part-student',
-      values: { part: 2 },
+      number: 5,
     });
-    expect(getZoomPartLabel('lac-1', undefined, 1)).toEqual({ key: 'lac' });
-    expect(getZoomPartLabel('lac-2', undefined, 2)).toEqual({
-      key: 'lac-part-name',
-      values: { part: 2 },
-    });
+    expect(getZoomPartLabel('public-talk')).toEqual({ key: 'public-talk' });
     expect(getZoomPartLabel('zoom-part-x', 'Interview')).toEqual({
       key: '',
       name: 'Interview',
     });
   });
 
-  it("formats a part's name, or gives the user's own as is", () => {
+  it('names a Living as Christians part like the section once numbered, by its rank otherwise', () => {
+    expect(getZoomPartLabel('lac-1', undefined, { ayfm: 3, lac: 1 })).toEqual({
+      key: 'lac',
+      number: 7,
+    });
+    expect(getZoomPartLabel('lac-2')).toEqual({
+      key: 'lac-part-name',
+      values: { part: 2 },
+    });
+  });
+
+  it("formats a part's name with its number, or gives the user's own as is", () => {
     const t = (key: string, values: Record<string, unknown>) =>
       `${key}${JSON.stringify(values)}`;
     expect(formatZoomPartName(t, { part: 'ayfm-3' })).toBe(
-      'zoom-part-student{"part":3}',
+      'zoom-part-numbered{"name":"zoom-part-student{}","number":6}',
+    );
+    expect(formatZoomPartName(t, { part: 'public-talk' })).toBe(
+      'public-talk{}',
     );
     expect(
       formatZoomPartName(t, { part: 'zoom-part-x', partName: 'Interview' }),
     ).toBe('Interview');
+  });
+});
+
+describe('getZoomPartLook', () => {
+  it('shows each kind of part as Zoom would, with its glyph', () => {
+    expect(getZoomPartLook('bible-reading')).toEqual({
+      icon: 'mmm-bible',
+      jwKeyword: 'bible-reading',
+      number: 3,
+      scene: 'bible',
+    });
+    expect(getZoomPartLook('public-talk').scene).toBe('speaker');
+    expect(getZoomPartLook('treasures').scene).toBe('speaker');
+    expect(getZoomPartLook('wt')).toMatchObject({
+      jwKeyword: 'wt',
+      scene: 'brother',
+    });
+  });
+
+  it('shows two students for a student part, with its number', () => {
+    expect(getZoomPartLook('ayfm-3')).toEqual({
+      icon: 'mmm-groups',
+      jwKeyword: 'ayfm-part',
+      number: 6,
+      scene: 'two',
+    });
+  });
+
+  it('numbers a Living as Christians part only when the counts are known', () => {
+    expect(getZoomPartLook('lac-2', { ayfm: 3, lac: 2 })).toMatchObject({
+      number: 8,
+      scene: 'brother',
+    });
+    expect(getZoomPartLook('lac-1').number).toBeUndefined();
+  });
+
+  it("shows anyone for a part of the user's own", () => {
+    expect(getZoomPartLook(`${CUSTOM_ZOOM_PART_PREFIX}abc`)).toEqual({
+      icon: 'mmm-video-meeting',
+      scene: 'person',
+    });
   });
 });
 

@@ -804,10 +804,10 @@ describe('DialogZoomDisplaySetup: the parts presented from Zoom', () => {
     expect(text()).toContain(PARTS_MW);
     expect(text()).toContain('Pick at least one part');
 
-    await pick('Student part 2');
+    await pick('5. Student part');
     expect(text()).toContain('1 part picked · M³ will add 2 steps');
     await click('Continue');
-    expect(text()).toContain('Which media are for Student part 2?');
+    expect(text()).toContain('5. Student partWhich media go with this part?');
 
     await pick('Video student-2');
     await click('Continue');
@@ -823,15 +823,15 @@ describe('DialogZoomDisplaySetup: the parts presented from Zoom', () => {
   it("doesn't offer media an earlier part took, and ends a part without media in its section", async () => {
     await askQuestion();
     await click('Yes');
-    await pick('Treasures Talk');
-    await pick('Gems');
+    await pick('1. Treasures Talk');
+    await pick('2. Gems');
     await click('Continue');
-    expect(text()).toContain('Which media are for Treasures Talk?');
+    expect(text()).toContain('1. Treasures TalkWhich media go with this part?');
     await pick('Video talk');
     await click('Continue');
 
-    expect(text()).toContain('Which media are for Gems?');
-    expect(text()).toContain('For Treasures Talk');
+    expect(text()).toContain('2. GemsWhich media go with this part?');
+    expect(text()).toContain('Goes with 1. Treasures Talk');
     const taken = await pick('Video talk');
     expect(taken.disabled).toBe(true);
     await click('None of these');
@@ -854,8 +854,8 @@ describe('DialogZoomDisplaySetup: the parts presented from Zoom', () => {
     today.timerPartCounts = { ayfm: 2, lac: 1 };
     await askQuestion();
     await click('Yes');
-    await pick('Living as Christians');
-    await pick('Congregation Bible Study');
+    await pick('6. Living as Christians');
+    await pick('7. Congregation Bible Study');
     await click('Continue');
 
     expect(text()).toContain(TV_CHECK);
@@ -883,8 +883,68 @@ describe('DialogZoomDisplaySetup: the parts presented from Zoom', () => {
 
     await click('Hide the media display');
     await click('Yes');
-    expect(text()).toContain('M³ added these steps');
+    expect(text()).toContain("When it's time for one of these parts");
     expect(text()).toContain('Public talk');
+
+    // The steps are the reminder: no tour of the media display buttons.
+    const labels = Array.from(document.querySelectorAll('button'), (button) =>
+      button.textContent?.trim(),
+    );
+    expect(labels).not.toContain('Show me');
+    await click('Close');
+    expect(store().meeting).toBeNull();
+    expect(store().tourActive).toBe(false);
+  });
+
+  it('skips the tour after "Skip for now" when the list has part steps', async () => {
+    meeting.midweek = false;
+    await askQuestion();
+    await click('Yes');
+    await click('Continue');
+    await click('Hide the media display');
+    await click('No');
+
+    await click('Skip for now');
+
+    expect(store().meeting).toBeNull();
+    expect(store().tourActive).toBe(false);
+    expect(text()).toContain('Remember to make the Zoom window full screen');
+  });
+
+  it('starts at the parts, without its question, when opened again from a menu', async () => {
+    await mountSetup();
+    store().open('mw', { again: true });
+    await wait(1000);
+
+    expect(text()).toContain(PARTS_MW);
+    expect(text()).not.toContain(
+      "Will any of today's parts be presented by someone on Zoom?",
+    );
+  });
+
+  it('names an extract as plain text, with its first thumbnail', async () => {
+    const today = useJwStore().lookupPeriod[CONGREGATION_ID]?.[0];
+    const ayfm = today?.mediaSections.find((s) => s.config.uniqueId === 'ayfm');
+    if (!ayfm) throw new Error('No ayfm section');
+    ayfm.items = [
+      media('extract', {
+        children: [media('page', { thumbnailUrl: 'file:///page.jpg' })],
+        extractCaption:
+          '<span class="eloc">p. 66</span> <span class="etitle">The end</span>',
+        title: '',
+      }),
+      media('student-2'),
+    ];
+    await askQuestion();
+    await click('Yes');
+    await pick('4. Student part');
+    await click('Continue');
+
+    const extract = await pick('p. 66 The end');
+    expect(extract.querySelector('img')?.getAttribute('src')).toBe(
+      'file:///page.jpg',
+    );
+    expect(text()).not.toContain('<span');
   });
 
   it('adds nothing on "Skip this", and comes back to the parts from the TV check', async () => {
