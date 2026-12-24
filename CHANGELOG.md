@@ -26,6 +26,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 
 ### 🐞 Bug Fixes
 
+- 🐞 **Zoom Meeting Manager**: Point the raised hands setting's description and the settings guide to the setup assistant's **Raise and lower my hand** step, where M³ learns how Zoom marks raised hands, instead of a button the settings don't have.
 - 🐞 **Error Reports**: Keep the names of files, folders and Zoom participants, and web addresses M³ doesn't use itself, out of the steps that led up to an error in error reports.
 - 🐞 **Media Fetching**: Keep a long meeting video that's played from the internet rather than downloaded in the media language when a secondary media language is set: its version in the secondary language could replace it. Keep a Bible passage's recording from being added twice in that case.
 - 🐞 **Media Fetching**: Guard against picking the wrong video when the official website's list has more than one track for a media item with no track number: M³ skips that download instead. This could happen with an older S-34mp file for Public Talk 47.
