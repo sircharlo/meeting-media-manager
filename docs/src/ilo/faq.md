@@ -122,7 +122,7 @@ Karaman kadagiti feature ti background music ti:
 
 - Automatiko a panangi-play no agrugi ti M³, sakbay a mangrugi ti gimong
 - Automatiko a panangisardeng sakbay a mangrugi dagiti gimong
-- Panangirugi manen babaen ti maysa nga click kalpasan dagiti gimong
+- Panangirugi manen babaen ti maysa a click kalpasan dagiti gimong
 - Bukod a kontrol ti kapigsa ti uni
 - Mabalin nga i-set ti palugit nga oras sakbay nga agsardeng ti musika
 
