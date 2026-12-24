@@ -88,7 +88,7 @@ Lugha ya pili ya kutumia wakati media haipatikani kwa lugha kuu.
 
 **Chaguo-msingi**: Hakuna
 
-### Lahaja ya kikanda ya lugha {#local-language-variant}
+### Lahaja ya Kikanda ya Lugha {#local-language-variant}
 
 <!-- **Setting**: `langVariant` -->
 
@@ -378,7 +378,7 @@ Lugha ya manukuu (inaweza kuwa tofauti na lugha ya media).
 
 ### Usimamizi wa Kache {#cache-management}
 
-#### Hifadhi video za kitabu cha nyimbo kwenye kache {#enable-extra-cache}
+#### Hifadhi Video za Kitabu cha Nyimbo kwenye Kache {#enable-extra-cache}
 
 <!-- **Setting**: `enableExtraCache` -->
 
@@ -522,7 +522,7 @@ Chagua jinsi ya kufikia kipima muda kutoka dirisha kuu:
 - **Vidhibiti vya haraka unapoweka kipanya juu ya kitufe cha kipima muda**: kusogeza kipanya juu ya kitufe cha kipima muda kwenye kisiwa cha vitendo huonyesha sehemu inayopimwa, vikiwa na vitufe vya Anza, Sitisha, Simamisha na Sehemu Ifuatayo, bila kufungua kidirisha kamili cha kipima muda. Imewashwa kwa chaguo-msingi.
 - **Onyesha paneli ya kipima muda kwenye dirisha kuu**: huweka orodha yote ya sehemu za mkutano na vidhibiti vya kipima muda kwenye paneli iliyofungwa upande wa kulia wa dirisha kuu, ikiwa inaonekana kila wakati. Kidirisha kamili kinaendelea kupatikana kutoka kisiwa cha vitendo kwa ajili ya mipangilio ya dirisha na onyesho.
 
-### Pima ushauri kivyake {#timer-separate-counsel}
+### Pima Ushauri Kivyake {#timer-separate-counsel}
 
 <!-- **Setting**: `timerSeparateCounsel` -->
 
@@ -550,13 +550,13 @@ Muundo wa hesabu kushuka wa **Saa ya analojia yenye upinde wa muda** huonyesha m
 
 Onyesha hesabu kushuka kabla ya mikutano iliyoratibiwa na, kwa hiari, onyesha kama mkutano uko mbele au nyuma ya ratiba. Hesabu kushuka ya mkutano huonekana tu kwenye onyesho la kipima muda, si kwenye skrini kuu ya media.
 
-### Shorten a Study That Starts Late {#timer-shorten-late-studies}
+### Fupisha Funzo Linalochelewa Kuanza {#timer-shorten-late-studies}
 
 <!-- **Setting**: `timerShortenLateStudies` -->
 
-In countdown mode, count the Congregation Bible Study and the Watchtower Study down to the time they were scheduled to end, so a study that starts late is shortened and the meeting can still end on time. A study that starts 5 minutes late gets 25 minutes instead of 30, for example. A study that starts on time or early keeps its full time: it's never longer than planned. Other parts always get their full time.
+Katika hali ya hesabu kushuka, hesabu ya Funzo la Biblia la Kutaniko na ya Funzo la Mnara wa Mlinzi hushuka hadi muda ambao yalipangwa kumalizika, ili funzo linalochelewa kuanza lifupishwe na mkutano bado uweze kumalizika kwa wakati. Kwa mfano, funzo linalochelewa kuanza kwa dakika 5 hupata dakika 25 badala ya 30. Funzo linaloanza kwa wakati au mapema hubaki na muda wake wote: halizidi kamwe muda uliopangwa. Sehemu nyingine hupata muda wao wote kila wakati.
 
-Without this setting, a study gets its full time however late it starts, unless you change its end time in the timer popup. An end time you change there is always used, with this setting on or off.
+Bila mpangilio huu, funzo hupata muda wake wote hata likichelewa kuanza kwa kiasi gani, isipokuwa ukibadilisha muda wake wa mwisho kwenye kidirisha cha kipima muda. Muda wa mwisho unaoubadilisha hapo hutumiwa kila wakati, mpangilio huu ukiwa umewashwa au umezimwa.
 
 **Chaguo-msingi**: `false`
 
