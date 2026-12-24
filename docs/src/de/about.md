@@ -82,7 +82,7 @@ Für **hybride** oder **persönliche** Zusammenkünfte umfasst der integrierte M
 
 - **Geteilter Ordner**: Fügen Sie Zusammenkünften automatisch Medien aus einem Ordner hinzu, der über Dropbox, OneDrive, iCloud Drive oder Google Drive synchronisiert wird
 - **Medienexport**: Exportieren Sie Medien automatisch in Ordner, organisiert nach Datum
-- **Webseiten-Präsentation**: Präsentieren Sie die offizielle Website auf externen Monitoren
+- **Website-Präsentation**: Präsentieren Sie die offizielle Website auf externen Monitoren
 - **Zusammenkunfts-Timer**: Optionales Timer-Fenster zur Zeitmessung der Programmpunkte
 - **Hilfen zur Aufzeichnung von Zusammenkünften**: Steuern Sie die Aufnahme in OBS oder in einer externen Aufnahmeanwendung
 - **Tastenkürzel**: Anpassbare Tastenkürzel für viele Funktionen

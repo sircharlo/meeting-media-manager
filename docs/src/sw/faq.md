@@ -235,7 +235,7 @@ Kagua matatizo haya yanayohusiana na OBS:
 
 **Hapana.** M³ haitumi sauti ya media kiotomatiki kwa Zoom au OBS Studio. Mtiririko wa video hufanya kazi kama kamera pepe isiyo na sauti, kama tu kamera ya wavuti. Ili sauti ya muziki/video ipatikane kwenye Zoom kiotomatiki, unahitaji kuhakikisha kuwa Zoom ‘inasikia’ sauti inayotoka kwenye kompyuta, kisha uwezeshe mpangilio wa **Sauti Asili** kwenye Zoom.
 
-**Maelezo Muhimu:**
+**Madokezo Muhimu:**
 
 - Lazima uwezeshe Sauti Asili **kila mara** kabla ya kuanza mkutano wa Zoom
 - Mpangilio huu hauhusiani na M³ - utakutana na tatizo hilo hilo la sauti unapotumia kichezaji kingine chochote cha media na usipotumia vipengele vya Zoom vya kushiriki skrini na sauti

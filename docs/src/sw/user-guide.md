@@ -54,7 +54,7 @@ M³ hupanga media kiotomatiki kwa aina ya mkutano na sehemu:
 - **Kupanga kwa Mkono** - Buruta vipengele vya media kwenye mpangilio unaohitaji, au rudisha mpangilio unapohitaji
 - **Tendua** - Washa **Tendua mabadiliko kwenye orodha ya media** kwenye mipangilio ili kutendua kuficha, kufuta au kusogeza media, kwa kitufe cha **Tendua** ambacho M³ huonyesha kwa sekunde chache au kwa Ctrl+Z (Cmd+Z kwenye Mac)
 - **Kucheza Mara kwa Mara** - Rudia kipengele kimoja cha media au rudia kila kipengele katika sehemu hadi kucheza kusimamishwe kwa mkono
-- **Maelezo kwa Mhudumu** - Ukiwa umewasha **Maelezo kwenye vipengele vya media** kwenye Mipangilio, ongeza maelezo mafupi kwenye kipengele cha media kutoka kwenye menyu yake, kama vile neno ambalo mzungumzaji atasema wakati wa kuionyesha. Maelezo huonekana chini ya jina la kipengele, kwenye M³ tu: hadhira haiwaoni kamwe
+- **Madokezo kwa Mhudumu** - Ukiwa umewasha **Madokezo kwenye vipengele vya media** kwenye Mipangilio, ongeza dokezo fupi kwenye kipengele cha media kutoka kwenye menyu yake, kama vile neno ambalo mzungumzaji atasema wakati wa kuionyesha. Dokezo huonekana chini ya jina la kipengele, kwenye M³ tu: hadhira hailioni kamwe
 
 ### Media Iliyofichwa na Inayokosekana {#hidden-and-missing-media}
 
@@ -170,7 +170,7 @@ Kumbuka kwamba mandhari maalum ni ya muda na hayahifadhiwi baada ya M³ kufungwa
 
 ### Kipima Muda cha Mkutano {#user-guide-meeting-timer}
 
-Kipima muda cha mkutano kiwezapo, M³ inaweza kuonyesha dirisha tofauti la kipima muda kwa ajili ya kupima sehemu za washiriki. Kipima muda kinaweza kuhesabu kupanda au kushuka, kuonyesha muda wa sasa, kuonyesha hesabu ya kushuka ya mkutano kabla ya mikutano iliyopangwa, na kwa hiari kuonyesha muda wa ziada au kama mkutano uko mbele au nyuma ya ratiba.
+Kipima muda cha mkutano kiwezapo, M³ inaweza kuonyesha dirisha tofauti la kipima muda kwa ajili ya kupima sehemu za washiriki. Kipima muda kinaweza kuhesabu kupanda au kushuka, kuonyesha muda wa sasa, kuonyesha hesabu kushuka ya mkutano kabla ya mikutano iliyopangwa, na kwa hiari kuonyesha muda wa ziada au kama mkutano uko mbele au nyuma ya ratiba.
 
 Kipima muda cha mkutano ni kipengele cha beta na kinapaswa kutumika tu ikiwa kimeidhinishwa na wazee wa kutaniko.
 
@@ -363,7 +363,7 @@ Ongeza media kutoka folda inayosawazishwa na programu ya uhifadhi wa wingu, kama
 4. **Ongeza Faili** - Weka picha, video, faili za sauti au orodha za kucheza za JW Library kwenye folda ya mkutano, na zitaongezwa kwenye orodha ya media ya mkutano huo kiotomatiki. Kwa siku nyingine, unda folda iliyopatiwa jina kwa njia hiyo hiyo
 5. **Folda Zilizopita** - Wiki inapomalizika, M³ hufuta folda za wiki hiyo na faili zake, kwa kila mtu anayetumia folda inayoshirikiwa. Zima **Futa folda za mikutano iliyopita** ili kuzihifadhi
 
-### Kuhamisha Media {#user-guide-media-export}
+### Uhamishaji wa Media {#user-guide-media-export}
 
 Hamisha media kiotomatiki kwenye folda zilizopangwa:
 

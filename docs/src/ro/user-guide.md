@@ -52,15 +52,15 @@ M³ organizează automat media după tipul întrunirii și secțiune:
 - **Secțiuni ale întrunirii** – Media este grupată pe părți ale întrunirii (Discurs public, Comori din Cuvântul lui Dumnezeu etc.)
 - **Secțiuni personalizate** – Poți crea secțiuni personalizate pentru media suplimentară dacă nu este programată nicio întrunire în ziua respectivă
 - **Sortare manuală** – Trage elementele media în ordinea de care ai nevoie sau resetează ordinea când este necesar
-- **Anulare** – Activează **Anulează modificările listei elementelor media** în setări pentru a anula ascunderea, ștergerea sau mutarea media, cu butonul **Anulare** pe care M³ îl afișează câteva secunde sau cu Ctrl+Z (Cmd+Z pe Mac)
+- **Anulează** – Activează **Anulează modificările listei elementelor media** în setări pentru a anula ascunderea, ștergerea sau mutarea media, cu butonul **Anulează** pe care M³ îl afișează câteva secunde sau cu Ctrl+Z (Cmd+Z pe Mac)
 - **Redare repetată** – Rulează în buclă un singur element media sau repetă fiecare element dintr-o secțiune până când redarea este oprită manual
 - **Note pentru operator** – Cu **Note pe elementele media** activat în Setări, adaugă o notă scurtă unui element media din meniul său, cum ar fi cuvântul pe care îl va spune vorbitorul când este momentul să îl arăți. Nota apare sub numele elementului, doar în M³: publicul nu o vede niciodată
 
 ### Media ascunsă și lipsă {#hidden-and-missing-media}
 
-Media poate fi ascunsă din lista întrunirii fără a șterge fișierele descărcate automat. Dacă media a fost ascunsă din greșeală, folosește **Afișează media ascunsă** pentru ziua selectată sau anulează imediat dacă este activat **Anulează modificările listei elementelor media**.
+Media poate fi ascunsă din lista întrunirii fără a șterge fișierele descărcate automat. Dacă media a fost ascunsă din greșeală, folosește **Afișează conținutul media ascuns** pentru ziua selectată sau anulează imediat dacă este activat **Anulează modificările listei elementelor media**.
 
-Dacă M³ raportează media lipsă, verifică mai întâi dacă elementul este de așteptat să devină disponibil mai aproape de data întrunirii. Poți adăuga și manual elementul lipsă din meniul **Adaugă media** sau trăgându-l în lista elementelor media.
+Dacă M³ raportează media lipsă, verifică mai întâi dacă elementul este de așteptat să devină disponibil mai aproape de data întrunirii. Poți adăuga și manual elementul lipsă din meniul **Adaugă conținut media** sau trăgându-l în lista elementelor media.
 
 ## Prezentarea media {#media-presentation}
 
@@ -78,7 +78,7 @@ Pentru a prezenta media în timpul unei întruniri:
 Playerul media oferă controale complete:
 
 - **Redare/Pauză** – Pornește sau pune pe pauză redarea media
-- **Oprire** – Oprește redarea
+- **Oprește** – Oprește redarea
 
 <!-- - **Previous/Next** - Navigate between media items
 - **Volume** - Adjust playback volume -->
@@ -108,7 +108,7 @@ Pentru imagini:
 - **Mărire/Micșorare** – Ține apăsat Ctrl sau Shift și folosește rotița mouse-ului, apropie cu două degete pe touchpad sau folosește controalele de zoom de pe miniatură
 - **Deplasare** – După ce ai mărit, fă clic și trage miniatura pentru a mișca imaginea (trage restul rândului pentru a reordona elementul)
 - **Deplasare în linie dreaptă** – Pentru a mișca o imagine mărită exact lateral sau în sus și în jos, activează una sau ambele dintre aceste setări, la Interfață și scurtături:
-  - [**Ține apăsat Shift pentru a mișca imaginile mărite în linie dreaptă**](/settings-guide#enable-image-pan-axis-lock): ține apăsat Shift în timp ce tragi miniatura, iar imaginea se mișcă doar în direcția în care o tragi cel mai mult
+  - [**Ține apăsat Shift pentru a muta imaginile mărite în linie dreaptă**](/settings-guide#enable-image-pan-axis-lock): ține apăsat Shift în timp ce tragi miniatura, iar imaginea se mișcă doar în direcția în care o tragi cel mai mult
   - [**Afișează săgeți pe imaginile mărite**](/settings-guide#show-image-pan-buttons): săgețile apar în dreapta sus a miniaturii când arăți spre ea. Fă clic pe una pentru a te mișca puțin în acea direcție sau ține-o apăsată pentru a continua deplasarea
 - **Resetează zoomul** – Fă clic pentru a reveni la zoomul inițial
 
@@ -148,16 +148,16 @@ Configurează scurtături de tastatură personalizate pentru acces rapid. Rețin
 - **Fereastra media** – Deschide/închide fereastra media
 - **Media anterioară/următoare** – Navighează între elementele media
 - **Pauză/Continuă** – Controlează redarea media
-- **Oprește media** – Oprește redarea media
+- **Oprește conținutul media** – Oprește redarea media
 - **Comutare muzică** – Controlează muzica de fundal
 
 **Notă (\*):** Scurtătură globală – disponibilă chiar când aplicația nu este activă
 
 ## Instrumente de afișare {#display-tools}
 
-### Fereastra de afișare media {#media-display-window}
+### Fereastra media {#media-display-window}
 
-Fereastra de afișare media este fereastra destinată publicului. Poate fi plasată pe un ecran extern sau folosită într-o configurare cu fereastră, în funcție de echipamentul tău.
+Fereastra media este fereastra destinată publicului. Poate fi plasată pe un ecran extern sau folosită într-o configurare cu fereastră, în funcție de echipamentul tău.
 
 Folosește fereastra pop-up de afișare pentru a:
 
@@ -188,7 +188,7 @@ Numărul de părți, duratele modificate, părțile personalizate și cronometr�
 
 #### Alertă mână ridicată {#user-guide-timer-hand-alert}
 
-Un buton **Alertă mână ridicată** din fereastra pop-up a cronometrului afișează o mână mare pe afișajul cronometrului, pentru a atrage atenția președintelui întrunirii, de exemplu când cineva de pe Zoom are mâna ridicată. Cu [ajutorul pentru mâinile ridicate al managerului întrunirilor Zoom](/settings-guide#zoom-meeting-manager-hand-alert), M³ îl afișează automat ori de câte ori cineva își ridică mâna în Zoom, împreună cu numele persoanei, și îți permite să îi activezi microfonul, apoi să îl dezactivezi și să îi cobori mâna, cu câte un clic.
+Un buton **Alertă mână ridicată** din fereastra pop-up a cronometrului afișează o mână mare pe ecranul cronometrului, pentru a atrage atenția președintelui întrunirii, de exemplu când cineva de pe Zoom are mâna ridicată. Cu [ajutorul pentru mâinile ridicate al managerului întrunirilor Zoom](/settings-guide#zoom-meeting-manager-hand-alert), M³ îl afișează automat ori de câte ori cineva își ridică mâna în Zoom, împreună cu numele persoanei, și îți permite să îi activezi microfonul, apoi să îl dezactivezi și să îi cobori mâna, cu câte un clic.
 
 #### Cronometrul pe o tabletă {#user-guide-timer-remote}
 
@@ -258,7 +258,7 @@ M³ comută automat scenele OBS în timpul prezentărilor:
 Activează această opțiune pentru a amâna partajarea imaginilor către OBS până când este declanșată manual:
 
 1. Activează „Nu partaja automat imaginile” în setările OBS
-2. Imaginile vor fi partajate doar când faci clic pe butonul **Afișează imaginea pentru participanții Zoom** de pe imaginea afișată. Acest lucru este util pentru a arăta mai întâi imaginile publicului prezent în persoană.
+2. Imaginile vor fi partajate doar când faci clic pe butonul **Afișează imaginea pentru participanții la Zoom** de pe imaginea afișată. Acest lucru este util pentru a arăta mai întâi imaginile publicului prezent în persoană.
 
 #### Comportamentul la schimbarea scenelor {#user-guide-scene-switching}
 
@@ -363,7 +363,7 @@ Adaugă media dintr-un dosar menținut sincronizat de o aplicație de stocare î
 4. **Adaugă fișiere** – Pune fotografii, videoclipuri, fișiere audio sau liste de redare JW Library în dosarul unei întruniri și acestea vor fi adăugate automat în lista elementelor media a întrunirii respective. Pentru altă zi, creează un dosar numit la fel
 5. **Dosarele trecute** – Când se încheie o săptămână, M³ șterge dosarele săptămânii respective și fișierele lor, pentru toți cei care folosesc dosarul partajat. Dezactivează **Șterge dosarele întrunirilor trecute** pentru a le păstra
 
-### Exportul media {#user-guide-media-export}
+### Exportul conținutului media {#user-guide-media-export}
 
 Exportă automat media în dosare organizate:
 
@@ -445,7 +445,7 @@ Configurează scurtături de tastatură personalizate pentru o utilizare eficien
 
 #### Probleme de performanță {#user-guide-performance-issues}
 
-- Pune în cache fișierele video ale cărții de cântece
+- Salvează în cache videoclipurile din cartea de cântări
 - Reduce rezoluția maximă
 - Șterge fișierele vechi din cache
 - Verifică spațiul disponibil pe disc

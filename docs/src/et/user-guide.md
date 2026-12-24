@@ -52,7 +52,7 @@ M³ korraldab meedia automaatselt koosoleku tüübi ja jaotise järgi:
 - **Koosoleku jaotised** – Meedia on rühmitatud koosoleku osade järgi (avalik kõne, Aarded Jumala sõnast jne)
 - **Kohandatud jaotised** – võid luua kohandatud jaotised täiendavate meediafailide jaoks, kui sellel konkreetsel päeval ei ole ühtegi koosolekut plaanis
 - **Käsitsi sorteerimine** – lohista meediaelemendid soovitud järjekorda või taasta vajaduse korral algne järjekord
-- **Tagasivõtmine** – Lülita seadetes sisse **Meedialoendi muudatuste tagasivõtmine**, et võtta meedia peitmine, kustutamine või liigutamine tagasi nupuga **Võta tagasi**, mida M³ näitab mõne sekundi jooksul, või klahvidega Ctrl+Z (Macis Cmd+Z)
+- **Võta tagasi** – Lülita seadetes sisse **Meedialoendi muudatuste tagasivõtmine**, et võtta meedia peitmine, kustutamine või liigutamine tagasi nupuga **Võta tagasi**, mida M³ näitab mõne sekundi jooksul, või klahvidega Ctrl+Z (Macis Cmd+Z)
 - **Kordus** – ühe meediaelemendi kordamine või jaotises olevate elementide kordamine, kuni taasesitus käsitsi peatatakse
 - **Märkmed operaatorile** – Kui seadetes on **Meediaelementide märkmed** sisse lülitatud, lisa meediaelemendile selle menüüst lühike märge, näiteks sõna, mille kõneleja ütleb, kui on aeg seda näidata. Märge on näha elemendi nime all ainult M³-s: kuulajad ei näe seda kunagi
 
@@ -107,10 +107,10 @@ Piltide puhul:
 
 - **Suurenda/vähenda** – Hoia all Ctrl- või Shift-klahvi ja keera hiirerullikut, kasuta puuteplaadil näpistusžesti või pisipildi suuminuppe
 - **Nihuta** – Kui pilt on suurendatud, klõpsa ja lohista pisipilti, et pilti liigutada (üksuse ümberjärjestamiseks lohista rea ülejäänud osa)
-- **Liiguta sirgjooneliselt** – Suurendatud pildi liigutamiseks täpselt külgsuunas või üles-alla lülita jaotises Kasutajaliides & otseteed sisse üks neist seadetest või mõlemad:
+- **Liiguta sirgjooneliselt** – Suurendatud pildi liigutamiseks täpselt külgsuunas või üles-alla lülita jaotises Kasutajaliides & kiirklahvid sisse üks neist seadetest või mõlemad:
   - [**Hoia all Shift-klahvi, et liigutada suurendatud pilte sirgjooneliselt**](/settings-guide#enable-image-pan-axis-lock): hoia pisipildi lohistamise ajal all Shift-klahvi ja pilt liigub ainult selles suunas, kuhu sa seda kõige rohkem lohistad
   - [**Näita suurendatud piltidel nooli**](/settings-guide#show-image-pan-buttons): kui viid hiirekursori pisipildi kohale, ilmuvad selle paremasse ülanurka nooled. Klõpsa ühel neist, et selles suunas veidi liikuda, või hoia seda all, et liikumist jätkata
-- **Suurenduse lähtestamine** – Ühe klõpsuga algvaatele
+- **Lähtesta suurendus** – Ühe klõpsuga algvaatele
 
 #### Meedia ettevalmistamine enne näitamist {#prepare-media}
 
@@ -134,7 +134,7 @@ Pilte saab suurendada hiirerulliku, puuteplaadi näpistusžesti või suuminuppud
 
 #### Kiirklahvid {#user-guide-keyboard-shortcuts}
 
-Määra endale sobivad klaviatuuri otseteed. Pane tähele, et vaikimisi otseteed puuduvad.
+Määra endale sobivad kiirklahvid. Pane tähele, et vaikimisi kiirklahvid puuduvad.
 
 **Sisseehitatud meediakontrollid** (kui põhaken on fookuses ja näitab meedialoendit):
 
@@ -143,12 +143,12 @@ Määra endale sobivad klaviatuuri otseteed. Pane tähele, et vaikimisi otseteed
 - **Tühik** – Esita/Peata meedia
 - **Escape** – Peata meedia
 
-**Kohandatavad otseteed** (kui seadetes lubatud):
+**Kohandatavad kiirklahvid** (kui seadetes lubatud):
 
-- **Meediaaken**: ava/sulge meediaaken
+- **Meediaaken** – ava/sulge meediaaken
 - **Eelmine/Järgmine meedia** – Liigu meediaüksuste vahel
 - **Paus/Jätka** – Juhi taasesitust
-- **Peata meedia**: Peata meedia taasesitus
+- **Peata meedia esitamine** – Peata meedia taasesitus
 - **Muusika lüliti** – Juhi taustamuusikat
 
 **Märge (\*)**: Globaalne kiirklahv – saadaval ka rakenduse fookuseta
@@ -215,7 +215,7 @@ Taustamuusika mängib automaatselt enne koosolekuid ja peatutab end õigel ajal:
 M³ saab Zoomiga ühilduda automaatseks ekraani jagamiseks:
 
 1. **Luba koostöö** – Lülita seadetes Zoomi koostöö sisse
-2. **Seadista otsetee** – Määra Zoomis ekraani jagamise klaviatuuri otsetee. Veendu, et „globaalne“ märkeruut on Zoomis märgitud.
+2. **Seadista kiirklahv** – Määra Zoomis ekraani jagamise kiirklahv. Veendu, et „globaalne“ märkeruut on Zoomis märgitud.
 3. **Automaatne juhtimine** – M³ lülitab Zoomis ekraani jagamise vajadusel automaatselt sisse/välja
 4. **Käsijuhtimise võimalus** – Vajadusel saad Zoomis ekraanijagamist endiselt käsitsi juhtida
 
@@ -276,7 +276,7 @@ Kui kasutad M³ OBS Studioga hübriidkoosolekutel (kohapeal + Zoom), tuleb seada
 **Enne igat koosolekut luba Zoomis Original Audio:**
 
 1. **Ava Zoom** ja mine Sätted
-2. **Audio** → **Advanced seadistus**
+2. **Mine vahekaardile Audio** → **Advanced**
 3. **Luba „Show in-meeting option to ‘Enable Original Sound’“**
 4. **Märgi „Disable echo cancellation“** (esimene märkeruut)
 5. **Märgi „Disable noise suppression“** (teine märkeruut)
@@ -285,7 +285,7 @@ Kui kasutad M³ OBS Studioga hübriidkoosolekutel (kohapeal + Zoom), tuleb seada
 
 **Alternatiiv: Jaga arvuti heli** Kui Original Audio ei toimi sinu seadistuses hästi:
 
-1. **Enne esitust ava Zoomis ekraanijagamine** → Advanced
+1. **Enne meedia esitamist** ava Zoomi ekraanijagamise valikutes vahekaart **Advanced**
 2. **Märgi „Share computer sound“**
 3. **Märkus:** Seda valikut tuleb iga uue Zoomi seansi korral uuesti lubada
 
@@ -322,11 +322,11 @@ M³ mängib meediaheli sinu arvutis, kuid seda **ei edastata automaatselt** OBS 
 Lisa oma meediafailid M³-sse:
 
 1. **Faili import** – Kasuta importnuppu videote, piltide või helifailide lisamiseks
-2. **Lohista ja kukuta** – Lohista failid M³ aknasse
+2. **Lohista ja aseta** – Lohista failid M³ aknasse
 3. **Jagatud kaust** – Lisa automaatselt meediat kaustast, mida hoiab sünkroonis Dropbox, OneDrive, iCloud Drive või Google Drive
 4. **JWPUB failid ja esitusloendid** – Impordi väljaanded ja esitusloendid
 5. **Avaliku kõne meedia (S-34 / S-34mp)** – Impordi avaliku kõne meedia S‑34 või S‑34mp JWPUB-failidega
-6. **Videod ametlikult veebilehelt** – Otsi videoid ja lisa need valitud kuupäevale
+6. **Videod ametlikult veebisaidilt** – Otsi videoid ja lisa need valitud kuupäevale
 7. **Õppepiibel ja viipekeelne piiblimaterjal** – Lisa valitud lõikudele pilte, videoid, kaarte, ajaloolisi viiteid või viipekeelseid piiblivideoid
 
 ### Imporditud meedia haldamine {#managing-imported-media}
@@ -366,38 +366,38 @@ Lisa meediat kaustast, mida hoiab sünkroonis pilvesalvestusrakendus, näiteks D
 
 Ekspordi failid automaatselt jaotatud kaustadesse:
 
-1. **Luba Auto-Export** – Lülita seadetes meedia eksport sisse
+1. **Luba automaatne eksport** – Lülita seadetes meedia eksport sisse
 2. **Vali ekspordikaust** – Määra asukoht, kuhu salvestada
 3. **Automaatne korraldus** – Failid jaotatakse kuupäeva ja jaotise järgi
 4. **Vormingud** – Teisenda MP4-ks parema ühilduvuse huvides
 
-## Veebilehe kuvamine {#website-presentation}
+## Veebisaidi esitlus {#website-presentation}
 
-### Ametliku veebisaidi näitamine välistel ekraanidel: {#presenting-the-website}
+### Ametliku veebisaidi esitlemine {#presenting-the-website}
 
 Ametliku veebisaidi näitamine välistel ekraanidel:
 
-1. **Käivita veebiesitlus** – Klõpsa veebiesitluse nuppu
-2. **Teine ekraan** – Veebileht avaneb uues aknas
+1. **Käivita veebisaidi esitlus** – Klõpsa veebisaidi esitluse nuppu
+2. **Teine ekraan** – Veebisait avaneb uues aknas
 3. **Navigeerimine** – Kasuta brauseri juhtnuppe liikumiseks
 
 ### Brauseri juhtnupud {#website-controls}
 
-- **Ava veebileht** – ava eraldi veebilehe aken
-- **Peegeldamise alustamine** – veebilehe akna kuvamine publikule meediaaknas
-- **Peegeldamise lõpetamine** – Lõpeta veebilehe kuvamine ja naase aastateksti või meedia taustapildi juurde
+- **Ava veebisait** – ava eraldi veebisaidi aken
+- **Alusta peegeldamist** – veebisaidi akna kuvamine publikule meediaaknas
+- **Peata peegeldamine** – Lõpeta veebisaidi kuvamine ja naase aastateksti või meedia taustapildi juurde
 - **Navigeerimine** – Tavalised brauseri liikumisnupud
 - **Värskenda** – Laadi praegune leht uuesti
-- **Sulge** – Välju veebiesitluse režiimist
-- **Automaatne tagasipöördumine** – soovi korral naaseb pärast veebilehe peegeldamise lõpetamist automaatselt meedialoendisse
+- **Sulge** – Välju veebisaidi esitluse režiimist
+- **Automaatne tagasipöördumine** – soovi korral naaseb pärast veebisaidi peegeldamise lõpetamist automaatselt meedialoendisse
 
 ## Koosolekute salvestused {#meeting-recordings}
 
 M³ aitab koosolekute salvestamist hallata, kuid sellel puudub sisseehitatud salvestusseade.
 
 - **OBS-salvestus** – Kui OBS-salvestuse juhtnupud on sisse lülitatud, kasuta OBS-i hüpikakent, et OBS-salvestust alustada ja lõpetada
-- **Väline salvestusrakendus** – seadista klaviatuurikombinatsioonid eraldi salvestusrakendusele ja kasuta seejärel koosoleku salvestuste hüpikakent, et need klaviatuurikombinatsioonid edastada
-- **Salvestuskaust** – Määra salvestuskaust, et kuvada kiirnupp, mis avab kausta, kuhu salvestised salvestatakse
+- **Väline salvestusrakendus** – seadista kiirklahvid eraldi salvestusrakendusele ja kasuta seejärel koosoleku salvestuste hüpikakent, et need kiirklahvid edastada
+- **Salvestiste kaust** – Määra salvestiste kaust, et kuvada kiirnupp, mis avab kausta, kuhu salvestised salvestatakse
 
 ## Lisasätted {#user-guide-advanced-features}
 
@@ -410,14 +410,14 @@ Halda mitut kogudust või gruppi:
 3. **Profiilipõhised seaded** – Igal profiilil on oma seaded ja meedia
 4. **Jagatud ressursid** – Võimalusel jagatakse meediafaile profiilide vahel
 
-### Klaviatuuri otseteed {#keyboard-shortcuts-guide}
+### Kiirklahvid {#keyboard-shortcuts-guide}
 
 Loo endale sobivad kiirklahvid sujuvaks kasutuseks:
 
-1. **Luba otseteed** – Lülita klaviatuuri otseteed seadetes sisse
-2. **Seadista otseteed** – Pane paika levinud toimingute kiirklahvid
-3. **Harjuta** – Õpi oma otseteed selgeks
-4. **Kohanda** – Sea otseteed oma eelistustele vastavaks
+1. **Luba kiirklahvid** – Lülita kiirklahvid seadetes sisse
+2. **Seadista kiirklahvid** – Pane paika levinud toimingute kiirklahvid
+3. **Harjuta** – Õpi oma kiirklahvid selgeks
+4. **Kohanda** – Sea kiirklahvid oma eelistustele vastavaks
 
 ## Probleemide lahendamine {#troubleshooting-guide}
 
@@ -488,7 +488,7 @@ Kui tekib probleeme:
 ### Koosolekute ajal {#during-meetings}
 
 1. **Püsi keskendunud** – Kasuta programmi ainult vajaliku meediaga
-2. **Kasuta otseteid** – Kiirenda töövoogu lühiteedega
+2. **Kasuta kiirklahve** – Kiirenda töövoogu kiirklahvidega
 3. **Jälgi heli** – Hoia helitasemetel silm peal
 4. **Ole valmis** – Pane järgmine üksus valmis
 5. **Kontrolli heli** -Veendu Zoomi osalejate kuulmises

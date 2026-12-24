@@ -81,7 +81,7 @@ Para sa mga **hybrid** o **in-person** na pulong ng kongregasyon, kasama sa buil
 ### Mga Advanced na Feature {#about-advanced-features}
 
 - **Naka-share na folder**: Awtomatikong magdagdag ng media sa mga pulong mula sa isang folder na naka-sync sa Dropbox, OneDrive, iCloud Drive, o Google Drive
-- **Pag-export ng media**: Awtomatikong i-export ang media sa mga folder, na nakaayos ayon sa petsa
+- **Mag-export ng media**: Awtomatikong i-export ang media sa mga folder, na nakaayos ayon sa petsa
 - **Pagpapakita ng website**: Ipakita ang opisyal na website sa mga external monitor
 - **Timer ng pulong**: Optional na timer window para orasan ang mga bahagi ng pulong
 - **Mga tulong sa pagre-record ng pulong**: Kontrolin ang pagre-record sa OBS o ang ibang recording application

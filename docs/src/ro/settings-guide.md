@@ -380,7 +380,7 @@ Limba pentru subtitrări (poate fi diferită de limba conținutului media).
 
 ### Gestionarea cache-ului {#cache-management}
 
-#### Pune în cache fișierele video ale cântărilor {#enable-extra-cache}
+#### Salvează în cache videoclipurile din cartea de cântări {#enable-extra-cache}
 
 <!-- **Setting**: `enableExtraCache` -->
 
@@ -513,7 +513,7 @@ Alege cum arată ceasul ora din zi, în fereastra cronometrului și în vizualiz
 
 Ambele sunt activate implicit.
 
-Când secundele sunt afișate, **Afișează secundele mai mici** le face mai mici și mai estompate, ridicate lângă minute, astfel încât orele și minutele să iasă în evidență. Este dezactivată implicit și nu schimbă ceasul analogic.
+Când secundele sunt afișate, **Afișează secunde mai mici** le face mai mici și mai estompate, ridicate lângă minute, astfel încât orele și minutele să iasă în evidență. Este dezactivată implicit și nu schimbă ceasul analogic.
 
 ### Acces rapid la cronometru {#timer-quick-access}
 
@@ -521,7 +521,7 @@ Când secundele sunt afișate, **Afișează secundele mai mici** le face mai mic
 
 Alege cum se ajunge la cronometru din fereastra principală:
 
-- **Comenzi rapide la trecerea cu mouse-ul peste butonul cronometrului**: trecerea cu mouse-ul peste butonul cronometrului din insula de acțiuni arată partea cronometrată, cu butoanele Începe, Pauză, Oprește și Partea următoare, fără a deschide fereastra pop-up completă a cronometrului. Activată în mod implicit.
+- **Controale rapide la trecerea cursorului peste butonul cronometrului**: trecerea cursorului peste butonul cronometrului din insula de acțiuni arată partea cronometrată, cu butoanele Începe, Pauză, Oprește și Partea următoare, fără a deschide fereastra pop-up completă a cronometrului. Activată în mod implicit.
 - **Afișează un panou al cronometrului în fereastra principală**: păstrează întreaga listă a părților întrunirii și comenzile cronometrului într-un panou fixat în partea dreaptă a ferestrei principale, mereu vizibil. Fereastra pop-up completă rămâne disponibilă din insula de acțiuni pentru setările ferestrei și ale ecranului.
 
 ### Cronometrează sfaturile separat {#timer-separate-counsel}
@@ -581,7 +581,7 @@ Când este activată, M³ servește un ecran doar cu citire în rețeaua ta loca
 Ce afișează are o setare proprie pentru fiecare parte:
 
 - **Afișează cronometrul întrunirii**: partea cronometrată, timpul rămas și depășirea timpului, în timpul întrunirii. Este oferită doar când cronometrul întrunirii este activat.
-- **Afișează numărătoarea inversă până la întrunire**: înainte de întrunire, o numărătoare inversă până la ora de începere, conform programului întrunirilor. **Începe numărătoarea inversă cu atâtea minute înainte** stabilește când apare.
+- **Afișează numărătoarea inversă până la întrunire**: înainte de întrunire, o numărătoare inversă până la ora de începere, conform programului întrunirilor. **Pornește numărătoarea inversă cu acest număr de minute înainte** stabilește când apare.
 - **Afișează mâinile ridicate din Zoom**: participanții Zoom care au mâna ridicată, în ordinea în care au ridicat-o. Este oferită doar când alerta de mâini ridicate a Managerului întrunirilor Zoom este activată (Windows).
 - **Afișează întotdeauna mâinile ridicate ca listă**: afișează aceste mâini ridicate în lista numerotată de lângă cronometru chiar și fără **Aranjamentul focalizat** sau o imagine ori un videoclip, în locul mâinii galbene mari și al rândului cu nume. Este dezactivată în mod implicit. Este oferită doar când **Afișează mâinile ridicate din Zoom** este activată, iar **Aranjamentul focalizat**, care le listează întotdeauna, este dezactivat.
 - **Afișează fereastra media** (beta): imaginile și videoclipurile pe care le arată fereastra media (vezi [Fereastra media](#remote-view-media)).
@@ -681,11 +681,11 @@ Zoom nu oferă o interfață adecvată de automatizare, așa că M³ controleaz�
 
 <!-- **Settings**: `zoomMeetingManagerHandAlert` -->
 
-În timpul unei întruniri, M³ urmărește lista participanților din Zoom pentru mâini ridicate, în fiecare secundă. Cât timp partajezi în Zoom, Zoom își ascunde fereastra de întrunire și, odată cu ea, lista: M³ deschide atunci lista într-o fereastră proprie din bara de instrumente de partajare a Zoom, pentru a continua să o citească. Când cineva își ridică mâna, o notificare în M³ îți permite să **activezi sonorul** acelui participant cu un clic și, după ce termină de vorbit, să **oprești sonorul și să-i cobori mâna** cu alt clic. Butonul Zoom din insula de acțiuni listează mâinile ridicate cu aceleași butoane. Fiecare acțiune se aplică rândului respectivului participant din Zoom, după numele său exact; dacă doi participanți au același nume, M³ nu acționează asupra niciunui.
+În timpul unei întruniri, M³ urmărește lista participanților din Zoom pentru mâini ridicate, în fiecare secundă. Cât timp partajezi în Zoom, Zoom își ascunde fereastra de întrunire și, odată cu ea, lista: M³ deschide atunci lista într-o fereastră proprie din bara de instrumente de partajare a Zoom, pentru a continua să o citească. Când cineva își ridică mâna, o notificare în M³ îți permite să **activezi microfonul** acelui participant cu un clic și, după ce termină de vorbit, să **dezactivezi microfonul și să-i cobori mâna** cu alt clic. Butonul Zoom din insula de acțiuni listează mâinile ridicate cu aceleași butoane. Fiecare acțiune se aplică rândului respectivului participant din Zoom, după numele său exact; dacă doi participanți au același nume, M³ nu acționează asupra niciunui.
 
-Dacă [cronometrul întrunirii](#meeting-timer) este activat, pe ecranul cronometrului pentru președinte apare și o mână mare cu numele participantului, iar un buton **Alertă mână ridicată** din ferestrele pop-up ale cronometrului și Zoom o afișează manual. Această parte necesită afișajul cronometrului; notificările și butoanele funcționează și fără el.
+Dacă [cronometrul întrunirii](#meeting-timer) este activat, pe ecranul cronometrului pentru președinte apare și o mână mare cu numele participantului, iar un buton **Alertă mână ridicată** din ferestrele pop-up ale cronometrului și Zoom o afișează manual. Această parte necesită ecranul cronometrului; notificările și butoanele funcționează și fără el.
 
-Zoom marchează mâinile ridicate în limba sa, așa că M³ trebuie mai întâi să învețe cum: cu întrunirea deschisă în Zoom, fă clic pe **Învață cum marchează Zoom mâinile ridicate**. M³ îți ridică propria mână, citește cum o marchează Zoom în lista participanților și ce intrare din meniu o coboară, apoi o coboară din nou. Asistentul de configurare oferă și acest pas.
+Zoom marks raised hands in its own language, so M³ first needs to learn how: with your meeting open in Zoom, click **Open setup assistant**, then **Raise and lower my hand** at its raised hands step. M³ îți ridică propria mână, citește cum o marchează Zoom în lista participanților și ce intrare din meniu o coboară, apoi o coboară din nou.
 
 **Implicit**: `false`
 
@@ -704,7 +704,7 @@ De îndată ce se deschide întrunirea, M³ deschide lista participanților din 
 
 Când opțiunea **Meeting window view** din Zoom este setată pe **Dual window** (**Use dual monitors** în versiunile mai vechi de Zoom), Zoom deschide o a doua fereastră (care arată ecranul partajat sau vorbitorul). M³ o pune pe tot ecranul ferestrei media, în spatele ferestrei media: ascunde fereastra media pentru a o vedea, de exemplu pentru a-i vedea pe participanți.
 
-Când **Aliniază-le cu Windows** este activată, M³ aliniază cele două ferestre una lângă alta folosind funcția de aliniere proprie Windows, ca și cum le-ai fi tras la marginile ecranului, astfel încât tragerea marginii dintre ele le redimensionează pe amândouă. Pentru a face asta, M³ aduce fiecare fereastră în față pentru o clipă.
+Când **Fixează-le cu Windows** este activată, M³ fixează cele două ferestre una lângă alta folosind funcția de fixare proprie Windows, ca și cum le-ai fi tras la marginile ecranului, astfel încât tragerea marginii dintre ele le redimensionează pe amândouă. Pentru a face asta, M³ aduce fiecare fereastră în față pentru o clipă.
 
 Butonul **Aranjează ferestrele** din fereastra pop-up Zoom pune totul la loc oricând. Aranjamentul ferestrelor este păstrat pentru fiecare computer, deoarece depinde de ecranele sale.
 
@@ -882,7 +882,7 @@ Afișează un mâner mic pe fiecare element media pentru a-l trage și a-i schim
 
 **Implicit**: `true`
 
-### Note pentru elementele media {#media-notes}
+### Note media {#media-notes}
 
 #### Note pe elementele media {#enable-media-item-notes}
 
@@ -918,7 +918,7 @@ Afișează butoane cu săgeți în colțul din dreapta sus al miniaturii unei im
 
 <!-- **Setting**: `enableMediaListUndo` -->
 
-După ce ascunzi, ștergi sau muți elemente media, M³ afișează o notificare cu un buton **Anulează** timp de câteva secunde. Mutarea include tragerea elementelor într-o ordine nouă sau în altă secțiune, **Mută în secțiune**, **Mută mai sus**/**Mută mai jos** și **Resetează ordinea**.
+După ce ascunzi, ștergi sau muți elemente media, M³ afișează o notificare cu un buton **Anulează** timp de câteva secunde. Mutarea include tragerea elementelor într-o ordine nouă sau în altă secțiune, **Mută în secțiune**, **Mută în sus**/**Mută în jos** și **Resetează ordinea**.
 
 Poți apăsa și Ctrl+Z (Cmd+Z pe Mac) în lista elementelor media pentru a anula modificările recente una câte una, până la ultimele 20. Modificările pot fi anulate până când treci la altă zi sau schimbi profilul. Într-un câmp de text, Ctrl+Z anulează în continuare ce ai tastat, ca de obicei. Dacă ai atribuit Ctrl+Z uneia dintre [scurtăturile de tastatură](#settings-guide-keyboard-shortcuts) ale M³, acea scurtătură are prioritate: folosește în schimb butonul **Anulează**.
 
@@ -984,7 +984,7 @@ Alege cum folosește M³ GPU-ul pe acest computer. Aceasta este o setare la nive
 
 - **Accelerare completă**: totul este desenat și decodat de GPU. Cea mai bună performanță; folosește-l cu excepția cazului în care vezi probleme grafice.
 - **Interfață software, video hardware**: interfața este desenată pe CPU, în timp ce decodarea și prezentarea video rămân pe GPU. Menține videoclipurile fluide, dar derularea și mutarea ferestrelor pot fi mai lente. Aceasta este soluția recomandată pentru erori grafice, pâlpâire sau ecrane negre.
-- **Totul pe software**: fără nicio utilizare a GPU-ului. Opțiunea cea mai lentă pentru video; folosește-o doar dacă celelalte moduri arată în continuare probleme.
+- **Totul în software**: fără nicio utilizare a GPU-ului. Opțiunea cea mai lentă pentru video; folosește-o doar dacă celelalte moduri arată în continuare probleme.
 
 **Implicit**: Accelerare completă
 

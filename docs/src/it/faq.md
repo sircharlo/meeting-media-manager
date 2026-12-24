@@ -81,7 +81,7 @@ Puoi importare media personalizzati in diversi modi:
 - **Trascina e rilascia**: trascina i file direttamente in M³
 - **Monitoraggio delle cartelle**: imposta una cartella monitorata per le importazioni automatiche
 - **File JWPUB e playlist**: importa pubblicazioni e playlist
-- **Media per i discorsi pubblici**: importa i file JWPUB S-34 o S-34mp per i media dei discorsi pubblici
+- **Media del discorso pubblico**: importa i file JWPUB S-34 o S-34mp per i media dei discorsi pubblici
 - **Strumenti per la Bibbia e la Bibbia per lo studio**: aggiungi registrazioni audio della Bibbia, media della Bibbia per lo studio o media della Bibbia nella lingua dei segni
 
 ### :speaker: Posso importare le registrazioni audio della Bibbia? {#audio-bible}

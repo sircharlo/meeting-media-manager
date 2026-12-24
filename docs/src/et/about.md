@@ -85,7 +85,7 @@ M³, terviklik meediahalduslahendus, võimaldab sul lihtsalt ja automaatselt all
 - **Veebisaidi esitlus**: Esita ametlikku veebisaiti välistel monitoridel
 - **Koosoleku taimer**: valikuline taimeri aken koosoleku osade kestuse mõõtmiseks
 - **Salvestamise abimehed**: OBS-i või välise salvestusrakenduse juhtimine
-- **Klaviatuuri kiirklahvid**: paljude funktsioonide jaoks kohandatavad klaviatuuri kiirklahvid
+- **Kiirklahvid**: paljude funktsioonide jaoks kohandatavad klaviatuuri kiirklahvid
 - **Mitmed profiilid**: halda erinevaid kogudusi või gruppe eraldi profiilide abil, sealhulgas profiili seadete import ja eksport
 
 ## Kas M³ töötab minu keeles? {#does-m3-work-in-my-language}

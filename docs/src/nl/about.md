@@ -82,7 +82,7 @@ Voor **hybride** of **fysieke** gemeentevergaderingen bevat de geïntegreerde me
 
 - **Gedeelde map**: Voeg automatisch media toe aan vergaderingen vanuit een map die wordt gesynchroniseerd door Dropbox, OneDrive, iCloud Drive of Google Drive
 - **Media-export**: Exporteer automatisch media naar mappen, georganiseerd op datum
-- **Websitepresentatie**: Presenteer de officiële website op externe monitoren
+- **Website presenteren**: Presenteer de officiële website op externe monitoren
 - **Vergadertimer**: Optioneel timervenster om de tijd van de vergaderonderdelen bij te houden
 - **Hulp bij vergaderopnames**: Bedien de opname in OBS of een externe opname-app
 - **Sneltoetsen**: Aanpasbare sneltoetsen voor veel functies
