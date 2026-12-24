@@ -11,6 +11,7 @@ import {
   confirmZoomOnTv,
   finishZoomDisplaySetup,
   getDueZoomDisplaySetup,
+  getZoomDisplaySetupToRunAgain,
   hasMeetingStarted,
   hasZoomSecondWindow,
   isMediaOnItsOwnScreen,
@@ -18,6 +19,7 @@ import {
   restoreMediaAfterZoomDisplaySetup,
   retryZoomDisplayPlacement,
   revealZoomForDisplaySetup,
+  runZoomDisplaySetupAgain,
   turnOffZoomDisplaySetup,
 } from '../zoom-display-setup';
 
@@ -184,6 +186,51 @@ describe('getDueZoomDisplaySetup', () => {
   it('is never due without a congregation', () => {
     state.currentState.currentCongregation = null;
     expect(getDueZoomDisplaySetup(at(30))).toBeNull();
+  });
+});
+
+describe('going through the setup again', () => {
+  it('is possible any time on a meeting day, asked or turned off', () => {
+    const due = getDueZoomDisplaySetup(at(30));
+    if (!due) throw new Error('Not due');
+    askZoomDisplaySetup(due);
+    settings().zoomDisplaySetupHelp = false;
+
+    expect(getZoomDisplaySetupToRunAgain(at(-30))).toEqual(due);
+    expect(getZoomDisplaySetupToRunAgain(at(600))?.meeting).toBe('mw');
+  });
+
+  it.each([
+    [
+      'without a meeting today',
+      () => mocks.getMeetingStartToday.mockReturnValue(null),
+    ],
+    [
+      'without the media display button',
+      () => (settings().enableMediaDisplayButton = false),
+    ],
+  ])('is not possible %s', (_, change) => {
+    change();
+    expect(getZoomDisplaySetupToRunAgain(at(30))).toBeNull();
+    vi.setSystemTime(at(30));
+    expect(runZoomDisplaySetupAgain()).toBe(false);
+    expect(useZoomDisplaySetupStore().meeting).toBeNull();
+  });
+
+  it('opens the setup without its question, once the meeting has started too', () => {
+    mocks.isMwMeetingDay.mockReturnValue(false);
+    vi.setSystemTime(at(-10));
+
+    expect(runZoomDisplaySetupAgain()).toBe(true);
+
+    const store = useZoomDisplaySetupStore();
+    expect(store.meeting).toBe('we');
+    expect(store.again).toBe(true);
+
+    // Asked the usual way, it has its question again.
+    store.close();
+    askZoomDisplaySetup({ key: 'cong-1:another day', meeting: 'mw' });
+    expect(store.again).toBe(false);
   });
 });
 

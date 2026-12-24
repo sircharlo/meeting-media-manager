@@ -375,6 +375,18 @@
                 </q-item-section>
               </q-item>
               <q-item
+                v-if="getZoomDisplaySetupToRunAgain()"
+                clickable
+                @click="runDisplaySetupAgain"
+              >
+                <q-item-section avatar>
+                  <q-icon name="mmm-picture-for-zoom-participants" />
+                </q-item-section>
+                <q-item-section>
+                  {{ t('zoom-display-setup-run-again') }}
+                </q-item-section>
+              </q-item>
+              <q-item
                 clickable
                 :disable="mediaIsPlaying"
                 @click="goToSettings('zoomMeetingManagerEnable')"
@@ -437,6 +449,10 @@ import {
   runZoomPostMeetingSequence,
   unmuteZoomParticipant,
 } from 'src/helpers/zoom';
+import {
+  getZoomDisplaySetupToRunAgain,
+  runZoomDisplaySetupAgain,
+} from 'src/helpers/zoom-display-setup';
 import { arrangeZoomWindows } from 'src/helpers/zoom-layout';
 import { runZoomStartupCheck } from 'src/helpers/zoom-startup-check';
 import { parseZoomMeetingId } from 'src/utils/zoom';
@@ -466,6 +482,12 @@ const setupNeeded = computed(() => isZoomSetupNeeded());
 const openSetupAssistant = () => {
   open.value = false;
   globalThis.dispatchEvent(new CustomEvent('openZoomSetupAssistant'));
+};
+
+// Today's Zoom display setup, gone through again: the TV, the parts.
+const runDisplaySetupAgain = () => {
+  open.value = false;
+  runZoomDisplaySetupAgain();
 };
 
 // The assistant's window layout steps, as Settings' "Choose the layout" does

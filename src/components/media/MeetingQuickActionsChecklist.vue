@@ -24,6 +24,7 @@
         <q-btn
           v-for="item in group.items"
           :key="item.id"
+          align="left"
           :aria-pressed="isItemChecked(item.id)"
           :class="[
             'quick-actions-checklist__item full-width q-mb-sm',
@@ -41,7 +42,7 @@
             :name="isItemChecked(item.id) ? 'mmm-check' : 'mmm-plus'"
             size="20px"
           />
-          <span class="column items-start">
+          <span class="column items-start text-left">
             <span :class="{ 'text-strike': isItemChecked(item.id) }">
               {{ getItemLabel(item) }}
             </span>
@@ -228,9 +229,7 @@ const getItemLabel = (item: MeetingChecklistItem) =>
 }
 
 .quick-actions-checklist__item {
-  justify-content: flex-start;
   min-height: 48px;
-  text-align: left;
 }
 
 .quick-actions-checklist__automatic {

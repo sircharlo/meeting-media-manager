@@ -121,6 +121,12 @@ export interface MediaItem {
    * variant, such as Canadian French: both versions, and the one in use.
    */
   versions?: MediaVersions;
+  /**
+   * One of the two steps of a meeting part presented from Zoom (an item of
+   * type 'divider', so it's never played, selected or exported like media):
+   * see zoom-part-steps.ts.
+   */
+  zoomStep?: ZoomPartStep;
 }
 
 /**
@@ -238,13 +244,13 @@ export interface SongItem {
   title?: string;
   track?: number;
 }
+
 export interface SortableMediaList {
   items: Ref<MediaItem[]>;
   jwIconKeyword?: string;
   label: string;
   type: MediaSectionIdentifier;
 }
-
 export type SortableMediaLists = SortableMediaList[];
 
 export interface Tag {
@@ -257,4 +263,23 @@ export interface VideoDuration {
   ms: number;
   seconds: number;
   timeScale: number;
+}
+
+/**
+ * A step of a meeting part presented from Zoom, in the day's media list:
+ * `hide` hides the media display, so the TV shows Zoom's window and the
+ * presenter in it; `show` shows the media display again once the part is
+ * over. A part's two steps share a `pairId`, and its show step always comes
+ * after its hide step in the list.
+ */
+export interface ZoomPartStep {
+  action: 'hide' | 'show';
+  pairId: string;
+  /**
+   * The part, as the meeting timer names it ('treasures', 'ayfm-2',
+   * 'public-talk'…), or a part the user added, with its `partName`.
+   */
+  part: string;
+  /** The name the user gave a part of their own. */
+  partName?: string;
 }
