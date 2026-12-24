@@ -28,6 +28,59 @@ if (!existsSync(BUILT)) {
   await main();
 }
 
+/**
+ * Waits for the media display to show what's expected: its kind, whether it
+ * plays, and which picture (its data).
+ */
+async function expectDisplay(page, expected, step) {
+  try {
+    await page.waitForFunction(
+      ({ type, wanted }) => {
+        const shown = globalThis.demoMessages.findLast(
+          (data) => data.type === type,
+        );
+        return (
+          !!shown &&
+          shown.kind === wanted.kind &&
+          (wanted.playing === undefined || shown.playing === wanted.playing) &&
+          (wanted.picture === undefined ||
+            shown.picture.split('#')[0] === wanted.picture)
+        );
+      },
+      { type: DEMO_MESSAGES.mediaDisplay, wanted: expected },
+      { timeout: STEP_TIMEOUT_MS },
+    );
+  } catch {
+    const messages = await tvMessages(page, DEMO_MESSAGES.mediaDisplay);
+    const said = messages.map(({ kind, playing }) => ({ kind, playing }));
+    throw new Error(
+      `${step}: the media display should show ${JSON.stringify({ ...expected, picture: undefined })}; messages: ${JSON.stringify(said)}`,
+    );
+  }
+}
+
+async function expectTv(page, visible, step) {
+  try {
+    await page.waitForFunction(
+      ({ expected, type }) =>
+        globalThis.demoMessages.findLast((data) => data.type === type)
+          ?.visible === expected,
+      { expected: visible, type: DEMO_MESSAGES.mediaWindow },
+      { timeout: STEP_TIMEOUT_MS },
+    );
+  } catch {
+    const messages = await tvMessages(page, DEMO_MESSAGES.mediaWindow);
+    throw new Error(
+      `${step}: the TV should show ${visible ? 'the media display' : 'Zoom'}; messages: ${JSON.stringify(messages.map((data) => data.visible))}`,
+    );
+  }
+}
+
+/** A sample file's data, without the name in its #fragment. */
+function fileData(url) {
+  return url?.split('#')[0] ?? '';
+}
+
 async function launchBrowser() {
   const channels = process.env.M3_SMOKE_BROWSER
     ? [process.env.M3_SMOKE_BROWSER]
@@ -43,6 +96,14 @@ async function launchBrowser() {
   throw new Error(
     `No browser to run the smoke test in:\n${failures.join('\n')}`,
   );
+}
+
+/** The docs' strings (the sample media's titles), as the demo has them. */
+function loadDocsStrings(lang) {
+  const read = (code) =>
+    JSON.parse(readFileSync(here(`../locales/${code}.json`), 'utf8'));
+  const strings = { ...read('en'), ...(lang === 'en' ? {} : read(lang)) };
+  return (key) => strings[key] ?? key;
 }
 
 /** The app's strings in a language, English filling in, as the demo has. */
@@ -61,45 +122,6 @@ function loadStrings(lang) {
     );
   };
   return t;
-}
-
-/** Every problem the page runs into, besides the step that fails. */
-function watchPage(page, origin) {
-  const problems = [];
-  page.on('pageerror', (error) =>
-    problems.push(`page error: ${error.message}`),
-  );
-  page.on('console', (message) => {
-    if (message.type() !== 'error') return;
-    const { url } = message.location();
-    const where = url ? ` (${url})` : '';
-    problems.push(`console: ${message.text()}${where}`);
-  });
-  page.on('request', (request) => {
-    const url = request.url();
-    if (!url.startsWith(origin) && !url.startsWith('data:')) {
-      problems.push(`request outside the site: ${url}`);
-    }
-  });
-  return problems;
-}
-
-/** The TV messages the demo sent (it's its own parent, on its own). */
-const mediaWindowMessages = (page) =>
-  page.evaluate(() => globalThis.demoMessages.map((data) => data.visible));
-
-async function expectTv(page, visible, step) {
-  try {
-    await page.waitForFunction(
-      (expected) => globalThis.demoMessages.at(-1)?.visible === expected,
-      visible,
-      { timeout: STEP_TIMEOUT_MS },
-    );
-  } catch {
-    throw new Error(
-      `${step}: the TV should show ${visible ? 'the media display' : 'Zoom'}; messages: ${JSON.stringify(await mediaWindowMessages(page))}`,
-    );
-  }
 }
 
 async function main() {
@@ -127,19 +149,22 @@ async function main() {
 
 async function runZoomDisplaySetup(browser, baseUrl, lang) {
   const t = loadStrings(lang);
+  const docsText = loadDocsStrings(lang);
   const origin = new URL(baseUrl).origin;
   const page = await browser.newPage({
     viewport: { height: 800, width: 1280 },
   });
   page.setDefaultTimeout(STEP_TIMEOUT_MS);
   const problems = watchPage(page, origin);
-  await page.addInitScript((type) => {
+  await page.addInitScript((types) => {
     globalThis.demoMessages = [];
     globalThis.addEventListener('message', (event) => {
       if (event.origin !== globalThis.location.origin) return;
-      if (event.data?.type === type) globalThis.demoMessages.push(event.data);
+      if (types.includes(event.data?.type)) {
+        globalThis.demoMessages.push(event.data);
+      }
     });
-  }, DEMO_MESSAGES.mediaWindow);
+  }, Object.values(DEMO_MESSAGES));
   const button = (name) => page.getByRole('button', { exact: true, name });
   const step = async (name, run) => {
     try {
@@ -158,6 +183,7 @@ async function runZoomDisplaySetup(browser, baseUrl, lang) {
   await step('the question', async () => {
     await page.getByText(t('zoom-display-setup-ask-mw')).waitFor();
     await expectTv(page, true, 'before the setup');
+    await expectDisplay(page, { kind: 'none' }, 'before the setup');
     await button(t('yes')).click();
   });
 
@@ -210,6 +236,77 @@ async function runZoomDisplaySetup(browser, baseUrl, lang) {
     }
     await steps.first().click();
     await expectTv(page, false, 'after clicking the Hide step');
+    await steps.nth(1).click();
+    await expectTv(page, true, 'after clicking the Show step');
+  });
+
+  // A media list item, by its title (a docs string).
+  const mediaItem = (title) =>
+    page.locator('[data-id]', { hasText: docsText(title) });
+  // An item's button, by its icon.
+  const itemButton = (item, icon) => item.locator(`button:has(i.${icon})`);
+  // Where a playing video is, as its time bar shows it.
+  const position = async (item) =>
+    Number(await item.getByRole('slider').getAttribute('aria-valuenow'));
+
+  await step('a picture', async () => {
+    const item = mediaItem('demoPictureCityGate');
+    const picture = fileData(
+      await item.locator('img').first().getAttribute('src'),
+    );
+    await itemButton(item, 'mmm-play').click();
+    await expectDisplay(page, { kind: 'image', picture }, 'a picture shown');
+    // On its own, the demo shows its TV too.
+    const tvPicture = page.locator('.demo-tv-dock img');
+    if (fileData(await tvPicture.getAttribute('src')) !== picture) {
+      throw new Error("the demo's own TV doesn't show the picture");
+    }
+    await itemButton(item, 'mmm-stop').click();
+    await expectDisplay(page, { kind: 'none' }, 'the picture stopped');
+  });
+
+  await step('a video', async () => {
+    const item = mediaItem('demoVideoConversation');
+    await itemButton(item, 'mmm-play').click();
+    await expectDisplay(
+      page,
+      { kind: 'video', playing: true },
+      'a video playing',
+    );
+    await page.waitForFunction(
+      (slider) => Number(slider?.getAttribute('aria-valuenow')) > 0.5,
+      await item.getByRole('slider').elementHandle(),
+    );
+
+    await itemButton(item, 'mmm-pause').click();
+    await expectDisplay(page, { kind: 'video', playing: false }, 'paused');
+    const paused = await position(item);
+    await page.waitForTimeout(1000);
+    if ((await position(item)) !== paused) {
+      throw new Error('the paused video went on');
+    }
+
+    // Near its end, from its time bar (paused, it can be moved).
+    const duration = Number(
+      await item.getByRole('slider').getAttribute('aria-valuemax'),
+    );
+    await item.getByRole('slider').focus();
+    await page.keyboard.press('End');
+    await page.keyboard.press('PageDown');
+    await page.keyboard.press('PageDown');
+    const nearEnd = await position(item);
+    if (!(nearEnd > duration - 5 && nearEnd < duration)) {
+      throw new Error(
+        `the video should be near its end (${duration} s), is at ${nearEnd} s`,
+      );
+    }
+
+    await itemButton(item, 'mmm-play').click();
+    await expectDisplay(page, { kind: 'video', playing: true }, 'resumed');
+    await expectDisplay(page, { kind: 'none' }, 'the video ended');
+    await itemButton(item, 'mmm-play').waitFor();
+    await item.getByRole('slider').waitFor({ state: 'detached' });
+    await expectTv(page, true, 'after the video');
   });
 
   await page.close();
@@ -217,4 +314,33 @@ async function runZoomDisplaySetup(browser, baseUrl, lang) {
     throw new Error(`[${lang}] the demo ran into:\n${problems.join('\n')}`);
   }
   console.log(`[${lang}] Zoom display setup demo: OK`);
+}
+
+/** The TV messages of a type the demo sent (on its own, it's its parent). */
+function tvMessages(page, type) {
+  return page.evaluate(
+    (wanted) => globalThis.demoMessages.filter((data) => data.type === wanted),
+    type,
+  );
+}
+
+/** Every problem the page runs into, besides the step that fails. */
+function watchPage(page, origin) {
+  const problems = [];
+  page.on('pageerror', (error) =>
+    problems.push(`page error: ${error.message}`),
+  );
+  page.on('console', (message) => {
+    if (message.type() !== 'error') return;
+    const { url } = message.location();
+    const where = url ? ` (${url})` : '';
+    problems.push(`console: ${message.text()}${where}`);
+  });
+  page.on('request', (request) => {
+    const url = request.url();
+    if (!url.startsWith(origin) && !url.startsWith('data:')) {
+      problems.push(`request outside the site: ${url}`);
+    }
+  });
+  return problems;
 }

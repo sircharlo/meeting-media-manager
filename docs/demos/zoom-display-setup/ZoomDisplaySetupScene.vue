@@ -23,8 +23,8 @@ import { useCurrentStateStore } from 'stores/current-state';
 import { useZoomDisplaySetupStore } from 'stores/zoom-display-setup';
 import { computed, onMounted, watch } from 'vue';
 
-import { tellDocsPage } from '../_harness/docs-page';
-import { DEMO_MESSAGES, type DemoOptions } from '../_harness/protocol';
+import type { DemoOptions } from '../_harness/protocol';
+
 import { seedSampleMeeting } from './program';
 
 const props = defineProps<{ options: DemoOptions }>();
@@ -40,14 +40,6 @@ const sections = computed(
 
 // Adding media isn't part of the demo.
 const ignore = () => undefined;
-
-// The TV beside the demo, on the docs page, shows what the hall would: the
-// media display, or Zoom's window once it's hidden.
-watch(
-  () => currentState.mediaWindowVisible,
-  (visible) => tellDocsPage({ type: DEMO_MESSAGES.mediaWindow, visible }),
-  { immediate: true },
-);
 
 // Its tour points at the media display button, which isn't in the demo: it
 // ends at once, and the setup's closing screen follows.

@@ -58,34 +58,18 @@
     </figure>
 
     <figure class="zoom-setup-demo__screen zoom-setup-demo__screen--tv">
-      <div
-        :aria-label="tvShowsZoom ? text.demoTvShowsZoom : text.demoTvShowsMedia"
-        class="zoom-setup-demo__tv"
-        :class="{ 'zoom-setup-demo__tv--zoom': tvShowsZoom }"
-        role="img"
-      >
-        <!-- Zoom's window: the participants, the speaker's tile lit. -->
-        <div v-if="tvShowsZoom" class="zoom-setup-demo__gallery">
-          <svg
-            v-for="tile in 4"
-            :key="tile"
-            class="zoom-setup-demo__tile"
-            viewBox="0 0 160 90"
-          >
-            <circle cx="80" cy="38" r="15" />
-            <path d="M52 90V78a28 28 0 0 1 56 0v12z" />
-          </svg>
-        </div>
-        <!-- The media display: something like the yeartext. -->
-        <div v-else class="zoom-setup-demo__yeartext">
-          <span /><span /><span class="zoom-setup-demo__yeartext-ref" />
-        </div>
-      </div>
+      <DemoTv
+        :kind="tvDisplay.kind"
+        :label="tvLabel"
+        :picture="tvDisplay.picture"
+        :playing="tvDisplay.playing"
+        :shows-zoom="tvShowsZoom"
+      />
       <figcaption>{{ text.demoTv }}</figcaption>
     </figure>
     <!-- Says what the TV now shows, for screen readers. -->
     <p aria-live="polite" class="zoom-setup-demo__announce">
-      {{ tvShowsZoom ? text.demoTvShowsZoom : text.demoTvShowsMedia }}
+      {{ tvLabel }}
     </p>
   </div>
 </template>
@@ -96,14 +80,20 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
 import type { LanguageValue } from '../../../../src/constants/locales.ts';
 
+import DemoTv from '../../../demos/_harness/DemoTv.vue';
 import {
   DEFAULT_DEMO_OPTIONS,
   DEMO_MESSAGES,
   type DemoDarkMessage,
+  type DemoMediaDisplay,
+  type DemoMediaDisplayMessage,
   type DemoMediaWindowMessage,
   type DemoMeeting,
   type DemoStart,
+  describeTv,
   isDemoMessage,
+  NO_MEDIA_DISPLAYED,
+  readDemoLanguage,
   readDemoOptions,
   writeDemoOptions,
 } from '../../../demos/_harness/protocol.ts';
@@ -114,8 +104,9 @@ import { kebabToCamelCase } from '../../../utils/general.ts';
 // components, built into a page of their own (docs/demos/zoom-display-setup)
 // and shown here in an iframe, laid out as on a computer screen and scaled to
 // the column. The TV below it shows what the hall would see, as the demo
-// tells (see protocol.ts). Its strings are the docs' own (docs/locales):
-// none comes from the markdown, which Crowdin translates.
+// tells (see protocol.ts): Zoom's window, or the media display's yeartext,
+// or the picture or video playing. Its strings are the docs' own
+// (docs/locales): none comes from the markdown, which Crowdin translates.
 
 const MEETINGS: DemoMeeting[] = ['mw', 'we'];
 // The computer screen the app is laid out on.
@@ -124,13 +115,18 @@ const SCREEN_WIDTH = 1120;
 const { isDark, localeIndex } = useData();
 
 // The docs' languages are named like the app's catalogs (src/i18n).
-const lang = computed(() =>
+const pageLang = computed(() =>
   localeIndex.value === 'root' ? 'en' : localeIndex.value,
 );
 
+// The page's, or the one its link asks for (?lang=fr), so the demo can be
+// tried in any of the app's languages, its page translated or not.
+const linkedLang = ref<string>();
+const lang = computed(() => linkedLang.value ?? pageLang.value);
+
 const text = computed(() => ({
   ...messages.en,
-  ...messages[kebabToCamelCase(lang.value) as LanguageValue],
+  ...messages[kebabToCamelCase(pageLang.value) as LanguageValue],
 }));
 
 const meeting = ref<DemoMeeting>(DEFAULT_DEMO_OPTIONS.meeting);
@@ -157,10 +153,15 @@ const scale = ref(0.5);
 // over: theme changes are passed on to it instead.
 const frameSrc = ref('');
 const tvShowsZoom = ref(false);
+const tvDisplay = ref<DemoMediaDisplay>({ ...NO_MEDIA_DISPLAYED });
+const tvLabel = computed(
+  () => text.value[describeTv(tvShowsZoom.value, tvDisplay.value)] ?? '',
+);
 let loads = 0;
 
 const load = () => {
   tvShowsZoom.value = false;
+  tvDisplay.value = { ...NO_MEDIA_DISPLAYED };
   if (!frameBox.value?.clientWidth) {
     frameSrc.value = '';
     return;
@@ -183,18 +184,25 @@ let resizeObserver: ResizeObserver | undefined;
 const onMessage = (event: MessageEvent<unknown>) => {
   if (event.origin !== globalThis.location.origin) return;
   if (event.source !== frame.value?.contentWindow) return;
-  if (
-    isDemoMessage<DemoMediaWindowMessage>(event.data, DEMO_MESSAGES.mediaWindow)
+  const { data } = event;
+  if (isDemoMessage<DemoMediaWindowMessage>(data, DEMO_MESSAGES.mediaWindow)) {
+    tvShowsZoom.value = !data.visible;
+  } else if (
+    isDemoMessage<DemoMediaDisplayMessage>(data, DEMO_MESSAGES.mediaDisplay)
   ) {
-    tvShowsZoom.value = !event.data.visible;
+    const { kind, picture, playing } = data;
+    tvDisplay.value = { kind, picture, playing };
   }
 };
 
 onMounted(() => {
-  // A link to this page can say which meeting, and where to start.
-  const linked = readDemoOptions(globalThis.location.search);
+  // A link to this page can say which meeting, where to start, and in
+  // which language.
+  const { search } = globalThis.location;
+  const linked = readDemoOptions(search);
   meeting.value = linked.meeting;
   start.value = linked.start;
+  linkedLang.value = readDemoLanguage(search);
   globalThis.addEventListener('message', onMessage);
   resizeObserver = new ResizeObserver(([entry]) => {
     const width = entry?.contentRect.width ?? 0;
@@ -332,66 +340,6 @@ watch(
 .zoom-setup-demo__screen--tv {
   margin: 20px auto 0;
   width: 50%;
-}
-
-.zoom-setup-demo__tv {
-  align-items: center;
-  aspect-ratio: 16 / 9;
-  background: #0b0b0d;
-  border: 8px solid #2b2b30;
-  border-radius: 10px;
-  display: flex;
-  justify-content: center;
-  transition: background-color 0.4s;
-}
-
-.zoom-setup-demo__tv--zoom {
-  background: #1a1a1a;
-}
-
-.zoom-setup-demo__yeartext {
-  align-items: center;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: 64%;
-}
-
-.zoom-setup-demo__yeartext span {
-  background: #f2f2f2;
-  border-radius: 4px;
-  height: 9px;
-  width: 100%;
-}
-
-.zoom-setup-demo__yeartext span:nth-child(2) {
-  width: 82%;
-}
-
-.zoom-setup-demo__yeartext .zoom-setup-demo__yeartext-ref {
-  height: 6px;
-  margin-top: 6px;
-  opacity: 0.6;
-  width: 30%;
-}
-
-.zoom-setup-demo__gallery {
-  display: grid;
-  gap: 4px;
-  grid-template-columns: 1fr 1fr;
-  width: 92%;
-}
-
-.zoom-setup-demo__tile {
-  background: #3a3f4b;
-  border-radius: 3px;
-  display: block;
-  fill: #8a93a6;
-}
-
-.zoom-setup-demo__tile:first-child {
-  outline: 2px solid #7ed321;
-  outline-offset: -2px;
 }
 
 @container (max-width: 560px) {

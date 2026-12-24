@@ -84,7 +84,18 @@ const PART_COUNTS = { ayfm: 3, lac: 2 };
 let lastId = 0;
 const nextId = () => `demo-${++lastId}`;
 
+/**
+ * A sample file, as a data: URL (nothing to download), named in its
+ * #fragment, which a browser leaves out of the data and the app reads the
+ * type from, as from a file's name. A picture is its drawing, named .png:
+ * the app shows an SVG only once it has made a PNG of it. A video has no
+ * data: the demos' media window shows its thumbnail (see media-window.ts).
+ */
+const sampleFileUrl = (id: string, picture?: string) =>
+  picture ? `${picture}#${id}.png` : `data:video/mp4,#${id}.mp4`;
+
 const toMediaItem = (media: SampleMedia): MediaItem => {
+  const id = nextId();
   const thumbnail = demoThumbnail(media.scene, media.hue);
   // Pictures show the file itself; videos have a thumbnail and a length.
   const isImage = media.duration === undefined;
@@ -94,13 +105,14 @@ const toMediaItem = (media: SampleMedia): MediaItem => {
   return {
     cbs: media.cbs,
     duration: media.duration,
-    fileUrl: isImage ? thumbnail : undefined,
+    fileUrl: sampleFileUrl(id, isImage ? thumbnail : undefined),
     isImage,
+    isVideo: !isImage,
     tag: media.song ? { type: 'song', value: media.song } : undefined,
     thumbnailUrl: isImage ? undefined : thumbnail,
     title,
     type: 'media',
-    uniqueId: nextId(),
+    uniqueId: id,
   };
 };
 

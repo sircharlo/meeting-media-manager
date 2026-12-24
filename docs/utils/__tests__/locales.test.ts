@@ -111,6 +111,7 @@ describe('Locales', () => {
         resolve(__dirname, '../../demos/zoom-display-setup/program.ts'),
         'utf-8',
       ),
+      readFile(resolve(__dirname, '../../demos/_harness/protocol.ts'), 'utf-8'),
     ]);
 
     if (!docsMessages.en) {
