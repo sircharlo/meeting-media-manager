@@ -143,13 +143,22 @@ yet (it asks Zoom for its latest version once a day):
 
 If Zoom's web client turns the test participant away on both runners, the
 run fails without an issue: everything else passed, and the next day's run
-tries again. A pull request that changes the check, these tests or M³'s
-Zoom code (the helper, `src/helpers/zoom*.ts` and the like) runs it too, but
-never opens issues.
+tries again.
+
+A pull request that changes the check, these tests or M³'s Zoom code (the
+helper, `src/helpers/zoom*.ts` and the like) runs it too, but never opens
+issues. It tests more than the latest Zoom: the newest release of each of
+the latest four minor versions (`ZOOM_MINOR_VERSIONS` in the workflow), such
+as 7.3.0, 7.2.5, 7.1.8 and 7.0.5, one after the other, as congregations don't
+all update Zoom at once. Zoom only says which version is the latest: the
+older ones come from the winget package index (`microsoft/winget-pkgs`),
+which has a folder for each Zoom that was the latest. It misses the rare
+release Zoom puts out beside a newer one (7.1.9.48550, next to 7.2.1.48556).
 
 To check a version now, run the workflow from the Actions tab: leave
 "Zoom version" empty for the latest, and tick "force" to test a version
-that already passed.
+that already passed. Tick "all minors" instead to test the same versions as
+a pull request.
 
 The scripts in `scripts/zoom-ci/` do what a developer's computer takes for
 granted: `zoom-act.ps1` starts Zoom, joins and claims host, `probe.ps1`
@@ -178,8 +187,8 @@ meeting. In its settings:
 
 The repository secrets `ZOOM_TEST_MEETING_ID` (the Personal Meeting ID),
 `ZOOM_TEST_PASSCODE` and `ZOOM_TEST_HOST_KEY` hold that meeting.
-`ZOOM_CI_ARTIFACT_KEY` is the password of each run's `zoom-compat-private`
-artifact: screenshots every 15 seconds, the helper's replies, Zoom's UI
+`ZOOM_CI_ARTIFACT_KEY` is the password of the `zoom-compat-private-<version>`
+artifact each tested version leaves: screenshots every 15 seconds, the helper's replies, Zoom's UI
 Automation tree and the suites' reports, which show the meeting and so are
 never uploaded in the clear. To open one:
 

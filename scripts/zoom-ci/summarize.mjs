@@ -279,7 +279,7 @@ if (skipNotes.length && !failedSetup) {
 
 const runLink = runUrl ? `[Run log](${runUrl})` : 'Run log';
 lines.push(
-  `${runLink}, attempt ${attempt}. Screenshots, logs and Zoom's UI Automation tree are in the run's encrypted \`zoom-compat-private\` artifact (7-Zip, password: the \`ZOOM_CI_ARTIFACT_KEY\` secret).`,
+  `${runLink}, attempt ${attempt}. Screenshots, logs and Zoom's UI Automation tree are in the run's encrypted \`zoom-compat-private-${version}\` artifact (7-Zip, password: the \`ZOOM_CI_ARTIFACT_KEY\` secret).`,
   '',
   `<!-- zoom-compat result=${result} version=${version} fingerprint=${fingerprint} -->`,
 );
