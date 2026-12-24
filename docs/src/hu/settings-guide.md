@@ -203,6 +203,8 @@ Ha a Zoomban a **Meeting window view** beállítás értéke **Dual window**, a 
 
 Az M³ összejövetelenként egyszer kérdez, a kezdés előtt valamivel több mint egy órától a kezdésig, és csak akkor, ha a médiamegjelenítés egy saját képernyőt tölt ki. A kérdés kikapcsolásához válassza a **Ne kérdezze többé**, majd a **Kikapcsolás** lehetőséget.
 
+After **Yes**, M³ also asks which parts will be presented from Zoom, and adds a **Hide media display** and a **Show media display** step to the media list for each of them: see [Zoom Part Steps](/user-guide#zoom-part-steps).
+
 **Alapértelmezett**: `true`
 
 ## Média és lejátszás {#media-retrieval-and-playback}

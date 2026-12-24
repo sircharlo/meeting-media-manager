@@ -203,6 +203,8 @@ Quand l'option **Vue de la fenêtre de réunion** de Zoom est réglée sur **Dou
 
 M³ pose la question une fois par réunion, à partir d'un peu plus d'une heure avant son début et jusqu'à ce qu'elle commence, et uniquement quand la fenêtre multimédia occupe à elle seule un écran. Pour désactiver la question, choisissez **Ne plus me demander**, puis **Désactiver**.
 
+After **Yes**, M³ also asks which parts will be presented from Zoom, and adds a **Hide media display** and a **Show media display** step to the media list for each of them: see [Zoom Part Steps](/user-guide#zoom-part-steps).
+
 **Par défaut** : `vrai`
 
 ## Médias et lecture {#media-retrieval-and-playback}
