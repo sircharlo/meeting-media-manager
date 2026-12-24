@@ -81,7 +81,7 @@ Pode importar multimédia personalizada de várias formas:
 - **Arrastar e Largar**: Arraste os ficheiros diretamente para o M³
 - **Monitorização de Pastas**: Configure uma pasta monitorizada para importações automáticas
 - **Ficheiros JWPUB e Listas de Reprodução**: Importe publicações e listas de reprodução
-- **Multimédia dos Discursos Públicos**: Importe ficheiros JWPUB S-34 ou S-34mp para obter a multimédia dos discursos públicos
+- **Multimédia do Discurso Público**: Importe ficheiros JWPUB S-34 ou S-34mp para obter a multimédia dos discursos públicos
 - **Ferramentas da Bíblia e da Bíblia de Estudo**: Adicione gravações de áudio da Bíblia, multimédia da Bíblia de Estudo ou multimédia da Bíblia em língua gestual
 
 ### :speaker: Posso importar gravações de áudio da Bíblia? {#audio-bible}
