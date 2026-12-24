@@ -6,7 +6,7 @@ title: Prenosi
 
 # Prenosi
 
-Za prenos najnovejše različice programa Meeting Media Manager za vaš operacijski sistem uporabi spodnje povezave. Te povezave vedno vodijo do najnovejše stabilne različice.
+Za prenos najnovejše različice programa Meeting Media Manager za tvoj operacijski sistem uporabi spodnje povezave. Te povezave vedno vodijo do najnovejše stabilne različice.
 
 <script setup lang="ts">
 import { data as downloads } from '../../data/version.data.mts'
@@ -111,7 +111,7 @@ onMounted(async () => {
 <div v-if="recommended" style="margin: 1rem 0; padding: 1rem; border: 1px solid var(--vp-c-brand-1); border-radius: 8px; background: var(--vp-c-brand-soft);"><strong>{{ msg.recommendedFor }} {{ recommended.label }}</strong>
   <div style="margin-top: .5rem;"><a :href="recommended.href" style="display:inline-block; padding:.5rem 1rem; border-radius:6px; background: var(--vp-c-brand-1); color: white; text-decoration:none;">{{ msg.download }}</a>
   </div>
-  <div style="margin-top:.5rem; font-size: .9em; opacity:.8;">Če to ne ustreza vašemu sistemu, izberi eno od spodnjih možnosti.</div>
+  <div style="margin-top:.5rem; font-size: .9em; opacity:.8;">Če to ne ustreza tvojemu sistemu, izberi eno od spodnjih možnosti.</div>
 </div>
 
 ## Windows
