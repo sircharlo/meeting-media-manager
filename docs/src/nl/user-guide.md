@@ -159,7 +159,7 @@ Configureer aangepaste sneltoetsen voor snelle toegang. Merk op dat er standaard
 
 Het mediavenster is het venster dat het publiek ziet. Afhankelijk van je apparatuur kun je het op een extern scherm plaatsen of in venstermodus gebruiken.
 
-Met het pop-upvenster voor de mediaweergave kun je:
+Met het pop-upvenster voor het mediavenster kun je:
 
 - Het mediavenster tonen of verbergen
 - Het type scherm of venster kiezen
@@ -221,7 +221,7 @@ M³ kan worden geïntegreerd met Zoom voor automatisch schermdelen:
 
 ### Stappen voor onderdelen via Zoom {#zoom-part-steps}
 
-Wie een onderdeel via Zoom heeft, is op de tv te zien in het Zoom-venster, achter het mediavenster. Voor elk onderdeel via Zoom kan M³ twee stappen toevoegen aan de medialijst: **Mediavenster verbergen**, om op te klikken als het onderdeel begint, zodat de tv Zoom toont, en **Mediavenster tonen**, om op te klikken zodra het voorbij is. Nadat er op de eerste is geklikt, krijgt de tweede het label **Volgende**.
+Wie een onderdeel via Zoom heeft, is op de tv te zien in het Zoom-venster, achter het mediavenster. Voor elk onderdeel via Zoom kan M³ twee stappen toevoegen aan de medialijst: **Mediavenster verbergen**, om op te klikken als het onderdeel begint, zodat de tv Zoom toont, en **Mediavenster tonen**, om op te klikken zodra het voorbij is. Nadat er op de eerste is geklikt, krijgt de tweede het label **Volgende**. To see how it works, [try the Zoom setup](/zoom-display-setup-demo) in your browser.
 
 - **Vóór de vergadering** - Als M³ vraagt of iemand een onderdeel via Zoom heeft, antwoord je **Ja** en kies je daarna de onderdelen. **Alle gebruikelijke onderdelen selecteren** en **Alle leerlingtoewijzingen** kiezen er meerdere tegelijk, en **Nog een onderdeel toevoegen** voegt een eigen onderdeel toe, zoals een interview. Vóór de weekendvergadering is de openbare lezing al gekozen. De onderdelen zijn genummerd zoals in het werkboek: 1 tot en met 3 voor de onderdelen van **Schatten uit Gods Woord** en vanaf 4 voor de leerlingtoewijzingen. De onderdelen van **Leven als Christenen** en de **Gemeentebijbelstudie** worden genummerd zodra het aantal onderdelen van die week in de vergadertimer is ingesteld.
 - **Welke media bij een onderdeel horen** - In de doordeweekse vergadering heeft een sectie meerdere onderdelen, dus vraagt M³ welke media van de sectie bij elk gekozen onderdeel horen, en zet het de stappen van dat onderdeel eromheen. Kies **Geen van deze** om ze aan het eind van de media van de sectie te zetten. M³ vraagt dit niet voor de openbare lezing, de Wachttoren-studie of de lezingen van de kringopziener, die een eigen sectie hebben, en ook niet voor de Gemeentebijbelstudie, waarvan M³ de media kent.

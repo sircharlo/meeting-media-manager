@@ -203,7 +203,7 @@ Als **Meeting window view** in Zoom op **Dual window** staat, toont Zoom de deel
 
 M³ vraagt dit één keer per vergadering, vanaf iets meer dan een uur voor het begin tot de vergadering begint, en alleen als het mediavenster een eigen scherm vult. Kies **Niet meer vragen** en daarna **Uitzetten** om de vraag uit te zetten.
 
-Na **Ja** vraagt M³ ook welke onderdelen via Zoom worden verzorgd, en voegt het voor elk ervan een stap **Mediavenster verbergen** en een stap **Mediavenster tonen** toe aan de medialijst: zie [Stappen voor onderdelen via Zoom](/user-guide#zoom-part-steps).
+Na **Ja** vraagt M³ ook welke onderdelen via Zoom worden verzorgd, en voegt het voor elk ervan een stap **Mediavenster verbergen** en een stap **Mediavenster tonen** toe aan de medialijst: zie [Stappen voor onderdelen via Zoom](/user-guide#zoom-part-steps). You can also [try the Zoom setup](/zoom-display-setup-demo) in your browser.
 
 **Standaard**: `true`
 
@@ -217,11 +217,11 @@ Schakel dit in als je een beperkte dataverbinding gebruikt om bandbreedte te bes
 
 **Standaard**: `false`
 
-### Mediaweergave {#media-display-button}
+### Mediavenster {#media-display-button}
 
 <!-- **Setting**: `enableMediaDisplayButton` -->
 
-Schakel de functie voor mediaweergave in. Dit is nodig om media op een tweede scherm te presenteren.
+Schakel de functie voor het mediavenster in. Dit is nodig om media op een tweede scherm te presenteren.
 
 **Standaard**: `false`
 
@@ -550,7 +550,7 @@ Het aftelformaat **Analoge klok met tijdboog** toont de resterende tijd van een 
 
 <!-- **Settings**: `timerEnableMeetingCountdown`, `timerMeetingCountdownMinutes`, `timerEnableMeetingAheadBehind` -->
 
-Toon het aftellen vóór geplande vergaderingen en laat optioneel zien of de vergadering voor of achter loopt op het schema. Het aftellen tot de vergadering verschijnt alleen op de timerweergave, niet op de mediaweergave.
+Toon het aftellen vóór geplande vergaderingen en laat optioneel zien of de vergadering voor of achter loopt op het schema. Het aftellen tot de vergadering verschijnt alleen op de timerweergave, niet in het mediavenster.
 
 ### Studie inkorten bij een late start {#timer-shorten-late-studies}
 

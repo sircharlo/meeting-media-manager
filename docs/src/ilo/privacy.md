@@ -48,7 +48,7 @@ Sakbay nga itulodna ti diagnostic a data-na, ikkaten ti M³ dagiti mabalin a mak
 - ti PIN dagiti setting ken ti password ti OBS Studio;
 - dagiti nagan dagiti folder ken file iti kompiutermo: ti laeng mabati ket ti drive wenno ti kangatoan a folder ti maysa a folder, ken ti kita ti maysa a file;
 - dagiti nota nga inayonmo kadagiti media;
-- ti address iti setting a "Address ti website", no saan a dayta ti default nga address;
+- ti address iti setting nga "Address ti website", no saan a dayta ti default nga address;
 - ti user name-mo, kadagiti path ti folder kadagiti report-na.
 
 Adda maysa a laksid. No adda problema iti Zoom, mabalin met nga ibaga ti report no ania ti impakita ti Zoom iti iskrin, kas kadagiti window-na ken dagiti nagan dagiti button-na, tapno maawatan ti problema. Aramiden ti M³ ti amin a kabaelanna tapno saanna nga iraman sadiay ti aniaman a mabalin a makailasin iti maysa a tao: saanna nga iraman ti ilista ti Zoom, kas kadagiti participant, chat message, ken dagiti window a maidaton a mai-share, ket ilemmengna dagiti atiddog a numero, kas kadagiti meeting ID, passcode, ken numero ti telepono. Mabalin met nga ipakita ti Zoom ti nagan iti sabali a lugar, kas iti pakaammo nga adda nangingato iti imana, isu a saan a maigarantiya ti M³ nga awan ti nagan a mairaman iti dayta a paset ti report.

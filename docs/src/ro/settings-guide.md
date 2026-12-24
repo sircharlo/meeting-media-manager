@@ -197,13 +197,13 @@ Sincronizează manual programul actual și viitor al întrunirilor cu informați
 
 <!-- **Setting**: `zoomDisplaySetupHelp` -->
 
-Cineva care prezintă o parte din Zoom este văzut pe televizor prin fereastra Zoom, care este de obicei ascunsă în spatele ecranului media: ascunde ecranul media pentru a o arăta. Înainte de fiecare întrunire, M³ întreabă dacă vreuna dintre părțile zilei va fi prezentată de cineva din Zoom (înainte de întrunirea de la sfârșitul săptămânii, dacă vorbitorul va fi din Zoom). Dacă da, te ajută să pregătești fereastra Zoom pe televizor: ascunde pentru o clipă ecranul media ca să poți verifica dacă fereastra Zoom este pe televizor și umple tot ecranul, îți spune cum să o faci pe ecran complet dacă nu este (dublu clic în mijlocul ferestrei Zoom), arată din nou ecranul media deasupra ferestrei Zoom, indică butoanele care le ascund și le arată când este momentul să arăți fereastra Zoom, apoi îți spune când totul este gata.
+Cineva care prezintă o parte de pe Zoom este văzut pe televizor prin fereastra Zoom, care este de obicei ascunsă în spatele ecranului media: ascunde ecranul media pentru a o arăta. Înainte de fiecare întrunire, M³ întreabă dacă vreuna dintre părțile zilei va fi prezentată de cineva pe Zoom (înainte de întrunirea de la sfârșitul săptămânii, dacă vorbitorul va fi pe Zoom). Dacă da, te ajută să pregătești fereastra Zoom pe televizor: ascunde pentru o clipă ecranul media ca să poți verifica dacă fereastra Zoom este pe televizor și umple tot ecranul, îți spune cum să o faci pe tot ecranul dacă nu este (dublu clic în mijlocul ferestrei Zoom), arată din nou ecranul media deasupra ferestrei Zoom, indică butoanele care îl ascund și îl arată când este momentul să arăți fereastra Zoom, apoi îți spune când totul este gata.
 
-Când opțiunea **Meeting window view** din Zoom este setată pe **Dual window**, Zoom arată participanții într-o a doua fereastră care poate rămâne pe televizor. Cu [Managerul întrunirilor Zoom](#zoom-meeting-manager) activat, M³ mută acea fereastră și pe televizor și o face pe ecran complet pentru tine.
+Când opțiunea **Meeting window view** din Zoom este setată pe **Dual window**, Zoom arată participanții într-o a doua fereastră care poate rămâne pe televizor. Cu [Managerul întrunirilor Zoom](#zoom-meeting-manager) activat, M³ mută acea fereastră și pe televizor și o face pe tot ecranul pentru tine.
 
-M³ întreabă o dată pe întrunire, de la cu puțin peste o oră înainte de începerea ei până la începerea ei, și doar cât timp ecranul media umple un ecran al său. Pentru a dezactiva întrebarea, alege **Nu mă mai întreba**, apoi **Oprește**.
+M³ întreabă o dată pe întrunire, de la cu puțin peste o oră înainte de începerea ei până la începerea ei, și doar cât timp ecranul media umple un ecran al său. Pentru a dezactiva întrebarea, alege **Nu mă mai întreba**, apoi **Dezactivează**.
 
-După **Da**, M³ întreabă și ce părți vor fi prezentate de pe Zoom și adaugă în lista elementelor media un pas **Ascunde ecranul media** și un pas **Afișează ecranul media** pentru fiecare dintre ele: vezi [Pașii pentru părțile de pe Zoom](/user-guide#zoom-part-steps).
+După **Da**, M³ întreabă și ce părți vor fi prezentate de pe Zoom și adaugă în lista elementelor media un pas **Ascunde ecranul media** și un pas **Afișează ecranul media** pentru fiecare dintre ele: vezi [Pașii pentru părțile de pe Zoom](/user-guide#zoom-part-steps). You can also [try the Zoom setup](/zoom-display-setup-demo) in your browser.
 
 **Implicit**: `true`
 
@@ -689,24 +689,24 @@ Zoom marchează mâinile ridicate în limba sa, așa că M³ trebuie mai întâi
 
 **Implicit**: `false`
 
-#### Aranjarea ferestrelor {#zoom-meeting-manager-window-layout}
+#### Aranjamentul ferestrelor {#zoom-meeting-manager-window-layout}
 
 <!-- **Setting**: `zoomMeetingManagerWindowLayout` -->
 
-M³ poate pune fereastra întrunirii din Zoom și propria fereastră principală acolo unde dorești pe ecranele tale. Asistentul de configurare întreabă unde, în doi pași, iar butonul **Alege aranjarea** de aici îi redeschide oricând:
+M³ poate pune fereastra întrunirii din Zoom și propria fereastră principală acolo unde dorești pe ecranele tale. Asistentul de configurare întreabă unde, în doi pași, iar butonul **Alege aranjamentul** de aici îi redeschide oricând:
 
 1. Pe o hartă a ecranelor tale așa cum sunt aranjate, alege ecranul pentru întrunirea Zoom. Ecranul pe care fereastra media îl umple nu este niciodată oferit. Dacă ecranul Zoom nu este cel pe care se află M³, alege dacă Zoom îl are doar pentru el sau îl împarte cu M³ (M³ se mută apoi și el acolo).
 2. Pe o reprezentare a acelui ecran la forma sa reală, trage separatorul pentru a-l împărți între M³ și Zoom. Se fixează pe proporțiile obișnuite (jumătate, o treime, un sfert și așa mai departe); ține `Alt` apăsat pentru a-l trage liber. Separatorul nu lasă niciodată o fereastră mai mică decât poate fi: Zoom are nevoie de mai mult spațiu cât timp lista sa de participanți este deschisă. Pe un ecran în orientare portret, cele două ferestre se așază una deasupra celeilalte.
 
-De îndată ce se deschide întrunirea, M³ deschide lista participanților din Zoom dacă i-ai cerut asta, apoi așază ambele ferestre la locul lor. De atunci, menține Zoom acolo unde îi este locul: când Zoom își mută sau redimensionează singur fereastra, după partajarea ecranului sau când lista participanților se deschide ori se închide, M³ o pune la loc. Dacă muți sau redimensionezi singur Zoom, M³ îl lasă acolo unde l-ai pus până la următoarea întrunire. De fiecare dată când M³ mută singur Zoom, o notificare spune acest lucru, cu două butoane în caz că te încurcă: **Lasă Zoom în pace** oprește această funcție până când M³ repornește, iar **Oprește** dezactivează aranjarea ferestrelor până când o reactivezi aici. Când ecranele sunt conectate sau deconectate, M³ aranjează din nou ferestrele; dacă ecranul Zoom nu mai există, Zoom împarte ecranul M³ și M³ te anunță.
+De îndată ce se deschide întrunirea, M³ deschide lista participanților din Zoom dacă i-ai cerut asta, apoi așază ambele ferestre la locul lor. De atunci, menține Zoom acolo unde îi este locul: când Zoom își mută sau redimensionează singur fereastra, după partajarea ecranului sau când lista participanților se deschide ori se închide, M³ o pune la loc. Dacă muți sau redimensionezi singur Zoom, M³ îl lasă acolo unde l-ai pus până la următoarea întrunire. De fiecare dată când M³ mută singur Zoom, o notificare spune acest lucru, cu două butoane în caz că te încurcă: **Lasă Zoom în pace** oprește această funcție până când M³ repornește, iar **Dezactivează** dezactivează aranjamentul ferestrelor până când îl reactivezi aici. Când ecranele sunt conectate sau deconectate, M³ aranjează din nou ferestrele; dacă ecranul Zoom nu mai există, Zoom împarte ecranul M³ și M³ te anunță.
 
 În timp ce Zoom partajează fereastra media, el își ascunde propria fereastră de întrunire, inclusiv lista participanților. Cu opțiunea **Afișează lista participanților în timpul partajării** activată, M³ deschide apoi lista participanților din Zoom într-o fereastră proprie, în locul ferestrei Zoom, ca să vezi în continuare cine ridică mâna pentru a comenta. Dacă o închizi, rămâne închisă până la următoarea partajare; Zoom o închide singur când partajarea se oprește, iar fereastra sa de întrunire revine la loc.
 
-Când opțiunea **Meeting window view** din Zoom este setată pe **Dual window** (**Use dual monitors** în versiunile mai vechi de Zoom), Zoom deschide o a doua fereastră (care arată ecranul partajat sau vorbitorul). M³ o pune pe ecran complet pe ecranul ferestrei media, în spatele ferestrei media: ascunde fereastra media pentru a o vedea, de exemplu pentru a-i vedea pe participanți.
+Când opțiunea **Meeting window view** din Zoom este setată pe **Dual window** (**Use dual monitors** în versiunile mai vechi de Zoom), Zoom deschide o a doua fereastră (care arată ecranul partajat sau vorbitorul). M³ o pune pe tot ecranul ferestrei media, în spatele ferestrei media: ascunde fereastra media pentru a o vedea, de exemplu pentru a-i vedea pe participanți.
 
 Când **Aliniază-le cu Windows** este activată, M³ aliniază cele două ferestre una lângă alta folosind funcția de aliniere proprie Windows, ca și cum le-ai fi tras la marginile ecranului, astfel încât tragerea marginii dintre ele le redimensionează pe amândouă. Pentru a face asta, M³ aduce fiecare fereastră în față pentru o clipă.
 
-Butonul **Aranjează ferestrele** din fereastra pop-up Zoom pune totul la loc oricând. Aranjarea ferestrelor este păstrată pentru fiecare computer, deoarece depinde de ecranele sale.
+Butonul **Aranjează ferestrele** din fereastra pop-up Zoom pune totul la loc oricând. Aranjamentul ferestrelor este păstrat pentru fiecare computer, deoarece depinde de ecranele sale.
 
 **Implicit**: dezactivat
 
@@ -914,7 +914,7 @@ Afișează butoane cu săgeți în colțul din dreapta sus al miniaturii unei im
 
 ### Anulează {#undo}
 
-#### Anulează modificările din lista elementelor media {#enable-media-list-undo}
+#### Anulează modificările listei elementelor media {#enable-media-list-undo}
 
 <!-- **Setting**: `enableMediaListUndo` -->
 

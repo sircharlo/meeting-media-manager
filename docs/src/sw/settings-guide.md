@@ -203,7 +203,7 @@ Mtu anayetoa sehemu kutoka Zoom huonekana kwenye TV kupitia dirisha la Zoom, amb
 
 M³ huuliza mara moja kwa kila mkutano, kuanzia muda kidogo zaidi ya saa moja kabla ya kuanza hadi unapoanza, na tu wakati skrini ya media inapojaza skrini yake yenyewe. Ili kuzima swali hilo, chagua **Usiniulize tena**, kisha **Zima hili**.
 
-Baada ya **Ndiyo**, M³ pia huuliza ni sehemu zipi zitakazowasilishwa kutoka Zoom, na huongeza hatua ya **Ficha skrini ya media** na ya **Onyesha skrini ya media** kwenye orodha ya media kwa kila moja yao: tazama [Hatua za Sehemu za Zoom](/user-guide#zoom-part-steps).
+Baada ya **Ndiyo**, M³ pia huuliza ni sehemu zipi zitakazowasilishwa kutoka Zoom, na huongeza hatua ya **Ficha skrini ya media** na ya **Onyesha skrini ya media** kwenye orodha ya media kwa kila moja yao: tazama [Hatua za Sehemu za Zoom](/user-guide#zoom-part-steps). You can also [try the Zoom setup](/zoom-display-setup-demo) in your browser.
 
 **Chaguo-msingi**: `true`
 

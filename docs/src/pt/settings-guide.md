@@ -203,7 +203,7 @@ Com a opção **Meeting window view** do Zoom definida como **Dual window**, o Z
 
 O M³ pergunta uma vez por reunião, durante pouco mais de uma hora antes do início dela, e só enquanto a janela de mídia ocupa uma tela só para ela. Para desativar a pergunta, escolha **Não perguntar novamente** e depois **Desativar**.
 
-Depois de **Sim**, o M³ também pergunta quais partes vão ser apresentadas pelo Zoom e adiciona uma etapa **Ocultar janela de mídia** e uma etapa **Mostrar janela de mídia** à lista de mídias para cada uma delas: veja [Etapas das partes no Zoom](/user-guide#zoom-part-steps).
+Depois de **Sim**, o M³ também pergunta quais partes vão ser apresentadas pelo Zoom e adiciona uma etapa **Ocultar janela de mídia** e uma etapa **Mostrar janela de mídia** à lista de mídias para cada uma delas: veja [Etapas das partes no Zoom](/user-guide#zoom-part-steps). You can also [try the Zoom setup](/zoom-display-setup-demo) in your browser.
 
 **Padrão**: `true`
 
@@ -550,7 +550,7 @@ O formato de contagem regressiva **Relógio analógico com arco de tempo** mostr
 
 <!-- **Settings**: `timerEnableMeetingCountdown`, `timerMeetingCountdownMinutes`, `timerEnableMeetingAheadBehind` -->
 
-Mostra uma contagem regressiva antes das reuniões programadas e, opcionalmente, indica se a reunião está adiantada ou atrasada. A contagem regressiva da reunião aparece apenas na tela do temporizador, não na exibição de mídia principal.
+Mostra uma contagem regressiva antes das reuniões programadas e, opcionalmente, indica se a reunião está adiantada ou atrasada. A contagem regressiva da reunião aparece apenas na tela do temporizador, não na janela de mídia principal.
 
 ### Encurtar um estudo que começar atrasado {#timer-shorten-late-studies}
 

@@ -41,7 +41,7 @@ M³, terviklik meediahalduslahendus, võimaldab sul lihtsalt ja automaatselt all
 - **Automaatne meedia allalaadimine**: laadib automaatselt alla kõik eelseisvate koosolekute jaoks vajalikud meediafailid
 - **Mitmekeelne tugi**: Lae alla meedia sadades erinevates keeltes
 - **Nutikas vahemällu salvestamine**: intelligentne vahemällu salvestamise süsteem, mis hoiab meedia korrastatud ja ajakohasena
-- **Organiseeritud meedia**: Korraldab meedia automaatselt kuupäeva ja koosoleku osa järgi
+- **Organiseeritud meedia**: Korraldab meedia automaatselt kuupäeva ja koosoleku jaotise järgi
 
 ### Meedia esitluse funktsioonid {#about-presentation-features}
 

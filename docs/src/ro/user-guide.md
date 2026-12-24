@@ -52,13 +52,13 @@ M³ organizează automat media după tipul întrunirii și secțiune:
 - **Secțiuni ale întrunirii** – Media este grupată pe părți ale întrunirii (Discurs public, Comori din Cuvântul lui Dumnezeu etc.)
 - **Secțiuni personalizate** – Poți crea secțiuni personalizate pentru media suplimentară dacă nu este programată nicio întrunire în ziua respectivă
 - **Sortare manuală** – Trage elementele media în ordinea de care ai nevoie sau resetează ordinea când este necesar
-- **Anulare** – Activează **Anulează modificările aduse listei elementelor media** în setări pentru a anula ascunderea, ștergerea sau mutarea media, cu butonul **Anulare** pe care M³ îl afișează câteva secunde sau cu Ctrl+Z (Cmd+Z pe Mac)
+- **Anulare** – Activează **Anulează modificările listei elementelor media** în setări pentru a anula ascunderea, ștergerea sau mutarea media, cu butonul **Anulare** pe care M³ îl afișează câteva secunde sau cu Ctrl+Z (Cmd+Z pe Mac)
 - **Redare repetată** – Rulează în buclă un singur element media sau repetă fiecare element dintr-o secțiune până când redarea este oprită manual
 - **Note pentru operator** – Cu **Note pe elementele media** activat în Setări, adaugă o notă scurtă unui element media din meniul său, cum ar fi cuvântul pe care îl va spune vorbitorul când este momentul să îl arăți. Nota apare sub numele elementului, doar în M³: publicul nu o vede niciodată
 
 ### Media ascunsă și lipsă {#hidden-and-missing-media}
 
-Media poate fi ascunsă din lista întrunirii fără a șterge fișierele descărcate automat. Dacă media a fost ascunsă din greșeală, folosește **Afișează media ascunsă** pentru ziua selectată sau anulează imediat dacă este activat **Anulează modificările aduse listei elementelor media**.
+Media poate fi ascunsă din lista întrunirii fără a șterge fișierele descărcate automat. Dacă media a fost ascunsă din greșeală, folosește **Afișează media ascunsă** pentru ziua selectată sau anulează imediat dacă este activat **Anulează modificările listei elementelor media**.
 
 Dacă M³ raportează media lipsă, verifică mai întâi dacă elementul este de așteptat să devină disponibil mai aproape de data întrunirii. Poți adăuga și manual elementul lipsă din meniul **Adaugă media** sau trăgându-l în lista elementelor media.
 
@@ -161,7 +161,7 @@ Fereastra de afișare media este fereastra destinată publicului. Poate fi plasa
 
 Folosește fereastra pop-up de afișare pentru a:
 
-- Afișa sau ascunde afișajul media
+- Afișa sau ascunde ecranul media
 - Alege ecranul sau tipul de fereastră
 - Selecta un fundal personalizat temporar în locul textului anului
 - Folosi o cameră disponibilă ca fundal. Acest lucru este folosit în principal în congregațiile cu limbajul semnelor.
@@ -221,7 +221,7 @@ M³ se poate integra cu Zoom pentru partajarea automată a ecranului:
 
 ### Pașii pentru părțile de pe Zoom {#zoom-part-steps}
 
-Cine prezintă o parte de pe Zoom este văzut pe televizor prin fereastra Zoom, în spatele ecranului media. Pentru fiecare parte prezentată de pe Zoom, M³ poate adăuga doi pași în lista elementelor media: **Ascunde ecranul media**, pe care faci clic când începe partea, ca televizorul să afișeze Zoom, și **Afișează ecranul media**, pe care faci clic după ce partea s-a încheiat. După ce faci clic pe primul, al doilea este marcat cu **Următorul**.
+Cine prezintă o parte de pe Zoom este văzut pe televizor prin fereastra Zoom, în spatele ecranului media. Pentru fiecare parte prezentată de pe Zoom, M³ poate adăuga doi pași în lista elementelor media: **Ascunde ecranul media**, pe care faci clic când începe partea, ca televizorul să afișeze Zoom, și **Afișează ecranul media**, pe care faci clic după ce partea s-a încheiat. După ce faci clic pe primul, al doilea este marcat cu **Următorul**. To see how it works, [try the Zoom setup](/zoom-display-setup-demo) in your browser.
 
 - **Înainte de întrunire** – Când M³ întreabă dacă cineva va fi pe Zoom, răspunde **Da**, apoi alege părțile. **Selectează toate părțile obișnuite** și **Toate părțile elevilor** aleg mai multe părți deodată, iar **Adaugă altă parte** adaugă o parte personalizată, cum ar fi un interviu. Înainte de întrunirea de la sfârșitul săptămânii, discursul public este deja ales. Părțile sunt numerotate ca în caietul pentru întrunire: de la 1 la 3 pentru părțile secțiunii **Comori din Cuvântul lui Dumnezeu** și de la 4 pentru părțile elevilor. **Studiul Bibliei în congregație** și părțile secțiunii **Viața de creștin** sunt numerotate după ce numărul de părți al săptămânii este stabilit în cronometrul întrunirii.
 - **Ce elemente media aparțin unei părți** – La întrunirea din timpul săptămânii, o secțiune are mai multe părți, așa că M³ întreabă ce elemente media ale secțiunii aparțin fiecărei părți alese și îi pune pașii în jurul lor. Alege **Niciunul dintre acestea** pentru a pune pașii la sfârșitul elementelor media ale secțiunii. M³ nu întreabă acest lucru pentru discursul public, Studiul Turnului de veghe sau discursurile supraveghetorului de circumscripție, care au propria secțiune, nici pentru Studiul Bibliei în congregație, ale cărui elemente media le cunoaște.
