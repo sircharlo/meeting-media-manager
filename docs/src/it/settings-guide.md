@@ -203,7 +203,7 @@ Con l'opzione **Meeting window view** di Zoom impostata su **Dual window**, Zoom
 
 M³ fa la domanda una volta per adunanza, da poco più di un'ora prima dell'inizio fino all'inizio, e solo mentre la finestra multimediale occupa uno schermo tutto per sé. Per disattivare la domanda, scegli **Non chiedermelo più**, poi **Disattiva**.
 
-Dopo aver risposto **Sì**, M³ chiede anche quali parti saranno presentate da Zoom e aggiunge all'elenco dei media un passaggio **Nascondi finestra multimediale** e un passaggio **Mostra finestra multimediale** per ciascuna di esse: vedi [Passaggi delle parti da Zoom](/user-guide#zoom-part-steps).
+Dopo aver risposto **Sì**, M³ chiede anche quali parti saranno presentate da Zoom e aggiunge all'elenco dei media un passaggio **Nascondi finestra multimediale** e un passaggio **Mostra finestra multimediale** per ciascuna di esse: vedi [Passaggi delle parti da Zoom](/user-guide#zoom-part-steps). You can also [try the Zoom setup](/zoom-display-setup-demo) in your browser.
 
 **Predefinito**: `true`
 
@@ -217,11 +217,11 @@ Abilita questa opzione se hai una connessione dati limitata per ridurre l'uso de
 
 **Predefinito**: `false`
 
-### Visualizzazione dei media {#media-display-button}
+### Finestra multimediale {#media-display-button}
 
 <!-- **Setting**: `enableMediaDisplayButton` -->
 
-Abilita la funzione di visualizzazione dei media. È necessaria per presentare i media su un secondo monitor.
+Abilita la funzione della finestra multimediale. È necessaria per presentare i media su un secondo monitor.
 
 **Predefinito**: `false`
 
@@ -550,7 +550,7 @@ Il formato di conto alla rovescia **Orologio analogico con arco temporale** most
 
 <!-- **Settings**: `timerEnableMeetingCountdown`, `timerMeetingCountdownMinutes`, `timerEnableMeetingAheadBehind` -->
 
-Mostra un conto alla rovescia prima delle adunanze programmate e, se vuoi, indica se l'adunanza è in anticipo o in ritardo sul programma. Il conto alla rovescia dell'adunanza appare solo sul display del timer, non sulla visualizzazione principale dei media.
+Mostra un conto alla rovescia prima delle adunanze programmate e, se vuoi, indica se l'adunanza è in anticipo o in ritardo sul programma. Il conto alla rovescia dell'adunanza appare solo sul display del timer, non nella finestra multimediale principale.
 
 ### Accorcia uno studio che inizia in ritardo {#timer-shorten-late-studies}
 
@@ -683,7 +683,7 @@ Zoom non offre un'interfaccia di automazione adeguata, quindi M³ controlla l'ap
 
 Durante un'adunanza, M³ controlla ogni secondo l'elenco dei partecipanti di Zoom per vedere le mani alzate. Mentre condividi in Zoom, Zoom nasconde la finestra dell'adunanza e con essa l'elenco: M³ allora apre l'elenco in una finestra a parte dalla barra degli strumenti di condivisione di Zoom, per continuare a leggerlo. Quando qualcuno alza la mano, una notifica in M³ ti permette di **riattivare l'audio** di quel partecipante con un clic e, quando ha finito di parlare, di **disattivargli di nuovo l'audio e abbassargli la mano** con un altro clic. Il pulsante Zoom nell'isola di azione elenca le mani alzate con gli stessi pulsanti. Ogni azione viene eseguita sulla riga di quel partecipante in Zoom, in base al suo nome esatto; se due partecipanti hanno lo stesso nome, M³ non interviene su nessuno dei due.
 
-Se il [timer dell'adunanza](#meeting-timer) è abilitato, sulla visualizzazione del timer per il presidente appare anche una grande mano con il nome del partecipante, e un pulsante **Avviso mano** nei popup del timer e di Zoom permette di mostrarla manualmente. Questa parte ha bisogno della visualizzazione del timer; le notifiche e i pulsanti funzionano senza di essa.
+Se il [timer dell'adunanza](#meeting-timer) è abilitato, sul display del timer per il presidente appare anche una grande mano con il nome del partecipante, e un pulsante **Avviso mano** nei popup del timer e di Zoom permette di mostrarla manualmente. Questa parte ha bisogno del display del timer; le notifiche e i pulsanti funzionano senza di esso.
 
 Zoom indica le mani alzate nella propria lingua, quindi M³ deve prima impararlo: con la tua adunanza aperta in Zoom, fai clic su **Scopri come Zoom indica le mani alzate**. M³ alza la tua mano, rileva come Zoom la indica nell'elenco dei partecipanti e quale voce di menu la abbassa, poi la abbassa di nuovo. L'assistente di configurazione offre anche questo passaggio.
 
