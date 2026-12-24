@@ -542,7 +542,7 @@ El control remoto del cronómetro ahora es la [vista remota](#remote-view), con 
 
 Elige formatos de visualización analógicos o digitales para la hora y los cronómetros de cuenta regresiva. El indicador de advertencia de la cuenta regresiva puede cambiar el anillo analógico de cuenta regresiva hacia un color de advertencia durante el último minuto.
 
-El formato de cuenta regresiva **Reloj analógico con arco de tiempo** muestra el tiempo restante de una parte como un sector en la esfera de un reloj analógico, desde el minutero hasta el final previsto; así, con una sola mirada, ves tanto la hora como lo que queda. El tiempo extra se muestra como un segundo sector con el color de tiempo extra. También se aplica a la cuenta regresiva antes de la reunión y sirve en modo de conteo progresivo.
+El formato de cuenta regresiva **Reloj analógico con arco de tiempo** muestra el tiempo restante de una parte como un sector en la esfera de un reloj analógico, desde el minutero hasta el final previsto; así, con una sola mirada, ves tanto la hora como lo que queda. El tiempo extra se muestra como un segundo sector con el color de tiempo extra. También se aplica a la cuenta regresiva antes de la reunión y sirve en modo de cuenta progresiva.
 
 ### Cuenta regresiva de la reunión y estado del programa {#meeting-countdown-and-schedule-status}
 
@@ -550,13 +550,13 @@ El formato de cuenta regresiva **Reloj analógico con arco de tiempo** muestra e
 
 Muestra una cuenta regresiva antes de las reuniones programadas y, si quieres, indica si la reunión va adelantada o atrasada con respecto al programa. La cuenta regresiva de la reunión aparece solo en la pantalla del cronómetro, no en la ventana de archivos multimedia principal.
 
-### Shorten a Study That Starts Late {#timer-shorten-late-studies}
+### Acortar un estudio que empieza tarde {#timer-shorten-late-studies}
 
 <!-- **Setting**: `timerShortenLateStudies` -->
 
-In countdown mode, count the Congregation Bible Study and the Watchtower Study down to the time they were scheduled to end, so a study that starts late is shortened and the meeting can still end on time. A study that starts 5 minutes late gets 25 minutes instead of 30, for example. A study that starts on time or early keeps its full time: it's never longer than planned. Other parts always get their full time.
+En modo de cuenta regresiva, haz que la cuenta regresiva del Estudio bíblico de la congregación y del Estudio de La Atalaya llegue hasta su hora de finalización programada, para que un estudio que empieza tarde se acorte y, aun así, la reunión pueda terminar a tiempo. Por ejemplo, un estudio que empieza 5 minutos tarde dura 25 minutos en lugar de 30. Un estudio que empieza a tiempo o antes conserva todo su tiempo: nunca dura más de lo previsto. Las demás partes siempre conservan todo su tiempo.
 
-Without this setting, a study gets its full time however late it starts, unless you change its end time in the timer popup. An end time you change there is always used, with this setting on or off.
+Sin esta opción, un estudio conserva todo su tiempo por muy tarde que empiece, a menos que cambies su hora de finalización en la ventana emergente del cronómetro. La hora de finalización que cambies ahí siempre se usa, esté esta opción activada o desactivada.
 
 **Predeterminado**: `false`
 
