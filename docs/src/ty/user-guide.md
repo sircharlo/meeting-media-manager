@@ -168,9 +168,9 @@ A fa’a’ohipa i te ha’amāramarama nīna nō te:
 
 A ha’amana’o e, e taupoto noa te mau tapo’i muri i fa’anahohia, ’e e ’ore te reira e tape’ahia ia tāpirihia te M³.
 
-### Hora nō te amuira’a {#user-guide-meeting-timer}
+### Fa’atere-hora nō te putuputura’a {#user-guide-meeting-timer}
 
-Ia fa’a’ohipahia te hora nō te amuira’a, e nehenehe te M³ e fa’a’ite i te hō’ē ha’amāramarama hora ta’a’ē nō te faito i te taime o te mau tuha’a a te feiā e paraparau ra. E nehenehe te hora e tai’o i ni’a ’aore rā i raro, e fa’a’ite i te hora mau, e fa’a’ite i te tatau-hora i mua i te mau amuira’a i fa’anahohia, ’e e fa’a’ite ’oia i te taime hau, ’aore rā e fa’a’ite mai te mea e te tere ra te amuira’a i mua ’aore rā i muri i te hora.
+Ia fa’a’ohipahia te fa’atere-hora nō te putuputura’a, e nehenehe te M³ e fa’a’ite i te hō’ē ha’amāramarama hora ta’a’ē nō te faito i te taime o te mau tuha’a a te feiā e paraparau ra. E nehenehe te hora e tatau i ni’a ’aore rā i raro, e fa’a’ite i te hora mau, e fa’a’ite i te tatau-i-raro i mua i te mau amuira’a i fa’anahohia, ’e e fa’a’ite ’oia i te taime hau, ’aore rā e fa’a’ite mai te mea e te tere ra te amuira’a i mua ’aore rā i muri i te hora.
 
 E tuha’a fa’anahora’a fa’a’ite-ātea ā teie, ’e ’ia fa’a’ohipahia nōa ’ia fa’atia-hia mai e te mau ti’a nō te vāhi.
 
@@ -192,7 +192,7 @@ E fa’aite te pitopito **Tapao rima** i roto i te ha’amāramarama iti o te fa
 
 #### Te fa’atere-hora i ni’a i te hō’ē tablet {#user-guide-timer-remote}
 
-Tē fa’a’ite te [Hi’ora’a mai te ātea](/settings-guide#remote-view), ’ia hina’arohia, i ni’a i te hō’ē tablet ’aore rā te hō’ē niuniu i te ’amura’i ’ōrero, i te fa’atere-hora, te tāpūra’a-muri nō te putuputura’a, te mau rima i fa’ateiteihia i roto ia Zoom ’e, i roto i te huru beta, te mau hōho’a ’e te mau video e fa’a’itehia e te ha’amāramarama media, ’ia ’ite te ’ōrero ana’e i te taime e toe ra, ’area te mau fa’aterera’a ato’a e vai noa i roto ia M³. ’A tā’amu hō’ē noa taime i te mātini: ’a scan i te tāpa’o QR e fa’a’ite ra M³, ’aore rā ’a pāpa’i i te tāpa’o e fa’a’itehia ra. E ’iriti te pitopito Hi’ora’a mai te ātea i ni’a i te motu ha’atere i tōna ha’amāramarama iti, ’e e ’iriti M³ iāna iho i te reira hou te mau putuputura’a, e tae roa ’ia tū’ati mai te hō’ē mātini i tā’amuhia. E fa’a’ite tōna fa’anahora’a fa’atāpū i te taime i roto i te hō’ē tāpura o te haere mua, ’e e fa’a’ite i te taha i te mau i’oa o te mau ta’ata o Zoom i fa’ateitei i tō rātou rima; e nehenehe te hō’ē fa’anahora’a e tāpe’a noa i te reira mau i’oa i roto i te reira tāpura. E fa’aara ato’a te ’api i te paruai o te tablet ’ia matara ana, ’ia ’ore ai e tāpū i roto i te hō’ē tuha’a.
+Tē fa’a’ite te [Hi’ora’a mai te ātea](/settings-guide#remote-view), ’ia hina’arohia, i ni’a i te hō’ē tablet ’aore rā te hō’ē niuniu i te ’amura’i ’ōrero, i te fa’atere-hora, te tatau-i-raro nō te putuputura’a, te mau rima i fa’ateiteihia i roto ia Zoom ’e, i roto i te huru beta, te mau hōho’a ’e te mau video e fa’a’itehia e te ha’amāramarama media, ’ia ’ite te ’ōrero ana’e i te taime e toe ra, ’area te mau fa’aterera’a ato’a e vai noa i roto ia M³. ’A tā’amu hō’ē noa taime i te mātini: ’a scan i te tāpa’o QR e fa’a’ite ra M³, ’aore rā ’a pāpa’i i te tāpa’o e fa’a’itehia ra. E ’iriti te pitopito Hi’ora’a mai te ātea i ni’a i te motu ha’atere i tōna ha’amāramarama iti, ’e e ’iriti M³ iāna iho i te reira hou te mau putuputura’a, e tae roa ’ia tū’ati mai te hō’ē mātini i tā’amuhia. E fa’a’ite tōna fa’anahora’a fa’atāpū i te taime i roto i te hō’ē tāpura o te haere mua, ’e e fa’a’ite i te taha i te mau i’oa o te mau ta’ata o Zoom i fa’ateitei i tō rātou rima; e nehenehe te hō’ē fa’anahora’a e tāpe’a noa i te reira mau i’oa i roto i te reira tāpura. E fa’aara ato’a te ’api i te paruai o te tablet ’ia matara ana, ’ia ’ore ai e tāpū i roto i te hō’ē tuha’a.
 
 #### Fa’a’ohipara’a vitiviti {#user-guide-timer-quick-access}
 
