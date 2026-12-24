@@ -26,9 +26,9 @@ Täielik nimekiri versioonide vahelistest muudatustest on esitatud failis CHANGE
 
 ### ✨ Uued funktsioonid
 
-- ✨ **Meediamärkmed**: Uus seade **Meediaelementide märkmed** võimaldab lisada mis tahes meediaelemendile selle menüüst lühikese märkme, näiteks sõna või fraasi, mille kõneleja avaliku kõne ajal ütleb ja mis on sulle märguandeks pildi või video näitamiseks. Märge kuvatakse elemendi nime all väiksemas kaldkirjas, hiirekursori viimisel selle kohale näed kogu märget ning meedialoendi otsing leiab ka märkmed. See on ainult sinu jaoks, M³-s: seda ei näidata kunagi meediaaknas ega kaugkuval, seda ei kasutata kunagi eksporditud failide nimedes ega lisata kunagi veaaruannetesse ning element säilitab oma nime. Märkmed jäävad oma elementide juurde, kui neid liigutatakse, sorteeritakse või uuesti alla laaditakse, ja seade väljalülitamine ainult peidab need. Vaikimisi on see välja lülitatud; selle leiad seadetest jaotisest Kasutajaliides & otseteed.
-- ✨ **Suumimine/nihutamine**: Kaks uut seadet aitavad suurendatud pilti liigutada täpselt külgsuunas või üles-alla, mida on pisipilti lohistades raske täpselt tabada, eriti kui pilt on palju suurendatud. **Näita suurendatud piltidel nooli** toob lohistamise kõrvale tagasi nooled suurendatud pildi pisipildi ülaosas: klõpsa ühel neist, et veidi liikuda, või hoia seda all, et liikumist jätkata, kas hiire või sõrmega. Kui seade **Hoia all Shift-klahvi, et liigutada suurendatud pilte sirgjooneliselt** on sisse lülitatud, liigub pilt pisipilti lohistades Shift-klahvi all hoides ainult selles suunas, kuhu sa seda kõige rohkem lohistad. Shift + klõps valib endiselt meediaelementide vahemiku ja Shift + hiirerullik suumib endiselt. Vaikimisi on mõlemad välja lülitatud; need leiad seadetest jaotisest Kasutajaliides & otseteed.
-- ✨ **Tagasivõtmine meedialoendis**: Uus seade **Meedialoendi muudatuste tagasivõtmine** muudab meediaelementide peitmise, kustutamise ja liigutamise lihtsalt tagasivõetavaks, näiteks pärast valet klõpsu koosoleku ajal. Pärast iga sellist muudatust näitab M³ mõne sekundi jooksul nuppu **Võta tagasi** ning Ctrl+Z (Macis Cmd+Z) võtab viimased muudatused ükshaaval tagasi, kõige rohkem 20 viimast, kuni avatakse teine päev või profiil. Liigutamine hõlmab uut järjestust, kas lohistades või valikutega **Liiguta üles**/**Liiguta alla**, ning valikuid **Liiguta jaotisesse** ja **Lähtesta järjestus**. Tekstiväljades võtab Ctrl+Z endiselt sisestatud teksti tagasi. Vaikimisi on see välja lülitatud; selle leiad seadetest jaotisest Kasutajaliides & otseteed.
+- ✨ **Meediamärkmed**: Uus seade **Meediaelementide märkmed** võimaldab lisada mis tahes meediaelemendile selle menüüst lühikese märkme, näiteks sõna või fraasi, mille kõneleja avaliku kõne ajal ütleb ja mis on sulle märguandeks pildi või video näitamiseks. Märge kuvatakse elemendi nime all väiksemas kaldkirjas, hiirekursori viimisel selle kohale näed kogu märget ning meedialoendi otsing leiab ka märkmed. See on ainult sinu jaoks, M³-s: seda ei näidata kunagi meediaaknas ega kaugkuval, seda ei kasutata kunagi eksporditud failide nimedes ega lisata kunagi veaaruannetesse ning element säilitab oma nime. Märkmed jäävad oma elementide juurde, kui neid liigutatakse, sorteeritakse või uuesti alla laaditakse, ja seade väljalülitamine ainult peidab need. Vaikimisi on see välja lülitatud; selle leiad seadetest jaotisest Kasutajaliides & kiirklahvid.
+- ✨ **Suumimine/nihutamine**: Kaks uut seadet aitavad suurendatud pilti liigutada täpselt külgsuunas või üles-alla, mida on pisipilti lohistades raske täpselt tabada, eriti kui pilt on palju suurendatud. **Näita suurendatud piltidel nooli** toob lohistamise kõrvale tagasi nooled suurendatud pildi pisipildi ülaosas: klõpsa ühel neist, et veidi liikuda, või hoia seda all, et liikumist jätkata, kas hiire või sõrmega. Kui seade **Hoia all Shift-klahvi, et liigutada suurendatud pilte sirgjooneliselt** on sisse lülitatud, liigub pilt pisipilti lohistades Shift-klahvi all hoides ainult selles suunas, kuhu sa seda kõige rohkem lohistad. Shift + klõps valib endiselt meediaelementide vahemiku ja Shift + hiirerullik suumib endiselt. Vaikimisi on mõlemad välja lülitatud; need leiad seadetest jaotisest Kasutajaliides & kiirklahvid.
+- ✨ **Tagasivõtmine meedialoendis**: Uus seade **Meedialoendi muudatuste tagasivõtmine** muudab meediaelementide peitmise, kustutamise ja liigutamise lihtsalt tagasivõetavaks, näiteks pärast valet klõpsu koosoleku ajal. Pärast iga sellist muudatust näitab M³ mõne sekundi jooksul nuppu **Võta tagasi** ning Ctrl+Z (Macis Cmd+Z) võtab viimased muudatused ükshaaval tagasi, kõige rohkem 20 viimast, kuni avatakse teine päev või profiil. Liigutamine hõlmab uut järjestust, kas lohistades või valikutega **Liiguta üles**/**Liiguta alla**, ning valikuid **Liiguta jaotisesse** ja **Lähtesta järjestus**. Tekstiväljades võtab Ctrl+Z endiselt sisestatud teksti tagasi. Vaikimisi on see välja lülitatud; selle leiad seadetest jaotisest Kasutajaliides & kiirklahvid.
 - ✨ **Meedia ettevalmistamine**: Meediaelemendi saab nüüd M³ peaaknas valmis seada enne, kui keegi seda näeb. Iga video, helifaili ja pildi menüüs olev **Valmista ette** ning video või helifaili pisipildil olev kestus avavad selle eraldi vaates, mis on tähistatud märkega, et see pole eetris, ja rohelise katkendjoonega raamiga ning kust miski meediaaknasse ei jõua. See asendab akna, kus määrati kohandatud algus- ja lõpuajad. Video mängib seal ilma helita ning seal on ajariba ja nupud (või klahvid ← ja →), et liikuda ühe kaadri kaupa tagasi või edasi. Selle algus ja lõpp määratakse rohelise riba käepidemeid lohistades (pilt järgib neid), nuppudega **Alusta siit** ja **Lõpeta siin** või täpseid aegu sisestades ning vaade näitab, kui kaua see ekraanil mängib. Pilti saab seal suurendada ja liigutada, pisipildist suuremana, ning pisipilt muutub kaasa; kui uued suumimise/nihutamise seaded on sisse lülitatud, saab kasutada ka nende nooli ja Shift-klahviga lohistamist. Muudatused rakenduvad kohe ja **Võta muudatused tagasi** taastab selle, mis elemendil oli vaate avamisel. Seejärel näitab **Näita ekraanil** elementi, nagu seda teeb selle esitamisnupp.
 
 ## v26.12.0
@@ -118,14 +118,14 @@ Täielik nimekiri versioonide vahelistest muudatustest on esitatud failis CHANGE
 
 - ✨ **Kogu rakenduse ümberkujundus**: Ulatuslik visuaalne ja kasutuskogemuse värskendus dialoogiakendes, meedialoendis/-pealkirjas, seadetes ja seadistusviisardis. Seadistusviisard on nüüd üles ehitatud nii, et igal ekraanil kuvatakse üks küsimus ning ekraani allosas on edenemisriba. Kõik sisestusaknad asendati ühtse, rakenduse kujundusega dialoogiaknaga ning PDF-i lehekülgede vahemiku valimiseks (väljaannetest ja lohistamise teel importimisel) kasutatakse nüüd vaba teksti sisestamise asemel pisipiltide ruudustikuga valijat. Lisati uus kiirjuhendi ringkäik, mis algab pärast seadistusviisardi lõpetamist. Samuti on värskendatud kaartide ja päiste kujundust koos tumedat režiimi arvestavate varjudega ning parandatud mitut tumeda režiimi kontrastiprobleemi (aktiivsete väljade sildid, allalaadimise edenemise protsendid).
 - ✨ **Seadete leht**: Leht on ümber kujundatud kahepaneeliliseks ning sellel on uus jaotis „Globaalsed eelistused“, kuhu tõsteti automaatse uuendamise ja beetauuenduste lülitid dialoogiaknast „Sellest rakendusest“ (mis on nüüd puhtalt informatiivne).
-- ✨ **Nupp „Lisa juurde meediafaile“**: Lisati seade, millega saab täpselt valida, millistes koosoleku jaotistes kuvatakse otseteenupp „Lisa juurde meediafaile“, ning seade nupu kompaktse (ainult ikooniga) režiimi jaoks.
+- ✨ **Nupp „Lisa juurde meediafaile“**: Lisati seade, millega saab täpselt valida, millistes koosoleku jaotistes kuvatakse kiirnupp „Lisa juurde meediafaile“, ning seade nupu kompaktse (ainult ikooniga) režiimi jaoks.
 - ✨ **Meedialoend**: Lisatavad elemendid näitavad nüüd tühja ala asemel laadimise kohatäiteid, meediarühmade märgil näidatakse peidetud elementide arvu (nt „9 kirjet (2 peidetud)“), rühma sees olevaid elemente saab lohistades ümber järjestada ning väga kitsa akna korral muutuvad elemendid kompaktseteks kohtspikriga kiipideks, et rida ei oleks liiga täis.
 
 ## v26.7.7
 
 ### ✨ Uued funktsioonid
 
-- ✨ **Meediaeelvaate kvaliteet**: Meediaeelvaade kuvab videokaadreid, kasutades kõrgekvaliteedilist vähendamist, mis kõrvaldab ebaühtlased ja udused eelvaated (eriti tekstirohke sisu puhul, nagu laulud). Eelvaade lülitub ka automaatselt välja, kui see peab ühe video puhul korduvalt korrigeerima taasesituse nihkeid, kuid seda saab ühe klõpsuga uuesti sisse lülitada.
+- ✨ **Meedia eelvaate kvaliteet**: Meedia eelvaade kuvab videokaadreid, kasutades kõrgekvaliteedilist vähendamist, mis kõrvaldab ebaühtlased ja udused eelvaated (eriti tekstirohke sisu puhul, nagu laulud). Eelvaade lülitub ka automaatselt välja, kui see peab ühe video puhul korduvalt korrigeerima taasesituse nihkeid, kuid seda saab ühe klõpsuga uuesti sisse lülitada.
 
 ## v26.7.6
 
@@ -152,9 +152,9 @@ Täielik nimekiri versioonide vahelistest muudatustest on esitatud failis CHANGE
 
 ### ✨ Uued funktsioonid
 
-- ✨ **Meediaeelvaade**: Lisati reaalajas töötav meediaeelvaate kiht, mida saab sisse ja välja lülitada seadete menüüs või ekraanil kuvatavas hüpikaknas.
-- ✨ **Meedia otsimine**: Meedialoendisse on lisatud kiirotsingukast, mis võimaldab meediat pealkirja järgi kiiresti üles leida. Selle kasutamiseks piisab, kui kasutada otsingu jaoks tavapärast klahvikombinatsiooni (Ctrl+F või Cmd+F).
-- ✨ **Seadete filtreerimine**: Seadete lehele on lisatud filtri lahter, mis võimaldab seadeid otsida märksõna või kategooria järgi. Selle kasutamiseks klõpsa lihtsalt seadete lehe paremas ülemises nurgas asuvat otsingunuppu või kasuta otsinguks tavapärast klahvikombinatsiooni (Ctrl+F või Cmd+F). See võimaldab sul leida seadeid märksõna või kategooria järgi.
+- ✨ **Meedia eelvaade**: Lisati reaalajas töötav meedia eelvaate kiht, mida saab sisse ja välja lülitada seadete menüüs või ekraanil kuvatavas hüpikaknas.
+- ✨ **Meedia otsimine**: Meedialoendisse on lisatud kiirotsingukast, mis võimaldab meediat pealkirja järgi kiiresti üles leida. Selle kasutamiseks piisab, kui kasutada otsingu jaoks tavapärast kiirklahvi (Ctrl+F või Cmd+F).
+- ✨ **Seadete filtreerimine**: Seadete lehele on lisatud filtri lahter, mis võimaldab seadeid otsida märksõna või kategooria järgi. Selle kasutamiseks klõpsa lihtsalt seadete lehe paremas ülemises nurgas asuvat otsingunuppu või kasuta otsinguks tavapärast kiirklahvi (Ctrl+F või Cmd+F). See võimaldab sul leida seadeid märksõna või kategooria järgi.
 - ✨ **Hoiatus taustamuusika kattumise kohta**: Lisati hoiatus, kui meedia käivitatakse ajal, mil taustamuusika juba mängib. Kasutajad saavad teate kaudu taustamuusika peatada.
 
 ## v26.6.0
@@ -175,7 +175,7 @@ Täielik nimekiri versioonide vahelistest muudatustest on esitatud failis CHANGE
 
 ### ✨ Uued funktsioonid
 
-- ✨ JW Stream: Lisasime JW Streami peegeldatavate veebisaitide nimekirja.
+- ✨ **JW Stream**: Lisasime JW Streami peegeldatavate veebisaitide nimekirja.
 
 ## v26.4.0
 
@@ -189,7 +189,7 @@ Täielik nimekiri versioonide vahelistest muudatustest on esitatud failis CHANGE
 
 - ✨ **Mälestusõhtu Media**: Mälestusõhtu meedia automaatne allalaadimine on nüüd beetaversioonist väljas! Rakendus laadib automaatselt alla mälestusõhtu tervitusvideo ja pildi, mida näidatakse mälestusõhtu ajal, kui need on saadaval valitud keeles.
 - ✨ **Taasesituskiirus**: Lisati taasesituskiiruse reguleerimine koos visuaalse indikaatoriga ja käsitsi taastamise funktsiooniga. See funktsioon on nähtav ainult juhul, kui see on täpsemates seadetes sisse lülitatud.
-- ✨ **Pinyin-laulud**: Lisati lüliti, millega saab hiina keeles peetavatel koosolekutel laule pinyin-lauludega asendada.
+- ✨ **Pinyini laulud**: Lisati lüliti, millega saab hiina keeles peetavatel koosolekutel laule pinyini lauludega asendada.
 
 ## v26.2.0
 
@@ -222,7 +222,7 @@ Täielik nimekiri versioonide vahelistest muudatustest on esitatud failis CHANGE
 ### ✨ Uued funktsioonid
 
 - ✨ **Mitme valiku kontekstimenüü**: Lisatud tugi parema hiireklõpsuga menüü toimingutele, kui on valitud mitu meediaelementi.
-- ✨ **Klaviatuuri kiirklahvid**: Lisatud `Ctrl/Cmd+A` kõigi meediumite valimiseks, `H` valitud meediumite peitmiseks ja `Shift+Üles/Alla` klaviatuuri valikute navigeerimiseks.
+- ✨ **Kiirklahvid**: Lisatud `Ctrl/Cmd+A` kõigi meediumite valimiseks, `H` valitud meediumite peitmiseks ja `Shift+Üles/Alla` klaviatuuri valikute navigeerimiseks.
 - ✨ **Vahitorni-uurimise videote seaded**: Lisatud säte, mis võimaldab välistada Vahitorni-uurimise lisavideod.
 - ✨ **Ahendatavad jaotised**: Lisatud võimalus ahendada jaotised, mis ei ole seotud koosolekute päevadega, et saada selgem ülevaade.
 - ✨ **JW Events veebisait**: Lisati võimalus esitada JW Events veebisait lisaks peamisele ametlikule veebisaidile.
@@ -259,9 +259,9 @@ Täielik nimekiri versioonide vahelistest muudatustest on esitatud failis CHANGE
 
 ### ✨ Uued funktsioonid
 
-- ✨ **Esitus alustatakse pausiga**: Lisati uus seade, mis võimaldab esitust alustada pausiga, mis võib olla kasulik AV-operaatoritele, et nad saaksid enne meedia esituse alustamist meediaaknas oma seadistused valmis seada (nt alustada Zoomi jagamist).
+- ✨ **Alusta taasesitust pausitud olekus**: Lisati uus seade, mis võimaldab esitust alustada pausiga, mis võib olla kasulik AV-operaatoritele, et nad saaksid enne meedia esituse alustamist meediaaknas oma seadistused valmis seada (nt alustada Zoomi jagamist).
 - ✨ **Uuenduste teated**: kasutajad saavad nüüd uuendustest teateid rakenduse siseselt kuvatava bänneri kaudu, mis võimaldab kasutajal uuendused kohe installida, selle asemel et oodata rakenduse järgmist taaskäivitamist.
-- ✨ **Kohandatud sündmused**: Lisatud valikulised sündmuste jaoks ühendused, mis võivad käivitada klaviatuurilühendeid, kui tuvastatakse teatud sündmused. See võib olla kasulik AV-operaatoritele, et teha automaatselt toiminguid väljaspool rakendust. Näiteks võiks projektoreid kasutavates auditooriumides lülitada nutikad tuled sisse ja välja enne ja pärast meedia esitamist või käivitada pärast koosoleku viimase laulu esitamist skript, et automatiseerida erinevad toimingud Zoom-koosolekul.
+- ✨ **Kohandatud sündmused**: Lisatud valikulised sündmuste jaoks ühendused, mis võivad käivitada kiirklahve, kui tuvastatakse teatud sündmused. See võib olla kasulik AV-operaatoritele, et teha automaatselt toiminguid väljaspool rakendust. Näiteks võiks projektoreid kasutavates auditooriumides lülitada nutikad tuled sisse ja välja enne ja pärast meedia esitamist või käivitada pärast koosoleku viimase laulu esitamist skript, et automatiseerida erinevad toimingud Zoom-koosolekul.
 
 ## v25.9.1
 
@@ -368,7 +368,7 @@ Täielik nimekiri versioonide vahelistest muudatustest on esitatud failis CHANGE
 
 ### ✨ Uued funktsioonid
 
-- 🖥️ **Veebisaidi esitlemine macOS-is**: Veebisaidi esitlemine on nüüd macOS-is toetatud 🚀
+- 🖥️ **Veebisaidi esitlus macOS-is**: Veebisaidi esitlemine on nüüd macOS-is toetatud 🚀
 - ⌨️ **Taasesituse kiirklahvid**: Lisati kiirklahvid meedia taasesituse lõpetamiseks, pausile panemiseks ja jätkamiseks 🚀
 - 🌐 **Kohandatud meedia allalaadimise aadress**: Lisati võimalus määrata veebiaadress, kust meediat alla laaditakse 🚀
 - 🎬 **OBS-i kiire stseenivalija**: Lisati OBS Studio kiire stseenivalija ja uuendati põhjalikult seadetes oleva stseenivalija funktsionaalsust
