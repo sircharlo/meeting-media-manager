@@ -548,15 +548,15 @@ Het aftelformaat **Analoge klok met tijdboog** toont de resterende tijd van een 
 
 <!-- **Settings**: `timerEnableMeetingCountdown`, `timerMeetingCountdownMinutes`, `timerEnableMeetingAheadBehind` -->
 
-Toon een aftelling vóór geplande vergaderingen en laat optioneel zien of de vergadering voor of achter loopt op het schema. Het aftellen tot de vergadering verschijnt alleen op de timerweergave, niet op de mediaweergave.
+Toon het aftellen vóór geplande vergaderingen en laat optioneel zien of de vergadering voor of achter loopt op het schema. Het aftellen tot de vergadering verschijnt alleen op de timerweergave, niet op de mediaweergave.
 
-### Shorten a Study That Starts Late {#timer-shorten-late-studies}
+### Studie inkorten bij een late start {#timer-shorten-late-studies}
 
 <!-- **Setting**: `timerShortenLateStudies` -->
 
-In countdown mode, count the Congregation Bible Study and the Watchtower Study down to the time they were scheduled to end, so a study that starts late is shortened and the meeting can still end on time. A study that starts 5 minutes late gets 25 minutes instead of 30, for example. A study that starts on time or early keeps its full time: it's never longer than planned. Other parts always get their full time.
+In de aftelmodus telt de timer de Gemeentebijbelstudie en de Wachttoren-studie af tot hun geplande eindtijd, zodat een studie die te laat begint, wordt ingekort en de vergadering toch op tijd kan eindigen. Een studie die 5 minuten te laat begint, krijgt bijvoorbeeld 25 minuten in plaats van 30. Een studie die op tijd of eerder begint, houdt de volledige tijd: ze duurt nooit langer dan gepland. Andere onderdelen krijgen altijd hun volledige tijd.
 
-Without this setting, a study gets its full time however late it starts, unless you change its end time in the timer popup. An end time you change there is always used, with this setting on or off.
+Zonder deze instelling krijgt een studie de volledige tijd, hoeveel te laat ze ook begint, tenzij je de eindtijd ervan in het pop-upvenster van de timer wijzigt. Een eindtijd die je daar wijzigt, wordt altijd gebruikt, of deze instelling nu aan of uit staat.
 
 **Standaard**: `false`
 
@@ -579,7 +579,7 @@ Als deze optie aan staat, biedt M³ op je lokale netwerk een alleen-lezen scherm
 Wat het toont, heeft voor elk onderdeel een eigen instelling:
 
 - **Vergadertimer tonen**: het onderdeel dat getimed wordt, de resterende tijd en de overtijd, tijdens de vergadering. Dit wordt alleen aangeboden als de vergadertimer aan staat.
-- **Aftellen tot de vergadering tonen**: vóór de vergadering een aftelling tot de begintijd, volgens het vergaderschema. **Begin zoveel minuten van tevoren met aftellen** bepaalt wanneer die verschijnt.
+- **Aftellen tot de vergadering tonen**: vóór de vergadering het aftellen tot de begintijd, volgens het vergaderschema. **Begin zoveel minuten van tevoren met aftellen** bepaalt wanneer het verschijnt.
 - **Opgestoken handen uit Zoom tonen**: de Zoom-deelnemers die hun hand hebben opgestoken, in de volgorde waarin ze dat deden. Dit wordt alleen aangeboden als de hulp bij opgestoken handen van de Zoom-vergaderbeheerder aan staat (Windows).
 - **Opgestoken handen altijd als lijst tonen**: toont die opgestoken handen ook zonder **Focusindeling** en zonder foto of video in de genummerde lijst naast de timer, in plaats van de grote gele hand en de regel met namen. Staat standaard uit. Dit wordt alleen aangeboden als **Opgestoken handen uit Zoom tonen** aan staat en **Focusindeling**, waarin ze altijd in een lijst staan, uit staat.
 - **Mediavenster tonen** (bèta): de foto's en video's die het mediavenster toont (zie [Mediavenster](#remote-view-media)).
