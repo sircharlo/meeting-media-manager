@@ -8,7 +8,7 @@ Avant une réunion où quelqu'un présentera une partie depuis Zoom, M³ aide à
 
 1. Répondez **Oui**, puis choisissez les parties qui seront présentées depuis Zoom, comme un exposé d'élève.
 2. Quand M³ demande quels médias accompagnent une partie, sélectionnez-les, ou choisissez **Aucun de ces médias**.
-3. Cliquez sur **Masquer la fenêtre multimédia** : le téléviseur affiche maintenant Zoom. Dans la salle, c'est à ce moment-là que vous vérifiez que la fenêtre de Zoom occupe tout l'écran du téléviseur.
+3. Cliquez sur **Masquer les médias** : le téléviseur affiche maintenant Zoom. Dans la salle, c'est à ce moment-là que vous vérifiez que la fenêtre de Zoom occupe tout l'écran du téléviseur.
 4. Terminez la configuration, puis regardez la liste des médias : chaque partie choisie comporte une étape **Masquer les médias** et une étape **Afficher les médias**. Cliquez dessus comme vous le feriez pendant la réunion, et regardez le téléviseur.
 
 Rien n'est enregistré ici, et rien n'est envoyé nulle part. **Recommencer** reprend tout depuis le début, et vous pouvez aussi essayer la réunion de fin de semaine. Pour montrer cette démonstration à quelqu'un, envoyez-lui le lien de cette page.
