@@ -203,7 +203,7 @@ Kui Zoomi seade **Meeting window view** on väärtusel **Dual window**, näitab 
 
 M³ küsib iga koosoleku kohta ühe korra, alates veidi rohkem kui tund enne koosoleku algust kuni selle alguseni, ja ainult siis, kui meediaaken täidab terve eraldi ekraani. Küsimuse väljalülitamiseks vali **Ära enam küsi** ja seejärel **Lülita välja**.
 
-Pärast vastust **Jah** küsib M³ ka, milliseid osi esitatakse Zoomi kaudu, ja lisab igaühe jaoks meedialoendisse sammud **Peida meediaaken** ja **Näita meediaakent**: vaata jaotist [Zoomi osade sammud](/user-guide#zoom-part-steps).
+Pärast vastust **Jah** küsib M³ ka, milliseid osi esitatakse Zoomi kaudu, ja lisab igaühe jaoks meedialoendisse sammud **Peida meediaaken** ja **Näita meediaakent**: vaata jaotist [Zoomi osade sammud](/user-guide#zoom-part-steps). You can also [try the Zoom setup](/zoom-display-setup-demo) in your browser.
 
 **Vaikimisi**: `lubatud`
 
@@ -550,7 +550,7 @@ Loendurivorming **Analoogkell ajakaarega** näitab osa järelejäänud aega anal
 
 <!-- **Settings**: `timerEnableMeetingCountdown`, `timerMeetingCountdownMinutes`, `timerEnableMeetingAheadBehind` -->
 
-Näita enne planeeritud koosolekuid tagasiarvestust ja vajaduse korral ka seda, kas koosolek on graafikust ees või maha jäänud. Koosoleku alguseni jäänud aeg kuvatakse ainult taimeriekraanil, mitte peamises meediaaknas.
+Näita enne planeeritud koosolekuid tagasiarvestust ja vajaduse korral ka seda, kas koosolek on graafikust ees või maha jäänud. Koosoleku alguseni jäänud aeg kuvatakse ainult taimeri ekraanil, mitte peamises meediaaknas.
 
 ### Lühenda hilja alanud uurimist {#timer-shorten-late-studies}
 
@@ -856,11 +856,11 @@ Meedia esitamise kiirklahvide seadistamine:
 
 ### Nupp meedia lisamiseks {#add-more-media-button}
 
-#### Koosoleku osad nupuga „Lisa juurde meediafaile“ {#add-media-button-sections}
+#### Koosoleku jaotised nupuga „Lisa juurde meediafaile“ {#add-media-button-sections}
 
 <!-- **Setting**: `addMediaButtonSections` -->
 
-Vali, millistel koosoleku osadel on oma nupp enda meedia lisamiseks, lisaks ülemise tööriistariba nupule „Lisa meediafail“, mis töötab alati kõigi osade puhul.
+Vali, millistel koosoleku jaotistel on oma nupp enda meedia lisamiseks, lisaks ülemise tööriistariba nupule „Lisa meediafail“, mis töötab alati kõigi jaotiste puhul.
 
 **Vaikimisi**: avalik kõne, „Kristlik eluviis“, ringkonnaülevaataja külastus ja kohandatud jaotised
 
