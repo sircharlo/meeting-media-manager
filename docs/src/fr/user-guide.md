@@ -78,7 +78,7 @@ Pour présenter des médias lors d'une réunion :
 Le lecteur multimédia fournit des contrôles complets :
 
 - **Lecture/Pause** - Démarrer ou mettre en pause la lecture des médias
-- **Arrêt** - Arrêter la lecture
+- **Arrêter** - Arrêter la lecture
 
 <!-- - **Previous/Next** - Navigate between media items
 - **Volume** - Adjust playback volume -->
@@ -148,7 +148,7 @@ Configurez des raccourcis clavier personnalisés pour un accès rapide. Notez qu
 - **Fenêtre multimédia** : Ouvrir/fermer la fenêtre multimédia
 - **Média précédent/suivant** - Naviguer entre les médias
 - **Pause/Reprendre** : Mettre en pause ou reprendre la lecture des médias
-- **Arrêter les médias** : Arrêter la lecture des médias
+- **Arrêter la lecture** : Arrêter la lecture des médias
 - **Basculer la musique** - Contrôler la musique de fond
 
 **Note (\*) :** Raccourci global - disponible même lorsque l'application n'est pas au premier plan
