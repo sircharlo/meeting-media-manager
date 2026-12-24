@@ -1,16 +1,16 @@
-# Try the Zoom Setup {#try-the-zoom-setup}
+# Experimentar a Configuração do Zoom {#try-the-zoom-setup}
 
-Before a meeting where someone will present a part from Zoom, M³ helps get the Zoom window ready on the TV, and adds steps to the media list to switch the TV between the media display and Zoom. Below is M³'s own setup, with a sample meeting for today, as it opens before the meeting. Click through it as you would in M³: the TV under the computer shows what the hall would see.
+Antes de uma reunião em que alguém vai apresentar uma parte a partir do Zoom, o M³ ajuda a preparar a janela do Zoom na televisão e adiciona passos à lista de multimédia para alternar a televisão entre a janela de multimédia e o Zoom. Abaixo está a própria configuração do M³, com uma reunião de exemplo para hoje, tal como aparece antes da reunião. Clique nela como faria no M³: a televisão por baixo do computador mostra o que se veria no salão.
 
 <ZoomSetupDemo />
 
-## What to Try {#what-to-try}
+## O Que Experimentar {#what-to-try}
 
-1. Answer **Yes**, then pick the parts that will be presented from Zoom, such as a student part.
-2. When M³ asks which media go with a part, pick them, or choose **None of these**.
-3. Click **Hide the media display**: the TV now shows Zoom. In the hall, this is when you check that the Zoom window fills the TV.
-4. Finish the setup, then look at the media list: each part you picked has a **Hide media display** step and a **Show media display** step. Click them as you would during the meeting, and watch the TV.
+1. Responda **Sim** e, depois, escolha as partes que vão ser apresentadas a partir do Zoom, como uma designação de estudante.
+2. Quando o M³ perguntar que itens multimédia pertencem a uma parte, selecione-os ou escolha **Nenhum destes**.
+3. Clique em **Ocultar a janela de multimédia**: a televisão passa a mostrar o Zoom. No salão, é nesta altura que deve verificar se a janela do Zoom ocupa o ecrã todo da televisão.
+4. Conclua a configuração e, depois, veja a lista de multimédia: cada parte que escolheu tem um passo **Ocultar janela de multimédia** e um passo **Mostrar janela de multimédia**. Clique neles como faria durante a reunião e observe a televisão.
 
-Nothing here is saved, and nothing is sent anywhere. **Start again** starts over, and the weekend meeting can be tried too. To show someone this demo, send them the link to this page.
+Nada aqui é guardado e nada é enviado para lado nenhum. **Começar de novo** volta ao início, e também pode experimentar a reunião de fim de semana. Para mostrar esta demonstração a alguém, envie-lhe o link desta página.
 
-To learn more, see [Zoom Part Steps](/user-guide#zoom-part-steps) and [Help Set Up Zoom for Remote Participants](/settings-guide#zoom-display-setup-help).
+Para saber mais, consulte [Passos das Partes no Zoom](/user-guide#zoom-part-steps) e [Ajudar a Configurar o Zoom para os Participantes Remotos](/settings-guide#zoom-display-setup-help).

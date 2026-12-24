@@ -1,16 +1,16 @@
-# Try the Zoom Setup {#try-the-zoom-setup}
+# Proovi Zoomi seadistust {#try-the-zoom-setup}
 
-Before a meeting where someone will present a part from Zoom, M³ helps get the Zoom window ready on the TV, and adds steps to the media list to switch the TV between the media display and Zoom. Below is M³'s own setup, with a sample meeting for today, as it opens before the meeting. Click through it as you would in M³: the TV under the computer shows what the hall would see.
+Enne koosolekut, kus keegi esitab osa Zoomi kaudu, aitab M³ Zoomi akna teleris valmis seada ja lisab meedialoendisse sammud, millega teler meediaakna ja Zoomi vahel ümber lülitada. Allpool on M³ enda seadistus koos tänase näidiskoosolekuga, nii nagu see enne koosolekut avaneb. Käi see klõpsates läbi nii, nagu teeksid seda M³-s: arvuti all olev teler näitab, mida saalis olijad näeksid.
 
 <ZoomSetupDemo />
 
-## What to Try {#what-to-try}
+## Mida proovida {#what-to-try}
 
-1. Answer **Yes**, then pick the parts that will be presented from Zoom, such as a student part.
-2. When M³ asks which media go with a part, pick them, or choose **None of these**.
-3. Click **Hide the media display**: the TV now shows Zoom. In the hall, this is when you check that the Zoom window fills the TV.
-4. Finish the setup, then look at the media list: each part you picked has a **Hide media display** step and a **Show media display** step. Click them as you would during the meeting, and watch the TV.
+1. Vasta **Jah** ja vali seejärel osad, mida esitatakse Zoomi kaudu, näiteks õpilase ülesanne.
+2. Kui M³ küsib, milline meedia osa juurde kuulub, vali see meedia või **Mitte ükski neist**.
+3. Klõpsa nupul **Peida meediaaken**: teler näitab nüüd Zoomi. Saalis on see hetk, mil kontrollid, kas Zoomi aken täidab kogu teleriekraani.
+4. Lõpeta seadistus ja vaata siis meedialoendit: igal valitud osal on samm **Peida meediaaken** ja samm **Näita meediaakent**. Klõpsa neil nii, nagu teeksid seda koosoleku ajal, ja jälgi telerit.
 
-Nothing here is saved, and nothing is sent anywhere. **Start again** starts over, and the weekend meeting can be tried too. To show someone this demo, send them the link to this page.
+Siin ei salvestata midagi ega saadeta midagi kuhugi. Nupp **Alusta uuesti** viib tagasi algusesse ja proovida saab ka nädalavahetuse koosolekut. Kui soovid seda demot kellelegi näidata, saada talle selle lehe link.
 
-To learn more, see [Zoom Part Steps](/user-guide#zoom-part-steps) and [Help Set Up Zoom for Remote Participants](/settings-guide#zoom-display-setup-help).
+Lisateabe saamiseks vaata jaotisi [Zoomi osade sammud](/user-guide#zoom-part-steps) ja [Abi Zoomi seadistamisel kaugosalejate jaoks](/settings-guide#zoom-display-setup-help).

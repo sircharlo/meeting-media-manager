@@ -1,16 +1,16 @@
-# Try the Zoom Setup {#try-the-zoom-setup}
+# Спробуйте налаштувати Zoom {#try-the-zoom-setup}
 
-Before a meeting where someone will present a part from Zoom, M³ helps get the Zoom window ready on the TV, and adds steps to the media list to switch the TV between the media display and Zoom. Below is M³'s own setup, with a sample meeting for today, as it opens before the meeting. Click through it as you would in M³: the TV under the computer shows what the hall would see.
+Перед зібранням, на якому хтось виступатиме з частиною через Zoom, M³ допомагає підготувати вікно Zoom на телевізорі й додає до списку медіа кроки, щоб перемикати телевізор між вікном медіа і Zoom. Нижче — справжнє налаштування з M³ із прикладом зібрання на сьогодні; воно відкривається так само, як перед зібранням. Пройдіть його крок за кроком так само, як у M³: телевізор під комп’ютером показує те, що побачили б у залі.
 
 <ZoomSetupDemo />
 
-## What to Try {#what-to-try}
+## Що спробувати {#what-to-try}
 
-1. Answer **Yes**, then pick the parts that will be presented from Zoom, such as a student part.
-2. When M³ asks which media go with a part, pick them, or choose **None of these**.
-3. Click **Hide the media display**: the TV now shows Zoom. In the hall, this is when you check that the Zoom window fills the TV.
-4. Finish the setup, then look at the media list: each part you picked has a **Hide media display** step and a **Show media display** step. Click them as you would during the meeting, and watch the TV.
+1. Дайте відповідь **Так**, а потім виберіть частини, з якими виступатимуть через Zoom, наприклад учнівське завдання.
+2. Коли M³ запитає, які медіа належать до частини, позначте їх або виберіть **Нічого з цього**.
+3. Натисніть **Приховати вікно медіа**: тепер на телевізорі показується Zoom. У залі саме в цей момент ви перевіряєте, чи займає вікно Zoom весь екран телевізора.
+4. Завершіть налаштування, а потім подивіться на список медіа: кожна вибрана частина має крок **Приховати вікно медіа** і крок **Показати вікно медіа**. Натискайте їх, як під час зібрання, і стежте за телевізором.
 
-Nothing here is saved, and nothing is sent anywhere. **Start again** starts over, and the weekend meeting can be tried too. To show someone this demo, send them the link to this page.
+Тут нічого не зберігається і нікуди не надсилається. Кнопка **Почати спочатку** перезапускає демонстрацію; також можна спробувати зібрання у вихідні дні. Щоб показати цю демонстрацію комусь іншому, надішліть йому посилання на цю сторінку.
 
-To learn more, see [Zoom Part Steps](/user-guide#zoom-part-steps) and [Help Set Up Zoom for Remote Participants](/settings-guide#zoom-display-setup-help).
+Докладніше див. у розділах [Кроки для частин через Zoom](/user-guide#zoom-part-steps) і [Допомагати налаштовувати Zoom для віддалених учасників](/settings-guide#zoom-display-setup-help).

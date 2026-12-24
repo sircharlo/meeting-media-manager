@@ -1,16 +1,16 @@
-# Try the Zoom Setup {#try-the-zoom-setup}
+# Subukan ang Setup ng Zoom {#try-the-zoom-setup}
 
-Before a meeting where someone will present a part from Zoom, M³ helps get the Zoom window ready on the TV, and adds steps to the media list to switch the TV between the media display and Zoom. Below is M³'s own setup, with a sample meeting for today, as it opens before the meeting. Click through it as you would in M³: the TV under the computer shows what the hall would see.
+Bago ang isang pulong kung saan may gaganap ng bahagi mula sa Zoom, tinutulungan ka ng M³ na ihanda ang window ng Zoom sa TV, at nagdadagdag ito ng mga hakbang sa listahan ng media para mapalipat-lipat ang ipinapakita ng TV sa pagitan ng media display at ng Zoom. Nasa ibaba ang mismong setup ng M³, na may halimbawang pulong ngayong araw, gaya ng pagbukas nito bago ang pulong. I-click ang mga button nito gaya ng gagawin mo sa M³: ipinapakita ng TV sa ilalim ng computer ang makikita ng mga nasa Kingdom Hall.
 
 <ZoomSetupDemo />
 
-## What to Try {#what-to-try}
+## Mga Puwedeng Subukan {#what-to-try}
 
-1. Answer **Yes**, then pick the parts that will be presented from Zoom, such as a student part.
-2. When M³ asks which media go with a part, pick them, or choose **None of these**.
-3. Click **Hide the media display**: the TV now shows Zoom. In the hall, this is when you check that the Zoom window fills the TV.
-4. Finish the setup, then look at the media list: each part you picked has a **Hide media display** step and a **Show media display** step. Click them as you would during the meeting, and watch the TV.
+1. Sagutin ang **Oo**, at saka piliin ang mga bahaging gagampanan mula sa Zoom, gaya ng atas ng estudyante.
+2. Kapag itinanong ng M³ kung aling media ang para sa isang bahagi, piliin ang mga iyon, o ang **Wala sa mga ito**.
+3. I-click ang **Itago ang media display**: Zoom na ang ipinapakita ng TV. Sa Kingdom Hall, ito ang oras para tingnan mo kung pinupuno ng window ng Zoom ang buong TV.
+4. Tapusin ang setup, at saka tingnan ang listahan ng media: may hakbang na **Itago ang media display** at hakbang na **Ipakita ang media display** ang bawat bahaging pinili mo. I-click ang mga ito gaya ng gagawin mo habang may pulong, at panoorin ang TV.
 
-Nothing here is saved, and nothing is sent anywhere. **Start again** starts over, and the weekend meeting can be tried too. To show someone this demo, send them the link to this page.
+Walang nase-save dito, at walang ipinapadala kahit saan. Ibinabalik ka ng **Simulan uli** sa umpisa, at puwede mo ring subukan ang pulong sa dulong sanlinggo. Para maipakita sa iba ang demo na ito, ipadala sa kanila ang link ng page na ito.
 
-To learn more, see [Zoom Part Steps](/user-guide#zoom-part-steps) and [Help Set Up Zoom for Remote Participants](/settings-guide#zoom-display-setup-help).
+Para matuto pa, tingnan ang [Mga Hakbang Para sa Bahagi sa Zoom](/user-guide#zoom-part-steps) at ang [Tumulong sa Pag-set Up ng Zoom Para sa mga Remote Participant](/settings-guide#zoom-display-setup-help).

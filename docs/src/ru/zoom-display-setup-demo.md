@@ -1,16 +1,16 @@
-# Try the Zoom Setup {#try-the-zoom-setup}
+# Попробуйте настроить Zoom {#try-the-zoom-setup}
 
-Before a meeting where someone will present a part from Zoom, M³ helps get the Zoom window ready on the TV, and adds steps to the media list to switch the TV between the media display and Zoom. Below is M³'s own setup, with a sample meeting for today, as it opens before the meeting. Click through it as you would in M³: the TV under the computer shows what the hall would see.
+Перед встречей, на которой кто-то будет выступать с частью через Zoom, M³ помогает подготовить окно Zoom на телевизоре и добавляет в список медиа шаги для переключения телевизора между окном мультимедиа и Zoom. Ниже — настоящая настройка из M³ с примером встречи на сегодня; она открывается так же, как перед встречей. Пройдите ее шаг за шагом так же, как в M³: телевизор под компьютером показывает то, что увидели бы в зале.
 
 <ZoomSetupDemo />
 
-## What to Try {#what-to-try}
+## Что попробовать {#what-to-try}
 
-1. Answer **Yes**, then pick the parts that will be presented from Zoom, such as a student part.
-2. When M³ asks which media go with a part, pick them, or choose **None of these**.
-3. Click **Hide the media display**: the TV now shows Zoom. In the hall, this is when you check that the Zoom window fills the TV.
-4. Finish the setup, then look at the media list: each part you picked has a **Hide media display** step and a **Show media display** step. Click them as you would during the meeting, and watch the TV.
+1. Ответьте **Да**, а затем выберите части, с которыми будут выступать через Zoom, например задание учащегося.
+2. Когда M³ спросит, какие медиа относятся к части, отметьте их или выберите **Ничего из этого**.
+3. Нажмите **Скрыть окно мультимедиа**: теперь на телевизоре показывается Zoom. В зале именно в этот момент вы проверяете, занимает ли окно Zoom весь экран телевизора.
+4. Завершите настройку, а затем посмотрите на список медиа: у каждой выбранной части есть шаг **Скрыть окно мультимедиа** и шаг **Показать окно мультимедиа**. Нажимайте их, как во время встречи, и следите за телевизором.
 
-Nothing here is saved, and nothing is sent anywhere. **Start again** starts over, and the weekend meeting can be tried too. To show someone this demo, send them the link to this page.
+Здесь ничего не сохраняется и никуда не отправляется. Кнопка **Начать заново** перезапускает демонстрацию; также можно попробовать встречу в выходные дни. Чтобы показать эту демонстрацию кому-то еще, отправьте ему ссылку на эту страницу.
 
-To learn more, see [Zoom Part Steps](/user-guide#zoom-part-steps) and [Help Set Up Zoom for Remote Participants](/settings-guide#zoom-display-setup-help).
+Подробнее см. в разделах [Шаги для частей через Zoom](/user-guide#zoom-part-steps) и [Помогать настраивать Zoom для удаленных участников](/settings-guide#zoom-display-setup-help).
