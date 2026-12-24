@@ -13,4 +13,4 @@ Kabla ya mkutano ambapo mtu atawasilisha sehemu kutoka Zoom, M³ hukusaidia kuan
 
 Hakuna kinachohifadhiwa hapa, na hakuna kinachotumwa popote. **Anza upya** hukurudisha mwanzoni, na unaweza pia kujaribu Mkutano wa Watu Wote. Ili mtu mwingine aone onyesho hili, mtumie kiungo cha ukurasa huu.
 
-Ili kujifunza zaidi, tazama [Hatua za Sehemu za Zoom](/user-guide#zoom-part-steps) na [Usaidizi wa Kusanidi Zoom kwa Washiriki wa Mbali](/settings-guide#zoom-display-setup-help).
+Ili kujifunza zaidi, tazama [Hatua za Sehemu za Zoom](/user-guide#zoom-part-steps) na [Saidia Kusanidi Zoom kwa Washiriki wa Mbali](/settings-guide#zoom-display-setup-help).
