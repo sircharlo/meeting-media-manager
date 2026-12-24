@@ -422,7 +422,7 @@ Pasta com os vídeos dos cânticos em pinyin (por exemplo, `sjjm_s-Pi_CHS_066_r7
 
 **Predefinição**: Vazio
 
-### Exportar Multimédia {#settings-guide-media-export}
+### Exportação de Multimédia {#settings-guide-media-export}
 
 #### Ativar a Exportação Automática de Multimédia {#enable-media-auto-export}
 
@@ -685,7 +685,7 @@ Durante uma reunião, o M³ vigia a lista de participantes do Zoom a cada segund
 
 Se o [temporizador da reunião](#meeting-timer) estiver ativado, aparece também uma mão grande com o nome do participante na janela do temporizador, para o presidente, e um botão **Alerta de mão levantada** nas janelas pop-up do temporizador e do Zoom mostra-a manualmente. Esta parte precisa da janela do temporizador; as notificações e os botões funcionam sem ela.
 
-O Zoom assinala as mãos levantadas na sua própria língua, por isso o M³ tem primeiro de aprender como: com a reunião aberta no Zoom, clique em **Identificar como o Zoom assinala as mãos levantadas**. O M³ levanta a sua própria mão, lê como o Zoom a assinala na lista de participantes e qual a opção do menu que a baixa, e depois baixa-a novamente. O assistente de configuração também propõe este passo.
+Zoom marks raised hands in its own language, so M³ first needs to learn how: with your meeting open in Zoom, click **Open setup assistant**, then **Raise and lower my hand** at its raised hands step. O M³ levanta a sua própria mão, lê como o Zoom a assinala na lista de participantes e qual a opção do menu que a baixa, e depois baixa-a novamente.
 
 **Predefinição**: `false`
 
