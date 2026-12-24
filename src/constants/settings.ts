@@ -664,6 +664,13 @@ export const settingsDefinitions: SettingsItems = {
     subgroup: 'timerCountdown',
     type: 'toggle',
   },
+  timerShortenLateStudies: {
+    depends: 'enableTimerDisplay',
+    dependsOnValue: { timerMode: 'countdown' },
+    group: 'meetingTimer',
+    subgroup: 'timerCountdown',
+    type: 'toggle',
+  },
   timerBackgroundColor: {
     group: 'meetingTimer',
     rules: ['notEmpty'],
@@ -1544,6 +1551,7 @@ export const defaultSettings: SettingsValues = {
   timerOvertimeShowAmountOnly: true,
   timerOvertimeTextColor: '#ff0000',
   timerSeparateCounsel: false,
+  timerShortenLateStudies: false,
   timerShowOnActionIsland: false,
   timerShowPlannedStartTimes: true,
   timerTextColor: '#ffffff',

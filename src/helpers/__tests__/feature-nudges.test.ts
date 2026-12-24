@@ -207,6 +207,7 @@ describe('FEATURE_NUDGES', () => {
       'shared-folder',
       'meeting-timer',
       'timer-counsel',
+      'timer-late-studies',
       'remote-view',
       'remote-view-hands',
       'songbook-videos',
@@ -378,6 +379,29 @@ describe('FEATURE_NUDGES', () => {
     ).toBe(false);
     expect(nudge('timer-counsel').action).toEqual({
       setting: 'timerSeparateCounsel',
+      type: 'settings',
+    });
+  });
+
+  it('suggests shortening late studies only to profiles counting parts down', () => {
+    const countingDown = {
+      enableTimerDisplay: true,
+      timerMode: 'countdown' as const,
+    };
+    expect(eligible('timer-late-studies', {}, countingDown)).toBe(true);
+    expect(eligible('timer-late-studies')).toBe(false);
+    expect(
+      eligible('timer-late-studies', {}, { enableTimerDisplay: true }),
+    ).toBe(false);
+    expect(
+      eligible(
+        'timer-late-studies',
+        {},
+        { ...countingDown, timerShortenLateStudies: true },
+      ),
+    ).toBe(false);
+    expect(nudge('timer-late-studies').action).toEqual({
+      setting: 'timerShortenLateStudies',
       type: 'settings',
     });
   });

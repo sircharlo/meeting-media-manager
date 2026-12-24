@@ -137,6 +137,20 @@ export const FEATURE_NUDGES: FeatureNudge[] = [
   },
   {
     acceptLabel: 'feature-nudge-show-me',
+    action: { setting: 'timerShortenLateStudies', type: 'settings' },
+    beta: true,
+    getBody: () => 'feature-nudge-timer-late-studies-body',
+    icon: 'mmm-time',
+    id: 'timer-late-studies',
+    // Only for congregations already counting their meeting parts down.
+    isEligible: ({ settings }) =>
+      settings.enableTimerDisplay &&
+      settings.timerMode === 'countdown' &&
+      !settings.timerShortenLateStudies,
+    title: 'feature-nudge-timer-late-studies-title',
+  },
+  {
+    acceptLabel: 'feature-nudge-show-me',
     action: { setting: 'remoteViewEnable', type: 'settings' },
     getBody: () => 'feature-nudge-remote-view-body',
     icon: 'mmm-lectern',

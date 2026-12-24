@@ -1,4 +1,4 @@
-import type { DateInfo } from 'src/types';
+import type { DateInfo, SettingsValues } from 'src/types';
 
 import { createPinia, setActivePinia } from 'pinia';
 import { defaultSettings } from 'src/constants/settings';
@@ -41,6 +41,13 @@ const selectDay = async (date: Date) => {
   useCurrentStateStore().selectedDate = formatDate(date, 'YYYY/MM/DD');
   await nextTick();
 };
+
+/** Changes the profile's settings. */
+const setSettings = (changes: Partial<SettingsValues>) =>
+  Object.assign(
+    useCongregationSettingsStore().congregations['cong'] ?? {},
+    changes,
+  );
 
 const day = (date: Date) =>
   useJwStore().lookupPeriod['cong']?.find(
@@ -566,12 +573,6 @@ describe('useTimer part counts question', () => {
 });
 
 describe("useTimer in the circuit overseer's week", () => {
-  const setSettings = (changes: { coWeek?: string; timerMode?: 'countdown' }) =>
-    Object.assign(
-      useCongregationSettingsStore().congregations['cong'] ?? {},
-      changes,
-    );
-
   // The week of 2026-10-11 (WEEKEND), from its Tuesday.
   const coWeek = async () => {
     setSettings({ coWeek: '2026/10/06' });
@@ -613,6 +614,75 @@ describe("useTimer in the circuit overseer's week", () => {
   it('keeps the hour-long study in other weeks', async () => {
     await selectDay(WEEKEND);
     expect(useTimer().partDurations.value.wt).toBe(60);
+  });
+});
+
+describe('useTimer studies that start late', () => {
+  /** Sets the clock `minutes` before the time in `endTime` (hh:mm) on `date`. */
+  const minutesBefore = (date: Date, endTime: string, minutes: number) => {
+    const [hours, mins] = endTime.split(':').map(Number);
+    const time = new Date(date);
+    time.setHours(hours ?? 0, (mins ?? 0) - minutes, 0, 0);
+    vi.setSystemTime(time);
+  };
+
+  beforeEach(() => {
+    setSettings({ timerMode: 'countdown' });
+  });
+
+  it('gives a late Congregation Bible Study its full 30 minutes, by default', () => {
+    const timer = useTimer();
+    // 5 minutes late: 25 minutes before its scheduled end.
+    minutesBefore(MIDWEEK, timer.cbsCustomEndTime.value, 25);
+    timer.selectPart('cbs');
+    expect(timer.formattedTime.value).toBe('30:00');
+  });
+
+  it('shortens a late Congregation Bible Study to end on schedule', () => {
+    setSettings({ timerShortenLateStudies: true });
+    const timer = useTimer();
+    minutesBefore(MIDWEEK, timer.cbsCustomEndTime.value, 25);
+    timer.selectPart('cbs');
+    expect(timer.formattedTime.value).toBe('25:00');
+  });
+
+  it('never gives a study that starts early more than its 30 minutes', () => {
+    setSettings({ timerShortenLateStudies: true });
+    const timer = useTimer();
+    // 3 minutes early.
+    minutesBefore(MIDWEEK, timer.cbsCustomEndTime.value, 33);
+    timer.selectPart('cbs');
+    expect(timer.formattedTime.value).toBe('30:00');
+  });
+
+  it('keeps an end time the user chose', () => {
+    setSettings({ timerShortenLateStudies: true });
+    const timer = useTimer();
+    expect(timer.cbsCustomEndTime.value).toBe('20:36');
+    timer.cbsCustomEndTime.value = '20:30';
+    // 4 minutes late (the study is planned at 20:06), 20 before 20:30.
+    vi.setSystemTime(new Date(2026, 9, 13, 20, 10, 0));
+    timer.selectPart('cbs');
+    expect(timer.formattedTime.value).toBe('20:00');
+  });
+
+  it('shortens a late Watchtower Study to end on schedule', async () => {
+    setSettings({ timerShortenLateStudies: true });
+    await selectDay(WEEKEND);
+    const timer = useTimer();
+    // 4 minutes late.
+    minutesBefore(WEEKEND, timer.wtCustomEndTime.value, 56);
+    timer.selectPart('wt');
+    expect(timer.formattedTime.value).toBe('56:00');
+  });
+
+  it('gives other parts their full time however late they start', () => {
+    setSettings({ timerShortenLateStudies: true });
+    const timer = useTimer();
+    // The Bible reading is 4 minutes; the meeting is half an hour behind.
+    vi.setSystemTime(new Date(2026, 9, 13, 19, 50, 0));
+    timer.selectPart('bible-reading');
+    expect(timer.formattedTime.value).toBe('04:00');
   });
 });
 
