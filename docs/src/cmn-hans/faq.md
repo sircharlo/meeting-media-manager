@@ -323,7 +323,7 @@ M³ 可以在多种操作系统上运行：
 
 - **Windows**：Windows 10 及更高版本（64 位）。适用于 32 位 Windows 的最后一个版本是 v26.10.1，可在[下载页面](download)获取。
 - **macOS**：macOS 13（Ventura）及更高版本（通用版）。适用于 macOS 12（Monterey）的最后一个版本是 v26.10.1，可在[下载页面](download)获取。
-- **Linux**：大多数现代Linux发行版（AppImage格式）
+- **Linux**：大多数现代 Linux 发行版（AppImage 格式）
 
 M³ 的硬件要求如下：
 
