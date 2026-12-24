@@ -1,16 +1,16 @@
-# Try the Zoom Setup {#try-the-zoom-setup}
+# Jaribu Usanidi wa Zoom {#try-the-zoom-setup}
 
-Before a meeting where someone will present a part from Zoom, M³ helps get the Zoom window ready on the TV, and adds steps to the media list to switch the TV between the media display and Zoom. Below is M³'s own setup, with a sample meeting for today, as it opens before the meeting. Click through it as you would in M³: the TV under the computer shows what the hall would see.
+Kabla ya mkutano ambapo mtu atawasilisha sehemu kutoka Zoom, M³ hukusaidia kuandaa dirisha la Zoom kwenye TV, na huongeza hatua kwenye orodha ya media ili kubadilisha kinachoonyeshwa kwenye TV kati ya skrini ya media na Zoom. Hapa chini kuna usanidi halisi wa M³, pamoja na mkutano wa mfano wa leo, jinsi unavyofunguka kabla ya mkutano. Upitie kwa kubofya kama ungefanya katika M³: TV iliyo chini ya kompyuta inaonyesha kile ambacho watu walio ukumbini wangeona.
 
 <ZoomSetupDemo />
 
-## What to Try {#what-to-try}
+## Mambo ya Kujaribu {#what-to-try}
 
-1. Answer **Yes**, then pick the parts that will be presented from Zoom, such as a student part.
-2. When M³ asks which media go with a part, pick them, or choose **None of these**.
-3. Click **Hide the media display**: the TV now shows Zoom. In the hall, this is when you check that the Zoom window fills the TV.
-4. Finish the setup, then look at the media list: each part you picked has a **Hide media display** step and a **Show media display** step. Click them as you would during the meeting, and watch the TV.
+1. Jibu **Ndiyo**, kisha uchague sehemu zitakazowasilishwa kutoka Zoom, kama vile sehemu ya mwanafunzi.
+2. M³ inapouliza ni media ipi inayohusiana na sehemu, ichague, au uchague **Hakuna kati ya hizi**.
+3. Bofya **Ficha skrini ya media**: sasa TV inaonyesha Zoom. Ukiwa ukumbini, huu ndio wakati wa kuhakikisha kwamba dirisha la Zoom linajaza skrini nzima ya TV.
+4. Maliza usanidi, kisha utazame orodha ya media: kila sehemu uliyochagua ina hatua ya **Ficha skrini ya media** na hatua ya **Onyesha skrini ya media**. Zibofye kama ungefanya wakati wa mkutano, na utazame TV.
 
-Nothing here is saved, and nothing is sent anywhere. **Start again** starts over, and the weekend meeting can be tried too. To show someone this demo, send them the link to this page.
+Hakuna kinachohifadhiwa hapa, na hakuna kinachotumwa popote. **Anza upya** hukurudisha mwanzoni, na unaweza pia kujaribu Mkutano wa Watu Wote. Ili mtu mwingine aone onyesho hili, mtumie kiungo cha ukurasa huu.
 
-To learn more, see [Zoom Part Steps](/user-guide#zoom-part-steps) and [Help Set Up Zoom for Remote Participants](/settings-guide#zoom-display-setup-help).
+Ili kujifunza zaidi, tazama [Hatua za Sehemu za Zoom](/user-guide#zoom-part-steps) na [Usaidizi wa Kusanidi Zoom kwa Washiriki wa Mbali](/settings-guide#zoom-display-setup-help).
