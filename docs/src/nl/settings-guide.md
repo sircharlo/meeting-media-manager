@@ -203,6 +203,8 @@ Als **Meeting window view** in Zoom op **Dual window** staat, toont Zoom de deel
 
 M³ vraagt dit één keer per vergadering, vanaf iets meer dan een uur voor het begin tot de vergadering begint, en alleen als het mediavenster een eigen scherm vult. Kies **Niet meer vragen** en daarna **Uitzetten** om de vraag uit te zetten.
 
+After **Yes**, M³ also asks which parts will be presented from Zoom, and adds a **Hide media display** and a **Show media display** step to the media list for each of them: see [Zoom Part Steps](/user-guide#zoom-part-steps).
+
 **Standaard**: `true`
 
 ## Media en afspelen {#media-retrieval-and-playback}
