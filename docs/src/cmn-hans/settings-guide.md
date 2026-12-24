@@ -203,7 +203,7 @@
 
 M³ 每次聚会只询问一次，询问时间是从聚会开始前一个多小时到聚会开始为止，而且只在媒体窗口单独占满一个屏幕时才会询问。如果要关闭这个问题，请选择**不再询问**，然后选择**关闭**。
 
-选择**是**后，M³ 还会询问哪些节目会有人通过 Zoom 负责，并为每个这样的节目在媒体列表中添加**隐藏媒体窗口**步骤和**显示媒体窗口**步骤：请参阅[Zoom 节目步骤](/user-guide#zoom-part-steps)。You can also [try the Zoom setup](/zoom-display-setup-demo) in your browser.
+选择**是**后，M³ 还会询问哪些节目会有人通过 Zoom 负责，并为每个这样的节目在媒体列表中添加**隐藏媒体窗口**步骤和**显示媒体窗口**步骤：请参阅[Zoom 节目步骤](/user-guide#zoom-part-steps)。你也可以在浏览器中[体验 Zoom 设置流程](/zoom-display-setup-demo)。
 
 **默认**：`true`
 

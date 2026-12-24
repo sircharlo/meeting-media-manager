@@ -1,16 +1,16 @@
-# Try the Zoom Setup {#try-the-zoom-setup}
+# 体验 Zoom 设置流程 {#try-the-zoom-setup}
 
-Before a meeting where someone will present a part from Zoom, M³ helps get the Zoom window ready on the TV, and adds steps to the media list to switch the TV between the media display and Zoom. Below is M³'s own setup, with a sample meeting for today, as it opens before the meeting. Click through it as you would in M³: the TV under the computer shows what the hall would see.
+如果聚会中有人会通过 Zoom 负责节目，M³ 会在聚会前帮助你在电视上准备好 Zoom 窗口，并在媒体列表中添加步骤，用来让电视在媒体窗口和 Zoom 之间切换。下面就是 M³ 本身的设置流程，里面有一个今天举行的示例聚会，和聚会前打开时的样子完全一样。请像在 M³ 中那样点击操作：计算机下方的电视会显示王国聚会所里的人会看到的画面。
 
 <ZoomSetupDemo />
 
-## What to Try {#what-to-try}
+## 可以试试的操作 {#what-to-try}
 
-1. Answer **Yes**, then pick the parts that will be presented from Zoom, such as a student part.
-2. When M³ asks which media go with a part, pick them, or choose **None of these**.
-3. Click **Hide the media display**: the TV now shows Zoom. In the hall, this is when you check that the Zoom window fills the TV.
-4. Finish the setup, then look at the media list: each part you picked has a **Hide media display** step and a **Show media display** step. Click them as you would during the meeting, and watch the TV.
+1. 回答**是**，然后选择会通过 Zoom 负责的节目，例如学生作业。
+2. 当 M³ 询问哪些媒体属于某个节目时，请选择这些媒体，或选择**都不是**。
+3. 点击**隐藏媒体窗口**，电视就会显示 Zoom。在王国聚会所里，这时就要检查 Zoom 窗口是否占满了整个电视屏幕。
+4. 完成设置后，看看媒体列表：你选择的每个节目都有一个**隐藏媒体窗口**步骤和一个**显示媒体窗口**步骤。像在聚会中那样点击这些步骤，并留意电视上的画面。
 
-Nothing here is saved, and nothing is sent anywhere. **Start again** starts over, and the weekend meeting can be tried too. To show someone this demo, send them the link to this page.
+这里的任何操作都不会被保存，也不会被发送到任何地方。点击**重新开始**可以从头再来，也可以试试周末聚会。如果想给别人看这个演示，把这个页面的链接发给他们就可以了。
 
-To learn more, see [Zoom Part Steps](/user-guide#zoom-part-steps) and [Help Set Up Zoom for Remote Participants](/settings-guide#zoom-display-setup-help).
+要了解更多，请参阅[Zoom 节目步骤](/user-guide#zoom-part-steps)和[协助为远程参与者设置 Zoom](/settings-guide#zoom-display-setup-help)。

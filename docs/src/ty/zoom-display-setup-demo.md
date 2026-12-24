@@ -1,16 +1,16 @@
-# Try the Zoom Setup {#try-the-zoom-setup}
+# ’A tāmata i te fa’anahora’a iā Zoom {#try-the-zoom-setup}
 
-Before a meeting where someone will present a part from Zoom, M³ helps get the Zoom window ready on the TV, and adds steps to the media list to switch the TV between the media display and Zoom. Below is M³'s own setup, with a sample meeting for today, as it opens before the meeting. Click through it as you would in M³: the TV under the computer shows what the hall would see.
+Hou te hō’ē putuputura’a e rave ai te hō’ē ta’ata i te hō’ē tuha’a nā roto iā Zoom, e tauturu M³ ’ia fa’aineinehia te ha’amāramarama a Zoom i ni’a i te ’āfata teata, ’e e fa’ahou mai ’oia i te mau ta’ahira’a i roto i te tāpura media nō te fa’a’ite i ni’a i te ’āfata teata i te fa’a’itera’a media ’aore rā iā Zoom. Tei raro nei te fa’anahora’a iho a M³, ’e te hō’ē putuputura’a ’ei hi’ora’a nō teie mahana, mai tōna huru ’ia matara ’oia hou te putuputura’a. ’A pata i te mau pitopito mai tā ’oe e rave i roto iā M³: e fa’a’ite te ’āfata teata i raro a’e i te rorouira i te mea tā te feiā i roto i te Piha a te Basileia e ’ite.
 
 <ZoomSetupDemo />
 
-## What to Try {#what-to-try}
+## Te mau mea e tāmata {#what-to-try}
 
-1. Answer **Yes**, then pick the parts that will be presented from Zoom, such as a student part.
-2. When M³ asks which media go with a part, pick them, or choose **None of these**.
-3. Click **Hide the media display**: the TV now shows Zoom. In the hall, this is when you check that the Zoom window fills the TV.
-4. Finish the setup, then look at the media list: each part you picked has a **Hide media display** step and a **Show media display** step. Click them as you would during the meeting, and watch the TV.
+1. ’A pāhono **’Ē**, ’e i muri iho ’a mā’iti i te mau tuha’a e ravehia nā roto iā Zoom, mai te hō’ē tuha’a a te pīahi.
+2. ’Ia ani M³ e aha te mau media nō te hō’ē tuha’a, ’a mā’iti i taua mau media ra, ’aore rā ’a mā’iti i **’Aita e hō’ē o teie**.
+3. ’A pata i ni’a i **’A huna i te fa’a’itera’a media**: i teie nei, tē fa’a’ite ra te ’āfata teata iā Zoom. I roto i te Piha a te Basileia, ’o teie te taime e ha’apāpū ai ’oe ē tē fa’a’ī ra te ha’amāramarama a Zoom i te paruai ta’ato’a o te ’āfata teata.
+4. ’A fa’aoti i te fa’anahora’a, ’e i muri iho ’a hi’o i te tāpura media: tē vai ra te hō’ē ta’ahira’a **’A huna i te fa’a’itera’a media** ’e te hō’ē ta’ahira’a **’A fa’a’ite i te fa’a’itera’a media** nō te tuha’a tāta’itahi tā ’oe i mā’iti. ’A pata i te reira mai tā ’oe e rave i te roara’a o te putuputura’a, ’e ’a hi’o i te ’āfata teata.
 
-Nothing here is saved, and nothing is sent anywhere. **Start again** starts over, and the weekend meeting can be tried too. To show someone this demo, send them the link to this page.
+’Aita e mea e vaiihohia i ’ō nei, ’e ’aita e mea e hāponohia i te hō’ē vāhi. Nā **’A ha’amata fa’ahou** e ha’amata fa’ahou i te mau mea ato’a, ’e e nehenehe ato’a e tāmata i te putuputura’a nō te hope’a hepetoma. Nō te fa’a’ite i teie hi’ora’a i te tahi ta’ata, ’a hāpono iāna i te tū’atira’a o teie ’api.
 
-To learn more, see [Zoom Part Steps](/user-guide#zoom-part-steps) and [Help Set Up Zoom for Remote Participants](/settings-guide#zoom-display-setup-help).
+Nō te ’ite hau atu, ’a hi’o i te [Mau ta’ahira’a nō te mau tuha’a Zoom](/user-guide#zoom-part-steps) ’e i te [Tauturu nō te fa’anaho iā Zoom nō te feiā i putuputu mai nā te ātea mai](/settings-guide#zoom-display-setup-help).
