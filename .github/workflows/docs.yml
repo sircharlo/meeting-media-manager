@@ -6,9 +6,12 @@ on:
   push:
     branches:
       - master
+    # The docs' interactive demos are built from the app (docs/demos): its
+    # sources and icons too.
     paths:
+      - build/icons/**
       - docs/**
-      - src/constants/locales.ts
+      - src/**
       - package.json
       - yarn.lock
   workflow_dispatch:

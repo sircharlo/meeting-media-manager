@@ -249,6 +249,15 @@ jobs:
         run: yarn depcheck
       - name: Run tests
         run: yarn test:unit
+      # The docs' interactive demos run the app's own components (see
+      # docs/demos): type-checked, built and clicked through in the runner's
+      # Chrome, so a change here that breaks them fails now, not on the docs
+      # site after merging.
+      - name: Check the docs demos
+        run: |
+          yarn docs:demos:typecheck
+          yarn docs:demos:build
+          yarn docs:demos:smoke
 
   build:
     runs-on: ${{ matrix.os }}
