@@ -203,7 +203,7 @@ Te ta’ata e rave ra i te hō’ē tuha’a nā roto iā Zoom, e ’itehia ’o
 
 E ani M³ hō’ē noa taime i te putuputura’a tā’itahi, mai te hau iti a’e i te hō’ē hora hou te putuputura’a e ha’amata ai e tae roa i tōna ha’amatara’a, ’e i te taime ana’e e fa’a’ī ai te fa’a’itera’a media i te hō’ē paruai nōna iho. Nō te tāpohe i teie uira’a, ’a mā’iti i **’Eiaha e ani fa’ahou mai iā’u**, ’e i muri iho i **’A tāpohe i te reira**.
 
-After **Yes**, M³ also asks which parts will be presented from Zoom, and adds a **Hide media display** and a **Show media display** step to the media list for each of them: see [Zoom Part Steps](/user-guide#zoom-part-steps).
+I muri a’e i te **’Ē**, e ani ato’a M³ e aha te mau tuha’a e ravehia nā roto iā Zoom, ’e e fa’ahou mai ’oia i te hō’ē ta’ahira’a **’A huna i te fa’a’itera’a media** ’e te hō’ē ta’ahira’a **’A fa’a’ite i te fa’a’itera’a media** i roto i te tāpura media nō te tuha’a tāta’itahi: ’a hi’o i te [Mau ta’ahira’a nō te mau tuha’a Zoom](/user-guide#zoom-part-steps).
 
 **Fa’anahora’a tumu**: `true`
 
