@@ -544,19 +544,19 @@ Escolha formatos de apresentação analógicos ou digitais para a hora atual e p
 
 O formato de contagem decrescente **Relógio analógico com arco de tempo** mostra o tempo restante de uma parte como um setor num mostrador de relógio analógico, do ponteiro dos minutos até ao fim previsto, para que, num relance, se veja tanto a hora atual como o tempo que falta. O tempo excedido aparece como um segundo setor, na cor de tempo excedido. Também se aplica à contagem decrescente antes da reunião e funciona no modo de contagem crescente.
 
-### Contagem Decrescente para a Reunião e Estado do Programa {#meeting-countdown-and-schedule-status}
+### Contagem Decrescente para a Reunião e Estado do Horário {#meeting-countdown-and-schedule-status}
 
 <!-- **Settings**: `timerEnableMeetingCountdown`, `timerMeetingCountdownMinutes`, `timerEnableMeetingAheadBehind` -->
 
-Mostrar uma contagem decrescente antes das reuniões programadas e, opcionalmente, indicar se a reunião está adiantada ou atrasada em relação ao programa. A contagem decrescente para a reunião aparece apenas na janela do temporizador, não na janela de multimédia principal.
+Mostrar uma contagem decrescente antes das reuniões programadas e, opcionalmente, indicar se a reunião está adiantada ou atrasada em relação ao horário. A contagem decrescente para a reunião aparece apenas na janela do temporizador, não na janela de multimédia principal.
 
-### Shorten a Study That Starts Late {#timer-shorten-late-studies}
+### Encurtar um Estudo que Comece com Atraso {#timer-shorten-late-studies}
 
 <!-- **Setting**: `timerShortenLateStudies` -->
 
-In countdown mode, count the Congregation Bible Study and the Watchtower Study down to the time they were scheduled to end, so a study that starts late is shortened and the meeting can still end on time. A study that starts 5 minutes late gets 25 minutes instead of 30, for example. A study that starts on time or early keeps its full time: it's never longer than planned. Other parts always get their full time.
+No modo de contagem decrescente, fazer a contagem do Estudo bíblico de congregação e do Estudo de A Sentinela até à hora prevista para o fim de cada um, para que um estudo que comece com atraso seja encurtado e a reunião possa mesmo assim terminar a horas. Por exemplo, um estudo que comece com 5 minutos de atraso fica com 25 minutos em vez de 30. Um estudo que comece à hora certa ou mais cedo mantém todo o seu tempo: nunca dura mais do que o previsto. As outras partes ficam sempre com todo o seu tempo.
 
-Without this setting, a study gets its full time however late it starts, unless you change its end time in the timer popup. An end time you change there is always used, with this setting on or off.
+Sem esta definição, um estudo fica com todo o seu tempo, por mais atrasado que comece, a não ser que altere a respetiva hora de fim na janela pop-up do temporizador. Uma hora de fim alterada aí é sempre usada, com esta definição ativada ou desativada.
 
 **Predefinição**: `false`
 
@@ -579,7 +579,7 @@ Quando esta opção está ativada, o M³ disponibiliza um ecrã só de leitura n
 O que mostra tem uma definição própria para cada parte:
 
 - **Mostrar o temporizador da reunião**: a parte que está a ser cronometrada, o tempo restante e o tempo excedido, durante a reunião. Só é proposto quando o temporizador da reunião está ativado.
-- **Mostrar a contagem decrescente para a reunião**: antes da reunião, uma contagem decrescente até à hora de início, de acordo com o programa da reunião. **Iniciar a contagem decrescente estes minutos antes** define quando aparece.
+- **Mostrar a contagem decrescente para a reunião**: antes da reunião, uma contagem decrescente até à hora de início, de acordo com o horário das reuniões. **Iniciar a contagem decrescente estes minutos antes** define quando aparece.
 - **Mostrar as mãos levantadas no Zoom**: os participantes do Zoom com a mão levantada, pela ordem em que a levantaram. Só é proposto quando o auxiliar de mãos levantadas do Gestor de Reuniões do Zoom está ativado (Windows).
 - **Mostrar sempre as mãos levantadas numa lista**: mostra essas mãos levantadas na lista numerada ao lado do temporizador, mesmo sem a **Disposição de foco** e sem uma imagem ou um vídeo, em vez da mão amarela grande e da linha de nomes. Está desativada por defeito. Só é proposta quando **Mostrar as mãos levantadas no Zoom** está ativada e a **Disposição de foco**, que as lista sempre, está desativada.
 - **Mostrar a janela de multimédia** (beta): as imagens e os vídeos que a janela de multimédia mostra (consulte [Janela de Multimédia](#remote-view-media)).
@@ -1008,7 +1008,7 @@ Desativar completamente os downloads automáticos de multimédia. Utilize esta o
 
 1. Comece pelo assistente de configuração para configurar as definições básicas
 2. Ative "Ativar reprodução de multimédia" para aceder às funcionalidades de apresentação
-3. Configure corretamente o programa das reuniões
+3. Configure corretamente o horário das reuniões
 4. Configure a integração com o OBS se tiver reuniões híbridas
 
 ### Para Utilizadores Avançados {#advanced-users}
@@ -1027,7 +1027,7 @@ Desativar completamente os downloads automáticos de multimédia. Utilize esta o
 
 ### Resolução de Problemas {#settings-guide-troubleshooting}
 
-- Se a multimédia não estiver a ser descarregada, verifique as definições do programa das reuniões
+- Se a multimédia não estiver a ser descarregada, verifique as definições do horário das reuniões
 - Se a integração com o OBS não estiver a funcionar, verifique as definições da porta e da palavra-passe
 - Se o desempenho estiver lento, experimente ativar a cache extra ou reduzir a resolução
 - Se tiver problemas com as línguas, verifique as definições da língua da interface e da língua da multimédia

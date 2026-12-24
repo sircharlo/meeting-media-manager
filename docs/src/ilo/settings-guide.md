@@ -522,7 +522,7 @@ Piliem no kasano a maaramat ti timer manipud iti kangrunaan a window:
 - **Napartak a kontrol no i-hover ti button ti timer**: no i-hover-mo ti button ti timer iti isla dagiti aksion, maipakita ti paset a matiempuan, agraman dagiti button nga Irugi, I-pause, Isardeng ken Sumaruno a paset, a saan a malukatan ti intero a popup ti timer. Naka-on iti default.
 - **Ipakita ti panel ti timer iti kangrunaan a window**: ipakitana ti intero a listaan dagiti paset ti gimong ken dagiti kontrol ti timer iti maysa a panel a naikabit iti kannawan a sikigan ti kangrunaan a window, a kanayon a makita. Mabalin pay laeng a luktan ti intero a popup manipud iti isla dagiti aksion para kadagiti setting ti window ken iskrin.
 
-### Orasan a naisina ti balakad {#timer-separate-counsel}
+### Orasan a Naisina ti Balakad {#timer-separate-counsel}
 
 <!-- **Setting**: `timerSeparateCounsel` -->
 
@@ -550,13 +550,13 @@ Ti pormat ti countdown nga **Analog a relo nga addaan iti arko ti oras** ket ipa
 
 Ipakita ti countdown sakbay dagiti naiskediul a gimong, ken no kayatmo, ipakita no nasapa wenno naladaw ti gimong iti eskediulna. Iti iskrin laeng ti timer nga agparang ti countdown ti gimong, saan nga iti kangrunaan nga iskrin ti media.
 
-### Shorten a Study That Starts Late {#timer-shorten-late-studies}
+### Paababaen ti Panagadal a Naladaw nga Agrugi {#timer-shorten-late-studies}
 
 <!-- **Setting**: `timerShortenLateStudies` -->
 
-In countdown mode, count the Congregation Bible Study and the Watchtower Study down to the time they were scheduled to end, so a study that starts late is shortened and the meeting can still end on time. A study that starts 5 minutes late gets 25 minutes instead of 30, for example. A study that starts on time or early keeps its full time: it's never longer than planned. Other parts always get their full time.
+Iti mode nga agbilang a pababa, pagpatinggaen ti countdown ti Panagadal ti Kongregasion iti Biblia ken ti Panagadal iti Pagwanawanan iti naiskediul nga oras ti panaggibusda, tapno mapaababa ti panagadal a naladaw nga agrugi ket malpas latta ti gimong iti husto nga oras. Kas pagarigan, no agrugi ti panagadal iti 5 a minuto a naladaw, 25 a minuto ti maaddaanna imbes a 30. Intero latta ti oras ti panagadal nga agrugi iti husto nga oras wenno nasapa: saan a pulos a nabaybayag ngem ti naplano. Kanayon nga intero ti oras dagiti dadduma a paset.
 
-Without this setting, a study gets its full time however late it starts, unless you change its end time in the timer popup. An end time you change there is always used, with this setting on or off.
+No naka-off daytoy a setting, intero latta ti oras ti panagadal uray kasano kaladaw ti panagrugina, malaksid no sukatam ti oras ti panaggibusna iti popup ti timer. Kanayon a mausar ti oras ti panaggibus a sinukatam sadiay, naka-on man wenno naka-off daytoy a setting.
 
 **Default**: `false`
 

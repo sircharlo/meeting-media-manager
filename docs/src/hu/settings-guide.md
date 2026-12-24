@@ -528,7 +528,7 @@ Válassza ki, hogyan érhető el az időzítő a főablakból:
 
 A bibliaolvasás és a „Fejlődjünk a szolgálatban” rész minden programrésze utáni egy perc tanácsadást külön programrészként méri. A tanácsadás az előtte lévő programrész alatt jelenik meg, a **Következő programrész** pedig a tanuló programrészétől a tanácsadásra, majd a következő programrészre lép. Így az elnök láthatja, mennyi van még hátra a percből, a tanuló saját ideje pedig továbbra is rögzül az időmérési jelentéshez, amelyben a tanácsadás külön sort kap.
 
-A tanácsadás mindig egy percig tart. Az összejövetel időbeosztása, a tervezett kezdési időpontok és az előrehaladást vagy lemaradást jelző kijelzés ugyanaz marad, mint amikor ez a beállítás ki van kapcsolva.
+A tanácsadás mindig egy percig tart. Az összejövetel ütemezése, a tervezett kezdési időpontok és az előrehaladást vagy lemaradást jelző kijelzés ugyanaz marad, mint amikor ez a beállítás ki van kapcsolva.
 
 **Alapértelmezett**: `false`
 
@@ -548,15 +548,15 @@ Az **Analóg óra időívvel** visszaszámlálási formátum a programrészből 
 
 <!-- **Settings**: `timerEnableMeetingCountdown`, `timerMeetingCountdownMinutes`, `timerEnableMeetingAheadBehind` -->
 
-Visszaszámlálás megjelenítése a tervezett összejövetelek előtt, és igény szerint annak jelzése, hogy az összejövetel előrébb jár-e vagy le van-e maradva az ütemtervhez képest. Az összejöveteli visszaszámlálás csak az időzítő kijelzőjén jelenik meg, a médiamegjelenítésen nem.
+Visszaszámlálás megjelenítése a tervezett összejövetelek előtt, és igény szerint annak jelzése, hogy az összejövetel előrébb jár-e vagy le van-e maradva az ütemezéshez képest. Az összejöveteli visszaszámlálás csak az időzítő kijelzőjén jelenik meg, a médiamegjelenítésen nem.
 
-### Shorten a Study That Starts Late {#timer-shorten-late-studies}
+### A késve kezdődő tanulmányozás lerövidítése {#timer-shorten-late-studies}
 
 <!-- **Setting**: `timerShortenLateStudies` -->
 
-In countdown mode, count the Congregation Bible Study and the Watchtower Study down to the time they were scheduled to end, so a study that starts late is shortened and the meeting can still end on time. A study that starts 5 minutes late gets 25 minutes instead of 30, for example. A study that starts on time or early keeps its full time: it's never longer than planned. Other parts always get their full time.
+Visszaszámláló módban a gyülekezeti bibliatanulmányozás és az Őrtorony-tanulmányozás visszaszámlálása a tervezett befejezési időpontjukig tart, így a késve kezdődő tanulmányozás lerövidül, és az összejövetel mégis időben véget érhet. Egy 5 perc késéssel kezdődő tanulmányozás például 30 helyett 25 percet kap. Az időben vagy korábban kezdődő tanulmányozás megkapja a teljes idejét: sosem tart tovább a tervezettnél. A többi programrész mindig megkapja a teljes idejét.
 
-Without this setting, a study gets its full time however late it starts, unless you change its end time in the timer popup. An end time you change there is always used, with this setting on or off.
+E beállítás nélkül a tanulmányozás a teljes idejét kapja, bármennyivel később kezdődik is, hacsak nem módosítja a befejezési időpontját az időzítő felugró ablakában. Az ott módosított befejezési időpont mindig érvényes, akár be van kapcsolva ez a beállítás, akár ki.
 
 **Alapértelmezett**: `false`
 
@@ -579,7 +579,7 @@ Bekapcsolva az M³ csak olvasható képernyőt tesz elérhetővé a helyi háló
 Mindennek, amit mutat, saját beállítása van:
 
 - **Az összejöveteli időzítő megjelenítése**: az összejövetel alatt a mért programrész, a hátralévő idő és a túllépés. Csak akkor érhető el, ha az összejöveteli időzítő be van kapcsolva.
-- **Visszaszámlálás megjelenítése az összejövetel kezdetéig**: az összejövetel előtt visszaszámlálás a kezdési időpontig, az összejöveteli időbeosztás alapján. **A visszaszámlálás ennyi perccel előtte induljon** határozza meg, mikor jelenik meg.
+- **Visszaszámlálás megjelenítése az összejövetel kezdetéig**: az összejövetel előtt visszaszámlálás a kezdési időpontig, az összejöveteli ütemezés alapján. **A visszaszámlálás ennyi perccel előtte induljon** határozza meg, mikor jelenik meg.
 - **A Zoomban felemelt kezek megjelenítése**: azok a Zoom-résztvevők, akiknek fel van emelve a kezük, abban a sorrendben, ahogy felemelték. Csak akkor érhető el, ha a Zoom-értekezletkezelő kézfelemelés-segédje be van kapcsolva (Windows).
 - **A felemelt kezek megjelenítése mindig listában**: a felemelt kezeket a **Fókuszált elrendezés**, illetve kép vagy videó nélkül is az időzítő melletti számozott listában jeleníti meg, a nagy sárga kéz és a nevek sora helyett. Alapértelmezés szerint ki van kapcsolva. Csak akkor érhető el, ha **A Zoomban felemelt kezek megjelenítése** be van kapcsolva, a **Fókuszált elrendezés** pedig, amely mindig listázza őket, ki van kapcsolva.
 - **A médiaablak megjelenítése** (béta): a médiaablakban látható képek és videók (lásd: [Médiaablak](#remote-view-media)).

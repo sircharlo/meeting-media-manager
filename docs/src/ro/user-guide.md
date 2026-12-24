@@ -180,7 +180,7 @@ Fereastra pop-up a cronometrului de pe insula de acțiuni listează părțile î
 
 Dacă numărul de părți nu a fost stabilit încă atunci când se începe o parte a unei întruniri din timpul săptămânii, M³ îl cere mai întâi, o dată pentru fiecare întrunire. Partea este cronometrată din momentul în care a fost începută, chiar dacă M³ întreabă.
 
-Cu [**Cronometrează separat sfatul**](/settings-guide#timer-separate-counsel) activat, minutul de sfătuire de după Citirea Bibliei și după fiecare parte din Să fim mai eficienți în predicare este listat sub partea respectivă și cronometrat separat, astfel încât președintele întrunirii să poată vedea cât mai rămâne din el.
+Cu [**Cronometrează sfaturile separat**](/settings-guide#timer-separate-counsel) activat, minutul de sfaturi de după Citirea Bibliei și după fiecare parte din Să fim mai eficienți în predicare este listat sub partea respectivă și cronometrat separat, astfel încât președintele întrunirii să poată vedea cât mai rămâne din el.
 
 **Părți personalizate** pot fi adăugate în orice zi, pentru actualizări de la Corpul de Guvernare, programe speciale sau orice altceva care nu face parte din programul obișnuit. În zilele fără întrunire, cronometrul începe cu o parte personalizată pentru fiecare secțiune de media personalizată.
 

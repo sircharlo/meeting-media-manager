@@ -128,7 +128,7 @@ A háttérzene funkciói a következők:
 
 ### :stopwatch: Van az M³-ban összejöveteli időzítő? {#faq-meeting-timer}
 
-Igen. Ha engedélyezve van, az M³ külön időzítőablakot jeleníthet meg a programot tartók idejének méréséhez. Fel- vagy visszaszámolhat, megjelenítheti az aktuális időt, az összejövetel előtti visszaszámlálást, és opcionálisan jelezheti az időtúllépést, illetve azt, hogy az összejövetel milyen ütemben halad a tervhez képest. A programrészek időtartama szabadon módosítható, különleges programokhoz egyéni programrészek adhatók hozzá, az időzítő pedig a műveleti panelről (akár az egérmutató ráhelyezésével) vagy a főablakba rögzített panelről is vezérelhető.
+Igen. Ha engedélyezve van, az M³ külön időzítőablakot jeleníthet meg a programot tartók idejének méréséhez. Fel- vagy visszaszámolhat, megjelenítheti az aktuális időt, az összejövetel előtti visszaszámlálást, és opcionálisan jelezheti az időtúllépést, illetve azt, hogy az összejövetel milyen ütemben halad az ütemezéshez képest. A programrészek időtartama szabadon módosítható, különleges programokhoz egyéni programrészek adhatók hozzá, az időzítő pedig a műveleti panelről (akár az egérmutató ráhelyezésével) vagy a főablakba rögzített panelről is vezérelhető.
 
 Az időzítő egy bétafunkció, ezért csak akkor szabad engedélyezni, ha azt helyi szinten jóváhagyták.
 

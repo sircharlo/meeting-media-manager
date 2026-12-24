@@ -48,7 +48,7 @@ M³, terviklik meediahalduslahendus, võimaldab sul lihtsalt ja automaatselt all
 **Hübriidsete** või **kohapealsete** koguduse koosolekute puhul hõlmab integreeritud meedia esitlusrežiim järgmist:
 
 - **Täiustatud meediajuhtimisfunktsioonid**: meedia pisipildid koos suumimis- ja nihutamisvõimalustega
-- **Kohandatud ajastus**: sea meedia taasesituse algus- ja lõppkellaajad
+- **Kohandatud ajastus**: sea meedia taasesituse algus- ja lõpuajad
 - **Esitusfunktsioonid**: lihtsalt kasutatavad pausi-/esitus-/peatamisnupud koos kiirklahvidega
 - **Reaalajas eelvaade ja kiiruse reguleerimine**: vaata eelvaadet ekraanil kuvatavast pildist ning reguleeri soovi korral heli või video taasesituskiirust
 - **Mitme monitori tugi**: välise monitori automaatne tuvastamine ja haldamine

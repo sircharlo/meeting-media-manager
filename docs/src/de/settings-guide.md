@@ -548,15 +548,15 @@ Das Countdown-Format **Analoge Uhr mit Zeitbogen** zeigt die verbleibende Zeit e
 
 <!-- **Settings**: `timerEnableMeetingCountdown`, `timerMeetingCountdownMinutes`, `timerEnableMeetingAheadBehind` -->
 
-Zeigen Sie vor geplanten Zusammenkünften einen Countdown an und lassen Sie optional anzeigen, ob die Zusammenkunft dem Zeitplan voraus ist oder hinterherhinkt. Der Countdown bis zur Zusammenkunft erscheint nur auf der Timer-Anzeige, nicht auf der Medienanzeige.
+Zeigen Sie vor geplanten Zusammenkünften einen Countdown an und lassen Sie optional anzeigen, ob die Zusammenkunft dem Zeitplan voraus ist oder im Rückstand liegt. Der Countdown bis zur Zusammenkunft erscheint nur auf der Timer-Anzeige, nicht auf der Medienanzeige.
 
-### Shorten a Study That Starts Late {#timer-shorten-late-studies}
+### Verspätet beginnendes Studium kürzen {#timer-shorten-late-studies}
 
 <!-- **Setting**: `timerShortenLateStudies` -->
 
-In countdown mode, count the Congregation Bible Study and the Watchtower Study down to the time they were scheduled to end, so a study that starts late is shortened and the meeting can still end on time. A study that starts 5 minutes late gets 25 minutes instead of 30, for example. A study that starts on time or early keeps its full time: it's never longer than planned. Other parts always get their full time.
+Im Modus "Runterzählen" zählt der Timer beim Versammlungsbibelstudium und beim Wachtturm-Studium bis zu der Zeit runter, zu der sie laut Zeitplan enden sollen, sodass ein verspätet beginnendes Studium gekürzt wird und die Zusammenkunft trotzdem pünktlich enden kann. Ein Studium, das 5 Minuten verspätet beginnt, bekommt zum Beispiel 25 statt 30 Minuten. Ein Studium, das pünktlich oder früher beginnt, behält seine volle Zeit: Es dauert nie länger als geplant. Andere Programmpunkte bekommen immer ihre volle Zeit.
 
-Without this setting, a study gets its full time however late it starts, unless you change its end time in the timer popup. An end time you change there is always used, with this setting on or off.
+Ohne diese Einstellung bekommt ein Studium seine volle Zeit, ganz gleich, wie spät es beginnt, es sei denn, Sie ändern seine Endzeit im Timer-Popup. Eine Endzeit, die Sie dort ändern, wird immer verwendet, ob diese Einstellung ein- oder ausgeschaltet ist.
 
 **Standard**: `false`
 
