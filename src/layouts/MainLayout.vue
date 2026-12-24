@@ -234,6 +234,7 @@ import {
   scheduleNextZoomStep,
   scheduleZoomAutomations,
 } from 'src/helpers/zoom-meeting-day';
+import { keepZoomStepsInOrder } from 'src/helpers/zoom-part-steps';
 import {
   runZoomStartupCheck,
   watchZoomChanges,
@@ -797,6 +798,7 @@ function sortMediaItems(sections: MediaSectionWithConfig[]) {
       return aOrder - bOrder || SORTER.compare(a.title, b.title);
     });
   }
+  keepZoomStepsInOrder(sections);
 }
 
 const updateWatchFolderRef = async ({

@@ -1,5 +1,5 @@
 import type * as ZoomDisplaySetup from 'src/helpers/zoom-display-setup';
-import type { SettingsValues } from 'src/types';
+import type { DateInfo, MediaItem, SettingsValues } from 'src/types';
 
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils';
 import { installQuasarPlugin } from 'app/test/vitest/helpers/install-quasar-plugin';
@@ -7,10 +7,12 @@ import { installPinia } from 'app/test/vitest/mocks/pinia';
 import { defaultSettings } from 'src/constants/settings';
 import { ZOOM_MEDIA_SHARE_STOPPED_EVENT } from 'src/helpers/zoom';
 import { __testables } from 'src/helpers/zoom-display-setup';
+import { isZoomStep } from 'src/helpers/zoom-part-steps';
 import { SCREEN_PRIORITY, useAttentionStore } from 'stores/attention';
 import { useCongregationSettingsStore } from 'stores/congregation-settings';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useDialogStateStore } from 'stores/dialog-state';
+import { useJwStore } from 'stores/jw';
 import { useZoomDisplaySetupStore } from 'stores/zoom-display-setup';
 import { useZoomStateStore } from 'stores/zoom-state';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -716,5 +718,183 @@ describe('DialogZoomDisplaySetup: with the Zoom Meeting Manager', () => {
 
     expect(zoom.events).toEqual(['media hidden', 'zoom placed', 'zoom placed']);
     expect(text()).toContain("Is Zoom's window full screen on the TV?");
+  });
+});
+
+describe('DialogZoomDisplaySetup: the parts presented from Zoom', () => {
+  const PARTS_MW = 'Which parts will be presented from Zoom?';
+  const PARTS_WE = 'What will be presented from Zoom?';
+  const TV_CHECK = "Let's check the TV";
+
+  const media = (uniqueId: string, extra: Partial<MediaItem> = {}) => ({
+    sortOrderOriginal: 1,
+    title: `Video ${uniqueId}`,
+    type: 'media' as const,
+    uniqueId,
+    ...extra,
+  });
+  const song = (uniqueId: string) =>
+    media(uniqueId, { tag: { type: 'song', value: '1' } });
+
+  /** A section of today's list, steps written as `hide:<part>`. */
+  const layout = (sectionId: string) =>
+    useJwStore()
+      .lookupPeriod[CONGREGATION_ID]?.[0]?.mediaSections.find(
+        (section) => section.config.uniqueId === sectionId,
+      )
+      ?.items?.map((item) =>
+        isZoomStep(item)
+          ? `${item.zoomStep.action}:${item.zoomStep.part}`
+          : item.uniqueId,
+      ) ?? [];
+
+  // A part or a media item to pick, by its name.
+  const pick = async (name: string) => {
+    const toggle = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('button.zoom-part-toggle'),
+    ).find(
+      (el) =>
+        el.querySelector('.zoom-part-toggle__name')?.textContent?.trim() ===
+        name,
+    );
+    if (!toggle) throw new Error(`Nothing to pick named "${name}"`);
+    toggle.click();
+    await flushPromises();
+    return toggle;
+  };
+
+  beforeEach(() => {
+    useJwStore().lookupPeriod = {
+      [CONGREGATION_ID]: [
+        {
+          date: new Date(MEETING_START),
+          mediaSections: [
+            {
+              config: { uniqueId: 'tgw' },
+              items: [song('opening'), media('talk'), media('gem')],
+            },
+            {
+              config: { uniqueId: 'ayfm' },
+              items: [media('student-1'), media('student-2')],
+            },
+            { config: { uniqueId: 'pt' }, items: [] },
+            {
+              config: { uniqueId: 'lac' },
+              items: [
+                song('middle'),
+                media('local'),
+                media('study', { cbs: true }),
+                song('closing'),
+              ],
+            },
+          ],
+          status: 'complete',
+        } as DateInfo,
+      ],
+    };
+  });
+
+  afterEach(() => {
+    useJwStore().lookupPeriod = {};
+  });
+
+  it('asks which media go with a student part, and puts its steps around them', async () => {
+    await askQuestion();
+    await click('Yes');
+    expect(text()).toContain(PARTS_MW);
+    expect(text()).toContain('Pick at least one part');
+
+    await pick('Student part 2');
+    expect(text()).toContain('1 part picked · M³ will add 2 steps');
+    await click('Continue');
+    expect(text()).toContain('Which media are for Student part 2?');
+
+    await pick('Video student-2');
+    await click('Continue');
+    expect(text()).toContain(TV_CHECK);
+    expect(layout('ayfm')).toEqual([
+      'student-1',
+      'hide:ayfm-2',
+      'student-2',
+      'show:ayfm-2',
+    ]);
+  });
+
+  it("doesn't offer media an earlier part took, and ends a part without media in its section", async () => {
+    await askQuestion();
+    await click('Yes');
+    await pick('Treasures Talk');
+    await pick('Gems');
+    await click('Continue');
+    expect(text()).toContain('Which media are for Treasures Talk?');
+    await pick('Video talk');
+    await click('Continue');
+
+    expect(text()).toContain('Which media are for Gems?');
+    expect(text()).toContain('For Treasures Talk');
+    const taken = await pick('Video talk');
+    expect(taken.disabled).toBe(true);
+    await click('None of these');
+
+    expect(text()).toContain(TV_CHECK);
+    expect(layout('tgw')).toEqual([
+      'opening',
+      'hide:treasures',
+      'talk',
+      'show:treasures',
+      'gem',
+      'hide:gems',
+      'show:gems',
+    ]);
+  });
+
+  it("doesn't ask about the only Living as Christians part, nor the study", async () => {
+    const today = useJwStore().lookupPeriod[CONGREGATION_ID]?.[0];
+    if (!today) throw new Error('No day');
+    today.timerPartCounts = { ayfm: 2, lac: 1 };
+    await askQuestion();
+    await click('Yes');
+    await pick('Living as Christians');
+    await pick('Congregation Bible Study');
+    await click('Continue');
+
+    expect(text()).toContain(TV_CHECK);
+    expect(layout('lac')).toEqual([
+      'middle',
+      'hide:lac-1',
+      'local',
+      'show:lac-1',
+      'hide:cbs',
+      'study',
+      'show:cbs',
+      'closing',
+    ]);
+  });
+
+  it('starts with the public talk on the weekend, and lists the steps added at the end', async () => {
+    meeting.midweek = false;
+    await askQuestion();
+    await click('Yes');
+    expect(text()).toContain(PARTS_WE);
+    expect(text()).toContain('1 part picked');
+
+    await click('Continue');
+    expect(layout('pt')).toEqual(['hide:public-talk', 'show:public-talk']);
+
+    await click('Hide the media display');
+    await click('Yes');
+    expect(text()).toContain('M³ added these steps');
+    expect(text()).toContain('Public talk');
+  });
+
+  it('adds nothing on "Skip this", and comes back to the parts from the TV check', async () => {
+    await askQuestion();
+    await click('Yes');
+    await click('Skip this');
+    expect(text()).toContain(TV_CHECK);
+    expect(layout('tgw')).toEqual(['opening', 'talk', 'gem']);
+
+    await click('Back');
+    expect(text()).toContain(PARTS_MW);
   });
 });

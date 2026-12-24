@@ -216,6 +216,15 @@ M³ can integrate with Zoom for automatic screen sharing:
 3. **Automatic Control** - M³ will automatically toggle screen sharing in Zoom as needed
 4. **Manual Override** - You can still manually control screen sharing using Zoom if needed
 
+### Zoom Part Steps {#zoom-part-steps}
+
+Someone presenting a part from Zoom is seen on the TV through the Zoom window, behind the media display. For each part presented from Zoom, M³ can add two steps to the media list: **Hide media display**, to click when the part starts, so the TV shows Zoom, and **Show media display**, to click once it's over. After the first is clicked, the second is marked **Next**.
+
+- **Before the meeting** - When M³ asks whether anyone will be on Zoom, answer **Yes**, then pick the parts. **Select all usual parts** and **All student parts** pick several at once, and **Add another part** adds a part of your own, such as an interview. Before the weekend meeting, the public talk is already picked.
+- **Which media go with a part** - In the midweek meeting, a section has several parts, so M³ asks which of the section's media go with each part picked and puts its steps around them. Choose **None of these** to put them at the end of the section's media. M³ doesn't ask for the public talk, the Watchtower Study or the circuit overseer's talks, which have their own section, nor for the Congregation Bible Study, whose media it knows.
+- **Where they go** - The public talk's steps go after its opening song, around the talk's media. Drag a step, or use its arrows, to move it anywhere: a part's **Show media display** step always stays after its **Hide media display** step.
+- **Any day** - To change the parts of the selected day's meeting, choose **Add media** › **Zoom part steps**. Unticking a part removes its two steps; a part ticked gets its steps at the end of its section. The bin on a step also removes both of its part's steps.
+
 ## OBS Studio Integration {#user-guide-obs-integration}
 
 ### Setting Up OBS Integration {#user-guide-obs-setup}

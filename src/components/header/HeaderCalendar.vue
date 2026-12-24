@@ -253,6 +253,20 @@
             </q-item-section>
           </q-item>
         </template>
+        <template v-if="selectedDayHasMeeting">
+          <q-item-label header>{{ t('for-remote-participants') }}</q-item-label>
+          <q-item v-close-popup clickable @click="showZoomPartSteps = true">
+            <q-item-section avatar>
+              <q-icon color="primary" name="mmm-video-meeting" />
+            </q-item-section>
+            <q-item-section>
+              <q-item-label>{{ t('zoom-part-steps') }}</q-item-label>
+              <q-item-label caption>
+                {{ t('zoom-part-steps-explain') }}
+              </q-item-label>
+            </q-item-section>
+          </q-item>
+        </template>
         <template
           v-if="
             additionalMediaForSelectedDayExists ||
@@ -415,6 +429,10 @@
     :section="section"
     @import="(data) => handleImport('jw-playlist', data)"
   />
+  <DialogZoomPartSteps
+    v-model="showZoomPartSteps"
+    dialog-id="header-calendar-zoom-part-steps"
+  />
 </template>
 <script setup lang="ts">
 import type { QMenu } from 'quasar';
@@ -444,12 +462,18 @@ import DialogRemoteVideo from 'components/dialog/DialogRemoteVideo.vue';
 import DialogSectionPicker from 'components/dialog/DialogSectionPicker.vue';
 import DialogSongPicker from 'components/dialog/DialogSongPicker.vue';
 import DialogStudyBible from 'components/dialog/DialogStudyBible.vue';
+import DialogZoomPartSteps from 'components/dialog/DialogZoomPartSteps.vue';
 import WeekCalendar from 'components/header/WeekCalendar.vue';
 import { storeToRefs } from 'pinia';
 import { useLocale } from 'src/composables/useLocale';
 import { useSpecialWeek } from 'src/composables/useSpecialWeek';
 import { SORTER } from 'src/constants/general';
-import { isCoWeek, isMemorialDay, isWeMeetingDay } from 'src/helpers/date';
+import {
+  isCoWeek,
+  isMemorialDay,
+  isMwMeetingDay,
+  isWeMeetingDay,
+} from 'src/helpers/date';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { getJwIconFromKeyword } from 'src/helpers/fonts';
 import {
@@ -526,6 +550,13 @@ const showPublicationMedia = ref(false);
 const showSongPicker = ref(false);
 const showPublicTalkMediaPicker = ref(false);
 const showJwPlaylist = ref(false);
+const showZoomPartSteps = ref(false);
+
+// The selected day has a meeting, whose parts may be presented from Zoom.
+const selectedDayHasMeeting = computed(() => {
+  const date = selectedDateObject.value?.date;
+  return !!date && (isMwMeetingDay(date) || isWeMeetingDay(date));
+});
 const jwPlaylistPath = ref('');
 const showSectionPicker = ref(false);
 const pendingFiles = ref<(File | string)[]>([]);

@@ -55,9 +55,19 @@
           v-for="(element, index) in sortableItems"
           :key="element.uniqueId"
         >
+          <!-- Render the steps of parts presented from Zoom -->
+          <MediaZoomStep
+            v-if="isZoomStep(element)"
+            :can-move-down="canMoveItem(index, 1)"
+            :can-move-up="canMoveItem(index, -1)"
+            :is-dragging="isDragging"
+            :step="element"
+            @move="(delta) => moveTopLevelItem(index, delta)"
+            @remove="removeZoomPair"
+          />
           <!-- Render dividers -->
           <MediaDivider
-            v-if="element.type === 'divider'"
+            v-else-if="element.type === 'divider'"
             :can-move-down="index < sortableItems.length - 1"
             :can-move-up="index > 0"
             :divider="element as any"
@@ -163,8 +173,18 @@ import {
   MEDIA_LIST_RESTORED_EVENT,
   trackMediaListChange,
 } from 'src/helpers/media-undo';
+import { createTemporaryNotification } from 'src/helpers/notifications';
+import {
+  fitZoomStepSortOrders,
+  formatZoomPartName,
+  isZoomStep,
+  keepZoomStepsInOrder,
+  queueZoomStepOrderCheck,
+  removeZoomPartPair,
+} from 'src/helpers/zoom-part-steps';
 import { useCurrentStateStore } from 'stores/current-state';
 import { computed, nextTick, ref, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
 
 import EmptyState from './EmptyState.vue';
 import MediaDivider from './MediaDivider.vue';
@@ -172,6 +192,9 @@ import MediaGroup from './MediaGroup.vue';
 import MediaItem from './MediaItem.vue';
 import MediaItemSkeleton from './MediaItemSkeleton.vue';
 import MediaSectionHeader from './MediaSectionHeader.vue';
+import MediaZoomStep from './MediaZoomStep.vue';
+
+const { t } = useI18n();
 
 const props = defineProps<{
   mediaFilterTerms?: string[];
@@ -277,11 +300,43 @@ let watchedMediaPersistenceQueued = false;
 // tabindex/keyboard handler and no fallback anywhere. Reassigning
 // sortableItems (rather than mutating in place) is what the existing watch
 // below picks up to persist the new order, the same as a real drag does.
+// Moving an item one place, from the keyboard: not past the list's ends, and
+// never a part's Zoom step past its other step (its show step stays after
+// its hide step).
+function canMoveItem(index: number, delta: number) {
+  const items = sortableItems.value ?? [];
+  const targetIndex = index + delta;
+  if (targetIndex < 0 || targetIndex >= items.length) return false;
+  const item = items[index];
+  const other = items[targetIndex];
+  if (!isZoomStep(item) || !isZoomStep(other)) return true;
+  return item.zoomStep.pairId !== other.zoomStep.pairId;
+}
+
+// A part's show step dropped before its hide step goes back right after it,
+// once the whole drag is in the store: the lists take the store's items again.
+function checkZoomStepOrder() {
+  const moved = keepZoomStepsInOrder(selectedDateObject.value?.mediaSections);
+  const [first] = moved;
+  if (!first) return;
+  globalThis.dispatchEvent(new CustomEvent(MEDIA_LIST_RESTORED_EVENT));
+  createTemporaryNotification({
+    message: t('zoom-step-kept-after-hide', {
+      part: formatZoomPartName(
+        t,
+        first.zoomStep,
+        selectedDateObject.value?.timerPartCounts?.lac,
+      ),
+    }),
+    type: 'info',
+  });
+}
+
 function moveTopLevelItem(index: number, delta: number) {
   if (!sortableItems.value) return;
 
   const targetIndex = index + delta;
-  if (targetIndex < 0 || targetIndex >= sortableItems.value.length) return;
+  if (!canMoveItem(index, delta)) return;
 
   const items = [...sortableItems.value];
   const [moved] = items.splice(index, 1);
@@ -297,6 +352,13 @@ function queueWatchedMediaPersistence() {
   void nextTick(() => {
     watchedMediaPersistenceQueued = false;
     handleWatchedMediaPersistence();
+  });
+}
+
+// Removing a step removes its part's other step too.
+function removeZoomPair(pairId: string) {
+  trackMediaListChange('delete', () => {
+    removeZoomPartPair(selectedDateObject.value?.mediaSections, pairId);
   });
 }
 
@@ -337,7 +399,9 @@ function updateStoreMediaOrder(items: MediaItemType[]) {
   // update: they're recorded together, as one change to undo.
   trackMediaListChange('move', () => {
     section.items = items;
+    fitZoomStepSortOrders(items);
   });
+  queueZoomStepOrderCheck(checkZoomStepOrder);
 }
 
 // Listen for sort order reset events
