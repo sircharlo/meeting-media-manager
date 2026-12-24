@@ -14,9 +14,7 @@
     transition-hide="fade"
     transition-show="fade"
   >
-    <q-card
-      class="zoom-display-setup column items-center justify-center text-center"
-    >
+    <q-card class="zoom-display-setup column no-wrap items-center text-center">
       <template v-if="finale">
         <DoneCheck v-if="finale === 'ready'" :size="64" variant="solid" />
         <q-icon v-else color="primary" name="mmm-fullscreen" size="64px" />
@@ -1101,10 +1099,15 @@ watch(
 </script>
 
 <style lang="scss" scoped>
+// Centered while it fits; in a short window (the parts picker is the tallest
+// screen) it scrolls from its top instead of wrapping into a second column
+// off the right edge (Quasar's .column wraps) or being cut off above.
 .zoom-display-setup {
   background: rgba(10, 10, 14, 0.92);
   color: #fff;
   height: 100%;
+  justify-content: safe center;
+  overflow-y: auto;
   padding: 24px;
   width: 100%;
 }
