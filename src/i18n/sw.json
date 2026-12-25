@@ -1135,6 +1135,7 @@
   "selected-media-items": "Vipengele vya media vilivyochaguliwa",
   "set-custom-background": "Chagua mandhari maalum",
   "set-custom-durations": "Weka muda maalum wa kuanza na wa mwisho",
+  "setting-unavailable-until-enabled": "Hufanya kazi tu wakati “{setting}” imewashwa. Washa hiyo ili utumie hii.",
   "setting-unavailable-while-enabled": "Haiwezi kutumika pamoja na “{setting}”. Zima hiyo ili utumie hii.",
   "setting-unavailable-while-set": "Haiwezi kutumika wakati “{setting}” imewekwa. Futa hiyo ili utumie hii.",
   "settings": "Mipangilio",
