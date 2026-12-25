@@ -685,7 +685,7 @@ Med shodom M³ vsako sekundo pregleda Zoomov seznam udeležencev, da zazna dvign
 
 Če je [časovnik shodov](#meeting-timer) omogočen, se na prikazu časovnika za predsedujočega pojavi velika roka z imenom udeleženca, gumb **Opozorilo glede dvignjene roke** v časovniku in pojavnih oknih Zooma pa jo lahko prikaže ročno. Ta del potrebuje prikaz časovnika; obvestila in gumbi delujejo tudi brez njega.
 
-Zoom marks raised hands in its own language, so M³ first needs to learn how: with your meeting open in Zoom, click **Open setup assistant**, then **Raise and lower my hand** at its raised hands step. M³ dvigne tvojo roko, prebere, kako jo Zoom označi na seznamu udeležencev in kateri meni jo spusti, nato pa jo spusti.
+Zoom označuje dvignjene roke v svojem jeziku, zato se mora M³ najprej naučiti, kako: ko je tvoj shod odprt v Zoomu, klikni **Odpri pomočnika za nastavitev**, nato pa v njegovem koraku za dvignjene roke še **Dvigni in spusti mojo roko**. M³ dvigne tvojo roko, prebere, kako jo Zoom označi na seznamu udeležencev in kateri meni jo spusti, nato pa jo spusti.
 
 **Privzeto**: `false`
 
