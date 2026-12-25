@@ -685,7 +685,7 @@ Habang may pulong, binabantayan ng M³ bawat segundo ang listahan ng mga partici
 
 Kung naka-enable ang [timer ng pulong](#meeting-timer), may lalabas ding malaking kamay at pangalan ng participant sa timer display para sa chairman, at ipinapakita ito nang mano-mano ng button na **Alerto ng nakataas na kamay** sa popup ng timer at ng Zoom. Kailangan ng bahaging ito ang timer display; gumagana ang mga notification at button kahit wala ito.
 
-Zoom marks raised hands in its own language, so M³ first needs to learn how: with your meeting open in Zoom, click **Open setup assistant**, then **Raise and lower my hand** at its raised hands step. Itataas ng M³ ang sarili mong kamay, babasahin kung paano ito minamarkahan ng Zoom sa listahan ng mga participant at kung aling item sa menu ang nagbababa nito, at saka ito ibababa uli.
+Minamarkahan ng Zoom ang nakataas na kamay sa sarili nitong wika, kaya kailangan munang alamin ng M³ kung paano: habang nakabukas ang meeting mo sa Zoom, i-click ang **Buksan ang setup assistant**, pagkatapos ay ang **Itaas at ibaba ang kamay ko** sa hakbang nito para sa mga nakataas na kamay. Itataas ng M³ ang sarili mong kamay, babasahin kung paano ito minamarkahan ng Zoom sa listahan ng mga participant at kung aling item sa menu ang nagbababa nito, at saka ito ibababa uli.
 
 **Default**: `false`
 

@@ -685,7 +685,7 @@ Zoom nu oferă o interfață adecvată de automatizare, așa că M³ controleaz�
 
 Dacă [cronometrul întrunirii](#meeting-timer) este activat, pe ecranul cronometrului pentru președinte apare și o mână mare cu numele participantului, iar un buton **Alertă mână ridicată** din ferestrele pop-up ale cronometrului și Zoom o afișează manual. Această parte necesită ecranul cronometrului; notificările și butoanele funcționează și fără el.
 
-Zoom marks raised hands in its own language, so M³ first needs to learn how: with your meeting open in Zoom, click **Open setup assistant**, then **Raise and lower my hand** at its raised hands step. M³ îți ridică propria mână, citește cum o marchează Zoom în lista participanților și ce intrare din meniu o coboară, apoi o coboară din nou.
+Zoom marchează mâinile ridicate în limba sa, așa că M³ trebuie mai întâi să învețe cum: cu întrunirea deschisă în Zoom, fă clic pe **Deschide asistentul de configurare**, apoi, la pasul pentru mâini ridicate, pe **Ridică-mi și coboară-mi mâna**. M³ îți ridică propria mână, citește cum o marchează Zoom în lista participanților și ce intrare din meniu o coboară, apoi o coboară din nou.
 
 **Implicit**: `false`
 

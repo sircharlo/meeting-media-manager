@@ -685,7 +685,7 @@ Zoom 没有提供合适的自动化接口，因此 M³ 通过 Zoom 应用的辅�
 
 如果启用了[聚会计时器](#meeting-timer)，计时器显示上还会为主席显示一只带有参与者名字的大手，计时器和 Zoom 弹出窗口中的**举手提示**按钮也可以手动显示它。这部分需要计时器显示；通知和按钮在没有计时器显示时也能使用。
 
-Zoom marks raised hands in its own language, so M³ first needs to learn how: with your meeting open in Zoom, click **Open setup assistant**, then **Raise and lower my hand** at its raised hands step. M³ 会举起你自己的手，读取 Zoom 在参与者列表中如何标示举手，以及用哪个菜单项放下举手，然后再把手放下。
+Zoom 会用自己的语言标示举手，因此 M³ 需要先学会识别：在 Zoom 中打开聚会后，点击**打开设置助手**，然后在其中的举手步骤点击**举手再放下**。M³ 会举起你自己的手，读取 Zoom 在参与者列表中如何标示举手，以及用哪个菜单项放下举手，然后再把手放下。
 
 **默认**：`false`
 
