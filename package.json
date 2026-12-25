@@ -118,7 +118,7 @@
     "electron-builder": "26.18.0",
     "eslint": "^10.17.0",
     "eslint-plugin-perfectionist": "^5.14.0",
-    "eslint-plugin-vue": "^10.13.0",
+    "eslint-plugin-vue": "^10.14.0",
     "fantasticon": "patch:fantasticon@npm%3A4.1.0#~/.yarn/patches/fantasticon-npm-4.1.0-3af043d076.patch",
     "globals": "^17.15.0",
     "happy-dom": "^21.0.4",
