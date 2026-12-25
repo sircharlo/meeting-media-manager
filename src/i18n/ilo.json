@@ -1135,6 +1135,7 @@
   "selected-media-items": "Dagiti napili a media",
   "set-custom-background": "Agpili iti custom a background",
   "set-custom-durations": "I-set dagiti custom nga oras ti panangrugi ken panaggibus",
+  "setting-unavailable-until-enabled": "Mausar laeng daytoy no naka-on ti \"{setting}\". I-on dayta tapno mausar daytoy.",
   "setting-unavailable-while-enabled": "Saan a mabalin a mausar a kadua ti \"{setting}\". I-off dayta tapno mausar daytoy.",
   "setting-unavailable-while-set": "Saan a mausar bayat a naka-set ti \"{setting}\". I-clear dayta tapno mausar daytoy.",
   "settings": "Dagiti Setting",
