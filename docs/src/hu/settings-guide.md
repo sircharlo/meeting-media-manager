@@ -685,7 +685,7 @@ A Zoom nem kínál megfelelő automatizálási felületet, ezért az M³ az akad
 
 Ha az [összejöveteli időzítő](#meeting-timer) engedélyezve van, az elnök számára az időzítő kijelzőjén is megjelenik egy nagy kéz a résztvevő nevével, az időzítő és a Zoom felugró ablakában pedig a **Kézfelemelés-jelzés** gombbal kézzel is megjeleníthető. Ehhez a részhez szükség van az időzítő kijelzőjére; az értesítések és a gombok nélküle is működnek.
 
-Zoom marks raised hands in its own language, so M³ first needs to learn how: with your meeting open in Zoom, click **Open setup assistant**, then **Raise and lower my hand** at its raised hands step. Az M³ felemeli az Ön kezét, kiolvassa, hogyan jelöli ezt a Zoom a résztvevőlistában, és melyik menüpont engedi le, majd újra leengedi.
+A Zoom a saját nyelvén jelöli a felemelt kezeket, ezért az M³-nak először meg kell tanulnia, hogyan: miközben az értekezlet meg van nyitva a Zoomban, kattintson a **Beállítási segéd megnyitása** gombra, majd a felemelt kezek lépésénél a **Kezem felemelése és leengedése** gombra. Az M³ felemeli az Ön kezét, kiolvassa, hogyan jelöli ezt a Zoom a résztvevőlistában, és melyik menüpont engedi le, majd újra leengedi.
 
 **Alapértelmezett**: `false`
 
