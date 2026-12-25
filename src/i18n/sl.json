@@ -1135,6 +1135,7 @@
   "selected-media-items": "Izbrani multimedijski elementi",
   "set-custom-background": "Izberi ozadje po meri",
   "set-custom-durations": "Nastavi začetni in končni čas po meri",
+  "setting-unavailable-until-enabled": "Deluje le, ko je vklopljena nastavitev »{setting}«. Vklopi jo, da lahko uporabljaš to.",
   "setting-unavailable-while-enabled": "Tega ni mogoče uporabljati skupaj z »{setting}«. Izklopi to nastavitev, da lahko uporabljaš to.",
   "setting-unavailable-while-set": "Ni na voljo, dokler je nastavljena možnost »{setting}«. Počisti jo, če želiš uporabiti to.",
   "settings": "Nastavitve",
