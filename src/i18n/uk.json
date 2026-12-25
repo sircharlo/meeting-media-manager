@@ -1135,6 +1135,7 @@
   "selected-media-items": "Вибрані медіаелементи",
   "set-custom-background": "Вибрати власний фон",
   "set-custom-durations": "Задати власний час початку й закінчення",
+  "setting-unavailable-until-enabled": "Працює, лише якщо ввімкнено «{setting}». Щоб скористатися цим, увімкніть те.",
   "setting-unavailable-while-enabled": "Не можна використовувати разом із «{setting}». Щоб скористатися цим, вимкніть те.",
   "setting-unavailable-while-set": "Не можна використовувати, поки задано «{setting}». Щоб скористатися цим, очистьте те значення.",
   "settings": "Налаштування",
