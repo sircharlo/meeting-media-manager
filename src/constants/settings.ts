@@ -552,25 +552,21 @@ export const settingsDefinitions: SettingsItems = {
     subgroup: 'remoteViewDisplay',
     type: 'slider',
   },
+  // The raised hands come from the Zoom Meeting Manager's raised-hand helper:
+  // greyed out, with a link to it, until it's on, so the remote view's
+  // raised hands can be found from here (#11760).
   remoteViewShowHands: {
-    depends: [
-      'remoteViewEnable',
-      'zoomMeetingManagerEnable',
-      'zoomMeetingManagerHandAlert',
-    ],
+    depends: 'remoteViewEnable',
     group: 'remoteView',
+    needs: ['zoomMeetingManagerEnable', 'zoomMeetingManagerHandAlert'],
     platforms: ['win32'],
     subgroup: 'remoteViewDisplay',
     type: 'toggle',
   },
   remoteViewHandsAsList: {
-    depends: [
-      'remoteViewEnable',
-      'remoteViewShowHands',
-      'zoomMeetingManagerEnable',
-      'zoomMeetingManagerHandAlert',
-    ],
+    depends: ['remoteViewEnable', 'remoteViewShowHands'],
     group: 'remoteView',
+    needs: ['zoomMeetingManagerEnable', 'zoomMeetingManagerHandAlert'],
     platforms: ['win32'],
     subgroup: 'remoteViewDisplay',
     type: 'toggle',

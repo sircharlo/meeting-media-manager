@@ -130,6 +130,22 @@ export const getBlockingSettingReasons = (
     setting,
   }));
 
+/**
+ * The first setting (see `needs`) still to turn on before this one works,
+ * e.g. the Zoom Meeting Manager, then its raised-hand helper, for the remote
+ * view's raised hands. Unlike a `disableWhen` blocker, it locks the setting
+ * even while it's on: that value clashes with nothing, it only waits.
+ */
+export const getMissingNeed = (
+  settings: null | Partial<SettingsValues> | undefined,
+  settingId: keyof SettingsValues,
+): keyof SettingsValues | undefined => {
+  if (!settings) return undefined;
+  return settingsDefinitions[settingId]?.needs?.find(
+    (need) => !isSettingInEffect(settings, need),
+  );
+};
+
 export const getRules = (
   rules: SettingsItemRule[] | undefined,
   disableMediaFetching: boolean | undefined,
