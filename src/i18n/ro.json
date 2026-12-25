@@ -1135,6 +1135,7 @@
   "selected-media-items": "Elementele media selectate",
   "set-custom-background": "Selectează un fundal personalizat",
   "set-custom-durations": "Setează ore de început și de sfârșit personalizate",
+  "setting-unavailable-until-enabled": "Funcționează doar când setarea „{setting}” este activată. Activează acea setare pentru a o folosi pe aceasta.",
   "setting-unavailable-while-enabled": "Nu poate fi folosit împreună cu „{setting}”. Dezactivează acea setare pentru a o folosi pe aceasta.",
   "setting-unavailable-while-set": "Nu poate fi folosit cât timp este setat „{setting}”. Șterge-l pentru a folosi aceasta.",
   "settings": "Setări",
