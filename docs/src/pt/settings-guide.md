@@ -582,7 +582,7 @@ Cada coisa que ela mostra tem sua própria configuração:
 
 - **Mostrar o temporizador da reunião**: a parte que está sendo cronometrada, o tempo restante e o tempo excedido, durante a reunião. Só aparece quando o temporizador da reunião está ativado.
 - **Mostrar a contagem regressiva para a reunião**: antes da reunião, uma contagem regressiva até o horário de início, de acordo com a programação das reuniões. **Iniciar a contagem regressiva estes minutos antes** define quando ela aparece.
-- **Mostrar as mãos levantadas no Zoom**: os participantes do Zoom que estão com a mão levantada, na ordem em que levantaram. Só aparece quando o assistente de mãos levantadas do Gerenciador de Reuniões do Zoom está ativado (Windows).
+- **Mostrar as mãos levantadas no Zoom**: os participantes do Zoom que estão com a mão levantada, na ordem em que levantaram (Windows). Fica acinzentada até o [assistente de mãos levantadas](#zoom-meeting-manager-hand-alert) do Gerenciador de Reuniões do Zoom estar ativado, com um link para a configuração que precisa ser ativada primeiro.
 - **Sempre mostrar as mãos levantadas em uma lista**: mostra essas mãos levantadas na lista numerada ao lado do temporizador mesmo sem o **Layout de foco** e sem uma imagem ou um vídeo, em vez da mão amarela grande e da linha de nomes. Vem desativada por padrão. Só aparece quando **Mostrar as mãos levantadas no Zoom** está ativada e o **Layout de foco**, que sempre as lista, está desativado.
 - **Mostrar a janela de mídia** (beta): as imagens e os vídeos que a janela de mídia mostra (veja [Janela de mídia](#remote-view-media)).
 

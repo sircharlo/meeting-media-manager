@@ -582,7 +582,7 @@ Ce afișează are o setare proprie pentru fiecare parte:
 
 - **Afișează cronometrul întrunirii**: partea cronometrată, timpul rămas și depășirea timpului, în timpul întrunirii. Este oferită doar când cronometrul întrunirii este activat.
 - **Afișează numărătoarea inversă până la întrunire**: înainte de întrunire, o numărătoare inversă până la ora de începere, conform programului întrunirilor. **Pornește numărătoarea inversă cu acest număr de minute înainte** stabilește când apare.
-- **Afișează mâinile ridicate din Zoom**: participanții Zoom care au mâna ridicată, în ordinea în care au ridicat-o. Este oferită doar când alerta de mâini ridicate a Managerului întrunirilor Zoom este activată (Windows).
+- **Afișează mâinile ridicate din Zoom**: participanții Zoom care au mâna ridicată, în ordinea în care au ridicat-o (Windows). Rămâne gri până când [asistentul pentru mâini ridicate](#zoom-meeting-manager-hand-alert) al Managerului întrunirilor Zoom este activat, cu un link către setarea care trebuie activată mai întâi.
 - **Afișează întotdeauna mâinile ridicate ca listă**: afișează aceste mâini ridicate în lista numerotată de lângă cronometru chiar și fără **Aranjamentul focalizat** sau o imagine ori un videoclip, în locul mâinii galbene mari și al rândului cu nume. Este dezactivată în mod implicit. Este oferită doar când **Afișează mâinile ridicate din Zoom** este activată, iar **Aranjamentul focalizat**, care le listează întotdeauna, este dezactivat.
 - **Afișează fereastra media** (beta): imaginile și videoclipurile pe care le arată fereastra media (vezi [Fereastra media](#remote-view-media)).
 

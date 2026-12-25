@@ -1135,6 +1135,7 @@
   "selected-media-items": "Elementi multimediali selezionati",
   "set-custom-background": "Seleziona uno sfondo personalizzato",
   "set-custom-durations": "Imposta orari di inizio e fine personalizzati",
+  "setting-unavailable-until-enabled": "Funziona solo se l'opzione \"{setting}\" è attiva. Attiva quell'opzione per usare questa.",
   "setting-unavailable-while-enabled": "Non può essere usata insieme a \"{setting}\". Disattiva quell'opzione per usare questa.",
   "setting-unavailable-while-set": "Non può essere usata mentre \"{setting}\" è impostata. Svuota quell'opzione per usare questa.",
   "settings": "Impostazioni",

@@ -1135,6 +1135,7 @@
   "selected-media-items": "Te mau media i mā’itihia",
   "set-custom-background": "’A mā’iti i te hō’ē tu’atira’a iho",
   "set-custom-durations": "’A fa’anahe i te hora ha’amata’ara’a ’e te hora fa’a’otira’a ta’a ’ē",
+  "setting-unavailable-until-enabled": "E ’ohipa noa teie ’ia fa’atupuhia te \"{setting}\". ’A fa’atupu i te reira nō te fa’a’ohipa i teie.",
   "setting-unavailable-while-enabled": "’Aita e nehenehe e fa’aohie-pa’hia e o ‘{setting}’. A tapono i taua tuha’a ra nō te fa’aohie i teie.",
   "setting-unavailable-while-set": "E’ita e nehenehe e fa’a’ohipa i teie ’a vai noa ai \"{setting}\". ’A fa’a’ore i te reira nō te fa’a’ohipa i teie.",
   "settings": "Te mau fa’anahora’a",

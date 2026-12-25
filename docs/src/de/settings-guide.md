@@ -582,7 +582,7 @@ Was sie anzeigt, hat für jeden Teil eine eigene Einstellung:
 
 - **Zusammenkunfts-Timer anzeigen**: der Programmpunkt, dessen Zeit gemessen wird, die verbleibende Zeit und die Überziehung, während der Zusammenkunft. Die Option wird nur angeboten, wenn der Zusammenkunfts-Timer eingeschaltet ist.
 - **Countdown bis zur Zusammenkunft anzeigen**: vor der Zusammenkunft ein Countdown bis zu ihrem Beginn, laut dem Zusammenkunftsplan. **Countdown so viele Minuten vorher starten** legt fest, wann er erscheint.
-- **Erhobene Hände aus Zoom anzeigen**: die Zoom-Teilnehmer, die die Hand erhoben haben, in der Reihenfolge, in der sie sie erhoben haben. Die Option wird nur angeboten, wenn der Helfer für erhobene Hände des Zoom Meeting Managers eingeschaltet ist (Windows).
+- **Erhobene Hände aus Zoom anzeigen**: die Zoom-Teilnehmer, die die Hand erhoben haben, in der Reihenfolge, in der sie sie erhoben haben (Windows). Die Option bleibt ausgegraut, bis der [Helfer für erhobene Hände](#zoom-meeting-manager-hand-alert) des Zoom Meeting Managers eingeschaltet ist, mit einem Link zu der Einstellung, die zuerst eingeschaltet werden muss.
 - **Erhobene Hände immer als Liste anzeigen**: zeigt diese erhobenen Hände auch ohne **Fokusansicht** und ohne Bild oder Video in der nummerierten Liste neben dem Timer an, statt der großen gelben Hand und der Namenszeile. Standardmäßig ausgeschaltet. Die Option wird nur angeboten, wenn **Erhobene Hände aus Zoom anzeigen** eingeschaltet und die **Fokusansicht**, die sie immer auflistet, ausgeschaltet ist.
 - **Medienfenster anzeigen** (Beta): die Bilder und Videos, die das Medienfenster zeigt (siehe [Medienfenster](#remote-view-media)).
 
