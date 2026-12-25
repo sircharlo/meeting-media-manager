@@ -582,7 +582,7 @@ Mindennek, amit mutat, saját beállítása van:
 
 - **Az összejöveteli időzítő megjelenítése**: az összejövetel alatt a mért programrész, a hátralévő idő és a túllépés. Csak akkor érhető el, ha az összejöveteli időzítő be van kapcsolva.
 - **Visszaszámlálás megjelenítése az összejövetel kezdetéig**: az összejövetel előtt visszaszámlálás a kezdési időpontig, az összejöveteli ütemezés alapján. **A visszaszámlálás ennyi perccel előtte induljon** határozza meg, mikor jelenik meg.
-- **A Zoomban felemelt kezek megjelenítése**: azok a Zoom-résztvevők, akiknek fel van emelve a kezük, abban a sorrendben, ahogy felemelték. Csak akkor érhető el, ha a Zoom-értekezletkezelő kézfelemelés-segédje be van kapcsolva (Windows).
+- **A Zoomban felemelt kezek megjelenítése**: azok a Zoom-résztvevők, akiknek fel van emelve a kezük, abban a sorrendben, ahogy felemelték (Windows). Szürkén jelenik meg, amíg a Zoom-értekezletkezelő [kézfelemelés-segédje](#zoom-meeting-manager-hand-alert) nincs bekapcsolva, és egy hivatkozás vezet ahhoz a beállításhoz, amelyet előbb be kell kapcsolni.
 - **A felemelt kezek megjelenítése mindig listában**: a felemelt kezeket a **Fókuszált elrendezés**, illetve kép vagy videó nélkül is az időzítő melletti számozott listában jeleníti meg, a nagy sárga kéz és a nevek sora helyett. Alapértelmezés szerint ki van kapcsolva. Csak akkor érhető el, ha **A Zoomban felemelt kezek megjelenítése** be van kapcsolva, a **Fókuszált elrendezés** pedig, amely mindig listázza őket, ki van kapcsolva.
 - **A médiaablak megjelenítése** (béta): a médiaablakban látható képek és videók (lásd: [Médiaablak](#remote-view-media)).
 

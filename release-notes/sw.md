@@ -4,7 +4,7 @@
 
 Kwa orodha kamili ya mabadiliko kati ya matoleo, angalia faili letu la CHANGELOG.md kwenye GitHub.
 
-## TOLEO LIJALO
+## v26.12.5
 
 ### ✨ Vipengele Vipya
 

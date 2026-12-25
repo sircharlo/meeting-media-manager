@@ -582,7 +582,7 @@ Vse, kar prikazuje, ima svojo nastavitev:
 
 - **Prikaži časovnik shodov**: točka, ki se ji meri čas, preostali čas in prekoračitev, med shodom. Na voljo je le, ko je časovnik shodov vklopljen.
 - **Prikaži odštevanje do začetka shoda**: pred shodom odštevanje do njegovega začetka glede na urnik shodov. **Odštevanje začni toliko minut prej** določa, kdaj se prikaže.
-- **Prikaži dvignjene roke iz Zooma**: udeleženci Zooma, ki imajo dvignjeno roko, po vrstnem redu, kot so jo dvignili. Na voljo je le, ko je vklopljen pomočnik za dvignjene roke v Upravitelju Zoom shoda (Windows).
+- **Prikaži dvignjene roke iz Zooma**: udeleženci Zooma, ki imajo dvignjeno roko, po vrstnem redu, kot so jo dvignili (Windows). Dokler [pomočnik za dvignjene roke](#zoom-meeting-manager-hand-alert) v Upravitelju Zoom shoda ni vklopljen, je ta nastavitev siva in onemogočena, ob njej pa je povezava do nastavitve, ki jo je treba vklopiti najprej.
 - **Dvignjene roke vedno prikaži kot seznam**: dvignjene roke prikaže na oštevilčenem seznamu ob časovniku, tudi kadar je **Osrednji prikaz** izklopljen in ni slike ali videoposnetka, namesto velike rumene roke in vrstice z imeni. Privzeto je izklopljena. Na voljo je le, ko je vklopljena nastavitev **Prikaži dvignjene roke iz Zooma**, **Osrednji prikaz**, ki jih vedno našteje, pa je izklopljen.
 - **Prikaži multimedijsko okno** (beta): slike in videoposnetki, ki jih prikazuje multimedijsko okno (glej [Multimedijsko okno](#remote-view-media)).
 

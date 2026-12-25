@@ -1135,6 +1135,7 @@
   "selected-media-items": "Mga napiling media item",
   "set-custom-background": "Pumili ng custom background",
   "set-custom-durations": "Itakda ang custom na oras ng simula at pagtatapos",
+  "setting-unavailable-until-enabled": "Gumagana lang ito kapag naka-on ang \"{setting}\". I-on iyon para magamit ito.",
   "setting-unavailable-while-enabled": "Hindi puwedeng gamitin kasabay ng \"{setting}\". I-off iyon para magamit ito.",
   "setting-unavailable-while-set": "Hindi ito magagamit habang naka-set ang \"{setting}\". I-clear iyon para magamit ito.",
   "settings": "Mga Setting",

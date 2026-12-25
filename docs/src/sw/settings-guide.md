@@ -582,7 +582,7 @@ Kinachoonyesha kina mpangilio wake kwa kila sehemu:
 
 - **Onyesha kipima muda cha mkutano**: sehemu inayopimwa muda, muda uliobaki na muda wa ziada, wakati wa mkutano. Hutolewa tu wakati kipima muda cha mkutano kikiwa kimewashwa.
 - **Onyesha hesabu kushuka hadi mkutano**: kabla ya mkutano, hesabu kushuka hadi muda wake wa kuanza, kutoka kwa ratiba ya mkutano. **Anza hesabu kushuka dakika hizi kabla** huweka wakati inapoonekana.
-- **Onyesha mikono iliyoinuliwa kutoka Zoom**: washiriki wa Zoom ambao mkono wao umeinuliwa, kwa mpangilio walioinua. Hutolewa tu wakati tahadhari ya mikono iliyoinuliwa ya Kidhibiti cha Mikutano cha Zoom ikiwa imewashwa (Windows).
+- **Onyesha mikono iliyoinuliwa kutoka Zoom**: washiriki wa Zoom ambao mkono wao umeinuliwa, kwa mpangilio walioinua (Windows). Huonekana kwa rangi ya kijivu hadi [msaidizi wa mikono iliyoinuliwa](#zoom-meeting-manager-hand-alert) wa Kidhibiti cha Mikutano cha Zoom awashwe, pamoja na kiungo cha mpangilio unaopaswa kuwashwa kwanza.
 - **Onyesha mikono iliyoinuliwa kama orodha kila wakati**: huonyesha mikono hiyo iliyoinuliwa kwenye orodha yenye nambari kando ya kipima muda hata bila **Mpangilio wa umakini** na bila picha au video, badala ya mkono mkubwa wa njano na mstari wa majina. Imezimwa kwa chaguo-msingi. Hutolewa tu wakati **Onyesha mikono iliyoinuliwa kutoka Zoom** imewashwa na **Mpangilio wa umakini**, ambao huiorodhesha kila wakati, umezimwa.
 - **Onyesha dirisha la media** (beta): picha na video ambazo dirisha la media huonyesha (ona [Dirisha la Media](#remote-view-media)).
 

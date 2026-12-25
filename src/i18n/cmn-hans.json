@@ -1135,6 +1135,7 @@
   "selected-media-items": "已选媒体项目",
   "set-custom-background": "选择自定义背景",
   "set-custom-durations": "设置自定义开始和结束时间",
+  "setting-unavailable-until-enabled": "只有开启“{setting}”后才能使用。要使用此项，请先开启该设置。",
   "setting-unavailable-while-enabled": "无法与“{setting}”同时使用。要使用此项，请先关闭该设置。",
   "setting-unavailable-while-set": "设置了“{setting}”时无法使用此项。请先清除该设置。",
   "settings": "设置",

@@ -582,7 +582,7 @@ Chaque élément affiché a son propre paramètre :
 
 - **Afficher le minuteur de réunion** : la partie chronométrée, le temps restant et le dépassement, pendant la réunion. Il n'est proposé que lorsque le minuteur de réunion est activé.
 - **Afficher le compte à rebours avant la réunion** : avant la réunion, un compte à rebours jusqu'à son heure de début, d'après le programme des réunions. **Démarrer le compte à rebours ce nombre de minutes avant** détermine quand il apparaît.
-- **Afficher les mains levées dans Zoom** : les participants Zoom qui ont levé la main, dans l'ordre où ils l'ont fait. Il n'est proposé que lorsque la gestion des mains levées du Gestionnaire de réunions Zoom est activée (Windows).
+- **Afficher les mains levées dans Zoom** : les participants Zoom qui ont levé la main, dans l'ordre où ils l'ont fait (Windows). Il reste grisé tant que la [gestion des mains levées](#zoom-meeting-manager-hand-alert) du Gestionnaire de réunions Zoom n'est pas activée, avec un lien vers le réglage à activer d'abord.
 - **Toujours afficher les mains levées sous forme de liste** : affiche ces mains levées dans la liste numérotée à côté du minuteur, même sans l'**Affichage ciblé**, ni image ou vidéo, au lieu de la grande main jaune et de la ligne de noms. Désactivé par défaut. Il n'est proposé que lorsque **Afficher les mains levées dans Zoom** est activé et que l'**Affichage ciblé**, qui les présente toujours en liste, est désactivé.
 - **Afficher la fenêtre multimédia** (bêta) : les images et vidéos qu'affiche la fenêtre multimédia (voir [Fenêtre multimédia](#remote-view-media)).
 

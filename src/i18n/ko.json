@@ -1135,6 +1135,7 @@
   "selected-media-items": "선택한 미디어 항목",
   "set-custom-background": "사용자 지정 배경 화면 선택",
   "set-custom-durations": "사용자 지정 시작 및 종료 시간 설정",
+  "setting-unavailable-until-enabled": "‘{setting}’ 설정이 켜져 있어야 작동합니다. 이 기능을 사용하려면 해당 설정을 켜십시오.",
   "setting-unavailable-while-enabled": "‘{setting}’ 설정과 함께 사용할 수 없습니다. 이 기능을 사용하려면 해당 설정을 끄십시오.",
   "setting-unavailable-while-set": "‘{setting}’ 값이 설정되어 있으면 사용할 수 없습니다. 이 기능을 사용하려면 해당 값을 지우십시오.",
   "settings": "설정",
