@@ -1844,7 +1844,7 @@
   "zoomMeetingManagerEnable": "Zoomミーティングマネージャー連携を有効にする",
   "zoomMeetingManagerEnable-explain": "ベータ版のZoomミーティングマネージャー連携を有効にします。",
   "zoomMeetingManagerHandAlert": "挙手ヘルパー",
-  "zoomMeetingManagerHandAlert-explain": "During a meeting, M³ watches Zoom's participants list for raised hands. When someone raises their hand, a notification in M³ lets you unmute that participant with one click, and later mute them again and lower their hand. The Zoom button on the action island lists the raised hands too. If the meeting timer is enabled, a large hand with the participant's name also appears on the timer display for the chairman. M³ first needs to learn how Zoom marks raised hands in your language: the setup assistant does this with you.",
+  "zoomMeetingManagerHandAlert-explain": "集会中，M³はZoomの参加者リストで挙手を監視します。誰かが挙手すると，M³の通知からワンクリックでその参加者のミュートを解除でき，後で再度ミュートして挙手を下ろすことができます。アクションアイランドのZoomボタンにも挙手している人が表示されます。集会タイマーが有効な場合は，参加者の名前付きの大きな手も司会者用にタイマー画面に表示されます。M³はまず，Zoomがあなたの言語で挙手をどのように表示するかを学習する必要があります。これはセットアップアシスタントが一緒に行います。",
   "zoomMeetingManagerHandAlertNotifyOnly": "挙手は通知のみ",
   "zoomMeetingManagerHandAlertNotifyOnly-explain": "M³は引き続き，通知とタイマー表示で挙手した人を表示しますが，参加者のミュートを解除したり手を下げさせたりするボタンは表示されません。それらはZoomでご自身で操作してください。参加者の音声と挙手を自分で管理したい場合は，これをオンにしてください。",
   "zoomMeetingManagerMeetingId": "ZoomミーティングID",
