@@ -582,7 +582,7 @@ Addaan ti tunggal paset nga ipakpakitana iti bukodna a setting:
 
 - **Ipakita ti timer ti gimong**: ti paset nga or-orasan, ti nabati nga oras, ken ti sobra nga oras, bayat ti gimong. Maipaay laeng daytoy no naka-on ti timer ti gimong.
 - **Ipakita ti countdown ti gimong**: sakbay ti gimong, maysa a countdown agingga iti oras ti pangrugianna, a maibatay iti eskediul ti gimong. Ti **Rugian ti countdown iti kastoy a minuto sakbayna** ti mangikeddeng no kaano nga agparang dayta.
-- **Ipakita dagiti nakangato nga ima manipud iti Zoom**: dagiti participant iti Zoom a nakangato ti imada, iti urnos ti panangingatoda. Maipaay laeng daytoy no naka-on ti Katulongan iti nakangato nga ima ti Zoom Meeting Manager (Windows).
+- **Ipakita dagiti nakangato nga ima manipud iti Zoom**: dagiti participant iti Zoom a nakangato ti imada, iti urnos ti panangingatoda (Windows). Agparang daytoy a naka-gray agingga a ma-on ti [Katulongan iti nakangato nga ima](#zoom-meeting-manager-hand-alert) ti Zoom Meeting Manager, nga addaan iti link iti setting a masapul nga i-on nga umuna.
 - **Kanayon nga ipakita dagiti nakangato nga ima a kas listaan**: ipakitana dagita a nakangato nga ima iti listaan nga addaan iti numero iti abay ti timer uray awan ti **Focus layout** ken awan ti ladawan wenno video, imbes a ti dakkel a duyaw nga ima ken ti linia dagiti nagan. Naka-off daytoy a kas default. Maipaay laeng daytoy no naka-on ti **Ipakita dagiti nakangato nga ima manipud iti Zoom** ken naka-off ti **Focus layout**, a kanayon a mangilista kadagitoy.
 - **Ipakita ti window ti media** (beta): dagiti ladawan ken video nga ipakpakita ti window ti media (kitaem ti [Window ti Media](#remote-view-media)).
 
