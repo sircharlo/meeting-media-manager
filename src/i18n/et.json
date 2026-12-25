@@ -1135,6 +1135,7 @@
   "selected-media-items": "Valitud meediaüksused",
   "set-custom-background": "Vali kohandatud taustapilt",
   "set-custom-durations": "Salvesta kohandatud algus- ja lõpuajad",
+  "setting-unavailable-until-enabled": "Töötab ainult siis, kui seade „{setting}“ on sisse lülitatud. Selle kasutamiseks lülita too seade sisse.",
   "setting-unavailable-while-enabled": "Ei saa kasutada koos seadega „{setting}“. Selle kasutamiseks lülita too seade välja.",
   "setting-unavailable-while-set": "Ei saa kasutada, kui seade „{setting}“ on määratud. Selle kasutamiseks tühjenda too seade.",
   "settings": "Seaded",

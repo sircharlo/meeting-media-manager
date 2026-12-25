@@ -1135,6 +1135,7 @@
   "selected-media-items": "Ausgewählte Medienelemente",
   "set-custom-background": "Eigenen Hintergrund auswählen",
   "set-custom-durations": "Eigene Start- und Endzeiten festlegen",
+  "setting-unavailable-until-enabled": "Funktioniert nur, wenn \"{setting}\" aktiviert ist. Aktivieren Sie die andere Einstellung, um diese zu verwenden.",
   "setting-unavailable-while-enabled": "Kann nicht zusammen mit \"{setting}\" verwendet werden. Deaktivieren Sie die andere Einstellung, um diese zu verwenden.",
   "setting-unavailable-while-set": "Kann nicht verwendet werden, solange \"{setting}\" festgelegt ist. Leeren Sie diese Einstellung, um diese Option zu nutzen.",
   "settings": "Einstellungen",

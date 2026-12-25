@@ -582,7 +582,7 @@ May sariling setting ang bawat bahagi ng ipinapakita nito:
 
 - **Ipakita ang timer ng pulong**: ang bahaging inoorasan, ang natitirang oras, at ang paglampas sa oras, habang may pulong. Iniaalok lang ito kapag naka-on ang timer ng pulong.
 - **Ipakita ang countdown bago ang pulong**: bago ang pulong, isang countdown hanggang sa oras ng pagsisimula nito, ayon sa iskedyul ng pulong. Itinatakda ng **Simulan ang countdown ilang minuto bago ang pulong** kung kailan ito lalabas.
-- **Ipakita ang mga nakataas na kamay mula sa Zoom**: ang mga participant sa Zoom na nakataas ang kamay, ayon sa pagkakasunod-sunod ng pagtataas nila. Iniaalok lang ito kapag naka-on ang Pagbabantay sa nakataas na kamay ng Zoom Meeting Manager (Windows).
+- **Ipakita ang mga nakataas na kamay mula sa Zoom**: ang mga participant sa Zoom na nakataas ang kamay, ayon sa pagkakasunod-sunod ng pagtataas nila (Windows). Naka-gray ito hangga't hindi pa naka-on ang [Pagbabantay sa nakataas na kamay](#zoom-meeting-manager-hand-alert) ng Zoom Meeting Manager, at may link ito papunta sa setting na kailangang i-on muna.
 - **Laging ipakita ang mga nakataas na kamay bilang listahan**: ipinapakita ang mga nakataas na kamay sa listahang may numero sa tabi ng timer kahit walang **Focus layout** at walang larawan o video, sa halip na ang malaking dilaw na kamay at ang linya ng mga pangalan. Naka-off ito bilang default. Iniaalok lang ito kapag naka-on ang **Ipakita ang mga nakataas na kamay mula sa Zoom** at naka-off ang **Focus layout**, na laging naglilista sa mga ito.
 - **Ipakita ang media window** (beta): ang mga larawan at video na ipinapakita ng media window (tingnan ang [Media Window](#remote-view-media)).
 

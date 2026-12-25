@@ -582,7 +582,7 @@ O que mostra tem uma definição própria para cada parte:
 
 - **Mostrar o temporizador da reunião**: a parte que está a ser cronometrada, o tempo restante e o tempo excedido, durante a reunião. Só é proposto quando o temporizador da reunião está ativado.
 - **Mostrar a contagem decrescente para a reunião**: antes da reunião, uma contagem decrescente até à hora de início, de acordo com o horário das reuniões. **Iniciar a contagem decrescente estes minutos antes** define quando aparece.
-- **Mostrar as mãos levantadas no Zoom**: os participantes do Zoom com a mão levantada, pela ordem em que a levantaram. Só é proposto quando o auxiliar de mãos levantadas do Gestor de Reuniões do Zoom está ativado (Windows).
+- **Mostrar as mãos levantadas no Zoom**: os participantes do Zoom com a mão levantada, pela ordem em que a levantaram (Windows). Fica a cinzento até o [auxiliar de mãos levantadas](#zoom-meeting-manager-hand-alert) do Gestor de Reuniões do Zoom estar ativado, com uma ligação para a definição que é preciso ativar primeiro.
 - **Mostrar sempre as mãos levantadas numa lista**: mostra essas mãos levantadas na lista numerada ao lado do temporizador, mesmo sem a **Disposição de foco** e sem uma imagem ou um vídeo, em vez da mão amarela grande e da linha de nomes. Está desativada por defeito. Só é proposta quando **Mostrar as mãos levantadas no Zoom** está ativada e a **Disposição de foco**, que as lista sempre, está desativada.
 - **Mostrar a janela de multimédia** (beta): as imagens e os vídeos que a janela de multimédia mostra (consulte [Janela de Multimédia](#remote-view-media)).
 

@@ -582,7 +582,7 @@ Cada cosa que muestra tiene su propio ajuste:
 
 - **Mostrar el cronómetro de la reunión**: la parte que se está cronometrando, el tiempo restante y el tiempo extra, durante la reunión. Solo se ofrece cuando el cronómetro de la reunión está activado.
 - **Mostrar la cuenta regresiva para la reunión**: antes de la reunión, una cuenta regresiva hasta su hora de inicio, según el horario de las reuniones. **Empezar la cuenta regresiva estos minutos antes** indica cuándo aparece.
-- **Mostrar las manos levantadas en Zoom**: los participantes de Zoom que tienen la mano levantada, en el orden en que la levantaron. Solo se ofrece cuando el ayudante para manos levantadas del Administrador de reuniones de Zoom está activado (Windows).
+- **Mostrar las manos levantadas en Zoom**: los participantes de Zoom que tienen la mano levantada, en el orden en que la levantaron (Windows). Aparece atenuada hasta que se activa el [ayudante para manos levantadas](#zoom-meeting-manager-hand-alert) del Administrador de reuniones de Zoom, con un enlace a la opción que hay que activar primero.
 - **Mostrar siempre las manos levantadas en una lista**: muestra esas manos levantadas en la lista numerada junto al cronómetro, incluso sin la **Vista enfocada** ni una imagen o un video, en lugar de la mano amarilla grande y la línea de nombres. Está desactivada de forma predeterminada. Solo se ofrece cuando **Mostrar las manos levantadas en Zoom** está activada y la **Vista enfocada**, que siempre las muestra en una lista, está desactivada.
 - **Mostrar la ventana de archivos multimedia** (beta): las imágenes y los videos que muestra la ventana de archivos multimedia (consulta [Ventana de archivos multimedia](#remote-view-media)).
 

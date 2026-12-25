@@ -1135,6 +1135,7 @@
   "selected-media-items": "Geselecteerde media-items",
   "set-custom-background": "Aangepaste achtergrond instellen",
   "set-custom-durations": "Aangepaste start- en eindtijden instellen",
+  "setting-unavailable-until-enabled": "Werkt alleen als \"{setting}\" aan staat. Schakel die in om dit te gebruiken.",
   "setting-unavailable-while-enabled": "Kan niet samen met \"{setting}\" worden gebruikt. Schakel die uit om dit te gebruiken.",
   "setting-unavailable-while-set": "Kan niet worden gebruikt zolang \"{setting}\" is ingesteld. Wis die instelling om dit te gebruiken.",
   "settings": "Instellingen",

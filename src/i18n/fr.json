@@ -1135,6 +1135,7 @@
   "selected-media-items": "Éléments multimédias sélectionnés",
   "set-custom-background": "Choisir un arrière-plan",
   "set-custom-durations": "Définir des temps de début et de fin personnalisés",
+  "setting-unavailable-until-enabled": "Ne fonctionne que si l'option « {setting} » est activée. Activez-la pour pouvoir utiliser celle-ci.",
   "setting-unavailable-while-enabled": "Ne peut pas être utilisé en même temps que « {setting} ». Désactivez ce dernier pour pouvoir utiliser cette option.",
   "setting-unavailable-while-set": "Ne peut pas être utilisé tant qu'une valeur est définie pour « {setting} ». Effacez-la pour pouvoir utiliser cette option.",
   "settings": "Paramètres",

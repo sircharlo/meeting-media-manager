@@ -582,7 +582,7 @@ Wat het toont, heeft voor elk onderdeel een eigen instelling:
 
 - **Vergadertimer tonen**: het onderdeel dat getimed wordt, de resterende tijd en de overtijd, tijdens de vergadering. Dit wordt alleen aangeboden als de vergadertimer aan staat.
 - **Aftellen tot de vergadering tonen**: vóór de vergadering het aftellen tot de begintijd, volgens het vergaderschema. **Begin zoveel minuten van tevoren met aftellen** bepaalt wanneer het verschijnt.
-- **Opgestoken handen uit Zoom tonen**: de Zoom-deelnemers die hun hand hebben opgestoken, in de volgorde waarin ze dat deden. Dit wordt alleen aangeboden als de hulp bij opgestoken handen van de Zoom-vergaderbeheerder aan staat (Windows).
+- **Opgestoken handen uit Zoom tonen**: de Zoom-deelnemers die hun hand hebben opgestoken, in de volgorde waarin ze dat deden (Windows). Dit blijft grijs tot de [hulp bij opgestoken handen](#zoom-meeting-manager-hand-alert) van de Zoom-vergaderbeheerder aan staat, met een link naar de instelling die eerst aan moet.
 - **Opgestoken handen altijd als lijst tonen**: toont die opgestoken handen ook zonder **Focusindeling** en zonder foto of video in de genummerde lijst naast de timer, in plaats van de grote gele hand en de regel met namen. Staat standaard uit. Dit wordt alleen aangeboden als **Opgestoken handen uit Zoom tonen** aan staat en **Focusindeling**, waarin ze altijd in een lijst staan, uit staat.
 - **Mediavenster tonen** (bèta): de foto's en video's die het mediavenster toont (zie [Mediavenster](#remote-view-media)).
 

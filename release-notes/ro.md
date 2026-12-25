@@ -4,7 +4,7 @@
 
 Pentru lista completă a modificărilor dintre versiuni, vezi fișierul nostru CHANGELOG.md pe GitHub.
 
-## VERSIUNE VIITOARE
+## v26.12.5
 
 ### ✨ Funcții noi
 

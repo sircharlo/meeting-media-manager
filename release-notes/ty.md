@@ -4,7 +4,7 @@
 
 Nō te tā’āto’ara’a o te mau fa’ahopura’a i rotopū i te mau version, a hi’o i tā māua putu’ite CHANGELOG.md i ni’a i GitHub.
 
-## VERSION API TA MURI MAI
+## v26.12.5
 
 ### ✨ Te mau rave’a ’āpī
 

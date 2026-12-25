@@ -582,7 +582,7 @@ Ogni cosa che mostra ha una sua impostazione:
 
 - **Mostra il timer dell'adunanza**: la parte cronometrata, il tempo rimanente e il tempo di superamento, durante l'adunanza. È disponibile solo quando il timer dell'adunanza è attivo.
 - **Mostra il conto alla rovescia per l'adunanza**: prima dell'adunanza, un conto alla rovescia fino all'orario di inizio, in base al programma delle adunanze. **Avvia il conto alla rovescia questi minuti prima** stabilisce quando compare.
-- **Mostra le mani alzate in Zoom**: i partecipanti Zoom che hanno la mano alzata, nell'ordine in cui l'hanno alzata. È disponibile solo quando l'assistente per le mani alzate dello Zoom Meeting Manager è attivo (Windows).
+- **Mostra le mani alzate in Zoom**: i partecipanti Zoom che hanno la mano alzata, nell'ordine in cui l'hanno alzata (Windows). Appare in grigio finché l'[assistente per le mani alzate](#zoom-meeting-manager-hand-alert) dello Zoom Meeting Manager non è attivo, con un link all'impostazione da attivare prima.
 - **Mostra sempre le mani alzate in un elenco**: mostra quelle mani alzate nell'elenco numerato accanto al timer anche senza il **Layout mirato** e senza un'immagine o un video, al posto della grande mano gialla e della riga dei nomi. È disattivata per impostazione predefinita. È disponibile solo quando **Mostra le mani alzate in Zoom** è attiva e il **Layout mirato**, che le elenca sempre, è disattivato.
 - **Mostra la finestra multimediale** (beta): le immagini e i video mostrati dalla finestra multimediale (vedi [Finestra multimediale](#remote-view-media)).
 
