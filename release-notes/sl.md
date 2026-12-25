@@ -4,7 +4,7 @@
 
 Za celoten seznam sprememb med različicami si oglej našo datoteko CHANGELOG.md na GitHubu.
 
-## PRIHAJAJOČA RAZLIČICA
+## v26.12.5
 
 ### ✨ Nove funkcije
 
