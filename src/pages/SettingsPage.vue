@@ -419,12 +419,35 @@
                         </template>
                       </q-item-label>
                       <q-item-label
-                        v-if="isSettingDisabled(settingId)"
+                        v-if="isSettingBlocked(settingId)"
                         caption
                         class="text-notice-info"
                       >
                         <q-icon name="mmm-info" size="xs" />
                         {{ getBlockingSettingsMessage(settingId) }}
+                      </q-item-label>
+                      <!-- A link inside the row's label doesn't toggle it -->
+                      <q-item-label
+                        v-for="need in missingNeedOf(settingId)"
+                        :key="need"
+                        caption
+                        class="text-notice-info"
+                      >
+                        <q-icon name="mmm-info" size="xs" />
+                        <I18nT
+                          :keypath="missingNeedMessageKey"
+                          scope="global"
+                          tag="span"
+                        >
+                          <template #setting>
+                            <RouterLink
+                              class="setting-need-link"
+                              :to="`/settings/${need}`"
+                            >
+                              {{ t(need) }}
+                            </RouterLink>
+                          </template>
+                        </I18nT>
                       </q-item-label>
                     </q-item-section>
                     <q-item-section
@@ -486,6 +509,7 @@
 </template>
 
 <script setup lang="ts">
+import type { MessageSchema } from 'boot/i18n';
 import type {
   SettingsGroup,
   SettingsGroupKey,
@@ -540,6 +564,7 @@ import {
   areValueDependenciesMet,
   getBlockingSettingReasons,
   getBlockingSettings,
+  getMissingNeed,
 } from 'src/utils/settings';
 import { useAppSettingsStore } from 'stores/app-settings';
 import { useCurrentStateStore } from 'stores/current-state';
@@ -554,7 +579,7 @@ import {
   useTemplateRef,
   watch,
 } from 'vue';
-import { useI18n } from 'vue-i18n';
+import { I18nT, useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
 useMeta({ title: t('settings') });
@@ -1195,8 +1220,25 @@ const shouldShowSetting = (
   }
 };
 
-const isSettingDisabled = (settingId: keyof SettingsValues): boolean =>
+const isSettingBlocked = (settingId: keyof SettingsValues): boolean =>
   getBlockingSettings(currentSettings.value, settingId).length > 0;
+
+const isSettingDisabled = (settingId: keyof SettingsValues): boolean =>
+  isSettingBlocked(settingId) ||
+  !!getMissingNeed(currentSettings.value, settingId);
+
+// Its {setting} is the link to the setting to turn on (see missingNeedOf).
+const missingNeedMessageKey: keyof MessageSchema =
+  'setting-unavailable-until-enabled';
+
+// The setting still to turn on for this one (see `needs`), as a list of at
+// most one so the template can name it without a non-null assertion.
+const missingNeedOf = (
+  settingId: keyof SettingsValues,
+): (keyof SettingsValues)[] => {
+  const need = getMissingNeed(currentSettings.value, settingId);
+  return need ? [need] : [];
+};
 
 const getBlockingSettingsMessage = (settingId: keyof SettingsValues): string =>
   getBlockingSettingReasons(currentSettings.value, settingId)
@@ -1319,6 +1361,13 @@ watch(betaUpdatesEnabled, (enabled) => {
   font-weight: 650;
   letter-spacing: 0.02em;
   padding: 0.75rem 1rem 0.25rem;
+}
+
+/* The setting a greyed-out one needs: in the note's own color, underlined. */
+.setting-need-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .settings-filter-overlay {

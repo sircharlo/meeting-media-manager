@@ -4,6 +4,7 @@ import type {
   SettingsItemRule,
 } from 'src/types';
 
+import { settingsDefinitions } from 'src/constants/settings';
 import { resetFeatureNudgesForCurrentProfile } from 'src/helpers/feature-nudges';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -12,6 +13,7 @@ import {
   getBlockingSettingReasons,
   getBlockingSettings,
   getDateOptions,
+  getMissingNeed,
   getRules,
   meetingTime,
   performActions,
@@ -231,6 +233,70 @@ describe('Settings Utilities', () => {
           'timerClockShowSeconds',
         ),
       ).toBe(true);
+    });
+  });
+
+  describe('getMissingNeed', () => {
+    it("names the Zoom Meeting Manager, then its raised-hand helper, for the remote view's raised hands (#11760)", () => {
+      expect(getMissingNeed({}, 'remoteViewShowHands')).toBe(
+        'zoomMeetingManagerEnable',
+      );
+      // The helper left on doesn't count while the Meeting Manager is off
+      expect(
+        getMissingNeed(
+          { zoomMeetingManagerHandAlert: true },
+          'remoteViewHandsAsList',
+        ),
+      ).toBe('zoomMeetingManagerEnable');
+      expect(
+        getMissingNeed(
+          { zoomMeetingManagerEnable: true },
+          'remoteViewShowHands',
+        ),
+      ).toBe('zoomMeetingManagerHandAlert');
+    });
+
+    it('locks a setting that is on too, as its value only waits', () => {
+      expect(
+        getMissingNeed({ remoteViewShowHands: true }, 'remoteViewShowHands'),
+      ).toBe('zoomMeetingManagerEnable');
+    });
+
+    it('needs nothing more once the raised-hand helper is on', () => {
+      const helperOn = {
+        zoomMeetingManagerEnable: true,
+        zoomMeetingManagerHandAlert: true,
+      };
+      expect(getMissingNeed(helperOn, 'remoteViewShowHands')).toBeUndefined();
+      expect(getMissingNeed(helperOn, 'remoteViewHandsAsList')).toBeUndefined();
+    });
+
+    it('needs nothing for settings without needs, or before settings load', () => {
+      expect(getMissingNeed({}, 'remoteViewShowCountdown')).toBeUndefined();
+      expect(getMissingNeed(null, 'remoteViewShowHands')).toBeUndefined();
+    });
+
+    it('only links to settings shown wherever the setting itself is', () => {
+      for (const [settingId, definition] of Object.entries(
+        settingsDefinitions,
+      )) {
+        for (const need of definition.needs ?? []) {
+          const needed = settingsDefinitions[need];
+          expect(needed, `${settingId} needs ${need}`).toBeDefined();
+          expect(needed?.hidden, `${need} is hidden`).toBeFalsy();
+          expect(needed?.type, `${need} isn't a toggle`).toBe('toggle');
+          for (const platform of definition.platforms ?? [
+            'darwin',
+            'linux',
+            'win32',
+          ]) {
+            expect(
+              needed?.platforms ?? [platform],
+              `${need} isn't shown on ${platform}`,
+            ).toContain(platform);
+          }
+        }
+      }
     });
   });
 

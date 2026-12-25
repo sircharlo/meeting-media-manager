@@ -1135,6 +1135,7 @@
   "selected-media-items": "Selected media items",
   "set-custom-background": "Select a custom background",
   "set-custom-durations": "Set custom start and end times",
+  "setting-unavailable-until-enabled": "Works only with \"{setting}\" turned on. Turn that one on to use this.",
   "setting-unavailable-while-enabled": "Can't be used together with \"{setting}\". Turn that one off to use this.",
   "setting-unavailable-while-set": "Can't be used while \"{setting}\" is set. Clear it to use this.",
   "settings": "Settings",

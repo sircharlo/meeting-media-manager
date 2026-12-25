@@ -582,7 +582,7 @@ What it shows has a setting of its own for each part:
 
 - **Show the meeting timer**: the part being timed, the time left and the overtime, during the meeting. It's only offered when the meeting timer is on.
 - **Show the countdown to the meeting**: before the meeting, a countdown to its start time, from the meeting schedule. **Start the countdown this many minutes before** sets when it appears.
-- **Show raised hands from Zoom**: the Zoom participants whose hand is raised, in the order they raised them. It's only offered when the Zoom Meeting Manager's raised-hand alert is on (Windows).
+- **Show raised hands from Zoom**: the Zoom participants whose hand is raised, in the order they raised them (Windows). It's greyed out until the Zoom Meeting Manager's [raised-hand helper](#zoom-meeting-manager-hand-alert) is on, with a link to the setting to turn on first.
 - **Always show raised hands as a list**: show those raised hands as the numbered list beside the timer even without **Focus layout** or a picture or video, instead of the large yellow hand and names line. Off by default. It's only offered when **Show raised hands from Zoom** is on and **Focus layout**, which always lists them, is off.
 - **Show the media window** (beta): the pictures and videos the media window shows (see [Media Window](#remote-view-media)).
 
