@@ -96,7 +96,7 @@
     "@intlify/message-compiler": "11.5.2",
     "@intlify/unplugin-vue-i18n": "^11.2.10",
     "@pinia/testing": "^2.0.3",
-    "@quasar/app-vite": "^3.10.4",
+    "@quasar/app-vite": "^3.11.0",
     "@quasar/vite-plugin": "^2.0.2",
     "@sentry/rollup-plugin": "11.23.0",
     "@sentry/vite-plugin": "11.23.0",
