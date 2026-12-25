@@ -8319,7 +8319,7 @@ __metadata:
     postcss: "npm:^8.5.35"
     prettier: "npm:^3.10.2"
     pretty-bytes: "npm:^7.2.0"
-    quasar: "npm:^2.36.0"
+    quasar: "npm:^2.37.0"
     robotjs: "npm:^0.9.1"
     rollup-plugin-visualizer: "npm:^7.3.0"
     sharp: "npm:^0.35.6"
@@ -9832,10 +9832,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"quasar@npm:^2.36.0":
-  version: 2.36.0
-  resolution: "quasar@npm:2.36.0"
-  checksum: 10c0/df3fa141229bdb3cb50251a5c184ebb380309549f9de810b3f356fe121707c9fc23f3c540d5c72dd478ce3e69e1e711d8b8c5fb8405f7c1826ceba22889e9a14
+"quasar@npm:^2.37.0":
+  version: 2.37.0
+  resolution: "quasar@npm:2.37.0"
+  checksum: 10c0/3fe033984828fb94f4242fc83f0e8d56260f6b28f25dfe256a7c277921d8229847bfbaafe8ad731b902be693568e074aeeb606a9fa1f818cbfd8d32977da42ae
   languageName: node
   linkType: hard
 
