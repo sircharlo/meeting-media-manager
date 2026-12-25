@@ -1135,6 +1135,7 @@
   "selected-media-items": "選択したメディア項目",
   "set-custom-background": "カスタム背景を選択",
   "set-custom-durations": "カスタムの開始時刻と終了時刻を設定",
+  "setting-unavailable-until-enabled": "「{setting}」がオンの場合にのみ使用できます。これを使用するには，そちらをオンにしてください。",
   "setting-unavailable-while-enabled": "「{setting}」と一緒に使用することはできません。これを使用するには，そちらをオフにしてください。",
   "setting-unavailable-while-set": "「{setting}」が設定されている間は使用できません。使用するには設定を解除してください。",
   "settings": "設定",
