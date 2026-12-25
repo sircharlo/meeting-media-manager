@@ -685,7 +685,7 @@ Wakati wa mkutano, M³ hufuatilia orodha ya washiriki wa Zoom kutafuta mikono il
 
 Ikiwa [kipima muda cha mkutano](#meeting-timer) kimewezeshwa, mkono mkubwa wenye jina la mshiriki pia huonekana kwenye onyesho la kipima muda kwa ajili ya mwenyekiti, na kitufe cha **Tahadhari ya mkono** kwenye vidirisha vya kipima muda na Zoom huuonyesha kwa mkono. Sehemu hii inahitaji onyesho la kipima muda; arifa na vitufe hufanya kazi bila hilo.
 
-Zoom marks raised hands in its own language, so M³ first needs to learn how: with your meeting open in Zoom, click **Open setup assistant**, then **Raise and lower my hand** at its raised hands step. M³ huinua mkono wako wenyewe, husoma jinsi Zoom inavyoonyesha alama yake kwenye orodha ya washiriki na chaguo lipi la menyu hushusha, kisha huushusha tena.
+Zoom hudhihirisha mikono iliyoinuliwa kwa lugha yake, kwa hiyo M³ kwanza inahitaji kujifunza jinsi: ukiwa na mkutano wako wazi katika Zoom, bofya **Fungua msaidizi wa usanidi**, kisha **Inua na shusha mkono wangu** kwenye hatua yake ya mikono iliyoinuliwa. M³ huinua mkono wako wenyewe, husoma jinsi Zoom inavyoudhihirisha kwenye orodha ya washiriki na chaguo lipi la menyu huushusha, kisha huushusha tena.
 
 **Chaguo-msingi**: `false`
 
