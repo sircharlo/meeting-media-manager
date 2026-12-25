@@ -685,7 +685,7 @@ Durante un'adunanza, M³ controlla ogni secondo l'elenco dei partecipanti di Zoo
 
 Se il [timer dell'adunanza](#meeting-timer) è abilitato, sul display del timer per il presidente appare anche una grande mano con il nome del partecipante, e un pulsante **Avviso mano** nei popup del timer e di Zoom permette di mostrarla manualmente. Questa parte ha bisogno del display del timer; le notifiche e i pulsanti funzionano senza di esso.
 
-Zoom marks raised hands in its own language, so M³ first needs to learn how: with your meeting open in Zoom, click **Open setup assistant**, then **Raise and lower my hand** at its raised hands step. M³ alza la tua mano, rileva come Zoom la indica nell'elenco dei partecipanti e quale voce di menu la abbassa, poi la abbassa di nuovo.
+Zoom indica le mani alzate nella propria lingua, quindi M³ deve prima impararlo: con la tua adunanza aperta in Zoom, fai clic su **Apri l'assistente di configurazione** e poi, al suo passaggio sulle mani alzate, su **Alza e abbassa la mia mano**. M³ alza la tua mano, rileva come Zoom la indica nell'elenco dei partecipanti e quale voce di menu la abbassa, poi la abbassa di nuovo.
 
 **Predefinito**: `false`
 

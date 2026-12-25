@@ -685,7 +685,7 @@ Bayat ti gimong, kitkitaen ti M³ ti listaan dagiti participant iti Zoom iti tun
 
 No naka-enable ti [timer ti gimong](#meeting-timer), agparang met ti dakkel nga ima a kadua ti nagan ti participant iti iskrin ti timer para iti tserman, ket ti button a **Pakaammo babaen ti ima** kadagiti popup ti timer ken ti Zoom ti mangipakita iti dayta no kayatmo. Masapul daytoy a paset ti iskrin ti timer; agandar dagiti pakaammo ken button uray awan dayta.
 
-Zoom marks raised hands in its own language, so M³ first needs to learn how: with your meeting open in Zoom, click **Open setup assistant**, then **Raise and lower my hand** at its raised hands step. Ingato ti M³ ti bukodmo nga ima, basaenna no kasano a markaan ti Zoom dayta iti listaan dagiti participant ken no ania nga opsion iti menu ti mangibaba iti dayta, sa ibabana manen.
+Markaan ti Zoom dagiti nakangato nga ima iti bukodna a lengguahe, isu a masapul nga umuna nga adalen ti M³ no kasano: bayat a nakalukat ti gimongmo iti Zoom, i-click-mo ti **Luktan ti setup assistant**, sa ti **Ingato ken ibaba ti imak** iti addangna para kadagiti nakangato nga ima. Ingato ti M³ ti bukodmo nga ima, basaenna no kasano a markaan ti Zoom dayta iti listaan dagiti participant ken no ania nga opsion iti menu ti mangibaba iti dayta, sa ibabana manen.
 
 **Default**: `false`
 
