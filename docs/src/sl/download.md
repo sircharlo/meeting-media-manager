@@ -10,25 +10,25 @@ Za prenos najnovejše različice programa Meeting Media Manager za tvoj operacij
 
 <DownloadPicker />
 
-## Install it {#install}
+## Namestitev {#install}
 
-- **Windows**: Open the file you downloaded and follow the steps. If people use M³ from several accounts on this computer, choose to install it for all users.
-- **Windows portable**: Put the file in a folder of its own and open it. It keeps its settings in that folder, so it can also run from a USB drive.
-- **macOS**: Open the file you downloaded, then drag M³ to your **Applications** folder.
-- **Linux**: Allow the file to run as a program, in its properties, then open it.
+- **Windows**: Odpri preneseno datoteko in sledi korakom. Če M³ na tem računalniku uporabljate iz več računov, izberi namestitev za vse uporabnike.
+- **Windows, prenosna različica**: Daj datoteko v svojo mapo in jo odpri. Nastavitve hrani v tej mapi, zato lahko deluje tudi s ključka USB.
+- **macOS**: Odpri preneseno datoteko in nato povleci M³ v mapo **Programi**.
+- **Linux**: V lastnostih datoteke dovoli, da se zažene kot program, nato jo odpri.
 
-## Update it {#update}
+## Posodobitev {#update}
 
-M³ looks for updates by itself. The versions from the Microsoft Store and the Snap Store are updated by their store.
+M³ sam išče posodobitve. Različici iz trgovin Microsoft Store in Snap Store posodablja njuna trgovina.
 
-If M³ won't open after an update, [here's how to repair it](/faq#faq-update-interrupted). Don't uninstall it first: that also deletes its settings.
+If M³ won't open after an update, [here's how to repair it](/fix-a-problem#update). Ne odstrani ga pred tem: s tem se izbrišejo tudi nastavitve.
 
-## What it needs {#requirements}
+## Sistemske zahteve {#requirements}
 
-- **Windows**: Windows 10 or later, 64-bit
-- **macOS**: macOS 13 (Ventura) or later
-- **Linux**: most recent distributions
-- **Memory**: 4 GB, 8 GB recommended
-- **Free disk space**: 6 GB, 15 GB recommended
+- **Windows**: Windows 10 ali novejši, 64-bit
+- **macOS**: macOS 13 (Ventura) ali novejši
+- **Linux**: večina novejših distribucij
+- **Pomnilnik**: 4 GB, priporočeno 8 GB
+- **Prostor na disku**: 6 GB, priporočeno 15 GB
 
-Older computers can still use the last version made for 32-bit Windows or macOS 12, listed above.
+Na starejših računalnikih lahko še vedno uporabljaš zadnjo različico za 32-bitni Windows ali macOS 12, ki je navedena zgoraj.

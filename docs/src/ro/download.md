@@ -10,25 +10,25 @@ Folosește linkurile de mai jos pentru a descărca cea mai recentă versiune a M
 
 <DownloadPicker />
 
-## Install it {#install}
+## Instalează M³ {#install}
 
-- **Windows**: Open the file you downloaded and follow the steps. If people use M³ from several accounts on this computer, choose to install it for all users.
-- **Windows portable**: Put the file in a folder of its own and open it. It keeps its settings in that folder, so it can also run from a USB drive.
-- **macOS**: Open the file you downloaded, then drag M³ to your **Applications** folder.
-- **Linux**: Allow the file to run as a program, in its properties, then open it.
+- **Windows**: Deschide fișierul descărcat și urmează pașii. Dacă M³ este folosit din mai multe conturi pe acest calculator, alege să îl instalezi pentru toți utilizatorii.
+- **Windows portabil**: Pune fișierul într-un dosar separat și deschide-l. Își păstrează setările în acel dosar, așa că poate funcționa și de pe un stick USB.
+- **macOS**: Deschide fișierul descărcat, apoi trage M³ în dosarul **Aplicații**.
+- **Linux**: Permite rularea fișierului ca program, din proprietățile lui, apoi deschide-l.
 
-## Update it {#update}
+## Actualizează M³ {#update}
 
-M³ looks for updates by itself. The versions from the Microsoft Store and the Snap Store are updated by their store.
+M³ caută singur actualizări. Versiunile din Microsoft Store și Snap Store sunt actualizate de magazinul respectiv.
 
-If M³ won't open after an update, [here's how to repair it](/faq#faq-update-interrupted). Don't uninstall it first: that also deletes its settings.
+If M³ won't open after an update, [here's how to repair it](/fix-a-problem#update). Nu îl dezinstala mai întâi: astfel se șterg și setările.
 
-## What it needs {#requirements}
+## Cerințe {#requirements}
 
-- **Windows**: Windows 10 or later, 64-bit
-- **macOS**: macOS 13 (Ventura) or later
-- **Linux**: most recent distributions
-- **Memory**: 4 GB, 8 GB recommended
-- **Free disk space**: 6 GB, 15 GB recommended
+- **Windows**: Windows 10 sau mai recent, pe 64 de biți
+- **macOS**: macOS 13 (Ventura) sau mai recent
+- **Linux**: majoritatea distribuțiilor recente
+- **Memorie**: 4 GB, recomandat 8 GB
+- **Spațiu liber pe disc**: 6 GB, recomandat 15 GB
 
-Older computers can still use the last version made for 32-bit Windows or macOS 12, listed above.
+Calculatoarele mai vechi pot folosi în continuare ultima versiune pentru Windows pe 32 de biți sau macOS 12, aflată în lista de mai sus.
