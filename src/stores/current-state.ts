@@ -42,6 +42,7 @@ import {
 import { isEmpty, isUUID } from 'src/utils/general';
 import { getObsSceneField } from 'src/utils/obs-scene';
 import { useCongregationSettingsStore } from 'stores/congregation-settings';
+import { isDemoModeActive } from 'stores/demo-mode';
 import { useJwStore } from 'stores/jw';
 import { useObsStateStore } from 'stores/obs-state';
 
@@ -648,6 +649,9 @@ export const useCurrentStateStore = defineStore('current-state', {
       ) {
         return [];
       }
+
+      // The demo's placeholders aren't files, but none of them is missing.
+      if (isDemoModeActive()) return [];
 
       const allMedia: MediaItem[] = [];
       Object.values(this.selectedDateObject.mediaSections).forEach(

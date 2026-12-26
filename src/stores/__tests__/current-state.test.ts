@@ -4,6 +4,8 @@ import { defaultSettings } from 'src/constants/settings';
 import { formatDate } from 'src/utils/date';
 import { registerCachePathProvider } from 'src/utils/fs';
 import { useCongregationSettingsStore } from 'stores/congregation-settings';
+import { useDemoModeStore } from 'stores/demo-mode';
+import { useJwStore } from 'stores/jw';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { useCurrentStateStore } from '../current-state';
@@ -283,5 +285,51 @@ describe('setCongregation', () => {
     expect(store.mediaRefreshPending).toBe(true);
     expect(store.meetingCheckStatus).toEqual({});
     expect(store.downloadProgress).toEqual({});
+  });
+});
+
+describe('missingMedia', () => {
+  const setUpPicture = (fileUrl: string) => {
+    useJwStore().lookupPeriod = {
+      'cong-a': [
+        {
+          date: new Date(2026, 0, 5),
+          mediaSections: [
+            {
+              config: { uniqueId: 'tgw' },
+              items: [
+                {
+                  fileUrl,
+                  isImage: true,
+                  title: 'Picture',
+                  type: 'media',
+                  uniqueId: 'picture',
+                },
+              ],
+            },
+          ],
+          status: 'complete',
+        },
+      ],
+    };
+    const store = useCurrentStateStore();
+    store.currentCongregation = 'cong-a';
+    store.selectedDate = '2026/01/05';
+    return store;
+  };
+
+  afterEach(() => useDemoModeStore().deactivate());
+
+  it('lists the media whose file is missing', () => {
+    const store = setUpPicture('data:image/png;base64,');
+
+    expect(store.missingMedia.map(({ title }) => title)).toEqual(['Picture']);
+  });
+
+  it('lists nothing in demo mode, whose placeholders are not files', () => {
+    const store = setUpPicture('data:image/png;base64,');
+    useDemoModeStore().activate();
+
+    expect(store.missingMedia).toEqual([]);
   });
 });
