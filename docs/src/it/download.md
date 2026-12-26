@@ -4,26 +4,26 @@ title: Download
 
 <!-- markdownlint-disable MD025 MD033 -->
 
-# Downloads
+# Downloads {#install}
 
 Utilizza i link qui sotto per scaricare l'ultima versione di Meeting Media Manager per il tuo sistema operativo. Questi link puntano sempre alla più recente versione stabile.
 
 <DownloadPicker />
 
-## Install it {#install}
+## Install it {#update}
 
 - **Windows**: Open the file you downloaded and follow the steps. If people use M³ from several accounts on this computer, choose to install it for all users.
 - **Windows portable**: Put the file in a folder of its own and open it. It keeps its settings in that folder, so it can also run from a USB drive.
 - **macOS**: Open the file you downloaded, then drag M³ to your **Applications** folder.
 - **Linux**: Allow the file to run as a program, in its properties, then open it.
 
-## Update it {#update}
+## Update it {#requirements}
 
 M³ looks for updates by itself. The versions from the Microsoft Store and the Snap Store are updated by their store.
 
 If M³ won't open after an update, [here's how to repair it](/faq#faq-update-interrupted). Don't uninstall it first: that also deletes its settings.
 
-## What it needs {#requirements}
+## What it needs {#requirements-2}
 
 - **Windows**: Windows 10 or later, 64-bit
 - **macOS**: macOS 13 (Ventura) or later
