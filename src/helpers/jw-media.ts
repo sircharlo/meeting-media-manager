@@ -7037,6 +7037,9 @@ export const fetchBackgroundMusicSongLibrary = async (
 export const resolveBackgroundMusicPlaybackUrl = async (
   song: SongItem,
 ): Promise<string> => {
+  // The demo's song is part of M³: there's no file to download.
+  if (isDemoModeActive() && song.remoteUrl) return song.remoteUrl;
+
   const localPath = await getValidLocalSongPath(song);
   if (localPath) {
     log(
@@ -7078,6 +7081,8 @@ export const resolveBackgroundMusicPlaybackUrl = async (
 };
 
 export const downloadBackgroundMusic = () => {
+  if (isDemoModeActive()) return;
+
   try {
     const currentStateStore = useCurrentStateStore();
     if (

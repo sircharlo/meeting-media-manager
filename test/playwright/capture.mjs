@@ -76,7 +76,8 @@ async function addDropShadow(buffer) {
 // `#/media-player`/`#/timer`. Before that rewrite lands the URL already
 // contains `#/` (e.g. `#/?page=media-player`), so match both forms or the
 // hidden media window gets mistaken for the main one during startup.
-const NON_MAIN_WINDOW_URL_PATTERN = /#(?:\/|\?page=)(?:media-player|timer)\b/;
+const NON_MAIN_WINDOW_URL_PATTERN =
+  /#(?:\/|\/?\?page=)(?:media-player|timer)\b/;
 
 // A typical laptop-window viewport for the calendar rather than full HD
 // (1920x1080) — full-HD made the README preview unnecessarily huge and the
