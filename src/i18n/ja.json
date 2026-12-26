@@ -393,7 +393,7 @@
   "feature-nudge-obs-title": "ZoomでOBS Studioを使っていますか？",
   "feature-nudge-overline": "ご存じですか？",
   "feature-nudge-remote-view-body": "演台にタブレットやスマートフォンを置くと，話し手は残り時間，集会までのカウントダウン，Zoomの挙手，メディア画面の内容を確認できます。それらが会衆の画面に表示されることはありません。接続はQRコードを素早くスキャンするだけです。",
-  "feature-nudge-remote-view-hands-body": "Turn on the Zoom Meeting Manager's raised-hand helper: M³ tells you who raised their hand in Zoom, and the remote view lists them at the lectern, in the order they raised them.",
+  "feature-nudge-remote-view-hands-body": "Zoomミーティングマネージャーの挙手ヘルパーをオンにすると，M³がZoomで挙手した人を知らせ，リモートビューに挙手した順に一覧表示されます。",
   "feature-nudge-remote-view-hands-title": "Zoomで挙手した人を確認する",
   "feature-nudge-remote-view-title": "演台で時間と挙手を確認する",
   "feature-nudge-reset-done": "このプロフィールの機能の提案をリセットしました。",
