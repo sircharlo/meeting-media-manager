@@ -393,7 +393,7 @@
   "feature-nudge-obs-title": "¿Usas OBS Studio para Zoom?",
   "feature-nudge-overline": "¿Sabías que...?",
   "feature-nudge-remote-view-body": "Coloca una tableta o un teléfono en el atril: el discursante verá el tiempo restante, la cuenta regresiva para la reunión, las manos levantadas en Zoom y lo que muestra la ventana de archivos multimedia, sin que nada de eso aparezca en la pantalla de la congregación. Para conectarlo basta con escanear un código QR.",
-  "feature-nudge-remote-view-hands-body": "Activa el ayudante para manos levantadas del Administrador de reuniones de Zoom: M³ te avisa de quién levantó la mano en Zoom, y la vista remota los muestra en el atril, en el orden en que la levantaron.",
+  "feature-nudge-remote-view-hands-body": "Turn on the Zoom Meeting Manager's raised-hand helper: M³ tells you who raised their hand in Zoom, and the remote view lists them at the lectern, in the order they raised them.",
   "feature-nudge-remote-view-hands-title": "Ve quién levantó la mano en Zoom",
   "feature-nudge-remote-view-title": "Ve el tiempo y las manos levantadas desde el atril",
   "feature-nudge-reset-done": "Se han restablecido las sugerencias de funciones para este perfil.",
