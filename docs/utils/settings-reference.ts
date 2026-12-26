@@ -154,6 +154,17 @@ const getChoices = (
   ]);
 };
 
+/** Intl's name for a language's folder. */
+const getLanguageTag = (locale: string) =>
+  locale === 'cmn-hans' ? 'zh-Hans' : locale;
+
+/** A day's name, for the settings that count the days from Monday. */
+const getDayName = (locale: string, day: number) =>
+  new Intl.DateTimeFormat(getLanguageTag(locale), {
+    timeZone: 'UTC',
+    weekday: 'long',
+  }).format(Date.UTC(2024, 0, 1 + day)); // January 1, 2024 was a Monday.
+
 /** The settings M³ shows, in its order, by group and card. */
 const getCards = (
   { settingsDefinitions }: AppSettings,
@@ -193,9 +204,7 @@ export const getSettingsReference = (
 ) => {
   const { defaultSettings, settingsDefinitions, settingsGroups } = settings;
   const app = (key: string) => escapeMarkdown(getAppText(locale, key));
-  const listFormat = new Intl.ListFormat(
-    locale === 'cmn-hans' ? 'zh-Hans' : locale,
-  );
+  const listFormat = new Intl.ListFormat(getLanguageTag(locale));
 
   const linkTo = (id: string) => `[${app(id)}](#${getSettingAnchor(id)})`;
 
@@ -211,6 +220,9 @@ export const getSettingsReference = (
 
   const getDefault = (id: string, choices: Choice[]) => {
     const value = defaultSettings[id];
+    if (settingsDefinitions[id]?.list === 'days') {
+      return value === null ? undefined : getDayName(locale, Number(value));
+    }
     if (choices.length) return choices.find(([v]) => v === value)?.[1];
     if (typeof value === 'boolean') {
       return value ? text.settingOn : text.settingOff;

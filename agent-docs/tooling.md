@@ -38,6 +38,13 @@ availability, or work on tests' setup or the release flow.
   themes (`<AppScreenshot name="…">`). They aren't committed.
 - The docs' look is `docs/.vitepress/theme/`; its components' text, the home
   page's included, is in `docs/locales/en.json`, not in the Markdown.
+- To name a button or another text of the app in a docs page, write its
+  `src/i18n/en.json` key as `` `app:extra-media` ``: readers get the label M³
+  shows, in their language, and the build fails if the key is gone.
+- The settings guide has no text of its own to update: the build writes it from
+  `src/constants/settings.ts` and the app's i18n
+  (`docs/utils/settings-reference.ts`). A setting drawn by hand in
+  `SettingsPage.vue` must be added to `HAND_DRAWN` there.
 - `yarn screenshot:refresh` re-runs Playwright screenshots (demo mode).
 - `yarn fix:i18n` / `yarn fix:docs` normalize locale JSON and docs markdown
   respectively. `fix:i18n` also runs in self-healing (write) mode at the start

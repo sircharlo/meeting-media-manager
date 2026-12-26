@@ -75,6 +75,12 @@ describe('getSettingsReference', () => {
     );
   });
 
+  it('names the days', () => {
+    expect(getEntry(reference, 'firstDayOfWeek')).toContain(
+      '- Default: Monday',
+    );
+  });
+
   it.each(languages)('can be written in %s', (locale) => {
     const markdown = getSettingsReference(settings, locale, en);
     expect(getAnchors(markdown)).toEqual(getAnchors(reference));
