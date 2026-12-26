@@ -4,6 +4,7 @@ import {
   getTrailingHeadingAnchors,
   hasSameOutline,
   replaceHeadingAnchor,
+  setHeadingAnchor,
 } from '../heading-anchors.mjs';
 
 describe('getTrailingHeadingAnchors', () => {
@@ -46,6 +47,22 @@ describe('replaceHeadingAnchor', () => {
     ['an anchor after a space', ' {#new}'],
   ])('leaves no space before the anchor of %s', (_label, line) => {
     expect(replaceHeadingAnchor(line, 'new')).toBe('{#new}');
+  });
+});
+
+describe('setHeadingAnchor', () => {
+  it('gives a heading the anchor of the English one', () => {
+    expect(setHeadingAnchor('## Titre {#wrong}', 'install')).toBe(
+      '## Titre {#install}',
+    );
+  });
+
+  it('removes the anchor of a heading whose English one has none', () => {
+    expect(setHeadingAnchor('# Titre {#install}', null)).toBe('# Titre');
+  });
+
+  it('leaves a heading without anchor alone when it should have none', () => {
+    expect(setHeadingAnchor('# Titre', undefined)).toBe('# Titre');
   });
 });
 
