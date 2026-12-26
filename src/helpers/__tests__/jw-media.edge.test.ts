@@ -824,6 +824,30 @@ describe('jw-media edge cases', () => {
     });
   });
 
+  it("plays the demo's background music without downloading it", async () => {
+    vi.stubGlobal('electronApi', {
+      ...globalThis.electronApi,
+      isDemoMode: true,
+    });
+    try {
+      const { downloadBackgroundMusic, resolveBackgroundMusicPlaybackUrl } =
+        await import('../jw-media');
+      downloadBackgroundMusic();
+
+      await expect(
+        resolveBackgroundMusicPlaybackUrl({
+          path: 'demo.wav',
+          remoteUrl: 'data:audio/wav;base64,',
+          title: 'Demo',
+        }),
+      ).resolves.toBe('data:audio/wav;base64,');
+      expect(downloadFileMock).not.toHaveBeenCalled();
+      expect(vi.mocked(fetchPubMediaLinks)).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   describe('Bible book list with a fallback language', () => {
     // X is the congregation's language and Y its fallback language. Book 10
     // is only recorded in Y, book 30 only in X, book 20 in neither, and every
