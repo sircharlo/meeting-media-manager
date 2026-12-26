@@ -58,7 +58,7 @@ If the file is in a cloud folder, it may not be on the computer yet. In OneDrive
 The update probably stopped halfway, for example because the computer was turned off. Your settings are still there.
 
 1. [Download M³](/download) again.
-2. 运行安装程序。 It repairs M³ and keeps your settings.
+2. 运行安装程序。It repairs M³ and keeps your settings.
 
 **Don't uninstall M³ first**: that deletes its settings.
 
