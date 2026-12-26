@@ -4,129 +4,31 @@ title: Descargas
 
 <!-- markdownlint-disable MD025 MD033 -->
 
-# Descargas
+# Descargas {#install}
 
 Usa los enlaces de abajo para descargar la versión más reciente de Meeting Media Manager para tu sistema operativo. Estos enlaces siempre apuntan a la versión estable más reciente.
 
-<script setup lang="ts">
-import { data as downloads } from '../../data/version.data.mts'
-import { computed, onMounted, ref } from 'vue'
-import { useData } from 'vitepress'
-import messages from '../../locales/index.ts'
-import { kebabToCamelCase } from '../../utils/general.ts'
+<DownloadPicker />
 
-const { lang } = useData()
-const msg = computed(() => {
-  const key = kebabToCamelCase(lang.value)
-  // @ts-expect-error dynamic index from locales
-  return messages[key] || messages.en
-})
+## Install it {#update}
 
-const daysAgoText = computed(() => {
-  if (!downloads.publishedAt) return ''
-  const released = new Date(downloads.publishedAt).getTime()
-  const now = Date.now()
-  const days = Math.floor((now - released) / (1000 * 60 * 60 * 24))
-  if (Number.isNaN(days) || days < 0) return ''
-  return days === 0
-    ? msg.value.releasedToday
-    : days === 1
-      ? msg.value.released1DayAgo
-      : msg.value.releasedXDaysAgo.replace('{days}', days.toString())
-})
+- **Windows**: Open the file you downloaded and follow the steps. If people use M³ from several accounts on this computer, choose to install it for all users.
+- **Windows portable**: Put the file in a folder of its own and open it. It keeps its settings in that folder, so it can also run from a USB drive.
+- **macOS**: Open the file you downloaded, then drag M³ to your **Applications** folder.
+- **Linux**: Allow the file to run as a program, in its properties, then open it.
 
-type Rec = { href: string; label: string }
-const recommended = ref<Rec | null>(null)
+## Update it {#requirements}
 
-// Firefox names the processor in its user agent ("Linux aarch64"), but
-// Chromium browsers say "Linux x86_64" on every Linux computer, and tell
-// only through their client hints.
-async function isArm64Linux(ua: string, platform: string) {
-  if (/aarch64|arm64/i.test(ua) || /aarch64|arm64/i.test(platform)) return true
-  const uaData = (navigator as Navigator & {
-    userAgentData?: {
-      getHighEntropyValues: (hints: string[]) => Promise<{ architecture?: string; bitness?: string }>
-    }
-  }).userAgentData
-  if (!uaData) return false
-  try {
-    const { architecture, bitness } = await uaData.getHighEntropyValues(['architecture', 'bitness'])
-    return architecture === 'arm' && bitness === '64'
-  } catch {
-    return false
-  }
-}
+M³ looks for updates by itself. The versions from the Microsoft Store and the Snap Store are updated by their store.
 
-onMounted(async () => {
-  const ua = navigator.userAgent || ''
-  const platform = navigator.platform || ''
-  const isMobile = /Android|iPhone|iPad|iPod|IEMobile|Opera Mini/i.test(ua)
-  if (isMobile) {
-    recommended.value = null
-    return
-  }
+If M³ won't open after an update, [here's how to repair it](/faq#faq-update-interrupted). Don't uninstall it first: that also deletes its settings.
 
-  const isWindows = /Windows/i.test(ua) || /Win/i.test(platform)
-  const isMac = /Mac OS X|Macintosh|MacIntel/i.test(ua) || /Mac/i.test(platform)
-  const isLinux = /Linux/i.test(ua) && !isAndroid(ua)
+## What it needs {#requirements-2}
 
-  const isIa32 = /\b(ia32|x86)\b/i.test(ua)
+- **Windows**: Windows 10 or later, 64-bit
+- **macOS**: macOS 13 (Ventura) or later
+- **Linux**: most recent distributions
+- **Memory**: 4 GB, 8 GB recommended
+- **Free disk space**: 6 GB, 15 GB recommended
 
-  function isAndroid(s: string) { return /Android/i.test(s) }
-
-  if (isWindows) {
-    // 32-bit Windows can only run the last version that supports it
-    const href = isIa32 ? downloads.win32 : downloads.win64
-    const label = isIa32
-      ? `${msg.value.windows32Bit} (${downloads.legacyVersion})`
-      : msg.value.windows64Bit
-    recommended.value = { href, label }
-    return
-  }
-
-  if (isMac) {
-    recommended.value = { href: downloads.macUniversal, label: msg.value.macUniversal }
-    return
-  }
-
-  if (isLinux) {
-    recommended.value = { href: downloads.linux, label: msg.value.linux }
-    if (downloads.linuxArm64 && (await isArm64Linux(ua, platform))) {
-      recommended.value = {
-        href: downloads.linuxArm64,
-        label: msg.value.linuxArm64 || messages.en?.linuxArm64,
-      }
-    }
-    return
-  }
-
-  recommended.value = null
-})
-</script>
-
-## Versión más reciente
-
-- **Versión**: {{ downloads.version }} <span v-if="daysAgoText">({{ daysAgoText }})</span>
-
-<div v-if="recommended" style="margin: 1rem 0; padding: 1rem; border: 1px solid var(--vp-c-brand-1); border-radius: 8px; background: var(--vp-c-brand-soft);"><strong>{{ msg.recommendedFor }} {{ recommended.label }}</strong>
-  <div style="margin-top: .5rem;"><a :href="recommended.href" style="display:inline-block; padding:.5rem 1rem; border-radius:6px; background: var(--vp-c-brand-1); color: white; text-decoration:none;">{{ msg.download }}</a>
-  </div>
-  <div style="margin-top:.5rem; font-size: .9em; opacity:.8;">Si esto no coincide con tu sistema, elige una de las opciones de abajo.</div>
-</div>
-
-## Windows
-
-- **Windows de 64 bits (.exe)**: <a :href="downloads.win64">Descargar</a>
-- **Windows de 32 bits (.exe)**, última versión para Windows de 32 bits ({{ downloads.legacyVersion }}): <a :href="downloads.win32">Descargar</a>
-- **Windows portátil (.exe)**: <a :href="downloads.winPortable">Descargar</a>
-
-## macOS
-
-- **macOS (Universal) (.dmg)**: <a :href="downloads.macUniversal">Descargar</a>
-- **macOS 12 (Monterey) (.dmg)**, última versión para macOS 12 ({{ downloads.legacyVersion }}): <a :href="downloads.macLegacy">Descargar</a>
-
-## Linux
-
-- **x86_64 (AppImage)**: <a :href="downloads.linux">Descargar</a>
-
-<ul v-if="downloads.linuxArm64" style="margin-top: -8px;"><li><strong>arm64 (AppImage)</strong>: <a :href="downloads.linuxArm64">Descargar</a></li></ul>
+Older computers can still use the last version made for 32-bit Windows or macOS 12, listed above.
