@@ -393,7 +393,7 @@
   "feature-nudge-obs-title": "Використовуєте OBS Studio для Zoom?",
   "feature-nudge-overline": "Чи знали ви?",
   "feature-nudge-remote-view-body": "Поставте планшет чи телефон на кафедру: промовець бачитиме, скільки часу залишилося, зворотний відлік до зібрання, підняті руки в Zoom і те, що показує вікно медіа, а на екрані збору нічого з цього не з’явиться. Щоб під’єднати пристрій, досить відсканувати QR-код.",
-  "feature-nudge-remote-view-hands-body": "Turn on the Zoom Meeting Manager's raised-hand helper: M³ tells you who raised their hand in Zoom, and the remote view lists them at the lectern, in the order they raised them.",
+  "feature-nudge-remote-view-hands-body": "Увімкніть помічника для піднятих рук у Менеджері конференцій Zoom: M³ повідомить, хто підняв руку в Zoom, а віддалений перегляд покаже їх на кафедрі в тому порядку, у якому вони підняли руку.",
   "feature-nudge-remote-view-hands-title": "Дивіться, хто підняв руку в Zoom",
   "feature-nudge-remote-view-title": "Дивіться час і підняті руки з кафедри",
   "feature-nudge-reset-done": "Пропозиції функцій для цього профілю скинуто.",
