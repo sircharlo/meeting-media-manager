@@ -72,6 +72,9 @@ const mapLocale = (
         'meta',
         {
           content: camelToKebabCase(l.value),
+          // VitePress keeps only the last of the tags with the same
+          // property, unless each has an ID.
+          id: `og-locale-${camelToKebabCase(l.value)}`,
           property: 'og:locale:alternate',
         },
       ]),

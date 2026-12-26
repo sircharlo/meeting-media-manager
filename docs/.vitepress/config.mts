@@ -1,8 +1,9 @@
 import { exec } from 'node:child_process';
+import { readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { join } from 'upath';
-import { defineConfig } from 'vitepress';
+import { defineConfig, type PageData } from 'vitepress';
 
 const execPromise = promisify(exec);
 
@@ -12,13 +13,60 @@ import messages, { enabled, localeOptions } from './../locales/index.ts';
 import { CANONICAL_URL, GH_REPO, GH_REPO_URL } from './../utils/constants.ts';
 import { camelToKebabCase, kebabToCamelCase } from './../utils/general.ts';
 import { mapLocales, mapSearch } from './../utils/locales.ts';
+import { localizeMarkdownLinks } from './../utils/localize-links.ts';
+import { describePages } from './../utils/page-description.ts';
 
 const base = `/${GH_REPO}/`;
 // Pages that hold an interactive demo (docs/demos), in every language.
 const DEMO_PAGES = new Set(['zoom-display-setup-demo.md']);
-const srcExclude = localeOptions
-  .filter((l) => l.value !== 'en' && !enabled.includes(l.value))
-  .map((l) => `**/${camelToKebabCase(l.value)}/*.md`);
+// Pages that keep the site's own description: their first paragraph doesn't
+// say what they're about (the FAQ's is its first answer, the privacy policy's its date).
+const PAGES_WITHOUT_DESCRIPTION = new Set(['faq.md', 'index.md', 'privacy.md']);
+const srcDir = fileURLToPath(new URL('../src', import.meta.url));
+const localeIndexes = new Set(
+  localeOptions
+    .filter((l) => enabled.includes(l.value))
+    .map((l) => camelToKebabCase(l.value)),
+);
+const pages = new Set(
+  readdirSync(join(srcDir, 'en')).map((file) => file.replace(/\.md$/, '')),
+);
+// Every language folder that isn't published, also one of a language M³ no
+// longer offers: Crowdin's past exports of it stay in the repo.
+const srcExclude = readdirSync(srcDir, { withFileTypes: true })
+  .filter((dir) => dir.isDirectory() && dir.name !== 'en')
+  .filter((dir) => !localeIndexes.has(dir.name))
+  .map((dir) => `${dir.name}/**/*.md`);
+
+// Re-stamp all hero action links based on their current (possibly corrupted)
+// link value.
+const localizeHeroLinks = ({ frontmatter }: PageData, prefix: string) => {
+  const actions = frontmatter.hero?.actions;
+  if (!Array.isArray(actions)) return;
+  frontmatter.hero.actions = actions.map(
+    (action: { link: string; text: string; theme: string }) => {
+      // Extract just the page slug — last non-empty segment
+      const slug =
+        action.link
+          .replace(/^\/+/, '') // strip leading slashes
+          .split('/')
+          .findLast(Boolean) ?? action.link; // take last segment as the slug
+      return { ...action, link: `${prefix}/${slug}` };
+    },
+  );
+};
+
+// When a page's file was first committed.
+const getCreatedDate = async (filePath: string) => {
+  try {
+    const { stdout } = await execPromise(
+      `git log --follow --format=%ad --date iso-strict ${join(srcDir, filePath)} | tail -1`,
+    );
+    return stdout.trim();
+  } catch {
+    return undefined;
+  }
+};
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
@@ -109,35 +157,16 @@ export default defineConfig({
     ['meta', { content: '1442', property: 'og:image:width' }],
     ['meta', { content: '865', property: 'og:image:height' }],
     ['meta', { content: 'M³ project cover', property: 'og:image:alt' }],
-
-    // Repo preview og image
-    // [
-    //   'meta',
-    //   { content: `${CANONICAL_URL}m3-repo-preview.png`, property: 'og:image' },
-    // ],
-    // ['meta', { content: 'image/png', property: 'og:image:type' }],
-    // ['meta', { content: '1280', property: 'og:image:width' }],
-    // ['meta', { content: '640', property: 'og:image:height' }],
-    // ['meta', { content: 'M³ repo preview banner', property: 'og:image:alt' }],
-
-    // Logo og image
-    [
-      'meta',
-      {
-        content: `${CANONICAL_URL}icons/icon-512x512.png`,
-        property: 'og:image',
-      },
-    ],
-    ['meta', { content: 'image/png', property: 'og:image:type' }],
-    ['meta', { content: '512', property: 'og:image:width' }],
-    ['meta', { content: '512', property: 'og:image:height' }],
-    ['meta', { content: 'The logo of M³', property: 'og:image:alt' }],
   ],
-  ignoreDeadLinks: true,
   lastUpdated: true,
   locales: mapLocales(),
   markdown: {
     config: (md) => {
+      localizeMarkdownLinks(md, localeIndexes, pages);
+      describePages(
+        md,
+        (path) => !PAGES_WITHOUT_DESCRIPTION.has(path.split('/').at(-1) ?? ''),
+      );
       // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
       const fence = md.renderer.rules.fence!;
       md.renderer.rules.fence = function (tokens, idx, options, env, self) {
@@ -158,6 +187,7 @@ export default defineConfig({
     image: { lazyLoad: true },
   },
   rewrites: { 'en/:rest*': ':rest*' },
+  sitemap: { hostname: CANONICAL_URL },
   srcDir: './src',
   srcExclude,
   themeConfig: {
@@ -182,21 +212,13 @@ export default defineConfig({
       pageData.frontmatter.aside = false;
     }
 
-    let createdDate: string | undefined;
-    try {
-      const { stdout } = await execPromise(
-        `git log --follow --format=%ad --date iso-strict ${fileURLToPath(
-          new URL(join('../src/', pageData.filePath), import.meta.url),
-        )} | tail -1`,
-      );
-      createdDate = stdout.trim();
-    } catch {
-      createdDate = undefined;
-    }
+    const createdDate = await getCreatedDate(pageData.filePath);
 
     const lastUpdated = (
       pageData.lastUpdated ? new Date(pageData.lastUpdated) : new Date()
     ).toISOString();
+
+    const description: string | undefined = pageData.frontmatter.description;
 
     let title = `${pageData.title} | M³ docs`;
 
@@ -205,24 +227,7 @@ export default defineConfig({
         (isEnglish ? messages?.en?.title : messages[messageLocale]?.title) ||
         '';
 
-      const locale = isEnglish ? 'en' : pageLang;
-      const prefix = isEnglish ? '' : `/${locale}`;
-
-      // Re-stamp all hero action links based on their current (possibly corrupted) link value
-      const actions = pageData.frontmatter.hero?.actions;
-      if (Array.isArray(actions)) {
-        pageData.frontmatter.hero.actions = actions.map(
-          (action: { link: string; text: string; theme: string }) => {
-            // Extract just the page slug — last non-empty segment
-            const slug =
-              action.link
-                .replace(/^\/+/, '') // strip leading slashes
-                .split('/')
-                .findLast(Boolean) ?? action.link; // take last segment as the slug
-            return { ...action, link: `${prefix}/${slug}` };
-          },
-        );
-      }
+      localizeHeroLinks(pageData, isEnglish ? '' : `/${pageLang}`);
     }
 
     pageData.frontmatter.head ??= [];
@@ -353,6 +358,13 @@ export default defineConfig({
         `,
       ],
     );
+
+    if (description) {
+      pageData.frontmatter.head.push(
+        ['meta', { content: description, property: 'og:description' }],
+        ['meta', { content: description, name: 'twitter:description' }],
+      );
+    }
 
     if (createdDate) {
       pageData.frontmatter.head.push(
