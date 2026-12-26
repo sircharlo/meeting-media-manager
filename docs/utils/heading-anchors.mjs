@@ -54,6 +54,19 @@ export function replaceHeadingAnchor(line, anchor) {
   return text ? `${text} {#${anchor}}` : `{#${anchor}}`;
 }
 
+/**
+ * The heading line with the anchor of the English heading it translates, or
+ * without any when that one has none.
+ * @param {string} line The translated heading.
+ * @param {string | null | undefined} anchor The English heading's anchor.
+ * @returns {string} The heading to use.
+ */
+export function setHeadingAnchor(line, anchor) {
+  if (anchor) return replaceHeadingAnchor(line, anchor);
+  const { anchors, start } = getTrailingHeadingAnchors(line);
+  return anchors.length > 0 ? line.slice(0, start).trimEnd() : line;
+}
+
 function isValidAnchor(anchor) {
   return (
     anchor.length > 0 &&
