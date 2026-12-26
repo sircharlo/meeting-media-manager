@@ -43,6 +43,24 @@ const describePage = ({ filePath, relativePath }: PageData) =>
     ? undefined
     : getPageDescription(readFileSync(join(srcDir, filePath), 'utf-8'));
 
+// Re-stamp all hero action links based on their current (possibly corrupted)
+// link value.
+const localizeHeroLinks = ({ frontmatter }: PageData, prefix: string) => {
+  const actions = frontmatter.hero?.actions;
+  if (!Array.isArray(actions)) return;
+  frontmatter.hero.actions = actions.map(
+    (action: { link: string; text: string; theme: string }) => {
+      // Extract just the page slug — last non-empty segment
+      const slug =
+        action.link
+          .replace(/^\/+/, '') // strip leading slashes
+          .split('/')
+          .findLast(Boolean) ?? action.link; // take last segment as the slug
+      return { ...action, link: `${prefix}/${slug}` };
+    },
+  );
+};
+
 // When a page's file was first committed.
 const getCreatedDate = async (filePath: string) => {
   try {
@@ -211,24 +229,7 @@ export default defineConfig({
         (isEnglish ? messages?.en?.title : messages[messageLocale]?.title) ||
         '';
 
-      const locale = isEnglish ? 'en' : pageLang;
-      const prefix = isEnglish ? '' : `/${locale}`;
-
-      // Re-stamp all hero action links based on their current (possibly corrupted) link value
-      const actions = pageData.frontmatter.hero?.actions;
-      if (Array.isArray(actions)) {
-        pageData.frontmatter.hero.actions = actions.map(
-          (action: { link: string; text: string; theme: string }) => {
-            // Extract just the page slug — last non-empty segment
-            const slug =
-              action.link
-                .replace(/^\/+/, '') // strip leading slashes
-                .split('/')
-                .findLast(Boolean) ?? action.link; // take last segment as the slug
-            return { ...action, link: `${prefix}/${slug}` };
-          },
-        );
-      }
+      localizeHeroLinks(pageData, isEnglish ? '' : `/${pageLang}`);
     }
 
     pageData.frontmatter.head ??= [];
