@@ -10,25 +10,25 @@ title: Скачивания
 
 <DownloadPicker />
 
-## Install it {#install}
+## Установка {#install}
 
-- **Windows**: Open the file you downloaded and follow the steps. If people use M³ from several accounts on this computer, choose to install it for all users.
-- **Windows portable**: Put the file in a folder of its own and open it. It keeps its settings in that folder, so it can also run from a USB drive.
-- **macOS**: Open the file you downloaded, then drag M³ to your **Applications** folder.
-- **Linux**: Allow the file to run as a program, in its properties, then open it.
+- **Windows**: Откройте скачанный файл и следуйте указаниям. Если на этом компьютере M³ пользуются из нескольких учетных записей, выберите установку для всех пользователей.
+- **Windows, портативная версия**: Поместите файл в отдельную папку и откройте его. Настройки хранятся в этой папке, поэтому M³ можно запускать и с USB-накопителя.
+- **macOS**: Откройте скачанный файл и перетащите M³ в папку **Программы**.
+- **Linux**: В свойствах файла разрешите запускать его как программу, а затем откройте его.
 
-## Update it {#update}
+## Обновление {#update}
 
-M³ looks for updates by itself. The versions from the Microsoft Store and the Snap Store are updated by their store.
+M³ сам проверяет наличие обновлений. Версии из Microsoft Store и Snap Store обновляет сам магазин.
 
-If M³ won't open after an update, [here's how to repair it](/faq#faq-update-interrupted). Don't uninstall it first: that also deletes its settings.
+If M³ won't open after an update, [here's how to repair it](/fix-a-problem#update). Не удаляйте программу перед этим: вместе с ней удалятся и ее настройки.
 
-## What it needs {#requirements}
+## Системные требования {#requirements}
 
-- **Windows**: Windows 10 or later, 64-bit
-- **macOS**: macOS 13 (Ventura) or later
-- **Linux**: most recent distributions
-- **Memory**: 4 GB, 8 GB recommended
-- **Free disk space**: 6 GB, 15 GB recommended
+- **Windows**: Windows 10 или новее, 64-бит
+- **macOS**: macOS 13 (Ventura) или новее
+- **Linux**: большинство современных дистрибутивов
+- **Память**: 4 ГБ, рекомендуется 8 ГБ
+- **Свободное место на диске**: 6 ГБ, рекомендуется 15 ГБ
 
-Older computers can still use the last version made for 32-bit Windows or macOS 12, listed above.
+На старых компьютерах по-прежнему можно использовать последнюю версию для 32-битной Windows или macOS 12, она указана выше.
