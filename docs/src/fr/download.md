@@ -10,25 +10,25 @@ Utilisez les liens ci-dessous pour télécharger la dernière version de Meeting
 
 <DownloadPicker />
 
-## Install it {#install}
+## L'installer {#install}
 
-- **Windows**: Open the file you downloaded and follow the steps. If people use M³ from several accounts on this computer, choose to install it for all users.
-- **Windows portable**: Put the file in a folder of its own and open it. It keeps its settings in that folder, so it can also run from a USB drive.
-- **macOS**: Open the file you downloaded, then drag M³ to your **Applications** folder.
-- **Linux**: Allow the file to run as a program, in its properties, then open it.
+- **Windows** : Ouvrez le fichier téléchargé et suivez les étapes. Si M³ est utilisé depuis plusieurs comptes sur cet ordinateur, choisissez de l'installer pour tous les utilisateurs.
+- **Windows portable** : Placez le fichier dans son propre dossier, puis ouvrez-le. Il garde ses paramètres dans ce dossier ; il peut donc aussi fonctionner depuis une clé USB.
+- **macOS** : Ouvrez le fichier téléchargé, puis faites glisser M³ dans votre dossier **Applications**.
+- **Linux** : Autorisez l'exécution du fichier comme programme, dans ses propriétés, puis ouvrez-le.
 
-## Update it {#update}
+## Le mettre à jour {#update}
 
-M³ looks for updates by itself. The versions from the Microsoft Store and the Snap Store are updated by their store.
+M³ recherche lui-même les mises à jour. Les versions du Microsoft Store et du Snap Store sont mises à jour par leur boutique.
 
-If M³ won't open after an update, [here's how to repair it](/faq#faq-update-interrupted). Don't uninstall it first: that also deletes its settings.
+Si M³ ne s'ouvre plus après une mise à jour, [voici comment le réparer](/fix-a-problem#update). Ne le désinstallez pas d'abord : cela supprime aussi ses paramètres.
 
-## What it needs {#requirements}
+## Configuration requise {#requirements}
 
-- **Windows**: Windows 10 or later, 64-bit
-- **macOS**: macOS 13 (Ventura) or later
-- **Linux**: most recent distributions
-- **Memory**: 4 GB, 8 GB recommended
-- **Free disk space**: 6 GB, 15 GB recommended
+- **Windows** : Windows 10 ou version ultérieure, 64 bits
+- **macOS** : macOS 13 (Ventura) ou version ultérieure
+- **Linux** : la plupart des distributions récentes
+- **Mémoire** : 4 Go, 8 Go recommandés
+- **Espace disque libre** : 6 Go, 15 Go recommandés
 
-Older computers can still use the last version made for 32-bit Windows or macOS 12, listed above.
+Les ordinateurs plus anciens peuvent encore utiliser la dernière version conçue pour Windows 32 bits ou macOS 12, indiquée ci-dessus.
