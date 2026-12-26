@@ -458,6 +458,45 @@ foreach ($text in $inputs) { [void]$outputs.Add([M3.ZoomHelper.Helper]::MaskNumb
 [IO.File]::WriteAllText($Out, $json.Serialize($outputs), (New-Object Text.UTF8Encoding $false))
 `;
 
+// --- Masking a participant's name in their row's buttons ------------------
+// When a row's buttons can't be told apart, the report lists them (#11760):
+// Zoom may name them after the person, whose name must not reach it.
+const PARTICIPANT_MASK_PROBE = String.raw`
+param([string]$Interop, [string]$Source, [string]$Cases, [string]$Out)
+$ErrorActionPreference = 'Stop'
+[Reflection.Assembly]::LoadFrom($Interop) | Out-Null
+Add-Type -Path $Source -ReferencedAssemblies $Interop, 'System.Web.Extensions', 'WindowsBase'
+$json = New-Object System.Web.Script.Serialization.JavaScriptSerializer
+$outputs = New-Object System.Collections.ArrayList
+foreach ($case in $json.DeserializeObject([IO.File]::ReadAllText($Cases, [Text.Encoding]::UTF8))) {
+  [void]$outputs.Add([M3.ZoomHelper.Helper]::MaskParticipantName([string]$case['text'], [string]$case['name']))
+}
+[IO.File]::WriteAllText($Out, $json.Serialize($outputs), (New-Object Text.UTF8Encoding $false))
+`;
+const PARTICIPANT_MASK_CASES = [
+  {
+    expected: 'Spusti roko, [participant]',
+    name: 'Občina Novo mesto',
+    text: 'Spusti roko, Občina Novo mesto',
+  },
+  // In any case, accented letters included.
+  {
+    expected: 'Vklopi zvok za [participant]',
+    name: 'Občina Novo mesto',
+    text: 'Vklopi zvok za OBČINA NOVO MESTO',
+  },
+  // A name with regular expression characters is taken as it is.
+  {
+    expected: 'Lower hand, [participant]',
+    name: 'Ann (phone) +1',
+    text: 'Lower hand, Ann (phone) +1',
+  },
+  { expected: 'Več', name: 'Občina Novo mesto', text: 'Več' },
+  // Long numbers are masked too, as in every report.
+  { expected: 'Call [number]', name: 'Ann', text: 'Call 555 123 4567' },
+  { expected: 'Lower hand', name: '', text: 'Lower hand' },
+];
+
 // --- Zoom's version --------------------------------------------------------
 const SUSPENDED_FAKE_ZOOMS = 5;
 
@@ -911,6 +950,45 @@ describe.runIf(process.platform === 'win32')(
             'Participants, open panel, 3 participants',
             'Couper le son, Alt+A',
           ]);
+        } finally {
+          await removeWhenReleased(probeDir);
+        }
+      },
+      TIMEOUT,
+    );
+
+    it(
+      "masks a participant's name in their row's buttons",
+      async () => {
+        const interop = await findInterop();
+        const probeDir = mkdtempSync(
+          join(tmpdir(), 'm3-zoom-helper-participant-'),
+        );
+        try {
+          const probe = join(probeDir, 'probe.ps1');
+          const cases = join(probeDir, 'cases.json');
+          const output = join(probeDir, 'masked.json');
+          writeFileSync(probe, PARTICIPANT_MASK_PROBE, 'utf8');
+          writeFileSync(cases, JSON.stringify(PARTICIPANT_MASK_CASES), 'utf8');
+          const { code, stderr } = await runPowerShell([
+            '-File',
+            probe,
+            '-Interop',
+            interop ?? '',
+            '-Source',
+            SOURCE,
+            '-Cases',
+            cases,
+            '-Out',
+            output,
+          ]);
+          if (code !== 0) {
+            throw new Error(`The probe exited with ${code}: ${stderr}`);
+          }
+
+          expect(JSON.parse(readFileSync(output, 'utf8'))).toEqual(
+            PARTICIPANT_MASK_CASES.map((c) => c.expected),
+          );
         } finally {
           await removeWhenReleased(probeDir);
         }

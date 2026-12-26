@@ -15,6 +15,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - 🛠️ **Documentation Website**: Add short pages for each thing to do: set up M³ at your hall, run a meeting, add and prepare media, connect Zoom or OBS Studio, use the timer and a tablet, and fix a problem.
 - 🛠️ **Documentation Website**: Describe every setting in the settings guide exactly as M³ does, in the reader's language, with its default, its choices and what it needs.
 - 🛠️ **Documentation Website**: Keep readers in their own language when they follow a link from one page of the documentation to another, instead of sending them to the English page.
+- 🛠️ **Zoom Meeting Manager**: When M³ can't tell the buttons apart on a participant's row in Zoom's participants list, to unmute them, mute them or lower their hand, keep the buttons it saw there, without the participant's name, in M³'s log and error reports, so a debug package shows what Zoom showed.
 
 ## v26.12.5
 

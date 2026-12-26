@@ -143,7 +143,8 @@ export interface ZoomDiagnosis {
  * `snapshot` command), attached to error reports so breakage in any Zoom
  * version or language can be understood. Zoom's own labels only: no window
  * titles, nothing in a list (no participant names, chat messages or windows
- * offered for sharing), and long numbers are masked.
+ * offered for sharing) but the buttons of a participant's row, with their name
+ * masked, and long numbers are masked.
  */
 export interface ZoomFailureSnapshot {
   error?: string;
@@ -156,6 +157,15 @@ export interface ZoomFailureSnapshot {
   meetingWindows?: string[];
   /** Names of the buttons under the participants list. */
   panelRow?: string[];
+  /**
+   * When a participant's row buttons couldn't be told apart, to unmute, mute
+   * or lower their hand: the buttons the row showed, left to right ("split"
+   * for "More", none if it showed none), with the person's name masked as
+   * "[participant]"; whether their hand was up; whether the row had to be
+   * hovered for real; and the names the buttons were looked for by (empty
+   * when not learned yet).
+   */
+  participantRow?: ZoomParticipantRowSeen;
   participantsPanelOpen?: boolean;
   /** While sharing: names of the share toolbar's controls. */
   shareToolbar?: string[];
@@ -346,6 +356,19 @@ export interface ZoomParticipantRow {
   details: string;
   name: string;
   section: 'meeting' | 'waiting';
+}
+
+/** See `ZoomFailureSnapshot.participantRow`. */
+export interface ZoomParticipantRowSeen {
+  buttons: { kind: 'button' | 'split'; name: string }[];
+  handRaised: boolean;
+  hovered: boolean;
+  lookedFor: {
+    askToUnmute: string;
+    lowerHand: string;
+    micOff: string;
+    micOn: string;
+  };
 }
 
 /**

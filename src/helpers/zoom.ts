@@ -347,6 +347,10 @@ export const describeSnapshotTitles = (snapshot?: ZoomFailureSnapshot) => {
     if (names?.length) entries.push([key, names.map(describeForReport)]);
   };
   add('panelRowTitles', snapshot?.panelRow);
+  add(
+    'participantRowTitles',
+    snapshot?.participantRow?.buttons.map((button) => button.name),
+  );
   add('shareToolbarTitles', snapshot?.shareToolbar);
   add('toolbarMenuTitles', snapshot?.toolbarMenus);
   add('toolbarTitles', snapshot?.toolbar);
@@ -370,6 +374,9 @@ const leaveFailureBreadcrumb = async (
       data: {
         ...describeCommandTitles(command),
         error: result.error,
+        participantRowTitles: result.snapshot?.participantRow?.buttons.map(
+          (button) => describeForReport(button.name),
+        ),
         shareToolbarTitles:
           result.snapshot?.shareToolbar?.map(describeForReport),
         ...result.snapshot,
