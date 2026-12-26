@@ -8,13 +8,19 @@ const execPromise = promisify(exec);
 
 import type { LanguageValue } from '../../src/constants/locales.ts';
 
+import en from './../locales/en.json' with { type: 'json' };
 import messages, { enabled, localeOptions } from './../locales/index.ts';
+import { loadAppSettings } from './../utils/app-settings.ts';
+import { showAppTexts } from './../utils/app-text.ts';
 import { CANONICAL_URL, GH_REPO, GH_REPO_URL } from './../utils/constants.ts';
 import { camelToKebabCase, kebabToCamelCase } from './../utils/general.ts';
 import { mapLocales, mapSearch } from './../utils/locales.ts';
 import { localizeMarkdownLinks } from './../utils/localize-links.ts';
 import { describePages } from './../utils/page-description.ts';
 import { hasPage, SRC_DIR } from './../utils/pages.ts';
+import { showSettingsReference } from './../utils/settings-reference.ts';
+
+const appSettings = await loadAppSettings();
 
 const base = `/${GH_REPO}/`;
 // Pages that hold an interactive demo (docs/demos), in every language.
@@ -140,6 +146,11 @@ export default defineConfig({
   locales: mapLocales(),
   markdown: {
     config: (md) => {
+      showSettingsReference(md, appSettings, (locale) => ({
+        ...en,
+        ...messages[kebabToCamelCase(locale) as LanguageValue],
+      }));
+      showAppTexts(md);
       localizeMarkdownLinks(md, localeIndexes, hasPage);
       describePages(
         md,
