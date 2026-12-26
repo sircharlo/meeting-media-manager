@@ -9,9 +9,14 @@ import messages, { enabled, localeOptions } from './../locales/index.ts';
 import { fetchLatestVersion } from './api.ts';
 import { AUTHOR, GH_ISSUES, GH_REPO_URL } from './constants.ts';
 import { camelToKebabCase } from './general.ts';
-import { getPageTitle, hasPage } from './pages.ts';
+import { getPageTitle, getUntranslatedPages, hasPage } from './pages.ts';
 
 export type MessageSchema = typeof enBase;
+
+export interface ThemeConfig extends DefaultTheme.Config {
+  /** The pages the site's own components link to in English for now. */
+  untranslatedPages: string[];
+}
 
 interface ButtonTranslations {
   buttonAriaLabel?: string;
@@ -166,11 +171,30 @@ const pageItem = (locale: string, page: string) => ({
   text: getPageTitle(locale, page),
 });
 
+/**
+ * Where the language menu leads: the same page in that language, or its home
+ * page while the page isn't translated. VitePress sends this function to the
+ * browser as text, so it can't use anything from outside itself.
+ */
+export const routeToLocale: DefaultTheme.I18nRouting = (
+  { site },
+  route,
+  locale,
+) => {
+  const file = route.data.relativePath.split('/').at(-1) ?? '';
+  const page = file.replace(/(^index)?\.md$/, '');
+  const { untranslatedPages = [] } = (site.value.locales[locale]?.themeConfig ??
+    {}) as Partial<ThemeConfig>;
+  const home = locale === 'root' ? '/' : `/${locale}/`;
+  if (!page || untranslatedPages.includes(page)) return home;
+  return `${home}${page}${route.hash}`;
+};
+
 export const mapThemeConfig = (
   locale: string,
   msg: MessageSchema,
   version: string,
-): DefaultTheme.Config => ({
+): ThemeConfig => ({
   darkModeSwitchLabel: msg.darkModeSwitchLabel,
   darkModeSwitchTitle: msg.darkModeSwitchTitle,
   docFooter: { next: msg.docFooterNext, prev: msg.docFooterPrev },
@@ -185,6 +209,7 @@ export const mapThemeConfig = (
       `<a href="${GH_REPO_URL}/blob/master/LICENSE.md">AGPL-3.0 License</a>`,
     ),
   },
+  i18nRouting: routeToLocale,
   langMenuLabel: msg.langMenuLabel,
   lastUpdated: {
     formatOptions: { dateStyle: 'long', forceLocale: true },
@@ -218,18 +243,26 @@ export const mapThemeConfig = (
     {
       items: [
         { link: link(locale, 'download'), text: msg.download },
-        { link: link(locale, 'user-guide'), text: msg.userGuide },
+        pageItem(locale, 'set-up'),
+        pageItem(locale, 'run-a-meeting'),
+        pageItem(locale, 'add-media'),
       ],
       text: msg.homeGetStarted,
     },
     {
-      items: [pageItem(locale, 'zoom-display-setup-demo')],
+      items: [
+        pageItem(locale, 'zoom-obs'),
+        pageItem(locale, 'zoom-display-setup-demo'),
+        pageItem(locale, 'timer'),
+      ],
       text: msg.sidebarConnect,
     },
     {
       items: [
-        { link: link(locale, 'faq'), text: msg.faq },
+        pageItem(locale, 'fix-a-problem'),
         { link: link(locale, 'settings-guide'), text: msg.settingsGuide },
+        { link: link(locale, 'faq'), text: msg.faq },
+        { link: link(locale, 'user-guide'), text: msg.userGuide },
       ],
       text: msg.sidebarHelp,
     },
@@ -244,4 +277,5 @@ export const mapThemeConfig = (
   sidebarMenuLabel: msg.sidebarMenuLabel,
   siteTitle: msg.title,
   skipToContentLabel: msg.skipToContentLabel,
+  untranslatedPages: getUntranslatedPages(locale),
 });

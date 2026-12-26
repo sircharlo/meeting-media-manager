@@ -12,6 +12,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - 🛠️ **Feature Suggestions**: Call the Zoom Meeting Manager's setting by its name, **Raised-hand helper**, in the "Did you know?" suggestion about raised hands on the remote view.
 - 🛠️ **Documentation Website**: Give the documentation M³'s own look, with its colors, font and icons, a home page that starts from what you need to do, a menu that lists every page, and pictures of the app in the reader's language and theme.
 - 🛠️ **Documentation Website**: Suggest the right download for the visitor's computer first, list the Microsoft Store and Snap Store versions with the others, and say how to install and update M³ and what it needs.
+- 🛠️ **Documentation Website**: Add short pages for each thing to do: set up M³ at your hall, run a meeting, add and prepare media, connect Zoom or OBS Studio, use the timer and a tablet, and fix a problem.
 - 🛠️ **Documentation Website**: Describe every setting in the settings guide exactly as M³ does, in the reader's language, with its default, its choices and what it needs.
 - 🛠️ **Documentation Website**: Keep readers in their own language when they follow a link from one page of the documentation to another, instead of sending them to the English page.
 
