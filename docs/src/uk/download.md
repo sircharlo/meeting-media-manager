@@ -10,25 +10,25 @@ title: Завантаження
 
 <DownloadPicker />
 
-## Install it {#install}
+## Встановлення {#install}
 
-- **Windows**: Open the file you downloaded and follow the steps. If people use M³ from several accounts on this computer, choose to install it for all users.
-- **Windows portable**: Put the file in a folder of its own and open it. It keeps its settings in that folder, so it can also run from a USB drive.
-- **macOS**: Open the file you downloaded, then drag M³ to your **Applications** folder.
-- **Linux**: Allow the file to run as a program, in its properties, then open it.
+- **Windows**: Відкрийте завантажений файл і виконуйте вказівки. Якщо на цьому комп’ютері M³ користуються з кількох облікових записів, виберіть встановлення для всіх користувачів.
+- **Windows, портативна версія**: Помістіть файл в окрему папку й відкрийте його. Налаштування зберігаються в цій папці, тож M³ можна запускати й з USB-накопичувача.
+- **macOS**: Відкрийте завантажений файл і перетягніть M³ у папку **Програми**.
+- **Linux**: У властивостях файлу дозвольте запускати його як програму, а потім відкрийте його.
 
-## Update it {#update}
+## Оновлення {#update}
 
-M³ looks for updates by itself. The versions from the Microsoft Store and the Snap Store are updated by their store.
+M³ сам перевіряє наявність оновлень. Версії з Microsoft Store і Snap Store оновлює сам магазин.
 
-If M³ won't open after an update, [here's how to repair it](/faq#faq-update-interrupted). Don't uninstall it first: that also deletes its settings.
+If M³ won't open after an update, [here's how to repair it](/fix-a-problem#update). Не видаляйте програму перед цим: разом із нею видаляться і її налаштування.
 
-## What it needs {#requirements}
+## Системні вимоги {#requirements}
 
-- **Windows**: Windows 10 or later, 64-bit
-- **macOS**: macOS 13 (Ventura) or later
-- **Linux**: most recent distributions
-- **Memory**: 4 GB, 8 GB recommended
-- **Free disk space**: 6 GB, 15 GB recommended
+- **Windows**: Windows 10 або новіша, 64-біт
+- **macOS**: macOS 13 (Ventura) або новіша
+- **Linux**: більшість сучасних дистрибутивів
+- **Пам’ять**: 4 ГБ, рекомендовано 8 ГБ
+- **Вільне місце на диску**: 6 ГБ, рекомендовано 15 ГБ
 
-Older computers can still use the last version made for 32-bit Windows or macOS 12, listed above.
+На старих комп’ютерах і далі можна користуватися останньою версією для 32-бітної Windows або macOS 12, її вказано вище.
