@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { removeCjkSentenceSpaces } from './cjk-sentence-spaces.mjs';
 import {
   getTrailingHeadingAnchors,
+  hasSameOutline,
   replaceHeadingAnchor,
 } from './heading-anchors.mjs';
 
@@ -176,11 +177,16 @@ async function fixMarkdownAnchors(locale, markdownFile, totals) {
   };
   let changed = false;
 
-  if (enHeadings.length !== localeHeadings.length) {
-    reportHeadingCountMismatch(localePath, localeHeadings, enHeadings, totals);
+  // A page whose English headings changed since it was translated: which of
+  // them each of its headings translates can't be told by their order. It gets
+  // its anchors with its new translation, and until then docs:check-links
+  // finds any link they'd break.
+  const sameOutline = hasSameOutline(enHeadings, localeHeadings);
+  if (!sameOutline) {
+    reportOutlineMismatch(localePath, localeHeadings, enHeadings, totals);
   }
 
-  for (const localeHeading of localeHeadings) {
+  for (const localeHeading of sameOutline ? localeHeadings : []) {
     const expectedAnchor = getExpectedAnchor(
       localeHeading,
       enHeadings,
@@ -427,15 +433,10 @@ function parseHeadings(content) {
   return headings;
 }
 
-function reportHeadingCountMismatch(
-  localePath,
-  localeHeadings,
-  enHeadings,
-  totals,
-) {
+function reportOutlineMismatch(localePath, localeHeadings, enHeadings, totals) {
   totals.anchorWarnings += 1;
   console.warn(
-    `[anchor] ${getRelativePath(localePath)}: heading count differs from English (${localeHeadings.length} vs ${enHeadings.length})`,
+    `[anchor] ${getRelativePath(localePath)}: left as is, its headings aren't those of the English page (${localeHeadings.length} vs ${enHeadings.length})`,
   );
 }
 

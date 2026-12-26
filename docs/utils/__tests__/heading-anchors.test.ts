@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   getTrailingHeadingAnchors,
+  hasSameOutline,
   replaceHeadingAnchor,
 } from '../heading-anchors.mjs';
 
@@ -45,5 +46,21 @@ describe('replaceHeadingAnchor', () => {
     ['an anchor after a space', ' {#new}'],
   ])('leaves no space before the anchor of %s', (_label, line) => {
     expect(replaceHeadingAnchor(line, 'new')).toBe('{#new}');
+  });
+});
+
+describe('hasSameOutline', () => {
+  const headings = (...levels: number[]) => levels.map((level) => ({ level }));
+
+  it('recognizes a page with the same headings', () => {
+    expect(hasSameOutline(headings(1, 2, 3), headings(1, 2, 3))).toBe(true);
+  });
+
+  it.each([
+    ['fewer headings', headings(1, 2)],
+    ['more headings', headings(1, 2, 3, 3)],
+    ['other levels', headings(1, 3, 2)],
+  ])('tells a page with %s apart', (_label, localeHeadings) => {
+    expect(hasSameOutline(headings(1, 2, 3), localeHeadings)).toBe(false);
   });
 });
