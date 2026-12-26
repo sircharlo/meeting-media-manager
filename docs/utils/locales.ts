@@ -9,6 +9,7 @@ import messages, { enabled, localeOptions } from './../locales/index.ts';
 import { fetchLatestVersion } from './api.ts';
 import { AUTHOR, GH_ISSUES, GH_REPO_URL } from './constants.ts';
 import { camelToKebabCase } from './general.ts';
+import { getPageTitle, hasPage } from './pages.ts';
 
 export type MessageSchema = typeof enBase;
 
@@ -156,12 +157,14 @@ export const mapSearch = (): {
   };
 };
 
-const link = (locale: string, url: string) => {
-  if (locale === 'en') {
-    return `/${url}`;
-  }
-  return `/${locale}/${url}`;
-};
+// A page not translated yet is linked to in English.
+const link = (locale: string, page: string) =>
+  locale === 'en' || !hasPage(locale, page) ? `/${page}` : `/${locale}/${page}`;
+
+const pageItem = (locale: string, page: string) => ({
+  link: link(locale, page),
+  text: getPageTitle(locale, page),
+});
 
 export const mapThemeConfig = (
   locale: string,
@@ -189,10 +192,9 @@ export const mapThemeConfig = (
   },
   lightModeSwitchTitle: msg.lightModeSwitchTitle,
   nav: [
-    { link: link(locale, 'about'), text: msg.about },
-    // { link: link(locale, 'user-guide'), text: msg.userGuide },
-    // { link: link(locale, 'settings-guide'), text: msg.settingsGuide },
+    { link: link(locale, 'download'), text: msg.download },
     { link: link(locale, 'faq'), text: msg.faq },
+    { link: link(locale, 'about'), text: msg.about },
     {
       items: [
         {
@@ -210,16 +212,34 @@ export const mapThemeConfig = (
     quote: msg.notFoundQuote,
     title: msg.notFoundTitle,
   },
-  outline: { label: msg.outline, level: 'deep' },
+  outline: { label: msg.outline, level: [2, 3] },
   returnToTopLabel: msg.returnToTopLabel,
   sidebar: [
-    { link: link(locale, 'download'), text: msg.download },
     {
-      link: link(locale, 'user-guide'),
-      text: msg.userGuide,
+      items: [
+        { link: link(locale, 'download'), text: msg.download },
+        { link: link(locale, 'user-guide'), text: msg.userGuide },
+      ],
+      text: msg.homeGetStarted,
     },
-    { link: link(locale, 'settings-guide'), text: msg.settingsGuide },
-    // { link: link(locale, 'faq'), text: msg.faq },
+    {
+      items: [pageItem(locale, 'zoom-display-setup-demo')],
+      text: msg.sidebarConnect,
+    },
+    {
+      items: [
+        { link: link(locale, 'faq'), text: msg.faq },
+        { link: link(locale, 'settings-guide'), text: msg.settingsGuide },
+      ],
+      text: msg.sidebarHelp,
+    },
+    {
+      items: [
+        { link: link(locale, 'about'), text: msg.about },
+        pageItem(locale, 'privacy'),
+      ],
+      text: msg.sidebarAbout,
+    },
   ],
   sidebarMenuLabel: msg.sidebarMenuLabel,
   siteTitle: msg.title,

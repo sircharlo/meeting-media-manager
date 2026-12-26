@@ -1,14 +1,17 @@
 // https://vitepress.dev/guide/custom-theme
 import type { Theme } from 'vitepress';
 
-import DefaultTheme from 'vitepress/theme';
+import '@fontsource-variable/noto-sans';
+import DefaultTheme from 'vitepress/theme-without-fonts';
 import { defineAsyncComponent, h } from 'vue';
 
+import DownloadPicker from './components/DownloadPicker.vue';
+import HomePage from './components/HomePage.vue';
 import './style.css';
 
 export default {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  enhanceApp({ app, router, siteData }) {
+  enhanceApp({ app }) {
+    app.component('DownloadPicker', DownloadPicker);
     // The interactive demos (docs/demos), for the pages that show one: loaded
     // with those pages only.
     app.component(
@@ -17,9 +20,7 @@ export default {
     );
   },
   extends: DefaultTheme,
-  Layout: () => {
-    return h(DefaultTheme.Layout, null, {
-      // https://vitepress.dev/guide/extending-default-theme#layout-slots
-    });
-  },
+  // https://vitepress.dev/guide/extending-default-theme#layout-slots
+  Layout: () =>
+    h(DefaultTheme.Layout, null, { 'home-hero-before': () => h(HomePage) }),
 } satisfies Theme;

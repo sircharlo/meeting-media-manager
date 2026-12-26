@@ -30,6 +30,14 @@ availability, or work on tests' setup or the release flow.
   `yarn prettier --check <files>`.
 - `yarn docs:dev` / `yarn docs:build` / `yarn docs:preview` / `yarn docs:lint`
   / `yarn docs:test` work on the docs site.
+- `yarn docs:check-links` (part of `docs:build`) checks the built site's links:
+  pages, anchors, and that a page's text stays in its language. Link to
+  another docs page as `/page#anchor`: the build adds the language.
+- `yarn docs:demos:screenshots` (part of `docs:build` and `docs:dev`) takes the
+  docs' pictures of the app from `docs/demos`, in every language and both
+  themes (`<AppScreenshot name="…">`). They aren't committed.
+- The docs' look is `docs/.vitepress/theme/`; its components' text, the home
+  page's included, is in `docs/locales/en.json`, not in the Markdown.
 - `yarn screenshot:refresh` re-runs Playwright screenshots (demo mode).
 - `yarn fix:i18n` / `yarn fix:docs` normalize locale JSON and docs markdown
   respectively. `fix:i18n` also runs in self-healing (write) mode at the start

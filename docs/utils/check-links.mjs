@@ -52,10 +52,12 @@ export const findBrokenLinks = (pages, fileExists, base = BASE) => {
 
     const anchor = decodeURIComponent(url.hash.slice(1));
     if (anchor && !ids.get(path).has(anchor)) return 'no such anchor';
-    if (inText && localeOf(path) !== localeOf(page)) {
-      return 'leads to another language';
-    }
-    return undefined;
+    const locale = localeOf(page);
+    if (!inText || localeOf(path) === locale) return undefined;
+    // Fine for a page that isn't translated yet.
+    const name = path.split('/').at(-1);
+    const own = locale === 'en' ? name : `${locale}/${name}`;
+    return pages.has(own) ? 'leads to another language' : undefined;
   };
 
   const problems = new Set();

@@ -3,9 +3,10 @@ import { describe, expect, it } from 'vitest';
 import { localizeLink } from '../localize-links.ts';
 
 const locales = new Set(['fr', 'pt-pt']);
-const pages = new Set(['faq', 'user-guide']);
+const hasPage = (locale: string, page: string) =>
+  page === 'user-guide' || (page === 'faq' && locale === 'pt-pt');
 const localize = (href: string, locale: string) =>
-  localizeLink(href, locale, locales, pages);
+  localizeLink(href, locale, locales, hasPage);
 
 describe('localizeLink', () => {
   it.each([
@@ -21,6 +22,7 @@ describe('localizeLink', () => {
     ['an English page', '/user-guide', 'root'],
     ['a link already in the language', '/fr/user-guide', 'fr'],
     ['a link to another language', '/pt-pt/faq', 'fr'],
+    ['a page not translated yet', '/faq', 'fr'],
     ['a file', '/logo.svg', 'fr'],
     ['a file in a folder', '/demos/index.html', 'fr'],
     ['an anchor on the page', '#zoom', 'fr'],

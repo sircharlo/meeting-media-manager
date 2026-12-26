@@ -38,7 +38,8 @@ export const getDemoOptions = (): DemoOptions => {
 
 export const startDemo = async (
   root: Component,
-  props: Record<string, unknown> = {},
+  /** Whether the demo has a TV of its own when it's opened on its own. */
+  { tv = true } = {},
 ) => {
   const options = getDemoOptions();
   await loadMessages(options.lang);
@@ -59,8 +60,8 @@ export const startDemo = async (
     const currentState = useCurrentStateStore();
     const display = startMediaWindow();
     return () => [
-      h(root, { ...props, options }),
-      isOnItsOwn()
+      h(root, { options }),
+      tv && isOnItsOwn()
         ? h(DemoTvDock, {
             display,
             showsZoom: !currentState.mediaWindowVisible,

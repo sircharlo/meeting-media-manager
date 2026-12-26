@@ -1,9 +1,8 @@
 import { exec } from 'node:child_process';
 import { readdirSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { join } from 'upath';
-import { defineConfig, type PageData } from 'vitepress';
+import { defineConfig } from 'vitepress';
 
 const execPromise = promisify(exec);
 
@@ -15,6 +14,7 @@ import { camelToKebabCase, kebabToCamelCase } from './../utils/general.ts';
 import { mapLocales, mapSearch } from './../utils/locales.ts';
 import { localizeMarkdownLinks } from './../utils/localize-links.ts';
 import { describePages } from './../utils/page-description.ts';
+import { hasPage, SRC_DIR } from './../utils/pages.ts';
 
 const base = `/${GH_REPO}/`;
 // Pages that hold an interactive demo (docs/demos), in every language.
@@ -22,45 +22,23 @@ const DEMO_PAGES = new Set(['zoom-display-setup-demo.md']);
 // Pages that keep the site's own description: their first paragraph doesn't
 // say what they're about (the FAQ's is its first answer, the privacy policy's its date).
 const PAGES_WITHOUT_DESCRIPTION = new Set(['faq.md', 'index.md', 'privacy.md']);
-const srcDir = fileURLToPath(new URL('../src', import.meta.url));
 const localeIndexes = new Set(
   localeOptions
     .filter((l) => enabled.includes(l.value))
     .map((l) => camelToKebabCase(l.value)),
 );
-const pages = new Set(
-  readdirSync(join(srcDir, 'en')).map((file) => file.replace(/\.md$/, '')),
-);
 // Every language folder that isn't published, also one of a language M³ no
 // longer offers: Crowdin's past exports of it stay in the repo.
-const srcExclude = readdirSync(srcDir, { withFileTypes: true })
+const srcExclude = readdirSync(SRC_DIR, { withFileTypes: true })
   .filter((dir) => dir.isDirectory() && dir.name !== 'en')
   .filter((dir) => !localeIndexes.has(dir.name))
   .map((dir) => `${dir.name}/**/*.md`);
-
-// Re-stamp all hero action links based on their current (possibly corrupted)
-// link value.
-const localizeHeroLinks = ({ frontmatter }: PageData, prefix: string) => {
-  const actions = frontmatter.hero?.actions;
-  if (!Array.isArray(actions)) return;
-  frontmatter.hero.actions = actions.map(
-    (action: { link: string; text: string; theme: string }) => {
-      // Extract just the page slug — last non-empty segment
-      const slug =
-        action.link
-          .replace(/^\/+/, '') // strip leading slashes
-          .split('/')
-          .findLast(Boolean) ?? action.link; // take last segment as the slug
-      return { ...action, link: `${prefix}/${slug}` };
-    },
-  );
-};
 
 // When a page's file was first committed.
 const getCreatedDate = async (filePath: string) => {
   try {
     const { stdout } = await execPromise(
-      `git log --follow --format=%ad --date iso-strict ${join(srcDir, filePath)} | tail -1`,
+      `git log --follow --format=%ad --date iso-strict ${join(SRC_DIR, filePath)} | tail -1`,
     );
     return stdout.trim();
   } catch {
@@ -162,7 +140,7 @@ export default defineConfig({
   locales: mapLocales(),
   markdown: {
     config: (md) => {
-      localizeMarkdownLinks(md, localeIndexes, pages);
+      localizeMarkdownLinks(md, localeIndexes, hasPage);
       describePages(
         md,
         (path) => !PAGES_WITHOUT_DESCRIPTION.has(path.split('/').at(-1) ?? ''),
@@ -227,7 +205,11 @@ export default defineConfig({
         (isEnglish ? messages?.en?.title : messages[messageLocale]?.title) ||
         '';
 
-      localizeHeroLinks(pageData, isEnglish ? '' : `/${pageLang}`);
+      // The home page is a component (theme/components/HomePage.vue), its text
+      // in docs/locales: a language whose page still has the former hero and
+      // features shows neither.
+      delete pageData.frontmatter.features;
+      delete pageData.frontmatter.hero;
     }
 
     pageData.frontmatter.head ??= [];

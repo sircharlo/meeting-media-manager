@@ -30,6 +30,20 @@ export function getTrailingHeadingAnchors(line) {
 }
 
 /**
+ * Whether a translated page has the headings of the English one: as many, with
+ * the same levels in the same order.
+ * @param {{ level: number }[]} enHeadings The English page's headings.
+ * @param {{ level: number }[]} localeHeadings The translated page's headings.
+ * @returns {boolean} Whether each heading translates the English one at its place.
+ */
+export function hasSameOutline(enHeadings, localeHeadings) {
+  return (
+    enHeadings.length === localeHeadings.length &&
+    enHeadings.every(({ level }, i) => level === localeHeadings[i].level)
+  );
+}
+
+/**
  * The heading line with its trailing anchors (and the whitespace before
  * them) replaced by a single `{#anchor}`. A line holding nothing but anchors
  * (the hidden `{#slug}` string Crowdin splits off a heading) becomes the bare

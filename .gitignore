@@ -116,3 +116,5 @@ test/playwright/debug-output/*
 
 # The docs' interactive demos, built from the app (yarn docs:demos:build)
 docs/src/public/demos/
+# The docs' pictures of the app, taken from them (yarn docs:demos:screenshots)
+docs/src/public/shots/

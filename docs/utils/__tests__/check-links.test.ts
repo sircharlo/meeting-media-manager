@@ -40,6 +40,10 @@ describe('findBrokenLinks', () => {
     ]);
   });
 
+  it("accepts a link to a page that isn't translated yet", () => {
+    expect(check({ 'fr/index': link('/m3/new'), new: '' })).toEqual([]);
+  });
+
   it("lets a page's menus lead to other languages", () => {
     expect(
       check({ 'fr/index': '', index: '<nav><a href="/m3/fr/">Fr</a></nav>' }),
