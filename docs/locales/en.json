@@ -36,6 +36,9 @@
   "docFooterNext": "Next page",
   "docFooterPrev": "Previous page",
   "download": "Download",
+  "downloadAll": "All versions",
+  "downloadLastVersion": "{version}, the last one for this system",
+  "downloadOnPhone": "M³ runs on a computer. Open this page there to download it.",
   "editLink": "Edit this page on Crowdin",
   "enter": "enter",
   "esc": "escape",
@@ -89,5 +92,7 @@
   "title": "M³ documentation",
   "userGuide": "User Guide",
   "windows32Bit": "Windows 32-bit",
-  "windows64Bit": "Windows 64-bit"
+  "windows64Bit": "Windows 64-bit",
+  "windowsPortable": "Windows portable",
+  "windowsPortableNote": "Runs without being installed"
 }
