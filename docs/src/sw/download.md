@@ -10,25 +10,25 @@ Tumia viungo hapa chini ili kupakua toleo jipya zaidi la Meeting Media Manager k
 
 <DownloadPicker />
 
-## Install it {#install}
+## Kuisakinisha {#install}
 
-- **Windows**: Open the file you downloaded and follow the steps. If people use M³ from several accounts on this computer, choose to install it for all users.
-- **Windows portable**: Put the file in a folder of its own and open it. It keeps its settings in that folder, so it can also run from a USB drive.
-- **macOS**: Open the file you downloaded, then drag M³ to your **Applications** folder.
-- **Linux**: Allow the file to run as a program, in its properties, then open it.
+- **Windows**: Fungua faili uliyopakua na ufuate hatua. Ikiwa M³ inatumiwa kwenye akaunti kadhaa za kompyuta hii, chagua kuisakinisha kwa watumiaji wote.
+- **Windows ya kubebeka**: Weka faili kwenye folda yake yenyewe na uifungue. Huhifadhi mipangilio yake kwenye folda hiyo, kwa hiyo inaweza pia kufanya kazi kutoka kwenye USB.
+- **macOS**: Fungua faili uliyopakua, kisha buruta M³ hadi kwenye folda yako ya **Applications**.
+- **Linux**: Ruhusu faili ifanye kazi kama programu, katika sifa zake, kisha uifungue.
 
-## Update it {#update}
+## Kuisasisha {#update}
 
-M³ looks for updates by itself. The versions from the Microsoft Store and the Snap Store are updated by their store.
+M³ hutafuta masasisho yenyewe. Matoleo ya Microsoft Store na Snap Store husasishwa na duka lake.
 
-If M³ won't open after an update, [here's how to repair it](/faq#faq-update-interrupted). Don't uninstall it first: that also deletes its settings.
+If M³ won't open after an update, [here's how to repair it](/fix-a-problem#update). Usiiondoe kwanza: kufanya hivyo hufuta pia mipangilio yake.
 
-## What it needs {#requirements}
+## Mahitaji ya mfumo {#requirements}
 
-- **Windows**: Windows 10 or later, 64-bit
-- **macOS**: macOS 13 (Ventura) or later
-- **Linux**: most recent distributions
-- **Memory**: 4 GB, 8 GB recommended
-- **Free disk space**: 6 GB, 15 GB recommended
+- **Windows**: Windows 10 au ya baadaye, 64-bit
+- **macOS**: macOS 13 (Ventura) au ya baadaye
+- **Linux**: matoleo mengi ya hivi karibuni
+- **Kumbukumbu**: GB 4, inapendekezwa GB 8
+- **Nafasi ya diski iliyo wazi**: GB 6, inapendekezwa GB 15
 
-Older computers can still use the last version made for 32-bit Windows or macOS 12, listed above.
+Kompyuta za zamani bado zinaweza kutumia toleo la mwisho la Windows ya 32-bit au macOS 12, lililoorodheshwa hapo juu.
