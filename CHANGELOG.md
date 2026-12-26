@@ -11,6 +11,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - 🛠️ **Remote View**: Show **Show raised hands from Zoom** and **Always show raised hands as a list** greyed out until the Zoom Meeting Manager's raised-hand helper is on, with a link to the setting to turn on first, instead of hiding them, so the remote view's raised hands can be found from its own settings.
 - 🛠️ **Feature Suggestions**: Call the Zoom Meeting Manager's setting by its name, **Raised-hand helper**, in the "Did you know?" suggestion about raised hands on the remote view.
 - 🛠️ **Documentation Website**: Keep readers in their own language when they follow a link from one page of the documentation to another, instead of sending them to the English page.
+- 🛠️ **Zoom Meeting Manager**: When M³ can't tell the buttons apart on a participant's row in Zoom's participants list, to unmute them, mute them or lower their hand, keep the buttons it saw there, without the participant's name, in M³'s log and error reports, so a debug package shows what Zoom showed.
 
 ## v26.12.5
 

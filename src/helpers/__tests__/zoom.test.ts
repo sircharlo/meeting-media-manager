@@ -1,4 +1,8 @@
-import type { ZoomCommand, ZoomCommandResult } from 'src/types';
+import type {
+  ZoomCommand,
+  ZoomCommandResult,
+  ZoomParticipantRowSeen,
+} from 'src/types';
 import type {
   MediaPlayingState,
   MediaPlayingStateAction,
@@ -1347,6 +1351,54 @@ describe('Zoom setup assistant', () => {
         otherTitle: '"Unmute"',
       }),
     );
+  });
+
+  it("leaves what a participant's row showed when its buttons couldn't be told apart, escaped", async () => {
+    // #11760: Unmute pressed nothing, and the report didn't say what the
+    // row's buttons were. The helper masks the person's name.
+    const participantRow: ZoomParticipantRowSeen = {
+      buttons: [
+        { kind: 'button', name: 'Spusti roko\u00a0[participant]' },
+        { kind: 'split', name: 'Več' },
+      ],
+      handRaised: true,
+      hovered: false,
+      lookedFor: {
+        askToUnmute: '',
+        lowerHand: '',
+        micOff: 'Vklopi zvok',
+        micOn: 'Izklopi zvok',
+      },
+    };
+    zoomCommandMock.mockResolvedValue({
+      error: 'participant-mic-button-not-found',
+      ok: false,
+      snapshot: { participantRow, zoomVersion: '7.3.0' },
+    });
+    const { describeSnapshotTitles, unmuteZoomParticipant } =
+      await import('../zoom');
+
+    await unmuteZoomParticipant('Ann');
+
+    await vi.waitFor(() =>
+      expect(sentryMocks.addBreadcrumb).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({
+            error: 'participant-mic-button-not-found',
+            participantRow,
+            participantRowTitles: [
+              '"Spusti roko\\u00a0[participant]"',
+              '"Več"',
+            ],
+          }),
+          message: 'Zoom action failed: set-participant-mic',
+        }),
+      ),
+    );
+    // The startup check's report gets the same names.
+    expect(describeSnapshotTitles({ participantRow })).toEqual({
+      participantRowTitles: ['"Spusti roko\\u00a0[participant]"', '"Več"'],
+    });
   });
 
   it('keeps which state of a camera button it looked for, escaped', async () => {
