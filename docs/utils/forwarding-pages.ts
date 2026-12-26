@@ -22,11 +22,11 @@ export const getForwardingPage = (name: string, locale: string, link: Link) => {
 
   const address = (place: string) => {
     const [page = '', anchor] = place.split('#');
-    return `${link(locale, page)}${anchor ? `#${anchor}` : ''}`;
+    return link(locale, page) + (anchor ? `#${anchor}` : '');
   };
   const target = address(moved.page);
   // The page alone: a translation may not have the section yet.
-  const page = target.replace(/#.*$/, '');
+  const [page = ''] = target.split('#');
   const sections = Object.fromEntries(
     Object.entries(moved.sections).map(([anchor, place]) => [
       anchor,

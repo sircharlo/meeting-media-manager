@@ -22,9 +22,8 @@ export const useMovedSections = () => {
     const place = getNewPlace(page.replace(/\.md$/, ''), anchor);
     if (!place) return;
     const [name = '', section] = place.split('#');
-    globalThis.location.replace(
-      `${pageLink(name)}${section ? `#${section}` : ''}`,
-    );
+    const hash = section ? `#${section}` : '';
+    globalThis.location.replace(pageLink(name) + hash);
   };
 
   onMounted(follow);
