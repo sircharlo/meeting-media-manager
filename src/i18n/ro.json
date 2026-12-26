@@ -393,7 +393,7 @@
   "feature-nudge-obs-title": "Folosești OBS Studio pentru Zoom?",
   "feature-nudge-overline": "Știai?",
   "feature-nudge-remote-view-body": "Pune o tabletă sau un telefon pe pupitru: vorbitorul vede timpul rămas, numărătoarea inversă până la întrunire, mâinile ridicate din Zoom și ce este pe ecranul media, fără ca vreunul să apară pe ecranul congregației. Conectarea cere doar o scanare rapidă a unui cod QR.",
-  "feature-nudge-remote-view-hands-body": "Activează alerta pentru mâini ridicate a managerului întrunirilor Zoom: M³ îți spune cine a ridicat mâna în Zoom, iar vizualizarea de la distanță îi listează pe pupitru, în ordinea în care au ridicat mâna.",
+  "feature-nudge-remote-view-hands-body": "Turn on the Zoom Meeting Manager's raised-hand helper: M³ tells you who raised their hand in Zoom, and the remote view lists them at the lectern, in the order they raised them.",
   "feature-nudge-remote-view-hands-title": "Vezi cine a ridicat mâna în Zoom",
   "feature-nudge-remote-view-title": "Vezi timpul și mâinile ridicate pe pupitru",
   "feature-nudge-reset-done": "Sugestiile de funcții au fost resetate pentru acest profil.",

@@ -393,7 +393,7 @@
   "feature-nudge-obs-title": "OBS Studiót használ a Zoomhoz?",
   "feature-nudge-overline": "Tudta?",
   "feature-nudge-remote-view-body": "Tegyen egy táblagépet vagy telefont a pulpitusra: az előadó látja a hátralévő időt, az összejövetel kezdetéig tartó visszaszámlálást, a Zoomban felemelt kezeket és azt, ami a médiaablakban látható, anélkül, hogy bármi ebből a gyülekezet képernyőjén megjelenne. A csatlakoztatáshoz elég beolvasni egy QR-kódot.",
-  "feature-nudge-remote-view-hands-body": "Kapcsolja be a Zoom-értekezletkezelő kézfelemelés-segédjét: az M³ jelzi, ki emelte fel a kezét a Zoomban, a távoli nézet pedig felsorolja őket a pulpitusnál, abban a sorrendben, ahogy a kezüket felemelték.",
+  "feature-nudge-remote-view-hands-body": "Turn on the Zoom Meeting Manager's raised-hand helper: M³ tells you who raised their hand in Zoom, and the remote view lists them at the lectern, in the order they raised them.",
   "feature-nudge-remote-view-hands-title": "Lássa, ki emelte fel a kezét a Zoomban",
   "feature-nudge-remote-view-title": "Lássa az időt és a felemelt kezeket a pulpitusnál",
   "feature-nudge-reset-done": "A funkciójavaslatok visszaállítva ennél a profilnál.",
