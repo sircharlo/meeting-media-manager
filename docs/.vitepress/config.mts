@@ -1,5 +1,5 @@
 import { exec } from 'node:child_process';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { join } from 'upath';
@@ -14,7 +14,7 @@ import { CANONICAL_URL, GH_REPO, GH_REPO_URL } from './../utils/constants.ts';
 import { camelToKebabCase, kebabToCamelCase } from './../utils/general.ts';
 import { mapLocales, mapSearch } from './../utils/locales.ts';
 import { localizeMarkdownLinks } from './../utils/localize-links.ts';
-import { getPageDescription } from './../utils/page-description.ts';
+import { describePages } from './../utils/page-description.ts';
 
 const base = `/${GH_REPO}/`;
 // Pages that hold an interactive demo (docs/demos), in every language.
@@ -37,11 +37,6 @@ const srcExclude = readdirSync(srcDir, { withFileTypes: true })
   .filter((dir) => dir.isDirectory() && dir.name !== 'en')
   .filter((dir) => !localeIndexes.has(dir.name))
   .map((dir) => `${dir.name}/**/*.md`);
-
-const describePage = ({ filePath, relativePath }: PageData) =>
-  PAGES_WITHOUT_DESCRIPTION.has(relativePath.split('/').at(-1) ?? '')
-    ? undefined
-    : getPageDescription(readFileSync(join(srcDir, filePath), 'utf-8'));
 
 // Re-stamp all hero action links based on their current (possibly corrupted)
 // link value.
@@ -168,6 +163,10 @@ export default defineConfig({
   markdown: {
     config: (md) => {
       localizeMarkdownLinks(md, localeIndexes, pages);
+      describePages(
+        md,
+        (path) => !PAGES_WITHOUT_DESCRIPTION.has(path.split('/').at(-1) ?? ''),
+      );
       // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
       const fence = md.renderer.rules.fence!;
       md.renderer.rules.fence = function (tokens, idx, options, env, self) {
@@ -219,8 +218,7 @@ export default defineConfig({
       pageData.lastUpdated ? new Date(pageData.lastUpdated) : new Date()
     ).toISOString();
 
-    const description = describePage(pageData);
-    if (description) pageData.description = description;
+    const description: string | undefined = pageData.frontmatter.description;
 
     let title = `${pageData.title} | M³ docs`;
 

@@ -1,16 +1,6 @@
+import type { MarkdownRenderer } from 'vitepress';
+
 const MAX_LENGTH = 200;
-
-// A block that isn't a paragraph: a heading, a quote, a list, a table, a
-// container, HTML or a Vue component, a picture, a code block.
-const NOT_A_PARAGRAPH = /^(?:#|>|[-*+] |\d+[.)] |\||:::|<|!\[|```|\{\{)/;
-
-const toPlainText = (markdown: string) =>
-  markdown
-    .replaceAll(/<[^<>]*>/g, '')
-    .replaceAll(/!?\[([^\][]*)\]\([^()]*\)/g, '$1')
-    .replaceAll(/[*`]|__/g, '')
-    .replaceAll(/\s+/g, ' ')
-    .trim();
 
 const shorten = (text: string) => {
   if (text.length <= MAX_LENGTH) return text;
@@ -22,20 +12,34 @@ const shorten = (text: string) => {
 };
 
 /**
- * A page's description for search engines and link previews: its first
- * paragraph, which is already translated in every language.
- * @param source The page's Markdown.
- * @returns The description, or undefined when the page has no paragraph.
+ * Describes each page, for search engines and link previews, with its first
+ * paragraph, which is already translated in every language. VitePress takes
+ * the description from the page's frontmatter.
+ * @param md VitePress's Markdown renderer.
+ * @param isDescribed Whether to describe a page, by its path.
  */
-export const getPageDescription = (source: string) => {
-  const body = source
-    .replaceAll('\r\n', '\n')
-    .replace(/^---\n[\s\S]*?\n---\n/, '')
-    .replaceAll(/<script[\s\S]*?<\/script>/g, '')
-    .replaceAll(/<!--[\s\S]*?-->/g, '');
-  const paragraph = body
-    .split(/\n\s*\n/)
-    .map((block) => block.trim())
-    .find((block) => block && !NOT_A_PARAGRAPH.test(block));
-  return paragraph ? shorten(toPlainText(paragraph)) : undefined;
+export const describePages = (
+  md: MarkdownRenderer,
+  isDescribed: (relativePath: string) => boolean,
+) => {
+  md.core.ruler.push('page-description', (state) => {
+    const { frontmatter, relativePath } = state.env;
+    if (!frontmatter || !isDescribed(relativePath ?? '')) return;
+
+    for (const [index, token] of state.tokens.entries()) {
+      // Not one in a list, a quote or a container.
+      if (token.type !== 'paragraph_open' || token.level) continue;
+      const text = (state.tokens[index + 1]?.children ?? [])
+        .map(({ content, type }) => {
+          if (type === 'softbreak') return ' ';
+          return type === 'text' || type === 'code_inline' ? content : '';
+        })
+        .join('')
+        .trim();
+      if (text) {
+        frontmatter.description ??= shorten(text);
+        return;
+      }
+    }
+  });
 };

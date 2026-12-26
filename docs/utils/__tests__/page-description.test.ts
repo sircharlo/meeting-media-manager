@@ -1,14 +1,20 @@
+import { createMarkdownRenderer } from 'vitepress';
 import { describe, expect, it } from 'vitest';
 
-import { getPageDescription } from '../page-description.ts';
+import { describePages } from '../page-description.ts';
 
-describe('getPageDescription', () => {
-  it('uses the first paragraph, as plain text', () => {
-    const page = `---
-title: Guide
----
+const md = await createMarkdownRenderer('.');
+describePages(md, (path) => path !== 'faq.md');
 
-<script setup lang="ts">
+const describePage = async (source: string, relativePath = 'guide.md') => {
+  const env = { frontmatter: {} as { description?: string }, relativePath };
+  await md.renderAsync(source, env);
+  return env.frontmatter.description;
+};
+
+describe('describePages', () => {
+  it('uses the first paragraph, as plain text', async () => {
+    const page = `<script setup lang="ts">
 const a = 1;
 
 const b = 2;
@@ -18,33 +24,32 @@ const b = 2;
 
 <!-- a note -->
 
+- a list
+
 Read the **guide** in [the docs](/user-guide#a),
 then \`play\`.
 
 More.
 `;
-    expect(getPageDescription(page)).toBe(
+    expect(await describePage(page)).toBe(
       'Read the guide in the docs, then play.',
     );
   });
 
-  it('reads files with Windows line endings', () => {
-    expect(getPageDescription('---\r\na: b\r\n---\r\n\r\n# T\r\n\r\nHi.')).toBe(
-      'Hi.',
-    );
-  });
-
-  it('shortens a long paragraph at a word', () => {
-    const description = getPageDescription('word '.repeat(100));
+  it('shortens a long paragraph at a word', async () => {
+    const description = await describePage('word '.repeat(100));
     expect(description).toMatch(/word…$/);
     expect(description?.length).toBeLessThanOrEqual(201);
   });
 
-  it('shortens text without spaces', () => {
-    expect(getPageDescription('あ'.repeat(300))).toBe(`${'あ'.repeat(200)}…`);
+  it('shortens text without spaces', async () => {
+    expect(await describePage('あ'.repeat(300))).toBe(`${'あ'.repeat(200)}…`);
   });
 
-  it('has no description for a page without a paragraph', () => {
-    expect(getPageDescription('# Title\n\n- item\n')).toBeUndefined();
+  it.each([
+    ['a page without a paragraph', '# Title\n\n- item\n', 'guide.md'],
+    ['a page left out', 'Text.', 'faq.md'],
+  ])('has no description for %s', async (_, source, path) => {
+    expect(await describePage(source, path)).toBeUndefined();
   });
 });
