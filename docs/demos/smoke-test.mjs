@@ -3,16 +3,12 @@
 // so a change to the app that breaks them fails CI (see build.yml and
 // docs-ci.yml). Run `yarn docs:demos:build` first, then
 // `yarn docs:demos:smoke`.
-//
-// The browser: the installed Chrome (GitHub's runners have it), or Edge,
-// or Playwright's own Chromium if it was installed; M3_SMOKE_BROWSER picks
-// a channel ("chrome", "msedge", "chromium").
 
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright';
 import { preview } from 'vite';
 
+import { launchBrowser } from './_harness/browser.mjs';
 import { DEMO_MESSAGES } from './_harness/protocol.ts';
 
 const here = (path) => fileURLToPath(new URL(path, import.meta.url));
@@ -79,23 +75,6 @@ async function expectTv(page, visible, step) {
 /** A sample file's data, without the name in its #fragment. */
 function fileData(url) {
   return url?.split('#')[0] ?? '';
-}
-
-async function launchBrowser() {
-  const channels = process.env.M3_SMOKE_BROWSER
-    ? [process.env.M3_SMOKE_BROWSER]
-    : ['chrome', 'msedge', 'chromium'];
-  const failures = [];
-  for (const channel of channels) {
-    try {
-      return await chromium.launch({ channel, headless: true });
-    } catch (error) {
-      failures.push(`${channel}: ${error.message.split('\n')[0]}`);
-    }
-  }
-  throw new Error(
-    `No browser to run the smoke test in:\n${failures.join('\n')}`,
-  );
 }
 
 /** The docs' strings (the sample media's titles), as the demo has them. */

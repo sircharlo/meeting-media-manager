@@ -24,7 +24,7 @@ const pkg = JSON.parse(readFileSync(repo('package.json'), 'utf8')) as {
 };
 
 /** The demos, by their folder. */
-export const DEMOS = ['zoom-display-setup'];
+export const DEMOS = ['media-list', 'zoom-display-setup'];
 
 // What the Quasar CLI defines for the app (see quasar.config.ts), without
 // anything that reports or updates: no Sentry DSN, no repository.

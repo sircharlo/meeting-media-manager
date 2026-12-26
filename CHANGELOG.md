@@ -10,6 +10,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 
 - 🛠️ **Remote View**: Show **Show raised hands from Zoom** and **Always show raised hands as a list** greyed out until the Zoom Meeting Manager's raised-hand helper is on, with a link to the setting to turn on first, instead of hiding them, so the remote view's raised hands can be found from its own settings.
 - 🛠️ **Feature Suggestions**: Call the Zoom Meeting Manager's setting by its name, **Raised-hand helper**, in the "Did you know?" suggestion about raised hands on the remote view.
+- 🛠️ **Documentation Website**: Give the documentation M³'s own look, with its colors, font and icons, a home page that starts from what you need to do, a menu that lists every page, and pictures of the app in the reader's language and theme.
 - 🛠️ **Documentation Website**: Keep readers in their own language when they follow a link from one page of the documentation to another, instead of sending them to the English page.
 
 ## v26.12.5
