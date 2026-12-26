@@ -10,25 +10,25 @@ Verwenden Sie die untenstehenden Links, um die neueste Version von Meeting Media
 
 <DownloadPicker />
 
-## Install it {#install}
+## M³ installieren {#install}
 
-- **Windows**: Open the file you downloaded and follow the steps. If people use M³ from several accounts on this computer, choose to install it for all users.
-- **Windows portable**: Put the file in a folder of its own and open it. It keeps its settings in that folder, so it can also run from a USB drive.
-- **macOS**: Open the file you downloaded, then drag M³ to your **Applications** folder.
-- **Linux**: Allow the file to run as a program, in its properties, then open it.
+- **Windows**: Öffnen Sie die heruntergeladene Datei und folgen Sie den Schritten. Wenn M³ auf diesem Computer von mehreren Benutzerkonten aus verwendet wird, wählen Sie die Installation für alle Benutzer.
+- **Windows Portable**: Legen Sie die Datei in einen eigenen Ordner und öffnen Sie sie. Die Einstellungen bleiben in diesem Ordner, daher läuft M³ auch von einem USB-Stick.
+- **macOS**: Öffnen Sie die heruntergeladene Datei und ziehen Sie M³ in Ihren Ordner **Programme**.
+- **Linux**: Erlauben Sie in den Eigenschaften der Datei, dass sie als Programm ausgeführt wird, und öffnen Sie sie dann.
 
-## Update it {#update}
+## M³ aktualisieren {#update}
 
-M³ looks for updates by itself. The versions from the Microsoft Store and the Snap Store are updated by their store.
+M³ sucht selbst nach Updates. Die Versionen aus dem Microsoft Store und dem Snap Store werden vom jeweiligen Store aktualisiert.
 
-If M³ won't open after an update, [here's how to repair it](/faq#faq-update-interrupted). Don't uninstall it first: that also deletes its settings.
+If M³ won't open after an update, [here's how to repair it](/fix-a-problem#update). Deinstallieren Sie es nicht zuerst: Dabei werden auch die Einstellungen gelöscht.
 
-## What it needs {#requirements}
+## Systemanforderungen {#requirements}
 
-- **Windows**: Windows 10 or later, 64-bit
-- **macOS**: macOS 13 (Ventura) or later
-- **Linux**: most recent distributions
-- **Memory**: 4 GB, 8 GB recommended
-- **Free disk space**: 6 GB, 15 GB recommended
+- **Windows**: Windows 10 oder neuer, 64-Bit
+- **macOS**: macOS 13 (Ventura) oder neuer
+- **Linux**: die meisten aktuellen Distributionen
+- **Arbeitsspeicher**: 4 GB, 8 GB empfohlen
+- **Freier Speicherplatz**: 6 GB, 15 GB empfohlen
 
-Older computers can still use the last version made for 32-bit Windows or macOS 12, listed above.
+Ältere Computer können weiterhin die letzte Version für Windows 32-Bit oder macOS 12 verwenden, die oben aufgeführt ist.
