@@ -38,9 +38,13 @@ jobs:
         run: yarn quasar prepare
       - name: Lint docs
         run: yarn docs:lint
+      # The whole site, as it's deployed, and its links: otherwise a page that
+      # doesn't build would only show up once merged.
+      - name: Build docs
+        run: |
+          yarn generate:logos
+          yarn docs:build
       # The interactive demos (docs/demos), clicked through in the runner's
       # Chrome (docs:lint type-checks them).
       - name: Check the docs demos
-        run: |
-          yarn docs:demos:build
-          yarn docs:demos:smoke
+        run: yarn docs:demos:smoke
