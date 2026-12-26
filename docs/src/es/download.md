@@ -10,25 +10,25 @@ Usa los enlaces de abajo para descargar la versión más reciente de Meeting Med
 
 <DownloadPicker />
 
-## Install it {#install}
+## Instalar M³ {#install}
 
-- **Windows**: Open the file you downloaded and follow the steps. If people use M³ from several accounts on this computer, choose to install it for all users.
-- **Windows portable**: Put the file in a folder of its own and open it. It keeps its settings in that folder, so it can also run from a USB drive.
-- **macOS**: Open the file you downloaded, then drag M³ to your **Applications** folder.
-- **Linux**: Allow the file to run as a program, in its properties, then open it.
+- **Windows**: Abre el archivo que descargaste y sigue los pasos. Si se usa M³ desde varias cuentas en esta computadora, elige instalarlo para todos los usuarios.
+- **Windows portátil**: Pon el archivo en una carpeta propia y ábrelo. Guarda su configuración en esa carpeta, así que también puede funcionar desde una memoria USB.
+- **macOS**: Abre el archivo que descargaste y arrastra M³ a tu carpeta **Aplicaciones**.
+- **Linux**: Permite que el archivo se ejecute como un programa, en sus propiedades, y luego ábrelo.
 
-## Update it {#update}
+## Actualizar M³ {#update}
 
-M³ looks for updates by itself. The versions from the Microsoft Store and the Snap Store are updated by their store.
+M³ busca actualizaciones por sí solo. Las versiones de Microsoft Store y Snap Store se actualizan desde su tienda.
 
-If M³ won't open after an update, [here's how to repair it](/faq#faq-update-interrupted). Don't uninstall it first: that also deletes its settings.
+If M³ won't open after an update, [here's how to repair it](/fix-a-problem#update). No lo desinstales primero: eso también borra su configuración.
 
-## What it needs {#requirements}
+## Requisitos {#requirements}
 
-- **Windows**: Windows 10 or later, 64-bit
-- **macOS**: macOS 13 (Ventura) or later
-- **Linux**: most recent distributions
-- **Memory**: 4 GB, 8 GB recommended
-- **Free disk space**: 6 GB, 15 GB recommended
+- **Windows**: Windows 10 o posterior, de 64 bits
+- **macOS**: macOS 13 (Ventura) o posterior
+- **Linux**: la mayoría de las distribuciones recientes
+- **Memoria**: 4 GB, se recomiendan 8 GB
+- **Espacio libre en disco**: 6 GB, se recomiendan 15 GB
 
-Older computers can still use the last version made for 32-bit Windows or macOS 12, listed above.
+Las computadoras más antiguas todavía pueden usar la última versión hecha para Windows de 32 bits o macOS 12, indicada arriba.

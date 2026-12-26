@@ -10,25 +10,25 @@ title: 下载
 
 <DownloadPicker />
 
-## Install it {#install}
+## 安装 {#install}
 
-- **Windows**: Open the file you downloaded and follow the steps. If people use M³ from several accounts on this computer, choose to install it for all users.
-- **Windows portable**: Put the file in a folder of its own and open it. It keeps its settings in that folder, so it can also run from a USB drive.
-- **macOS**: Open the file you downloaded, then drag M³ to your **Applications** folder.
-- **Linux**: Allow the file to run as a program, in its properties, then open it.
+- **Windows**：打开下载的文件，然后按照步骤操作。如果这台计算机上有多个账户使用 M³，请选择为所有用户安装。
+- **Windows 便携版**：把文件放在单独的文件夹中，然后打开。它的设置保存在该文件夹中，因此也可以从 U 盘运行。
+- **macOS**：打开下载的文件，然后将 M³ 拖到**应用程序**文件夹。
+- **Linux**：在文件属性中允许将其作为程序运行，然后打开。
 
-## Update it {#update}
+## 更新 {#update}
 
-M³ looks for updates by itself. The versions from the Microsoft Store and the Snap Store are updated by their store.
+M³ 会自动检查更新。Microsoft Store 和 Snap Store 的版本由各自的商店更新。
 
-If M³ won't open after an update, [here's how to repair it](/faq#faq-update-interrupted). Don't uninstall it first: that also deletes its settings.
+If M³ won't open after an update, [here's how to repair it](/fix-a-problem#update). 不要先卸载：卸载也会删除它的设置。
 
-## What it needs {#requirements}
+## 系统要求 {#requirements}
 
-- **Windows**: Windows 10 or later, 64-bit
-- **macOS**: macOS 13 (Ventura) or later
-- **Linux**: most recent distributions
-- **Memory**: 4 GB, 8 GB recommended
-- **Free disk space**: 6 GB, 15 GB recommended
+- **Windows**：Windows 10 或更高版本，64 位
+- **macOS**：macOS 13（Ventura）或更高版本
+- **Linux**：大多数较新的发行版
+- **内存**：4 GB，建议 8 GB
+- **可用磁盘空间**：6 GB，建议 15 GB
 
-Older computers can still use the last version made for 32-bit Windows or macOS 12, listed above.
+较旧的计算机仍可使用上面列出的适用于 32 位 Windows 或 macOS 12 的最后一个版本。

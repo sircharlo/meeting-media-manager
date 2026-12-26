@@ -10,25 +10,25 @@ Az alábbi linkekkel letöltheti a Meeting Media Manager legújabb verzióját a
 
 <DownloadPicker />
 
-## Install it {#install}
+## Telepítés {#install}
 
-- **Windows**: Open the file you downloaded and follow the steps. If people use M³ from several accounts on this computer, choose to install it for all users.
-- **Windows portable**: Put the file in a folder of its own and open it. It keeps its settings in that folder, so it can also run from a USB drive.
-- **macOS**: Open the file you downloaded, then drag M³ to your **Applications** folder.
-- **Linux**: Allow the file to run as a program, in its properties, then open it.
+- **Windows**: Nyissa meg a letöltött fájlt, és kövesse a lépéseket. Ha az M³-at több fiókból is használják ezen a számítógépen, válassza a minden felhasználó számára történő telepítést.
+- **Windows hordozható**: Tegye a fájlt egy saját mappába, és nyissa meg. A beállításait ebben a mappában tárolja, így USB-meghajtóról is futhat.
+- **macOS**: Nyissa meg a letöltött fájlt, majd húzza az M³-at az **Alkalmazások** mappába.
+- **Linux**: A fájl tulajdonságainál engedélyezze, hogy programként fusson, majd nyissa meg.
 
-## Update it {#update}
+## Frissítés {#update}
 
-M³ looks for updates by itself. The versions from the Microsoft Store and the Snap Store are updated by their store.
+Az M³ magától keresi a frissítéseket. A Microsoft Store-ból és a Snap Store-ból származó verziókat az áruházuk frissíti.
 
-If M³ won't open after an update, [here's how to repair it](/faq#faq-update-interrupted). Don't uninstall it first: that also deletes its settings.
+If M³ won't open after an update, [here's how to repair it](/fix-a-problem#update). Ne távolítsa el előtte: azzal a beállításai is törlődnek.
 
-## What it needs {#requirements}
+## Rendszerkövetelmények {#requirements}
 
-- **Windows**: Windows 10 or later, 64-bit
-- **macOS**: macOS 13 (Ventura) or later
-- **Linux**: most recent distributions
-- **Memory**: 4 GB, 8 GB recommended
-- **Free disk space**: 6 GB, 15 GB recommended
+- **Windows**: Windows 10 vagy újabb, 64 bites
+- **macOS**: macOS 13 (Ventura) vagy újabb
+- **Linux**: a legtöbb újabb disztribúció
+- **Memória**: 4 GB, ajánlott 8 GB
+- **Szabad lemezterület**: 6 GB, ajánlott 15 GB
 
-Older computers can still use the last version made for 32-bit Windows or macOS 12, listed above.
+A régebbi számítógépeken továbbra is használható a 32 bites Windowshoz vagy a macOS 12-höz készült utolsó verzió, amely fent található.
