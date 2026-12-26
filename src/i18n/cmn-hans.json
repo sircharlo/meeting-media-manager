@@ -393,7 +393,7 @@
   "feature-nudge-obs-title": "你是否使用 OBS Studio 搭配 Zoom？",
   "feature-nudge-overline": "你知道吗？",
   "feature-nudge-remote-view-body": "在讲台上放一台平板电脑或手机：讲者可以看到剩余时间、聚会倒计时、Zoom 中举手的参与者以及媒体窗口中的内容，而这些都不会出现在会众的屏幕上。只需扫描一个二维码即可连接。",
-  "feature-nudge-remote-view-hands-body": "开启 Zoom 会议管理器的举手助手：M³ 会告诉你谁在 Zoom 中举了手，远程显示会在讲台上按举手顺序列出他们。",
+  "feature-nudge-remote-view-hands-body": "Turn on the Zoom Meeting Manager's raised-hand helper: M³ tells you who raised their hand in Zoom, and the remote view lists them at the lectern, in the order they raised them.",
   "feature-nudge-remote-view-hands-title": "查看谁在 Zoom 中举手",
   "feature-nudge-remote-view-title": "在讲台上查看时间和举手情况",
   "feature-nudge-reset-done": "已重置此配置的功能建议。",
