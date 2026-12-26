@@ -1,0 +1,73 @@
+# Zoom ’e OBS Studio {#zoom-obs}
+
+E nehenehe tā M³ e fa’a’ite i te media i te feiā i ni’a iā Zoom i te hō’ē ā taime ’e i ni’a i te ’āfata teata. Tei te mea tā tō ’oe Piha e fa’a’ohipa te rāve’a.
+
+## Teihea te mea tā ’oe e hina’aro? {#which}
+
+- **Zoom ana’e, i ni’a iā Windows**: ’a fa’a’ohipa i te [Fa’atere Putuputura’a Zoom](#zoom-manager). E ’ōpere te reira i te hōho’a ’e te reo, ’e e ha’apa’o ’oia iā Zoom hou, i roto ’e i muri a’e i te putuputura’a.
+- **Zoom ana’e, i ni’a i te Mac ’aore rā Linux**: ’a fa’a’ohipa i te [pā’atā ’ōpere](#zoom-shortcut).
+- **Nā OBS Studio e hāpono i te video o te Piha iā Zoom**: [’a tū’ati iā M³ iā OBS Studio](#obs). E taui ’oia i te mau hōho’a ’āua nō ’oe, ’aita rā e hāpono i te reo.
+- **OBS Studio, ’aita rā te mau video e tere maita’i ’aore rā ’aita e reo i ni’a iā Zoom**: ’a fa’a’ohipa i nā mea e piti. [E fa’a’ite OBS Studio i te mau hōho’a, ’e e ’ōpere Zoom i te mau video](#both).
+
+## Fa’atere Putuputura’a Zoom {#zoom-manager}
+
+I ni’a iā Windows, e nehenehe tā M³ e pata i te mau pitopito a Zoom nō ’oe: e ’iriti i te putuputura’a, e fa’atupu i te mīkoro ’e te mātini hōho’a, e tāpe’a i te reo o te ta’ata ato’a ’ia ha’amata te putuputura’a, e fa’ati’a ia rātou ’ia ’iriti i tō rātou reo i muri a’e, ’e e ’ōpere i te media. E mea ’āpī te reira, ’e tei roto noa i te tāmatara’a (beta).
+
+1. ’A ’iriti i te putuputura’a a tō ’oe ’āmuira’a i roto iā Zoom, ’ei ta’ata fa’atere (host).
+2. I roto i te mau fa’anahora’a, i raro a’e i `app:integrations`, ’a fa’atupu i [`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable).
+3. ’A pe’e i te tauturu fa’aineinera’a. E tāmata ’oia i te mau mea ato’a ’e ’o ’oe, i muri iho e ui ’oia eaha tā M³ e rave.
+
+Hou te putuputura’a tāta’itahi, e nehenehe tā M³ e hi’opo’a ē tē ’ohipa maita’i noa ra te mau mea ato’a. Mai te peu ē ’aita te hō’ē mea e ’ohipa, e fa’a’ite M³ i te reira, ’e nā ’oe ïa e fa’atere iā Zoom. I te taime e pata ai M³ i te mau pitopito a Zoom, ’eiaha e ha’uti i te ’iore: e rave noa te reira i te tahi mau tētoni.
+
+I muri a’e i te hō’ē fa’ahoura’a o Zoom ’aore rā te tauira’a o tōna reo, e ani paha M³ iā ’oe ’ia pe’e fa’ahou i te tauturu fa’aineinera’a.
+
+## ’Ōpere nā roto i te hō’ē pā’atā {#zoom-shortcut}
+
+I ni’a i te mau fa’anahora’a tōna’o ato’a, e nehenehe tā M³ e pata i te pā’atā a Zoom nō te ha’amata ’e nō te fa’aoti i te ’ōperera’a:
+
+1. I roto i te mau fa’anahora’a a Zoom, i raro a’e i **Keyboard shortcuts**, ’a ’imi i te pā’atā e ha’amata ’e e fa’aoti i te ’ōpere-’api. ’A fa’atupu i te **Global shortcut** nō te reira.
+2. I roto i te mau fa’anahora’a a M³, i raro a’e i `app:integrations`, ’a fa’atupu i [`app:zoomEnable`](/settings-guide#enable-zoom) ’e ’a pāpa’i i taua pā’atā ra.
+3. ’A ha’uti i te hō’ē video. I te taime mātāmua, e ui Zoom eaha te mea e ’ōpere: ’a mā’iti i te paruai ’aore rā te ha’amāramarama e fa’a’ite i te media, ’e ’a fa’atupu i te **Share sound**.
+
+I roto i te putuputura’a, ’a vaiiho iā M³ ’ia fa’aoti i te ’ōperera’a. Mai te peu ē nā ’oe iho e fa’aoti i te reira i roto iā Zoom, ’aita M³ e ’ite, ’e e rave te media i muri nei i te mea ’ē roa i tā ’oe e tīa’i ra.
+
+## OBS Studio {#obs}
+
+1. I roto iā OBS Studio, ’a ’iriti i te **Tools**, i muri iho **WebSocket Server Settings**. ’A fa’atupu i te roro uira tāvini (server) ’e ’a ta’ahia i tōna port ’e tōna parau huna. ’Aita e mea e ha’amau: tei roto te reira iā OBS Studio mai te version 28 mai ā.
+2. I roto iā OBS Studio, ’ia vai e piti a’e hōho’a ’āua: hō’ē e fa’a’ite i te tahua, ’e hō’ē e fa’a’ite i te ha’amāramarama media a M³.
+3. I roto i te mau fa’anahora’a a M³, i raro a’e i `app:integrations`, ’a fa’atupu i [`app:obsEnable`](/settings-guide#enable-obs). ’A pāpa’i i te port ’e te parau huna.
+4. ’A mā’iti i te mau hōho’a ’āua. E haere M³ i te hōho’a ’āua media ’ia ha’uti te hō’ē mea, i muri iho e ho’i ’oia i te tahua.
+
+Nō te fa’a’ite i te hō’ē hōho’a i roto i te Piha nā mua, ’e i ni’a iā Zoom i te taime ana’e tā ’oe e mā’iti, ’a fa’atupu i te fa’anahora’a [`app:obsPostponeImages`](/settings-guide#obs-advanced-options).
+
+## Te reo o te mau video {#sound}
+
+- **’Ia ’ōpere Zoom i te media**, e ’ōpere ato’a ’oia i te reo, mai te peu ē ’ua fa’atupuhia te **Share sound** i roto i te ha’amāramarama ’ōperera’a a Zoom.
+- **’Ia fa’a’ite OBS Studio i te media**, e fāri’i Zoom i te hō’ē hōho’a ma te reo ’ore, mai tō te mau mātini hōho’a ato’a. E ti’a i te reo ’ia nā roto mai i te mīkoro a Zoom: i te rahira’a o te taime, nā te mātini reo o te Piha e hāpono i te reira.
+
+Mai te peu ē e fa’aro’o ’ino te feiā i ni’a iā Zoom i te upaupa, ma te motumotu, tē mana’o ra Zoom ē e māniania noa te reira. I roto i te mau fa’anahora’a a Zoom, i raro a’e i **Audio**, ’a mā’iti i te **Original sound for musicians**. E ha’amana’o Zoom i teie mā’itira’a.
+
+Mai te peu ē e piti taime rātou e fa’aro’o ai i te reira, ’aore rā ma te pāho’iho’i, ’a fa’atupu i te fa’anahora’a [`app:zoomMeetingManagerMuteHostMicDuringMedia`](/settings-guide#zoom-meeting-manager-mute-host-mic-during-media), ’aore rā ’a tāpe’a i te reo o te mīkoro o te Piha i roto iā Zoom i te taime o te mau video.
+
+## Nā mea e piti ’āmui {#both}
+
+’Ia tū’atihia M³ iā OBS Studio ’e ’ia fa’anahohia ’oia nō te ’ōpere i roto iā Zoom, ’a fa’atupu i te fa’anahora’a [`app:obsSplitMediaWithZoom`](/settings-guide#obs-split-media-with-zoom). E fa’a’ite ïa OBS Studio i te mau hōho’a, ’e e ’ōpere Zoom i te mau video ma tō rātou reo.
+
+## ’Ia rave te hō’ē ta’ata i ni’a iā Zoom i te hō’ē tuha’a {#remote-part}
+
+Tē vai ra te ha’amāramarama a Zoom i ni’a i te ’āfata teata, i muri mai i te fa’a’itera’a media. ’Ia hunahia te fa’a’itera’a media, e ’itehia mai te reira.
+
+1. Hou te putuputura’a, e ui M³ ē e rave ānei te hō’ē ta’ata i te hō’ē tuha’a nā roto iā Zoom. ’A pāhono ’ē, ’e ’a mā’iti i te mau tuha’a.
+2. E tu’u M³ i te ha’amāramarama a Zoom i ni’a i te paruai ta’ato’a o te ’āfata teata, ’e e ’āmui ’oia e piti ta’ahira’a nō te tuha’a tāta’itahi i roto i te tāpura.
+3. ’Ia ha’amata te tuha’a, ’a pata i ni’a i `app:hide-media-display` i roto i te tāpura. E fa’a’ite te ’āfata teata iā Zoom.
+4. ’Ia oti, ’a pata i ni’a i `app:show-media-display`.
+
+[’A tāmata i roto i tā ’oe porotarama itenati](/zoom-display-setup-demo) nō te ’ite i te huru e tupu ai.
+
+Mai te peu ē i te taime hope’a ra, tei ni’a te hō’ē ’ōrero iā Zoom, ’a mā’iti i `app:extra-media`, i muri iho `app:zoom-display-setup-run-again`.
+
+E mea maita’i a’e teie ’ia piti ha’amāramarama a Zoom. I roto i te mau fa’anahora’a a Zoom, ’a fa’anaho i te **Meeting window view** i ni’a i te **Dual window**.
+
+## Te mau rima i fa’ateiteihia {#raised-hands}
+
+Nā roto i te Fa’atere Putuputura’a Zoom, e nehenehe tā M³ e fa’a’ite iā ’oe ’o vai tei fa’ateitei i tōna rima, e nehenehe tā ’oe e ’iriti i tōna reo nā roto i te hō’ē noa patara’a, i muri iho e tāpe’a i tōna reo ’e e tu’u i tōna rima i raro. ’A fa’atupu i te fa’anahora’a [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert). E nehenehe ato’a te mau i’oa e fa’a’itehia i ni’a i te [fa’atere-hora ’e te tablet](/timer) i ni’a i te tahua.
