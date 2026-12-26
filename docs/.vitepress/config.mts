@@ -1,7 +1,7 @@
 import { exec } from 'node:child_process';
 import { readdirSync } from 'node:fs';
 import { promisify } from 'node:util';
-import { join } from 'upath';
+import { basename, join } from 'upath';
 import { defineConfig } from 'vitepress';
 
 const execPromise = promisify(exec);
@@ -193,6 +193,7 @@ export default defineConfig({
     const pageLang = pageData.relativePath.split('/')[0];
     const messageLocale = kebabToCamelCase(pageLang) as LanguageValue;
     const isEnglish = pageData.relativePath.split('/').length === 1;
+    const pageName = basename(pageData.relativePath, '.md');
 
     // The demo page gives the "On this page" column's room to the demo, for
     // its text to stay readable. Set here, not in the page's frontmatter,
@@ -294,9 +295,10 @@ export default defineConfig({
         },
       ],
 
-      // Available page locales
+      // The languages the page exists in
       ...localeOptions
         .filter((l) => l.value === 'en' || enabled.includes(l.value))
+        .filter((l) => hasPage(camelToKebabCase(l.value), pageName))
         .map((l): [string, Record<string, string>] => {
           const lang = camelToKebabCase(l.value);
           return [

@@ -12,7 +12,7 @@
             </a>
             <a
               class="home__button home__button--second"
-              :href="pageLink('user-guide#getting-started')"
+              :href="pageLink('set-up')"
             >
               {{ text.homeGetStarted }}
             </a>
@@ -66,42 +66,42 @@ const tasks = computed(() => [
   {
     color: 'treasures',
     icon: setUpIcon,
-    link: 'user-guide#getting-started',
+    link: 'set-up',
     text: text.value.taskSetUpText,
     title: text.value.taskSetUp,
   },
   {
     color: 'apply',
     icon: presentIcon,
-    link: 'user-guide#media-presentation',
+    link: 'run-a-meeting',
     text: text.value.taskPresentText,
     title: text.value.taskPresent,
   },
   {
     color: 'living',
     icon: fixIcon,
-    link: 'user-guide#troubleshooting-guide',
+    link: 'fix-a-problem',
     text: text.value.taskFixText,
     title: text.value.taskFix,
   },
   {
     color: 'primary',
     icon: prepareIcon,
-    link: 'user-guide#media-import',
+    link: 'add-media',
     text: text.value.taskPrepareText,
     title: text.value.taskPrepare,
   },
   {
     color: 'primary',
     icon: connectIcon,
-    link: 'user-guide#user-guide-zoom-integration',
+    link: 'zoom-obs',
     text: text.value.taskConnectText,
     title: text.value.taskConnect,
   },
   {
     color: 'primary',
     icon: timerIcon,
-    link: 'user-guide#user-guide-meeting-timer',
+    link: 'timer',
     text: text.value.taskTimerText,
     title: text.value.taskTimer,
   },
