@@ -46,6 +46,17 @@ namespace M3.ZoomHelper
     public class ZoomActionError : Exception
     {
         public ZoomActionError(string message) : base(message) { }
+
+        /// <summary>A failure that also says what the action found in Zoom
+        /// (see Seen).</summary>
+        public ZoomActionError(string message, Dictionary<string, object> seen) : base(message)
+        {
+            Seen = seen;
+        }
+
+        /// <summary>What the action found in Zoom, for M3's reports: added to
+        /// the failure's snapshot (see Snapshot), key by key.</summary>
+        public Dictionary<string, object> Seen { get; private set; }
     }
 
     /// <summary>An element with the properties this helper reads, fetched in
@@ -2660,6 +2671,58 @@ namespace M3.ZoomHelper
             return layout;
         }
 
+        // What stands for the participant's own name in a report.
+        const string ParticipantNameMask = "[participant]";
+
+        /// <summary>A participant row's control name for M3's reports: Zoom
+        /// may name a row's buttons after the person, so their name is masked
+        /// wherever it appears (in any case), and so are long numbers (see
+        /// MaskNumbers).</summary>
+        public static string MaskParticipantName(string text, string name)
+        {
+            if (string.IsNullOrEmpty(text) || string.IsNullOrEmpty(name)) return MaskNumbers(text);
+            return MaskNumbers(Regex.Replace(text, Regex.Escape(name), ParticipantNameMask, RegexOptions.IgnoreCase));
+        }
+
+        /// <summary>What a participant's row showed when its buttons couldn't
+        /// be told apart (see ReadRowLayout), for the failure's report: its
+        /// buttons left to right, by name (the person's own masked, see
+        /// MaskParticipantName) and kind ("split" for "More"), none when it
+        /// showed none; whether their hand was up; whether the row had to be
+        /// hovered for real; and the names the buttons were looked for by.
+        /// Under "participantRow" (see ZoomActionError.Seen).</summary>
+        static Dictionary<string, object> RowSeen(List<El> buttons, string name, bool handRaised, bool hovered, string micOnTitle, string micOffTitle, string lowerHandTitle, string askToUnmuteTitle)
+        {
+            var seen = new List<object>();
+            if (buttons != null)
+            {
+                foreach (var button in buttons)
+                {
+                    seen.Add(new Dictionary<string, object>
+                    {
+                        { "kind", button.ControlType == Uia.SplitButtonType ? "split" : "button" },
+                        { "name", MaskParticipantName(button.Name, name) },
+                    });
+                }
+            }
+            var row = new Dictionary<string, object>
+            {
+                { "buttons", seen },
+                { "handRaised", handRaised },
+                { "hovered", hovered },
+                {
+                    "lookedFor", new Dictionary<string, object>
+                    {
+                        { "askToUnmute", askToUnmuteTitle },
+                        { "lowerHand", lowerHandTitle },
+                        { "micOff", micOffTitle },
+                        { "micOn", micOnTitle },
+                    }
+                },
+            };
+            return new Dictionary<string, object> { { "participantRow", row } };
+        }
+
         static List<string> MenuItemNames(El menu)
         {
             var names = new List<string>();
@@ -3256,9 +3319,11 @@ namespace M3.ZoomHelper
             string learnedAskToUnmuteTitle = null;
             var found = false;
             bool hovered;
+            List<El> seenButtons = null;
             var handRaised = HasWord(row.Details, phrase);
             var pressed = WithRowButtons(window, row, name, buttons =>
             {
+                seenButtons = buttons;
                 var layout = ReadRowLayout(buttons, muteTitle, unmuteTitle, lowerTitle, askTitle, handRaised);
                 if (layout == null) return false;
                 found = true;
@@ -3269,7 +3334,11 @@ namespace M3.ZoomHelper
                 Press(layout.Mic);
                 return true;
             }, false, out hovered);
-            if (!found) throw new ZoomActionError("participant-mic-button-not-found");
+            if (!found)
+            {
+                throw new ZoomActionError("participant-mic-button-not-found",
+                    RowSeen(seenButtons, name, handRaised, hovered, muteTitle, unmuteTitle, lowerTitle, askTitle));
+            }
             // Muting changes the row at once; asking someone to unmute only
             // sends them a request, so the row may well stay as it was.
             var changed = pressed && WaitUntil(() =>
@@ -3298,6 +3367,9 @@ namespace M3.ZoomHelper
             if (string.IsNullOrEmpty(name)) throw new ZoomActionError("participant-name-missing");
             if (string.IsNullOrEmpty(phrase)) throw new ZoomActionError("hand-phrase-not-learned");
             var lowerTitle = FirstSegment(lowerHandTitle ?? "");
+            var muteTitle = FirstSegment(micOnTitle ?? "");
+            var unmuteTitle = FirstSegment(micOffTitle ?? "");
+            var askTitle = FirstSegment(askToUnmuteTitle ?? "");
             var window = RequireParticipantsWindow();
             OpenParticipantsPanel(window);
             var row = UniqueMeetingRow(window, name);
@@ -3305,15 +3377,21 @@ namespace M3.ZoomHelper
             if (!HasWord(row.Details, phrase)) return Changed(false);
             string learnedLowerHandTitle = null;
             bool hovered;
+            List<El> seenButtons = null;
             var pressed = WithRowButtons(window, row, name, buttons =>
             {
-                var layout = ReadRowLayout(buttons, FirstSegment(micOnTitle ?? ""), FirstSegment(micOffTitle ?? ""), lowerTitle, FirstSegment(askToUnmuteTitle ?? ""), true);
+                seenButtons = buttons;
+                var layout = ReadRowLayout(buttons, muteTitle, unmuteTitle, lowerTitle, askTitle, true);
                 if (layout == null || layout.LowerHand == null) return false;
                 learnedLowerHandTitle = layout.LowerHandTitle;
                 Press(layout.LowerHand);
                 return true;
             }, false, out hovered);
-            if (!pressed) throw new ZoomActionError("lower-hand-item-not-found");
+            if (!pressed)
+            {
+                throw new ZoomActionError("lower-hand-item-not-found",
+                    RowSeen(seenButtons, name, true, hovered, muteTitle, unmuteTitle, lowerTitle, askTitle));
+            }
             var lowered = WaitUntil(() =>
             {
                 Row latest = null;
@@ -5324,7 +5402,10 @@ namespace M3.ZoomHelper
                     if (error.Message != "unknown-command" && error.Message != "invalid-request")
                     {
                         reply["elapsedMs"] = watch.ElapsedMilliseconds;
-                        reply["snapshot"] = Helper.Snapshot(windowsBefore);
+                        var snapshot = Helper.Snapshot(windowsBefore);
+                        if (error.Seen != null)
+                            foreach (var entry in error.Seen) snapshot[entry.Key] = entry.Value;
+                        reply["snapshot"] = snapshot;
                     }
                 }
                 catch (ArgumentException)
