@@ -7,7 +7,7 @@
 
 M³ downloads the pictures, videos and songs for the congregation meetings of Jehovah's Witnesses, and presents them at the Kingdom Hall and on Zoom. It's free, and runs on Windows, macOS and Linux.
 
-**[Download M³](https://sircharlo.github.io/meeting-media-manager/download)** · **[Read the documentation](https://sircharlo.github.io/meeting-media-manager/)** · **[Get help](https://sircharlo.github.io/meeting-media-manager/faq)**
+**[Download M³](https://sircharlo.github.io/meeting-media-manager/download)** · **[Read the documentation](https://sircharlo.github.io/meeting-media-manager/)** · **[Fix a problem](https://sircharlo.github.io/meeting-media-manager/fix-a-problem)**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://sircharlo.github.io/meeting-media-manager/shots/en/media-list-dark.webp">

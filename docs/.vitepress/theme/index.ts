@@ -3,11 +3,12 @@ import type { Theme } from 'vitepress';
 
 import '@fontsource-variable/noto-sans';
 import DefaultTheme from 'vitepress/theme-without-fonts';
-import { defineAsyncComponent, h } from 'vue';
+import { defineAsyncComponent, defineComponent, h } from 'vue';
 
 import AppPicture from './components/AppPicture.vue';
 import DownloadPicker from './components/DownloadPicker.vue';
 import HomePage from './components/HomePage.vue';
+import { useMovedSections } from './moved-sections.ts';
 import './style.css';
 
 export default {
@@ -23,6 +24,9 @@ export default {
   },
   extends: DefaultTheme,
   // https://vitepress.dev/guide/extending-default-theme#layout-slots
-  Layout: () =>
-    h(DefaultTheme.Layout, null, { 'home-hero-before': () => h(HomePage) }),
+  Layout: defineComponent(() => {
+    useMovedSections();
+    return () =>
+      h(DefaultTheme.Layout, null, { 'home-hero-before': () => h(HomePage) });
+  }),
 } satisfies Theme;
