@@ -27,6 +27,8 @@ Kisha M³ hupakua media ya mikutano inayokuja.
 2. Katika M³, bofya kitufe chenye skrini kilicho chini ya dirisha.
 3. Chini ya `app:window-type`, chagua `app:full-screen`. Ikiwa kuna zaidi ya skrini mbili, chagua pia skrini ya media.
 
+<AppPicture name="media-display" />
+
 Sasa TV inaonyesha andiko la mwaka. Hilo ndilo ambalo kila mtu huona kati ya kipengele kimoja na kingine.
 
 Ikiwa hakuna kitufe kama hicho, washa [`app:enableMediaDisplayButton`](/settings-guide#media-display-button).

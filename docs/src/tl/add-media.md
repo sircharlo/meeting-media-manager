@@ -47,6 +47,8 @@ Kapag tapos na ang isang linggo, dine-delete ng M³ ang mga folder ng linggong i
 - **Tandaan kung kailan ito ipapakita**: kapag naka-on ang [`app:enableMediaItemNotes`](/settings-guide#enable-media-item-notes), sumulat ng note na ikaw lang ang nakakakita, gaya ng huling sasabihin ng tagapagsalita bago ang video.
 - **Bawiin ang isang pagkakamali**: kapag naka-on ang [`app:enableMediaListUndo`](/settings-guide#enable-media-list-undo), pindutin ang **Ctrl+Z**.
 
+<AppPicture name="item-menu" />
+
 Sa araw na walang pulong, puwede mong hatiin ang listahan sa paraang gusto mo gamit ang `app:edit-sections`, halimbawa para sa isang espesyal na programa.
 
 ## I-play ang isang bahagi lang ng video {#trim}
@@ -62,6 +64,8 @@ Para i-play uli ang buong video, i-click ang `app:reset` sa view ding iyon.
 ## Mag-zoom in nang patiuna sa isang larawan {#zoom-in}
 
 Piliin ang `app:media-prepare` sa menu ng larawan. Mag-zoom gamit ang mouse wheel, saka i-drag ang larawan sa bahaging mahalaga. Ganoong-ganoon ito lalabas sa TV.
+
+<AppPicture name="prepare" />
 
 ## I-save ang media sa isang folder {#export}
 

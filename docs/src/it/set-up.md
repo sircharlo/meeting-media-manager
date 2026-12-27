@@ -27,6 +27,8 @@ M³ scarica poi i media delle prossime adunanze.
 2. In M³, fai clic sul pulsante con uno schermo in basso nella finestra.
 3. In `app:window-type`, scegli `app:full-screen`. Se gli schermi sono più di due, scegli anche quello per i media.
 
+<AppPicture name="media-display" />
+
 Ora la TV mostra la scrittura dell'anno. È quello che tutti vedono tra un elemento e l'altro.
 
 Se quel pulsante non c'è, attiva l'opzione [`app:enableMediaDisplayButton`](/settings-guide#media-display-button).

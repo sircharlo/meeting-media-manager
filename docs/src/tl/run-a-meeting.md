@@ -15,6 +15,8 @@ Buksan nang maaga ang M³, halimbawa kalahating oras bago ang pulong, para maayo
 
 I-click ang play button ng isang item. Lalabas ito agad sa TV.
 
+<AppPicture name="main-window" />
+
 - **Kapag natapos ang isang video o awit**, babalik ang taunang teksto. Para tapusin ito nang mas maaga, i-click ang stop button.
 - **Ang isang larawan** ay mananatili hanggang ihinto mo ito, o hanggang ipakita mo ang susunod na item.
 - **Para mag-zoom in sa isang larawan**, gamitin ang mga button sa thumbnail nito, o pindutin nang matagal ang **Ctrl** at iikot ang mouse wheel. Pagkatapos, i-drag ang thumbnail para maigalaw ang larawan.

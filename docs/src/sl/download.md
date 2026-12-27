@@ -21,7 +21,7 @@ Za prenos najnovejše različice programa Meeting Media Manager za tvoj operacij
 
 M³ sam išče posodobitve. Različici iz trgovin Microsoft Store in Snap Store posodablja njuna trgovina.
 
-If M³ won't open after an update, [here's how to repair it](/fix-a-problem#update). Ne odstrani ga pred tem: s tem se izbrišejo tudi nastavitve.
+Če se M³ po posodobitvi ne odpre, [ga lahko popraviš tako](/fix-a-problem#update). Ne odstrani ga pred tem: s tem se izbrišejo tudi nastavitve.
 
 ## Sistemske zahteve {#requirements}
 

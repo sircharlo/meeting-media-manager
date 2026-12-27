@@ -1,38 +1,38 @@
-# Timer and tablet {#timer}
+# Timer en tablet {#timer}
 
-M³ can time each part, on a screen that the speaker sees or on a tablet at the lectern. The timer is in beta: use it only if the elders have approved it.
+M³ kan de tijd van elk onderdeel bijhouden, op een scherm dat de spreker ziet of op een tablet bij het spreekgestoelte. De timer is nog in bèta: gebruik hem alleen als de ouderlingen het goedkeuren.
 
-## Turn the timer on {#turn-on}
+## De timer aanzetten {#turn-on}
 
-1. In the settings, under `app:meetingTimer`, turn on [`app:enableTimerDisplay`](/settings-guide#enable-meeting-timer).
-2. Click the timer button at the bottom of the window. The parts of the day's meeting are listed there.
-3. Show its window. Choose `app:full-screen` and the screen that the speaker sees, or `app:windowed` to place it yourself.
+1. Zet in de instellingen, onder `app:meetingTimer`, [`app:enableTimerDisplay`](/settings-guide#enable-meeting-timer) aan.
+2. Klik onderaan het venster op de timerknop. Daar staan de onderdelen van de vergadering van die dag.
+3. Open het timervenster. Kies `app:full-screen` en het scherm dat de spreker ziet, of `app:windowed` om het zelf een plek te geven.
 
-## Time a meeting {#time}
+## De tijd bijhouden tijdens een vergadering {#time}
 
-- **For the midweek meeting**, say how many parts each section has. M³ shares the minutes between them.
-- **To change a part's length**, use its **+** and **−** buttons. A warning tells you when a section's parts don't add up.
-- **Start a part** when it begins. The next one is one click away.
-- **To always see the parts**, turn on [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). They then stay on the right of the window.
-- **For a special program**, choose `app:add-custom-part`.
+- **Geef voor de doordeweekse vergadering aan** hoeveel onderdelen elke sectie heeft. M³ verdeelt de minuten erover.
+- **Verander de duur van een onderdeel** met de knoppen **+** en **−**. Een waarschuwing laat je weten wanneer de tijden van de onderdelen in een sectie niet kloppen.
+- **Start een onderdeel** wanneer het begint. Het volgende start je met één klik.
+- **Wil je de onderdelen altijd zien**, zet dan [`app:timerDockedPanel`](/settings-guide#timer-docked-panel) aan. Ze blijven dan rechts in het venster staan.
+- **Kies voor een speciaal programma** `app:add-custom-part`.
 
-M³ keeps each day's times. You can save them as a PDF report from the same place.
+M³ bewaart de tijden van elke dag. Je kunt ze op dezelfde plek opslaan als pdf-rapport.
 
-[All the timer's settings](/settings-guide#meeting-timer) cover its colors, its clock, the countdown to the meeting, and a separate time for counsel.
+[Alle instellingen van de timer](/settings-guide#meeting-timer) gaan over de kleuren, de klok, het aftellen tot de vergadering en een aparte tijd voor raad.
 
-## Get the chairman's attention {#hand}
+## De aandacht van de voorzitter trekken {#hand}
 
-The hand button of the timer shows a large hand on the speaker's screen. M³ can also show it by itself when [someone on Zoom raises their hand](/zoom-obs#raised-hands).
+De handknop van de timer toont een grote hand op het scherm van de spreker. M³ kan die ook vanzelf tonen als [iemand op Zoom zijn hand opsteekt](/zoom-obs#raised-hands).
 
-## Use a tablet or a phone {#tablet}
+## Een tablet of telefoon gebruiken {#tablet}
 
-A tablet at the lectern can show the timer, the countdown to the meeting, the raised hands, and the pictures and videos. It can't change anything in M³.
+Een tablet bij het spreekgestoelte kan de timer, het aftellen tot de vergadering, de opgestoken handen en de afbeeldingen en video's tonen. De tablet kan niets veranderen in M³.
 
-1. Connect the tablet to the same network as the computer.
-2. In the settings, under `app:remoteView`, turn on [`app:remoteViewEnable`](/settings-guide#remote-view-enable).
-3. Click the remote view button at the bottom of the window, then `app:remote-view-pair-open`.
-4. Scan the code with the tablet's camera, or open the address in its browser and type the code.
+1. Verbind de tablet met hetzelfde netwerk als de computer.
+2. Zet in de instellingen, onder `app:remoteView`, [`app:remoteViewEnable`](/settings-guide#remote-view-enable) aan.
+3. Klik onderaan het venster op de knop voor weergave op afstand en daarna op `app:remote-view-pair-open`.
+4. Scan de code met de camera van de tablet, of open het adres in de browser ervan en typ de code.
 
-M³ remembers the tablet: next time, just open the same page.
+M³ onthoudt de tablet: de volgende keer open je gewoon dezelfde pagina.
 
-If the page doesn't open, the computer's firewall may be blocking it. M³ says so in the same window, and can allow it for you on Windows.
+Opent de pagina niet, dan blokkeert de firewall van de computer die misschien. M³ laat dat in hetzelfde venster weten en kan de pagina op Windows voor je toestaan.

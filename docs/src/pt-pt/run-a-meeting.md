@@ -15,6 +15,8 @@ Abra o M³ com tempo para resolver o que possa faltar, por exemplo meia hora ant
 
 Clique no botão de reprodução de um item. Aparece de imediato na televisão.
 
+<AppPicture name="main-window" />
+
 - **Um vídeo ou um cântico** dá lugar ao texto do ano quando termina. Para terminar mais cedo, clique no botão de parar.
 - **Uma imagem** fica no ecrã até a parar ou até mostrar o item seguinte.
 - **Para aproximar uma imagem**, use os botões na miniatura, ou mantenha premida a tecla **Ctrl** e gire a roda do rato. Depois, arraste a miniatura para deslocar a imagem.

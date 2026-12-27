@@ -47,6 +47,8 @@ Dropbox, OneDrive, iCloud Drive, Google Drive에 있는 폴더를 사용하면 �
 - **표시할 때를 기억하기**: [`app:enableMediaItemNotes`](/settings-guide#enable-media-item-notes)를 켜면 동영상 직전에 연사가 할 말 등을 본인에게만 보이는 메모로 적어 둘 수 있습니다.
 - **실수 되돌리기**: [`app:enableMediaListUndo`](/settings-guide#enable-media-list-undo)를 켠 상태에서 **Ctrl+Z**를 누르십시오.
 
+<AppPicture name="item-menu" />
+
 집회가 없는 날에는 `app:edit-sections`으로 목록을 원하는 대로 나눌 수 있습니다. 예를 들어 특별 프로그램이 있을 때 유용합니다.
 
 ## 동영상의 일부만 재생하기 {#trim}
@@ -62,6 +64,8 @@ Dropbox, OneDrive, iCloud Drive, Google Drive에 있는 폴더를 사용하면 �
 ## 이미지를 미리 확대해 두기 {#zoom-in}
 
 이미지 메뉴에서 `app:media-prepare`를 선택하십시오. 마우스 휠로 확대한 다음, 보여 줄 부분이 나오도록 이미지를 드래그하십시오. TV에 그 모습 그대로 표시됩니다.
+
+<AppPicture name="prepare" />
 
 ## 미디어를 폴더에 저장하기 {#export}
 

@@ -1,68 +1,72 @@
-# Add and prepare media {#add-media}
+# Додати й підготувати медіа {#add-media}
 
-M³ finds the media of the regular meetings by itself. Here's how to add the rest, and get it ready before anyone sees it.
+M³ сам знаходить медіа для звичайних зібрань. Тут пояснено, як додати решту й усе підготувати, перш ніж це хтось побачить.
 
-## Add something {#add}
+## Додайте щось {#add}
 
-Choose the day at the top of the window, then click `app:extra-media`:
+Виберіть день угорі вікна, а потім натисніть `app:extra-media`:
 
-- `app:song`: from the songbook.
-- `app:video`: from the official website.
-- `app:publication-media`: the pictures and videos of a magazine, a brochure or a book.
-- `app:study-bible`: the pictures, videos and maps of a Bible chapter.
-- `app:audio-bible`: verses read aloud.
-- `app:pt-media`: the media of a public talk. [See below](#public-talk).
+- `app:song`: із пісенника.
+- `app:video`: з офіційного вебсайту.
+- `app:publication-media`: зображення та відео з журналу, брошури чи книжки.
+- `app:study-bible`: зображення, відео та карти до розділу Біблії.
+- `app:audio-bible`: вірші, прочитані вголос.
+- `app:pt-media`: зображення та відео до публічної промови. [Докладніше нижче](#public-talk).
 
-You can also drag files from your computer onto the list: pictures, videos, audio files, PDF files, JWPUB files and playlists from JW Library.
+Можна також перетягнути в список файли з комп’ютера: зображення, відео, аудіофайли, файли PDF і JWPUB, а також плейлисти з JW Library.
 
-## The public talk {#public-talk}
+## Публічна промова {#public-talk}
 
-M³ can't know which talk will be given, so its media is for you to add:
+M³ не може знати, яку промову виголосять, тому медіа до неї додаєте ви:
 
-1. Get the speaker's outline number and the congregation's S-34 or S-34mp file.
-2. Choose the day of the weekend meeting, then `app:extra-media`, then `app:pt-media`.
-3. The first time, select the file. M³ keeps it for the next talks.
-4. Click the talk to add its media.
+1. Дізнайтеся в промовця номер плану промови та знайдіть файл S-34 або S-34mp вашого збору.
+2. Виберіть день зібрання у вихідні, потім `app:extra-media`, потім `app:pt-media`.
+3. Першого разу виберіть цей файл. M³ збереже його для наступних промов.
+4. Натисніть на промову, щоб додати її медіа.
 
-If the speaker brings their own pictures or videos, drag the files onto the list.
+Якщо промовець приніс власні зображення чи відео, перетягніть файли в список.
 
-## A shared folder {#shared-folder}
+## Спільна папка {#shared-folder}
 
-A folder in Dropbox, OneDrive, iCloud Drive or Google Drive lets you prepare the media at home, or lets others send you theirs:
+З папкою в Dropbox, OneDrive, iCloud Drive або Google Drive ви можете підготувати медіа вдома, а інші — надіслати вам свої:
 
-1. In the settings, under `app:integrations`, turn on [`app:enableFolderWatcher`](/settings-guide#enable-folder-watcher) and choose a folder. A new one, used only for this, is best.
-2. M³ creates a folder in it for each meeting to come, named after its date, such as `2026-03-25 Wednesday`.
-3. Put files in a meeting's folder, from any computer. They're added to that meeting by themselves.
+1. У налаштуваннях, у розділі `app:integrations`, увімкніть параметр [`app:enableFolderWatcher`](/settings-guide#enable-folder-watcher) і виберіть папку. Найкраще взяти нову папку, лише для цього.
+2. M³ створює в ній папку для кожного майбутнього зібрання й називає її за датою, наприклад `2026-03-25 Середа`.
+3. Кладіть файли в папку зібрання з будь-якого комп’ютера. Вони самі додадуться до цього зібрання.
 
-Set the folder to stay on the hall's computer, "available offline", so that its files are there even if the internet isn't.
+Налаштуйте папку так, щоб вона завжди зберігалася на комп’ютері залу («доступно офлайн»): тоді файли будуть на місці навіть без інтернету.
 
-When a week is over, M³ deletes that week's folders **for everyone who shares them**. To keep them, turn off [`app:deletePastWatchedFolders`](/settings-guide#delete-past-watched-folders).
+Коли тиждень закінчується, M³ видаляє папки цього тижня **в усіх, хто ними користується**. Щоб зберегти їх, вимкніть параметр [`app:deletePastWatchedFolders`](/settings-guide#delete-past-watched-folders).
 
-## Put the list in order {#order}
+## Наведіть лад у списку {#order}
 
-- **Move an item**: drag it, or choose `app:more-options`, then `app:move-to-section`.
-- **Put everything back in order**: click `app:reset-sort-order` at the top of the window.
-- **Hide an item you won't use**: choose `app:hide-from-list` in its menu. To get it back, choose `app:extra-media`, then `app:show-hidden-media`.
-- **Remove something you added**: choose `app:delete-media` in its menu.
-- **Remember when to show it**: with [`app:enableMediaItemNotes`](/settings-guide#enable-media-item-notes) turned on, write a note only you see, such as the speaker's last words before the video.
-- **Take back a mistake**: with [`app:enableMediaListUndo`](/settings-guide#enable-media-list-undo) turned on, press **Ctrl+Z**.
+- **Перемістити медіафайл**: перетягніть його або виберіть `app:more-options`, а потім `app:move-to-section`.
+- **Повернути початковий порядок**: натисніть `app:reset-sort-order` угорі вікна.
+- **Приховати медіафайл, який не знадобиться**: виберіть `app:hide-from-list` у його меню. Щоб повернути його, виберіть `app:extra-media`, а потім `app:show-hidden-media`.
+- **Видалити те, що ви додали**: виберіть `app:delete-media` у меню медіафайлу.
+- **Не забути, коли його показати**: увімкніть параметр [`app:enableMediaItemNotes`](/settings-guide#enable-media-item-notes) і напишіть нотатку, яку бачите лише ви, наприклад останні слова промовця перед відео.
+- **Скасувати помилкову дію**: якщо ввімкнено параметр [`app:enableMediaListUndo`](/settings-guide#enable-media-list-undo), натисніть **Ctrl+Z**.
 
-On a day without a meeting, `app:edit-sections` lets you divide the list as you like, for a special program for example.
+<AppPicture name="item-menu" />
 
-## Play only a part of a video {#trim}
+У день без зібрання за допомогою команди `app:edit-sections` можна поділити список як завгодно, наприклад для особливої програми.
 
-1. Choose `app:media-prepare` in the item's menu, or click the duration on its thumbnail.
-2. Go to the moment where it should start and click `app:media-prepare-start-here`.
-3. Go to the moment where it should end and click `app:media-prepare-end-here`.
+## Покажіть лише частину відео {#trim}
 
-Nobody else sees or hears what you do there. The arrow keys move one frame at a time, or one second with **Shift**. You can also type an exact time, such as `1:05.5`.
+1. Виберіть `app:media-prepare` у меню медіафайлу або натисніть на тривалість на його мініатюрі.
+2. Перейдіть до моменту, з якого відео має початися, і натисніть `app:media-prepare-start-here`.
+3. Перейдіть до моменту, на якому воно має закінчитися, і натисніть `app:media-prepare-end-here`.
 
-To play the whole video again, click `app:reset` in the same view.
+Ніхто інший не бачить і не чує, що ви там робите. Клавіші зі стрілками переміщують на один кадр, а разом із **Shift** — на одну секунду. Можна також ввести точний час, наприклад `1:05.5`.
 
-## Zoom in on a picture in advance {#zoom-in}
+Щоб знову показувати відео повністю, натисніть там само `app:reset`.
 
-Choose `app:media-prepare` in the picture's menu. Zoom with the mouse wheel, then drag the picture to what matters. It will show on the TV just like that.
+## Збільште зображення заздалегідь {#zoom-in}
 
-## Save the media to a folder {#export}
+Виберіть `app:media-prepare` у меню зображення. Збільште його коліщатком миші, а потім перетягніть так, щоб було видно головне. Саме таким воно й з’явиться на телевізорі.
 
-To have a copy of each meeting's media, on a USB drive for example, turn on [`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export). M³ keeps the folder up to date, with one folder per day.
+<AppPicture name="prepare" />
+
+## Збережіть медіа в папку {#export}
+
+Щоб мати копію медіа кожного зібрання, наприклад на USB-накопичувачі, увімкніть параметр [`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export). M³ сам оновлює цю папку, і для кожного дня в ній є своя папка.

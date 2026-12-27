@@ -15,6 +15,8 @@ Ava M³ piisavalt vara, näiteks pool tundi enne koosolekut, et jõuaksid puuduv
 
 Klõpsa elemendi esitusnuppu. See ilmub kohe telerisse.
 
+<AppPicture name="main-window" />
+
 - **Video või laulu** lõppedes tuleb aastatekst tagasi. Kui tahad selle varem lõpetada, klõpsa peatamisnuppu.
 - **Pilt** jääb ekraanile, kuni sa selle peatad või järgmist elementi näitad.
 - **Pildi suurendamiseks** kasuta selle pisipildil olevaid nuppe või hoia all klahvi **Ctrl** ja keera hiireratast. Seejärel lohista pisipilti, et pilti liigutada.

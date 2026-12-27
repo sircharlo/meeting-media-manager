@@ -27,6 +27,8 @@
 2. M³で，ウィンドウの下にある画面の形のボタンをクリックします。
 3. `app:window-type`で`app:full-screen`を選びます。画面が3つ以上ある場合は，メディアを表示する画面も選びます。
 
+<AppPicture name="media-display" />
+
 これで，テレビに年句が表示されます。項目と項目の間は，これが皆さんに見える画面になります。
 
 そのようなボタンがない場合は，[`app:enableMediaDisplayButton`](/settings-guide#media-display-button)をオンにします。

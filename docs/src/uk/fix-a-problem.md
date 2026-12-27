@@ -1,94 +1,94 @@
-# Fix a problem {#fix-a-problem}
+# Вирішити проблему {#fix-a-problem}
 
-Find what you see below. During a meeting, start with the first step of each: it's the quickest.
+Знайдіть нижче те, що у вас відбувається. Під час зібрання починайте з першого кроку: він найшвидший.
 
-## Some media is missing {#media-missing}
+## Бракує медіа {#media-missing}
 
-1. Click the button with a cloud at the bottom of the window, then `app:refresh-all-meeting-media`.
-2. If you have the file, drag it onto the list, or choose `app:locate-missing-media` in the item's menu.
-3. Check the internet connection of the computer.
-4. In the settings, check your [`app:lang`](/settings-guide#meeting-language) and your meeting days. If media often isn't available in your language, choose a [`app:langFallback`](/settings-guide#fallback-language).
+1. Натисніть кнопку з хмарою внизу вікна, а потім `app:refresh-all-meeting-media`.
+2. Якщо файл у вас є, перетягніть його в список або виберіть `app:locate-missing-media` у меню медіафайлу.
+3. Перевірте підключення комп’ютера до інтернету.
+4. У налаштуваннях перевірте параметр [`app:lang`](/settings-guide#meeting-language) і дні зібрань. Якщо вашою мовою часто немає медіа, укажіть параметр [`app:langFallback`](/settings-guide#fallback-language).
 
-Media for later weeks may not be published yet. M³ looks for it again each time it's opened.
+Медіа для наступних тижнів, можливо, ще не опубліковано. M³ знову шукає їх під час кожного запуску.
 
-**If an item you expected isn't in the list**, it may be hidden: choose `app:extra-media`, then `app:show-hidden-media`. During the circuit overseer's visit, some items are left out on purpose. The media of the public talk is [for you to add](/add-media#public-talk).
+**Якщо в списку немає того, що ви очікували**, можливо, медіафайл приховано: виберіть `app:extra-media`, а потім `app:show-hidden-media`. Під час візиту районного наглядача деякі медіафайли не показуються навмисно. Медіа для публічної промови [потрібно додати самостійно](/add-media#public-talk).
 
-## Nothing on the TV, or the wrong thing {#tv}
+## На телевізорі нічого немає або не те, що треба {#tv}
 
-1. Click the button with a screen at the bottom of the window. If you see `app:show-media-display`, click it.
-2. **The media shows on the wrong screen**: choose the other one in the same place.
-3. **You can't choose a screen**: the computer sees only one. Check the cable and that the TV is on, then set the computer to **extend** its desktop. On Windows, press **Windows+P**.
-4. **The TV shows the computer's desktop**: the media display is hidden, or in a window. Choose `app:full-screen`.
-5. **The TV is black or flickers**: choose another mode under [`app:graphicsMode`](/settings-guide#disable-hardware-acceleration), then restart M³.
-6. **It's black only when you present the website, on a Mac**: [give M³ its permission again](/set-up#mac).
+1. Натисніть кнопку з екраном унизу вікна. Якщо ви бачите кнопку `app:show-media-display`, натисніть її.
+2. **Медіа показуються не на тому екрані**: там само виберіть інший екран.
+3. **Екран не можна вибрати**: комп’ютер бачить лише один. Перевірте кабель і чи ввімкнено телевізор, а потім налаштуйте комп’ютер так, щоб він **розширював** робочий стіл. У Windows натисніть **Windows+P**.
+4. **На телевізорі видно робочий стіл комп’ютера**: вікно медіа приховано або не розгорнуто на весь екран. Виберіть `app:full-screen`.
+5. **Телевізор чорний або мерехтить**: виберіть інший режим у налаштуванні [`app:graphicsMode`](/settings-guide#disable-hardware-acceleration), а потім перезапустіть M³.
+6. **Він чорний лише під час показу вебсайту, на Mac**: [знову дайте M³ дозвіл](/set-up#mac).
 
-## No sound in the hall {#hall-sound}
+## У залі немає звуку {#hall-sound}
 
-1. Check the volume of the computer and of the sound desk.
-2. In the computer's sound settings, choose the output that goes to the sound desk. Connecting a TV often changes it.
-3. Restart M³ after changing the output.
+1. Перевірте гучність на комп’ютері та на мікшерному пульті.
+2. У налаштуваннях звуку комп’ютера виберіть вихід, який веде до мікшерного пульта. Після під’єднання телевізора він часто змінюється.
+3. Змінивши вихід, перезапустіть M³.
 
-## Those on Zoom can't see the media {#zoom-picture}
+## У Zoom не видно медіа {#zoom-picture}
 
-- **With the Zoom Meeting Manager**: click its button at the bottom of the window, then `app:zoom-check-test-again`. M³ says what's wrong.
-- **With the sharing shortcut**: stop the sharing in Zoom, stop the media in M³, then play it again. The shortcut must be the same in both, and **Global shortcut** must be on in Zoom.
-- **With OBS Studio**: check that Zoom's camera is **OBS Virtual Camera**, and that it's started in OBS Studio.
+- **З Менеджером конференцій Zoom**: натисніть його кнопку внизу вікна, а потім `app:zoom-check-test-again`. M³ скаже, що не так.
+- **З комбінацією клавіш для демонстрації**: зупиніть демонстрацію в Zoom, зупиніть медіа в M³, а потім увімкніть їх знову. Комбінація має бути однаковою в обох програмах, а в Zoom для неї має бути ввімкнено **Global shortcut**.
+- **З OBS Studio**: перевірте, чи в Zoom вибрано камеру **OBS Virtual Camera** і чи її запущено в OBS Studio.
 
-## Those on Zoom can't hear the media {#zoom-sound}
+## У Zoom не чути медіа {#zoom-sound}
 
-1. If Zoom shares the media, stop sharing, start it again and turn on **Share sound**.
-2. If OBS Studio shows the media, the sound has to come from Zoom's microphone. [Here's why, and what to do](/zoom-obs#sound).
-3. If they hear it badly or in bits, choose **Original sound for musicians** in Zoom's settings, under **Audio**.
+1. Якщо медіа демонструє Zoom, зупиніть демонстрацію, почніть її знову й увімкніть **Share sound**.
+2. Якщо медіа показує OBS Studio, звук має надходити через мікрофон Zoom. [Ось чому і що робити](/zoom-obs#sound).
+3. Якщо звук поганий або уривчастий, виберіть **Original sound for musicians** у налаштуваннях Zoom, у розділі **Audio**.
 
-## M³ can't connect to OBS Studio {#obs}
+## M³ не може підключитися до OBS Studio {#obs}
 
-1. Open OBS Studio. If M³ doesn't connect within a few seconds, click the OBS Studio button at the bottom of M³'s window: it tries again.
-2. In OBS Studio, open **Tools**, then **WebSocket Server Settings**. The server must be on.
-3. Compare its port and password with those [in M³'s settings](/settings-guide#settings-guide-obs-integration).
-4. If scenes don't change, choose them again in M³'s settings. They may have been renamed or deleted.
+1. Відкрийте OBS Studio. Якщо M³ не підключиться за кілька секунд, натисніть кнопку OBS Studio внизу вікна M³: він спробує ще раз.
+2. В OBS Studio відкрийте **Інструменти**, потім **Налаштування сервера WebSocket**. Сервер має бути ввімкнено.
+3. Порівняйте його порт і пароль із тими, що вказані [в налаштуваннях M³](/settings-guide#settings-guide-obs-integration).
+4. Якщо сцени не перемикаються, виберіть їх заново в налаштуваннях M³. Можливо, їх перейменували або видалили.
 
-## A video or a sound file won't play {#wont-play}
+## Відео або аудіофайл не відтворюється {#wont-play}
 
-Some files from phones are in a format that not every computer can play. Choose `app:convert-media-to-play` in the item's menu.
+Деякі файли з телефонів мають формат, який відтворює не кожен комп’ютер. Виберіть `app:convert-media-to-play` у меню медіафайлу.
 
-If the file is in a cloud folder, it may not be on the computer yet. In OneDrive, Dropbox, iCloud Drive or Google Drive, make it available offline.
+Якщо файл лежить у хмарній папці, можливо, його ще немає на комп’ютері. У OneDrive, Dropbox, iCloud Drive або Google Drive зробіть його доступним офлайн.
 
-## M³ won't open after an update {#update}
+## M³ не відкривається після оновлення {#update}
 
-The update probably stopped halfway, for example because the computer was turned off. Your settings are still there.
+Найімовірніше, оновлення перервалося на півдорозі, наприклад через те, що комп’ютер вимкнули. Ваші налаштування досі на місці.
 
-1. [Download M³](/download) again.
-2. Запустіть інсталятор. It repairs M³ and keeps your settings.
+1. Знову [завантажте M³](/download).
+2. Запустіть інсталятор. Він відновить M³ і збереже ваші налаштування.
 
-**Don't uninstall M³ first**: that deletes its settings.
+**Не видаляйте M³ перед цим**: разом із ним видаляться і його налаштування.
 
-If the computer can't go online, the installer is usually still on it. On Windows, press **Windows+R**, enter `%LOCALAPPDATA%\meeting-media-manager-updater\pending`, then run the installer in the folder that opens.
+Якщо комп’ютер не може підключитися до інтернету, інсталятор зазвичай досі є на ньому. У Windows натисніть **Windows+R**, введіть `%LOCALAPPDATA%\meeting-media-manager-updater\pending`, а потім запустіть інсталятор у папці, що відкриється.
 
-## An antivirus blocks M³ {#antivirus}
+## Антивірус блокує M³ {#antivirus}
 
-An antivirus sometimes removes the files M³ needs to control Zoom, or stops its update. Allow M³ in the antivirus, then install it again over the version you have.
+Іноді антивірус видаляє файли, потрібні M³ для керування Zoom, або заважає оновленню. Дозвольте M³ в антивірусі, а потім знову встановіть його поверх наявної версії.
 
-## M³ is slow {#slow}
+## M³ працює повільно {#slow}
 
-1. Close the programs you don't need, above all the browser.
-2. Let the downloads finish before the meeting: open M³ earlier.
-3. Choose a lower [`app:maxRes`](/settings-guide#maximum-resolution).
-4. Check that the disk isn't full. In the settings, `app:remove-unused-cache` makes some room.
-5. Turn off [`app:enableMediaPreview`](/settings-guide#enable-media-preview).
+1. Закрийте непотрібні програми, насамперед браузер.
+2. Дайте завантаженням завершитися до зібрання: відкривайте M³ раніше.
+3. Зменште значення параметра [`app:maxRes`](/settings-guide#maximum-resolution).
+4. Перевірте, чи не заповнений диск. Кнопка `app:remove-unused-cache` у налаштуваннях звільнить трохи місця.
+5. Вимкніть параметр [`app:enableMediaPreview`](/settings-guide#enable-media-preview).
 
-## You forgot the PIN of the settings {#pin}
+## Ви забули PIN-код налаштувань {#pin}
 
-Only someone who's allowed to change M³'s settings should do this.
+Це має робити лише той, кому дозволено змінювати налаштування M³.
 
-1. Enter a wrong PIN three times, then choose `app:settings-pin-forgot`. M³ shows a folder of this computer. Leave that window open.
-2. Go to that folder and open the file `M3 settings PIN reset code.txt`.
-3. Type its code in M³.
+1. Введіть неправильний PIN-код тричі, а потім виберіть `app:settings-pin-forgot`. M³ покаже папку на цьому комп’ютері. Не закривайте це вікно.
+2. Перейдіть до цієї папки й відкрийте файл `M3 settings PIN reset code.txt`.
+3. Введіть код із нього в M³.
 
-M³ removes the PIN and deletes the file. You can set a new PIN under `app:advanced`.
+M³ зніме PIN-код і видалить файл. Новий PIN-код можна задати в розділі `app:advanced`.
 
-## Something else {#report}
+## Щось інше {#report}
 
-1. Click the M³ logo at the top left, then `app:debug-package`. It tells the developers what M³ was doing, without anything that identifies you or your congregation. You can look at it before you send it. M³ then gives you a short code.
-2. Click `app:debug-package-report-on-github`. Describe what happened and what you expected.
+1. Натисніть на логотип M³ угорі ліворуч, а потім `app:debug-package`. Із цього пакета розробники дізнаються, що робив M³, але в ньому немає нічого, за чим можна ідентифікувати вас або ваш збір. Перед надсиланням ви можете подивитися, що в ньому. Потім M³ покаже вам короткий код.
+2. Натисніть `app:debug-package-report-on-github`. Опишіть, що сталося і чого ви очікували.
 
-You can also [read what others have asked](https://github.com/sircharlo/meeting-media-manager/discussions).
+Можна також [почитати, про що запитували інші](https://github.com/sircharlo/meeting-media-manager/discussions).

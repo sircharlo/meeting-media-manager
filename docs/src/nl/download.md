@@ -21,7 +21,7 @@ Gebruik de onderstaande links om de nieuwste versie van Meeting Media Manager vo
 
 M³ zoekt zelf naar updates. De versies uit de Microsoft Store en de Snap Store worden door hun store bijgewerkt.
 
-If M³ won't open after an update, [here's how to repair it](/fix-a-problem#update). Verwijder het niet eerst: daarmee verwijder je ook de instellingen.
+Als M³ na een update niet meer opent, [lees dan hoe je het herstelt](/fix-a-problem#update). Verwijder het niet eerst: daarmee verwijder je ook de instellingen.
 
 ## Systeemvereisten {#requirements}
 

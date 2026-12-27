@@ -47,6 +47,8 @@ Amikor egy hét véget ér, az M³ törli annak a hétnek a mappáit **mindenkin
 - **Emlékeztető arra, mikor kell megjeleníteni**: ha a [`app:enableMediaItemNotes`](/settings-guide#enable-media-item-notes) beállítás be van kapcsolva, írhat egy csak Ön által látható jegyzetet, például az előadó utolsó szavait a videó előtt.
 - **Egy hiba visszavonása**: ha a [`app:enableMediaListUndo`](/settings-guide#enable-media-list-undo) beállítás be van kapcsolva, nyomja le a **Ctrl+Z** billentyűket.
 
+<AppPicture name="item-menu" />
+
 Olyan napon, amikor nincs összejövetel, a `app:edit-sections` gombbal tetszés szerint feloszthatja a listát, például egy különleges programhoz.
 
 ## Egy videónak csak egy részét játssza le {#trim}
@@ -62,6 +64,8 @@ Ha újra a teljes videót szeretné lejátszani, kattintson ugyanebben a nézetb
 ## Kép nagyítása előre {#zoom-in}
 
 Válassza a kép menüjében az `app:media-prepare` lehetőséget. Nagyítson az egér görgőjével, majd húzza a képet a lényeges részhez. A tévén is pontosan így fog megjelenni.
+
+<AppPicture name="prepare" />
 
 ## A média mentése mappába {#export}
 

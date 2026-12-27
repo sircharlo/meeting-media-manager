@@ -1,7 +1,7 @@
-# Settings {#settings-guide}
+# Налаштування {#settings-guide}
 
-Every setting of M³, in the order M³ shows them. To find one quickly in M³ itself, type a word in the search field at the top of its settings.
+Усі налаштування M³ в тому самому порядку, що й у самому M³. Щоб швидко знайти потрібне налаштування в M³, введіть слово в поле пошуку вгорі сторінки налаштувань.
 
-Most settings belong to the profile you're using. Those marked `app:shared-setting` are the same for every profile on the computer.
+Більшість налаштувань належать до профілю, яким ви користуєтеся. Налаштування з позначкою `app:shared-setting` однакові для всіх профілів на цьому комп’ютері.
 
 <!-- settings -->
