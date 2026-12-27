@@ -1,94 +1,94 @@
-# Fix a problem {#fix-a-problem}
+# Resolver um problema {#fix-a-problem}
 
-Find what you see below. During a meeting, start with the first step of each: it's the quickest.
+Procure abaixo o que está a acontecer. Durante uma reunião, comece pelo primeiro passo de cada lista: é o mais rápido.
 
-## Some media is missing {#media-missing}
+## Falta multimédia {#media-missing}
 
-1. Click the button with a cloud at the bottom of the window, then `app:refresh-all-meeting-media`.
-2. If you have the file, drag it onto the list, or choose `app:locate-missing-media` in the item's menu.
-3. Check the internet connection of the computer.
-4. In the settings, check your [`app:lang`](/settings-guide#meeting-language) and your meeting days. If media often isn't available in your language, choose a [`app:langFallback`](/settings-guide#fallback-language).
+1. Clique no botão com uma nuvem, na parte inferior da janela, e depois em `app:refresh-all-meeting-media`.
+2. Se tiver o ficheiro, arraste-o para a lista ou escolha `app:locate-missing-media` no menu do item.
+3. Verifique a ligação do computador à Internet.
+4. Nas definições, verifique a [`app:lang`](/settings-guide#meeting-language) e os dias das reuniões. Se for frequente a multimédia não estar disponível na sua língua, escolha uma [`app:langFallback`](/settings-guide#fallback-language).
 
-Media for later weeks may not be published yet. M³ looks for it again each time it's opened.
+A multimédia das semanas seguintes pode ainda não ter sido publicada. O M³ volta a procurá-la sempre que é aberto.
 
-**If an item you expected isn't in the list**, it may be hidden: choose `app:extra-media`, then `app:show-hidden-media`. During the circuit overseer's visit, some items are left out on purpose. The media of the public talk is [for you to add](/add-media#public-talk).
+**Se um item que esperava não estiver na lista**, pode estar oculto: escolha `app:extra-media` e depois `app:show-hidden-media`. Durante a visita do superintendente de circuito, alguns itens são deixados de fora de propósito. A multimédia do discurso público [tem de ser adicionada por si](/add-media#public-talk).
 
-## Nothing on the TV, or the wrong thing {#tv}
+## A televisão não mostra nada, ou mostra a coisa errada {#tv}
 
-1. Click the button with a screen at the bottom of the window. If you see `app:show-media-display`, click it.
-2. **The media shows on the wrong screen**: choose the other one in the same place.
-3. **You can't choose a screen**: the computer sees only one. Check the cable and that the TV is on, then set the computer to **extend** its desktop. On Windows, press **Windows+P**.
-4. **The TV shows the computer's desktop**: the media display is hidden, or in a window. Choose `app:full-screen`.
-5. **The TV is black or flickers**: choose another mode under [`app:graphicsMode`](/settings-guide#disable-hardware-acceleration), then restart M³.
-6. **It's black only when you present the website, on a Mac**: [give M³ its permission again](/set-up#mac).
+1. Clique no botão com um ecrã, na parte inferior da janela. Se vir `app:show-media-display`, clique aí.
+2. **A multimédia aparece no ecrã errado**: escolha o outro ecrã no mesmo local.
+3. **Não é possível escolher um ecrã**: o computador só deteta um. Verifique o cabo e se a televisão está ligada, e depois configure o computador para **expandir** o ambiente de trabalho. No Windows, prima **Windows+P**.
+4. **A televisão mostra o ambiente de trabalho do computador**: a janela de multimédia está oculta ou não está em ecrã inteiro. Escolha `app:full-screen`.
+5. **A televisão está preta ou a piscar**: escolha outro modo em [`app:graphicsMode`](/settings-guide#disable-hardware-acceleration) e reinicie o M³.
+6. **Só fica preta quando apresenta o site, num Mac**: [volte a dar a permissão ao M³](/set-up#mac).
 
-## No sound in the hall {#hall-sound}
+## Sem som no salão {#hall-sound}
 
-1. Check the volume of the computer and of the sound desk.
-2. In the computer's sound settings, choose the output that goes to the sound desk. Connecting a TV often changes it.
-3. Restart M³ after changing the output.
+1. Verifique o volume do computador e da mesa de som.
+2. Nas definições de som do computador, escolha a saída que vai para a mesa de som. Ligar uma televisão muda muitas vezes essa saída.
+3. Reinicie o M³ depois de mudar a saída.
 
-## Those on Zoom can't see the media {#zoom-picture}
+## Quem está no Zoom não vê a multimédia {#zoom-picture}
 
-- **With the Zoom Meeting Manager**: click its button at the bottom of the window, then `app:zoom-check-test-again`. M³ says what's wrong.
-- **With the sharing shortcut**: stop the sharing in Zoom, stop the media in M³, then play it again. The shortcut must be the same in both, and **Global shortcut** must be on in Zoom.
-- **With OBS Studio**: check that Zoom's camera is **OBS Virtual Camera**, and that it's started in OBS Studio.
+- **Com o Gestor de Reuniões do Zoom**: clique no respetivo botão, na parte inferior da janela, e depois em `app:zoom-check-test-again`. O M³ indica o que está mal.
+- **Com o atalho de partilha**: pare a partilha no Zoom, pare a multimédia no M³ e volte a reproduzi-la. O atalho tem de ser o mesmo nos dois, e a opção **Global shortcut** tem de estar ativada no Zoom.
+- **Com o OBS Studio**: verifique se a câmara do Zoom é a **OBS Virtual Camera** e se foi iniciada no OBS Studio.
 
-## Those on Zoom can't hear the media {#zoom-sound}
+## Quem está no Zoom não ouve a multimédia {#zoom-sound}
 
-1. If Zoom shares the media, stop sharing, start it again and turn on **Share sound**.
-2. If OBS Studio shows the media, the sound has to come from Zoom's microphone. [Here's why, and what to do](/zoom-obs#sound).
-3. If they hear it badly or in bits, choose **Original sound for musicians** in Zoom's settings, under **Audio**.
+1. Se for o Zoom a partilhar a multimédia, pare a partilha, volte a iniciá-la e ative **Share sound**.
+2. Se for o OBS Studio a mostrar a multimédia, o som tem de vir do microfone do Zoom. [Veja porquê e o que fazer](/zoom-obs#sound).
+3. Se ouvirem o som mal ou aos cortes, escolha **Original sound for musicians** nas definições do Zoom, em **Audio**.
 
-## M³ can't connect to OBS Studio {#obs}
+## O M³ não consegue ligar-se ao OBS Studio {#obs}
 
-1. Open OBS Studio. If M³ doesn't connect within a few seconds, click the OBS Studio button at the bottom of M³'s window: it tries again.
-2. In OBS Studio, open **Tools**, then **WebSocket Server Settings**. The server must be on.
-3. Compare its port and password with those [in M³'s settings](/settings-guide#settings-guide-obs-integration).
-4. If scenes don't change, choose them again in M³'s settings. They may have been renamed or deleted.
+1. Abra o OBS Studio. Se o M³ não se ligar dentro de alguns segundos, clique no botão do OBS Studio, na parte inferior da janela do M³: será feita uma nova tentativa.
+2. No OBS Studio, abra **Tools** e depois **WebSocket Server Settings**. O servidor tem de estar ativado.
+3. Compare a porta e a palavra-passe com as que estão [nas definições do M³](/settings-guide#settings-guide-obs-integration).
+4. Se as cenas não mudarem, volte a escolhê-las nas definições do M³. Podem ter mudado de nome ou sido eliminadas.
 
-## A video or a sound file won't play {#wont-play}
+## Um vídeo ou um ficheiro de áudio não é reproduzido {#wont-play}
 
-Some files from phones are in a format that not every computer can play. Choose `app:convert-media-to-play` in the item's menu.
+Alguns ficheiros de telemóveis têm um formato que nem todos os computadores conseguem reproduzir. Escolha `app:convert-media-to-play` no menu do item.
 
-If the file is in a cloud folder, it may not be on the computer yet. In OneDrive, Dropbox, iCloud Drive or Google Drive, make it available offline.
+Se o ficheiro estiver numa pasta na nuvem, pode ainda não estar no computador. No OneDrive, na Dropbox, no iCloud Drive ou no Google Drive, disponibilize-o offline.
 
-## M³ won't open after an update {#update}
+## O M³ não abre depois de uma atualização {#update}
 
-The update probably stopped halfway, for example because the computer was turned off. Your settings are still there.
+Provavelmente, a atualização ficou a meio, por exemplo porque o computador foi desligado. As suas definições continuam lá.
 
-1. [Download M³](/download) again.
-2. Execute o instalador. It repairs M³ and keeps your settings.
+1. [Descarregue o M³](/download) novamente.
+2. Execute o instalador. Isto repara o M³ e mantém as suas definições.
 
-**Don't uninstall M³ first**: that deletes its settings.
+**Não desinstale primeiro o M³**: isso elimina as definições.
 
-If the computer can't go online, the installer is usually still on it. On Windows, press **Windows+R**, enter `%LOCALAPPDATA%\meeting-media-manager-updater\pending`, then run the installer in the folder that opens.
+Se o computador não tiver acesso à Internet, normalmente o instalador ainda lá está. No Windows, prima **Windows+R**, introduza `%LOCALAPPDATA%\meeting-media-manager-updater\pending` e execute o instalador que está na pasta que se abre.
 
-## An antivirus blocks M³ {#antivirus}
+## Um antivírus bloqueia o M³ {#antivirus}
 
-An antivirus sometimes removes the files M³ needs to control Zoom, or stops its update. Allow M³ in the antivirus, then install it again over the version you have.
+Por vezes, um antivírus remove os ficheiros de que o M³ precisa para controlar o Zoom ou interrompe a atualização. Autorize o M³ no antivírus e depois instale-o novamente por cima da versão que tem.
 
-## M³ is slow {#slow}
+## O M³ está lento {#slow}
 
-1. Close the programs you don't need, above all the browser.
-2. Let the downloads finish before the meeting: open M³ earlier.
-3. Choose a lower [`app:maxRes`](/settings-guide#maximum-resolution).
-4. Check that the disk isn't full. In the settings, `app:remove-unused-cache` makes some room.
-5. Turn off [`app:enableMediaPreview`](/settings-guide#enable-media-preview).
+1. Feche os programas de que não precisa, sobretudo o navegador.
+2. Deixe os downloads terminarem antes da reunião: abra o M³ mais cedo.
+3. Escolha um valor mais baixo em [`app:maxRes`](/settings-guide#maximum-resolution).
+4. Verifique se o disco não está cheio. Nas definições, `app:remove-unused-cache` liberta algum espaço.
+5. Desative a opção [`app:enableMediaPreview`](/settings-guide#enable-media-preview).
 
-## You forgot the PIN of the settings {#pin}
+## Esqueceu-se do PIN das definições {#pin}
 
-Only someone who's allowed to change M³'s settings should do this.
+Só deve fazer isto quem tem autorização para alterar as definições do M³.
 
-1. Enter a wrong PIN three times, then choose `app:settings-pin-forgot`. M³ shows a folder of this computer. Leave that window open.
-2. Go to that folder and open the file `M3 settings PIN reset code.txt`.
-3. Type its code in M³.
+1. Introduza um PIN errado três vezes e depois escolha `app:settings-pin-forgot`. O M³ mostra uma pasta deste computador. Deixe essa janela aberta.
+2. Vá a essa pasta e abra o ficheiro `M3 settings PIN reset code.txt`.
+3. Introduza no M³ o código que lá está.
 
-M³ removes the PIN and deletes the file. You can set a new PIN under `app:advanced`.
+O M³ remove o PIN e elimina o ficheiro. Pode definir um novo PIN em `app:advanced`.
 
-## Something else {#report}
+## Outro problema {#report}
 
-1. Click the M³ logo at the top left, then `app:debug-package`. It tells the developers what M³ was doing, without anything that identifies you or your congregation. You can look at it before you send it. M³ then gives you a short code.
-2. Click `app:debug-package-report-on-github`. Describe what happened and what you expected.
+1. Clique no logótipo do M³, no canto superior esquerdo, e depois em `app:debug-package`. O pacote mostra aos programadores o que o M³ estava a fazer, sem nada que o identifique a si ou à sua congregação. Pode vê-lo antes de o enviar. Depois, o M³ dá-lhe um código curto.
+2. Clique em `app:debug-package-report-on-github`. Descreva o que aconteceu e o que esperava.
 
-You can also [read what others have asked](https://github.com/sircharlo/meeting-media-manager/discussions).
+Também pode [ler o que outros já perguntaram](https://github.com/sircharlo/meeting-media-manager/discussions).
