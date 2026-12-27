@@ -1,38 +1,38 @@
-# Timer and tablet {#timer}
+# 计时器和平板电脑 {#timer}
 
-M³ can time each part, on a screen that the speaker sees or on a tablet at the lectern. The timer is in beta: use it only if the elders have approved it.
+M³ 可以为每个节目计时，并显示在讲者能看到的屏幕或讲台上的平板电脑上。计时器仍处于测试阶段：只有得到长老批准后才可使用。
 
-## Turn the timer on {#turn-on}
+## 开启计时器 {#turn-on}
 
-1. In the settings, under `app:meetingTimer`, turn on [`app:enableTimerDisplay`](/settings-guide#enable-meeting-timer).
-2. Click the timer button at the bottom of the window. The parts of the day's meeting are listed there.
-3. Show its window. Choose `app:full-screen` and the screen that the speaker sees, or `app:windowed` to place it yourself.
+1. 在设置的`app:meetingTimer`下，开启[`app:enableTimerDisplay`](/settings-guide#enable-meeting-timer)。
+2. 点击窗口底部的计时器按钮。那里会列出当天聚会的各个节目。
+3. 显示计时器的窗口。选择`app:full-screen`和讲者能看到的屏幕，或选择`app:windowed`，自己安排窗口的位置。
 
-## Time a meeting {#time}
+## 为聚会计时 {#time}
 
-- **For the midweek meeting**, say how many parts each section has. M³ shares the minutes between them.
-- **To change a part's length**, use its **+** and **−** buttons. A warning tells you when a section's parts don't add up.
-- **Start a part** when it begins. The next one is one click away.
-- **To always see the parts**, turn on [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). They then stay on the right of the window.
-- **For a special program**, choose `app:add-custom-part`.
+- **对于周中聚会**，请输入每个部分有几个节目。 M³ 会把时间分配给这些节目。
+- **要更改节目的时长**，请使用它的 **+** 和 **−** 按钮。如果一个部分中各个节目的时间加起来不对，会出现警告。
+- 节目开始时，**启动它的计时**。只需点击一下，就能进入下一个节目。
+- **要一直看到各个节目**，请开启[`app:timerDockedPanel`](/settings-guide#timer-docked-panel)。这样，它们会一直显示在窗口右侧。
+- **对于特别节目**，请选择`app:add-custom-part`。
 
-M³ keeps each day's times. You can save them as a PDF report from the same place.
+M³ 会保留每天的计时记录。你可以在同一个地方把它们保存为 PDF 报告。
 
-[All the timer's settings](/settings-guide#meeting-timer) cover its colors, its clock, the countdown to the meeting, and a separate time for counsel.
+[计时器的所有设置](/settings-guide#meeting-timer)包括颜色、时钟、聚会倒计时，以及为建议单独计时。
 
-## Get the chairman's attention {#hand}
+## 引起主席的注意 {#hand}
 
-The hand button of the timer shows a large hand on the speaker's screen. M³ can also show it by itself when [someone on Zoom raises their hand](/zoom-obs#raised-hands).
+点击计时器的手形按钮，讲者的屏幕上会显示一只大手。 [Zoom 上有人举手](/zoom-obs#raised-hands)时，M³ 也可以自动显示这只手。
 
-## Use a tablet or a phone {#tablet}
+## 使用平板电脑或手机 {#tablet}
 
-A tablet at the lectern can show the timer, the countdown to the meeting, the raised hands, and the pictures and videos. It can't change anything in M³.
+讲台上的平板电脑可以显示计时器、聚会倒计时、举手的参与者，以及图片和视频。它不能更改 M³ 中的任何内容。
 
-1. Connect the tablet to the same network as the computer.
-2. In the settings, under `app:remoteView`, turn on [`app:remoteViewEnable`](/settings-guide#remote-view-enable).
-3. Click the remote view button at the bottom of the window, then `app:remote-view-pair-open`.
-4. Scan the code with the tablet's camera, or open the address in its browser and type the code.
+1. 将平板电脑连接到与计算机相同的网络。
+2. 在设置的`app:remoteView`下，开启[`app:remoteViewEnable`](/settings-guide#remote-view-enable)。
+3. 点击窗口底部的远程显示按钮，然后点击`app:remote-view-pair-open`。
+4. 用平板电脑的摄像头扫描二维码，或在它的浏览器中打开地址并输入代码。
 
-M³ remembers the tablet: next time, just open the same page.
+M³ 会记住这台平板电脑：下次只需打开同一个页面。
 
-If the page doesn't open, the computer's firewall may be blocking it. M³ says so in the same window, and can allow it for you on Windows.
+如果页面打不开，可能是计算机的防火墙阻止了它。 M³ 会在同一个窗口中告诉你，在 Windows 上还可以替你允许访问。
