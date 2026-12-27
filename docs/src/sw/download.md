@@ -21,7 +21,7 @@ Tumia viungo hapa chini ili kupakua toleo jipya zaidi la Meeting Media Manager k
 
 M³ hutafuta masasisho yenyewe. Matoleo ya Microsoft Store na Snap Store husasishwa na duka lake.
 
-If M³ won't open after an update, [here's how to repair it](/fix-a-problem#update). Usiiondoe kwanza: kufanya hivyo hufuta pia mipangilio yake.
+Ikiwa M³ haifunguki baada ya sasisho, [hivi ndivyo unavyoweza kuirekebisha](/fix-a-problem#update). Usiiondoe kwanza: kufanya hivyo hufuta pia mipangilio yake.
 
 ## Mahitaji ya mfumo {#requirements}
 
