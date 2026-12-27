@@ -1,61 +1,61 @@
-# Set up M³ at your hall {#set-up}
+# Weka M³ katika jumba lako {#set-up}
 
-It takes about ten minutes. Have your congregation's name at hand, and connect the TV or projector first.
+Inachukua dakika kumi hivi. Uwe na jina la kutaniko lako karibu, na uunganishe TV au projekta kwanza.
 
-## Install M³ {#install}
+## Sakinisha M³ {#install}
 
-[Download M³](/download) on the computer that shows the media, then open it. If several people use that computer with their own accounts, install M³ for all users.
+[Pakua M³](/download) kwenye kompyuta inayoonyesha media, kisha uifungue. Ikiwa watu kadhaa hutumia kompyuta hiyo kwa akaunti zao wenyewe, sakinisha M³ kwa watumiaji wote.
 
-## Answer its questions {#first-questions}
+## Jibu maswali yake {#first-questions}
 
-The first time it opens, M³ asks a few questions. You can change every answer later in the [settings](/settings-guide).
+Inapofunguliwa mara ya kwanza, M³ huuliza maswali machache. Unaweza kubadilisha kila jibu baadaye kwenye [mipangilio](/settings-guide).
 
-1. **Language of M³**: the language of its buttons and menus. It can differ from the language of the media.
-2. **Type of profile**: choose `app:regular` for a congregation. `app:other` is for an assembly or a school, where you add all the media yourself.
-3. **Your congregation**: click `app:congregation-lookup` and type its name and city. M³ then fills in its language and its meeting days and times. If it isn't found, type them yourself.
-4. **Media language**: the language of the videos, songs and pictures.
-5. **Meeting days and times**: check them, since M³ prepares the media, the music and the countdown from them.
-6. **Songbook videos**: downloading them all in advance makes each week's media ready sooner. It needs a few more gigabytes on the disk.
-7. **Shared folder**: say yes if your congregation keeps files for meetings in Dropbox, OneDrive, iCloud Drive or Google Drive. [Here's how it works](/add-media#shared-folder).
-8. **Zoom and OBS Studio**: say yes to what your hall uses, or set it up later. [Which one do you need?](/zoom-obs)
+1. **Lugha ya M³**: lugha ya vitufe na menyu zake. Inaweza kuwa tofauti na lugha ya media.
+2. **Aina ya wasifu**: chagua `app:regular` kwa ajili ya kutaniko. `app:other` ni kwa ajili ya kusanyiko au shule, ambapo unaongeza media yote mwenyewe.
+3. **Kutaniko lako**: bofya `app:congregation-lookup` na uandike jina na jiji lake. Kisha M³ hujaza lugha yake na siku na saa za mikutano yake. Lisipopatikana, andika mambo hayo mwenyewe.
+4. **Lugha ya media**: lugha ya video, nyimbo na picha.
+5. **Siku na saa za mikutano**: zihakikishe, kwa kuwa M³ huzitumia kutayarisha media, muziki na hesabu kushuka.
+6. **Video za kitabu cha nyimbo**: ukizipakua zote mapema, media ya kila wiki itakuwa tayari haraka zaidi. Hilo linahitaji gigabaiti chache zaidi kwenye diski.
+7. **Folda inayoshirikiwa**: jibu ndiyo ikiwa kutaniko lako huhifadhi faili za mikutano kwenye Dropbox, OneDrive, iCloud Drive au Google Drive. [Hivi ndivyo inavyofanya kazi](/add-media#shared-folder).
+8. **Zoom na OBS Studio**: jibu ndiyo kwa kile ambacho jumba lako hutumia, au uiweke baadaye. [Unahitaji ipi?](/zoom-obs)
 
-M³ then downloads the media of the coming meetings.
+Kisha M³ hupakua media ya mikutano inayokuja.
 
-## Put the media on the TV {#tv}
+## Onyesha media kwenye TV {#tv}
 
-1. Set the TV or projector to **extend** the computer's desktop, not to duplicate it, in the computer's display settings.
-2. In M³, click the button with a screen at the bottom of the window.
-3. Under `app:window-type`, choose `app:full-screen`. With more than two screens, also choose the one for the media.
+1. Katika mipangilio ya skrini ya kompyuta, weka TV au projekta **ipanue** eneo-kazi la kompyuta, si kulinakili.
+2. Katika M³, bofya kitufe chenye skrini kilicho chini ya dirisha.
+3. Chini ya `app:window-type`, chagua `app:full-screen`. Ikiwa kuna zaidi ya skrini mbili, chagua pia skrini ya media.
 
-The TV now shows the yeartext. Between two items, that's what everyone sees.
+Sasa TV inaonyesha andiko la mwaka. Hilo ndilo ambalo kila mtu huona kati ya kipengele kimoja na kingine.
 
-If there's no such button, turn on [`app:enableMediaDisplayButton`](/settings-guide#media-display-button).
+Ikiwa hakuna kitufe kama hicho, washa [`app:enableMediaDisplayButton`](/settings-guide#media-display-button).
 
-## Add the dates M³ can't know {#dates}
+## Ongeza tarehe ambazo M³ haiwezi kujua {#dates}
 
-In the settings, under `app:congregationMeetings`:
+Kwenye mipangilio, chini ya `app:congregationMeetings`:
 
-- [`app:coWeek`](/settings-guide#circuit-overseer-week): that week, M³ moves the midweek meeting to Tuesday, and leaves out the Congregation Bible Study and the closing songs.
-- [`app:memorialDate`](/settings-guide#memorial-date): M³ prepares the picture to show during the Memorial.
-- [`app:meetingScheduleChangeDate`](/settings-guide#meeting-schedule-changes): new meeting days or times, from that date on. For a single week, also turn on `app:meetingScheduleChangeOnce`.
+- [`app:coWeek`](/settings-guide#circuit-overseer-week): wiki hiyo, M³ huhamisha mkutano wa katikati ya juma hadi Jumanne, na huacha Funzo la Biblia la Kutaniko na nyimbo za kumalizia.
+- [`app:memorialDate`](/settings-guide#memorial-date): M³ hutayarisha picha ya kuonyesha wakati wa Ukumbusho.
+- [`app:meetingScheduleChangeDate`](/settings-guide#meeting-schedule-changes): siku au saa mpya za mikutano, kuanzia tarehe hiyo. Kwa wiki moja tu, washa pia `app:meetingScheduleChangeOnce`.
 
-## Try it before the meeting {#try-it}
+## Ijaribu kabla ya mkutano {#try-it}
 
-1. Open the day of the next meeting. Its media should be there, without warnings.
-2. Play a video, and check its picture on the TV and its sound in the hall.
-3. Show a picture, then stop it. The yeartext should come back.
-4. If you use Zoom, check with someone at home that they see and hear the video.
+1. Fungua siku ya mkutano unaofuata. Media yake inapaswa kuwapo, bila maonyo.
+2. Cheza video, na uangalie picha yake kwenye TV na sauti yake jumbani.
+3. Onyesha picha, kisha uisimamishe. Andiko la mwaka linapaswa kurudi.
+4. Ikiwa mnatumia Zoom, muulize mtu aliye nyumbani kama anaona na kusikia video.
 
-## More than one congregation or computer {#more}
+## Zaidi ya kutaniko moja au kompyuta moja {#more}
 
-- **Several congregations or groups**: click `app:titles.profileSelection` at the bottom left. Each has its own profile, with its own meetings and settings.
-- **Another computer**: in the settings, under `app:advanced`, choose `app:export-profile-settings`. On the other computer, choose `app:import-profile-settings` in the first question.
-- **Settings that shouldn't be changed**: under `app:advanced`, [`app:settings-pin-title`](/settings-guide#settings-pin).
+- **Makutaniko au vikundi kadhaa**: bofya `app:titles.profileSelection` chini kushoto. Kila kimoja kina wasifu wake, wenye mikutano na mipangilio yake.
+- **Kompyuta nyingine**: kwenye mipangilio, chini ya `app:advanced`, chagua `app:export-profile-settings`. Kwenye kompyuta ile nyingine, chagua `app:import-profile-settings` katika swali la kwanza.
+- **Mipangilio isiyopaswa kubadilishwa**: chini ya `app:advanced`, [`app:settings-pin-title`](/settings-guide#settings-pin).
 
-## On a Mac {#mac}
+## Kwenye Mac {#mac}
 
-To present the website, M³ needs the permission to record the screen. If the TV stays black while you present it, even though it worked before an update:
+Ili kuwasilisha tovuti, M³ inahitaji ruhusa ya kurekodi skrini. Ikiwa TV inabaki nyeusi unapowasilisha tovuti, ingawa ilifanya kazi kabla ya sasisho:
 
-1. Open the Mac's **System Settings**, then **Privacy & Security**, then **Screen Recording**.
-2. Remove M³ from the list with the minus button, then add it again with the plus button.
-3. Open M³ again.
+1. Fungua **System Settings** za Mac, kisha **Privacy & Security**, kisha **Screen Recording**.
+2. Ondoa M³ kwenye orodha kwa kitufe cha kutoa, kisha uiongeze tena kwa kitufe cha kujumlisha.
+3. Fungua M³ tena.
