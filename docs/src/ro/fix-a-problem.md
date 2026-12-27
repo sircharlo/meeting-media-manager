@@ -78,17 +78,17 @@ Uneori, un antivirus șterge fișierele de care M³ are nevoie ca să controleze
 
 ## Ai uitat PIN-ul setărilor {#pin}
 
-Only someone who's allowed to change M³'s settings should do this.
+Acest lucru ar trebui făcut doar de cineva care are voie să schimbe setările M³.
 
-1. Enter a wrong PIN three times, then choose `app:settings-pin-forgot`. M³ shows a folder of this computer. Leave that window open.
-2. Go to that folder and open the file `M3 settings PIN reset code.txt`.
-3. Type its code in M³.
+1. Introdu de trei ori un PIN greșit, apoi alege `app:settings-pin-forgot`. M³ afișează un dosar de pe acest computer. Lasă fereastra aceea deschisă.
+2. Mergi la acel dosar și deschide fișierul `M3 settings PIN reset code.txt`.
+3. Scrie în M³ codul din fișier.
 
-M³ removes the PIN and deletes the file. You can set a new PIN under `app:advanced`.
+M³ elimină PIN-ul și șterge fișierul. Poți seta un PIN nou la `app:advanced`.
 
-## Something else {#report}
+## Altceva {#report}
 
-1. Click the M³ logo at the top left, then `app:debug-package`. It tells the developers what M³ was doing, without anything that identifies you or your congregation. You can look at it before you send it. M³ then gives you a short code.
-2. Click `app:debug-package-report-on-github`. Describe what happened and what you expected.
+1. Fă clic pe sigla M³ din stânga sus, apoi pe `app:debug-package`. Pachetul le arată dezvoltatorilor ce făcea M³, fără nimic care să te identifice pe tine sau congregația ta. Îl poți vedea înainte de a-l trimite. Apoi M³ îți dă un cod scurt.
+2. Fă clic pe `app:debug-package-report-on-github`. Descrie ce s-a întâmplat și la ce te așteptai.
 
-You can also [read what others have asked](https://github.com/sircharlo/meeting-media-manager/discussions).
+Poți și [să citești ce au întrebat alții](https://github.com/sircharlo/meeting-media-manager/discussions).
