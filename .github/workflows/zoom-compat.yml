@@ -13,6 +13,9 @@ name: Zoom compatibility check
 # the newest release of each of the latest minor versions (7.3, 7.2, 7.1...,
 # ZOOM_MINOR_VERSIONS in all), as congregations don't all update Zoom at
 # once. So does a run started by hand with "all minors". Neither opens issues.
+# Mergify's merge queue opens a pull request of its own for each batch it
+# tests: those are skipped, as the merge doesn't wait for this check, and each
+# would take the one test meeting for every version again.
 #
 # Secrets, all from the dedicated test account (never a real congregation
 # meeting): ZOOM_TEST_MEETING_ID, ZOOM_TEST_PASSCODE and ZOOM_TEST_HOST_KEY,
@@ -74,6 +77,7 @@ env:
 jobs:
   version:
     name: Pick the Zoom version
+    if: ${{ !startsWith(github.head_ref, 'mergify/merge-queue/') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -281,7 +285,10 @@ jobs:
           $dir = Join-Path $env:RUNNER_TEMP 'unitycapture'
           New-Item -ItemType Directory -Force $dir | Out-Null
           $dll = Join-Path $dir 'UnityCaptureFilter64.dll'
-          Invoke-WebRequest 'https://raw.githubusercontent.com/schellingb/UnityCapture/3ed54c325e0ad71afcf4f246c07e5e17b3d7f2d2/Install/UnityCaptureFilter64.dll' -OutFile $dll
+          # Windows PowerShell's Invoke-WebRequest can't retry; GitHub now and
+          # then refuses this download.
+          curl.exe -fsSL --proto '=https' --proto-redir '=https' --retry 5 --retry-all-errors --max-time 60 -o $dll 'https://raw.githubusercontent.com/schellingb/UnityCapture/3ed54c325e0ad71afcf4f246c07e5e17b3d7f2d2/Install/UnityCaptureFilter64.dll'
+          if ($LASTEXITCODE -ne 0) { throw "Couldn't download the virtual camera: curl exit code $LASTEXITCODE" }
           $hash = (Get-FileHash $dll -Algorithm SHA256).Hash
           if ($hash -ne '72812F5363D8ECB45632253F8C8C888844B1B62E27616F3C8CC21064CCDE25E5') {
             throw "Unexpected UnityCaptureFilter64.dll hash $hash"
