@@ -1156,7 +1156,7 @@
   "settings-pin-reset-authorized": "Ni mtu aliyeidhinishwa kubadilisha mipangilio ya programu hii pekee anayepaswa kuweka upya PIN.",
   "settings-pin-reset-code": "Msimbo wa kuweka upya",
   "settings-pin-reset-code-wrong": "Msimbo huo si sahihi",
-  "settings-pin-reset-explain": "M³ imeweka kile kinachohitajika kuweka upya PIN kwenye folda hii kwenye kompyuta hii. Mwongozo wa mtumiaji unaeleza nini cha kufanya, chini ya Utatuzi wa Matatizo.",
+  "settings-pin-reset-explain": "M³ has put what's needed to reset the PIN in this folder on this computer. The user guide explains what to do, under Fix a problem.",
   "settings-pin-reset-failed": "M³ haikuweza kuunda msimbo wa kuweka upya",
   "settings-pin-reset-file-note": "Andika msimbo huu katika M³ ili kuondoa PIN ya mipangilio:",
   "settings-pin-saved": "PIN imehifadhiwa",
