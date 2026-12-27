@@ -1,73 +1,73 @@
-# Zoom and OBS Studio {#zoom-obs}
+# Zoom 및 OBS Studio {#zoom-obs}
 
-M³ can show the media to those who attend on Zoom at the same time as on the TV. How depends on what your hall uses.
+M³는 TV에 미디어를 표시하면서 동시에 Zoom으로 참석한 사람들에게도 보여 줄 수 있습니다. 방법은 왕국회관에서 무엇을 사용하는지에 따라 다릅니다.
 
-## Which one do you need? {#which}
+## 어느 것이 필요합니까? {#which}
 
-- **Zoom alone, on Windows**: use the [Zoom Meeting Manager](#zoom-manager). It shares the picture and the sound, and takes care of Zoom around the meeting.
-- **Zoom alone, on a Mac or Linux**: use the [sharing shortcut](#zoom-shortcut).
-- **OBS Studio sends the hall's video to Zoom**: [connect M³ to OBS Studio](#obs). It changes scenes for you, but doesn't carry the sound.
-- **OBS Studio, but the videos aren't smooth or have no sound on Zoom**: use both. [OBS Studio shows the pictures and Zoom shares the videos](#both).
+- **Windows에서 Zoom만 사용하는 경우**: [Zoom 회의 관리자](#zoom-manager)를 사용하십시오. 화면과 소리를 공유하고, 집회 전후에 필요한 Zoom 작업도 처리합니다.
+- **Mac이나 Linux에서 Zoom만 사용하는 경우**: [공유 단축키](#zoom-shortcut)를 사용하십시오.
+- **OBS Studio가 왕국회관 영상을 Zoom으로 보내는 경우**: [M³를 OBS Studio에 연결하십시오](#obs). 장면은 자동으로 전환되지만 소리는 전달되지 않습니다.
+- **OBS Studio를 사용하는데 Zoom에서 동영상이 끊기거나 소리가 나지 않는 경우**: 둘 다 사용하십시오. [OBS Studio로 이미지를 보여 주고 Zoom으로 동영상을 공유합니다](#both).
 
-## Zoom Meeting Manager {#zoom-manager}
+## Zoom 회의 관리자 {#zoom-manager}
 
-On Windows, M³ can work Zoom's buttons for you: open the meeting, turn on the microphone and the camera, mute everyone when the meeting starts, let them unmute afterwards, and share the media. It's new and still in beta.
+Windows에서는 M³가 Zoom 버튼을 대신 조작할 수 있습니다. 회의를 열고, 마이크와 카메라를 켜고, 집회가 시작되면 모두 음소거하고, 집회 후에는 음소거를 해제할 수 있게 하고, 미디어를 공유합니다. 새로운 기능이며 아직 베타 버전입니다.
 
-1. Open your congregation's meeting in Zoom, as its host.
-2. In the settings, under `app:integrations`, turn on [`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable).
-3. Follow the assistant. It tries everything with you, then asks what M³ should do.
+1. Zoom에서 회중의 회의를 호스트로 여십시오.
+2. 설정의 `app:integrations`에서 [`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable)을 켜십시오.
+3. 도우미의 안내에 따르십시오. 도우미가 모든 기능을 함께 시험해 본 다음, M³가 할 일을 물어봅니다.
 
-Before each meeting, M³ can check that everything still works. If something doesn't, it says what, and leaves Zoom to you. While M³ is working Zoom's buttons, don't touch the mouse: it only takes a few seconds.
+집회 때마다 그 전에 모든 것이 여전히 잘 작동하는지 M³가 확인하게 할 수 있습니다. 작동하지 않는 것이 있으면 M³가 무엇인지 알려 주고, Zoom은 직접 조작하도록 맡깁니다. M³가 Zoom 버튼을 조작하는 동안에는 마우스를 만지지 마십시오. 몇 초면 끝납니다.
 
-After Zoom is updated or its language is changed, M³ may ask you to go through the assistant again.
+Zoom이 업데이트되거나 Zoom의 언어가 바뀌면, M³가 도우미를 다시 진행하도록 요청할 수 있습니다.
 
-## Sharing with a shortcut {#zoom-shortcut}
+## 단축키로 공유하기 {#zoom-shortcut}
 
-On any system, M³ can press Zoom's shortcut to start and stop sharing:
+어떤 시스템에서든 M³가 Zoom 단축키를 눌러 공유를 시작하고 중지할 수 있습니다.
 
-1. In Zoom's settings, under **Keyboard shortcuts**, find the one that starts and stops screen sharing. Turn on **Global shortcut** for it.
-2. In M³'s settings, under `app:integrations`, turn on [`app:zoomEnable`](/settings-guide#enable-zoom) and enter the same shortcut.
-3. Play a video. The first time, Zoom asks what to share: choose the screen or the window that shows the media, and turn on **Share sound**.
+1. Zoom 설정의 **키보드 단축키**에서 화면 공유를 시작하고 중지하는 단축키를 찾으십시오. 그 단축키의 **전역 단축키** 옵션을 켜십시오.
+2. M³ 설정의 `app:integrations`에서 [`app:zoomEnable`](/settings-guide#enable-zoom)을 켜고 같은 단축키를 입력하십시오.
+3. 동영상을 재생하십시오. 처음에는 Zoom이 무엇을 공유할지 묻습니다. 미디어가 표시되는 화면이나 창을 선택하고 **소리 공유**를 켜십시오.
 
-During the meeting, let M³ stop the sharing. If you stop it in Zoom yourself, M³ doesn't know it, and the next item does the opposite of what you expect.
+집회 중에는 M³가 공유를 중지하게 두십시오. Zoom에서 직접 공유를 중지하면 M³가 그 사실을 알지 못해서, 다음 항목에서는 공유의 시작과 중지가 반대로 됩니다.
 
 ## OBS Studio {#obs}
 
-1. In OBS Studio, open **Tools**, then **WebSocket Server Settings**. Turn on the server and copy its port and password. There's nothing to install: it's part of OBS Studio since version 28.
-2. In OBS Studio, have at least two scenes: one that shows the platform, and one that captures M³'s media window.
-3. In M³'s settings, under `app:integrations`, turn on [`app:obsEnable`](/settings-guide#enable-obs). Enter the port and the password.
-4. Choose the scenes. M³ goes to the media scene when something plays, then back to the platform.
+1. OBS Studio에서 **도구**를 연 다음 **WebSocket 서버 설정**을 여십시오. 서버를 켜고 포트와 비밀번호를 복사하십시오. 따로 설치할 것은 없습니다. 버전 28부터 OBS Studio에 포함되어 있습니다.
+2. OBS Studio에 장면을 적어도 두 개 준비하십시오. 하나는 연단을 보여 주는 장면이고, 다른 하나는 M³의 미디어 창을 캡처하는 장면입니다.
+3. M³ 설정의 `app:integrations`에서 [`app:obsEnable`](/settings-guide#enable-obs)을 켜십시오. 포트와 비밀번호를 입력하십시오.
+4. 장면을 선택하십시오. M³는 무언가를 재생하면 미디어 장면으로 전환하고, 끝나면 연단 장면으로 돌아갑니다.
 
-To show a picture in the hall first, and on Zoom only when you decide, turn on [`app:obsPostponeImages`](/settings-guide#obs-advanced-options).
+이미지를 먼저 왕국회관에만 표시하고 Zoom에는 원할 때만 표시하려면 [`app:obsPostponeImages`](/settings-guide#obs-advanced-options)을 켜십시오.
 
-## The sound of the videos {#sound}
+## 동영상의 소리 {#sound}
 
-- **When Zoom shares the media**, it also shares the sound, as long as **Share sound** is on in Zoom's sharing window.
-- **When OBS Studio shows the media**, Zoom gets a picture without sound, as from any camera. The sound must come through Zoom's microphone: the hall's sound desk usually sends it there.
+- **Zoom이 미디어를 공유하는 경우**, Zoom의 공유 창에서 **소리 공유**가 켜져 있으면 소리도 함께 공유됩니다.
+- **OBS Studio가 미디어를 보여 주는 경우**, 일반 카메라처럼 Zoom에는 소리 없이 화면만 전달됩니다. 소리는 Zoom의 마이크를 통해 들어가야 하며, 보통 왕국회관의 음향 콘솔에서 마이크로 소리를 보냅니다.
 
-If those on Zoom hear music badly, in bits, Zoom is treating it as noise. In Zoom's settings, under **Audio**, choose **Original sound for musicians**. Zoom remembers this choice.
+Zoom 참여자에게 음악이 뚝뚝 끊겨 들린다면 Zoom이 음악을 소음으로 처리하고 있는 것입니다. Zoom 설정의 **오디오**에서 **Original sound for musicians**(음악가용 원본 사운드)를 선택하십시오. Zoom은 이 선택을 기억합니다.
 
-If they hear it twice or with an echo, turn on [`app:zoomMeetingManagerMuteHostMicDuringMedia`](/settings-guide#zoom-meeting-manager-mute-host-mic-during-media), or mute the hall's microphone in Zoom during videos.
+소리가 두 번 들리거나 울린다면 [`app:zoomMeetingManagerMuteHostMicDuringMedia`](/settings-guide#zoom-meeting-manager-mute-host-mic-during-media)를 켜거나, 동영상이 나오는 동안 Zoom에서 왕국회관의 마이크를 음소거하십시오.
 
-## Both together {#both}
+## 둘을 함께 사용하기 {#both}
 
-With M³ connected to OBS Studio and set up to share in Zoom, turn on [`app:obsSplitMediaWithZoom`](/settings-guide#obs-split-media-with-zoom). OBS Studio then shows the pictures, and Zoom shares the videos with their sound.
+M³를 OBS Studio에 연결하고 Zoom 공유도 설정한 다음, [`app:obsSplitMediaWithZoom`](/settings-guide#obs-split-media-with-zoom)를 켜십시오. 그러면 이미지는 OBS Studio가 보여 주고, 동영상은 Zoom이 소리와 함께 공유합니다.
 
-## When someone on Zoom has a part {#remote-part}
+## Zoom 참여자가 파트를 다룰 때 {#remote-part}
 
-Zoom's window waits on the TV, behind the media display. Hiding the media display shows it.
+Zoom 창은 TV에서 미디어 화면 뒤에 대기하고 있습니다. 미디어 화면을 숨기면 Zoom 창이 보입니다.
 
-1. Before the meeting, M³ asks whether anyone will present from Zoom. Answer yes, and choose the parts.
-2. M³ puts Zoom's window full screen on the TV, and adds two steps for each part to the list.
-3. When the part starts, click `app:hide-media-display` in the list. The TV shows Zoom.
-4. When it's over, click `app:show-media-display`.
+1. 집회 전에 M³가 Zoom에서 파트를 다룰 사람이 있는지 묻습니다. ‘예’라고 답하고 해당 파트를 선택하십시오.
+2. M³가 Zoom 창을 TV에 전체 화면으로 띄우고, 파트마다 두 단계를 목록에 추가합니다.
+3. 파트가 시작되면 목록에서 `app:hide-media-display`를 클릭하십시오. TV에 Zoom이 표시됩니다.
+4. 파트가 끝나면 `app:show-media-display`를 클릭하십시오.
 
-[Try it in your browser](/zoom-display-setup-demo) to see how it goes.
+어떻게 진행되는지 [브라우저에서 시험해 보십시오](/zoom-display-setup-demo).
 
-If a speaker turns out to be on Zoom at the last minute, choose `app:extra-media`, then `app:zoom-display-setup-run-again`.
+연사가 Zoom으로 참석한다는 것을 막판에 알게 되면 `app:extra-media`, `app:zoom-display-setup-run-again`를 차례로 선택하십시오.
 
-This works best with two Zoom windows. In Zoom's settings, set **Meeting window view** to **Dual window**.
+이 기능은 Zoom 창이 두 개일 때 가장 잘 작동합니다. Zoom 설정에서 **Meeting window view**를 **Dual window**로 설정하십시오.
 
-## Raised hands {#raised-hands}
+## 손 들기 {#raised-hands}
 
-With the Zoom Meeting Manager, M³ can tell you who raises their hand, let you unmute them with one click, then mute them and lower their hand. Turn on [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert). The names can also show on the [timer and the tablet](/timer) at the platform.
+Zoom 회의 관리자를 사용하면 M³가 누가 손을 들었는지 알려 주고, 클릭 한 번으로 그 사람의 음소거를 해제한 다음 나중에 다시 음소거하고 손을 내릴 수 있게 해 줍니다. [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert)를 켜십시오. 연단에 있는 [타이머와 태블릿](/timer)에도 이름을 표시할 수 있습니다.
