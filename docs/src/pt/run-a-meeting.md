@@ -8,12 +8,12 @@ Abra o M³ com tempo para resolver o que estiver faltando, por exemplo meia hora
 
 1. **Confira a lista.** Cada item mostra sua imagem e o botão de reproduzir. Se o M³ avisar que está faltando alguma coisa, [veja o que fazer](/fix-a-problem#media-missing).
 2. **Olhe para a TV.** Ela deve mostrar o texto do ano.
-3. **Let the music play.** Background music starts by itself before the meeting and stops just before it begins. Its button at the bottom of the window shows the time that's left.
-4. **Go through the checklist.** M³ shows a panel with what's left to do before the meeting. You can [change its tasks](/settings-guide#before-after-meeting-quick-actions) to match those of your hall.
+3. **Deixe os cânticos tocarem.** Os cânticos de fundo começam sozinhos antes da reunião e param pouco antes de ela começar. O botão deles, na parte de baixo da janela, mostra o tempo que falta.
+4. **Siga a lista de verificação.** O M³ mostra um painel com o que ainda falta fazer antes da reunião. Você pode [mudar as tarefas](/settings-guide#before-after-meeting-quick-actions) de acordo com o que se faz no seu salão.
 
-## Show something {#show}
+## Mostrar algo {#show}
 
-Click the play button of an item. It shows on the TV at once.
+Clique no botão de reproduzir de um item. It shows on the TV at once.
 
 - **A video or a song** goes back to the yeartext when it ends. To end it sooner, click the stop button.
 - **A picture** stays until you stop it, or until you show the next item.
