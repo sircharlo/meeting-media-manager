@@ -163,7 +163,7 @@ export const mapSearch = (): {
 };
 
 // A page not translated yet is linked to in English.
-const link = (locale: string, page: string) =>
+export const link = (locale: string, page: string) =>
   locale === 'en' || !hasPage(locale, page) ? `/${page}` : `/${locale}/${page}`;
 
 const pageItem = (locale: string, page: string) => ({
@@ -218,8 +218,8 @@ export const mapThemeConfig = (
   lightModeSwitchTitle: msg.lightModeSwitchTitle,
   nav: [
     { link: link(locale, 'download'), text: msg.download },
+    pageItem(locale, 'fix-a-problem'),
     { link: link(locale, 'faq'), text: msg.faq },
-    { link: link(locale, 'about'), text: msg.about },
     {
       items: [
         {
@@ -261,14 +261,12 @@ export const mapThemeConfig = (
       items: [
         pageItem(locale, 'fix-a-problem'),
         { link: link(locale, 'settings-guide'), text: msg.settingsGuide },
-        { link: link(locale, 'faq'), text: msg.faq },
-        { link: link(locale, 'user-guide'), text: msg.userGuide },
       ],
       text: msg.sidebarHelp,
     },
     {
       items: [
-        { link: link(locale, 'about'), text: msg.about },
+        { link: link(locale, 'faq'), text: msg.faq },
         pageItem(locale, 'privacy'),
       ],
       text: msg.sidebarAbout,

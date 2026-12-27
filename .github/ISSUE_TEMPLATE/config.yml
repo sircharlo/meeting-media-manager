@@ -12,6 +12,6 @@ contact_links:
   - name: 🔒 Report a security problem
     url: https://github.com/sircharlo/meeting-media-manager/security/advisories/new
     about: Please report security problems privately rather than in a public issue.
-  - name: 📖 Read the user guide and FAQ
-    url: https://sircharlo.github.io/meeting-media-manager/faq
-    about: Many questions are already answered there.
+  - name: 📖 Fix a problem
+    url: https://sircharlo.github.io/meeting-media-manager/fix-a-problem
+    about: The documentation says what to do about the most common ones.

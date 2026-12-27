@@ -1156,7 +1156,7 @@
   "settings-pin-reset-authorized": "Only someone authorized to change this app's settings should reset the PIN.",
   "settings-pin-reset-code": "Reset code",
   "settings-pin-reset-code-wrong": "That code isn't right",
-  "settings-pin-reset-explain": "M³ has put what's needed to reset the PIN in this folder on this computer. The user guide explains what to do, under Troubleshooting.",
+  "settings-pin-reset-explain": "M³ has put what's needed to reset the PIN in this folder on this computer. The user guide explains what to do, under Fix a problem.",
   "settings-pin-reset-failed": "M³ couldn't create the reset code",
   "settings-pin-reset-file-note": "Type this code in M³ to remove the settings PIN:",
   "settings-pin-saved": "The PIN has been saved",
