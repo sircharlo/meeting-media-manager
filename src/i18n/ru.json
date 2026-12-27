@@ -1156,7 +1156,7 @@
   "settings-pin-reset-authorized": "Сбрасывать PIN-код должен только тот, кто имеет право изменять настройки этого приложения.",
   "settings-pin-reset-code": "Код сброса",
   "settings-pin-reset-code-wrong": "Неверный код",
-  "settings-pin-reset-explain": "M³ поместил все необходимое для сброса PIN-кода в эту папку на этом компьютере. Что делать, описано в руководстве пользователя, в разделе «Устранение неполадок».",
+  "settings-pin-reset-explain": "M³ has put what's needed to reset the PIN in this folder on this computer. The user guide explains what to do, under Fix a problem.",
   "settings-pin-reset-failed": "M³ не удалось создать код сброса",
   "settings-pin-reset-file-note": "Введите этот код в M³, чтобы удалить PIN-код настроек:",
   "settings-pin-saved": "PIN-код сохранен",
