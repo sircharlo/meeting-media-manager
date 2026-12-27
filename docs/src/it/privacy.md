@@ -1,6 +1,6 @@
 # Informativa sulla privacy {#privacy-policy}
 
-Data di entrata in vigore: 22 dicembre 2026
+Effective date: December 26, 2026
 
 Meeting Media Manager (M³) è un'app gratuita e open source realizzata da volontari. Questa informativa spiega quali dati gestisce M³ e dove finiscono. Si applica a ogni versione di M³: i programmi di installazione e la versione portatile scaricabili da questo sito, e le versioni presenti nel Microsoft Store e nello Snap Store.
 
@@ -62,16 +62,17 @@ Gli sviluppatori di M³ usano questi dati solo per individuare e risolvere i pro
 Per svolgere il suo lavoro, M³ si connette ai server elencati sotto. Come per qualsiasi sito web che visiti, questi server possono vedere l'indirizzo IP del tuo computer.
 
 - **Il sito ufficiale dei Testimoni di Geova** e i suoi server di download, per scaricare i media per le adunanze e le pubblicazioni, e le relative informazioni. A ciò che quel sito riceve si applica la sua informativa sulla privacy.
-- **GitHub**, dove M³ è pubblicato, per cercare e scaricare gli aggiornamenti di M³ e per mostrarne le novità. Le versioni del Microsoft Store e dello Snap Store ricevono invece gli aggiornamenti dal rispettivo store.
+- **GitHub**, where M³ is published, to check for and download updates of M³, to show what's new in it and its developers' announcements, and to find the date of the Memorial. Le versioni del Microsoft Store e dello Snap Store ricevono invece gli aggiornamenti dal rispettivo store.
 - **jsDelivr**, per scaricare i font necessari ad alcune lingue e il componente che M³ usa per leggere i file PDF.
 - **Apple, Cloudflare, icanhazip.com e ipify.org**, per verificare se il tuo computer è connesso a internet.
 - **Cloudflare, o Apple se Cloudflare non è raggiungibile**, per ottenere l'ora esatta, nel caso in cui l'orologio del tuo computer sia sbagliato. Puoi disattivare questa funzione nelle impostazioni di M³.
+- **ip-api.com**, only when a download fails, to find out which country your computer is in. This helps M³ tell an expected problem from an error.
 - **Sentry**, per inviare i dati diagnostici descritti sopra.
 
 Se li usi, M³ funziona anche con i seguenti, sul tuo computer o sulla tua rete locale:
 
 - **Zoom:** M³ controlla l'app Zoom sul tuo computer. M³ stesso non invia nulla ai server di Zoom.
-- **OBS Studio:** M³ si connette a OBS Studio sul tuo computer o sulla tua rete locale.
+- **OBS Studio:** M³ connects to OBS Studio on your computer.
 - **La vista remota:** M³ esegue un piccolo server web sulla tua rete locale, così un tablet o un telefono che hai associato può mostrare il timer dell'adunanza, il conto alla rovescia per l'adunanza, le mani alzate in Zoom e, se lo attivi, l'immagine o il video mostrati dalla finestra multimediale (solo quel file, solo ai dispositivi associati e solo mentre è mostrato). I dispositivi associati vengono memorizzati solo sul tuo computer.
 
 Quando visualizzi il sito ufficiale dei Testimoni di Geova nella finestra del sito di M³, funziona come in un browser web.
