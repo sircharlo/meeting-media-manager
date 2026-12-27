@@ -27,6 +27,8 @@ Seejärel laadib M³ alla eelseisvate koosolekute meedia.
 2. Klõpsa M³ akna allosas ekraani kujutisega nuppu.
 3. Vali jaotises `app:window-type` variant `app:full-screen`. Kui ekraane on rohkem kui kaks, vali ka see, millel meediat näidata.
 
+<AppPicture name="media-display" />
+
 Teler näitab nüüd aastateksti. Seda näevad kõik ka siis, kui parajasti midagi muud ei näidata.
 
 Kui sellist nuppu pole, lülita sisse [`app:enableMediaDisplayButton`](/settings-guide#media-display-button).
