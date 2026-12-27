@@ -1,73 +1,73 @@
-# Zoom and OBS Studio {#zoom-obs}
+# Zoom in OBS Studio {#zoom-obs}
 
-M³ can show the media to those who attend on Zoom at the same time as on the TV. How depends on what your hall uses.
+M³ lahko multimedijsko vsebino hkrati prikazuje na televizorju in udeležencem, ki shod spremljajo prek Zooma. Način je odvisen od tega, kaj uporabljate v kraljestveni dvorani.
 
-## Which one do you need? {#which}
+## Katero možnost potrebujete? {#which}
 
-- **Zoom alone, on Windows**: use the [Zoom Meeting Manager](#zoom-manager). It shares the picture and the sound, and takes care of Zoom around the meeting.
-- **Zoom alone, on a Mac or Linux**: use the [sharing shortcut](#zoom-shortcut).
-- **OBS Studio sends the hall's video to Zoom**: [connect M³ to OBS Studio](#obs). It changes scenes for you, but doesn't carry the sound.
-- **OBS Studio, but the videos aren't smooth or have no sound on Zoom**: use both. [OBS Studio shows the pictures and Zoom shares the videos](#both).
+- **Samo Zoom v sistemu Windows**: uporabi [Upravitelja Zoom shodov](#zoom-manager). Ta deli sliko in zvok ter poskrbi za upravljanje Zooma pred shodom, med njim in po njem.
+- **Samo Zoom v sistemu Mac ali Linux**: uporabi [bližnjico za deljenje zaslona](#zoom-shortcut).
+- **OBS Studio pošilja videoposnetek iz kraljestvene dvorane v Zoom**: [poveži M³ z OBS Studiem](#obs). Ta namesto tebe preklaplja med prizori, vendar ne prenaša zvoka.
+- **Uporabljate OBS Studio, vendar se videoposnetki v Zoomu ne predvajajo tekoče ali so brez zvoka**: uporabi oba programa. [OBS Studio prikazuje slike, Zoom pa deli videoposnetke](#both).
 
-## Zoom Meeting Manager {#zoom-manager}
+## Upravitelj Zoom shodov {#zoom-manager}
 
-On Windows, M³ can work Zoom's buttons for you: open the meeting, turn on the microphone and the camera, mute everyone when the meeting starts, let them unmute afterwards, and share the media. It's new and still in beta.
+V sistemu Windows lahko M³ namesto tebe upravlja gumbe v Zoomu: začne shod, vklopi mikrofon in kamero, ob začetku shoda utiša vse udeležence, jim po shodu znova dovoli vklop mikrofonov ter deli multimedijsko vsebino. To je nova funkcija, ki je še v beta različici.
 
-1. Open your congregation's meeting in Zoom, as its host.
-2. In the settings, under `app:integrations`, turn on [`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable).
-3. Follow the assistant. It tries everything with you, then asks what M³ should do.
+1. Odpri Zoom shod svoje občine in se prijavi kot gostitelj.
+2. V nastavitvah pod `app:integrations` vklopi [`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable).
+3. Sledi navodilom pomočnika. Skupaj s tabo preizkusi vse funkcije, nato pa te vpraša, katera opravila naj M³ izvaja namesto tebe.
 
-Before each meeting, M³ can check that everything still works. If something doesn't, it says what, and leaves Zoom to you. While M³ is working Zoom's buttons, don't touch the mouse: it only takes a few seconds.
+Pred vsakim shodom lahko M³ preveri, ali vse še vedno deluje. Če kaj ne deluje, te o tem obvesti in upravljanje Zooma prepusti tebi. Medtem ko M³ klika gumbe v Zoomu, se ne dotikaj miške: traja le nekaj sekund.
 
-After Zoom is updated or its language is changed, M³ may ask you to go through the assistant again.
+Ko se Zoom posodobi ali se spremeni njegov jezik, te lahko M³ prosi, da znova opraviš nastavitev s pomočnikom.
 
-## Sharing with a shortcut {#zoom-shortcut}
+## Deljenje zaslona z bližnjico {#zoom-shortcut}
 
-On any system, M³ can press Zoom's shortcut to start and stop sharing:
+M³ lahko v katerem koli operacijskem sistemu uporabi Zoomovo tipkovno bližnjico za začetek in ustavitev deljenja zaslona:
 
-1. In Zoom's settings, under **Keyboard shortcuts**, find the one that starts and stops screen sharing. Turn on **Global shortcut** for it.
-2. In M³'s settings, under `app:integrations`, turn on [`app:zoomEnable`](/settings-guide#enable-zoom) and enter the same shortcut.
-3. Play a video. The first time, Zoom asks what to share: choose the screen or the window that shows the media, and turn on **Share sound**.
+1. V nastavitvah Zooma pod **Keyboard Shortcuts** poišči bližnjico za začetek in ustavitev deljenja zaslona. Zanjo vklopi **Global shortcut**.
+2. V nastavitvah M³ pod `app:integrations` vklopi [`app:zoomEnable`](/settings-guide#enable-zoom) in vnesi isto bližnjico.
+3. Predvajaj videoposnetek. Ob prvi uporabi te Zoom vpraša, kaj želiš deliti: izberi zaslon ali okno, ki prikazuje multimedijsko vsebino, in vklopi **Share Sound**.
 
-During the meeting, let M³ stop the sharing. If you stop it in Zoom yourself, M³ doesn't know it, and the next item does the opposite of what you expect.
+Med shodom prepusti ustavitev deljenja zaslona aplikaciji M³. Če deljenje ročno ustaviš v Zoomu, M³ tega ne zazna, zato se ob naslednji multimedijski datoteki zgodi nasprotno od pričakovanega.
 
 ## OBS Studio {#obs}
 
-1. V programu OBS Studio odpri **Tools** in nato **WebSocket Server Settings**. Turn on the server and copy its port and password. There's nothing to install: it's part of OBS Studio since version 28.
-2. In OBS Studio, have at least two scenes: one that shows the platform, and one that captures M³'s media window.
-3. In M³'s settings, under `app:integrations`, turn on [`app:obsEnable`](/settings-guide#enable-obs). Enter the port and the password.
-4. Choose the scenes. M³ goes to the media scene when something plays, then back to the platform.
+1. V programu OBS Studio odpri **Tools** in nato **WebSocket Server Settings**. Vklopi strežnik ter kopiraj njegova vrata in geslo. Ničesar ni treba nameščati, saj je ta funkcija del OBS Studia od različice 28 naprej.
+2. V OBS Studiu pripravi vsaj dva prizora: enega, ki prikazuje oder v kraljestveni dvorani, in drugega, ki zajema okno z multimedijsko vsebino iz M³.
+3. V nastavitvah M³ pod `app:integrations` vklopi možnost [`app:obsEnable`](/settings-guide#enable-obs). Vnesi vrata in geslo.
+4. Izberi prizore. Ko se začne predvajanje multimedijske vsebine, M³ preklopi na prizor z multimedijsko vsebino, nato pa se vrne na prizor z odrom.
 
-To show a picture in the hall first, and on Zoom only when you decide, turn on [`app:obsPostponeImages`](/settings-guide#obs-advanced-options).
+Če želiš sliko najprej prikazati v kraljestveni dvorani, v Zoomu pa šele, ko se sam odločiš, vklopi [`app:obsPostponeImages`](/settings-guide#obs-advanced-options).
 
-## The sound of the videos {#sound}
+## Zvok videoposnetkov {#sound}
 
-- **When Zoom shares the media**, it also shares the sound, as long as **Share sound** is on in Zoom's sharing window.
-- **When OBS Studio shows the media**, Zoom gets a picture without sound, as from any camera. The sound must come through Zoom's microphone: the hall's sound desk usually sends it there.
+- **Ko Zoom deli multimedijsko vsebino**, deli tudi zvok, če je v Zoomovem oknu za deljenje vklopljena možnost **Share sound**.
+- **Ko multimedijsko vsebino prikazuje OBS Studio**, Zoom dobi sliko brez zvoka, podobno kot pri kateri koli kameri. Zvok mora v Zoom prihajati prek mikrofonskega vhoda. Običajno se tja pošilja iz mešalne mize v kraljestveni dvorani.
 
-If those on Zoom hear music badly, in bits, Zoom is treating it as noise. In Zoom's settings, under **Audio**, choose **Original sound for musicians**. Zoom remembers this choice.
+Če udeleženci v Zoomu glasbo slišijo slabo ali prekinjeno, jo Zoom morda obravnava kot šum. V nastavitvah Zooma pod **Audio** izberi **Original sound for musicians**. Zoom si to izbiro zapomni.
 
-If they hear it twice or with an echo, turn on [`app:zoomMeetingManagerMuteHostMicDuringMedia`](/settings-guide#zoom-meeting-manager-mute-host-mic-during-media), or mute the hall's microphone in Zoom during videos.
+Če udeleženci zvok slišijo dvakrat ali z odmevom, vklopi [`app:zoomMeetingManagerMuteHostMicDuringMedia`](/settings-guide#zoom-meeting-manager-mute-host-mic-during-media) ali pa med predvajanjem videoposnetkov v Zoomu utišaj mikrofon kraljestvene dvorane.
 
-## Both together {#both}
+## Uporaba obeh programov skupaj {#both}
 
-With M³ connected to OBS Studio and set up to share in Zoom, turn on [`app:obsSplitMediaWithZoom`](/settings-guide#obs-split-media-with-zoom). OBS Studio then shows the pictures, and Zoom shares the videos with their sound.
+Ko je M³ povezan z OBS Studiem in nastavljen za deljenje multimedijske vsebine v Zoomu, vklopi možnost [`app:obsSplitMediaWithZoom`](/settings-guide#obs-split-media-with-zoom). OBS Studio bo nato prikazoval slike, Zoom pa bo delil videoposnetke skupaj z njihovim zvokom.
 
-## When someone on Zoom has a part {#remote-part}
+## Ko ima nekdo točko prek Zooma {#remote-part}
 
-Zoom's window waits on the TV, behind the media display. Hiding the media display shows it.
+Zoomovo okno je na televizorju pripravljeno za prikaz, vendar ga prekriva multimedijski zaslon. Prikaže se, ko skriješ multimedijski zaslon.
 
-1. Before the meeting, M³ asks whether anyone will present from Zoom. Answer yes, and choose the parts.
-2. M³ puts Zoom's window full screen on the TV, and adds two steps for each part to the list.
-3. When the part starts, click `app:hide-media-display` in the list. The TV shows Zoom.
-4. When it's over, click `app:show-media-display`.
+1. Pred shodom te M³ vpraša, ali bo kdo imel točko prek Zooma. Odgovori z da in izberi ustrezne točke.
+2. M³ prikaže Zoomovo okno na televizorju v celozaslonskem načinu in na seznam doda dva koraka za vsako točko.
+3. Ko se točka začne, na seznamu klikni `app:hide-media-display`. Televizor prikazuje Zoom.
+4. Ko se točka konča, klikni `app:show-media-display`.
 
-[Try it in your browser](/zoom-display-setup-demo) to see how it goes.
+[Preizkusi delovanje v svojem brskalniku](/zoom-display-setup-demo), da vidiš, kako to poteka.
 
-If a speaker turns out to be on Zoom at the last minute, choose `app:extra-media`, then `app:zoom-display-setup-run-again`.
+Če se tik pred shodom izkaže, da bo govornik sodeloval prek Zooma, izberi `app:extra-media` in nato `app:zoom-display-setup-run-again`.
 
-This works best with two Zoom windows. In Zoom's settings, set **Meeting window view** to **Dual window**.
+Ta funkcija najbolje deluje z dvema Zoomovima oknoma. V nastavitvah Zooma nastavi **Meeting window view** na **Dual window**.
 
-## Raised hands {#raised-hands}
+## Dvignjene roke {#raised-hands}
 
-With the Zoom Meeting Manager, M³ can tell you who raises their hand, let you unmute them with one click, then mute them and lower their hand. Turn on [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert). The names can also show on the [timer and the tablet](/timer) at the platform.
+Z Upraviteljem Zoom shodov te lahko M³ obvesti, kdo je dvignil roko, ti omogoči, da udeležencu z enim klikom vklopiš mikrofon, nato pa ga znova utišaš in spustiš njegovo roko. Vklopi možnost [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert). Imena udeležencev se lahko prikažejo tudi na [časovniku in tablici](/timer) na odru.
