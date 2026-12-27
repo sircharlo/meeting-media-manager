@@ -697,6 +697,7 @@
   "meetingQuickActionsAllowDismiss": "Ruhusu paneli kufungwa",
   "meetingQuickActionsAllowDismiss-explain": "Hili likizimwa, paneli za kabla na baada ya mkutano haziwezi kufungwa. Bado hujifunga zenyewe baada ya mkutano.",
   "meeting-schedule-already-up-to-date": "Ratiba yako ya mikutano imesasishwa tayari na tovuti rasmi.",
+  "meeting-schedule-change-already-set": "A meeting schedule change is already set for {date}, so M³ didn’t check the official website. It will check again after that.",
   "meeting-schedule-change-applied": "Mabadiliko ya muda wa mkutano yaliyopangwa yametekelezwa.",
   "meeting-schedule-sync-unavailable": "Haikuweza kuangalia tovuti rasmi kama kuna masasisho ya ratiba ya mikutano. Hakikisha uko mtandaoni na kwamba jina la kutaniko lako limewekwa ipasavyo.",
   "meeting-song-check-add-song": "Ongeza wimbo",
