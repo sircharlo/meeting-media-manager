@@ -1,61 +1,63 @@
-# Set up M³ at your hall {#set-up}
+# M³ instellen in je zaal {#set-up}
 
-It takes about ten minutes. Have your congregation's name at hand, and connect the TV or projector first.
+Het duurt ongeveer tien minuten. Houd de naam van je gemeente bij de hand en sluit eerst de tv of projector aan.
 
-## Install M³ {#install}
+## M³ installeren {#install}
 
-[Download M³](/download) on the computer that shows the media, then open it. If several people use that computer with their own accounts, install M³ for all users.
+[Download M³](/download) op de computer die de media toont en open het daarna. Gebruiken meerdere mensen die computer met een eigen account, installeer M³ dan voor alle gebruikers.
 
-## Answer its questions {#first-questions}
+## De vragen beantwoorden {#first-questions}
 
-The first time it opens, M³ asks a few questions. You can change every answer later in the [settings](/settings-guide).
+De eerste keer dat je M³ opent, stelt het een paar vragen. Je kunt elk antwoord later wijzigen in de [instellingen](/settings-guide).
 
-1. **Language of M³**: the language of its buttons and menus. It can differ from the language of the media.
-2. **Type of profile**: choose `app:regular` for a congregation. `app:other` is for an assembly or a school, where you add all the media yourself.
-3. **Your congregation**: click `app:congregation-lookup` and type its name and city. M³ then fills in its language and its meeting days and times. If it isn't found, type them yourself.
-4. **Media language**: the language of the videos, songs and pictures.
-5. **Meeting days and times**: check them, since M³ prepares the media, the music and the countdown from them.
-6. **Songbook videos**: downloading them all in advance makes each week's media ready sooner. It needs a few more gigabytes on the disk.
-7. **Shared folder**: say yes if your congregation keeps files for meetings in Dropbox, OneDrive, iCloud Drive or Google Drive. [Here's how it works](/add-media#shared-folder).
-8. **Zoom and OBS Studio**: say yes to what your hall uses, or set it up later. [Which one do you need?](/zoom-obs)
+1. **Taal van M³**: de taal van de knoppen en menu's. Die mag anders zijn dan de taal van de media.
+2. **Profieltype**: kies `app:regular` voor een gemeente. `app:other` is voor een congres of een school, waarbij je alle media zelf toevoegt.
+3. **Je gemeente**: klik op `app:congregation-lookup` en typ de naam en plaats. M³ vult dan de taal en de dagen en tijden van de vergaderingen in. Wordt je gemeente niet gevonden, typ die gegevens dan zelf.
+4. **Mediataal**: de taal van de video's, liederen en afbeeldingen.
+5. **Dagen en tijden van de vergaderingen**: controleer ze, want M³ stemt de media, de muziek en het aftellen erop af.
+6. **Video's van koninkrijksliederen**: als je ze allemaal vooraf downloadt, staan de media elke week sneller klaar. Dat kost een paar gigabyte extra schijfruimte.
+7. **Gedeelde map**: antwoord ja als je gemeente bestanden voor de vergaderingen in Dropbox, OneDrive, iCloud Drive of Google Drive bewaart. [Zo werkt het](/add-media#shared-folder).
+8. **Zoom en OBS Studio**: antwoord ja bij wat jullie in de zaal gebruiken, of stel het later in. [Welke heb je nodig?](/zoom-obs)
 
-M³ then downloads the media of the coming meetings.
+Daarna downloadt M³ de media van de komende vergaderingen.
 
-## Put the media on the TV {#tv}
+## De media op de tv zetten {#tv}
 
-1. Set the TV or projector to **extend** the computer's desktop, not to duplicate it, in the computer's display settings.
-2. In M³, click the button with a screen at the bottom of the window.
-3. Under `app:window-type`, choose `app:full-screen`. With more than two screens, also choose the one for the media.
+1. Stel in de beeldscherminstellingen van de computer in dat de tv of projector het bureaublad **uitbreidt** en niet dupliceert.
+2. Klik in M³ onderaan het venster op de knop met een scherm.
+3. Kies onder `app:window-type` voor `app:full-screen`. Zijn er meer dan twee schermen, kies dan ook het scherm voor de media.
 
-The TV now shows the yeartext. Between two items, that's what everyone sees.
+<AppPicture name="media-display" />
 
-If there's no such button, turn on [`app:enableMediaDisplayButton`](/settings-guide#media-display-button).
+Op de tv staat nu de jaartekst. Die ziet iedereen als er even niets anders wordt getoond.
 
-## Add the dates M³ can't know {#dates}
+Staat die knop er niet, zet dan [`app:enableMediaDisplayButton`](/settings-guide#media-display-button) aan.
 
-In the settings, under `app:congregationMeetings`:
+## Datums toevoegen die M³ niet kan weten {#dates}
 
-- [`app:coWeek`](/settings-guide#circuit-overseer-week): that week, M³ moves the midweek meeting to Tuesday, and leaves out the Congregation Bible Study and the closing songs.
-- [`app:memorialDate`](/settings-guide#memorial-date): M³ prepares the picture to show during the Memorial.
-- [`app:meetingScheduleChangeDate`](/settings-guide#meeting-schedule-changes): new meeting days or times, from that date on. For a single week, also turn on `app:meetingScheduleChangeOnce`.
+In de instellingen, onder `app:congregationMeetings`:
 
-## Try it before the meeting {#try-it}
+- [`app:coWeek`](/settings-guide#circuit-overseer-week): in die week verplaatst M³ de doordeweekse vergadering naar dinsdag en laat het de Gemeentebijbelstudie en de slotliederen weg.
+- [`app:memorialDate`](/settings-guide#memorial-date): M³ zet de afbeelding klaar die je tijdens de Herdenking toont.
+- [`app:meetingScheduleChangeDate`](/settings-guide#meeting-schedule-changes): nieuwe dagen of tijden voor de vergaderingen, vanaf die datum. Gaat het maar om één week, zet dan ook `app:meetingScheduleChangeOnce` aan.
 
-1. Open the day of the next meeting. Its media should be there, without warnings.
-2. Play a video, and check its picture on the TV and its sound in the hall.
-3. Show a picture, then stop it. The yeartext should come back.
-4. If you use Zoom, check with someone at home that they see and hear the video.
+## Uitproberen vóór de vergadering {#try-it}
 
-## More than one congregation or computer {#more}
+1. Open de dag van de volgende vergadering. De media moeten er staan, zonder waarschuwingen.
+2. Speel een video af en controleer het beeld op de tv en het geluid in de zaal.
+3. Toon een afbeelding en stop die dan weer. De jaartekst moet dan terugkomen.
+4. Gebruik je Zoom, vraag dan iemand thuis of hij de video ziet en hoort.
 
-- **Several congregations or groups**: click `app:titles.profileSelection` at the bottom left. Each has its own profile, with its own meetings and settings.
-- **Another computer**: in the settings, under `app:advanced`, choose `app:export-profile-settings`. On the other computer, choose `app:import-profile-settings` in the first question.
-- **Settings that shouldn't be changed**: under `app:advanced`, [`app:settings-pin-title`](/settings-guide#settings-pin).
+## Meer dan één gemeente of computer {#more}
 
-## On a Mac {#mac}
+- **Meerdere gemeenten of groepen**: klik linksonder op `app:titles.profileSelection`. Elke gemeente of groep heeft een eigen profiel, met eigen vergaderingen en instellingen.
+- **Een andere computer**: kies in de instellingen, onder `app:advanced`, voor `app:export-profile-settings`. Kies op de andere computer bij de eerste vraag voor `app:import-profile-settings`.
+- **Instellingen die niemand mag wijzigen**: onder `app:advanced`, [`app:settings-pin-title`](/settings-guide#settings-pin).
 
-To present the website, M³ needs the permission to record the screen. If the TV stays black while you present it, even though it worked before an update:
+## Op een Mac {#mac}
 
-1. Open the Mac's **System Settings**, then **Privacy & Security**, then **Screen Recording**.
-2. Remove M³ from the list with the minus button, then add it again with the plus button.
-3. Open M³ again.
+Om de website te presenteren heeft M³ toestemming nodig om het scherm op te nemen. Blijft de tv dan zwart, terwijl het vóór een update nog werkte:
+
+1. Open op de Mac **Systeeminstellingen**, dan **Privacy en beveiliging** en dan **Schermopname**.
+2. Haal M³ met de minknop uit de lijst en voeg het met de plusknop weer toe.
+3. Open M³ opnieuw.
