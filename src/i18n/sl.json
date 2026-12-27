@@ -1156,7 +1156,7 @@
   "settings-pin-reset-authorized": "Kodo PIN naj ponastavi samo nekdo, ki ima dovoljenje za spreminjanje nastavitev te aplikacije.",
   "settings-pin-reset-code": "Koda za ponastavitev",
   "settings-pin-reset-code-wrong": "Ta koda ni pravilna",
-  "settings-pin-reset-explain": "M³ je v to mapo na tem računalniku dal vse, kar je potrebno za ponastavitev kode PIN. V uporabniškem priročniku je pod Odpravljanje težav razloženo, kaj storiti.",
+  "settings-pin-reset-explain": "M³ has put what's needed to reset the PIN in this folder on this computer. The user guide explains what to do, under Fix a problem.",
   "settings-pin-reset-failed": "M³ ni mogel ustvariti kode za ponastavitev",
   "settings-pin-reset-file-note": "Vnesi to kodo v M³, da odstraniš kodo PIN za nastavitve:",
   "settings-pin-saved": "Koda PIN je bila shranjena",

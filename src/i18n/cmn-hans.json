@@ -1156,7 +1156,7 @@
   "settings-pin-reset-authorized": "只有获授权更改此应用设置的人才应重置 PIN 码。",
   "settings-pin-reset-code": "重置码",
   "settings-pin-reset-code-wrong": "重置码不正确",
-  "settings-pin-reset-explain": "M³ 已将重置 PIN 码所需的内容放在这台计算机上的此文件夹中。用户指南的“疑难解答”部分说明了具体操作。",
+  "settings-pin-reset-explain": "M³ has put what's needed to reset the PIN in this folder on this computer. The user guide explains what to do, under Fix a problem.",
   "settings-pin-reset-failed": "M³ 无法创建重置码",
   "settings-pin-reset-file-note": "在 M³ 中输入此代码以移除设置的 PIN 码：",
   "settings-pin-saved": "已保存 PIN 码",

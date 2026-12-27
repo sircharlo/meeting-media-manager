@@ -1156,7 +1156,7 @@
   "settings-pin-reset-authorized": "Só alguém autorizado a alterar as definições desta aplicação deve repor o PIN.",
   "settings-pin-reset-code": "Código de reposição",
   "settings-pin-reset-code-wrong": "Esse código não está correto",
-  "settings-pin-reset-explain": "O M³ colocou nesta pasta deste computador o que é necessário para repor o PIN. O Guia do utilizador explica o que fazer, em Resolução de problemas.",
+  "settings-pin-reset-explain": "M³ has put what's needed to reset the PIN in this folder on this computer. The user guide explains what to do, under Fix a problem.",
   "settings-pin-reset-failed": "O M³ não conseguiu criar o código de reposição",
   "settings-pin-reset-file-note": "Introduza este código no M³ para remover o PIN das definições:",
   "settings-pin-saved": "O PIN foi guardado",

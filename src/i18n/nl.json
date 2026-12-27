@@ -1156,7 +1156,7 @@
   "settings-pin-reset-authorized": "Alleen iemand die bevoegd is om de instellingen van deze app te wijzigen, mag de pincode opnieuw instellen.",
   "settings-pin-reset-code": "Herstelcode",
   "settings-pin-reset-code-wrong": "Die code klopt niet",
-  "settings-pin-reset-explain": "M³ heeft wat nodig is om de pincode opnieuw in te stellen in deze map op deze computer gezet. In de gebruikershandleiding staat onder Problemen oplossen wat je moet doen.",
+  "settings-pin-reset-explain": "M³ has put what's needed to reset the PIN in this folder on this computer. The user guide explains what to do, under Fix a problem.",
   "settings-pin-reset-failed": "M³ kon de herstelcode niet maken",
   "settings-pin-reset-file-note": "Typ deze code in M³ om de pincode van de instellingen te verwijderen:",
   "settings-pin-saved": "De pincode is opgeslagen",

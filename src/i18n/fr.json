@@ -1156,7 +1156,7 @@
   "settings-pin-reset-authorized": "Seule une personne autorisée à modifier les paramètres de cette application devrait réinitialiser le code PIN.",
   "settings-pin-reset-code": "Code de réinitialisation",
   "settings-pin-reset-code-wrong": "Ce code n'est pas le bon",
-  "settings-pin-reset-explain": "M³ a placé ce qu'il faut pour réinitialiser le code PIN dans ce dossier de cet ordinateur. Le mode d'emploi explique la marche à suivre, dans la section « Résolution des problèmes ».",
+  "settings-pin-reset-explain": "M³ has put what's needed to reset the PIN in this folder on this computer. The user guide explains what to do, under Fix a problem.",
   "settings-pin-reset-failed": "M³ n'a pas pu créer le code de réinitialisation",
   "settings-pin-reset-file-note": "Entrez ce code dans M³ pour supprimer le code PIN des paramètres :",
   "settings-pin-saved": "Le code PIN a été enregistré",

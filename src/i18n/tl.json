@@ -1156,7 +1156,7 @@
   "settings-pin-reset-authorized": "Ang may pahintulot lang na magbago ng mga setting ng app na ito ang dapat mag-reset ng PIN.",
   "settings-pin-reset-code": "Reset code",
   "settings-pin-reset-code-wrong": "Mali ang code na iyan",
-  "settings-pin-reset-explain": "Inilagay ng M³ sa folder na ito sa computer na ito ang kailangan para ma-reset ang PIN. Ipinapaliwanag ng gabay sa paggamit kung ano ang gagawin, sa seksiyon nito tungkol sa paglutas ng mga problema.",
+  "settings-pin-reset-explain": "M³ has put what's needed to reset the PIN in this folder on this computer. The user guide explains what to do, under Fix a problem.",
   "settings-pin-reset-failed": "Hindi makagawa ng reset code ang M³",
   "settings-pin-reset-file-note": "I-type ang code na ito sa M³ para alisin ang PIN ng mga setting:",
   "settings-pin-saved": "Na-save na ang PIN",

@@ -13,4 +13,4 @@
 
 Здесь ничего не сохраняется и никуда не отправляется. Кнопка **Начать заново** перезапускает демонстрацию; также можно попробовать встречу в выходные дни. Чтобы показать эту демонстрацию кому-то еще, отправьте ему ссылку на эту страницу.
 
-Подробнее см. в разделах [Шаги для частей через Zoom](/user-guide#zoom-part-steps) и [Помогать настраивать Zoom для удаленных участников](/settings-guide#zoom-display-setup-help).
+To learn more, see [When someone on Zoom has a part](/zoom-obs#remote-part) and [Help Set Up Zoom for Remote Participants](/settings-guide#zoom-display-setup-help).
