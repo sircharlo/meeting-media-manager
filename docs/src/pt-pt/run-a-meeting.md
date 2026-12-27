@@ -1,49 +1,49 @@
-# Run a meeting {#run-a-meeting}
+# Apresentar uma reunião {#run-a-meeting}
 
-What to do before, during and after a meeting, in the order you'll need it.
+O que fazer antes, durante e depois da reunião, pela ordem em que vai precisar.
 
-## Before the meeting {#before}
+## Antes da reunião {#before}
 
-Open M³ early enough to fix what might be missing, half an hour before for example. It opens on the day of the meeting.
+Abra o M³ com tempo para resolver o que possa faltar, por exemplo meia hora antes. Abre logo no dia da reunião.
 
-1. **Check the list.** Each item shows its picture and its play button. If M³ says that something is missing, [here's what to do](/fix-a-problem#media-missing).
-2. **Look at the TV.** It should show the yeartext.
-3. **Let the music play.** Background music starts by itself before the meeting and stops just before it begins. Its button at the bottom of the window shows the time that's left.
-4. **Go through the checklist.** M³ shows a panel with what's left to do before the meeting. You can [change its tasks](/settings-guide#before-after-meeting-quick-actions) to match those of your hall.
+1. **Verifique a lista.** Cada item mostra a sua imagem e o botão de reprodução. Se o M³ indicar que falta alguma coisa, [veja o que fazer](/fix-a-problem#media-missing).
+2. **Olhe para a televisão.** Deve mostrar o texto do ano.
+3. **Deixe a música tocar.** A música de fundo começa sozinha antes da reunião e para pouco antes do início. O respetivo botão, na parte inferior da janela, mostra o tempo que falta.
+4. **Siga a lista de verificação.** O M³ mostra um painel com o que ainda falta fazer antes da reunião. Pode [alterar as tarefas](/settings-guide#before-after-meeting-quick-actions) de acordo com as do seu salão.
 
-## Show something {#show}
+## Mostrar algo {#show}
 
-Click the play button of an item. It shows on the TV at once.
+Clique no botão de reprodução de um item. Aparece de imediato na televisão.
 
-- **A video or a song** goes back to the yeartext when it ends. To end it sooner, click the stop button.
-- **A picture** stays until you stop it, or until you show the next item.
-- **To zoom in on a picture**, use the buttons on its thumbnail, or hold **Ctrl** and turn the mouse wheel. Then drag the thumbnail to move the picture.
+- **Um vídeo ou um cântico** dá lugar ao texto do ano quando termina. Para terminar mais cedo, clique no botão de parar.
+- **Uma imagem** fica no ecrã até a parar ou até mostrar o item seguinte.
+- **Para aproximar uma imagem**, use os botões na miniatura, ou mantenha premida a tecla **Ctrl** e gire a roda do rato. Depois, arraste a miniatura para deslocar a imagem.
 
-To go from item to item, play, pause and stop with the keyboard, turn on [`app:enableKeyboardShortcuts`](/settings-guide#enable-keyboard-shortcuts) and choose the keys. They work even while another program is in front.
+Para passar de um item para outro, reproduzir, pausar e parar com o teclado, ative a opção [`app:enableKeyboardShortcuts`](/settings-guide#enable-keyboard-shortcuts) e escolha as teclas. Funcionam mesmo quando outro programa está à frente.
 
-## Hide the media display {#hide}
+## Ocultar a janela de multimédia {#hide}
 
-To show what's behind M³ on the TV, such as Zoom's window, click the button with a screen at the bottom of the window, then `app:hide-media-display`. The same button brings the yeartext back.
+Para mostrar na televisão o que está por trás do M³, como a janela do Zoom, clique no botão com um ecrã, na parte inferior da janela, e depois em `app:hide-media-display`. O mesmo botão volta a mostrar o texto do ano.
 
-For a part presented by someone on Zoom, [M³ can do more](/zoom-obs#remote-part).
+Se uma parte for apresentada por alguém no Zoom, [o M³ pode fazer mais](/zoom-obs#remote-part).
 
-## Present the website {#website}
+## Apresentar o site {#website}
 
-1. On the left, click `app:titles.presentWebsite`.
-2. Click `app:open-website`. The website opens in its own window, which only you see.
-3. Go to the page you need.
-4. Click `app:start-mirroring`. The TV now shows that window, with a large pointer that's easy to follow.
-5. When you're done, click `app:stop-mirroring`.
+1. Do lado esquerdo, clique em `app:titles.presentWebsite`.
+2. Clique em `app:open-website`. O site abre numa janela própria, que mais ninguém vê.
+3. Vá para a página de que precisa.
+4. Clique em `app:start-mirroring`. A televisão mostra agora essa janela, com um ponteiro grande e fácil de seguir.
+5. Quando terminar, clique em `app:stop-mirroring`.
 
-Only the official website of Jehovah's Witnesses can be presented.
+Só é possível apresentar o site oficial das Testemunhas de Jeová.
 
-## After the meeting {#after}
+## Depois da reunião {#after}
 
-After the concluding prayer, start the music again with the button that M³ shows, or with the music button at the bottom of the window. A second checklist helps you leave the hall as it should be.
+Depois da oração final, volte a pôr a música a tocar com o botão que o M³ mostra ou com o botão da música, na parte inferior da janela. Uma segunda lista de verificação ajuda-o a deixar o salão como deve ficar.
 
-## Record the meeting {#record}
+## Gravar a reunião {#record}
 
-M³ doesn't record by itself, but it can start and stop the program that does:
+O M³ não grava, mas pode iniciar e parar o programa que o faz:
 
-- **OBS Studio**: turn on [`app:obsEnableRecordingControls`](/settings-guide#obs-enable-recording-controls).
-- **Another program**: turn on [`app:recordingEnable`](/settings-guide#enable-external-recording-app-integration), then enter the shortcuts that start and stop it.
+- **OBS Studio**: ative a opção [`app:obsEnableRecordingControls`](/settings-guide#obs-enable-recording-controls).
+- **Outro programa**: ative a opção [`app:recordingEnable`](/settings-guide#enable-external-recording-app-integration) e introduza os atalhos que iniciam e param a gravação.
