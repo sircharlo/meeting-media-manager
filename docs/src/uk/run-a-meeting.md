@@ -1,49 +1,51 @@
-# Run a meeting {#run-a-meeting}
+# Провести зібрання {#run-a-meeting}
 
-What to do before, during and after a meeting, in the order you'll need it.
+Що робити до, під час і після зібрання — по порядку.
 
-## Before the meeting {#before}
+## Перед зібранням {#before}
 
-Open M³ early enough to fix what might be missing, half an hour before for example. It opens on the day of the meeting.
+Відкрийте M³ заздалегідь, наприклад за пів години, щоб устигнути виправити те, чого може бракувати. Він відкриється на дні зібрання.
 
-1. **Check the list.** Each item shows its picture and its play button. If M³ says that something is missing, [here's what to do](/fix-a-problem#media-missing).
-2. **Look at the TV.** It should show the yeartext.
-3. **Let the music play.** Background music starts by itself before the meeting and stops just before it begins. Its button at the bottom of the window shows the time that's left.
-4. **Go through the checklist.** M³ shows a panel with what's left to do before the meeting. You can [change its tasks](/settings-guide#before-after-meeting-quick-actions) to match those of your hall.
+1. **Перевірте список.** У кожного медіафайлу видно його мініатюру та кнопку відтворення. Якщо M³ повідомляє, що чогось бракує, [ось що робити](/fix-a-problem#media-missing).
+2. **Подивіться на телевізор.** На ньому має бути річний вірш.
+3. **Нехай грає музика.** Фонова музика сама вмикається перед зібранням і зупиняється перед самим його початком. На її кнопці внизу вікна видно, скільки часу залишилося.
+4. **Пройдіться по контрольному списку.** M³ показує панель із тим, що ще треба зробити до зібрання. Ви можете [змінити ці завдання](/settings-guide#before-after-meeting-quick-actions) так, як потрібно у вашому залі.
 
-## Show something {#show}
+## Покажіть медіа {#show}
 
-Click the play button of an item. It shows on the TV at once.
+Натисніть кнопку відтворення на потрібному медіафайлі. Він одразу з’явиться на телевізорі.
 
-- **A video or a song** goes back to the yeartext when it ends. To end it sooner, click the stop button.
-- **A picture** stays until you stop it, or until you show the next item.
-- **To zoom in on a picture**, use the buttons on its thumbnail, or hold **Ctrl** and turn the mouse wheel. Then drag the thumbnail to move the picture.
+<AppPicture name="main-window" />
 
-To go from item to item, play, pause and stop with the keyboard, turn on [`app:enableKeyboardShortcuts`](/settings-guide#enable-keyboard-shortcuts) and choose the keys. They work even while another program is in front.
+- **Коли відео або пісня** закінчується, знову з’являється річний вірш. Щоб закінчити раніше, натисніть кнопку зупинки.
+- **Зображення** залишається на екрані, доки ви не зупините показ або не покажете наступний медіафайл.
+- **Щоб збільшити зображення**, скористайтеся кнопками на його мініатюрі або крутіть коліщатко миші, утримуючи **Ctrl**. Потім перетягуйте мініатюру, щоб посунути зображення.
 
-## Hide the media display {#hide}
+Щоб переходити від одного медіафайлу до іншого, вмикати, призупиняти й зупиняти їх із клавіатури, увімкніть параметр [`app:enableKeyboardShortcuts`](/settings-guide#enable-keyboard-shortcuts) і виберіть клавіші. Вони працюють, навіть коли на передньому плані інша програма.
 
-To show what's behind M³ on the TV, such as Zoom's window, click the button with a screen at the bottom of the window, then `app:hide-media-display`. The same button brings the yeartext back.
+## Приховайте вікно медіа {#hide}
 
-For a part presented by someone on Zoom, [M³ can do more](/zoom-obs#remote-part).
+Щоб показати на телевізорі те, що розташоване за M³, наприклад вікно Zoom, натисніть кнопку з екраном унизу вікна, а потім `app:hide-media-display`. Цією ж кнопкою можна повернути річний вірш.
 
-## Present the website {#website}
+Якщо хтось виступає з частиною через Zoom, [M³ може зробити більше](/zoom-obs#remote-part).
 
-1. On the left, click `app:titles.presentWebsite`.
-2. Click `app:open-website`. The website opens in its own window, which only you see.
-3. Go to the page you need.
-4. Click `app:start-mirroring`. The TV now shows that window, with a large pointer that's easy to follow.
-5. When you're done, click `app:stop-mirroring`.
+## Покажіть вебсайт {#website}
 
-Only the official website of Jehovah's Witnesses can be presented.
+1. Ліворуч натисніть `app:titles.presentWebsite`.
+2. Натисніть `app:open-website`. Вебсайт відкриється в окремому вікні, яке бачите лише ви.
+3. Перейдіть на потрібну сторінку.
+4. Натисніть `app:start-mirroring`. Тепер на телевізорі видно це вікно з великим вказівником, за яким легко стежити.
+5. Коли закінчите, натисніть `app:stop-mirroring`.
 
-## After the meeting {#after}
+Показувати можна лише офіційний вебсайт Свідків Єгови.
 
-After the concluding prayer, start the music again with the button that M³ shows, or with the music button at the bottom of the window. A second checklist helps you leave the hall as it should be.
+## Після зібрання {#after}
 
-## Record the meeting {#record}
+Після заключної молитви знову ввімкніть музику кнопкою, яку показує M³, або кнопкою музики внизу вікна. Другий контрольний список допоможе нічого не забути, перш ніж піти із залу.
 
-M³ doesn't record by itself, but it can start and stop the program that does:
+## Запишіть зібрання {#record}
 
-- **OBS Studio**: turn on [`app:obsEnableRecordingControls`](/settings-guide#obs-enable-recording-controls).
-- **Another program**: turn on [`app:recordingEnable`](/settings-guide#enable-external-recording-app-integration), then enter the shortcuts that start and stop it.
+Сам M³ не веде запису, але може запускати й зупиняти програму, яка це робить:
+
+- **OBS Studio**: увімкніть параметр [`app:obsEnableRecordingControls`](/settings-guide#obs-enable-recording-controls).
+- **Інша програма**: увімкніть параметр [`app:recordingEnable`](/settings-guide#enable-external-recording-app-integration), а потім введіть комбінації клавіш, які починають і зупиняють запис.
