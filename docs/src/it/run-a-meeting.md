@@ -15,6 +15,8 @@ Apri M³ abbastanza presto da poter sistemare quello che manca, per esempio mezz
 
 Fai clic sul pulsante di riproduzione di un elemento. Compare subito sulla TV.
 
+<AppPicture name="main-window" />
+
 - **Un video o un cantico**, quando finisce, lascia il posto alla scrittura dell'anno. Per terminarlo prima, fai clic sul pulsante di arresto.
 - **Un'immagine** resta finché non la interrompi o non mostri l'elemento successivo.
 - **Per ingrandire un'immagine**, usa i pulsanti sulla sua miniatura, oppure tieni premuto **Ctrl** e gira la rotellina del mouse. Poi trascina la miniatura per spostare l'immagine.
