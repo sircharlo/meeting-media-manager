@@ -697,6 +697,7 @@
   "meetingQuickActionsAllowDismiss": "Payagang isara ang mga panel",
   "meetingQuickActionsAllowDismiss-explain": "Kapag naka-off ito, hindi puwedeng isara ang mga panel bago at pagkatapos ng pulong. Kusa pa ring magsasara ang mga ito pagkatapos ng pulong.",
   "meeting-schedule-already-up-to-date": "Tugma na ang iskedyul ng pulong mo sa opisyal na website.",
+  "meeting-schedule-change-already-set": "A meeting schedule change is already set for {date}, so M³ didn’t check the official website. It will check again after that.",
   "meeting-schedule-change-applied": "Na-apply na ang nakaiskedyul na pagbabago sa oras ng pulong.",
   "meeting-schedule-sync-unavailable": "Hindi masuri ang opisyal na website para sa mga update sa iskedyul ng pulong. Tiyaking online ka at tama ang nakalagay na pangalan ng kongregasyon mo.",
   "meeting-song-check-add-song": "Idagdag ang awit",

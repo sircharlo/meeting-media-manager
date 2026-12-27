@@ -697,6 +697,7 @@
   "meetingQuickActionsAllowDismiss": "Sluiten van de panelen toestaan",
   "meetingQuickActionsAllowDismiss-explain": "Als dit uit staat, kunnen de panelen vóór en na de vergadering niet worden gesloten. Ze sluiten na de vergadering wel vanzelf.",
   "meeting-schedule-already-up-to-date": "Je vergaderschema is al bijgewerkt volgens de officiële website.",
+  "meeting-schedule-change-already-set": "A meeting schedule change is already set for {date}, so M³ didn’t check the official website. It will check again after that.",
   "meeting-schedule-change-applied": "Een geplande wijziging van de vergadertijd is toegepast.",
   "meeting-schedule-sync-unavailable": "Kan de officiële website niet controleren op updates van het vergaderschema. Zorg ervoor dat je online bent en dat de naam van je gemeente correct is ingesteld.",
   "meeting-song-check-add-song": "Lied toevoegen",

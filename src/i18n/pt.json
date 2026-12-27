@@ -697,6 +697,7 @@
   "meetingQuickActionsAllowDismiss": "Permitir fechar os painéis",
   "meetingQuickActionsAllowDismiss-explain": "Quando isto está desativado, os painéis de antes e depois da reunião não podem ser fechados. Eles ainda se fecham sozinhos depois da reunião.",
   "meeting-schedule-already-up-to-date": "Sua programação das reuniões já está atualizada de acordo com o site oficial.",
+  "meeting-schedule-change-already-set": "A meeting schedule change is already set for {date}, so M³ didn’t check the official website. It will check again after that.",
   "meeting-schedule-change-applied": "Uma mudança programada no horário da reunião foi aplicada.",
   "meeting-schedule-sync-unavailable": "Não foi possível verificar no site oficial se há atualizações na programação das reuniões. Verifique se você está conectado à internet e se o nome da congregação está definido corretamente.",
   "meeting-song-check-add-song": "Adicionar o cântico",

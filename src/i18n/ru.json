@@ -697,6 +697,7 @@
   "meetingQuickActionsAllowDismiss": "Разрешить закрывать панели",
   "meetingQuickActionsAllowDismiss-explain": "Если эта настройка выключена, панели перед встречей и после нее нельзя закрыть. После встречи они все равно закроются сами.",
   "meeting-schedule-already-up-to-date": "Ваше расписание встреч уже соответствует официальному сайту.",
+  "meeting-schedule-change-already-set": "A meeting schedule change is already set for {date}, so M³ didn’t check the official website. It will check again after that.",
   "meeting-schedule-change-applied": "Применено запланированное изменение времени встречи.",
   "meeting-schedule-sync-unavailable": "Не удалось проверить обновления расписания встреч на официальном сайте. Убедитесь, что вы подключены к интернету и название собрания указано правильно.",
   "meeting-song-check-add-song": "Добавить песню",

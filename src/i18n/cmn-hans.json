@@ -697,6 +697,7 @@
   "meetingQuickActionsAllowDismiss": "允许关闭面板",
   "meetingQuickActionsAllowDismiss-explain": "关闭此选项后，聚会前和聚会后的面板将无法手动关闭。聚会结束后，面板仍会自动关闭。",
   "meeting-schedule-already-up-to-date": "你的聚会时间安排已经与官方网站保持一致。",
+  "meeting-schedule-change-already-set": "A meeting schedule change is already set for {date}, so M³ didn’t check the official website. It will check again after that.",
   "meeting-schedule-change-applied": "已应用预定的聚会时间变更。",
   "meeting-schedule-sync-unavailable": "无法从官方网站检查聚会时间安排的更新。请确保已连接互联网，并确认会众名称设置正确。",
   "meeting-song-check-add-song": "添加诗歌",

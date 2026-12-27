@@ -697,6 +697,7 @@
   "meetingQuickActionsAllowDismiss": "Schließen der Panels zulassen",
   "meetingQuickActionsAllowDismiss-explain": "Wenn diese Option ausgeschaltet ist, können die Panels vor und nach der Zusammenkunft nicht geschlossen werden. Nach der Zusammenkunft schließen sie sich trotzdem von selbst.",
   "meeting-schedule-already-up-to-date": "Ihr Zusammenkunftsprogramm ist bereits auf dem neuesten Stand der offiziellen Website.",
+  "meeting-schedule-change-already-set": "A meeting schedule change is already set for {date}, so M³ didn’t check the official website. It will check again after that.",
   "meeting-schedule-change-applied": "Eine geplante Änderung der Zusammenkunftszeit wurde angewendet.",
   "meeting-schedule-sync-unavailable": "Die offizielle Website konnte nicht auf Aktualisierungen des Zusammenkunftsprogramms überprüft werden. Stellen Sie sicher, dass Sie online sind und der Name Ihrer Versammlung richtig eingestellt ist.",
   "meeting-song-check-add-song": "Lied hinzufügen",
