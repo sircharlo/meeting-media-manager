@@ -47,6 +47,8 @@ No malpas ti maysa a lawas, i-delete ti M³ dagiti folder dayta a lawas **para i
 - **Laglagipen no kaano nga ipakita**: no naka-on ti [`app:enableMediaItemNotes`](/settings-guide#enable-media-item-notes), mangisuratka iti nota a sika laeng ti makakita, kas kadagiti maudi a sasao ti ispiker sakbay ti video.
 - **I-undo ti biddut**: no naka-on ti [`app:enableMediaListUndo`](/settings-guide#enable-media-list-undo), pindutem ti **Ctrl+Z**.
 
+<AppPicture name="item-menu" />
+
 Iti aldaw nga awan ti gimong, babaen ti `app:edit-sections` mabalinmo a bingayen ti listaan iti kayatmo a wagas, kas pagarigan para iti espesial a programa.
 
 ## I-play laeng ti maysa a paset ti video {#trim}
@@ -62,6 +64,8 @@ Tapno mai-play manen ti intero a video, i-click-mo ti `app:reset` iti isu met la
 ## Nasapa nga i-zoom in ti ladawan {#zoom-in}
 
 Piliem ti `app:media-prepare` iti menu ti ladawan. Ag-zoom-ka babaen ti wheel ti mouse, sa i-drag-mo ti ladawan iti napateg a paset. Kasta met laeng a maipakita dayta iti TV.
+
+<AppPicture name="prepare" />
 
 ## Idulin ti media iti folder {#export}
 
