@@ -1,49 +1,49 @@
-# Run a meeting {#run-a-meeting}
+# Prezintă la o întrunire {#run-a-meeting}
 
-What to do before, during and after a meeting, in the order you'll need it.
+Ce să faci înainte de întrunire, în timpul ei și după ea, în ordinea în care vei avea nevoie.
 
-## Before the meeting {#before}
+## Înainte de întrunire {#before}
 
-Open M³ early enough to fix what might be missing, half an hour before for example. It opens on the day of the meeting.
+Deschide M³ suficient de devreme ca să poți rezolva ce lipsește, de exemplu cu o jumătate de oră înainte. Se deschide direct la ziua întrunirii.
 
-1. **Check the list.** Each item shows its picture and its play button. If M³ says that something is missing, [here's what to do](/fix-a-problem#media-missing).
-2. **Look at the TV.** It should show the yeartext.
-3. **Let the music play.** Background music starts by itself before the meeting and stops just before it begins. Its button at the bottom of the window shows the time that's left.
-4. **Go through the checklist.** M³ shows a panel with what's left to do before the meeting. You can [change its tasks](/settings-guide#before-after-meeting-quick-actions) to match those of your hall.
+1. **Verifică lista.** Fiecare element își arată imaginea și butonul de redare. Dacă M³ îți spune că lipsește ceva, [iată ce să faci](/fix-a-problem#media-missing).
+2. **Uită-te la televizor.** Ar trebui să afișeze textul anului.
+3. **Lasă muzica să cânte.** Muzica de fundal pornește singură înainte de întrunire și se oprește chiar înainte de începerea ei. Butonul ei din partea de jos a ferestrei arată timpul rămas.
+4. **Parcurge lista de verificare.** M³ afișează un panou cu ce mai este de făcut înainte de întrunire. Poți [să schimbi sarcinile](/settings-guide#before-after-meeting-quick-actions) ca să corespundă cu cele din sala ta.
 
-## Show something {#show}
+## Afișează ceva {#show}
 
-Click the play button of an item. It shows on the TV at once.
+Fă clic pe butonul de redare al unui element. Apare imediat pe televizor.
 
-- **A video or a song** goes back to the yeartext when it ends. To end it sooner, click the stop button.
-- **A picture** stays until you stop it, or until you show the next item.
-- **To zoom in on a picture**, use the buttons on its thumbnail, or hold **Ctrl** and turn the mouse wheel. Then drag the thumbnail to move the picture.
+- **Un videoclip sau o cântare** lasă din nou loc textului anului când se termină. Ca să se termine mai devreme, fă clic pe butonul de oprire.
+- **O imagine** rămâne până când o oprești sau până când afișezi elementul următor.
+- **Ca să mărești o imagine**, folosește butoanele de pe miniatura ei sau ține apăsat **Ctrl** și rotește rotița mouse-ului. Apoi trage miniatura ca să muți imaginea.
 
-To go from item to item, play, pause and stop with the keyboard, turn on [`app:enableKeyboardShortcuts`](/settings-guide#enable-keyboard-shortcuts) and choose the keys. They work even while another program is in front.
+Ca să treci de la un element la altul, să redai, să întrerupi și să oprești de la tastatură, activează opțiunea [`app:enableKeyboardShortcuts`](/settings-guide#enable-keyboard-shortcuts) și alege tastele. Funcționează chiar și când în față este alt program.
 
-## Hide the media display {#hide}
+## Ascunde ecranul media {#hide}
 
-To show what's behind M³ on the TV, such as Zoom's window, click the button with a screen at the bottom of the window, then `app:hide-media-display`. The same button brings the yeartext back.
+Ca să afișezi pe televizor ce se află în spatele M³, de exemplu fereastra Zoom, fă clic pe butonul cu un ecran din partea de jos a ferestrei, apoi pe `app:hide-media-display`. Același buton readuce textul anului.
 
-For a part presented by someone on Zoom, [M³ can do more](/zoom-obs#remote-part).
+Dacă o parte este prezentată de cineva de pe Zoom, [M³ poate face mai mult](/zoom-obs#remote-part).
 
-## Present the website {#website}
+## Prezintă site-ul web {#website}
 
-1. On the left, click `app:titles.presentWebsite`.
-2. Click `app:open-website`. The website opens in its own window, which only you see.
-3. Go to the page you need.
-4. Click `app:start-mirroring`. The TV now shows that window, with a large pointer that's easy to follow.
-5. When you're done, click `app:stop-mirroring`.
+1. În partea stângă, fă clic pe `app:titles.presentWebsite`.
+2. Fă clic pe `app:open-website`. Site-ul se deschide într-o fereastră separată, pe care o vezi doar tu.
+3. Mergi la pagina de care ai nevoie.
+4. Fă clic pe `app:start-mirroring`. Televizorul afișează acum acea fereastră, cu un cursor mare, ușor de urmărit.
+5. Când ai terminat, fă clic pe `app:stop-mirroring`.
 
-Only the official website of Jehovah's Witnesses can be presented.
+Poate fi prezentat doar site-ul oficial al Martorilor lui Iehova.
 
-## After the meeting {#after}
+## După întrunire {#after}
 
-After the concluding prayer, start the music again with the button that M³ shows, or with the music button at the bottom of the window. A second checklist helps you leave the hall as it should be.
+După rugăciunea de încheiere, pornește din nou muzica cu butonul pe care îl afișează M³ sau cu butonul pentru muzică din partea de jos a ferestrei. O a doua listă de verificare te ajută să lași sala așa cum trebuie.
 
-## Record the meeting {#record}
+## Înregistrează întrunirea {#record}
 
-M³ doesn't record by itself, but it can start and stop the program that does:
+M³ nu înregistrează el însuși, dar poate porni și opri programul care face asta:
 
-- **OBS Studio**: turn on [`app:obsEnableRecordingControls`](/settings-guide#obs-enable-recording-controls).
-- **Another program**: turn on [`app:recordingEnable`](/settings-guide#enable-external-recording-app-integration), then enter the shortcuts that start and stop it.
+- **OBS Studio**: activează opțiunea [`app:obsEnableRecordingControls`](/settings-guide#obs-enable-recording-controls).
+- **Alt program**: activează opțiunea [`app:recordingEnable`](/settings-guide#enable-external-recording-app-integration), apoi introdu scurtăturile care pornesc și opresc înregistrarea.

@@ -78,17 +78,17 @@ M³がZoomを操作するために必要なファイルをウイルス対策ソ�
 
 ## 設定のPINを忘れた {#pin}
 
-Only someone who's allowed to change M³'s settings should do this.
+この操作は，M³の設定を変更してもよい人だけが行ってください。
 
-1. Enter a wrong PIN three times, then choose `app:settings-pin-forgot`. M³ shows a folder of this computer. Leave that window open.
-2. Go to that folder and open the file `M3 settings PIN reset code.txt`.
-3. Type its code in M³.
+1. 間違ったPINを3回入力してから，`app:settings-pin-forgot`を選びます。M³が，このコンピューターのフォルダーを1つ表示します。そのウィンドウは開いたままにしておきます。
+2. そのフォルダーに移動して，`M3 settings PIN reset code.txt`というファイルを開きます。
+3. その中のコードをM³に入力します。
 
-M³ removes the PIN and deletes the file. You can set a new PIN under `app:advanced`.
+M³がPINを解除し，ファイルを削除します。 `app:advanced`で新しいPINを設定できます。
 
-## Something else {#report}
+## そのほかの問題 {#report}
 
-1. Click the M³ logo at the top left, then `app:debug-package`. It tells the developers what M³ was doing, without anything that identifies you or your congregation. You can look at it before you send it. M³ then gives you a short code.
-2. Click `app:debug-package-report-on-github`. Describe what happened and what you expected.
+1. 左上にあるM³のロゴをクリックし，`app:debug-package`をクリックします。M³が何をしていたかが開発者に伝わります。あなたや会衆を特定できる情報は含まれません。送信する前に内容を確認できます。送信すると，M³に短いコードが表示されます。
+2. `app:debug-package-report-on-github`をクリックします。何が起きたか，本当はどうなるはずだったかを説明してください。
 
-You can also [read what others have asked](https://github.com/sircharlo/meeting-media-manager/discussions).
+[ほかの人の質問を読む](https://github.com/sircharlo/meeting-media-manager/discussions)こともできます。

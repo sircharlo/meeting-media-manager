@@ -1,38 +1,38 @@
-# Timer and tablet {#timer}
+# Cronómetro y tableta {#timer}
 
-M³ can time each part, on a screen that the speaker sees or on a tablet at the lectern. The timer is in beta: use it only if the elders have approved it.
+M³ puede cronometrar cada parte, en una pantalla que ve el discursante o en una tableta en el atril. El cronómetro está en fase beta: úsalo solo si los ancianos lo han aprobado.
 
-## Turn the timer on {#turn-on}
+## Activar el cronómetro {#turn-on}
 
-1. In the settings, under `app:meetingTimer`, turn on [`app:enableTimerDisplay`](/settings-guide#enable-meeting-timer).
-2. Click the timer button at the bottom of the window. The parts of the day's meeting are listed there.
-3. Show its window. Choose `app:full-screen` and the screen that the speaker sees, or `app:windowed` to place it yourself.
+1. En la configuración, en la sección `app:meetingTimer`, activa la opción [`app:enableTimerDisplay`](/settings-guide#enable-meeting-timer).
+2. Haz clic en el botón del cronómetro, en la parte inferior de la ventana. Ahí aparecen las partes de la reunión del día.
+3. Muestra su ventana. Elige `app:full-screen` y la pantalla que ve el discursante, o `app:windowed` para colocarla tú.
 
-## Time a meeting {#time}
+## Cronometrar una reunión {#time}
 
-- **For the midweek meeting**, say how many parts each section has. M³ shares the minutes between them.
-- **To change a part's length**, use its **+** and **−** buttons. A warning tells you when a section's parts don't add up.
-- **Start a part** when it begins. The next one is one click away.
-- **To always see the parts**, turn on [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). They then stay on the right of the window.
-- **For a special program**, choose `app:add-custom-part`.
+- **Para la reunión de entre semana**, indica cuántas partes tiene cada sección. M³ reparte los minutos entre ellas.
+- **Para cambiar la duración de una parte**, usa sus botones **+** y **−**. Una advertencia te avisa cuando la suma de las partes no coincide con la duración de la sección.
+- **Inicia una parte** cuando comience. La siguiente está a un clic.
+- **Para ver siempre las partes**, activa la opción [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). Así se quedan a la derecha de la ventana.
+- **Para un programa especial**, elige `app:add-custom-part`.
 
-M³ keeps each day's times. You can save them as a PDF report from the same place.
+M³ conserva los tiempos de cada día. Puedes guardarlos como un informe en PDF desde el mismo lugar.
 
-[All the timer's settings](/settings-guide#meeting-timer) cover its colors, its clock, the countdown to the meeting, and a separate time for counsel.
+[Todas las opciones del cronómetro](/settings-guide#meeting-timer) incluyen sus colores, su reloj, la cuenta regresiva para la reunión y un tiempo aparte para los consejos.
 
-## Get the chairman's attention {#hand}
+## Llamar la atención del presidente {#hand}
 
-The hand button of the timer shows a large hand on the speaker's screen. M³ can also show it by itself when [someone on Zoom raises their hand](/zoom-obs#raised-hands).
+El botón de la mano del cronómetro muestra una mano grande en la pantalla del discursante. M³ también puede mostrarla por sí solo cuando [alguien en Zoom levanta la mano](/zoom-obs#raised-hands).
 
-## Use a tablet or a phone {#tablet}
+## Usar una tableta o un teléfono {#tablet}
 
-A tablet at the lectern can show the timer, the countdown to the meeting, the raised hands, and the pictures and videos. It can't change anything in M³.
+Una tableta en el atril puede mostrar el cronómetro, la cuenta regresiva para la reunión, las manos levantadas, y las imágenes y los videos. No puede cambiar nada en M³.
 
-1. Connect the tablet to the same network as the computer.
-2. In the settings, under `app:remoteView`, turn on [`app:remoteViewEnable`](/settings-guide#remote-view-enable).
-3. Click the remote view button at the bottom of the window, then `app:remote-view-pair-open`.
-4. Scan the code with the tablet's camera, or open the address in its browser and type the code.
+1. Conecta la tableta a la misma red que la computadora.
+2. En la configuración, en la sección `app:remoteView`, activa la opción [`app:remoteViewEnable`](/settings-guide#remote-view-enable).
+3. Haz clic en el botón de la vista remota, en la parte inferior de la ventana, y luego en `app:remote-view-pair-open`.
+4. Escanea el código con la cámara de la tableta, o abre la dirección en su navegador y escribe el código.
 
-M³ remembers the tablet: next time, just open the same page.
+M³ recuerda la tableta: la próxima vez, solo tienes que abrir la misma página.
 
-If the page doesn't open, the computer's firewall may be blocking it. M³ says so in the same window, and can allow it for you on Windows.
+Si la página no se abre, es posible que el firewall de la computadora la esté bloqueando. M³ lo indica en la misma ventana y, en Windows, puede permitirla por ti.

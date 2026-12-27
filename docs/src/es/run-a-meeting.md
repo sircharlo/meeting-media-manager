@@ -1,49 +1,49 @@
-# Run a meeting {#run-a-meeting}
+# Presentar una reunión {#run-a-meeting}
 
-What to do before, during and after a meeting, in the order you'll need it.
+Qué hacer antes, durante y después de una reunión, en el orden en que lo necesitarás.
 
-## Before the meeting {#before}
+## Antes de la reunión {#before}
 
-Open M³ early enough to fix what might be missing, half an hour before for example. It opens on the day of the meeting.
+Abre M³ con tiempo para resolver lo que pueda faltar, por ejemplo, media hora antes. Se abre en el día de la reunión.
 
-1. **Check the list.** Each item shows its picture and its play button. If M³ says that something is missing, [here's what to do](/fix-a-problem#media-missing).
-2. **Look at the TV.** It should show the yeartext.
-3. **Let the music play.** Background music starts by itself before the meeting and stops just before it begins. Its button at the bottom of the window shows the time that's left.
-4. **Go through the checklist.** M³ shows a panel with what's left to do before the meeting. You can [change its tasks](/settings-guide#before-after-meeting-quick-actions) to match those of your hall.
+1. **Revisa la lista.** Cada elemento muestra su imagen y su botón de reproducción. Si M³ dice que falta algo, [aquí se explica qué hacer](/fix-a-problem#media-missing).
+2. **Mira el televisor.** Debería mostrar el texto del año.
+3. **Deja que suene la música.** La música de fondo empieza sola antes de la reunión y se detiene justo antes del comienzo. Su botón, en la parte inferior de la ventana, muestra el tiempo que queda.
+4. **Repasa la lista de tareas.** M³ muestra un panel con lo que queda por hacer antes de la reunión. Puedes [cambiar las tareas](/settings-guide#before-after-meeting-quick-actions) para que coincidan con las de tu salón.
 
-## Show something {#show}
+## Mostrar algo {#show}
 
-Click the play button of an item. It shows on the TV at once.
+Haz clic en el botón de reproducción de un elemento. Se muestra al instante en el televisor.
 
-- **A video or a song** goes back to the yeartext when it ends. To end it sooner, click the stop button.
-- **A picture** stays until you stop it, or until you show the next item.
-- **To zoom in on a picture**, use the buttons on its thumbnail, or hold **Ctrl** and turn the mouse wheel. Then drag the thumbnail to move the picture.
+- **Un video o una canción** da paso al texto del año cuando termina. Para terminar antes, haz clic en el botón de detener.
+- **Una imagen** se queda hasta que la detienes o muestras el elemento siguiente.
+- **Para ampliar una imagen**, usa los botones de su miniatura, o mantén pulsada la tecla **Ctrl** y gira la rueda del ratón. Luego arrastra la miniatura para mover la imagen.
 
-To go from item to item, play, pause and stop with the keyboard, turn on [`app:enableKeyboardShortcuts`](/settings-guide#enable-keyboard-shortcuts) and choose the keys. They work even while another program is in front.
+Para pasar de un elemento a otro, reproducir, pausar y detener con el teclado, activa la opción [`app:enableKeyboardShortcuts`](/settings-guide#enable-keyboard-shortcuts) y elige las teclas. Funcionan incluso cuando otro programa está en primer plano.
 
-## Hide the media display {#hide}
+## Ocultar la ventana de archivos multimedia {#hide}
 
-To show what's behind M³ on the TV, such as Zoom's window, click the button with a screen at the bottom of the window, then `app:hide-media-display`. The same button brings the yeartext back.
+Para mostrar lo que hay detrás de M³ en el televisor, como la ventana de Zoom, haz clic en el botón con una pantalla, en la parte inferior de la ventana, y luego en `app:hide-media-display`. El mismo botón hace que vuelva el texto del año.
 
-For a part presented by someone on Zoom, [M³ can do more](/zoom-obs#remote-part).
+Para una parte que alguien presenta desde Zoom, [M³ puede hacer más](/zoom-obs#remote-part).
 
-## Present the website {#website}
+## Presentar el sitio web {#website}
 
-1. On the left, click `app:titles.presentWebsite`.
-2. Click `app:open-website`. The website opens in its own window, which only you see.
-3. Go to the page you need.
-4. Click `app:start-mirroring`. The TV now shows that window, with a large pointer that's easy to follow.
-5. When you're done, click `app:stop-mirroring`.
+1. A la izquierda, haz clic en `app:titles.presentWebsite`.
+2. Haz clic en `app:open-website`. El sitio web se abre en su propia ventana, que solo ves tú.
+3. Ve a la página que necesitas.
+4. Haz clic en `app:start-mirroring`. El televisor muestra ahora esa ventana, con un puntero grande y fácil de seguir.
+5. Cuando termines, haz clic en `app:stop-mirroring`.
 
-Only the official website of Jehovah's Witnesses can be presented.
+Solo se puede presentar el sitio web oficial de los testigos de Jehová.
 
-## After the meeting {#after}
+## Después de la reunión {#after}
 
-After the concluding prayer, start the music again with the button that M³ shows, or with the music button at the bottom of the window. A second checklist helps you leave the hall as it should be.
+Después de la oración de conclusión, vuelve a poner la música con el botón que muestra M³ o con el botón de música de la parte inferior de la ventana. Una segunda lista de tareas te ayuda a dejar el salón como debe quedar.
 
-## Record the meeting {#record}
+## Grabar la reunión {#record}
 
-M³ doesn't record by itself, but it can start and stop the program that does:
+M³ no graba por sí mismo, pero puede iniciar y detener el programa que lo hace:
 
-- **OBS Studio**: turn on [`app:obsEnableRecordingControls`](/settings-guide#obs-enable-recording-controls).
-- **Another program**: turn on [`app:recordingEnable`](/settings-guide#enable-external-recording-app-integration), then enter the shortcuts that start and stop it.
+- **OBS Studio**: activa la opción [`app:obsEnableRecordingControls`](/settings-guide#obs-enable-recording-controls).
+- **Otro programa**: activa la opción [`app:recordingEnable`](/settings-guide#enable-external-recording-app-integration) e introduce los atajos que lo inician y lo detienen.

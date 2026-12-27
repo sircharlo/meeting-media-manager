@@ -1,68 +1,68 @@
-# Add and prepare media {#add-media}
+# Média hozzáadása és előkészítése {#add-media}
 
-M³ finds the media of the regular meetings by itself. Here's how to add the rest, and get it ready before anyone sees it.
+Az M³ a szokásos összejövetelek médiáját magától megtalálja. Itt megtudhatja, hogyan adhatja hozzá a többit, és hogyan készítheti elő, mielőtt bárki látná.
 
-## Add something {#add}
+## Valaminek a hozzáadása {#add}
 
-Choose the day at the top of the window, then click `app:extra-media`:
+Az ablak tetején válassza ki a napot, majd kattintson a `app:extra-media` gombra:
 
-- `app:song`: from the songbook.
-- `app:video`: from the official website.
-- `app:publication-media`: the pictures and videos of a magazine, a brochure or a book.
-- `app:study-bible`: the pictures, videos and maps of a Bible chapter.
-- `app:audio-bible`: verses read aloud.
-- `app:pt-media`: the media of a public talk. [See below](#public-talk).
+- `app:song`: az énekeskönyvből.
+- `app:video`: a hivatalos weboldalról.
+- `app:publication-media`: egy folyóirat, füzet vagy könyv képei és videói.
+- `app:study-bible`: egy bibliai fejezet képei, videói és térképei.
+- `app:audio-bible`: felolvasott bibliaversek.
+- `app:pt-media`: egy nyilvános előadás médiája. [Lásd lejjebb](#public-talk).
 
-You can also drag files from your computer onto the list: pictures, videos, audio files, PDF files, JWPUB files and playlists from JW Library.
+A számítógépéről is húzhat fájlokat a listára: képeket, videókat, hangfájlokat, PDF-fájlokat, JWPUB-fájlokat és a JW Library lejátszási listáit.
 
-## The public talk {#public-talk}
+## A nyilvános előadás {#public-talk}
 
-M³ can't know which talk will be given, so its media is for you to add:
+Az M³ nem tudhatja, melyik előadás hangzik majd el, ezért ennek a médiáját Önnek kell hozzáadnia:
 
-1. Get the speaker's outline number and the congregation's S-34 or S-34mp file.
-2. Choose the day of the weekend meeting, then `app:extra-media`, then `app:pt-media`.
-3. The first time, select the file. M³ keeps it for the next talks.
-4. Click the talk to add its media.
+1. Tudja meg az előadó vázlatának a számát, és kérje el a gyülekezet S-34- vagy S-34mp-fájlját.
+2. Válassza ki a hétvégi összejövetel napját, majd a `app:extra-media`, azután a `app:pt-media` lehetőséget.
+3. Első alkalommal válassza ki a fájlt. Az M³ megőrzi a következő előadásokhoz.
+4. Kattintson az előadásra, hogy hozzáadja a médiáját.
 
-If the speaker brings their own pictures or videos, drag the files onto the list.
+Ha az előadó saját képeket vagy videókat hoz, húzza a fájlokat a listára.
 
-## A shared folder {#shared-folder}
+## Megosztott mappa {#shared-folder}
 
-A folder in Dropbox, OneDrive, iCloud Drive or Google Drive lets you prepare the media at home, or lets others send you theirs:
+Egy Dropboxban, OneDrive-on, iCloud Drive-on vagy Google Drive-on lévő mappa segítségével otthon is előkészítheti a médiát, vagy mások is elküldhetik Önnek a sajátjukat:
 
-1. In the settings, under `app:integrations`, turn on [`app:enableFolderWatcher`](/settings-guide#enable-folder-watcher) and choose a folder. A new one, used only for this, is best.
-2. M³ creates a folder in it for each meeting to come, named after its date, such as `2026-03-25 Wednesday`.
-3. Put files in a meeting's folder, from any computer. They're added to that meeting by themselves.
+1. A beállításokban, az `app:integrations` alatt kapcsolja be a [`app:enableFolderWatcher`](/settings-guide#enable-folder-watcher) beállítást, és válasszon egy mappát. A legjobb egy új, csak erre használt mappa.
+2. Az M³ minden közelgő összejövetelhez létrehoz benne egy mappát, amelynek a neve a dátum, például `2026-03-25 szerda`.
+3. Tegyen fájlokat egy összejövetel mappájába, bármelyik számítógépről. Ezek maguktól hozzáadódnak ahhoz az összejövetelhez.
 
-Set the folder to stay on the hall's computer, "available offline", so that its files are there even if the internet isn't.
+Állítsa be, hogy a mappa mindig a terem számítógépén maradjon („offline elérhető”), így a fájljai akkor is meglesznek, ha nincs internet.
 
-When a week is over, M³ deletes that week's folders **for everyone who shares them**. To keep them, turn off [`app:deletePastWatchedFolders`](/settings-guide#delete-past-watched-folders).
+Amikor egy hét véget ér, az M³ törli annak a hétnek a mappáit **mindenkinél, akivel meg vannak osztva**. Ha meg szeretné tartani őket, kapcsolja ki a [`app:deletePastWatchedFolders`](/settings-guide#delete-past-watched-folders) beállítást.
 
-## Put the list in order {#order}
+## A lista rendezése {#order}
 
-- **Move an item**: drag it, or choose `app:more-options`, then `app:move-to-section`.
-- **Put everything back in order**: click `app:reset-sort-order` at the top of the window.
-- **Hide an item you won't use**: choose `app:hide-from-list` in its menu. To get it back, choose `app:extra-media`, then `app:show-hidden-media`.
-- **Remove something you added**: choose `app:delete-media` in its menu.
-- **Remember when to show it**: with [`app:enableMediaItemNotes`](/settings-guide#enable-media-item-notes) turned on, write a note only you see, such as the speaker's last words before the video.
-- **Take back a mistake**: with [`app:enableMediaListUndo`](/settings-guide#enable-media-list-undo) turned on, press **Ctrl+Z**.
+- **Elem áthelyezése**: húzza a helyére, vagy válassza a `app:more-options`, majd az `app:move-to-section` lehetőséget.
+- **Az eredeti sorrend visszaállítása**: kattintson az ablak tetején a `app:reset-sort-order` gombra.
+- **Olyan elem elrejtése, amelyre nem lesz szükség**: válassza az elem menüjében az `app:hide-from-list` lehetőséget. Ha vissza szeretné hozni, válassza a `app:extra-media`, majd a `app:show-hidden-media` lehetőséget.
+- **Saját hozzáadott elem eltávolítása**: válassza a menüjében a `app:delete-media` lehetőséget.
+- **Emlékeztető arra, mikor kell megjeleníteni**: ha a [`app:enableMediaItemNotes`](/settings-guide#enable-media-item-notes) beállítás be van kapcsolva, írhat egy csak Ön által látható jegyzetet, például az előadó utolsó szavait a videó előtt.
+- **Egy hiba visszavonása**: ha a [`app:enableMediaListUndo`](/settings-guide#enable-media-list-undo) beállítás be van kapcsolva, nyomja le a **Ctrl+Z** billentyűket.
 
-On a day without a meeting, `app:edit-sections` lets you divide the list as you like, for a special program for example.
+Olyan napon, amikor nincs összejövetel, a `app:edit-sections` gombbal tetszés szerint feloszthatja a listát, például egy különleges programhoz.
 
-## Play only a part of a video {#trim}
+## Egy videónak csak egy részét játssza le {#trim}
 
-1. Choose `app:media-prepare` in the item's menu, or click the duration on its thumbnail.
-2. Go to the moment where it should start and click `app:media-prepare-start-here`.
-3. Go to the moment where it should end and click `app:media-prepare-end-here`.
+1. Válassza az elem menüjében az `app:media-prepare` lehetőséget, vagy kattintson a miniatűrjén az időtartamra.
+2. Lépjen oda, ahol a videónak kezdődnie kell, és kattintson a `app:media-prepare-start-here` gombra.
+3. Lépjen oda, ahol a videónak véget kell érnie, és kattintson a `app:media-prepare-end-here` gombra.
 
-Nobody else sees or hears what you do there. The arrow keys move one frame at a time, or one second with **Shift**. You can also type an exact time, such as `1:05.5`.
+Senki más nem látja és nem hallja, amit itt csinál. A nyílbillentyűkkel képkockánként léphet, a **Shift** billentyűt is lenyomva pedig másodpercenként. Pontos időpontot is beírhat, például `1:05.5`.
 
-To play the whole video again, click `app:reset` in the same view.
+Ha újra a teljes videót szeretné lejátszani, kattintson ugyanebben a nézetben a `app:reset` gombra.
 
-## Zoom in on a picture in advance {#zoom-in}
+## Kép nagyítása előre {#zoom-in}
 
-Choose `app:media-prepare` in the picture's menu. Zoom with the mouse wheel, then drag the picture to what matters. It will show on the TV just like that.
+Válassza a kép menüjében az `app:media-prepare` lehetőséget. Nagyítson az egér görgőjével, majd húzza a képet a lényeges részhez. A tévén is pontosan így fog megjelenni.
 
-## Save the media to a folder {#export}
+## A média mentése mappába {#export}
 
-To have a copy of each meeting's media, on a USB drive for example, turn on [`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export). M³ keeps the folder up to date, with one folder per day.
+Ha szeretné, hogy minden összejövetel médiájáról legyen másolata, például egy USB-meghajtón, kapcsolja be az [`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export) beállítást. Az M³ naprakészen tartja a mappát, minden naphoz külön almappával.

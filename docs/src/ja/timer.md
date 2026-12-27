@@ -1,38 +1,38 @@
-# Timer and tablet {#timer}
+# タイマーとタブレット {#timer}
 
-M³ can time each part, on a screen that the speaker sees or on a tablet at the lectern. The timer is in beta: use it only if the elders have approved it.
+M³は各パートの時間を計り，話し手に見える画面や演台のタブレットに表示できます。タイマーはベータ版です。長老たちの承認がある場合にのみ使ってください。
 
-## Turn the timer on {#turn-on}
+## タイマーをオンにする {#turn-on}
 
-1. In the settings, under `app:meetingTimer`, turn on [`app:enableTimerDisplay`](/settings-guide#enable-meeting-timer).
-2. Click the timer button at the bottom of the window. The parts of the day's meeting are listed there.
-3. Show its window. Choose `app:full-screen` and the screen that the speaker sees, or `app:windowed` to place it yourself.
+1. 設定の`app:meetingTimer`で，[`app:enableTimerDisplay`](/settings-guide#enable-meeting-timer)をオンにします。
+2. ウィンドウの下にあるタイマーのボタンをクリックします。その日の集会のパートが一覧になっています。
+3. タイマーのウィンドウを表示します。 `app:full-screen`と話し手に見える画面を選ぶか，`app:windowed`を選んで自分で配置します。
 
-## Time a meeting {#time}
+## 集会の時間を計る {#time}
 
-- **For the midweek meeting**, say how many parts each section has. M³ shares the minutes between them.
-- **To change a part's length**, use its **+** and **−** buttons. A warning tells you when a section's parts don't add up.
-- **Start a part** when it begins. The next one is one click away.
-- **To always see the parts**, turn on [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). They then stay on the right of the window.
-- **For a special program**, choose `app:add-custom-part`.
+- **週日の集会**では，各セクションにパートがいくつあるかを入力します。M³がそれぞれのパートに時間を割り振ります。
+- **パートの長さを変えるには**，「**+**」と「**−**」のボタンを使います。セクションの各パートの合計時間が合わないと，警告が表示されます。
+- パートが始まったら，**タイマーを開始します**。次のパートへはワンクリックで進めます。
+- **パートをいつも表示しておくには**，[`app:timerDockedPanel`](/settings-guide#timer-docked-panel)をオンにします。すると，ウィンドウの右側にいつも表示されます。
+- **特別なプログラムの場合**は，`app:add-custom-part`を選びます。
 
-M³ keeps each day's times. You can save them as a PDF report from the same place.
+M³は毎日の記録を保存します。同じ場所から，PDFのレポートとして保存できます。
 
-[All the timer's settings](/settings-guide#meeting-timer) cover its colors, its clock, the countdown to the meeting, and a separate time for counsel.
+[タイマーのすべての設定](/settings-guide#meeting-timer)では，色，時計，集会までのカウントダウン，助言の時間を別に計ることなどを設定できます。
 
-## Get the chairman's attention {#hand}
+## 司会者に知らせる {#hand}
 
-The hand button of the timer shows a large hand on the speaker's screen. M³ can also show it by itself when [someone on Zoom raises their hand](/zoom-obs#raised-hands).
+タイマーの手の形のボタンを押すと，話し手の画面に大きな手が表示されます。[Zoomの参加者が挙手した](/zoom-obs#raised-hands)ときに，M³が自動で表示することもできます。
 
-## Use a tablet or a phone {#tablet}
+## タブレットやスマートフォンを使う {#tablet}
 
-A tablet at the lectern can show the timer, the countdown to the meeting, the raised hands, and the pictures and videos. It can't change anything in M³.
+演台のタブレットに，タイマー，集会までのカウントダウン，挙手している人，画像や動画を表示できます。タブレットからM³の何かを変えてしまうことはありません。
 
-1. Connect the tablet to the same network as the computer.
-2. In the settings, under `app:remoteView`, turn on [`app:remoteViewEnable`](/settings-guide#remote-view-enable).
-3. Click the remote view button at the bottom of the window, then `app:remote-view-pair-open`.
-4. Scan the code with the tablet's camera, or open the address in its browser and type the code.
+1. タブレットをコンピューターと同じネットワークに接続します。
+2. 設定の`app:remoteView`で，[`app:remoteViewEnable`](/settings-guide#remote-view-enable)をオンにします。
+3. ウィンドウの下にあるリモートビューのボタンをクリックし，`app:remote-view-pair-open`をクリックします。
+4. タブレットのカメラでコードをスキャンするか，タブレットのブラウザーでアドレスを開いてコードを入力します。
 
-M³ remembers the tablet: next time, just open the same page.
+M³はそのタブレットを覚えているので，次回からは同じページを開くだけです。
 
-If the page doesn't open, the computer's firewall may be blocking it. M³ says so in the same window, and can allow it for you on Windows.
+ページが開かない場合は，コンピューターのファイアウォールがブロックしているのかもしれません。その場合は同じウィンドウに表示されます。Windowsでは，M³に許可の設定を任せることができます。

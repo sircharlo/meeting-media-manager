@@ -1,73 +1,73 @@
-# Zoom and OBS Studio {#zoom-obs}
+# Zoom na OBS Studio {#zoom-obs}
 
-M³ can show the media to those who attend on Zoom at the same time as on the TV. How depends on what your hall uses.
+M³ inaweza kuwaonyesha media wale wanaohudhuria kupitia Zoom wakati uleule inapoonyeshwa kwenye TV. Jinsi ya kufanya hivyo inategemea kile ambacho jumba lako hutumia.
 
-## Which one do you need? {#which}
+## Unahitaji ipi? {#which}
 
-- **Zoom alone, on Windows**: use the [Zoom Meeting Manager](#zoom-manager). It shares the picture and the sound, and takes care of Zoom around the meeting.
-- **Zoom alone, on a Mac or Linux**: use the [sharing shortcut](#zoom-shortcut).
-- **OBS Studio sends the hall's video to Zoom**: [connect M³ to OBS Studio](#obs). It changes scenes for you, but doesn't carry the sound.
-- **OBS Studio, but the videos aren't smooth or have no sound on Zoom**: use both. [OBS Studio shows the pictures and Zoom shares the videos](#both).
+- **Zoom peke yake, kwenye Windows**: tumia [Kidhibiti cha Mikutano cha Zoom](#zoom-manager). Hushiriki picha na sauti, na hushughulikia Zoom kabla, wakati na baada ya mkutano.
+- **Zoom peke yake, kwenye Mac au Linux**: tumia [njia ya mkato ya kushiriki](#zoom-shortcut).
+- **OBS Studio hutuma video ya jumba kwenye Zoom**: [unganisha M³ na OBS Studio](#obs). Hukubadilishia scene, lakini haipitishi sauti.
+- **OBS Studio, lakini video zinakwama-kwama au hazina sauti kwenye Zoom**: tumia zote mbili. [OBS Studio huonyesha picha na Zoom hushiriki video](#both).
 
-## Zoom Meeting Manager {#zoom-manager}
+## Kidhibiti cha Mikutano cha Zoom {#zoom-manager}
 
-On Windows, M³ can work Zoom's buttons for you: open the meeting, turn on the microphone and the camera, mute everyone when the meeting starts, let them unmute afterwards, and share the media. It's new and still in beta.
+Kwenye Windows, M³ inaweza kukubonyezea vitufe vya Zoom: kufungua mkutano, kuwasha maikrofoni na kamera, kunyamazisha kila mtu mkutano unapoanza, kuwaruhusu waondoe ukimya baadaye, na kushiriki media. Ni kipya na bado kiko katika beta.
 
-1. Open your congregation's meeting in Zoom, as its host.
-2. In the settings, under `app:integrations`, turn on [`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable).
-3. Follow the assistant. It tries everything with you, then asks what M³ should do.
+1. Fungua mkutano wa kutaniko lako katika Zoom, ukiwa mwenyeji wake.
+2. Kwenye mipangilio, chini ya `app:integrations`, washa [`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable).
+3. Fuata maagizo ya msaidizi. Hujaribu kila kitu pamoja nawe, kisha huuliza M³ inapaswa kufanya nini.
 
-Before each meeting, M³ can check that everything still works. If something doesn't, it says what, and leaves Zoom to you. While M³ is working Zoom's buttons, don't touch the mouse: it only takes a few seconds.
+Kabla ya kila mkutano, M³ inaweza kuhakikisha kwamba kila kitu bado kinafanya kazi. Ikiwa kitu fulani hakifanyi kazi, hukuambia ni nini, na kukuachia Zoom uiendeshe mwenyewe. M³ inapobonyeza vitufe vya Zoom, usiguse kipanya: inachukua sekunde chache tu.
 
-After Zoom is updated or its language is changed, M³ may ask you to go through the assistant again.
+Zoom ikisasishwa au lugha yake ikibadilishwa, huenda M³ ikakuomba umpitie msaidizi tena.
 
-## Sharing with a shortcut {#zoom-shortcut}
+## Kushiriki kwa njia ya mkato {#zoom-shortcut}
 
-On any system, M³ can press Zoom's shortcut to start and stop sharing:
+Kwenye mfumo wowote, M³ inaweza kubonyeza njia ya mkato ya Zoom ili kuanza na kuacha kushiriki:
 
-1. In Zoom's settings, under **Keyboard shortcuts**, find the one that starts and stops screen sharing. Turn on **Global shortcut** for it.
-2. In M³'s settings, under `app:integrations`, turn on [`app:zoomEnable`](/settings-guide#enable-zoom) and enter the same shortcut.
-3. Play a video. The first time, Zoom asks what to share: choose the screen or the window that shows the media, and turn on **Share sound**.
+1. Kwenye mipangilio ya Zoom, chini ya **Keyboard shortcuts**, tafuta ile inayoanzisha na kusimamisha kushiriki skrini. Iwashie **Global shortcut**.
+2. Kwenye mipangilio ya M³, chini ya `app:integrations`, washa [`app:zoomEnable`](/settings-guide#enable-zoom) na uweke njia hiyohiyo ya mkato.
+3. Cheza video. Mara ya kwanza, Zoom huuliza ushiriki nini: chagua skrini au dirisha linaloonyesha media, na uwashe **Share sound**.
 
-During the meeting, let M³ stop the sharing. If you stop it in Zoom yourself, M³ doesn't know it, and the next item does the opposite of what you expect.
+Wakati wa mkutano, acha M³ isimamishe kushiriki. Ukisimamisha mwenyewe katika Zoom, M³ haijui, na kipengele kinachofuata kitafanya kinyume cha unachotarajia.
 
 ## OBS Studio {#obs}
 
-1. In OBS Studio, open **Tools**, then **WebSocket Server Settings**. Turn on the server and copy its port and password. There's nothing to install: it's part of OBS Studio since version 28.
-2. In OBS Studio, have at least two scenes: one that shows the platform, and one that captures M³'s media window.
-3. In M³'s settings, under `app:integrations`, turn on [`app:obsEnable`](/settings-guide#enable-obs). Enter the port and the password.
-4. Choose the scenes. M³ goes to the media scene when something plays, then back to the platform.
+1. Katika OBS Studio, fungua **Tools**, kisha **WebSocket Server Settings**. Washa seva na unakili bandari na nenosiri lake. Hakuna cha kusakinisha: ni sehemu ya OBS Studio tangu toleo la 28.
+2. Katika OBS Studio, uwe na angalau scene mbili: moja inayoonyesha jukwaa, na moja inayonasa dirisha la media la M³.
+3. Kwenye mipangilio ya M³, chini ya `app:integrations`, washa [`app:obsEnable`](/settings-guide#enable-obs). Weka bandari na nenosiri.
+4. Chagua scene. M³ huenda kwenye scene ya media kitu kinapocheza, kisha hurudi kwenye jukwaa.
 
-To show a picture in the hall first, and on Zoom only when you decide, turn on [`app:obsPostponeImages`](/settings-guide#obs-advanced-options).
+Ili kuonyesha picha jumbani kwanza, na kwenye Zoom pale tu unapoamua, washa [`app:obsPostponeImages`](/settings-guide#obs-advanced-options).
 
-## The sound of the videos {#sound}
+## Sauti ya video {#sound}
 
-- **When Zoom shares the media**, it also shares the sound, as long as **Share sound** is on in Zoom's sharing window.
-- **When OBS Studio shows the media**, Zoom gets a picture without sound, as from any camera. The sound must come through Zoom's microphone: the hall's sound desk usually sends it there.
+- **Zoom inaposhiriki media**, hushiriki pia sauti, mradi tu **Share sound** imewashwa kwenye dirisha la Zoom la kushiriki.
+- **OBS Studio inapoonyesha media**, Zoom hupata picha bila sauti, kama kutoka kamera yoyote. Sauti lazima ipitie maikrofoni ya Zoom: kwa kawaida mitambo ya sauti ya jumba huituma huko.
 
-If those on Zoom hear music badly, in bits, Zoom is treating it as noise. In Zoom's settings, under **Audio**, choose **Original sound for musicians**. Zoom remembers this choice.
+Ikiwa walio kwenye Zoom wanasikia muziki vibaya, ukikatika-katika, ni kwa sababu Zoom inauona kuwa kelele. Kwenye mipangilio ya Zoom, chini ya **Audio**, chagua **Original sound for musicians**. Zoom hukumbuka chaguo hili.
 
-If they hear it twice or with an echo, turn on [`app:zoomMeetingManagerMuteHostMicDuringMedia`](/settings-guide#zoom-meeting-manager-mute-host-mic-during-media), or mute the hall's microphone in Zoom during videos.
+Wakiisikia mara mbili au ikiwa na mwangwi, washa [`app:zoomMeetingManagerMuteHostMicDuringMedia`](/settings-guide#zoom-meeting-manager-mute-host-mic-during-media), au nyamazisha maikrofoni ya jumba katika Zoom wakati wa video.
 
-## Both together {#both}
+## Zote mbili pamoja {#both}
 
-With M³ connected to OBS Studio and set up to share in Zoom, turn on [`app:obsSplitMediaWithZoom`](/settings-guide#obs-split-media-with-zoom). OBS Studio then shows the pictures, and Zoom shares the videos with their sound.
+M³ ikiwa imeunganishwa na OBS Studio na imewekwa ishiriki katika Zoom, washa [`app:obsSplitMediaWithZoom`](/settings-guide#obs-split-media-with-zoom). Kisha OBS Studio huonyesha picha, na Zoom hushiriki video pamoja na sauti yake.
 
-## When someone on Zoom has a part {#remote-part}
+## Mtu aliye kwenye Zoom anapokuwa na sehemu {#remote-part}
 
-Zoom's window waits on the TV, behind the media display. Hiding the media display shows it.
+Dirisha la Zoom husubiri kwenye TV, nyuma ya skrini ya media. Ukificha skrini ya media, dirisha hilo huonekana.
 
-1. Before the meeting, M³ asks whether anyone will present from Zoom. Answer yes, and choose the parts.
-2. M³ puts Zoom's window full screen on the TV, and adds two steps for each part to the list.
-3. When the part starts, click `app:hide-media-display` in the list. The TV shows Zoom.
-4. When it's over, click `app:show-media-display`.
+1. Kabla ya mkutano, M³ huuliza kama kuna mtu atakayetoa sehemu kutoka Zoom. Jibu ndiyo, na uchague sehemu.
+2. M³ huweka dirisha la Zoom likiwa skrini nzima kwenye TV, na huongeza hatua mbili kwa kila sehemu kwenye orodha.
+3. Sehemu inapoanza, bofya `app:hide-media-display` kwenye orodha. TV inaonyesha Zoom.
+4. Inapoisha, bofya `app:show-media-display`.
 
-[Try it in your browser](/zoom-display-setup-demo) to see how it goes.
+[Ijaribu kwenye kivinjari chako](/zoom-display-setup-demo) ili uone inavyokuwa.
 
-If a speaker turns out to be on Zoom at the last minute, choose `app:extra-media`, then `app:zoom-display-setup-run-again`.
+Ikiwa dakika ya mwisho inajulikana kwamba mzungumzaji atakuwa kwenye Zoom, chagua `app:extra-media`, kisha `app:zoom-display-setup-run-again`.
 
-This works best with two Zoom windows. In Zoom's settings, set **Meeting window view** to **Dual window**.
+Hii hufanya kazi vizuri zaidi kukiwa na madirisha mawili ya Zoom. Kwenye mipangilio ya Zoom, weka **Meeting window view** kuwa **Dual window**.
 
-## Raised hands {#raised-hands}
+## Mikono iliyoinuliwa {#raised-hands}
 
-With the Zoom Meeting Manager, M³ can tell you who raises their hand, let you unmute them with one click, then mute them and lower their hand. Turn on [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert). The names can also show on the [timer and the tablet](/timer) at the platform.
+Kwa kutumia Kidhibiti cha Mikutano cha Zoom, M³ inaweza kukuambia ni nani anayeinua mkono, kukuwezesha kumwondolea ukimya kwa mbofyo mmoja, kisha kumnyamazisha na kushusha mkono wake. Washa [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert). Majina yanaweza pia kuonekana kwenye [kipima muda na kompyuta kibao](/timer) jukwaani.

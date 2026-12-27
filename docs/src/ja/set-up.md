@@ -1,61 +1,61 @@
-# Set up M³ at your hall {#set-up}
+# 王国会館でM³をセットアップする {#set-up}
 
-It takes about ten minutes. Have your congregation's name at hand, and connect the TV or projector first.
+10分ほどで終わります。会衆の名前を確認しておき，先にテレビかプロジェクターを接続してください。
 
-## Install M³ {#install}
+## M³をインストールする {#install}
 
-[Download M³](/download) on the computer that shows the media, then open it. If several people use that computer with their own accounts, install M³ for all users.
+メディアを表示するコンピューターに[M³をダウンロード](/download)して，開きます。そのコンピューターを何人かがそれぞれのアカウントで使う場合は，M³をすべてのユーザー用にインストールしてください。
 
-## Answer its questions {#first-questions}
+## 質問に答える {#first-questions}
 
-The first time it opens, M³ asks a few questions. You can change every answer later in the [settings](/settings-guide).
+初めて開くと，M³がいくつか質問をします。答えはどれも，後から[設定](/settings-guide)で変更できます。
 
-1. **Language of M³**: the language of its buttons and menus. It can differ from the language of the media.
-2. **Type of profile**: choose `app:regular` for a congregation. `app:other` is for an assembly or a school, where you add all the media yourself.
-3. **Your congregation**: click `app:congregation-lookup` and type its name and city. M³ then fills in its language and its meeting days and times. If it isn't found, type them yourself.
-4. **Media language**: the language of the videos, songs and pictures.
-5. **Meeting days and times**: check them, since M³ prepares the media, the music and the countdown from them.
-6. **Songbook videos**: downloading them all in advance makes each week's media ready sooner. It needs a few more gigabytes on the disk.
-7. **Shared folder**: say yes if your congregation keeps files for meetings in Dropbox, OneDrive, iCloud Drive or Google Drive. [Here's how it works](/add-media#shared-folder).
-8. **Zoom and OBS Studio**: say yes to what your hall uses, or set it up later. [Which one do you need?](/zoom-obs)
+1. **M³の言語**：ボタンやメニューの言語です。メディアの言語と違っていても構いません。
+2. **プロフィールの種類**：会衆で使う場合は`app:regular`を選びます。 `app:other`は大会や学校などのためのもので，メディアはすべて自分で追加します。
+3. **会衆**：`app:congregation-lookup`をクリックして，会衆の名前と都市を入力します。すると，会衆の言語，集会の曜日と時刻をM³が自動で入力します。見つからない場合は，自分で入力してください。
+4. **メディアの言語**：動画，歌，画像の言語です。
+5. **集会の曜日と時刻**：M³はこれを基にメディア，BGM，カウントダウンを準備するので，正しいか確認してください。
+6. **歌集の動画**：すべて前もってダウンロードしておくと，毎週のメディアが早く準備できます。そのためには，ディスクの空き容量があと数GB必要です。
+7. **共有フォルダー**：会衆が集会用のファイルをDropbox，OneDrive，iCloud Drive，Google Driveに保管しているなら，「はい」と答えます。[仕組みはこちら](/add-media#shared-folder)。
+8. **ZoomとOBS Studio**：王国会館で使っているものに「はい」と答えます。後で設定することもできます。[どちらが必要ですか？](/zoom-obs)
 
-M³ then downloads the media of the coming meetings.
+その後，M³はこれからの集会のメディアをダウンロードします。
 
-## Put the media on the TV {#tv}
+## メディアをテレビに表示する {#tv}
 
-1. Set the TV or projector to **extend** the computer's desktop, not to duplicate it, in the computer's display settings.
-2. In M³, click the button with a screen at the bottom of the window.
-3. Under `app:window-type`, choose `app:full-screen`. With more than two screens, also choose the one for the media.
+1. コンピューターのディスプレイ設定で，テレビやプロジェクターを，デスクトップの複製ではなく**拡張**に設定します。
+2. M³で，ウィンドウの下にある画面の形のボタンをクリックします。
+3. `app:window-type`で`app:full-screen`を選びます。画面が3つ以上ある場合は，メディアを表示する画面も選びます。
 
-The TV now shows the yeartext. Between two items, that's what everyone sees.
+これで，テレビに年句が表示されます。項目と項目の間は，これが皆さんに見える画面になります。
 
-If there's no such button, turn on [`app:enableMediaDisplayButton`](/settings-guide#media-display-button).
+そのようなボタンがない場合は，[`app:enableMediaDisplayButton`](/settings-guide#media-display-button)をオンにします。
 
-## Add the dates M³ can't know {#dates}
+## M³には分からない日付を追加する {#dates}
 
-In the settings, under `app:congregationMeetings`:
+設定の`app:congregationMeetings`で，次の日付を入力します。
 
-- [`app:coWeek`](/settings-guide#circuit-overseer-week): that week, M³ moves the midweek meeting to Tuesday, and leaves out the Congregation Bible Study and the closing songs.
-- [`app:memorialDate`](/settings-guide#memorial-date): M³ prepares the picture to show during the Memorial.
-- [`app:meetingScheduleChangeDate`](/settings-guide#meeting-schedule-changes): new meeting days or times, from that date on. For a single week, also turn on `app:meetingScheduleChangeOnce`.
+- [`app:coWeek`](/settings-guide#circuit-overseer-week)：その週は，M³が週日の集会を火曜日に移し，会衆の聖書研究と閉会の歌を省きます。
+- [`app:memorialDate`](/settings-guide#memorial-date)：記念式の間に表示する画像をM³が準備します。
+- [`app:meetingScheduleChangeDate`](/settings-guide#meeting-schedule-changes)：その日から，集会の曜日や時刻が新しくなります。1週間だけの変更なら，`app:meetingScheduleChangeOnce`もオンにします。
 
-## Try it before the meeting {#try-it}
+## 集会の前に試す {#try-it}
 
-1. Open the day of the next meeting. Its media should be there, without warnings.
-2. Play a video, and check its picture on the TV and its sound in the hall.
-3. Show a picture, then stop it. The yeartext should come back.
-4. If you use Zoom, check with someone at home that they see and hear the video.
+1. 次の集会の日を開きます。メディアがそろっていて，警告が出ていなければ大丈夫です。
+2. 動画を再生して，テレビの映像と会場の音声を確認します。
+3. 画像を表示してから，停止します。年句の表示に戻るはずです。
+4. Zoomを使う場合は，自宅にいる人に，動画が見えて音も聞こえるか確認してもらいます。
 
-## More than one congregation or computer {#more}
+## 会衆やコンピューターが複数ある場合 {#more}
 
-- **Several congregations or groups**: click `app:titles.profileSelection` at the bottom left. Each has its own profile, with its own meetings and settings.
-- **Another computer**: in the settings, under `app:advanced`, choose `app:export-profile-settings`. On the other computer, choose `app:import-profile-settings` in the first question.
-- **Settings that shouldn't be changed**: under `app:advanced`, [`app:settings-pin-title`](/settings-guide#settings-pin).
+- **複数の会衆やグループ**：左下の`app:titles.profileSelection`をクリックします。それぞれが自分のプロフィールを持ち，集会や設定も別々になります。
+- **別のコンピューター**：設定の`app:advanced`で`app:export-profile-settings`を選びます。もう一方のコンピューターでは，最初の質問で`app:import-profile-settings`を選びます。
+- **変更されたくない設定**：`app:advanced`にある[`app:settings-pin-title`](/settings-guide#settings-pin)を使います。
 
-## On a Mac {#mac}
+## Macの場合 {#mac}
 
-To present the website, M³ needs the permission to record the screen. If the TV stays black while you present it, even though it worked before an update:
+ウェブサイトを表示するには，画面を収録する権限をM³に与える必要があります。アップデート前は問題がなかったのに，ウェブサイトを表示してもテレビが黒いままの場合は，次のようにします。
 
-1. Open the Mac's **System Settings**, then **Privacy & Security**, then **Screen Recording**.
-2. Remove M³ from the list with the minus button, then add it again with the plus button.
-3. Open M³ again.
+1. Macの**システム設定**を開き，**プライバシーとセキュリティ**，**画面収録**の順に選びます。
+2. マイナスボタンでM³をリストから削除し，プラスボタンでもう一度追加します。
+3. M³を開き直します。

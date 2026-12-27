@@ -1,49 +1,49 @@
-# Run a meeting {#run-a-meeting}
+# Endesha mkutano {#run-a-meeting}
 
-What to do before, during and after a meeting, in the order you'll need it.
+Mambo ya kufanya kabla, wakati na baada ya mkutano, kwa utaratibu utakaoyahitaji.
 
-## Before the meeting {#before}
+## Kabla ya mkutano {#before}
 
-Open M³ early enough to fix what might be missing, half an hour before for example. It opens on the day of the meeting.
+Fungua M³ mapema vya kutosha ili urekebishe kinachoweza kukosekana, kwa mfano nusu saa kabla. Hufunguka kwenye siku ya mkutano.
 
-1. **Check the list.** Each item shows its picture and its play button. If M³ says that something is missing, [here's what to do](/fix-a-problem#media-missing).
-2. **Look at the TV.** It should show the yeartext.
-3. **Let the music play.** Background music starts by itself before the meeting and stops just before it begins. Its button at the bottom of the window shows the time that's left.
-4. **Go through the checklist.** M³ shows a panel with what's left to do before the meeting. You can [change its tasks](/settings-guide#before-after-meeting-quick-actions) to match those of your hall.
+1. **Angalia orodha.** Kila kipengele huonyesha picha yake na kitufe chake cha kucheza. Ikiwa M³ inasema kwamba kuna kitu kinachokosekana, [hivi ndivyo unavyopaswa kufanya](/fix-a-problem#media-missing).
+2. **Angalia TV.** Inapaswa kuonyesha andiko la mwaka.
+3. **Acha muziki ucheze.** Muziki wa chinichini huanza wenyewe kabla ya mkutano na huacha muda mfupi tu kabla haujaanza. Kitufe chake kilicho chini ya dirisha huonyesha muda uliobaki.
+4. **Pitia orodha ya ukaguzi.** M³ huonyesha paneli yenye mambo yaliyobaki kufanywa kabla ya mkutano. Unaweza [kubadilisha kazi zake](/settings-guide#before-after-meeting-quick-actions) ili zifae jumba lako.
 
-## Show something {#show}
+## Onyesha kitu {#show}
 
-Click the play button of an item. It shows on the TV at once.
+Bofya kitufe cha kucheza cha kipengele. Huonekana kwenye TV mara moja.
 
-- **A video or a song** goes back to the yeartext when it ends. To end it sooner, click the stop button.
-- **A picture** stays until you stop it, or until you show the next item.
-- **To zoom in on a picture**, use the buttons on its thumbnail, or hold **Ctrl** and turn the mouse wheel. Then drag the thumbnail to move the picture.
+- **Video au wimbo** unapoisha, andiko la mwaka hurudi. Ili kumaliza mapema, bofya kitufe cha kusimamisha.
+- **Picha** hubaki hadi uisimamishe, au hadi uonyeshe kipengele kinachofuata.
+- **Ili kukuza picha**, tumia vitufe vilivyo kwenye kijipicha chake, au shikilia **Ctrl** na uzungushe gurudumu la kipanya. Kisha buruta kijipicha ili kusogeza picha.
 
-To go from item to item, play, pause and stop with the keyboard, turn on [`app:enableKeyboardShortcuts`](/settings-guide#enable-keyboard-shortcuts) and choose the keys. They work even while another program is in front.
+Ili kwenda kutoka kipengele kimoja hadi kingine, kucheza, kusitisha na kusimamisha kwa kutumia kibodi, washa [`app:enableKeyboardShortcuts`](/settings-guide#enable-keyboard-shortcuts) na uchague vitufe. Hufanya kazi hata programu nyingine ikiwa mbele.
 
-## Hide the media display {#hide}
+## Ficha skrini ya media {#hide}
 
-To show what's behind M³ on the TV, such as Zoom's window, click the button with a screen at the bottom of the window, then `app:hide-media-display`. The same button brings the yeartext back.
+Ili kuonyesha kilicho nyuma ya M³ kwenye TV, kama vile dirisha la Zoom, bofya kitufe chenye skrini kilicho chini ya dirisha, kisha `app:hide-media-display`. Kitufe hichohicho hurudisha andiko la mwaka.
 
-For a part presented by someone on Zoom, [M³ can do more](/zoom-obs#remote-part).
+Kwa sehemu inayotolewa na mtu aliye kwenye Zoom, [M³ inaweza kufanya mengi zaidi](/zoom-obs#remote-part).
 
-## Present the website {#website}
+## Wasilisha tovuti {#website}
 
-1. On the left, click `app:titles.presentWebsite`.
-2. Click `app:open-website`. The website opens in its own window, which only you see.
-3. Go to the page you need.
-4. Click `app:start-mirroring`. The TV now shows that window, with a large pointer that's easy to follow.
-5. When you're done, click `app:stop-mirroring`.
+1. Upande wa kushoto, bofya `app:titles.presentWebsite`.
+2. Bofya `app:open-website`. Tovuti hufunguka kwenye dirisha lake yenyewe, ambalo ni wewe tu unayeliona.
+3. Nenda kwenye ukurasa unaohitaji.
+4. Bofya `app:start-mirroring`. Sasa TV inaonyesha dirisha hilo, pamoja na kielekezi kikubwa ambacho ni rahisi kufuata.
+5. Ukimaliza, bofya `app:stop-mirroring`.
 
-Only the official website of Jehovah's Witnesses can be presented.
+Ni tovuti rasmi ya Mashahidi wa Yehova tu inayoweza kuwasilishwa.
 
-## After the meeting {#after}
+## Baada ya mkutano {#after}
 
-After the concluding prayer, start the music again with the button that M³ shows, or with the music button at the bottom of the window. A second checklist helps you leave the hall as it should be.
+Baada ya sala ya kumalizia, anzisha muziki tena kwa kitufe ambacho M³ huonyesha, au kwa kitufe cha muziki kilicho chini ya dirisha. Orodha ya pili ya ukaguzi hukusaidia kuliacha jumba likiwa katika hali inayofaa.
 
-## Record the meeting {#record}
+## Rekodi mkutano {#record}
 
-M³ doesn't record by itself, but it can start and stop the program that does:
+M³ hairekodi yenyewe, lakini inaweza kuanzisha na kusimamisha programu inayorekodi:
 
-- **OBS Studio**: turn on [`app:obsEnableRecordingControls`](/settings-guide#obs-enable-recording-controls).
-- **Another program**: turn on [`app:recordingEnable`](/settings-guide#enable-external-recording-app-integration), then enter the shortcuts that start and stop it.
+- **OBS Studio**: washa [`app:obsEnableRecordingControls`](/settings-guide#obs-enable-recording-controls).
+- **Programu nyingine**: washa [`app:recordingEnable`](/settings-guide#enable-external-recording-app-integration), kisha uweke njia za mkato zinazoianzisha na kuisimamisha.

@@ -1,38 +1,38 @@
-# Timer and tablet {#timer}
+# Taimer ja tahvelarvuti {#timer}
 
-M³ can time each part, on a screen that the speaker sees or on a tablet at the lectern. The timer is in beta: use it only if the elders have approved it.
+M³ saab mõõta iga osa aega ekraanil, mida näeb kõneleja, või kõnepuldi juures olevas tahvelarvutis. Taimer on beetaversioonis: kasuta seda ainult siis, kui kogudusevanemad on selle heaks kiitnud.
 
-## Turn the timer on {#turn-on}
+## Lülita taimer sisse {#turn-on}
 
-1. In the settings, under `app:meetingTimer`, turn on [`app:enableTimerDisplay`](/settings-guide#enable-meeting-timer).
-2. Click the timer button at the bottom of the window. The parts of the day's meeting are listed there.
-3. Show its window. Choose `app:full-screen` and the screen that the speaker sees, or `app:windowed` to place it yourself.
+1. Lülita seadete jaotises `app:meetingTimer` sisse [`app:enableTimerDisplay`](/settings-guide#enable-meeting-timer).
+2. Klõpsa akna allosas taimerinuppu. Seal on loetletud selle päeva koosoleku osad.
+3. Pane taimeri aken nähtavale. Vali `app:full-screen` ja ekraan, mida näeb kõneleja, või `app:windowed`, et aken ise paika panna.
 
-## Time a meeting {#time}
+## Mõõda koosoleku aega {#time}
 
-- **For the midweek meeting**, say how many parts each section has. M³ shares the minutes between them.
-- **To change a part's length**, use its **+** and **−** buttons. A warning tells you when a section's parts don't add up.
-- **Start a part** when it begins. The next one is one click away.
-- **To always see the parts**, turn on [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). They then stay on the right of the window.
-- **For a special program**, choose `app:add-custom-part`.
+- **Nädalasisese koosoleku puhul** märgi, mitu osa igas jaotises on. M³ jagab minutid nende vahel ära.
+- **Osa kestuse muutmiseks** kasuta selle nuppe **+** ja **−**. Kui jaotise osad ei anna kokku õiget aega, näed hoiatust.
+- **Käivita osa**, kui see algab. Järgmiseni on vaid üks klõps.
+- **Et osad oleksid alati näha**, lülita sisse [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). Siis jäävad need akna paremasse serva.
+- **Eriprogrammi jaoks** vali `app:add-custom-part`.
 
-M³ keeps each day's times. You can save them as a PDF report from the same place.
+M³ jätab iga päeva ajad alles. Samast kohast saad need PDF-aruandena salvestada.
 
-[All the timer's settings](/settings-guide#meeting-timer) cover its colors, its clock, the countdown to the meeting, and a separate time for counsel.
+[Kõik taimeri seaded](/settings-guide#meeting-timer) puudutavad selle värve, kella, koosoleku alguseni jäävat tagasilugemist ja nõuannete jaoks eraldi mõõdetavat aega.
 
-## Get the chairman's attention {#hand}
+## Köida juhataja tähelepanu {#hand}
 
-The hand button of the timer shows a large hand on the speaker's screen. M³ can also show it by itself when [someone on Zoom raises their hand](/zoom-obs#raised-hands).
+Taimeri käenupp näitab kõneleja ekraanil suurt kätt. M³ võib seda näidata ka ise, kui [keegi Zoomis käe tõstab](/zoom-obs#raised-hands).
 
-## Use a tablet or a phone {#tablet}
+## Kasuta tahvelarvutit või telefoni {#tablet}
 
-A tablet at the lectern can show the timer, the countdown to the meeting, the raised hands, and the pictures and videos. It can't change anything in M³.
+Kõnepuldi juures olev tahvelarvuti saab näidata taimerit, tagasilugemist koosoleku alguseni, tõstetud käsi ning pilte ja videoid. Sellega ei saa M³-s midagi muuta.
 
-1. Connect the tablet to the same network as the computer.
-2. In the settings, under `app:remoteView`, turn on [`app:remoteViewEnable`](/settings-guide#remote-view-enable).
-3. Click the remote view button at the bottom of the window, then `app:remote-view-pair-open`.
-4. Scan the code with the tablet's camera, or open the address in its browser and type the code.
+1. Ühenda tahvelarvuti samasse võrku, kus on arvuti.
+2. Lülita seadete jaotises `app:remoteView` sisse [`app:remoteViewEnable`](/settings-guide#remote-view-enable).
+3. Klõpsa akna allosas kaugkuva nuppu ja siis `app:remote-view-pair-open`.
+4. Skanni kood tahvelarvuti kaameraga või ava aadress selle brauseris ja sisesta kood.
 
-M³ remembers the tablet: next time, just open the same page.
+M³ jätab tahvelarvuti meelde: järgmisel korral ava lihtsalt sama leht.
 
-If the page doesn't open, the computer's firewall may be blocking it. M³ says so in the same window, and can allow it for you on Windows.
+Kui leht ei avane, võib seda blokeerida arvuti tulemüür. M³ annab sellest samas aknas teada ja saab Windowsis selle sinu eest lubada.

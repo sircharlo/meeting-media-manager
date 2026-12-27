@@ -24,71 +24,71 @@ Hilisemate nädalate meedia ei pruugi veel avaldatud olla. M³ otsib seda uuesti
 
 ## Saalis pole heli {#hall-sound}
 
-1. Check the volume of the computer and of the sound desk.
-2. In the computer's sound settings, choose the output that goes to the sound desk. Connecting a TV often changes it.
-3. Restart M³ after changing the output.
+1. Kontrolli arvuti ja helipuldi helitugevust.
+2. Vali arvuti heliseadetes väljund, mis läheb helipulti. Teleri ühendamine muudab seda sageli.
+3. Pärast väljundi muutmist taaskäivita M³.
 
-## Those on Zoom can't see the media {#zoom-picture}
+## Zoomis ei nähta meediat {#zoom-picture}
 
-- **With the Zoom Meeting Manager**: click its button at the bottom of the window, then `app:zoom-check-test-again`. M³ says what's wrong.
-- **With the sharing shortcut**: stop the sharing in Zoom, stop the media in M³, then play it again. The shortcut must be the same in both, and **Global shortcut** must be on in Zoom.
-- **With OBS Studio**: check that Zoom's camera is **OBS Virtual Camera**, and that it's started in OBS Studio.
+- **Zoomi koosolekuhalduri puhul**: klõpsa akna allosas selle nuppu ja siis `app:zoom-check-test-again`. M³ ütleb, mis on valesti.
+- **Jagamise kiirklahvi puhul**: lõpeta Zoomis jagamine, peata M³-s meedia ja esita see siis uuesti. Kiirklahv peab mõlemas olema sama ja Zoomis peab olema sisse lülitatud **Global shortcut**.
+- **OBS Studio puhul**: kontrolli, kas Zoomi kaameraks on **OBS Virtual Camera** ja kas see on OBS Studios käivitatud.
 
-## Those on Zoom can't hear the media {#zoom-sound}
+## Zoomis ei kuulda meediat {#zoom-sound}
 
-1. If Zoom shares the media, stop sharing, start it again and turn on **Share sound**.
-2. If OBS Studio shows the media, the sound has to come from Zoom's microphone. [Here's why, and what to do](/zoom-obs#sound).
-3. If they hear it badly or in bits, choose **Original sound for musicians** in Zoom's settings, under **Audio**.
+1. Kui meediat jagab Zoom, lõpeta jagamine, alusta seda uuesti ja lülita sisse **Share sound**.
+2. Kui meediat näitab OBS Studio, peab heli tulema Zoomi mikrofonist. [Loe, miks see nii on ja mida teha](/zoom-obs#sound).
+3. Kui heli on halb või katkendlik, vali Zoomi seadete jaotises **Audio** säte **Original sound for musicians**.
 
-## M³ can't connect to OBS Studio {#obs}
+## M³ ei saa OBS Studioga ühendust {#obs}
 
-1. Open OBS Studio. If M³ doesn't connect within a few seconds, click the OBS Studio button at the bottom of M³'s window: it tries again.
-2. In OBS Studio, open **Tools**, then **WebSocket Server Settings**. The server must be on.
-3. Compare its port and password with those [in M³'s settings](/settings-guide#settings-guide-obs-integration).
-4. If scenes don't change, choose them again in M³'s settings. They may have been renamed or deleted.
+1. Ava OBS Studio. Kui M³ mõne sekundi jooksul ühendust ei saa, klõpsa M³ akna allosas OBS Studio nuppu: siis proovib see uuesti.
+2. Ava OBS Studios **Tools** ja siis **WebSocket Server Settings**. Server peab olema sisse lülitatud.
+3. Võrdle selle porti ja salasõna nendega, mis on [M³ seadetes](/settings-guide#settings-guide-obs-integration).
+4. Kui stseenid ei vahetu, vali need M³ seadetes uuesti. Võib-olla on need ümber nimetatud või kustutatud.
 
-## A video or a sound file won't play {#wont-play}
+## Video või helifail ei hakka mängima {#wont-play}
 
-Some files from phones are in a format that not every computer can play. Choose `app:convert-media-to-play` in the item's menu.
+Mõned telefonist pärit failid on vormingus, mida iga arvuti esitada ei saa. Vali elemendi menüüst `app:convert-media-to-play`.
 
-If the file is in a cloud folder, it may not be on the computer yet. In OneDrive, Dropbox, iCloud Drive or Google Drive, make it available offline.
+Kui fail on pilvekaustas, ei pruugi see veel arvutis olla. Tee see OneDrive’is, Dropboxis, iCloud Drive’is või Google Drive’is võrguühenduseta kättesaadavaks.
 
-## M³ won't open after an update {#update}
+## M³ ei avane pärast uuendust {#update}
 
-The update probably stopped halfway, for example because the computer was turned off. Your settings are still there.
+Uuendamine jäi tõenäoliselt pooleli, näiteks sellepärast, et arvuti lülitati välja. Sinu seaded on alles.
 
-1. [Download M³](/download) again.
-2. Käivita installifail. It repairs M³ and keeps your settings.
+1. [Laadi M³](/download) uuesti alla.
+2. Käivita installifail. See teeb M³ korda ja jätab sinu seaded alles.
 
-**Don't uninstall M³ first**: that deletes its settings.
+**Ära enne seda M³-i eemalda**: see kustutab ka seaded.
 
-If the computer can't go online, the installer is usually still on it. On Windows, press **Windows+R**, enter `%LOCALAPPDATA%\meeting-media-manager-updater\pending`, then run the installer in the folder that opens.
+Kui arvutil pole internetiühendust, on installifail tavaliselt ikkagi arvutis olemas. Vajuta Windowsis **Windows+R**, sisesta `%LOCALAPPDATA%\meeting-media-manager-updater\pending` ja käivita avanevas kaustas olev installifail.
 
-## An antivirus blocks M³ {#antivirus}
+## Viirusetõrje blokeerib M³-i {#antivirus}
 
-An antivirus sometimes removes the files M³ needs to control Zoom, or stops its update. Allow M³ in the antivirus, then install it again over the version you have.
+Mõnikord eemaldab viirusetõrje failid, mida M³ vajab Zoomi juhtimiseks, või takistab M³ uuendamist. Luba M³ viirusetõrjes ja paigalda see siis uuesti olemasoleva versiooni peale.
 
-## M³ is slow {#slow}
+## M³ on aeglane {#slow}
 
-1. Close the programs you don't need, above all the browser.
-2. Let the downloads finish before the meeting: open M³ earlier.
-3. Choose a lower [`app:maxRes`](/settings-guide#maximum-resolution).
-4. Check that the disk isn't full. In the settings, `app:remove-unused-cache` makes some room.
-5. Turn off [`app:enableMediaPreview`](/settings-guide#enable-media-preview).
+1. Sulge programmid, mida sul vaja pole, eelkõige brauser.
+2. Lase allalaadimistel enne koosolekut lõpule jõuda: ava M³ varem.
+3. Vali väiksem [`app:maxRes`](/settings-guide#maximum-resolution).
+4. Kontrolli, et ketas poleks täis. Ruumi saad juurde, kui valid seadetes `app:remove-unused-cache`.
+5. Lülita välja [`app:enableMediaPreview`](/settings-guide#enable-media-preview).
 
-## You forgot the PIN of the settings {#pin}
+## Unustasid seadete PIN-koodi {#pin}
 
-Only someone who's allowed to change M³'s settings should do this.
+Seda peaks tegema ainult see, kellel on lubatud M³ seadeid muuta.
 
-1. Enter a wrong PIN three times, then choose `app:settings-pin-forgot`. M³ shows a folder of this computer. Leave that window open.
-2. Go to that folder and open the file `M3 settings PIN reset code.txt`.
-3. Type its code in M³.
+1. Sisesta kolm korda vale PIN-kood ja vali siis `app:settings-pin-forgot`. M³ näitab ühte selle arvuti kausta. Jäta see aken avatuks.
+2. Mine sellesse kausta ja ava fail `M3 settings PIN reset code.txt`.
+3. Sisesta selles olev kood M³-s.
 
-M³ removes the PIN and deletes the file. You can set a new PIN under `app:advanced`.
+M³ eemaldab PIN-koodi ja kustutab faili. Uue PIN-koodi saad määrata jaotises `app:advanced`.
 
-## Something else {#report}
+## Midagi muud {#report}
 
-1. Click the M³ logo at the top left, then `app:debug-package`. It tells the developers what M³ was doing, without anything that identifies you or your congregation. You can look at it before you send it. M³ then gives you a short code.
-2. Click `app:debug-package-report-on-github`. Describe what happened and what you expected.
+1. Klõpsa üleval vasakul M³ logo ja siis `app:debug-package`. See annab arendajatele teada, mida M³ tegi, kuid ei sisalda midagi, mis võiks tuvastada sind või sinu kogudust. Saad selle enne saatmist üle vaadata. Seejärel annab M³ sulle lühikese koodi.
+2. Klõpsa `app:debug-package-report-on-github`. Kirjelda, mis juhtus ja mida sa ootasid.
 
-You can also [read what others have asked](https://github.com/sircharlo/meeting-media-manager/discussions).
+Võid ka [lugeda, mida teised on küsinud](https://github.com/sircharlo/meeting-media-manager/discussions).

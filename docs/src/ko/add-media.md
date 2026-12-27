@@ -1,68 +1,68 @@
-# Add and prepare media {#add-media}
+# 미디어 추가 및 준비하기 {#add-media}
 
-M³ finds the media of the regular meetings by itself. Here's how to add the rest, and get it ready before anyone sees it.
+정규 집회의 미디어는 M³가 알아서 찾습니다. 여기서는 나머지 미디어를 추가하고, 다른 사람이 보기 전에 준비해 두는 방법을 설명합니다.
 
-## Add something {#add}
+## 미디어 추가하기 {#add}
 
-Choose the day at the top of the window, then click `app:extra-media`:
+창 위쪽에서 날짜를 선택한 다음 `app:extra-media`를 클릭하십시오.
 
-- `app:song`: from the songbook.
-- `app:video`: from the official website.
-- `app:publication-media`: the pictures and videos of a magazine, a brochure or a book.
-- `app:study-bible`: the pictures, videos and maps of a Bible chapter.
-- `app:audio-bible`: verses read aloud.
-- `app:pt-media`: the media of a public talk. [See below](#public-talk).
+- `app:song`: 노래책에 있는 노래.
+- `app:video`: 공식 웹사이트에 있는 동영상.
+- `app:publication-media`: 잡지, 팜플렛, 서적에 있는 이미지와 동영상.
+- `app:study-bible`: 성경의 한 장에 나오는 이미지, 동영상, 지도.
+- `app:audio-bible`: 성구 낭독.
+- `app:pt-media`: 공개 강연에 사용하는 미디어. [아래 설명을 보십시오](#public-talk).
 
-You can also drag files from your computer onto the list: pictures, videos, audio files, PDF files, JWPUB files and playlists from JW Library.
+컴퓨터에 있는 이미지, 동영상, 오디오 파일, PDF 파일, JWPUB 파일, JW Library 재생 목록을 목록으로 드래그할 수도 있습니다.
 
-## The public talk {#public-talk}
+## 공개 강연 {#public-talk}
 
-M³ can't know which talk will be given, so its media is for you to add:
+M³는 어떤 강연을 하게 될지 알 수 없으므로, 강연 미디어는 직접 추가해야 합니다.
 
-1. Get the speaker's outline number and the congregation's S-34 or S-34mp file.
-2. Choose the day of the weekend meeting, then `app:extra-media`, then `app:pt-media`.
-3. The first time, select the file. M³ keeps it for the next talks.
-4. Click the talk to add its media.
+1. 연사의 골자 번호를 알아보고, 회중의 S-34 또는 S-34mp 파일을 준비하십시오.
+2. 공개 집회 날짜를 선택한 다음 `app:extra-media`, `app:pt-media`를 차례로 선택하십시오.
+3. 처음에는 그 파일을 선택하십시오. M³가 파일을 보관해 두고 다음 강연 때도 사용합니다.
+4. 강연을 클릭하면 그 강연의 미디어가 추가됩니다.
 
-If the speaker brings their own pictures or videos, drag the files onto the list.
+연사가 자신의 이미지나 동영상을 가져오면 그 파일을 목록으로 드래그하십시오.
 
-## A shared folder {#shared-folder}
+## 공유 폴더 {#shared-folder}
 
-A folder in Dropbox, OneDrive, iCloud Drive or Google Drive lets you prepare the media at home, or lets others send you theirs:
+Dropbox, OneDrive, iCloud Drive, Google Drive에 있는 폴더를 사용하면 집에서 미디어를 준비하거나 다른 사람에게서 미디어를 받을 수 있습니다.
 
-1. In the settings, under `app:integrations`, turn on [`app:enableFolderWatcher`](/settings-guide#enable-folder-watcher) and choose a folder. A new one, used only for this, is best.
-2. M³ creates a folder in it for each meeting to come, named after its date, such as `2026-03-25 Wednesday`.
-3. Put files in a meeting's folder, from any computer. They're added to that meeting by themselves.
+1. 설정의 `app:integrations`에서 [`app:enableFolderWatcher`](/settings-guide#enable-folder-watcher)를 켜고 폴더를 선택하십시오. 이 용도로만 사용할 새 폴더가 가장 좋습니다.
+2. M³는 그 안에 다가오는 집회마다 폴더를 하나씩 만들고, `2026-03-25 수요일`처럼 집회 날짜로 이름을 붙입니다.
+3. 어느 컴퓨터에서든 집회 폴더에 파일을 넣으십시오. 파일이 그 집회에 자동으로 추가됩니다.
 
-Set the folder to stay on the hall's computer, "available offline", so that its files are there even if the internet isn't.
+인터넷이 안 될 때도 파일을 사용할 수 있도록, 폴더가 왕국회관 컴퓨터에 항상 남아 있게 ‘오프라인 사용 가능’으로 설정하십시오.
 
-When a week is over, M³ deletes that week's folders **for everyone who shares them**. To keep them, turn off [`app:deletePastWatchedFolders`](/settings-guide#delete-past-watched-folders).
+한 주가 끝나면 M³가 그 주의 폴더를 삭제하며, **폴더를 공유하는 모든 사람에게서** 사라집니다. 폴더를 남겨 두려면 [`app:deletePastWatchedFolders`](/settings-guide#delete-past-watched-folders)를 끄십시오.
 
-## Put the list in order {#order}
+## 목록 정리하기 {#order}
 
-- **Move an item**: drag it, or choose `app:more-options`, then `app:move-to-section`.
-- **Put everything back in order**: click `app:reset-sort-order` at the top of the window.
-- **Hide an item you won't use**: choose `app:hide-from-list` in its menu. To get it back, choose `app:extra-media`, then `app:show-hidden-media`.
-- **Remove something you added**: choose `app:delete-media` in its menu.
-- **Remember when to show it**: with [`app:enableMediaItemNotes`](/settings-guide#enable-media-item-notes) turned on, write a note only you see, such as the speaker's last words before the video.
-- **Take back a mistake**: with [`app:enableMediaListUndo`](/settings-guide#enable-media-list-undo) turned on, press **Ctrl+Z**.
+- **항목 이동하기**: 항목을 드래그하거나 `app:more-options`, `app:move-to-section`을 차례로 선택하십시오.
+- **모두 원래 순서로 되돌리기**: 창 위쪽에 있는 `app:reset-sort-order`를 클릭하십시오.
+- **사용하지 않을 항목 숨기기**: 항목 메뉴에서 `app:hide-from-list`를 선택하십시오. 다시 표시하려면 `app:extra-media`, `app:show-hidden-media`를 차례로 선택하십시오.
+- **추가한 항목 제거하기**: 항목 메뉴에서 `app:delete-media`를 선택하십시오.
+- **표시할 때를 기억하기**: [`app:enableMediaItemNotes`](/settings-guide#enable-media-item-notes)를 켜면 동영상 직전에 연사가 할 말 등을 본인에게만 보이는 메모로 적어 둘 수 있습니다.
+- **실수 되돌리기**: [`app:enableMediaListUndo`](/settings-guide#enable-media-list-undo)를 켠 상태에서 **Ctrl+Z**를 누르십시오.
 
-On a day without a meeting, `app:edit-sections` lets you divide the list as you like, for a special program for example.
+집회가 없는 날에는 `app:edit-sections`으로 목록을 원하는 대로 나눌 수 있습니다. 예를 들어 특별 프로그램이 있을 때 유용합니다.
 
-## Play only a part of a video {#trim}
+## 동영상의 일부만 재생하기 {#trim}
 
-1. Choose `app:media-prepare` in the item's menu, or click the duration on its thumbnail.
-2. Go to the moment where it should start and click `app:media-prepare-start-here`.
-3. Go to the moment where it should end and click `app:media-prepare-end-here`.
+1. 항목 메뉴에서 `app:media-prepare`를 선택하거나 썸네일에 있는 재생 시간을 클릭하십시오.
+2. 시작할 지점으로 이동하여 `app:media-prepare-start-here`을 클릭하십시오.
+3. 끝낼 지점으로 이동하여 `app:media-prepare-end-here`를 클릭하십시오.
 
-Nobody else sees or hears what you do there. The arrow keys move one frame at a time, or one second with **Shift**. You can also type an exact time, such as `1:05.5`.
+여기서 하는 일은 다른 사람에게 보이거나 들리지 않습니다. 화살표 키를 누르면 한 프레임씩, **Shift** 키와 함께 누르면 1초씩 이동합니다. `1:05.5`와 같이 정확한 시간을 입력할 수도 있습니다.
 
-To play the whole video again, click `app:reset` in the same view.
+다시 동영상 전체를 재생하려면 같은 화면에서 `app:reset`를 클릭하십시오.
 
-## Zoom in on a picture in advance {#zoom-in}
+## 이미지를 미리 확대해 두기 {#zoom-in}
 
-Choose `app:media-prepare` in the picture's menu. Zoom with the mouse wheel, then drag the picture to what matters. It will show on the TV just like that.
+이미지 메뉴에서 `app:media-prepare`를 선택하십시오. 마우스 휠로 확대한 다음, 보여 줄 부분이 나오도록 이미지를 드래그하십시오. TV에 그 모습 그대로 표시됩니다.
 
-## Save the media to a folder {#export}
+## 미디어를 폴더에 저장하기 {#export}
 
-To have a copy of each meeting's media, on a USB drive for example, turn on [`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export). M³ keeps the folder up to date, with one folder per day.
+USB 드라이브 등에 각 집회의 미디어 사본을 만들어 두려면 [`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export)를 켜십시오. M³가 날짜마다 폴더를 하나씩 만들고 최신 상태로 유지합니다.
