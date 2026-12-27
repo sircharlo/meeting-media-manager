@@ -1,61 +1,63 @@
-# Set up M³ at your hall {#set-up}
+# Configurar o M³ no seu salão {#set-up}
 
-It takes about ten minutes. Have your congregation's name at hand, and connect the TV or projector first.
+Leva uns dez minutos. Tenha à mão o nome da sua congregação e, antes de começar, conecte a TV ou o projetor.
 
-## Install M³ {#install}
+## Instalar o M³ {#install}
 
-[Download M³](/download) on the computer that shows the media, then open it. If several people use that computer with their own accounts, install M³ for all users.
+[Baixe o M³](/download) no computador que mostra a mídia e abra o programa. Se várias pessoas usam esse computador, cada uma com a própria conta, instale o M³ para todos os usuários.
 
-## Answer its questions {#first-questions}
+## Responder às perguntas {#first-questions}
 
-The first time it opens, M³ asks a few questions. You can change every answer later in the [settings](/settings-guide).
+Quando é aberto pela primeira vez, o M³ faz algumas perguntas. Você pode mudar qualquer resposta depois, nas [configurações](/settings-guide).
 
-1. **Language of M³**: the language of its buttons and menus. It can differ from the language of the media.
-2. **Type of profile**: choose `app:regular` for a congregation. `app:other` is for an assembly or a school, where you add all the media yourself.
-3. **Your congregation**: click `app:congregation-lookup` and type its name and city. M³ then fills in its language and its meeting days and times. If it isn't found, type them yourself.
-4. **Media language**: the language of the videos, songs and pictures.
-5. **Meeting days and times**: check them, since M³ prepares the media, the music and the countdown from them.
-6. **Songbook videos**: downloading them all in advance makes each week's media ready sooner. It needs a few more gigabytes on the disk.
-7. **Shared folder**: say yes if your congregation keeps files for meetings in Dropbox, OneDrive, iCloud Drive or Google Drive. [Here's how it works](/add-media#shared-folder).
-8. **Zoom and OBS Studio**: say yes to what your hall uses, or set it up later. [Which one do you need?](/zoom-obs)
+1. **Idioma do M³**: o idioma dos botões e menus. Pode ser diferente do idioma da mídia.
+2. **Tipo de perfil**: escolha `app:regular` para uma congregação. `app:other` serve para uma assembleia ou uma escola, em que você mesmo adiciona toda a mídia.
+3. **Sua congregação**: clique em `app:congregation-lookup` e digite o nome e a cidade dela. O M³ então preenche o idioma, os dias e os horários das reuniões. Se ela não for encontrada, digite você mesmo esses dados.
+4. **Idioma da mídia**: o idioma dos vídeos, cânticos e imagens.
+5. **Dias e horários das reuniões**: confira se estão certos, porque é com base neles que o M³ prepara a mídia, os cânticos de fundo e a contagem regressiva.
+6. **Vídeos do cancioneiro**: se você baixar todos com antecedência, a mídia de cada semana fica pronta mais cedo. Isso ocupa mais alguns gigabytes no disco.
+7. **Pasta compartilhada**: responda que sim se a sua congregação guarda arquivos para as reuniões no Dropbox, OneDrive, iCloud Drive ou Google Drive. [Veja como funciona](/add-media#shared-folder).
+8. **Zoom e OBS Studio**: responda que sim para o que o seu salão usa, ou configure isso depois. [De qual deles você precisa?](/zoom-obs)
 
-M³ then downloads the media of the coming meetings.
+Depois disso, o M³ baixa a mídia das próximas reuniões.
 
-## Put the media on the TV {#tv}
+## Mostrar a mídia na TV {#tv}
 
-1. Set the TV or projector to **extend** the computer's desktop, not to duplicate it, in the computer's display settings.
-2. In M³, click the button with a screen at the bottom of the window.
-3. Under `app:window-type`, choose `app:full-screen`. With more than two screens, also choose the one for the media.
+1. Nas configurações de tela do computador, escolha **estender** a área de trabalho para a TV ou o projetor, em vez de duplicar.
+2. No M³, clique no botão com uma tela, na parte de baixo da janela.
+3. Em `app:window-type`, escolha `app:full-screen`. Se houver mais de duas telas, escolha também a que vai mostrar a mídia.
 
-The TV now shows the yeartext. Between two items, that's what everyone sees.
+<AppPicture name="media-display" />
 
-If there's no such button, turn on [`app:enableMediaDisplayButton`](/settings-guide#media-display-button).
+A TV agora mostra o texto do ano. É isso que todos veem entre um item e outro.
 
-## Add the dates M³ can't know {#dates}
+Se esse botão não aparecer, ative a opção [`app:enableMediaDisplayButton`](/settings-guide#media-display-button).
 
-In the settings, under `app:congregationMeetings`:
+## Adicionar as datas que o M³ não tem como saber {#dates}
 
-- [`app:coWeek`](/settings-guide#circuit-overseer-week): that week, M³ moves the midweek meeting to Tuesday, and leaves out the Congregation Bible Study and the closing songs.
-- [`app:memorialDate`](/settings-guide#memorial-date): M³ prepares the picture to show during the Memorial.
-- [`app:meetingScheduleChangeDate`](/settings-guide#meeting-schedule-changes): new meeting days or times, from that date on. For a single week, also turn on `app:meetingScheduleChangeOnce`.
+Nas configurações, em `app:congregationMeetings`:
 
-## Try it before the meeting {#try-it}
+- [`app:coWeek`](/settings-guide#circuit-overseer-week): nessa semana, o M³ passa a reunião do meio de semana para terça-feira e deixa de fora o Estudo bíblico de congregação e os cânticos finais.
+- [`app:memorialDate`](/settings-guide#memorial-date): o M³ prepara a imagem que será mostrada durante a Celebração.
+- [`app:meetingScheduleChangeDate`](/settings-guide#meeting-schedule-changes): novos dias ou horários das reuniões, a partir dessa data. Se for só por uma semana, ative também `app:meetingScheduleChangeOnce`.
 
-1. Open the day of the next meeting. Its media should be there, without warnings.
-2. Play a video, and check its picture on the TV and its sound in the hall.
-3. Show a picture, then stop it. The yeartext should come back.
-4. If you use Zoom, check with someone at home that they see and hear the video.
+## Testar antes da reunião {#try-it}
 
-## More than one congregation or computer {#more}
+1. Abra o dia da próxima reunião. A mídia dela deve estar lá, sem nenhum aviso.
+2. Reproduza um vídeo e confira a imagem na TV e o som no salão.
+3. Mostre uma imagem e depois pare. O texto do ano deve voltar a aparecer.
+4. Se vocês usam o Zoom, confirme com alguém que esteja em casa se ele consegue ver e ouvir o vídeo.
 
-- **Several congregations or groups**: click `app:titles.profileSelection` at the bottom left. Each has its own profile, with its own meetings and settings.
-- **Another computer**: in the settings, under `app:advanced`, choose `app:export-profile-settings`. On the other computer, choose `app:import-profile-settings` in the first question.
-- **Settings that shouldn't be changed**: under `app:advanced`, [`app:settings-pin-title`](/settings-guide#settings-pin).
+## Mais de uma congregação ou computador {#more}
 
-## On a Mac {#mac}
+- **Várias congregações ou grupos**: clique em `app:titles.profileSelection`, no canto inferior esquerdo. Cada um tem o próprio perfil, com suas reuniões e configurações.
+- **Outro computador**: nas configurações, em `app:advanced`, escolha `app:export-profile-settings`. No outro computador, escolha `app:import-profile-settings` na primeira pergunta.
+- **Configurações que ninguém deve mudar**: em `app:advanced`, [`app:settings-pin-title`](/settings-guide#settings-pin).
 
-To present the website, M³ needs the permission to record the screen. If the TV stays black while you present it, even though it worked before an update:
+## No Mac {#mac}
 
-1. Open the Mac's **System Settings**, then **Privacy & Security**, then **Screen Recording**.
-2. Remove M³ from the list with the minus button, then add it again with the plus button.
-3. Open M³ again.
+Para apresentar o site, o M³ precisa de permissão para gravar a tela. Se a TV ficar preta quando você apresentar o site, mesmo que antes de uma atualização funcionasse:
+
+1. Abra os **Ajustes do Sistema** do Mac, depois **Privacidade e Segurança** e depois **Gravação de Tela**.
+2. Remova o M³ da lista com o botão de menos e adicione-o de novo com o botão de mais.
+3. Abra o M³ de novo.
