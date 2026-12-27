@@ -1,6 +1,6 @@
 # Fa’aturera’a o te mau ha’amāramaramara’a nō ni’a iā ’oe {#privacy-policy}
 
-Taio mahana e mana ai: 22 nō Titema 2026
+Effective date: December 26, 2026
 
 E porotarama tāmoni ’ore ’e puna matara te Meeting Media Manager (M³), tei hāmanihia e te mau rima tauturu. Te fa’ata’a nei teie fa’aturera’a e aha te mau ha’amāramaramara’a tā M³ e ha’apa’o ’e i hea te reira e haere ai. E mana teie fa’aturera’a i ni’a i te mau version ato’a o M³: te mau porotarama fa’atā’atira’a ’e te version Portable nō ni’a mai i teie tahua natirara, ’e te mau version i roto i te Microsoft Store ’e te Snap Store.
 
@@ -62,16 +62,17 @@ E fa’a’ohipa te feiā e ha’apa’o ra iā M³ i teie mau ha’amāramarama
 Nō te rave i tāna ’ohipa, e tū’ati M³ i te mau roro uira tāvini i raro nei. Mai te mau tahua natirara ato’a tā ’oe e haere, e nehenehe teie mau roro uira tāvini e ’ite i te vāhi noho IP o tō ’oe roro uira.
 
 - **Te tahua natirara mana a te mau Ite nō Iehova** ’e tōna mau roro uira tāvini nō te tātarira’a, nō te tātari i te mau media nō te putuputura’a ’e te mau papai, ’e tō rātou mau ha’amāramaramara’a. Te fa’aturera’a iho a taua tahua natirara ra nō te mau ha’amāramaramara’a te mana i ni’a i te mau mea tāna e fāri’i.
-- **GitHub**, te vāhi i reira M³ e piahia ai, nō te hi’opo’a ’e nō te tātari i te mau fa’ahoura’a o M³, ’e nō te fa’a’ite i te mau mea ’āpī i roto iāna. E fāri’i rā te mau version nō Microsoft Store ’e nō Snap Store i tō rātou mau fa’ahoura’a mai tō rātou iho fare toa mai.
+- **GitHub**, where M³ is published, to check for and download updates of M³, to show what's new in it and its developers' announcements, and to find the date of the Memorial. E fāri’i rā te mau version nō Microsoft Store ’e nō Snap Store i tō rātou mau fa’ahoura’a mai tō rātou iho fare toa mai.
 - **jsDelivr**, nō te tātari i te mau huru pāpa’ira’a e tītauhia e te tahi mau reo, ’e te tuha’a porotarama tā M³ e fa’a’ohipa nō te tai’o i te mau putu’ite PDF.
 - **Apple, Cloudflare, icanhazip.com ’e ipify.org**, nō te hi’opo’a ē ’ua tū’ati ānei tō ’oe roro uira i te itenati.
 - **Cloudflare, ’aore rā Apple mai te mea e’ita e nehenehe e tū’ati iā Cloudflare**, nō te ’ite i te hora tano, pēnei a’e ’ua hape te hora o tō ’oe roro uira. E nehenehe tā ’oe e tāpohe i te reira i roto i te mau fa’anahora’a a M³.
+- **ip-api.com**, only when a download fails, to find out which country your computer is in. This helps M³ tell an expected problem from an error.
 - **Sentry**, nō te hāpono i te mau ha’amāramaramara’a hi’opo’ara’a i ni’a nei.
 
 Mai te peu e fa’a’ohipa ’oe ia rātou, e ’ohipa ato’a M³ e teie mau mea, i ni’a i tō ’oe roro uira ’aore rā i ni’a i tō ’oe reni itenati nō te fare:
 
 - **Zoom:** E fa’atere M³ i te porotarama Zoom i ni’a i tō ’oe roro uira. ’Aita ’oia iho e hāpono i te hō’ē a’e mea i te mau roro uira tāvini a Zoom.
-- **OBS Studio:** E tū’ati M³ iā OBS Studio i ni’a i tō ’oe roro uira ’aore rā i ni’a i tō ’oe reni itenati nō te fare.
+- **OBS Studio:** M³ connects to OBS Studio on your computer.
 - **Te Hi’ora’a mai te ātea:** E fa’a’ohipa M³ i te hō’ē porotarama tāvini itenati iti i ni’a i tō ’oe reni itenati nō te fare, ’ia nehenehe te hō’ē tablet ’aore rā te hō’ē niuniu tā ’oe i tā’amu e fa’a’ite i te fa’atere-hora nō te putuputura’a, te tatau-i-raro nō te putuputura’a, te mau rima i fa’ateiteihia i roto ia Zoom ’e, ’ia fa’a’ohipa ’oe i te reira, te hōho’a ’aore rā te video e fa’a’itehia e te ha’amāramarama media (terā noa putu’ite, i te mau mātini i tā’amuhia ana’e, ’e i te taime noa e fa’a’itehia ’ai). E vaiihohia te mau mātini i tā’amuhia i ni’a ana’e i tā ’oe roro uira.
 
 ’Ia fa’a’ite ’oe i te tahua natirara mana a te mau Ite nō Iehova i roto i te ha’amāramarama o te tahua natirara o M³, e ’ohipa te reira mai i roto i te hō’ē porotarama itenati.
