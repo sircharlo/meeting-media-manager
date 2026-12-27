@@ -14,6 +14,7 @@ vi.mock('electron', () => ({
 }));
 
 vi.mock('src-electron/constants', () => ({
+  FULL_HD_RESOLUTION: [1920, 1080],
   HD_RESOLUTION: [1920, 1080],
   get PLATFORM() {
     return platform.value;
@@ -493,6 +494,134 @@ describe('window-media placement helpers', () => {
 
     expect(getDisplayMatching).not.toHaveBeenCalled();
     expect(result).toBe(-1);
+  });
+});
+
+describe('the choice between Windowed and Full Screen', () => {
+  const mainScreen = { height: 1080, width: 1920, x: 0, y: 0 };
+  const tvScreen = { height: 1080, width: 1920, x: 1920, y: 0 };
+  const windowedBounds = { height: 720, width: 1280, x: 2000, y: 100 };
+
+  const setUp = async ({ fullScreen = false, screenCount = 2 } = {}) => {
+    vi.resetModules();
+    const { getAllScreens, getWindowScreen } =
+      await import('src-electron/main/screen');
+    const setScreenCount = (count: number) =>
+      vi.mocked(getAllScreens).mockReturnValue(
+        [
+          { bounds: mainScreen, id: 1, mainWindow: true },
+          { bounds: tvScreen, id: 2, mainWindow: false },
+          { bounds: { ...tvScreen, x: 3840 }, id: 3, mainWindow: false },
+        ].slice(0, count) as never,
+      );
+    setScreenCount(screenCount);
+    vi.mocked(getWindowScreen).mockReturnValue(1);
+
+    const listeners: Record<string, () => void> = {};
+    let isFullScreen = fullScreen;
+    const window = {
+      getBounds: () => (isFullScreen ? tvScreen : windowedBounds),
+      isDestroyed: () => false,
+      isFullScreen: () => isFullScreen,
+      isMaximized: () => false,
+      off: vi.fn(),
+      once: vi.fn((event: string, listener: () => void) => {
+        listeners[event] = listener;
+      }),
+      removeListener: vi.fn(),
+      setAlwaysOnTop: vi.fn(),
+      setBounds: vi.fn(),
+      setFullScreen: vi.fn((value: boolean) => {
+        isFullScreen = value;
+        listeners[value ? 'enter-full-screen' : 'leave-full-screen']?.();
+      }),
+      setMaximizable: vi.fn(),
+    };
+
+    const media = await import('../window/window-media');
+    media.mediaWindowInfo.mediaWindow = window as never;
+    return { ...media, setScreenCount, window };
+  };
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockLoadWindowPrefs.mockResolvedValue(null);
+  });
+
+  it('stays windowed at startup when Windowed was chosen', async () => {
+    const { moveMediaWindow, setMediaWindowPrefersWindowed, window } =
+      await setUp();
+    setMediaWindowPrefersWindowed(true);
+
+    await moveMediaWindow();
+
+    expect(window.setFullScreen).not.toHaveBeenCalled();
+    expect(window.setBounds).not.toHaveBeenCalled();
+  });
+
+  it('stays windowed when a screen is connected', async () => {
+    const {
+      moveMediaWindow,
+      setMediaWindowPrefersWindowed,
+      setScreenCount,
+      window,
+    } = await setUp();
+    setMediaWindowPrefersWindowed(true);
+    await moveMediaWindow();
+
+    setScreenCount(3);
+    await moveMediaWindow();
+
+    expect(window.setFullScreen).not.toHaveBeenCalled();
+  });
+
+  it('goes back to windowed when full screen was restored against the choice', async () => {
+    const { moveMediaWindow, setMediaWindowPrefersWindowed, window } =
+      await setUp({ fullScreen: true });
+    setMediaWindowPrefersWindowed(true);
+
+    await moveMediaWindow();
+
+    expect(window.setFullScreen).toHaveBeenCalledExactlyOnceWith(false);
+  });
+
+  it('goes full screen at startup when Full Screen was chosen', async () => {
+    const { moveMediaWindow, setMediaWindowPrefersWindowed, window } =
+      await setUp();
+    setMediaWindowPrefersWindowed(false);
+
+    await moveMediaWindow();
+
+    expect(window.setFullScreen).toHaveBeenLastCalledWith(true);
+  });
+
+  it('waits for the choice before placing the window, then still goes full screen', async () => {
+    const { moveMediaWindow, setMediaWindowPrefersWindowed, window } =
+      await setUp();
+
+    await moveMediaWindow();
+    expect(window.setFullScreen).not.toHaveBeenCalled();
+
+    setMediaWindowPrefersWindowed(false);
+    await moveMediaWindow();
+    expect(window.setFullScreen).toHaveBeenLastCalledWith(true);
+  });
+
+  it('follows a choice made in the media display popup', async () => {
+    const {
+      moveMediaWindow,
+      setMediaWindowPrefersWindowed,
+      setScreenCount,
+      window,
+    } = await setUp({ fullScreen: true });
+    setMediaWindowPrefersWindowed(false);
+
+    await moveMediaWindow(1, false);
+    window.setFullScreen.mockClear();
+    setScreenCount(3);
+    await moveMediaWindow();
+
+    expect(window.setFullScreen).not.toHaveBeenCalled();
   });
 });
 

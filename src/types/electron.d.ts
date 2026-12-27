@@ -615,7 +615,11 @@ export interface ElectronApi {
   stopRemoteView: () => void;
   stopZoomHelper: () => void;
   toggleAuthorizedClose: (authorized: boolean) => void;
-  toggleMediaWindow: (show: boolean, enableFadeTransitions?: boolean) => void;
+  toggleMediaWindow: (
+    show: boolean,
+    enableFadeTransitions?: boolean,
+    prefersWindowed?: boolean,
+  ) => void;
   toggleTimerWindow: (show: boolean) => void;
   unregisterAllShortcuts: () => void;
   unregisterShortcut: (shortcut: string) => void;
