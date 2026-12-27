@@ -42,6 +42,8 @@ const { lang } = useDocsText();
 .app-screenshot img {
   display: block;
   height: auto;
+  /* Not the text's margin around images. */
+  margin: 0;
   width: 100%;
 }
 

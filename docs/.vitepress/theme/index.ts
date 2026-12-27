@@ -5,12 +5,14 @@ import '@fontsource-variable/noto-sans';
 import DefaultTheme from 'vitepress/theme-without-fonts';
 import { defineAsyncComponent, h } from 'vue';
 
+import AppPicture from './components/AppPicture.vue';
 import DownloadPicker from './components/DownloadPicker.vue';
 import HomePage from './components/HomePage.vue';
 import './style.css';
 
 export default {
   enhanceApp({ app }) {
+    app.component('AppPicture', AppPicture);
     app.component('DownloadPicker', DownloadPicker);
     // The interactive demos (docs/demos), for the pages that show one: loaded
     // with those pages only.
