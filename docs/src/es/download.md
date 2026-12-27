@@ -21,7 +21,7 @@ Usa los enlaces de abajo para descargar la versión más reciente de Meeting Med
 
 M³ busca actualizaciones por sí solo. Las versiones de Microsoft Store y Snap Store se actualizan desde su tienda.
 
-If M³ won't open after an update, [here's how to repair it](/fix-a-problem#update). No lo desinstales primero: eso también borra su configuración.
+Si M³ no se abre después de una actualización, [aquí se explica cómo repararlo](/fix-a-problem#update). No lo desinstales primero: eso también borra su configuración.
 
 ## Requisitos {#requirements}
 
