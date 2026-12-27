@@ -27,6 +27,8 @@ M³ nato prenese multimedijsko vsebino za prihajajoče shode.
 2. V M³ klikni gumb z ikono zaslona na dnu okna.
 3. Pod `app:window-type` izberi `app:full-screen`. Če uporabljaš več kot dva zaslona, izberi tudi zaslon za prikaz multimedijske vsebine.
 
+<AppPicture name="media-display" />
+
 Na televizorju je zdaj prikazan letni stavek. To občinstvo vidi med prikazovanjem posameznih multimedijskih datotek.
 
 Če takšnega gumba ni, vklopi [`app:enableMediaDisplayButton`](/settings-guide#media-display-button).
