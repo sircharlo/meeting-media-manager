@@ -697,6 +697,7 @@
   "meetingQuickActionsAllowDismiss": "Дозволити закривати панелі",
   "meetingQuickActionsAllowDismiss-explain": "Якщо цю опцію вимкнено, панелі перед зібранням і після нього не можна закрити. Після зібрання вони все одно закриваються самі.",
   "meeting-schedule-already-up-to-date": "Ваш розклад зібрань уже відповідає офіційному веб-сайту.",
+  "meeting-schedule-change-already-set": "A meeting schedule change is already set for {date}, so M³ didn’t check the official website. It will check again after that.",
   "meeting-schedule-change-applied": "Заплановану зміну часу зібрання застосовано.",
   "meeting-schedule-sync-unavailable": "Не вдалося перевірити оновлення розкладу зібрань на офіційному веб-сайті. Переконайтеся, що ви підключені до інтернету і що назву збору вказано правильно.",
   "meeting-song-check-add-song": "Додати пісню",

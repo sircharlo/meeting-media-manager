@@ -697,6 +697,7 @@
   "meetingQuickActionsAllowDismiss": "E fa’ati’a i te fa’a’orera’a i te mau ’āfata",
   "meetingQuickActionsAllowDismiss-explain": "’Ia ’ore teie e fa’a’ohipahia, e’ita e nehenehe e fa’a’ore i te mau ’āfata nō mua ’e nō muri mai i te putuputura’a. E ’ōpani noa rātou iho i muri a’e i te putuputura’a.",
   "meeting-schedule-already-up-to-date": "Te vai ra tā ’oe tāpura putuputura’a i teie nei i ni’a i te faito e au i te tahua natirara ti’a.",
+  "meeting-schedule-change-already-set": "A meeting schedule change is already set for {date}, so M³ didn’t check the official website. It will check again after that.",
   "meeting-schedule-change-applied": "’Ua fa’amanahia te tauira’a hora putuputura’a.",
   "meeting-schedule-sync-unavailable": "’Aita i ti’a ia hi’opoa i te tahua natirara ti’a nō te mau fa’ahou-ra’a o te tāpura putuputura’a. A hi’o na e te mau ra’a ra ’oe i ni’a i te itenati e e tano maita’i te i’oa o tā ’oe amuiraa.",
   "meeting-song-check-add-song": "’A tu’u i te hīmene",

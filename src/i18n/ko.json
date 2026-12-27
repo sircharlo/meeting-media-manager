@@ -697,6 +697,7 @@
   "meetingQuickActionsAllowDismiss": "패널 닫기 허용",
   "meetingQuickActionsAllowDismiss-explain": "이 옵션이 꺼져 있으면 집회 전 및 집회 후 패널을 닫을 수 없습니다. 하지만 패널은 집회가 끝나면 자동으로 닫힙니다.",
   "meeting-schedule-already-up-to-date": "이미 공식 웹사이트와 집회 일정이 동일합니다.",
+  "meeting-schedule-change-already-set": "A meeting schedule change is already set for {date}, so M³ didn’t check the official website. It will check again after that.",
   "meeting-schedule-change-applied": "예약된 집회 시간 변경이 적용되었습니다.",
   "meeting-schedule-sync-unavailable": "공식 웹사이트에서 집회 일정을 확인할 수 없습니다. 네트워크 상태와 회중 명이 올바른지 확인하여 주십시오.",
   "meeting-song-check-add-song": "노래 추가",

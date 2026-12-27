@@ -697,6 +697,7 @@
   "meetingQuickActionsAllowDismiss": "Luba paneelide sulgemine",
   "meetingQuickActionsAllowDismiss-explain": "Kui see on välja lülitatud, ei saa koosolekueelset ja -järgset paneeli sulgeda. Pärast koosolekut sulguvad need siiski iseenesest.",
   "meeting-schedule-already-up-to-date": "Sinu koosolekute ajakava on juba ametliku veebisaidiga kooskõlas.",
+  "meeting-schedule-change-already-set": "A meeting schedule change is already set for {date}, so M³ didn’t check the official website. It will check again after that.",
   "meeting-schedule-change-applied": "Koosoleku aeg on muudetud.",
   "meeting-schedule-sync-unavailable": "Koosolekute ajakava uuendusi ei õnnestunud ametlikult veebisaidilt kontrollida. Veendu, et oled internetiga ühendatud ja et koguduse nimi on õigesti määratud.",
   "meeting-song-check-add-song": "Lisa laul",
