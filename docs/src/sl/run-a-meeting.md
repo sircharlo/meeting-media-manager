@@ -8,42 +8,42 @@ M³ odpri dovolj zgodaj, na primer pol ure prej, da lahko še urediš, če kaj m
 
 1. **Preveri seznam.** Pri vsaki datoteki vidiš sličico in gumb za predvajanje. Če M³ sporoči, da nekaj manjka, [naredi tole](/fix-a-problem#media-missing).
 2. **Look at the TV.** It should show the yeartext.
-3. **Let the music play.** Background music starts by itself before the meeting and stops just before it begins. Its button at the bottom of the window shows the time that's left.
-4. **Go through the checklist.** M³ shows a panel with what's left to do before the meeting. You can [change its tasks](/settings-guide#before-after-meeting-quick-actions) to match those of your hall.
+3. **Pusti, da se predvaja glasba.** Glasba v ozadju se pred shodom začne predvajati samodejno in se ustavi tik pred njegovim začetkom. Gumb na dnu okna prikazuje preostali čas.
+4. **Preglej kontrolni seznam.** M³ prikaže okno z opravili, ki jih je treba opraviti pred shodom. [Naloge lahko prilagodiš](/settings-guide#before-after-meeting-quick-actions) potrebam svoje kraljestvene dvorane.
 
-## Show something {#show}
+## Prikaz multimedijske vsebine {#show}
 
-Click the play button of an item. It shows on the TV at once.
+Klikni gumb za predvajanje multimedijske datoteke. Vsebina se takoj prikaže na televizorju.
 
-- **A video or a song** goes back to the yeartext when it ends. To end it sooner, click the stop button.
-- **A picture** stays until you stop it, or until you show the next item.
-- **To zoom in on a picture**, use the buttons on its thumbnail, or hold **Ctrl** and turn the mouse wheel. Then drag the thumbnail to move the picture.
+- Ko se predvajanje **videoposnetka ali pesmi** konča, se znova prikaže letni stavek. Če želiš predvajanje končati prej, klikni gumb za ustavitev.
+- **Slika** ostane prikazana, dokler je ne izklopiš ali prikažeš naslednje multimedijske datoteke.
+- Če želiš **povečati sliko**, uporabi gumbe na njeni predogledni sličici ali pridrži **Ctrl** in zavrti kolešček miške. Nato povleci predogledno sličico, da premakneš prikaz slike.
 
-To go from item to item, play, pause and stop with the keyboard, turn on [`app:enableKeyboardShortcuts`](/settings-guide#enable-keyboard-shortcuts) and choose the keys. They work even while another program is in front.
+Če želiš s tipkovnico prehajati med multimedijskimi datotekami ter upravljati predvajanje, premor in ustavitev, vklopi možnost [`app:enableKeyboardShortcuts`](/settings-guide#enable-keyboard-shortcuts) in izberi tipke. Bližnjice delujejo tudi, ko je v ospredju drug program.
 
-## Hide the media display {#hide}
+## Skrij multimedijski zaslon {#hide}
 
-To show what's behind M³ on the TV, such as Zoom's window, click the button with a screen at the bottom of the window, then `app:hide-media-display`. The same button brings the yeartext back.
+Če želiš na televizorju prikazati vsebino, ki je za oknom M³, na primer okno Zooma, klikni gumb z ikono zaslona na dnu okna in nato `app:hide-media-display`. Z istim gumbom lahko znova prikažeš letni stavek.
 
-For a part presented by someone on Zoom, [M³ can do more](/zoom-obs#remote-part).
+Za točko, ki jo predstavlja nekdo prek Zooma, [M³ ponuja še dodatne možnosti](/zoom-obs#remote-part).
 
-## Present the website {#website}
+## Prikaz spletnega mesta {#website}
 
-1. On the left, click `app:titles.presentWebsite`.
-2. Click `app:open-website`. The website opens in its own window, which only you see.
-3. Go to the page you need.
-4. Click `app:start-mirroring`. The TV now shows that window, with a large pointer that's easy to follow.
-5. When you're done, click `app:stop-mirroring`.
+1. Na levi klikni `app:titles.presentWebsite`.
+2. Klikni `app:open-website`. Spletno mesto se odpre v ločenem oknu, ki ga vidiš samo ti.
+3. Odpri želeno stran.
+4. Klikni `app:start-mirroring`. Na televizorju se zdaj prikaže to okno z velikim kazalcem, ki mu je lahko slediti.
+5. Ko končaš, klikni `app:stop-mirroring`.
 
-Only the official website of Jehovah's Witnesses can be presented.
+Prikazovati je mogoče samo uradno spletno mesto Jehovovih prič.
 
-## After the meeting {#after}
+## Po shodu {#after}
 
-After the concluding prayer, start the music again with the button that M³ shows, or with the music button at the bottom of the window. A second checklist helps you leave the hall as it should be.
+Po sklepni molitvi znova zaženi predvajanje glasbe v ozadju z gumbom, ki ga prikaže M³, ali z gumbom za glasbo na dnu okna. Drugi kontrolni seznam ti pomaga poskrbeti, da bo kraljestvena dvorana ob odhodu ustrezno pripravljena.
 
-## Record the meeting {#record}
+## Snemanje shoda {#record}
 
-M³ doesn't record by itself, but it can start and stop the program that does:
+M³ nima vgrajenega snemalnika, lahko pa zažene in ustavi program, ki snema:
 
-- **OBS Studio**: turn on [`app:obsEnableRecordingControls`](/settings-guide#obs-enable-recording-controls).
-- **Another program**: turn on [`app:recordingEnable`](/settings-guide#enable-external-recording-app-integration), then enter the shortcuts that start and stop it.
+- **OBS Studio**: vklopi [`app:obsEnableRecordingControls`](/settings-guide#obs-enable-recording-controls).
+- **Drug program**: vklopi [`app:recordingEnable`](/settings-guide#enable-external-recording-app-integration), nato vnesi tipkovne bližnjice za začetek in ustavitev snemanja.
