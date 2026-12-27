@@ -1,6 +1,6 @@
 # Política de privacidade {#privacy-policy}
 
-Data de entrada em vigor: 22 de dezembro de 2026
+Effective date: December 26, 2026
 
 O Meeting Media Manager (M³) é uma aplicação gratuita e de código aberto, feita por voluntários. Esta política explica que dados o M³ trata e para onde vão. Aplica-se a todas as versões do M³: os instaladores e a versão portátil deste site, e as versões da Microsoft Store e da Snap Store.
 
@@ -62,16 +62,17 @@ Os responsáveis pela manutenção do M³ utilizam estes dados apenas para encon
 Para fazer o seu trabalho, o M³ liga-se aos servidores abaixo. Como acontece com qualquer site que visite, estes servidores podem ver o endereço IP do seu computador.
 
 - **O site oficial das Testemunhas de Jeová** e os respetivos servidores de download, para descarregar a multimédia e as publicações das reuniões, e as respetivas informações. A política de privacidade do próprio site aplica-se ao que este recebe.
-- **GitHub**, onde o M³ é publicado, para procurar e descarregar atualizações do M³ e para mostrar as suas novidades. Já as versões da Microsoft Store e da Snap Store recebem as atualizações da respetiva loja.
+- **GitHub**, where M³ is published, to check for and download updates of M³, to show what's new in it and its developers' announcements, and to find the date of the Memorial. Já as versões da Microsoft Store e da Snap Store recebem as atualizações da respetiva loja.
 - **jsDelivr**, para descarregar os tipos de letra de que algumas línguas precisam e o componente que o M³ utiliza para ler ficheiros PDF.
 - **Apple, Cloudflare, icanhazip.com e ipify.org**, para verificar se o seu computador está ligado à Internet.
 - **Cloudflare, ou Apple se não for possível aceder à Cloudflare**, para obter a hora certa, caso o relógio do seu computador esteja errado. Pode desativar isto nas definições do M³.
+- **ip-api.com**, only when a download fails, to find out which country your computer is in. This helps M³ tell an expected problem from an error.
 - **Sentry**, para enviar os dados de diagnóstico descritos acima.
 
 Se os utilizar, o M³ também funciona com os seguintes, no seu computador ou na sua rede local:
 
 - **Zoom:** o M³ controla a aplicação Zoom no seu computador. O próprio M³ não envia nada para os servidores do Zoom.
-- **OBS Studio:** o M³ liga-se ao OBS Studio no seu computador ou na sua rede local.
+- **OBS Studio:** M³ connects to OBS Studio on your computer.
 - **A vista remota:** o M³ executa um pequeno servidor web na sua rede local, para que um tablet ou telemóvel que emparelhou com ele possa mostrar o temporizador da reunião, a contagem decrescente para a reunião, as mãos levantadas no Zoom e, se a ativar, a imagem ou o vídeo que a janela de multimédia mostra (apenas esse ficheiro, apenas aos dispositivos emparelhados e apenas enquanto é mostrado). Os dispositivos emparelhados ficam guardados apenas no seu computador.
 
 Quando mostra o site oficial das Testemunhas de Jeová na janela do site do M³, este funciona como num navegador de Internet.
