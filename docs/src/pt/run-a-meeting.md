@@ -15,35 +15,37 @@ Abra o M³ com tempo para resolver o que estiver faltando, por exemplo meia hora
 
 Clique no botão de reproduzir de um item. Ele aparece na TV na hora.
 
+<AppPicture name="main-window" />
+
 - **Um vídeo ou um cântico** dá lugar ao texto do ano quando termina. Para terminar antes, clique no botão de parar.
 - **Uma imagem** fica na TV até você parar ou mostrar o próximo item.
-- **Para dar zoom em uma imagem**, use os botões na miniatura dela, ou segure **Ctrl** e gire a roda do mouse. Then drag the thumbnail to move the picture.
+- **Para dar zoom em uma imagem**, use os botões na miniatura dela, ou segure **Ctrl** e gire a roda do mouse. Depois, arraste a miniatura para mover a imagem.
 
-To go from item to item, play, pause and stop with the keyboard, turn on [`app:enableKeyboardShortcuts`](/settings-guide#enable-keyboard-shortcuts) and choose the keys. They work even while another program is in front.
+Para passar de um item a outro, reproduzir, pausar e parar pelo teclado, ative a opção [`app:enableKeyboardShortcuts`](/settings-guide#enable-keyboard-shortcuts) e escolha as teclas. Elas funcionam mesmo quando outro programa está na frente.
 
-## Hide the media display {#hide}
+## Ocultar a janela de mídia {#hide}
 
-To show what's behind M³ on the TV, such as Zoom's window, click the button with a screen at the bottom of the window, then `app:hide-media-display`. The same button brings the yeartext back.
+Para mostrar na TV o que está atrás do M³, como a janela do Zoom, clique no botão com uma tela, na parte de baixo da janela, e depois em `app:hide-media-display`. O mesmo botão traz o texto do ano de volta.
 
-For a part presented by someone on Zoom, [M³ can do more](/zoom-obs#remote-part).
+Se alguém no Zoom for apresentar uma parte, [o M³ pode ajudar ainda mais](/zoom-obs#remote-part).
 
-## Present the website {#website}
+## Apresentar o site {#website}
 
-1. On the left, click `app:titles.presentWebsite`.
-2. Click `app:open-website`. The website opens in its own window, which only you see.
-3. Go to the page you need.
-4. Click `app:start-mirroring`. The TV now shows that window, with a large pointer that's easy to follow.
-5. When you're done, click `app:stop-mirroring`.
+1. No lado esquerdo, clique em `app:titles.presentWebsite`.
+2. Clique em `app:open-website`. O site abre em uma janela própria, que só você vê.
+3. Vá até a página desejada.
+4. Clique em `app:start-mirroring`. A TV agora mostra essa janela, com um ponteiro grande, fácil de acompanhar.
+5. Quando terminar, clique em `app:stop-mirroring`.
 
-Only the official website of Jehovah's Witnesses can be presented.
+Só é possível apresentar o site oficial das Testemunhas de Jeová.
 
-## After the meeting {#after}
+## Depois da reunião {#after}
 
-After the concluding prayer, start the music again with the button that M³ shows, or with the music button at the bottom of the window. A second checklist helps you leave the hall as it should be.
+Depois da oração final, inicie de novo os cânticos de fundo com o botão que o M³ mostra ou com o botão dos cânticos, na parte de baixo da janela. Uma segunda lista de verificação ajuda você a deixar o salão em ordem.
 
-## Record the meeting {#record}
+## Gravar a reunião {#record}
 
-M³ doesn't record by itself, but it can start and stop the program that does:
+O M³ não grava a reunião, mas pode iniciar e parar o programa que faz isso:
 
-- **OBS Studio**: turn on [`app:obsEnableRecordingControls`](/settings-guide#obs-enable-recording-controls).
-- **Another program**: turn on [`app:recordingEnable`](/settings-guide#enable-external-recording-app-integration), then enter the shortcuts that start and stop it.
+- **OBS Studio**: ative a opção [`app:obsEnableRecordingControls`](/settings-guide#obs-enable-recording-controls).
+- **Outro programa**: ative a opção [`app:recordingEnable`](/settings-guide#enable-external-recording-app-integration) e informe os atalhos que iniciam e param a gravação.
