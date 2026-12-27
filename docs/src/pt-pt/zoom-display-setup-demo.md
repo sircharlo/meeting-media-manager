@@ -13,4 +13,4 @@ Antes de uma reunião em que alguém vai apresentar uma parte a partir do Zoom, 
 
 Nada aqui é guardado e nada é enviado para lado nenhum. **Começar de novo** volta ao início, e também pode experimentar a reunião de fim de semana. Para mostrar esta demonstração a alguém, envie-lhe o link desta página.
 
-Para saber mais, consulte [Passos das Partes no Zoom](/user-guide#zoom-part-steps) e [Ajudar a Configurar o Zoom para os Participantes Remotos](/settings-guide#zoom-display-setup-help).
+To learn more, see [When someone on Zoom has a part](/zoom-obs#remote-part) and [Help Set Up Zoom for Remote Participants](/settings-guide#zoom-display-setup-help).
