@@ -47,6 +47,8 @@ Kui nädal on läbi, kustutab M³ selle nädala kaustad **kõigi jaoks, kellega 
 - **Meeldetuletus, millal midagi näidata**: kui [`app:enableMediaItemNotes`](/settings-guide#enable-media-item-notes) on sisse lülitatud, saad kirjutada märkme, mida näed ainult sina, näiteks kõneleja viimased sõnad enne videot.
 - **Vea tagasivõtmine**: kui [`app:enableMediaListUndo`](/settings-guide#enable-media-list-undo) on sisse lülitatud, vajuta **Ctrl+Z**.
 
+<AppPicture name="item-menu" />
+
 Päeval, mil koosolekut pole, saad valikuga `app:edit-sections` jagada loendi osadeks nii, nagu soovid, näiteks eriprogrammi jaoks.
 
 ## Esita ainult osa videost {#trim}
@@ -62,6 +64,8 @@ Kui tahad jälle kogu videot esitada, klõpsa samas vaates `app:reset`.
 ## Suurenda pilti ette {#zoom-in}
 
 Vali pildi menüüst `app:media-prepare`. Suurenda hiirerattaga ja lohista siis pilti nii, et oluline oleks näha. Täpselt nii ilmub see ka telerisse.
+
+<AppPicture name="prepare" />
 
 ## Salvesta meedia kausta {#export}
 
