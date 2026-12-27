@@ -21,7 +21,7 @@ Folosește linkurile de mai jos pentru a descărca cea mai recentă versiune a M
 
 M³ caută singur actualizări. Versiunile din Microsoft Store și Snap Store sunt actualizate de magazinul respectiv.
 
-If M³ won't open after an update, [here's how to repair it](/fix-a-problem#update). Nu îl dezinstala mai întâi: astfel se șterg și setările.
+Dacă M³ nu se mai deschide după o actualizare, [iată cum îl repari](/fix-a-problem#update). Nu îl dezinstala mai întâi: astfel se șterg și setările.
 
 ## Cerințe {#requirements}
 

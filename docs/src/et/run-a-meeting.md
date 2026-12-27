@@ -1,49 +1,49 @@
-# Run a meeting {#run-a-meeting}
+# Kasuta koosolekul {#run-a-meeting}
 
-What to do before, during and after a meeting, in the order you'll need it.
+Mida teha enne koosolekut, selle ajal ja pärast seda, õiges järjekorras.
 
-## Before the meeting {#before}
+## Enne koosolekut {#before}
 
-Open M³ early enough to fix what might be missing, half an hour before for example. It opens on the day of the meeting.
+Ava M³ piisavalt vara, näiteks pool tundi enne koosolekut, et jõuaksid puuduva korda teha. See avaneb koosoleku päeva peal.
 
-1. **Check the list.** Each item shows its picture and its play button. If M³ says that something is missing, [here's what to do](/fix-a-problem#media-missing).
-2. **Look at the TV.** It should show the yeartext.
-3. **Let the music play.** Background music starts by itself before the meeting and stops just before it begins. Its button at the bottom of the window shows the time that's left.
-4. **Go through the checklist.** M³ shows a panel with what's left to do before the meeting. You can [change its tasks](/settings-guide#before-after-meeting-quick-actions) to match those of your hall.
+1. **Vaata loend üle.** Iga elemendi juures on selle pilt ja esitusnupp. Kui M³ ütleb, et midagi on puudu, [vaata siit, mida teha](/fix-a-problem#media-missing).
+2. **Vaata telerit.** Seal peaks olema aastatekst.
+3. **Lase muusikal mängida.** Taustamuusika hakkab enne koosolekut ise mängima ja lõpeb vahetult enne koosoleku algust. Akna allosas olev muusikanupp näitab, kui palju aega on jäänud.
+4. **Käi kontrollnimekiri läbi.** M³ näitab paneeli, kus on kirjas, mida on enne koosolekut veel vaja teha. Saad [selle ülesandeid muuta](/settings-guide#before-after-meeting-quick-actions), et need sobiksid sinu saaliga.
 
-## Show something {#show}
+## Näita midagi {#show}
 
-Click the play button of an item. It shows on the TV at once.
+Klõpsa elemendi esitusnuppu. See ilmub kohe telerisse.
 
-- **A video or a song** goes back to the yeartext when it ends. To end it sooner, click the stop button.
-- **A picture** stays until you stop it, or until you show the next item.
-- **To zoom in on a picture**, use the buttons on its thumbnail, or hold **Ctrl** and turn the mouse wheel. Then drag the thumbnail to move the picture.
+- **Video või laulu** lõppedes tuleb aastatekst tagasi. Kui tahad selle varem lõpetada, klõpsa peatamisnuppu.
+- **Pilt** jääb ekraanile, kuni sa selle peatad või järgmist elementi näitad.
+- **Pildi suurendamiseks** kasuta selle pisipildil olevaid nuppe või hoia all klahvi **Ctrl** ja keera hiireratast. Seejärel lohista pisipilti, et pilti liigutada.
 
-To go from item to item, play, pause and stop with the keyboard, turn on [`app:enableKeyboardShortcuts`](/settings-guide#enable-keyboard-shortcuts) and choose the keys. They work even while another program is in front.
+Kui tahad klaviatuuriga ühelt elemendilt teisele liikuda ning meediat esitada, pausile panna ja peatada, lülita sisse [`app:enableKeyboardShortcuts`](/settings-guide#enable-keyboard-shortcuts) ja vali klahvid. Need töötavad ka siis, kui ees on mõni muu programm.
 
-## Hide the media display {#hide}
+## Peida meediaaken {#hide}
 
-To show what's behind M³ on the TV, such as Zoom's window, click the button with a screen at the bottom of the window, then `app:hide-media-display`. The same button brings the yeartext back.
+Kui tahad teleris näidata seda, mis on M³ taga, näiteks Zoomi akent, klõpsa akna allosas ekraani kujutisega nuppu ja siis `app:hide-media-display`. Sama nupuga saad aastateksti tagasi tuua.
 
-For a part presented by someone on Zoom, [M³ can do more](/zoom-obs#remote-part).
+Kui keegi esitab oma osa Zoomi kaudu, [saab M³ rohkem aidata](/zoom-obs#remote-part).
 
-## Present the website {#website}
+## Esitle veebisaiti {#website}
 
-1. On the left, click `app:titles.presentWebsite`.
-2. Click `app:open-website`. The website opens in its own window, which only you see.
-3. Go to the page you need.
-4. Click `app:start-mirroring`. The TV now shows that window, with a large pointer that's easy to follow.
-5. When you're done, click `app:stop-mirroring`.
+1. Klõpsa vasakul `app:titles.presentWebsite`.
+2. Klõpsa `app:open-website`. Veebisait avaneb eraldi aknas, mida näed ainult sina.
+3. Mine lehele, mida sul on vaja.
+4. Klõpsa `app:start-mirroring`. Teler näitab nüüd seda akent koos suure kursoriga, mida on lihtne jälgida.
+5. Kui oled lõpetanud, klõpsa `app:stop-mirroring`.
 
-Only the official website of Jehovah's Witnesses can be presented.
+Esitleda saab ainult Jehoova tunnistajate ametlikku veebisaiti.
 
-## After the meeting {#after}
+## Pärast koosolekut {#after}
 
-After the concluding prayer, start the music again with the button that M³ shows, or with the music button at the bottom of the window. A second checklist helps you leave the hall as it should be.
+Pärast lõpupalvet lülita muusika uuesti sisse nupuga, mida M³ näitab, või akna allosas oleva muusikanupuga. Teine kontrollnimekiri aitab sul saali korda jätta.
 
-## Record the meeting {#record}
+## Salvesta koosolek {#record}
 
-M³ doesn't record by itself, but it can start and stop the program that does:
+M³ ise ei salvesta, kuid see saab käivitada ja peatada programmi, mis seda teeb:
 
-- **OBS Studio**: turn on [`app:obsEnableRecordingControls`](/settings-guide#obs-enable-recording-controls).
-- **Another program**: turn on [`app:recordingEnable`](/settings-guide#enable-external-recording-app-integration), then enter the shortcuts that start and stop it.
+- **OBS Studio**: lülita sisse [`app:obsEnableRecordingControls`](/settings-guide#obs-enable-recording-controls).
+- **Mõni muu programm**: lülita sisse [`app:recordingEnable`](/settings-guide#enable-external-recording-app-integration) ja sisesta kiirklahvid, mis selle käivitavad ja peatavad.

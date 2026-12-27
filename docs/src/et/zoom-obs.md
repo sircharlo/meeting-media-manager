@@ -1,73 +1,73 @@
-# Zoom and OBS Studio {#zoom-obs}
+# Zoom ja OBS Studio {#zoom-obs}
 
-M³ can show the media to those who attend on Zoom at the same time as on the TV. How depends on what your hall uses.
+M³ saab näidata meediat neile, kes on koosolekul Zoomi kaudu, samal ajal kui see on teleris. Kuidas see käib, sõltub sellest, mida sinu saalis kasutatakse.
 
-## Which one do you need? {#which}
+## Kumba sul on vaja? {#which}
 
-- **Zoom alone, on Windows**: use the [Zoom Meeting Manager](#zoom-manager). It shares the picture and the sound, and takes care of Zoom around the meeting.
-- **Zoom alone, on a Mac or Linux**: use the [sharing shortcut](#zoom-shortcut).
-- **OBS Studio sends the hall's video to Zoom**: [connect M³ to OBS Studio](#obs). It changes scenes for you, but doesn't carry the sound.
-- **OBS Studio, but the videos aren't smooth or have no sound on Zoom**: use both. [OBS Studio shows the pictures and Zoom shares the videos](#both).
+- **Ainult Zoom, Windowsis**: kasuta [Zoomi koosolekuhaldurit](#zoom-manager). See jagab pilti ja heli ning hoolitseb Zoomi eest enne koosolekut, selle ajal ja pärast seda.
+- **Ainult Zoom, Macis või Linuxis**: kasuta [jagamise kiirklahvi](#zoom-shortcut).
+- **OBS Studio saadab saali video Zoomi**: [ühenda M³ OBS Studioga](#obs). See vahetab stseene sinu eest, kuid ei edasta heli.
+- **OBS Studio, kuid videod on Zoomis hakitud või ilma helita**: kasuta mõlemat. [OBS Studio näitab pilte ja Zoom jagab videoid](#both).
 
-## Zoom Meeting Manager {#zoom-manager}
+## Zoomi koosolekuhaldur {#zoom-manager}
 
-On Windows, M³ can work Zoom's buttons for you: open the meeting, turn on the microphone and the camera, mute everyone when the meeting starts, let them unmute afterwards, and share the media. It's new and still in beta.
+Windowsis saab M³ Zoomi nuppe sinu eest vajutada: avada koosoleku, lülitada sisse mikrofoni ja kaamera, vaigistada koosoleku alguses kõik, lubada neil hiljem heli sisse lülitada ja jagada meediat. See on uus ja veel beetaversioonis.
 
-1. Open your congregation's meeting in Zoom, as its host.
-2. In the settings, under `app:integrations`, turn on [`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable).
-3. Follow the assistant. It tries everything with you, then asks what M³ should do.
+1. Ava Zoomis oma koguduse koosolek selle korraldajana.
+2. Lülita seadete jaotises `app:integrations` sisse [`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable).
+3. Järgi abilise juhiseid. Abiline proovib koos sinuga kõik läbi ja küsib siis, mida M³ peaks tegema.
 
-Before each meeting, M³ can check that everything still works. If something doesn't, it says what, and leaves Zoom to you. While M³ is working Zoom's buttons, don't touch the mouse: it only takes a few seconds.
+Enne iga koosolekut saab M³ kontrollida, kas kõik ikka töötab. Kui midagi ei tööta, ütleb M³, mis see on, ja jätab Zoomi sinu juhtida. Ära puuduta hiirt ajal, mil M³ Zoomi nuppe vajutab: see kestab vaid mõne sekundi.
 
-After Zoom is updated or its language is changed, M³ may ask you to go through the assistant again.
+Pärast Zoomi uuendamist või selle keele muutmist võib M³ paluda sul abilise uuesti läbi teha.
 
-## Sharing with a shortcut {#zoom-shortcut}
+## Jagamine kiirklahviga {#zoom-shortcut}
 
-On any system, M³ can press Zoom's shortcut to start and stop sharing:
+Igas süsteemis saab M³ vajutada Zoomi kiirklahvi, et jagamist alustada ja lõpetada:
 
-1. In Zoom's settings, under **Keyboard shortcuts**, find the one that starts and stops screen sharing. Turn on **Global shortcut** for it.
-2. In M³'s settings, under `app:integrations`, turn on [`app:zoomEnable`](/settings-guide#enable-zoom) and enter the same shortcut.
-3. Play a video. The first time, Zoom asks what to share: choose the screen or the window that shows the media, and turn on **Share sound**.
+1. Otsi Zoomi seadete jaotisest **Keyboard shortcuts** üles kiirklahv, mis alustab ja lõpetab ekraani jagamise. Lülita selle juures sisse **Global shortcut**.
+2. Lülita M³ seadete jaotises `app:integrations` sisse [`app:zoomEnable`](/settings-guide#enable-zoom) ja sisesta sama kiirklahv.
+3. Esita mõni video. Esimesel korral küsib Zoom, mida jagada: vali ekraan või aken, mis meediat näitab, ja lülita sisse **Share sound**.
 
-During the meeting, let M³ stop the sharing. If you stop it in Zoom yourself, M³ doesn't know it, and the next item does the opposite of what you expect.
+Lase koosoleku ajal jagamine lõpetada M³-l. Kui lõpetad selle ise Zoomis, ei saa M³ sellest teada ja järgmise elemendi puhul juhtub vastupidine sellele, mida ootad.
 
 ## OBS Studio {#obs}
 
-1. In OBS Studio, open **Tools**, then **WebSocket Server Settings**. Turn on the server and copy its port and password. There's nothing to install: it's part of OBS Studio since version 28.
-2. In OBS Studio, have at least two scenes: one that shows the platform, and one that captures M³'s media window.
-3. In M³'s settings, under `app:integrations`, turn on [`app:obsEnable`](/settings-guide#enable-obs). Enter the port and the password.
-4. Choose the scenes. M³ goes to the media scene when something plays, then back to the platform.
+1. Ava OBS Studios **Tools** ja siis **WebSocket Server Settings**. Lülita server sisse ning kopeeri selle port ja salasõna. Midagi pole vaja paigaldada: see on OBS Studio osa alates versioonist 28.
+2. OBS Studios peaks olema vähemalt kaks stseeni: üks, mis näitab lava, ja teine, mis näitab M³ meediaakent.
+3. Lülita M³ seadete jaotises `app:integrations` sisse [`app:obsEnable`](/settings-guide#enable-obs). Sisesta port ja salasõna.
+4. Vali stseenid. Kui midagi esitatakse, läheb M³ meediastseenile ja pärast seda tagasi lavale.
 
-To show a picture in the hall first, and on Zoom only when you decide, turn on [`app:obsPostponeImages`](/settings-guide#obs-advanced-options).
+Kui tahad pilti näidata kõigepealt saalis ja Zoomis alles siis, kui ise otsustad, lülita sisse [`app:obsPostponeImages`](/settings-guide#obs-advanced-options).
 
-## The sound of the videos {#sound}
+## Videote heli {#sound}
 
-- **When Zoom shares the media**, it also shares the sound, as long as **Share sound** is on in Zoom's sharing window.
-- **When OBS Studio shows the media**, Zoom gets a picture without sound, as from any camera. The sound must come through Zoom's microphone: the hall's sound desk usually sends it there.
+- **Kui meediat jagab Zoom**, jagab see ka heli, kui Zoomi jagamisaknas on sisse lülitatud **Share sound**.
+- **Kui meediat näitab OBS Studio**, saab Zoom pildi ilma helita, nagu igast kaamerast. Heli peab tulema Zoomi mikrofoni kaudu: tavaliselt saadab selle sinna saali helipult.
 
-If those on Zoom hear music badly, in bits, Zoom is treating it as noise. In Zoom's settings, under **Audio**, choose **Original sound for musicians**. Zoom remembers this choice.
+Kui Zoomis kuuldakse muusikat halvasti ja katkendlikult, peab Zoom seda müraks. Vali Zoomi seadete jaotises **Audio** säte **Original sound for musicians**. Zoom jätab selle valiku meelde.
 
-If they hear it twice or with an echo, turn on [`app:zoomMeetingManagerMuteHostMicDuringMedia`](/settings-guide#zoom-meeting-manager-mute-host-mic-during-media), or mute the hall's microphone in Zoom during videos.
+Kui heli kostab topelt või kajaga, lülita sisse [`app:zoomMeetingManagerMuteHostMicDuringMedia`](/settings-guide#zoom-meeting-manager-mute-host-mic-during-media) või vaigista videote ajal Zoomis saali mikrofon.
 
-## Both together {#both}
+## Mõlemad koos {#both}
 
-With M³ connected to OBS Studio and set up to share in Zoom, turn on [`app:obsSplitMediaWithZoom`](/settings-guide#obs-split-media-with-zoom). OBS Studio then shows the pictures, and Zoom shares the videos with their sound.
+Kui M³ on OBS Studioga ühendatud ja seadistatud Zoomis jagama, lülita sisse [`app:obsSplitMediaWithZoom`](/settings-guide#obs-split-media-with-zoom). Siis näitab OBS Studio pilte ja Zoom jagab videoid koos heliga.
 
-## When someone on Zoom has a part {#remote-part}
+## Kui keegi esitab oma osa Zoomi kaudu {#remote-part}
 
-Zoom's window waits on the TV, behind the media display. Hiding the media display shows it.
+Zoomi aken ootab teleris meediaakna taga. Kui meediaaken peita, tuleb see nähtavale.
 
-1. Before the meeting, M³ asks whether anyone will present from Zoom. Answer yes, and choose the parts.
-2. M³ puts Zoom's window full screen on the TV, and adds two steps for each part to the list.
-3. When the part starts, click `app:hide-media-display` in the list. The TV shows Zoom.
-4. When it's over, click `app:show-media-display`.
+1. Enne koosolekut küsib M³, kas keegi esineb Zoomi kaudu. Vasta jah ja vali osad.
+2. M³ paneb Zoomi akna teleris täisekraanile ja lisab loendisse iga osa jaoks kaks sammu.
+3. Kui osa algab, klõpsa loendis `app:hide-media-display`. Teler näitab Zoomi.
+4. Kui osa on läbi, klõpsa `app:show-media-display`.
 
-[Try it in your browser](/zoom-display-setup-demo) to see how it goes.
+[Proovi seda oma brauseris](/zoom-display-setup-demo), et näha, kuidas see käib.
 
-If a speaker turns out to be on Zoom at the last minute, choose `app:extra-media`, then `app:zoom-display-setup-run-again`.
+Kui viimasel hetkel selgub, et kõneleja on hoopis Zoomis, vali `app:extra-media` ja siis `app:zoom-display-setup-run-again`.
 
-This works best with two Zoom windows. In Zoom's settings, set **Meeting window view** to **Dual window**.
+Kõige paremini töötab see kahe Zoomi aknaga. Määra Zoomi seadetes **Meeting window view** väärtuseks **Dual window**.
 
-## Raised hands {#raised-hands}
+## Tõstetud käed {#raised-hands}
 
-With the Zoom Meeting Manager, M³ can tell you who raises their hand, let you unmute them with one click, then mute them and lower their hand. Turn on [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert). The names can also show on the [timer and the tablet](/timer) at the platform.
+Zoomi koosolekuhalduri abil saab M³ sulle öelda, kes käe tõstab, lasta sul ühe klõpsuga tema heli sisse lülitada ning ta seejärel vaigistada ja tema käe langetada. Lülita sisse [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert). Nimesid saab näidata ka laval, [taimeris ja tahvelarvutis](/timer).
