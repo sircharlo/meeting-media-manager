@@ -21,7 +21,7 @@ Az alábbi linkekkel letöltheti a Meeting Media Manager legújabb verzióját a
 
 Az M³ magától keresi a frissítéseket. A Microsoft Store-ból és a Snap Store-ból származó verziókat az áruházuk frissíti.
 
-If M³ won't open after an update, [here's how to repair it](/fix-a-problem#update). Ne távolítsa el előtte: azzal a beállításai is törlődnek.
+Ha az M³ egy frissítés után nem nyílik meg, [így javíthatja meg](/fix-a-problem#update). Ne távolítsa el előtte: azzal a beállításai is törlődnek.
 
 ## Rendszerkövetelmények {#requirements}
 
