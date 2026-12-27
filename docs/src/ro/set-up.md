@@ -1,61 +1,61 @@
-# Set up M³ at your hall {#set-up}
+# Configurează M³ în sala ta {#set-up}
 
-It takes about ten minutes. Have your congregation's name at hand, and connect the TV or projector first.
+Durează cam zece minute. Pregătește numele congregației tale și conectează mai întâi televizorul sau proiectorul.
 
-## Install M³ {#install}
+## Instalează M³ {#install}
 
-[Download M³](/download) on the computer that shows the media, then open it. If several people use that computer with their own accounts, install M³ for all users.
+[Descarcă M³](/download) pe computerul care afișează conținutul media, apoi deschide-l. Dacă mai multe persoane folosesc acel computer, fiecare cu contul ei, instalează M³ pentru toți utilizatorii.
 
-## Answer its questions {#first-questions}
+## Răspunde la întrebări {#first-questions}
 
-The first time it opens, M³ asks a few questions. You can change every answer later in the [settings](/settings-guide).
+Când îl deschizi prima dată, M³ îți pune câteva întrebări. Poți schimba mai târziu orice răspuns în [setări](/settings-guide).
 
-1. **Language of M³**: the language of its buttons and menus. It can differ from the language of the media.
-2. **Type of profile**: choose `app:regular` for a congregation. `app:other` is for an assembly or a school, where you add all the media yourself.
-3. **Your congregation**: click `app:congregation-lookup` and type its name and city. M³ then fills in its language and its meeting days and times. If it isn't found, type them yourself.
-4. **Media language**: the language of the videos, songs and pictures.
-5. **Meeting days and times**: check them, since M³ prepares the media, the music and the countdown from them.
-6. **Songbook videos**: downloading them all in advance makes each week's media ready sooner. It needs a few more gigabytes on the disk.
-7. **Shared folder**: say yes if your congregation keeps files for meetings in Dropbox, OneDrive, iCloud Drive or Google Drive. [Here's how it works](/add-media#shared-folder).
-8. **Zoom and OBS Studio**: say yes to what your hall uses, or set it up later. [Which one do you need?](/zoom-obs)
+1. **Limba M³**: limba butoanelor și a meniurilor. Poate fi diferită de limba conținutului media.
+2. **Tipul profilului**: alege `app:regular` pentru o congregație. `app:other` este pentru un congres sau o școală, unde adaugi chiar tu tot conținutul media.
+3. **Congregația ta**: fă clic pe `app:congregation-lookup` și scrie numele și orașul ei. M³ completează apoi limba, zilele și orele întrunirilor. Dacă nu este găsită, scrie-le tu.
+4. **Limba conținutului media**: limba videoclipurilor, a cântărilor și a imaginilor.
+5. **Zilele și orele întrunirilor**: verifică-le, pentru că în funcție de ele pregătește M³ conținutul media, muzica și numărătoarea inversă.
+6. **Videoclipurile din cartea de cântări**: dacă le descarci pe toate dinainte, conținutul media din fiecare săptămână este gata mai repede. Ocupă câțiva gigaocteți în plus pe disc.
+7. **Dosarul partajat**: răspunde cu da dacă congregația ta păstrează fișiere pentru întruniri în Dropbox, OneDrive, iCloud Drive sau Google Drive. [Iată cum funcționează](/add-media#shared-folder).
+8. **Zoom și OBS Studio**: răspunde cu da la ce se folosește în sala ta sau configurează mai târziu. [De care ai nevoie?](/zoom-obs)
 
-M³ then downloads the media of the coming meetings.
+Apoi M³ descarcă conținutul media pentru întrunirile următoare.
 
-## Put the media on the TV {#tv}
+## Afișează conținutul media pe televizor {#tv}
 
-1. Set the TV or projector to **extend** the computer's desktop, not to duplicate it, in the computer's display settings.
-2. In M³, click the button with a screen at the bottom of the window.
-3. Under `app:window-type`, choose `app:full-screen`. With more than two screens, also choose the one for the media.
+1. În setările de afișare ale computerului, alege ca televizorul sau proiectorul să **extindă** desktopul, nu să îl dubleze.
+2. În M³, fă clic pe butonul cu un ecran din partea de jos a ferestrei.
+3. La `app:window-type`, alege `app:full-screen`. Dacă ai mai mult de două ecrane, alege și ecranul pentru conținutul media.
 
-The TV now shows the yeartext. Between two items, that's what everyone sees.
+Televizorul afișează acum textul anului. Asta văd toți între două elemente.
 
-If there's no such button, turn on [`app:enableMediaDisplayButton`](/settings-guide#media-display-button).
+Dacă nu există un astfel de buton, activează opțiunea [`app:enableMediaDisplayButton`](/settings-guide#media-display-button).
 
-## Add the dates M³ can't know {#dates}
+## Adaugă datele pe care M³ nu le poate ști {#dates}
 
-In the settings, under `app:congregationMeetings`:
+În setări, la `app:congregationMeetings`:
 
-- [`app:coWeek`](/settings-guide#circuit-overseer-week): that week, M³ moves the midweek meeting to Tuesday, and leaves out the Congregation Bible Study and the closing songs.
-- [`app:memorialDate`](/settings-guide#memorial-date): M³ prepares the picture to show during the Memorial.
-- [`app:meetingScheduleChangeDate`](/settings-guide#meeting-schedule-changes): new meeting days or times, from that date on. For a single week, also turn on `app:meetingScheduleChangeOnce`.
+- [`app:coWeek`](/settings-guide#circuit-overseer-week): în săptămâna aceea, M³ mută întrunirea din timpul săptămânii pe marți și lasă deoparte Studiul Bibliei în congregație și cântările de încheiere.
+- [`app:memorialDate`](/settings-guide#memorial-date): M³ pregătește imaginea care va fi afișată în timpul Comemorării.
+- [`app:meetingScheduleChangeDate`](/settings-guide#meeting-schedule-changes): noile zile sau ore ale întrunirilor, începând cu acea dată. Dacă este vorba de o singură săptămână, activează și `app:meetingScheduleChangeOnce`.
 
-## Try it before the meeting {#try-it}
+## Fă o probă înainte de întrunire {#try-it}
 
-1. Open the day of the next meeting. Its media should be there, without warnings.
-2. Play a video, and check its picture on the TV and its sound in the hall.
-3. Show a picture, then stop it. The yeartext should come back.
-4. If you use Zoom, check with someone at home that they see and hear the video.
+1. Deschide ziua următoarei întruniri. Conținutul ei media ar trebui să fie acolo, fără avertismente.
+2. Redă un videoclip și verifică imaginea de pe televizor și sunetul din sală.
+3. Afișează o imagine, apoi oprește-o. Ar trebui să reapară textul anului.
+4. Dacă folosiți Zoom, întreabă pe cineva care este acasă dacă vede și aude videoclipul.
 
-## More than one congregation or computer {#more}
+## Mai multe congregații sau computere {#more}
 
-- **Several congregations or groups**: click `app:titles.profileSelection` at the bottom left. Each has its own profile, with its own meetings and settings.
-- **Another computer**: in the settings, under `app:advanced`, choose `app:export-profile-settings`. On the other computer, choose `app:import-profile-settings` in the first question.
-- **Settings that shouldn't be changed**: under `app:advanced`, [`app:settings-pin-title`](/settings-guide#settings-pin).
+- **Mai multe congregații sau grupe**: fă clic pe `app:titles.profileSelection` în stânga jos. Fiecare are profilul ei, cu propriile întruniri și setări.
+- **Alt computer**: în setări, la `app:advanced`, alege `app:export-profile-settings`. Pe celălalt computer, alege `app:import-profile-settings` la prima întrebare.
+- **Setări care nu trebuie schimbate**: la `app:advanced`, [`app:settings-pin-title`](/settings-guide#settings-pin).
 
-## On a Mac {#mac}
+## Pe un Mac {#mac}
 
-To present the website, M³ needs the permission to record the screen. If the TV stays black while you present it, even though it worked before an update:
+Pentru a prezenta site-ul web, M³ are nevoie de permisiunea de a înregistra ecranul. Dacă televizorul rămâne negru în timp ce prezinți site-ul, chiar dacă înainte de o actualizare funcționa:
 
-1. Open the Mac's **System Settings**, then **Privacy & Security**, then **Screen Recording**.
-2. Remove M³ from the list with the minus button, then add it again with the plus button.
-3. Open M³ again.
+1. Deschide **Setările sistemului** pe Mac, apoi **Confidențialitate și securitate**, apoi **Înregistrarea ecranului**.
+2. Elimină M³ din listă cu butonul minus, apoi adaugă-l din nou cu butonul plus.
+3. Deschide din nou M³.
