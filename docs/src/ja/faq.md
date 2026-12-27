@@ -16,7 +16,7 @@ Directly from the official website of Jehovah's Witnesses, as in JW Library. No 
 
 ## Does M³ respect the website's Terms of Use? {#terms-of-use}
 
-はい。 The [Terms of Use](https://www.jw.org/finder?docid=1011511&prefer=content) of the official website of Jehovah's Witnesses allow this kind of app. Here's the part that applies (emphasis added):
+はい。The [Terms of Use](https://www.jw.org/finder?docid=1011511&prefer=content) of the official website of Jehovah's Witnesses allow this kind of app. Here's the part that applies (emphasis added):
 
 > 次のことはできません：
 >
@@ -30,7 +30,7 @@ Its own buttons and menus are translated into many languages, by volunteers. You
 
 ## What does M³ know about me or my congregation? {#security-privacy}
 
-設定とメディアはお使いのコンピューターに残ります。 M³ has no accounts and no ads. When something goes wrong, it sends its developers a report, and leaves out what could identify you or your congregation. The [privacy policy](/privacy) says exactly what.
+設定とメディアはお使いのコンピューターに残ります。M³ has no accounts and no ads. When something goes wrong, it sends its developers a report, and leaves out what could identify you or your congregation. The [privacy policy](/privacy) says exactly what.
 
 ## How much disk space does it use? {#disk-space}
 
