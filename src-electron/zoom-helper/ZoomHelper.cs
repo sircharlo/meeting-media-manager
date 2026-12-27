@@ -1870,19 +1870,31 @@ namespace M3.ZoomHelper
         /// window (in Zoom's single window, its default), with the share
         /// toolbar's microphone button instead: going for the meeting window
         /// then would bring it back over what's shared (see
-        /// RequireMeetingWindow's mini view).</summary>
+        /// RequireMeetingWindow's mini view). If the share has stopped by the
+        /// time its toolbar is read, the meeting window comes back a moment
+        /// later (see HiddenShareRecheckMs), and its button is used after all
+        /// (MMM-V2-3QK).</summary>
         public static Dictionary<string, object> SetMic(bool on, string onTitle, string offTitle)
         {
             if (FindMeetingWindow() == null && IsSharing())
             {
-                // Not joined to computer audio, the share toolbar shows "Join
-                // audio" in place of the microphone button: nothing to mute or
-                // unmute, as the meeting window's path says below (MMM-V2-3PQ).
-                var buttons = ShareToolbarButtons();
-                var names = new List<string>();
-                foreach (var button in buttons) names.Add(button.Name);
-                if (ShareToolbarShowsJoinAudio(names)) throw new ZoomActionError("audio-not-joined");
-                return SetButtonState(() => ShareToolbarMicButton(onTitle, offTitle), "share-toolbar-mic", on, onTitle, offTitle, true);
+                List<El> buttons = null;
+                try { buttons = ShareToolbarButtons(); }
+                catch (ZoomActionError error)
+                {
+                    if (error.Message != "not-sharing") throw;
+                }
+                if (buttons != null)
+                {
+                    // Not joined to computer audio, the share toolbar shows "Join
+                    // audio" in place of the microphone button: nothing to mute or
+                    // unmute, as the meeting window's path says below (MMM-V2-3PQ).
+                    var names = new List<string>();
+                    foreach (var button in buttons) names.Add(button.Name);
+                    if (ShareToolbarShowsJoinAudio(names)) throw new ZoomActionError("audio-not-joined");
+                    return SetButtonState(() => ShareToolbarMicButton(onTitle, offTitle), "share-toolbar-mic", on, onTitle, offTitle, true);
+                }
+                WaitUntil(() => FindMeetingWindow() != null, WaitTimeoutMs);
             }
             var window = RequireMeetingWindow();
             if (!AudioJoined(window)) throw new ZoomActionError("audio-not-joined");
@@ -2612,7 +2624,7 @@ namespace M3.ZoomHelper
         /// assistant), the "Lower hand" and "Ask to unmute" names (learned
         /// from the first rows M3 acts on). Only a button nobody could name
         /// falls back to Zoom's layout, [Lower hand, only while the hand is up]
-        /// [microphone] [video, when any] [More, a split button], which also
+        /// [microphone] [video, when any] [More], which also
         /// teaches the names; a stale learned name is then replaced rather
         /// than refused. A row that fits neither is left alone.</summary>
         sealed class RowLayout
@@ -2632,11 +2644,29 @@ namespace M3.ZoomHelper
             return null;
         }
 
+        /// <summary>Which of a row's buttons, given their control types left to
+        /// right, aren't "More". That one is the split button, or the last one
+        /// where Zoom shows no split button: some computers on Zoom 7.3 seem to
+        /// get it as a plain button, and counted among the others it made every
+        /// row with a raised hand look unknown (issue #11760).</summary>
+        public static int[] PlainRowButtons(int[] types)
+        {
+            var hasSplit = Array.IndexOf(types, Uia.SplitButtonType) >= 0;
+            var plain = new List<int>();
+            for (var i = 0; i < types.Length; i++)
+            {
+                var isMore = hasSplit ? types[i] == Uia.SplitButtonType : i == types.Length - 1;
+                if (!isMore) plain.Add(i);
+            }
+            return plain.ToArray();
+        }
+
         static RowLayout ReadRowLayout(List<El> buttons, string micOnTitle, string micOffTitle, string lowerHandTitle, string askToUnmuteTitle, bool handRaised)
         {
+            var types = new List<int>();
+            foreach (var button in buttons) types.Add(button.ControlType);
             var plain = new List<El>();
-            foreach (var button in buttons)
-                if (button.ControlType != Uia.SplitButtonType) plain.Add(button); // "More" is the split button
+            foreach (var index in PlainRowButtons(types.ToArray())) plain.Add(buttons[index]);
             var layout = new RowLayout();
 
             // By name.

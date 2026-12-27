@@ -58,6 +58,14 @@ export const isChromiumNetworkError = (error: unknown): boolean => {
 export const isLoadWithoutPage = (error: unknown): boolean =>
   (error as null | undefined | { code?: unknown })?.code === 'ERR_FAILED';
 
+/**
+ * Whether a loadURL was given up for another one: the page sent the window
+ * elsewhere while it was loading, as a login page does, or the user followed
+ * another link. Whatever took over reports its own failure.
+ */
+export const isLoadReplaced = (error: unknown): boolean =>
+  (error as null | undefined | { code?: unknown })?.code === 'ERR_ABORTED';
+
 export function isFetchNetworkError(error: unknown): boolean {
   if (!(error instanceof Error)) return false;
 

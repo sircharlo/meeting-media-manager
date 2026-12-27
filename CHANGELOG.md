@@ -21,6 +21,8 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 ### 🐞 Bug Fixes
 
 - 🐞 **Media Display**: Show the Chinese publication titles in **Exclude videos from these publications during the Congregation Bible Study** as plain text, instead of with the HTML code of their pinyin, and find them when their title is typed.
+- 🐞 **Zoom Meeting Manager**: Keep muting and unmuting your microphone in Zoom when a screen share ends at that very moment, instead of showing an error.
+- 🐞 **Zoom Meeting Manager**: Guard against not recognizing the buttons on a participant's row when their hand is raised, on computers where Zoom presents the row's **More** button differently.
 
 ## v26.12.5
 
