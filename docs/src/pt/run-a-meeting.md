@@ -1,13 +1,13 @@
-# Run a meeting {#run-a-meeting}
+# Apresentar uma reunião {#run-a-meeting}
 
-What to do before, during and after a meeting, in the order you'll need it.
+O que fazer antes, durante e depois da reunião, na ordem em que você vai precisar.
 
-## Before the meeting {#before}
+## Antes da reunião {#before}
 
-Open M³ early enough to fix what might be missing, half an hour before for example. It opens on the day of the meeting.
+Abra o M³ com tempo para resolver o que estiver faltando, por exemplo meia hora antes. Ele já abre no dia da reunião.
 
-1. **Check the list.** Each item shows its picture and its play button. If M³ says that something is missing, [here's what to do](/fix-a-problem#media-missing).
-2. **Look at the TV.** It should show the yeartext.
+1. **Confira a lista.** Cada item mostra sua imagem e o botão de reproduzir. Se o M³ avisar que está faltando alguma coisa, [veja o que fazer](/fix-a-problem#media-missing).
+2. **Olhe para a TV.** Ela deve mostrar o texto do ano.
 3. **Let the music play.** Background music starts by itself before the meeting and stops just before it begins. Its button at the bottom of the window shows the time that's left.
 4. **Go through the checklist.** M³ shows a panel with what's left to do before the meeting. You can [change its tasks](/settings-guide#before-after-meeting-quick-actions) to match those of your hall.
 
