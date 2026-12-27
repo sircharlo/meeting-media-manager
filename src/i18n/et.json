@@ -1156,7 +1156,7 @@
   "settings-pin-reset-authorized": "PIN-koodi tohib lähtestada ainult see, kellel on õigus selle rakenduse seadeid muuta.",
   "settings-pin-reset-code": "Lähtestuskood",
   "settings-pin-reset-code-wrong": "See kood ei ole õige",
-  "settings-pin-reset-explain": "M³ pani PIN-koodi lähtestamiseks vajaliku selle arvuti sellesse kausta. Mida teha, on selgitatud kasutusjuhendi jaotises „Probleemide lahendamine“.",
+  "settings-pin-reset-explain": "M³ has put what's needed to reset the PIN in this folder on this computer. The user guide explains what to do, under Fix a problem.",
   "settings-pin-reset-failed": "M³ ei suutnud lähtestuskoodi luua",
   "settings-pin-reset-file-note": "Seadete PIN-koodi eemaldamiseks sisesta see kood M³-s:",
   "settings-pin-saved": "PIN-kood on salvestatud",

@@ -1156,7 +1156,7 @@
   "settings-pin-reset-authorized": "Te ta’ata ana’e i fa’ati’ahia ’ia taui i te mau fa’anahora’a o teie porotarama te ti’a ’ia fa’aho’i fa’ahou i te PIN.",
   "settings-pin-reset-code": "Nūmera fa’aho’ira’a",
   "settings-pin-reset-code-wrong": "E’ere teie nūmera i te mea tano",
-  "settings-pin-reset-explain": "’Ua tu’u o M³ i te mea e hina’arohia nō te fa’aho’i i te PIN i roto i teie pu’e ’ite i ni’a i teie roro uira. Te fa’ata’a ra te Arata’ira’a nō te fa’a’ohipara’a i te mea e rave, i raro a’e i Te mā’imira’a i te mau fifi.",
+  "settings-pin-reset-explain": "M³ has put what's needed to reset the PIN in this folder on this computer. The user guide explains what to do, under Fix a problem.",
   "settings-pin-reset-failed": "’Aita o M³ i nehenehe e hāmani i te nūmera fa’aho’ira’a",
   "settings-pin-reset-file-note": "’A pāpa’i i teie nūmera i roto ia M³ nō te tāmā i te PIN o te mau fa’anahora’a:",
   "settings-pin-saved": "’Ua ha’apahuhia te PIN",

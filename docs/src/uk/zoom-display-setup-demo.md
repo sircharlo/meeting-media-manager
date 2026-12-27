@@ -13,4 +13,4 @@
 
 Тут нічого не зберігається і нікуди не надсилається. Кнопка **Почати спочатку** перезапускає демонстрацію; також можна спробувати зібрання у вихідні. Щоб показати цю демонстрацію комусь іншому, надішліть йому посилання на цю сторінку.
 
-Докладніше див. у розділах [Кроки для частин через Zoom](/user-guide#zoom-part-steps) і [Допомагати налаштовувати Zoom для віддалених учасників](/settings-guide#zoom-display-setup-help).
+To learn more, see [When someone on Zoom has a part](/zoom-obs#remote-part) and [Help Set Up Zoom for Remote Participants](/settings-guide#zoom-display-setup-help).

@@ -1,5 +1,4 @@
 {
-  "about": "O programu",
   "arrowDown": "puščica dol",
   "arrowUp": "puščica gor",
   "backButtonTitle": "Nazaj",
@@ -101,7 +100,6 @@
   "taskTimer": "Meri čas točk na shodu",
   "taskTimerText": "Govorniku pokaži preostali čas na zaslonu ali tablici.",
   "title": "Dokumentacija aplikacije M³",
-  "userGuide": "Uporabniški priročnik",
   "windows32Bit": "Windows 32-bit",
   "windows64Bit": "Windows 64-bit",
   "windowsPortable": "Windows, prenosna različica",

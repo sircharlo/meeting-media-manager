@@ -1156,7 +1156,7 @@
   "settings-pin-reset-authorized": "A PIN-kódot csak az állíthatja vissza, aki jogosult módosítani az alkalmazás beállításait.",
   "settings-pin-reset-code": "Visszaállítási kód",
   "settings-pin-reset-code-wrong": "Ez a kód nem megfelelő",
-  "settings-pin-reset-explain": "Az M³ a PIN-kód visszaállításához szükséges fájlt ebbe a mappába tette ezen a számítógépen. A teendőket a felhasználói útmutató Hibaelhárítás részében találja.",
+  "settings-pin-reset-explain": "M³ has put what's needed to reset the PIN in this folder on this computer. The user guide explains what to do, under Fix a problem.",
   "settings-pin-reset-failed": "Az M³ nem tudta létrehozni a visszaállítási kódot",
   "settings-pin-reset-file-note": "A beállítások PIN-kódjának eltávolításához írja be ezt a kódot az M³-ban:",
   "settings-pin-saved": "A PIN-kód elmentve",

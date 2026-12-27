@@ -1156,7 +1156,7 @@
   "settings-pin-reset-authorized": "Nur jemand, der berechtigt ist, die Einstellungen dieser App zu ändern, sollte die PIN zurücksetzen.",
   "settings-pin-reset-code": "Rücksetzcode",
   "settings-pin-reset-code-wrong": "Dieser Code ist nicht richtig",
-  "settings-pin-reset-explain": "M³ hat das zum Zurücksetzen der PIN Nötige in diesem Ordner auf diesem Computer abgelegt. Was zu tun ist, steht im Benutzerhandbuch unter \"Fehlerbehebung\".",
+  "settings-pin-reset-explain": "M³ has put what's needed to reset the PIN in this folder on this computer. The user guide explains what to do, under Fix a problem.",
   "settings-pin-reset-failed": "M³ konnte den Rücksetzcode nicht erstellen",
   "settings-pin-reset-file-note": "Geben Sie diesen Code in M³ ein, um die PIN der Einstellungen zu entfernen:",
   "settings-pin-saved": "Die PIN wurde gespeichert",

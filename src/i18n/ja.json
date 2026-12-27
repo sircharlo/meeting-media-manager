@@ -1156,7 +1156,7 @@
   "settings-pin-reset-authorized": "PINをリセットできるのは，このアプリの設定を変更する権限がある人だけです。",
   "settings-pin-reset-code": "リセットコード",
   "settings-pin-reset-code-wrong": "コードが正しくありません",
-  "settings-pin-reset-explain": "M³は，PINをリセットするために必要なものをこのコンピューターのこのフォルダーに保存しました。手順はユーザーガイドの「トラブルシューティング」で説明しています。",
+  "settings-pin-reset-explain": "M³ has put what's needed to reset the PIN in this folder on this computer. The user guide explains what to do, under Fix a problem.",
   "settings-pin-reset-failed": "M³はリセットコードを作成できませんでした",
   "settings-pin-reset-file-note": "設定のPINを削除するには，このコードをM³に入力してください：",
   "settings-pin-saved": "PINを保存しました",
