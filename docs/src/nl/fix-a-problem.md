@@ -1,19 +1,19 @@
-# Fix a problem {#fix-a-problem}
+# Een probleem oplossen {#fix-a-problem}
 
-Find what you see below. During a meeting, start with the first step of each: it's the quickest.
+Zoek hieronder op wat je ziet. Begin tijdens een vergadering steeds met de eerste stap: die gaat het snelst.
 
-## Some media is missing {#media-missing}
+## Er ontbreken media {#media-missing}
 
-1. Click the button with a cloud at the bottom of the window, then `app:refresh-all-meeting-media`.
-2. If you have the file, drag it onto the list, or choose `app:locate-missing-media` in the item's menu.
-3. Check the internet connection of the computer.
-4. In the settings, check your [`app:lang`](/settings-guide#meeting-language) and your meeting days. If media often isn't available in your language, choose a [`app:langFallback`](/settings-guide#fallback-language).
+1. Klik onderaan het venster op de knop met een wolk en daarna op `app:refresh-all-meeting-media`.
+2. Heb je het bestand, sleep het dan naar de lijst, of kies `app:locate-missing-media` in het menu van het item.
+3. Controleer de internetverbinding van de computer.
+4. Controleer in de instellingen je [`app:lang`](/settings-guide#meeting-language) en je vergaderdagen. Zijn media vaak niet beschikbaar in je taal, kies dan een [`app:langFallback`](/settings-guide#fallback-language).
 
-Media for later weeks may not be published yet. M³ looks for it again each time it's opened.
+Media voor latere weken zijn misschien nog niet gepubliceerd. M³ zoekt er elke keer dat je het opent opnieuw naar.
 
-**If an item you expected isn't in the list**, it may be hidden: choose `app:extra-media`, then `app:show-hidden-media`. During the circuit overseer's visit, some items are left out on purpose. The media of the public talk is [for you to add](/add-media#public-talk).
+**Staat een item dat je verwachtte niet in de lijst**, dan is het misschien verborgen: kies `app:extra-media` en daarna `app:show-hidden-media`. Tijdens het bezoek van de kringopziener worden sommige items met opzet weggelaten. De media van de openbare lezing [voeg je zelf toe](/add-media#public-talk).
 
-## Nothing on the TV, or the wrong thing {#tv}
+## Niets op de tv, of het verkeerde {#tv}
 
 1. Click the button with a screen at the bottom of the window. If you see `app:show-media-display`, click it.
 2. **The media shows on the wrong screen**: choose the other one in the same place.

@@ -1,7 +1,7 @@
-# Settings {#settings-guide}
+# 设置 {#settings-guide}
 
-Every setting of M³, in the order M³ shows them. To find one quickly in M³ itself, type a word in the search field at the top of its settings.
+这里按照 M³ 中的显示顺序介绍 M³ 的所有设置。要在 M³ 中快速找到某项设置，请在设置页面顶部的搜索栏中输入关键词。
 
-Most settings belong to the profile you're using. Those marked `app:shared-setting` are the same for every profile on the computer.
+大多数设置只属于你正在使用的配置。标有`app:shared-setting`的设置，对这台计算机上的每个配置都相同。
 
 <!-- settings -->

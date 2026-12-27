@@ -1,6 +1,6 @@
-# Fix a problem {#fix-a-problem}
+# Odpravi težavo {#fix-a-problem}
 
-Find what you see below. During a meeting, start with the first step of each: it's the quickest.
+Spodaj poišči, kaj se dogaja. Med shodom vedno začni s prvim korakom: ta je najhitrejši.
 
 ## Some media is missing {#media-missing}
 

@@ -1,38 +1,38 @@
-# Timer and tablet {#timer}
+# Таймер и планшет {#timer}
 
-M³ can time each part, on a screen that the speaker sees or on a tablet at the lectern. The timer is in beta: use it only if the elders have approved it.
+M³ может отсчитывать время каждой части на экране, который видит докладчик, или на планшете на трибуне. Таймер — это бета-функция: используйте его, только если это одобрили старейшины.
 
-## Turn the timer on {#turn-on}
+## Включите таймер {#turn-on}
 
-1. In the settings, under `app:meetingTimer`, turn on [`app:enableTimerDisplay`](/settings-guide#enable-meeting-timer).
-2. Click the timer button at the bottom of the window. The parts of the day's meeting are listed there.
-3. Show its window. Choose `app:full-screen` and the screen that the speaker sees, or `app:windowed` to place it yourself.
+1. В настройках, в разделе `app:meetingTimer`, включите параметр [`app:enableTimerDisplay`](/settings-guide#enable-meeting-timer).
+2. Нажмите кнопку таймера внизу окна. Там перечислены части встречи этого дня.
+3. Покажите окно таймера. Выберите `app:full-screen` и экран, который видит докладчик, или `app:windowed`, чтобы самим разместить окно.
 
-## Time a meeting {#time}
+## Следите за временем встречи {#time}
 
-- **For the midweek meeting**, say how many parts each section has. M³ shares the minutes between them.
-- **To change a part's length**, use its **+** and **−** buttons. A warning tells you when a section's parts don't add up.
-- **Start a part** when it begins. The next one is one click away.
-- **To always see the parts**, turn on [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). They then stay on the right of the window.
-- **For a special program**, choose `app:add-custom-part`.
+- **Для встречи в будние дни** укажите, сколько частей в каждом разделе. M³ распределит между ними минуты.
+- **Чтобы изменить длительность части**, используйте ее кнопки **+** и **−**. Если время частей не сходится с временем раздела, вы увидите предупреждение.
+- **Запускайте отсчет части**, когда она начинается. К следующей можно перейти одним нажатием.
+- **Чтобы части всегда были видны**, включите параметр [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). Тогда они останутся в правой части окна.
+- **Для особой программы** выберите `app:add-custom-part`.
 
-M³ keeps each day's times. You can save them as a PDF report from the same place.
+M³ сохраняет время за каждый день. Там же его можно сохранить как отчет в PDF.
 
-[All the timer's settings](/settings-guide#meeting-timer) cover its colors, its clock, the countdown to the meeting, and a separate time for counsel.
+[Все настройки таймера](/settings-guide#meeting-timer): цвета, часы, обратный отсчет до встречи и отдельное время для советов.
 
-## Get the chairman's attention {#hand}
+## Привлеките внимание председателя {#hand}
 
-The hand button of the timer shows a large hand on the speaker's screen. M³ can also show it by itself when [someone on Zoom raises their hand](/zoom-obs#raised-hands).
+Кнопка таймера с рукой показывает большую руку на экране докладчика. M³ может показывать ее и сам, когда [кто-то в Zoom поднимает руку](/zoom-obs#raised-hands).
 
-## Use a tablet or a phone {#tablet}
+## Используйте планшет или телефон {#tablet}
 
-A tablet at the lectern can show the timer, the countdown to the meeting, the raised hands, and the pictures and videos. It can't change anything in M³.
+Планшет на трибуне может показывать таймер, обратный отсчет до встречи, поднятые руки, а также изображения и видео. Изменить что-либо в M³ с него нельзя.
 
-1. Connect the tablet to the same network as the computer.
-2. In the settings, under `app:remoteView`, turn on [`app:remoteViewEnable`](/settings-guide#remote-view-enable).
-3. Click the remote view button at the bottom of the window, then `app:remote-view-pair-open`.
-4. Scan the code with the tablet's camera, or open the address in its browser and type the code.
+1. Подключите планшет к той же сети, что и компьютер.
+2. В настройках, в разделе `app:remoteView`, включите параметр [`app:remoteViewEnable`](/settings-guide#remote-view-enable).
+3. Нажмите кнопку удаленного просмотра внизу окна, а затем `app:remote-view-pair-open`.
+4. Отсканируйте код камерой планшета или откройте адрес в его браузере и введите код.
 
-M³ remembers the tablet: next time, just open the same page.
+M³ запомнит планшет: в следующий раз просто откройте ту же страницу.
 
-If the page doesn't open, the computer's firewall may be blocking it. M³ says so in the same window, and can allow it for you on Windows.
+Если страница не открывается, возможно, ее блокирует брандмауэр компьютера. M³ сообщит об этом в том же окне, а в Windows может и разрешить доступ за вас.

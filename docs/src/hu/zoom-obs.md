@@ -1,73 +1,73 @@
-# Zoom and OBS Studio {#zoom-obs}
+# Zoom és OBS Studio {#zoom-obs}
 
-M³ can show the media to those who attend on Zoom at the same time as on the TV. How depends on what your hall uses.
+Az M³ a tévével egy időben azoknak is meg tudja mutatni a médiát, akik a Zoomon vesznek részt. Hogy hogyan, az attól függ, mit használnak a teremben.
 
-## Which one do you need? {#which}
+## Melyikre van szüksége? {#which}
 
-- **Zoom alone, on Windows**: use the [Zoom Meeting Manager](#zoom-manager). It shares the picture and the sound, and takes care of Zoom around the meeting.
-- **Zoom alone, on a Mac or Linux**: use the [sharing shortcut](#zoom-shortcut).
-- **OBS Studio sends the hall's video to Zoom**: [connect M³ to OBS Studio](#obs). It changes scenes for you, but doesn't carry the sound.
-- **OBS Studio, but the videos aren't smooth or have no sound on Zoom**: use both. [OBS Studio shows the pictures and Zoom shares the videos](#both).
+- **Csak Zoom, Windowson**: használja a [Zoom-értekezletkezelőt](#zoom-manager). Megosztja a képet és a hangot, és az összejövetel előtt, alatt és után is kezeli a Zoomot.
+- **Csak Zoom, Macen vagy Linuxon**: használja a [megosztás billentyűparancsát](#zoom-shortcut).
+- **Az OBS Studio küldi a terem videóját a Zoomba**: [csatlakoztassa az M³-at az OBS Studióhoz](#obs). Az M³ ilyenkor vált a jelenetek között Ön helyett, de a hangot nem továbbítja.
+- **OBS Studio, de a videók akadoznak, vagy nincs hangjuk a Zoomon**: használja mindkettőt. [Az OBS Studio mutatja a képeket, a Zoom pedig megosztja a videókat](#both).
 
-## Zoom Meeting Manager {#zoom-manager}
+## Zoom-értekezletkezelő {#zoom-manager}
 
-On Windows, M³ can work Zoom's buttons for you: open the meeting, turn on the microphone and the camera, mute everyone when the meeting starts, let them unmute afterwards, and share the media. It's new and still in beta.
+Windowson az M³ kezelni tudja Ön helyett a Zoom gombjait: megnyitja az értekezletet, bekapcsolja a mikrofont és a kamerát, az összejövetel kezdetén mindenkit elnémít, utána engedélyezi a némítás feloldását, és megosztja a médiát. Ez a funkció új, és még béta állapotban van.
 
-1. Open your congregation's meeting in Zoom, as its host.
-2. In the settings, under `app:integrations`, turn on [`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable).
-3. Follow the assistant. It tries everything with you, then asks what M³ should do.
+1. Nyissa meg házigazdaként a gyülekezete Zoom-értekezletét.
+2. A beállításokban, az `app:integrations` alatt kapcsolja be a [`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable) beállítást.
+3. Kövesse a segéd utasításait. Mindent kipróbál Önnel együtt, majd megkérdezi, mit tegyen az M³.
 
-Before each meeting, M³ can check that everything still works. If something doesn't, it says what, and leaves Zoom to you. While M³ is working Zoom's buttons, don't touch the mouse: it only takes a few seconds.
+Az M³ minden összejövetel előtt ellenőrizheti, hogy továbbra is minden működik-e. Ha valami nem működik, jelzi, mi az, és Önre bízza a Zoomot. Amíg az M³ a Zoom gombjait kezeli, ne nyúljon az egérhez: ez csak néhány másodpercig tart.
 
-After Zoom is updated or its language is changed, M³ may ask you to go through the assistant again.
+Ha a Zoom frissül, vagy megváltozik a nyelve, az M³ megkérheti, hogy menjen végig újra a segéd lépésein.
 
-## Sharing with a shortcut {#zoom-shortcut}
+## Megosztás billentyűparanccsal {#zoom-shortcut}
 
-On any system, M³ can press Zoom's shortcut to start and stop sharing:
+Az M³ bármelyik rendszeren használni tudja a Zoom billentyűparancsát a megosztás elindításához és leállításához:
 
-1. In Zoom's settings, under **Keyboard shortcuts**, find the one that starts and stops screen sharing. Turn on **Global shortcut** for it.
-2. In M³'s settings, under `app:integrations`, turn on [`app:zoomEnable`](/settings-guide#enable-zoom) and enter the same shortcut.
-3. Play a video. The first time, Zoom asks what to share: choose the screen or the window that shows the media, and turn on **Share sound**.
+1. A Zoom beállításaiban, a **Keyboard shortcuts** (billentyűparancsok) alatt keresse meg azt, amelyik elindítja és leállítja a képernyőmegosztást. Kapcsolja be hozzá a **Global shortcut** (globális billentyűparancs) lehetőséget.
+2. Az M³ beállításaiban, az `app:integrations` alatt kapcsolja be a [`app:zoomEnable`](/settings-guide#enable-zoom) beállítást, és adja meg ugyanazt a billentyűparancsot.
+3. Játsszon le egy videót. Az első alkalommal a Zoom megkérdezi, mit osszon meg: válassza ki azt a képernyőt vagy ablakot, amelyen a média látható, és kapcsolja be a **Share sound** (hang megosztása) lehetőséget.
 
-During the meeting, let M³ stop the sharing. If you stop it in Zoom yourself, M³ doesn't know it, and the next item does the opposite of what you expect.
+Az összejövetel alatt hagyja, hogy az M³ állítsa le a megosztást. Ha Ön állítja le a Zoomban, az M³ nem tud róla, és a következő elemnél az ellenkezője történik annak, amit várna.
 
 ## OBS Studio {#obs}
 
-1. In OBS Studio, open **Tools**, then **WebSocket Server Settings**. Turn on the server and copy its port and password. There's nothing to install: it's part of OBS Studio since version 28.
-2. In OBS Studio, have at least two scenes: one that shows the platform, and one that captures M³'s media window.
-3. In M³'s settings, under `app:integrations`, turn on [`app:obsEnable`](/settings-guide#enable-obs). Enter the port and the password.
-4. Choose the scenes. M³ goes to the media scene when something plays, then back to the platform.
+1. Az OBS Studióban nyissa meg az **Eszközök** menüt, majd a **WebSocket-kiszolgáló beállításai** menüpontot. Kapcsolja be a kiszolgálót, és másolja ki a portját és a jelszavát. Semmit sem kell telepíteni: a 28-as verzió óta az OBS Studio része.
+2. Az OBS Studióban legyen legalább két jelenet: egy, amely a színpadot mutatja, és egy, amely az M³ médiaablakát rögzíti.
+3. Az M³ beállításaiban, az `app:integrations` alatt kapcsolja be az [`app:obsEnable`](/settings-guide#enable-obs) beállítást. Adja meg a portot és a jelszót.
+4. Válassza ki a jeleneteket. Az M³ a médiajelenetre vált, amikor valami lejátszás alatt van, majd vissza a színpadra.
 
-To show a picture in the hall first, and on Zoom only when you decide, turn on [`app:obsPostponeImages`](/settings-guide#obs-advanced-options).
+Ha egy képet először csak a teremben szeretne megmutatni, a Zoomon pedig csak akkor, amikor Ön úgy dönt, kapcsolja be a [`app:obsPostponeImages`](/settings-guide#obs-advanced-options) beállítást.
 
-## The sound of the videos {#sound}
+## A videók hangja {#sound}
 
-- **When Zoom shares the media**, it also shares the sound, as long as **Share sound** is on in Zoom's sharing window.
-- **When OBS Studio shows the media**, Zoom gets a picture without sound, as from any camera. The sound must come through Zoom's microphone: the hall's sound desk usually sends it there.
+- **Amikor a Zoom osztja meg a médiát**, a hangot is megosztja, ha a Zoom megosztási ablakában be van kapcsolva a **Share sound** (hang megosztása) lehetőség.
+- **Amikor az OBS Studio mutatja a médiát**, a Zoom hang nélküli képet kap, mint bármelyik kamerától. A hangnak a Zoom mikrofonján keresztül kell megérkeznie: általában a terem keverőpultja küldi oda.
 
-If those on Zoom hear music badly, in bits, Zoom is treating it as noise. In Zoom's settings, under **Audio**, choose **Original sound for musicians**. Zoom remembers this choice.
+Ha a Zoomon részt vevők rosszul, szaggatottan hallják a zenét, a Zoom zajként kezeli. A Zoom beállításaiban, az **Audio** (hang) alatt válassza az **Original sound for musicians** (eredeti hang zenészeknek) lehetőséget. A Zoom megjegyzi ezt a választást.
 
-If they hear it twice or with an echo, turn on [`app:zoomMeetingManagerMuteHostMicDuringMedia`](/settings-guide#zoom-meeting-manager-mute-host-mic-during-media), or mute the hall's microphone in Zoom during videos.
+Ha duplán vagy visszhangosan hallják, kapcsolja be ezt a beállítást: [`app:zoomMeetingManagerMuteHostMicDuringMedia`](/settings-guide#zoom-meeting-manager-mute-host-mic-during-media), vagy a videók alatt némítsa el a terem mikrofonját a Zoomban.
 
-## Both together {#both}
+## A kettő együtt {#both}
 
-With M³ connected to OBS Studio and set up to share in Zoom, turn on [`app:obsSplitMediaWithZoom`](/settings-guide#obs-split-media-with-zoom). OBS Studio then shows the pictures, and Zoom shares the videos with their sound.
+Ha az M³ csatlakozik az OBS Studióhoz, és a Zoomban való megosztás is be van állítva, kapcsolja be a [`app:obsSplitMediaWithZoom`](/settings-guide#obs-split-media-with-zoom) beállítást. Ekkor az OBS Studio mutatja a képeket, a Zoom pedig hanggal együtt megosztja a videókat.
 
-## When someone on Zoom has a part {#remote-part}
+## Ha valaki a Zoomról mutat be egy programrészt {#remote-part}
 
-Zoom's window waits on the TV, behind the media display. Hiding the media display shows it.
+A Zoom ablaka a tévén, a médiamegjelenítés mögött várakozik. Ha elrejti a médiamegjelenítést, láthatóvá válik.
 
-1. Before the meeting, M³ asks whether anyone will present from Zoom. Answer yes, and choose the parts.
-2. M³ puts Zoom's window full screen on the TV, and adds two steps for each part to the list.
-3. When the part starts, click `app:hide-media-display` in the list. The TV shows Zoom.
-4. When it's over, click `app:show-media-display`.
+1. Az összejövetel előtt az M³ megkérdezi, hogy lesz-e valaki, aki a Zoomról mutat be programrészt. Válaszoljon igennel, és válassza ki a programrészeket.
+2. Az M³ teljes képernyőre teszi a Zoom ablakát a tévén, és minden ilyen programrészhez két lépést ad a listához.
+3. Amikor a programrész elkezdődik, kattintson a listában a `app:hide-media-display` gombra. A tévén a Zoom látható.
+4. Amikor véget ért, kattintson a `app:show-media-display` gombra.
 
-[Try it in your browser](/zoom-display-setup-demo) to see how it goes.
+[Próbálja ki a böngészőjében](/zoom-display-setup-demo), hogy lássa, hogyan zajlik.
 
-If a speaker turns out to be on Zoom at the last minute, choose `app:extra-media`, then `app:zoom-display-setup-run-again`.
+Ha az utolsó pillanatban derül ki, hogy egy előadó a Zoomon lesz, válassza a `app:extra-media`, majd a `app:zoom-display-setup-run-again` lehetőséget.
 
-This works best with two Zoom windows. In Zoom's settings, set **Meeting window view** to **Dual window**.
+Ez két Zoom-ablakkal működik a legjobban. A Zoom beállításaiban állítsa a **Meeting window view** beállítást **Dual window** értékre.
 
-## Raised hands {#raised-hands}
+## Felemelt kezek {#raised-hands}
 
-With the Zoom Meeting Manager, M³ can tell you who raises their hand, let you unmute them with one click, then mute them and lower their hand. Turn on [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert). The names can also show on the [timer and the tablet](/timer) at the platform.
+A Zoom-értekezletkezelővel az M³ jelezni tudja, ki emeli fel a kezét, Ön pedig egy kattintással feloldhatja a némítását, majd újra elnémíthatja, és leengedheti a kezét. Kapcsolja be a [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert) beállítást. A nevek a színpadon lévő [időzítőn és táblagépen](/timer) is megjelenhetnek.

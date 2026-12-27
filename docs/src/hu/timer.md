@@ -1,38 +1,38 @@
-# Timer and tablet {#timer}
+# Időzítő és táblagép {#timer}
 
-M³ can time each part, on a screen that the speaker sees or on a tablet at the lectern. The timer is in beta: use it only if the elders have approved it.
+Az M³ mérni tudja az egyes programrészek idejét, és megjeleníti egy olyan képernyőn, amelyet az előadó lát, vagy a pulpitusnál lévő táblagépen. Az időzítő béta állapotban van: csak akkor használja, ha a vének jóváhagyták.
 
-## Turn the timer on {#turn-on}
+## Az időzítő bekapcsolása {#turn-on}
 
-1. In the settings, under `app:meetingTimer`, turn on [`app:enableTimerDisplay`](/settings-guide#enable-meeting-timer).
-2. Click the timer button at the bottom of the window. The parts of the day's meeting are listed there.
-3. Show its window. Choose `app:full-screen` and the screen that the speaker sees, or `app:windowed` to place it yourself.
+1. A beállításokban, az `app:meetingTimer` alatt kapcsolja be az [`app:enableTimerDisplay`](/settings-guide#enable-meeting-timer) beállítást.
+2. Kattintson az ablak alján az időzítő gombjára. Itt láthatók az aznapi összejövetel programrészei.
+3. Jelenítse meg az ablakát. Válassza a `app:full-screen` lehetőséget és azt a képernyőt, amelyet az előadó lát, vagy az `app:windowed` lehetőséget, ha Ön szeretné elhelyezni.
 
-## Time a meeting {#time}
+## Egy összejövetel időmérése {#time}
 
-- **For the midweek meeting**, say how many parts each section has. M³ shares the minutes between them.
-- **To change a part's length**, use its **+** and **−** buttons. A warning tells you when a section's parts don't add up.
-- **Start a part** when it begins. The next one is one click away.
-- **To always see the parts**, turn on [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). They then stay on the right of the window.
-- **For a special program**, choose `app:add-custom-part`.
+- **A hét közbeni összejövetelnél** adja meg, hány programrész van az egyes szakaszokban. Az M³ elosztja közöttük a perceket.
+- **Egy programrész hosszának módosításához** használja a **+** és a **−** gombját. Figyelmeztetés jelzi, ha egy szakasz programrészeinek az ideje nem jön ki pontosan.
+- **Indítson el egy programrészt**, amikor elkezdődik. A következő már csak egy kattintás.
+- **Ha mindig látni szeretné a programrészeket**, kapcsolja be az [`app:timerDockedPanel`](/settings-guide#timer-docked-panel) beállítást. Ekkor az ablak jobb oldalán maradnak.
+- **Különleges programhoz** válassza az `app:add-custom-part` lehetőséget.
 
-M³ keeps each day's times. You can save them as a PDF report from the same place.
+Az M³ megőrzi az egyes napok időadatait. Ugyanitt PDF-jelentésként is mentheti őket.
 
-[All the timer's settings](/settings-guide#meeting-timer) cover its colors, its clock, the countdown to the meeting, and a separate time for counsel.
+[Az időzítő összes beállítása](/settings-guide#meeting-timer) között megtalálja a színeket, az órát, az összejövetel kezdetéig tartó visszaszámlálást és a tanácsadás külön idejét is.
 
-## Get the chairman's attention {#hand}
+## Az elnök figyelmének felhívása {#hand}
 
-The hand button of the timer shows a large hand on the speaker's screen. M³ can also show it by itself when [someone on Zoom raises their hand](/zoom-obs#raised-hands).
+Az időzítő kéz gombja egy nagy kezet jelenít meg az előadó képernyőjén. Az M³ magától is meg tudja jeleníteni, amikor [valaki felemeli a kezét a Zoomban](/zoom-obs#raised-hands).
 
-## Use a tablet or a phone {#tablet}
+## Táblagép vagy telefon használata {#tablet}
 
-A tablet at the lectern can show the timer, the countdown to the meeting, the raised hands, and the pictures and videos. It can't change anything in M³.
+A pulpitusnál lévő táblagépen megjelenhet az időzítő, az összejövetel kezdetéig tartó visszaszámlálás, a felemelt kezek, valamint a képek és a videók. Az M³-ban semmit sem tud módosítani.
 
-1. Connect the tablet to the same network as the computer.
-2. In the settings, under `app:remoteView`, turn on [`app:remoteViewEnable`](/settings-guide#remote-view-enable).
-3. Click the remote view button at the bottom of the window, then `app:remote-view-pair-open`.
-4. Scan the code with the tablet's camera, or open the address in its browser and type the code.
+1. Csatlakoztassa a táblagépet ugyanahhoz a hálózathoz, amelyhez a számítógép is csatlakozik.
+2. A beállításokban, a `app:remoteView` alatt kapcsolja be a [`app:remoteViewEnable`](/settings-guide#remote-view-enable) beállítást.
+3. Kattintson az ablak alján a távoli nézet gombjára, majd az `app:remote-view-pair-open` gombra.
+4. Olvassa be a kódot a táblagép kamerájával, vagy nyissa meg a címet a böngészőjében, és írja be a kódot.
 
-M³ remembers the tablet: next time, just open the same page.
+Az M³ megjegyzi a táblagépet: legközelebb csak nyissa meg ugyanazt az oldalt.
 
-If the page doesn't open, the computer's firewall may be blocking it. M³ says so in the same window, and can allow it for you on Windows.
+Ha az oldal nem nyílik meg, lehet, hogy a számítógép tűzfala blokkolja. Az M³ ezt ugyanabban az ablakban jelzi, és Windowson engedélyezni is tudja Ön helyett.

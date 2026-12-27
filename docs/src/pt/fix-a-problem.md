@@ -1,21 +1,21 @@
-# Fix a problem {#fix-a-problem}
+# Resolver um problema {#fix-a-problem}
 
-Find what you see below. During a meeting, start with the first step of each: it's the quickest.
+Procure abaixo o que está acontecendo. Durante uma reunião, comece pelo primeiro passo de cada lista: é o mais rápido.
 
-## Some media is missing {#media-missing}
+## Está faltando mídia {#media-missing}
 
-1. Click the button with a cloud at the bottom of the window, then `app:refresh-all-meeting-media`.
-2. If you have the file, drag it onto the list, or choose `app:locate-missing-media` in the item's menu.
-3. Check the internet connection of the computer.
-4. In the settings, check your [`app:lang`](/settings-guide#meeting-language) and your meeting days. If media often isn't available in your language, choose a [`app:langFallback`](/settings-guide#fallback-language).
+1. Clique no botão com uma nuvem, na parte de baixo da janela, e depois em `app:refresh-all-meeting-media`.
+2. Se você tem o arquivo, arraste-o para a lista ou escolha `app:locate-missing-media` no menu do item.
+3. Verifique a conexão do computador com a internet.
+4. Nas configurações, confira o [`app:lang`](/settings-guide#meeting-language) e os dias das reuniões. Se muitas vezes a mídia não está disponível no seu idioma, escolha um [`app:langFallback`](/settings-guide#fallback-language).
 
-Media for later weeks may not be published yet. M³ looks for it again each time it's opened.
+A mídia das próximas semanas talvez ainda não tenha sido publicada. O M³ procura de novo toda vez que é aberto.
 
-**If an item you expected isn't in the list**, it may be hidden: choose `app:extra-media`, then `app:show-hidden-media`. During the circuit overseer's visit, some items are left out on purpose. The media of the public talk is [for you to add](/add-media#public-talk).
+**Se um item que você esperava não está na lista**, ele pode estar oculto: escolha `app:extra-media` e depois `app:show-hidden-media`. Durante a visita do superintendente de circuito, alguns itens são deixados de fora de propósito. A mídia do discurso público [é você quem adiciona](/add-media#public-talk).
 
-## Nothing on the TV, or the wrong thing {#tv}
+## A TV não mostra nada ou mostra a coisa errada {#tv}
 
-1. Click the button with a screen at the bottom of the window. If you see `app:show-media-display`, click it.
+1. Clique no botão com uma tela, na parte de baixo da janela. If you see `app:show-media-display`, click it.
 2. **The media shows on the wrong screen**: choose the other one in the same place.
 3. **You can't choose a screen**: the computer sees only one. Check the cable and that the TV is on, then set the computer to **extend** its desktop. On Windows, press **Windows+P**.
 4. **The TV shows the computer's desktop**: the media display is hidden, or in a window. Choose `app:full-screen`.
