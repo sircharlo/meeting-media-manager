@@ -13,11 +13,11 @@ Abra o M³ com tempo para resolver o que estiver faltando, por exemplo meia hora
 
 ## Mostrar algo {#show}
 
-Clique no botão de reproduzir de um item. It shows on the TV at once.
+Clique no botão de reproduzir de um item. Ele aparece na TV na hora.
 
-- **A video or a song** goes back to the yeartext when it ends. To end it sooner, click the stop button.
-- **A picture** stays until you stop it, or until you show the next item.
-- **To zoom in on a picture**, use the buttons on its thumbnail, or hold **Ctrl** and turn the mouse wheel. Then drag the thumbnail to move the picture.
+- **Um vídeo ou um cântico** dá lugar ao texto do ano quando termina. Para terminar antes, clique no botão de parar.
+- **Uma imagem** fica na TV até você parar ou mostrar o próximo item.
+- **Para dar zoom em uma imagem**, use os botões na miniatura dela, ou segure **Ctrl** e gire a roda do mouse. Then drag the thumbnail to move the picture.
 
 To go from item to item, play, pause and stop with the keyboard, turn on [`app:enableKeyboardShortcuts`](/settings-guide#enable-keyboard-shortcuts) and choose the keys. They work even while another program is in front.
 
