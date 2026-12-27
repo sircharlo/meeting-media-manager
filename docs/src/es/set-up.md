@@ -27,6 +27,8 @@ Después, M³ descarga los archivos multimedia de las próximas reuniones.
 2. En M³, haz clic en el botón con una pantalla, en la parte inferior de la ventana.
 3. En `app:window-type`, elige `app:full-screen`. Si hay más de dos pantallas, elige también la de los archivos multimedia.
 
+<AppPicture name="media-display" />
+
 El televisor muestra ahora el texto del año. Eso es lo que todos ven entre un elemento y otro.
 
 Si no aparece ese botón, activa la opción [`app:enableMediaDisplayButton`](/settings-guide#media-display-button).

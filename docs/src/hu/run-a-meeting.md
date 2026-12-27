@@ -15,6 +15,8 @@ Nyissa meg az M³-at jó előre, például fél órával korábban, hogy legyen 
 
 Kattintson egy elem lejátszás gombjára. Azonnal megjelenik a tévén.
 
+<AppPicture name="main-window" />
+
 - **Egy videó vagy ének** végén újra az éviszöveg jelenik meg. Ha hamarabb szeretné befejezni, kattintson a leállítás gombra.
 - **Egy kép** addig marad látható, amíg le nem állítja, vagy meg nem jeleníti a következő elemet.
 - **Kép nagyításához** használja a miniatűrjén lévő gombokat, vagy tartsa lenyomva a **Ctrl** billentyűt, és görgessen az egérrel. Ezután a miniatűr húzásával mozgathatja a képet.

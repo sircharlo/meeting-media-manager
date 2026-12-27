@@ -15,6 +15,8 @@
 
 点击项目的播放按钮。它会立即显示在电视上。
 
+<AppPicture name="main-window" />
+
 - **视频或诗歌**结束后，会回到全年经文。要提前结束，请点击停止按钮。
 - **图片**会一直显示，直到你停止它或显示下一个项目。
 - **要放大图片**，请使用缩略图上的按钮，或按住 **Ctrl** 并滚动鼠标滚轮。然后拖动缩略图来移动图片。
@@ -23,27 +25,27 @@
 
 ## 隐藏媒体窗口 {#hide}
 
-To show what's behind M³ on the TV, such as Zoom's window, click the button with a screen at the bottom of the window, then `app:hide-media-display`. The same button brings the yeartext back.
+要在电视上显示 M³ 后面的内容，例如 Zoom 的窗口，请点击窗口底部的屏幕图标按钮，然后点击`app:hide-media-display`。用同一个按钮可以重新显示全年经文。
 
-For a part presented by someone on Zoom, [M³ can do more](/zoom-obs#remote-part).
+如果有人通过 Zoom 担任节目，[M³ 还能做更多](/zoom-obs#remote-part)。
 
-## Present the website {#website}
+## 展示网站 {#website}
 
-1. On the left, click `app:titles.presentWebsite`.
-2. Click `app:open-website`. The website opens in its own window, which only you see.
-3. Go to the page you need.
-4. Click `app:start-mirroring`. The TV now shows that window, with a large pointer that's easy to follow.
-5. When you're done, click `app:stop-mirroring`.
+1. 点击左侧的`app:titles.presentWebsite`。
+2. 点击`app:open-website`。网站会在单独的窗口中打开，只有你能看到。
+3. 前往你需要的页面。
+4. 点击`app:start-mirroring`。现在，电视上会显示这个窗口，以及一个容易看清的大指针。
+5. 完成后，点击`app:stop-mirroring`。
 
-Only the official website of Jehovah's Witnesses can be presented.
+只能展示耶和华见证人官方网站。
 
-## After the meeting {#after}
+## 聚会后 {#after}
 
-After the concluding prayer, start the music again with the button that M³ shows, or with the music button at the bottom of the window. A second checklist helps you leave the hall as it should be.
+结束祷告后，用 M³ 显示的按钮或窗口底部的音乐按钮重新播放音乐。第二份检查清单会帮助你在离开聚会所之前把一切安排妥当。
 
-## Record the meeting {#record}
+## 录制聚会 {#record}
 
-M³ doesn't record by itself, but it can start and stop the program that does:
+M³ 本身不能录制，但可以控制录制程序开始和停止：
 
-- **OBS Studio**: turn on [`app:obsEnableRecordingControls`](/settings-guide#obs-enable-recording-controls).
-- **Another program**: turn on [`app:recordingEnable`](/settings-guide#enable-external-recording-app-integration), then enter the shortcuts that start and stop it.
+- **OBS Studio**：开启[`app:obsEnableRecordingControls`](/settings-guide#obs-enable-recording-controls)。
+- **其他程序**：开启[`app:recordingEnable`](/settings-guide#enable-external-recording-app-integration)，然后输入开始和停止录制的快捷键。

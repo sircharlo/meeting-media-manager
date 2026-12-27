@@ -27,6 +27,8 @@ I muri iho, e tātari M³ i te media o te mau putuputura’a e tae mai.
 2. I roto iā M³, ’a pata i ni’a i te pitopito e hōho’a paruai tōna, i raro i te ha’amāramarama.
 3. I raro a’e i `app:window-type`, ’a mā’iti i `app:full-screen`. Mai te peu ē hau atu i te piti paruai, ’a mā’iti ato’a i te paruai nō te media.
 
+<AppPicture name="media-display" />
+
 I teie nei, tē fa’a’ite ra te ’āfata teata i te parau nō te matahiti. I rotopū e piti media, ’o te reira tā te ta’ata ato’a e ’ite.
 
 Mai te peu ē ’aita taua pitopito ra, ’a fa’atupu i te fa’anahora’a [`app:enableMediaDisplayButton`](/settings-guide#media-display-button).

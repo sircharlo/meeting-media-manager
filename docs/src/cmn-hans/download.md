@@ -21,7 +21,7 @@ title: 下载
 
 M³ 会自动检查更新。Microsoft Store 和 Snap Store 的版本由各自的商店更新。
 
-If M³ won't open after an update, [here's how to repair it](/fix-a-problem#update). 不要先卸载：卸载也会删除它的设置。
+如果更新后 M³ 无法打开，[请按此方法修复](/fix-a-problem#update)。不要先卸载：卸载也会删除它的设置。
 
 ## 系统要求 {#requirements}
 

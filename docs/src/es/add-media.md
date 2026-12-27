@@ -47,6 +47,8 @@ Cuando termina una semana, M³ elimina las carpetas de esa semana **para todos l
 - **Recordar cuándo mostrarlo**: con la opción [`app:enableMediaItemNotes`](/settings-guide#enable-media-item-notes) activada, escribe una nota que solo ves tú, como las últimas palabras del discursante antes del video.
 - **Corregir un error**: con la opción [`app:enableMediaListUndo`](/settings-guide#enable-media-list-undo) activada, pulsa **Ctrl+Z**.
 
+<AppPicture name="item-menu" />
+
 En un día sin reunión, `app:edit-sections` te permite dividir la lista como quieras, por ejemplo, para un programa especial.
 
 ## Reproducir solo una parte de un video {#trim}
@@ -62,6 +64,8 @@ Para volver a reproducir el video entero, haz clic en `app:reset` en ese mismo l
 ## Ampliar una imagen por adelantado {#zoom-in}
 
 Elige `app:media-prepare` en el menú de la imagen. Amplíala con la rueda del ratón y arrástrala hasta lo que importa. En el televisor se verá exactamente así.
+
+<AppPicture name="prepare" />
 
 ## Guardar los archivos multimedia en una carpeta {#export}
 

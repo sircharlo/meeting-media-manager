@@ -47,6 +47,8 @@ Când se încheie o săptămână, M³ șterge dosarele acelei săptămâni **pe
 - **Amintește-ți când trebuie afișat**: cu opțiunea [`app:enableMediaItemNotes`](/settings-guide#enable-media-item-notes) activată, scrie o notă pe care o vezi doar tu, de exemplu ultimele cuvinte ale vorbitorului înainte de videoclip.
 - **Anulează o greșeală**: cu opțiunea [`app:enableMediaListUndo`](/settings-guide#enable-media-list-undo) activată, apasă **Ctrl+Z**.
 
+<AppPicture name="item-menu" />
+
 Într-o zi fără întrunire, `app:edit-sections` îți permite să împarți lista cum vrei, de exemplu pentru un program special.
 
 ## Redă doar o parte dintr-un videoclip {#trim}
@@ -62,6 +64,8 @@ Ca să redai din nou tot videoclipul, fă clic pe `app:reset` în același loc.
 ## Mărește o imagine dinainte {#zoom-in}
 
 Alege `app:media-prepare` în meniul imaginii. Mărește cu rotița mouse-ului, apoi trage imaginea până la partea care contează. Pe televizor va apărea exact așa.
+
+<AppPicture name="prepare" />
 
 ## Salvează conținutul media într-un dosar {#export}
 
