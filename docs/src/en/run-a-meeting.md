@@ -15,6 +15,8 @@ Open M³ early enough to fix what might be missing, half an hour before for exam
 
 Click the play button of an item. It shows on the TV at once.
 
+<AppPicture name="main-window" />
+
 - **A video or a song** goes back to the yeartext when it ends. To end it sooner, click the stop button.
 - **A picture** stays until you stop it, or until you show the next item.
 - **To zoom in on a picture**, use the buttons on its thumbnail, or hold **Ctrl** and turn the mouse wheel. Then drag the thumbnail to move the picture.
