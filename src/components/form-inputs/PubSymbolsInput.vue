@@ -73,11 +73,21 @@ const loading = ref(false);
 const allOptions = ref<PubOption[]>([]);
 const filteredOptions = ref<PubOption[]>([]);
 
+// Some titles come with HTML, such as the pinyin above the characters of a
+// Chinese title (<ruby><rb>上帝</rb><rt>Shàngdì</rt></ruby>). Only the title
+// itself is kept, so it can be read, and found by typing it.
+const toPlainTitle = (html: string) => {
+  const { body } = new DOMParser().parseFromString(html, 'text/html');
+  body.querySelectorAll('rp, rt').forEach((el) => el.remove());
+  return body.textContent?.trim() ?? '';
+};
+
 const toOption = (choice: FilterChoice): PubOption => {
+  const title = toPlainTitle(choice.optionName);
   const value = String(choice.optionValue).toLowerCase();
   return {
-    label: `${choice.optionName} (${value})`,
-    title: choice.optionName,
+    label: `${title} (${value})`,
+    title,
     value,
   };
 };
