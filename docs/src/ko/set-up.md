@@ -27,6 +27,8 @@ M³를 처음 열면 몇 가지 질문이 나옵니다. 답은 모두 나중에 
 2. M³에서 창 아래쪽에 있는 화면 모양 버튼을 클릭하십시오.
 3. `app:window-type`에서 `app:full-screen`을 선택하십시오. 화면이 세 개 이상이면 미디어를 표시할 화면도 선택하십시오.
 
+<AppPicture name="media-display" />
+
 이제 TV에 올해의 성구가 표시됩니다. 항목과 항목 사이에는 모두에게 이 화면이 보입니다.
 
 이 버튼이 없으면 [`app:enableMediaDisplayButton`](/settings-guide#media-display-button)를 켜십시오.

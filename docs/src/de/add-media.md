@@ -47,6 +47,8 @@ Wenn eine Woche vorbei ist, löscht M³ die Ordner dieser Woche **für alle, die
 - **Sich merken, wann etwas gezeigt wird**: Wenn [`app:enableMediaItemNotes`](/settings-guide#enable-media-item-notes) eingeschaltet ist, können Sie eine Notiz schreiben, die nur Sie sehen, zum Beispiel die letzten Worte des Redners vor dem Video.
 - **Einen Fehler rückgängig machen**: Wenn [`app:enableMediaListUndo`](/settings-guide#enable-media-list-undo) eingeschaltet ist, drücken Sie **Strg+Z**.
 
+<AppPicture name="item-menu" />
+
 An einem Tag ohne Zusammenkunft können Sie die Liste mit `app:edit-sections` nach Belieben unterteilen, zum Beispiel für ein Sonderprogramm.
 
 ## Nur einen Teil eines Videos abspielen {#trim}
@@ -62,6 +64,8 @@ Um wieder das ganze Video abzuspielen, klicken Sie in derselben Ansicht auf `app
 ## Im Voraus in ein Bild hineinzoomen {#zoom-in}
 
 Wählen Sie im Menü des Bildes `app:media-prepare`. Zoomen Sie mit dem Mausrad und ziehen Sie das Bild dann auf das Wesentliche. Genau so erscheint es dann auf dem Bildschirm im Saal.
+
+<AppPicture name="prepare" />
 
 ## Die Medien in einem Ordner speichern {#export}
 

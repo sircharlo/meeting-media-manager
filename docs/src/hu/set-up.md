@@ -27,6 +27,8 @@ Az M³ ezután letölti a következő összejövetelek médiáját.
 2. Az M³-ban kattintson az ablak alján a képernyőt ábrázoló gombra.
 3. Az `app:window-type` alatt válassza a `app:full-screen` lehetőséget. Ha kettőnél több képernyő van, azt is válassza ki, amelyiken a média megjelenjen.
 
+<AppPicture name="media-display" />
+
 A tévén most az éviszöveg látható. Két elem között mindenki ezt látja.
 
 Ha nincs ilyen gomb, kapcsolja be a [`app:enableMediaDisplayButton`](/settings-guide#media-display-button) beállítást.

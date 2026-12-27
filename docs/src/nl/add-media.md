@@ -47,6 +47,8 @@ Als een week voorbij is, verwijdert M³ de mappen van die week **voor iedereen d
 - **Onthouden wanneer je iets moet tonen**: als [`app:enableMediaItemNotes`](/settings-guide#enable-media-item-notes) aanstaat, kun je een notitie schrijven die alleen jij ziet, zoals de laatste woorden van de spreker vóór de video.
 - **Een vergissing herstellen**: druk op **Ctrl+Z** als [`app:enableMediaListUndo`](/settings-guide#enable-media-list-undo) aanstaat.
 
+<AppPicture name="item-menu" />
+
 Op een dag zonder vergadering kun je met `app:edit-sections` de lijst indelen zoals je wilt, bijvoorbeeld voor een speciaal programma.
 
 ## Maar een deel van een video afspelen {#trim}
@@ -62,6 +64,8 @@ Wil je weer de hele video afspelen, klik dan in dezelfde weergave op `app:reset`
 ## Vooraf inzoomen op een afbeelding {#zoom-in}
 
 Kies `app:media-prepare` in het menu van de afbeelding. Zoom in met het muiswiel en sleep de afbeelding naar het deel waar het om gaat. Precies zo komt de afbeelding straks op de tv.
+
+<AppPicture name="prepare" />
 
 ## De media in een map opslaan {#export}
 

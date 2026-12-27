@@ -15,6 +15,8 @@ Fungua M³ mapema vya kutosha ili urekebishe kinachoweza kukosekana, kwa mfano n
 
 Bofya kitufe cha kucheza cha kipengele. Huonekana kwenye TV mara moja.
 
+<AppPicture name="main-window" />
+
 - **Video au wimbo** unapoisha, andiko la mwaka hurudi. Ili kumaliza mapema, bofya kitufe cha kusimamisha.
 - **Picha** hubaki hadi uisimamishe, au hadi uonyeshe kipengele kinachofuata.
 - **Ili kukuza picha**, tumia vitufe vilivyo kwenye kijipicha chake, au shikilia **Ctrl** na uzungushe gurudumu la kipanya. Kisha buruta kijipicha ili kusogeza picha.

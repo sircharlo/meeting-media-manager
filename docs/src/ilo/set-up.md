@@ -27,6 +27,8 @@ Kalpasanna, i-download ti M³ ti media dagiti dumteng a gimong.
 2. Iti M³, i-click-mo ti button nga addaan iti iskrin iti baba ti window.
 3. Iti `app:window-type`, piliem ti `app:full-screen`. No nasurok a dua ti iskrin, piliem met ti para iti media.
 
+<AppPicture name="media-display" />
+
 Ipakpakitan ti TV ti teksto para iti tawen. Iti nagbaetan ti dua a media, dayta ti makita ti amin.
 
 No awan ti kasta a button, i-on-mo ti [`app:enableMediaDisplayButton`](/settings-guide#media-display-button).

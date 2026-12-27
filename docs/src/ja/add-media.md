@@ -47,6 +47,8 @@ Dropbox，OneDrive，iCloud Drive，Google Driveのフォルダーを使うと�
 - **表示するタイミングを忘れない**：[`app:enableMediaItemNotes`](/settings-guide#enable-media-item-notes)をオンにすると，動画の直前の話し手の言葉など，自分にだけ見えるメモを書けます。
 - **間違いを取り消す**：[`app:enableMediaListUndo`](/settings-guide#enable-media-list-undo)をオンにして，**Ctrl+Z**を押します。
 
+<AppPicture name="item-menu" />
+
 集会のない日には，`app:edit-sections`でリストを自由に区切ることができます。特別なプログラムのときなどに便利です。
 
 ## 動画の一部だけを再生する {#trim}
@@ -62,6 +64,8 @@ Dropbox，OneDrive，iCloud Drive，Google Driveのフォルダーを使うと�
 ## 前もって画像を拡大しておく {#zoom-in}
 
 画像のメニューで`app:media-prepare`を選びます。マウスのホイールで拡大し，見せたい部分が見えるように画像をドラッグします。そのままの状態でテレビに表示されます。
+
+<AppPicture name="prepare" />
 
 ## メディアをフォルダーに保存する {#export}
 
