@@ -1156,7 +1156,7 @@
   "settings-pin-reset-authorized": "이 앱의 설정을 변경할 권한이 있는 사람만 PIN을 재설정해야 합니다.",
   "settings-pin-reset-code": "재설정 코드",
   "settings-pin-reset-code-wrong": "코드가 올바르지 않습니다",
-  "settings-pin-reset-explain": "M³가 PIN을 재설정하는 데 필요한 항목을 이 컴퓨터의 이 폴더에 넣어 두었습니다. 사용자 가이드의 ‘문제 해결’ 부분에 방법이 나와 있습니다.",
+  "settings-pin-reset-explain": "M³ has put what's needed to reset the PIN in this folder on this computer. The user guide explains what to do, under Fix a problem.",
   "settings-pin-reset-failed": "M³가 재설정 코드를 만들지 못했습니다",
   "settings-pin-reset-file-note": "설정 PIN을 제거하려면 M³에 이 코드를 입력하십시오:",
   "settings-pin-saved": "PIN을 저장했습니다",
