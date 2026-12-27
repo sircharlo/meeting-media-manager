@@ -7,13 +7,15 @@ Kaj narediti pred shodom, med njim in po njem, po vrsti.
 M³ odpri dovolj zgodaj, na primer pol ure prej, da lahko še urediš, če kaj manjka. Odpre se na dnevu shoda.
 
 1. **Preveri seznam.** Pri vsaki datoteki vidiš sličico in gumb za predvajanje. Če M³ sporoči, da nekaj manjka, [naredi tole](/fix-a-problem#media-missing).
-2. **Look at the TV.** It should show the yeartext.
+2. **Poglej na televizor.** Prikazovati bi moral letni stavek.
 3. **Pusti, da se predvaja glasba.** Glasba v ozadju se pred shodom začne predvajati samodejno in se ustavi tik pred njegovim začetkom. Gumb na dnu okna prikazuje preostali čas.
 4. **Preglej kontrolni seznam.** M³ prikaže okno z opravili, ki jih je treba opraviti pred shodom. [Naloge lahko prilagodiš](/settings-guide#before-after-meeting-quick-actions) potrebam svoje kraljestvene dvorane.
 
 ## Prikaz multimedijske vsebine {#show}
 
 Klikni gumb za predvajanje multimedijske datoteke. Vsebina se takoj prikaže na televizorju.
+
+<AppPicture name="main-window" />
 
 - Ko se predvajanje **videoposnetka ali pesmi** konča, se znova prikaže letni stavek. Če želiš predvajanje končati prej, klikni gumb za ustavitev.
 - **Slika** ostane prikazana, dokler je ne izklopiš ali prikažeš naslednje multimedijske datoteke.
