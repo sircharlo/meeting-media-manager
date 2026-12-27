@@ -1,49 +1,49 @@
-# Run a meeting {#run-a-meeting}
+# Eine Zusammenkunft durchführen {#run-a-meeting}
 
-What to do before, during and after a meeting, in the order you'll need it.
+Was vor, während und nach einer Zusammenkunft zu tun ist, in der Reihenfolge, in der Sie es brauchen.
 
-## Before the meeting {#before}
+## Vor der Zusammenkunft {#before}
 
-Open M³ early enough to fix what might be missing, half an hour before for example. It opens on the day of the meeting.
+Öffnen Sie M³ so früh, dass Sie noch beheben können, was vielleicht fehlt, zum Beispiel eine halbe Stunde vorher. Es zeigt gleich den Tag der Zusammenkunft an.
 
-1. **Check the list.** Each item shows its picture and its play button. If M³ says that something is missing, [here's what to do](/fix-a-problem#media-missing).
-2. **Look at the TV.** It should show the yeartext.
-3. **Let the music play.** Background music starts by itself before the meeting and stops just before it begins. Its button at the bottom of the window shows the time that's left.
-4. **Go through the checklist.** M³ shows a panel with what's left to do before the meeting. You can [change its tasks](/settings-guide#before-after-meeting-quick-actions) to match those of your hall.
+1. **Prüfen Sie die Liste.** Jedes Element zeigt sein Bild und seine Wiedergabe-Schaltfläche. Wenn M³ meldet, dass etwas fehlt, [erfahren Sie hier, was zu tun ist](/fix-a-problem#media-missing).
+2. **Sehen Sie auf den Bildschirm im Saal.** Dort sollte der Jahrestext stehen.
+3. **Lassen Sie die Musik laufen.** Die Hintergrundmusik startet vor der Zusammenkunft von selbst und stoppt kurz vor Beginn. Ihre Schaltfläche unten im Fenster zeigt, wie viel Zeit noch bleibt.
+4. **Gehen Sie die Checkliste durch.** M³ zeigt ein Panel mit allem, was vor der Zusammenkunft noch zu tun ist. Sie können [die Aufgaben ändern](/settings-guide#before-after-meeting-quick-actions), damit sie zu Ihrem Saal passen.
 
-## Show something {#show}
+## Etwas zeigen {#show}
 
-Click the play button of an item. It shows on the TV at once.
+Klicken Sie bei einem Element auf die Wiedergabe-Schaltfläche. Es erscheint sofort auf dem Bildschirm im Saal.
 
-- **A video or a song** goes back to the yeartext when it ends. To end it sooner, click the stop button.
-- **A picture** stays until you stop it, or until you show the next item.
-- **To zoom in on a picture**, use the buttons on its thumbnail, or hold **Ctrl** and turn the mouse wheel. Then drag the thumbnail to move the picture.
+- **Nach einem Video oder Lied** erscheint wieder der Jahrestext. Um es früher zu beenden, klicken Sie auf die Stopp-Schaltfläche.
+- **Ein Bild** bleibt stehen, bis Sie es stoppen oder das nächste Element zeigen.
+- **Um in ein Bild hineinzuzoomen**, verwenden Sie die Schaltflächen auf dem Vorschaubild oder halten Sie **Strg** gedrückt und drehen Sie das Mausrad. Ziehen Sie dann das Vorschaubild, um das Bild zu verschieben.
 
-To go from item to item, play, pause and stop with the keyboard, turn on [`app:enableKeyboardShortcuts`](/settings-guide#enable-keyboard-shortcuts) and choose the keys. They work even while another program is in front.
+Um mit der Tastatur von Element zu Element zu wechseln, wiederzugeben, anzuhalten und zu stoppen, schalten Sie [`app:enableKeyboardShortcuts`](/settings-guide#enable-keyboard-shortcuts) ein und wählen Sie die Tasten. Sie funktionieren auch, wenn ein anderes Programm im Vordergrund ist.
 
-## Hide the media display {#hide}
+## Die Medienanzeige ausblenden {#hide}
 
-To show what's behind M³ on the TV, such as Zoom's window, click the button with a screen at the bottom of the window, then `app:hide-media-display`. The same button brings the yeartext back.
+Um auf dem Bildschirm im Saal zu zeigen, was sich hinter M³ befindet, zum Beispiel das Zoom-Fenster, klicken Sie unten im Fenster auf die Schaltfläche mit dem Bildschirm und dann auf `app:hide-media-display`. Mit derselben Schaltfläche holen Sie den Jahrestext zurück.
 
-For a part presented by someone on Zoom, [M³ can do more](/zoom-obs#remote-part).
+Wenn jemand einen Programmpunkt per Zoom hat, [kann M³ noch mehr für Sie tun](/zoom-obs#remote-part).
 
-## Present the website {#website}
+## Die Website präsentieren {#website}
 
-1. On the left, click `app:titles.presentWebsite`.
-2. Click `app:open-website`. The website opens in its own window, which only you see.
-3. Go to the page you need.
-4. Click `app:start-mirroring`. The TV now shows that window, with a large pointer that's easy to follow.
-5. When you're done, click `app:stop-mirroring`.
+1. Klicken Sie links auf `app:titles.presentWebsite`.
+2. Klicken Sie auf `app:open-website`. Die Website öffnet sich in einem eigenen Fenster, das nur Sie sehen.
+3. Gehen Sie zu der Seite, die Sie brauchen.
+4. Klicken Sie auf `app:start-mirroring`. Der Bildschirm im Saal zeigt jetzt dieses Fenster, mit einem großen Mauszeiger, dem man leicht folgen kann.
+5. Wenn Sie fertig sind, klicken Sie auf `app:stop-mirroring`.
 
-Only the official website of Jehovah's Witnesses can be presented.
+Nur die offizielle Website der Zeugen Jehovas kann präsentiert werden.
 
-## After the meeting {#after}
+## Nach der Zusammenkunft {#after}
 
-After the concluding prayer, start the music again with the button that M³ shows, or with the music button at the bottom of the window. A second checklist helps you leave the hall as it should be.
+Starten Sie nach dem Schlussgebet wieder die Musik, entweder mit der Schaltfläche, die M³ dann zeigt, oder mit der Musik-Schaltfläche unten im Fenster. Eine zweite Checkliste hilft Ihnen, den Saal so zu verlassen, wie er sein sollte.
 
-## Record the meeting {#record}
+## Die Zusammenkunft aufnehmen {#record}
 
-M³ doesn't record by itself, but it can start and stop the program that does:
+M³ nimmt nicht selbst auf, kann aber das Programm starten und stoppen, das die Aufnahme macht:
 
-- **OBS Studio**: turn on [`app:obsEnableRecordingControls`](/settings-guide#obs-enable-recording-controls).
-- **Another program**: turn on [`app:recordingEnable`](/settings-guide#enable-external-recording-app-integration), then enter the shortcuts that start and stop it.
+- **OBS Studio**: Schalten Sie [`app:obsEnableRecordingControls`](/settings-guide#obs-enable-recording-controls) ein.
+- **Ein anderes Programm**: Schalten Sie [`app:recordingEnable`](/settings-guide#enable-external-recording-app-integration) ein und geben Sie dann die Tastenkürzel ein, mit denen die Aufnahme startet und stoppt.
