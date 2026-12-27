@@ -697,6 +697,7 @@
   "meetingQuickActionsAllowDismiss": "Permettre de fermer les panneaux",
   "meetingQuickActionsAllowDismiss-explain": "Lorsque cette option est désactivée, les panneaux d'avant-réunion et d'après-réunion ne peuvent pas être fermés. Ils se ferment tout de même d'eux-mêmes après la réunion.",
   "meeting-schedule-already-up-to-date": "L'horaire de vos réunions est déjà à jour et correspond à celui du site officiel.",
+  "meeting-schedule-change-already-set": "A meeting schedule change is already set for {date}, so M³ didn’t check the official website. It will check again after that.",
   "meeting-schedule-change-applied": "Une modification planifiée de l'horaire des réunions a été appliquée.",
   "meeting-schedule-sync-unavailable": "Impossible de consulter le site officiel pour vérifier les mises à jour des horaires des réunions. Assurez-vous d'être connecté et que le nom de votre assemblée est bien défini.",
   "meeting-song-check-add-song": "Ajouter le cantique",
