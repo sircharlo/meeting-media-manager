@@ -47,6 +47,8 @@ Ko se teden konča, M³ izbriše mape tega tedna **za vse, ki jih uporabljajo v 
 - **Zapiši si, kdaj jo prikazati**: ko je vklopljena možnost [`app:enableMediaItemNotes`](/settings-guide#enable-media-item-notes), lahko napišeš opombo, ki jo vidiš samo ti, na primer zadnje besede govornika pred predvajanjem videoposnetka.
 - **Razveljavi napako**: ko je vklopljena možnost [`app:enableMediaListUndo`](/settings-guide#enable-media-list-undo), pritisni **Ctrl+Z**.
 
+<AppPicture name="item-menu" />
+
 Na dan brez shoda lahko z možnostjo `app:edit-sections` seznam razdeliš po svojih željah, na primer za poseben program.
 
 ## Predvajanje samo dela videoposnetka {#trim}
@@ -62,6 +64,8 @@ Nihče drug ne vidi ali sliši tega, kar počneš med pripravo. S puščičnimi 
 ## Vnaprejšnja povečava slike {#zoom-in}
 
 V meniju slike izberi `app:media-prepare`. S koleščkom miške povečaj sliko, nato pa jo povleci tako, da bo prikazovala želeni del. Na televizorju bo prikazana natanko tako, kot si jo pripravil.
+
+<AppPicture name="prepare" />
 
 ## Shranjevanje multimedijske vsebine v mapo {#export}
 
