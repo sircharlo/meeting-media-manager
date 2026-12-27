@@ -1,73 +1,73 @@
-# Zoom and OBS Studio {#zoom-obs}
+# Zoom și OBS Studio {#zoom-obs}
 
-M³ can show the media to those who attend on Zoom at the same time as on the TV. How depends on what your hall uses.
+M³ poate afișa conținutul media pentru cei care asistă pe Zoom în același timp ca pe televizor. Modul în care o face depinde de ce se folosește în sala ta.
 
-## Which one do you need? {#which}
+## De care ai nevoie? {#which}
 
-- **Zoom alone, on Windows**: use the [Zoom Meeting Manager](#zoom-manager). It shares the picture and the sound, and takes care of Zoom around the meeting.
-- **Zoom alone, on a Mac or Linux**: use the [sharing shortcut](#zoom-shortcut).
-- **OBS Studio sends the hall's video to Zoom**: [connect M³ to OBS Studio](#obs). It changes scenes for you, but doesn't carry the sound.
-- **OBS Studio, but the videos aren't smooth or have no sound on Zoom**: use both. [OBS Studio shows the pictures and Zoom shares the videos](#both).
+- **Doar Zoom, pe Windows**: folosește [Managerul întrunirilor Zoom](#zoom-manager). Partajează imaginea și sunetul și se ocupă de Zoom înainte, în timpul și după întrunire.
+- **Doar Zoom, pe Mac sau Linux**: folosește [scurtătura de partajare](#zoom-shortcut).
+- **OBS Studio trimite imaginea din sală către Zoom**: [conectează M³ la OBS Studio](#obs). M³ schimbă scenele pentru tine, dar nu transmite sunetul.
+- **OBS Studio, dar videoclipurile se văd sacadat sau nu au sunet pe Zoom**: folosește-le pe amândouă. [OBS Studio afișează imaginile, iar Zoom partajează videoclipurile](#both).
 
-## Zoom Meeting Manager {#zoom-manager}
+## Managerul întrunirilor Zoom {#zoom-manager}
 
-On Windows, M³ can work Zoom's buttons for you: open the meeting, turn on the microphone and the camera, mute everyone when the meeting starts, let them unmute afterwards, and share the media. It's new and still in beta.
+Pe Windows, M³ poate folosi butoanele din Zoom în locul tău: deschide întrunirea, pornește microfonul și camera, dezactivează microfoanele tuturor când începe întrunirea, le permite apoi să și le activeze și partajează conținutul media. Este o funcție nouă, încă în versiune beta.
 
-1. Open your congregation's meeting in Zoom, as its host.
-2. In the settings, under `app:integrations`, turn on [`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable).
-3. Follow the assistant. It tries everything with you, then asks what M³ should do.
+1. Deschide în Zoom întrunirea congregației tale, ca gazdă.
+2. În setări, la `app:integrations`, activează opțiunea [`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable).
+3. Urmează pașii asistentului. Acesta încearcă totul împreună cu tine, apoi te întreabă ce trebuie să facă M³.
 
-Before each meeting, M³ can check that everything still works. If something doesn't, it says what, and leaves Zoom to you. While M³ is working Zoom's buttons, don't touch the mouse: it only takes a few seconds.
+Înainte de fiecare întrunire, M³ poate verifica dacă totul funcționează în continuare. Dacă ceva nu funcționează, îți spune ce anume și lasă Zoom în grija ta. Cât timp M³ folosește butoanele din Zoom, nu atinge mouse-ul: durează doar câteva secunde.
 
-After Zoom is updated or its language is changed, M³ may ask you to go through the assistant again.
+După ce Zoom este actualizat sau i se schimbă limba, M³ s-ar putea să îți ceară să parcurgi din nou pașii asistentului.
 
-## Sharing with a shortcut {#zoom-shortcut}
+## Partajează cu o scurtătură {#zoom-shortcut}
 
-On any system, M³ can press Zoom's shortcut to start and stop sharing:
+Pe orice sistem, M³ poate acționa scurtătura din Zoom care pornește și oprește partajarea:
 
-1. In Zoom's settings, under **Keyboard shortcuts**, find the one that starts and stops screen sharing. Turn on **Global shortcut** for it.
-2. In M³'s settings, under `app:integrations`, turn on [`app:zoomEnable`](/settings-guide#enable-zoom) and enter the same shortcut.
-3. Play a video. The first time, Zoom asks what to share: choose the screen or the window that shows the media, and turn on **Share sound**.
+1. În setările Zoom, la **Keyboard shortcuts**, găsește scurtătura care pornește și oprește partajarea ecranului. Activează pentru ea opțiunea **Global shortcut**.
+2. În setările M³, la `app:integrations`, activează opțiunea [`app:zoomEnable`](/settings-guide#enable-zoom) și introdu aceeași scurtătură.
+3. Redă un videoclip. Prima dată, Zoom te întreabă ce să partajeze: alege ecranul sau fereastra cu conținutul media și activează **Share sound**.
 
-During the meeting, let M³ stop the sharing. If you stop it in Zoom yourself, M³ doesn't know it, and the next item does the opposite of what you expect.
+În timpul întrunirii, lasă M³ să oprească partajarea. Dacă o oprești tu în Zoom, M³ nu știe, iar elementul următor face opusul a ceea ce te aștepți.
 
 ## OBS Studio {#obs}
 
-1. În OBS Studio, deschide **Tools**, apoi **WebSocket Server Settings**. Turn on the server and copy its port and password. There's nothing to install: it's part of OBS Studio since version 28.
-2. In OBS Studio, have at least two scenes: one that shows the platform, and one that captures M³'s media window.
-3. In M³'s settings, under `app:integrations`, turn on [`app:obsEnable`](/settings-guide#enable-obs). Enter the port and the password.
-4. Choose the scenes. M³ goes to the media scene when something plays, then back to the platform.
+1. În OBS Studio, deschide **Tools**, apoi **WebSocket Server Settings**. Activează serverul și copiază portul și parola. Nu este nimic de instalat: face parte din OBS Studio începând cu versiunea 28.
+2. În OBS Studio trebuie să ai cel puțin două scene: una care arată podiumul și una care captează fereastra media a M³.
+3. În setările M³, la `app:integrations`, activează opțiunea [`app:obsEnable`](/settings-guide#enable-obs). Introdu portul și parola.
+4. Alege scenele. M³ trece la scena media când se redă ceva, apoi revine la podium.
 
-To show a picture in the hall first, and on Zoom only when you decide, turn on [`app:obsPostponeImages`](/settings-guide#obs-advanced-options).
+Ca să afișezi o imagine mai întâi în sală, iar pe Zoom doar când hotărăști tu, activează opțiunea [`app:obsPostponeImages`](/settings-guide#obs-advanced-options).
 
-## The sound of the videos {#sound}
+## Sunetul videoclipurilor {#sound}
 
-- **When Zoom shares the media**, it also shares the sound, as long as **Share sound** is on in Zoom's sharing window.
-- **When OBS Studio shows the media**, Zoom gets a picture without sound, as from any camera. The sound must come through Zoom's microphone: the hall's sound desk usually sends it there.
+- **Când Zoom partajează conținutul media**, partajează și sunetul, cu condiția ca **Share sound** să fie activat în fereastra de partajare din Zoom.
+- **Când OBS Studio afișează conținutul media**, Zoom primește o imagine fără sunet, ca de la orice cameră. Sunetul trebuie să ajungă prin microfonul din Zoom: de obicei, mixerul audio din sală îl trimite acolo.
 
-If those on Zoom hear music badly, in bits, Zoom is treating it as noise. In Zoom's settings, under **Audio**, choose **Original sound for musicians**. Zoom remembers this choice.
+Dacă cei de pe Zoom aud muzica prost sau cu întreruperi, înseamnă că Zoom o tratează ca pe un zgomot. În setările Zoom, la **Audio**, alege **Original sound for musicians**. Zoom reține această alegere.
 
-If they hear it twice or with an echo, turn on [`app:zoomMeetingManagerMuteHostMicDuringMedia`](/settings-guide#zoom-meeting-manager-mute-host-mic-during-media), or mute the hall's microphone in Zoom during videos.
+Dacă aud sunetul de două ori sau cu ecou, activează opțiunea [`app:zoomMeetingManagerMuteHostMicDuringMedia`](/settings-guide#zoom-meeting-manager-mute-host-mic-during-media) sau dezactivează microfonul sălii în Zoom în timpul videoclipurilor.
 
-## Both together {#both}
+## Amândouă împreună {#both}
 
-With M³ connected to OBS Studio and set up to share in Zoom, turn on [`app:obsSplitMediaWithZoom`](/settings-guide#obs-split-media-with-zoom). OBS Studio then shows the pictures, and Zoom shares the videos with their sound.
+Când M³ este conectat la OBS Studio și configurat să partajeze în Zoom, activează opțiunea [`app:obsSplitMediaWithZoom`](/settings-guide#obs-split-media-with-zoom). Atunci OBS Studio afișează imaginile, iar Zoom partajează videoclipurile cu tot cu sunet.
 
-## When someone on Zoom has a part {#remote-part}
+## Când cineva de pe Zoom are o parte {#remote-part}
 
-Zoom's window waits on the TV, behind the media display. Hiding the media display shows it.
+Fereastra Zoom așteaptă pe televizor, în spatele ecranului media. Când ascunzi ecranul media, ea devine vizibilă.
 
-1. Before the meeting, M³ asks whether anyone will present from Zoom. Answer yes, and choose the parts.
-2. M³ puts Zoom's window full screen on the TV, and adds two steps for each part to the list.
-3. When the part starts, click `app:hide-media-display` in the list. The TV shows Zoom.
-4. When it's over, click `app:show-media-display`.
+1. Înainte de întrunire, M³ te întreabă dacă cineva va prezenta de pe Zoom. Răspunde cu da și alege părțile.
+2. M³ pune fereastra Zoom pe tot ecranul televizorului și adaugă în listă doi pași pentru fiecare parte.
+3. Când începe partea, fă clic pe `app:hide-media-display` în listă. Televizorul afișează Zoom.
+4. Când se termină, fă clic pe `app:show-media-display`.
 
-[Try it in your browser](/zoom-display-setup-demo) to see how it goes.
+[Încearcă în browser](/zoom-display-setup-demo) ca să vezi cum funcționează.
 
-If a speaker turns out to be on Zoom at the last minute, choose `app:extra-media`, then `app:zoom-display-setup-run-again`.
+Dacă afli în ultimul moment că un vorbitor va fi pe Zoom, alege `app:extra-media`, apoi `app:zoom-display-setup-run-again`.
 
-This works best with two Zoom windows. In Zoom's settings, set **Meeting window view** to **Dual window**.
+Funcționează cel mai bine cu două ferestre Zoom. În setările Zoom, setează **Meeting window view** la **Dual window**.
 
-## Raised hands {#raised-hands}
+## Mâini ridicate {#raised-hands}
 
-With the Zoom Meeting Manager, M³ can tell you who raises their hand, let you unmute them with one click, then mute them and lower their hand. Turn on [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert). The names can also show on the [timer and the tablet](/timer) at the platform.
+Cu Managerul întrunirilor Zoom, M³ îți poate spune cine ridică mâna, te lasă să îi activezi microfonul cu un clic, apoi îi dezactivează microfonul și îi coboară mâna. Activează opțiunea [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert). Numele pot apărea și pe [cronometrul și pe tableta](/timer) de pe podium.
