@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const getDisplayMatching = vi.fn();
 const mockLoadWindowPrefs = vi.fn();
+const platform = vi.hoisted(() => ({ value: 'linux' }));
 
 vi.mock('electron', () => ({
   app: {
@@ -14,7 +15,9 @@ vi.mock('electron', () => ({
 
 vi.mock('src-electron/constants', () => ({
   HD_RESOLUTION: [1920, 1080],
-  PLATFORM: 'linux',
+  get PLATFORM() {
+    return platform.value;
+  },
   WINDOW_MOVE_THROTTLE_MS: 100,
 }));
 
@@ -122,6 +125,38 @@ describe('window-media placement helpers', () => {
     } as never);
     expect(unmaximize).toHaveBeenCalledTimes(1);
   });
+
+  it.each([
+    { expected: false, fullscreen: true, os: 'darwin' },
+    { expected: false, fullscreen: false, os: 'darwin' },
+    { expected: true, fullscreen: true, os: 'win32' },
+    { expected: false, fullscreen: false, os: 'win32' },
+    { expected: true, fullscreen: true, os: 'linux' },
+  ])(
+    'sets on top to $expected on $os when full screen is $fullscreen, so Zoom on macOS can share the media window',
+    async ({ expected, fullscreen, os }) => {
+      const { __testables } = await import('../window/window-media');
+      const bounds = { height: 1080, width: 1920, x: 1920, y: 0 };
+      platform.value = os;
+
+      try {
+        const state = __testables.getMediaWindowState(
+          {
+            currentBounds: bounds,
+            currentDisplayNr: 1,
+            isEffectivelyFullscreen: fullscreen,
+            screenBounds: bounds,
+          },
+          fullscreen,
+          [{ bounds, id: 1 }] as never,
+        );
+
+        expect(state.alwaysOnTop).toBe(expected);
+      } finally {
+        platform.value = 'linux';
+      }
+    },
+  );
 
   it('moves a windowed media window to another display when multiple screens exist', async () => {
     const { __testables } = await import('../window/window-media');
