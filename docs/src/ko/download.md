@@ -21,7 +21,7 @@ Meeting Media Manager 최신 버전을 다운로드 받으려면 다음 링크�
 
 M³는 업데이트를 자동으로 확인합니다. Microsoft Store와 Snap Store 버전은 해당 스토어에서 업데이트합니다.
 
-If M³ won't open after an update, [here's how to repair it](/fix-a-problem#update). 먼저 제거하지 마십시오. 제거하면 설정도 삭제됩니다.
+업데이트 후 M³가 열리지 않으면 [복구 방법을 확인하십시오](/fix-a-problem#update). 먼저 제거하지 마십시오. 제거하면 설정도 삭제됩니다.
 
 ## 필요한 사양 {#requirements}
 

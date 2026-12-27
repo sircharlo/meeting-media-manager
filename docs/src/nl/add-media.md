@@ -1,68 +1,68 @@
-# Add and prepare media {#add-media}
+# Media toevoegen en voorbereiden {#add-media}
 
-M³ finds the media of the regular meetings by itself. Here's how to add the rest, and get it ready before anyone sees it.
+M³ vindt de media van de gewone vergaderingen vanzelf. Hier lees je hoe je de rest toevoegt en klaarzet voordat iemand het ziet.
 
-## Add something {#add}
+## Iets toevoegen {#add}
 
-Choose the day at the top of the window, then click `app:extra-media`:
+Kies bovenaan het venster de dag en klik daarna op `app:extra-media`:
 
-- `app:song`: from the songbook.
-- `app:video`: from the official website.
-- `app:publication-media`: the pictures and videos of a magazine, a brochure or a book.
-- `app:study-bible`: the pictures, videos and maps of a Bible chapter.
-- `app:audio-bible`: verses read aloud.
-- `app:pt-media`: the media of a public talk. [See below](#public-talk).
+- `app:song`: uit de liederenbundel.
+- `app:video`: van de officiële website.
+- `app:publication-media`: de afbeeldingen en video's van een tijdschrift, brochure of boek.
+- `app:study-bible`: de afbeeldingen, video's en kaarten bij een Bijbelhoofdstuk.
+- `app:audio-bible`: voorgelezen Bijbelverzen.
+- `app:pt-media`: de media van een openbare lezing. [Zie hieronder](#public-talk).
 
-You can also drag files from your computer onto the list: pictures, videos, audio files, PDF files, JWPUB files and playlists from JW Library.
+Je kunt ook bestanden van je computer naar de lijst slepen: afbeeldingen, video's, audiobestanden, pdf-bestanden, JWPUB-bestanden en afspeellijsten uit JW Library.
 
-## The public talk {#public-talk}
+## De openbare lezing {#public-talk}
 
-M³ can't know which talk will be given, so its media is for you to add:
+M³ kan niet weten welke lezing er wordt gehouden, dus die media voeg je zelf toe:
 
-1. Get the speaker's outline number and the congregation's S-34 or S-34mp file.
-2. Choose the day of the weekend meeting, then `app:extra-media`, then `app:pt-media`.
-3. The first time, select the file. M³ keeps it for the next talks.
-4. Click the talk to add its media.
+1. Zoek het schemanummer van de spreker op en zorg dat je het S-34- of S-34mp-bestand van de gemeente hebt.
+2. Kies de dag van de weekendvergadering, dan `app:extra-media` en dan `app:pt-media`.
+3. Selecteer de eerste keer het bestand. M³ bewaart het voor de volgende lezingen.
+4. Klik op de lezing om de media ervan toe te voegen.
 
-If the speaker brings their own pictures or videos, drag the files onto the list.
+Brengt de spreker eigen afbeeldingen of video's mee, sleep de bestanden dan naar de lijst.
 
-## A shared folder {#shared-folder}
+## Een gedeelde map {#shared-folder}
 
-A folder in Dropbox, OneDrive, iCloud Drive or Google Drive lets you prepare the media at home, or lets others send you theirs:
+Met een map in Dropbox, OneDrive, iCloud Drive of Google Drive kun je de media thuis voorbereiden, of kunnen anderen jou hun media sturen:
 
-1. In the settings, under `app:integrations`, turn on [`app:enableFolderWatcher`](/settings-guide#enable-folder-watcher) and choose a folder. A new one, used only for this, is best.
-2. M³ creates a folder in it for each meeting to come, named after its date, such as `2026-03-25 Wednesday`.
-3. Put files in a meeting's folder, from any computer. They're added to that meeting by themselves.
+1. Zet in de instellingen, onder `app:integrations`, [`app:enableFolderWatcher`](/settings-guide#enable-folder-watcher) aan en kies een map. Het best neem je een nieuwe, die je alleen hiervoor gebruikt.
+2. M³ maakt daarin een map voor elke komende vergadering, met de datum als naam, zoals `2026-03-25 Woensdag`.
+3. Zet bestanden in de map van een vergadering, vanaf welke computer dan ook. Ze worden vanzelf aan die vergadering toegevoegd.
 
-Set the folder to stay on the hall's computer, "available offline", so that its files are there even if the internet isn't.
+Stel in dat de map op de computer in de zaal blijft staan ("offline beschikbaar"), zodat de bestanden er ook zijn als het internet uitvalt.
 
-When a week is over, M³ deletes that week's folders **for everyone who shares them**. To keep them, turn off [`app:deletePastWatchedFolders`](/settings-guide#delete-past-watched-folders).
+Als een week voorbij is, verwijdert M³ de mappen van die week **voor iedereen die ze deelt**. Wil je ze bewaren, zet dan [`app:deletePastWatchedFolders`](/settings-guide#delete-past-watched-folders) uit.
 
-## Put the list in order {#order}
+## De lijst ordenen {#order}
 
-- **Move an item**: drag it, or choose `app:more-options`, then `app:move-to-section`.
-- **Put everything back in order**: click `app:reset-sort-order` at the top of the window.
-- **Hide an item you won't use**: choose `app:hide-from-list` in its menu. To get it back, choose `app:extra-media`, then `app:show-hidden-media`.
-- **Remove something you added**: choose `app:delete-media` in its menu.
-- **Remember when to show it**: with [`app:enableMediaItemNotes`](/settings-guide#enable-media-item-notes) turned on, write a note only you see, such as the speaker's last words before the video.
-- **Take back a mistake**: with [`app:enableMediaListUndo`](/settings-guide#enable-media-list-undo) turned on, press **Ctrl+Z**.
+- **Een item verplaatsen**: sleep het, of kies `app:more-options` en dan `app:move-to-section`.
+- **Alles weer op volgorde zetten**: klik bovenaan het venster op `app:reset-sort-order`.
+- **Een item verbergen dat je niet gebruikt**: kies `app:hide-from-list` in het menu van het item. Wil je het terug, kies dan `app:extra-media` en daarna `app:show-hidden-media`.
+- **Iets verwijderen dat je hebt toegevoegd**: kies `app:delete-media` in het menu ervan.
+- **Onthouden wanneer je iets moet tonen**: als [`app:enableMediaItemNotes`](/settings-guide#enable-media-item-notes) aanstaat, kun je een notitie schrijven die alleen jij ziet, zoals de laatste woorden van de spreker vóór de video.
+- **Een vergissing herstellen**: druk op **Ctrl+Z** als [`app:enableMediaListUndo`](/settings-guide#enable-media-list-undo) aanstaat.
 
-On a day without a meeting, `app:edit-sections` lets you divide the list as you like, for a special program for example.
+Op een dag zonder vergadering kun je met `app:edit-sections` de lijst indelen zoals je wilt, bijvoorbeeld voor een speciaal programma.
 
-## Play only a part of a video {#trim}
+## Maar een deel van een video afspelen {#trim}
 
-1. Choose `app:media-prepare` in the item's menu, or click the duration on its thumbnail.
-2. Go to the moment where it should start and click `app:media-prepare-start-here`.
-3. Go to the moment where it should end and click `app:media-prepare-end-here`.
+1. Kies `app:media-prepare` in het menu van het item, of klik op de duur op de miniatuur.
+2. Ga naar het moment waarop de video moet beginnen en klik op `app:media-prepare-start-here`.
+3. Ga naar het moment waarop de video moet eindigen en klik op `app:media-prepare-end-here`.
 
-Nobody else sees or hears what you do there. The arrow keys move one frame at a time, or one second with **Shift**. You can also type an exact time, such as `1:05.5`.
+Niemand anders ziet of hoort wat je daar doet. Met de pijltoetsen ga je beeldje voor beeldje vooruit of achteruit, of met **Shift** een seconde per keer. Je kunt ook een exacte tijd typen, zoals `1:05.5`.
 
-To play the whole video again, click `app:reset` in the same view.
+Wil je weer de hele video afspelen, klik dan in dezelfde weergave op `app:reset`.
 
-## Zoom in on a picture in advance {#zoom-in}
+## Vooraf inzoomen op een afbeelding {#zoom-in}
 
-Choose `app:media-prepare` in the picture's menu. Zoom with the mouse wheel, then drag the picture to what matters. It will show on the TV just like that.
+Kies `app:media-prepare` in het menu van de afbeelding. Zoom in met het muiswiel en sleep de afbeelding naar het deel waar het om gaat. Precies zo komt de afbeelding straks op de tv.
 
-## Save the media to a folder {#export}
+## De media in een map opslaan {#export}
 
-To have a copy of each meeting's media, on a USB drive for example, turn on [`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export). M³ keeps the folder up to date, with one folder per day.
+Wil je een kopie van de media van elke vergadering hebben, bijvoorbeeld op een USB-stick, zet dan [`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export) aan. M³ houdt de map bij, met een map per dag.

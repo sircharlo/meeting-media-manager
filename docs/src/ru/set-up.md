@@ -1,61 +1,61 @@
-# Set up M³ at your hall {#set-up}
+# Настроить M³ в вашем зале {#set-up}
 
-It takes about ten minutes. Have your congregation's name at hand, and connect the TV or projector first.
+Это займет минут десять. Вам понадобится название вашего собрания. Телевизор или проектор подключите заранее.
 
-## Install M³ {#install}
+## Установите M³ {#install}
 
-[Download M³](/download) on the computer that shows the media, then open it. If several people use that computer with their own accounts, install M³ for all users.
+[Скачайте M³](/download) на компьютер, с которого показывают медиа, и откройте его. Если этим компьютером пользуются несколько человек, у каждого из которых своя учетная запись, установите M³ для всех пользователей.
 
-## Answer its questions {#first-questions}
+## Ответьте на вопросы {#first-questions}
 
-The first time it opens, M³ asks a few questions. You can change every answer later in the [settings](/settings-guide).
+При первом запуске M³ задаст несколько вопросов. Любой ответ можно потом изменить в [настройках](/settings-guide).
 
-1. **Language of M³**: the language of its buttons and menus. It can differ from the language of the media.
-2. **Type of profile**: choose `app:regular` for a congregation. `app:other` is for an assembly or a school, where you add all the media yourself.
-3. **Your congregation**: click `app:congregation-lookup` and type its name and city. M³ then fills in its language and its meeting days and times. If it isn't found, type them yourself.
-4. **Media language**: the language of the videos, songs and pictures.
-5. **Meeting days and times**: check them, since M³ prepares the media, the music and the countdown from them.
-6. **Songbook videos**: downloading them all in advance makes each week's media ready sooner. It needs a few more gigabytes on the disk.
-7. **Shared folder**: say yes if your congregation keeps files for meetings in Dropbox, OneDrive, iCloud Drive or Google Drive. [Here's how it works](/add-media#shared-folder).
-8. **Zoom and OBS Studio**: say yes to what your hall uses, or set it up later. [Which one do you need?](/zoom-obs)
+1. **Язык M³**: язык кнопок и меню. Он может отличаться от языка медиа.
+2. **Тип профиля**: для собрания выберите `app:regular`. `app:other` подходит для конгресса или школы, когда вы сами добавляете все медиа.
+3. **Ваше собрание**: нажмите `app:congregation-lookup` и введите название собрания и город. M³ сам укажет язык собрания, а также дни и время встреч. Если собрание не найдено, введите эти данные вручную.
+4. **Язык мультимедиа**: язык видео, песен и изображений.
+5. **Дни и время встреч**: проверьте их, ведь по ним M³ подготавливает медиа, музыку и обратный отсчет.
+6. **Видео из песенника**: если скачать их все заранее, медиа для каждой недели будут готовы быстрее. Для этого нужно еще несколько гигабайт на диске.
+7. **Общая папка**: ответьте «да», если ваше собрание хранит файлы для встреч в Dropbox, OneDrive, iCloud Drive или Google Drive. [Вот как это работает](/add-media#shared-folder).
+8. **Zoom и OBS Studio**: ответьте «да» на то, что используется в вашем зале, или настройте это позже. [Что из этого вам нужно?](/zoom-obs)
 
-M³ then downloads the media of the coming meetings.
+После этого M³ скачает медиа для ближайших встреч.
 
-## Put the media on the TV {#tv}
+## Выведите медиа на телевизор {#tv}
 
-1. Set the TV or projector to **extend** the computer's desktop, not to duplicate it, in the computer's display settings.
-2. In M³, click the button with a screen at the bottom of the window.
-3. Under `app:window-type`, choose `app:full-screen`. With more than two screens, also choose the one for the media.
+1. В параметрах экрана компьютера выберите для телевизора или проектора режим, который **расширяет** рабочий стол, а не дублирует его.
+2. В M³ нажмите кнопку с экраном внизу окна.
+3. В разделе `app:window-type` выберите `app:full-screen`. Если экранов больше двух, выберите и тот, на котором нужно показывать медиа.
 
-The TV now shows the yeartext. Between two items, that's what everyone sees.
+Теперь на телевизоре виден годовой текст. Его все видят, когда ничего другого не показывается.
 
-If there's no such button, turn on [`app:enableMediaDisplayButton`](/settings-guide#media-display-button).
+Если такой кнопки нет, включите параметр [`app:enableMediaDisplayButton`](/settings-guide#media-display-button).
 
-## Add the dates M³ can't know {#dates}
+## Укажите даты, которых M³ не знает {#dates}
 
-In the settings, under `app:congregationMeetings`:
+В настройках, в разделе `app:congregationMeetings`:
 
-- [`app:coWeek`](/settings-guide#circuit-overseer-week): that week, M³ moves the midweek meeting to Tuesday, and leaves out the Congregation Bible Study and the closing songs.
-- [`app:memorialDate`](/settings-guide#memorial-date): M³ prepares the picture to show during the Memorial.
-- [`app:meetingScheduleChangeDate`](/settings-guide#meeting-schedule-changes): new meeting days or times, from that date on. For a single week, also turn on `app:meetingScheduleChangeOnce`.
+- [`app:coWeek`](/settings-guide#circuit-overseer-week): на этой неделе M³ переносит встречу в будние дни на вторник и пропускает изучение Библии в собрании и заключительные песни.
+- [`app:memorialDate`](/settings-guide#memorial-date): M³ подготовит изображение, которое показывают во время Вечери воспоминания.
+- [`app:meetingScheduleChangeDate`](/settings-guide#meeting-schedule-changes): новые дни или время встреч начиная с этой даты. Если изменение касается только одной недели, включите также параметр `app:meetingScheduleChangeOnce`.
 
-## Try it before the meeting {#try-it}
+## Проверьте все до встречи {#try-it}
 
-1. Open the day of the next meeting. Its media should be there, without warnings.
-2. Play a video, and check its picture on the TV and its sound in the hall.
-3. Show a picture, then stop it. The yeartext should come back.
-4. If you use Zoom, check with someone at home that they see and hear the video.
+1. Откройте день следующей встречи. Все медиа должны быть на месте, без предупреждений.
+2. Включите видео и проверьте, есть ли изображение на телевизоре и звук в зале.
+3. Покажите изображение, а затем остановите показ. Должен снова появиться годовой текст.
+4. Если вы пользуетесь Zoom, попросите кого-нибудь дома проверить, видно и слышно ли видео.
 
-## More than one congregation or computer {#more}
+## Несколько собраний или компьютеров {#more}
 
-- **Several congregations or groups**: click `app:titles.profileSelection` at the bottom left. Each has its own profile, with its own meetings and settings.
-- **Another computer**: in the settings, under `app:advanced`, choose `app:export-profile-settings`. On the other computer, choose `app:import-profile-settings` in the first question.
-- **Settings that shouldn't be changed**: under `app:advanced`, [`app:settings-pin-title`](/settings-guide#settings-pin).
+- **Несколько собраний или групп**: нажмите `app:titles.profileSelection` внизу слева. У каждого собрания и каждой группы свой профиль, со своими встречами и настройками.
+- **Другой компьютер**: в настройках, в разделе `app:advanced`, выберите `app:export-profile-settings`. На другом компьютере при первом же вопросе выберите `app:import-profile-settings`.
+- **Если настройки не должны меняться**: в разделе `app:advanced` включите параметр [`app:settings-pin-title`](/settings-guide#settings-pin).
 
-## On a Mac {#mac}
+## На Mac {#mac}
 
-To present the website, M³ needs the permission to record the screen. If the TV stays black while you present it, even though it worked before an update:
+Чтобы показывать сайт, M³ нужно разрешение на запись экрана. Если при показе сайта телевизор остается черным, хотя до обновления все работало:
 
-1. Open the Mac's **System Settings**, then **Privacy & Security**, then **Screen Recording**.
-2. Remove M³ from the list with the minus button, then add it again with the plus button.
-3. Open M³ again.
+1. Откройте на Mac **Системные настройки**, затем **Конфиденциальность и безопасность**, затем **Запись экрана**.
+2. Удалите M³ из списка кнопкой «минус», а затем снова добавьте его кнопкой «плюс».
+3. Откройте M³ снова.

@@ -1,68 +1,68 @@
-# Add and prepare media {#add-media}
+# Adicionar e preparar mídia {#add-media}
 
-M³ finds the media of the regular meetings by itself. Here's how to add the rest, and get it ready before anyone sees it.
+O M³ encontra sozinho a mídia das reuniões normais. Veja como adicionar o restante e deixar tudo pronto antes que alguém veja.
 
-## Add something {#add}
+## Adicionar algo {#add}
 
-Choose the day at the top of the window, then click `app:extra-media`:
+Escolha o dia no topo da janela e clique em `app:extra-media`:
 
-- `app:song`: from the songbook.
-- `app:video`: from the official website.
-- `app:publication-media`: the pictures and videos of a magazine, a brochure or a book.
-- `app:study-bible`: the pictures, videos and maps of a Bible chapter.
-- `app:audio-bible`: verses read aloud.
-- `app:pt-media`: the media of a public talk. [See below](#public-talk).
+- `app:song`: do cancioneiro.
+- `app:video`: do site oficial.
+- `app:publication-media`: as imagens e os vídeos de uma revista, uma brochura ou um livro.
+- `app:study-bible`: as imagens, os vídeos e os mapas de um capítulo da Bíblia.
+- `app:audio-bible`: versículos lidos em voz alta.
+- `app:pt-media`: a mídia de um discurso público. [Veja abaixo](#public-talk).
 
-You can also drag files from your computer onto the list: pictures, videos, audio files, PDF files, JWPUB files and playlists from JW Library.
+Você também pode arrastar arquivos do computador para a lista: imagens, vídeos, áudios, arquivos PDF, arquivos JWPUB e listas de reprodução do JW Library.
 
-## The public talk {#public-talk}
+## O discurso público {#public-talk}
 
-M³ can't know which talk will be given, so its media is for you to add:
+O M³ não tem como saber qual discurso será feito, então é você quem adiciona a mídia dele:
 
-1. Get the speaker's outline number and the congregation's S-34 or S-34mp file.
-2. Choose the day of the weekend meeting, then `app:extra-media`, then `app:pt-media`.
-3. The first time, select the file. M³ keeps it for the next talks.
-4. Click the talk to add its media.
+1. Tenha em mãos o número do esboço do orador e o arquivo S-34 ou S-34mp da congregação.
+2. Escolha o dia da reunião do fim de semana, depois `app:extra-media` e depois `app:pt-media`.
+3. Na primeira vez, selecione o arquivo. O M³ o guarda para os próximos discursos.
+4. Clique no discurso para adicionar a mídia dele.
 
-If the speaker brings their own pictures or videos, drag the files onto the list.
+Se o orador trouxer suas próprias imagens ou vídeos, arraste os arquivos para a lista.
 
-## A shared folder {#shared-folder}
+## Uma pasta compartilhada {#shared-folder}
 
-A folder in Dropbox, OneDrive, iCloud Drive or Google Drive lets you prepare the media at home, or lets others send you theirs:
+Com uma pasta no Dropbox, OneDrive, iCloud Drive ou Google Drive, você pode preparar a mídia em casa ou receber a de outras pessoas:
 
-1. In the settings, under `app:integrations`, turn on [`app:enableFolderWatcher`](/settings-guide#enable-folder-watcher) and choose a folder. A new one, used only for this, is best.
-2. M³ creates a folder in it for each meeting to come, named after its date, such as `2026-03-25 Wednesday`.
-3. Put files in a meeting's folder, from any computer. They're added to that meeting by themselves.
+1. Nas configurações, em `app:integrations`, ative a opção [`app:enableFolderWatcher`](/settings-guide#enable-folder-watcher) e escolha uma pasta. O melhor é criar uma nova, só para isso.
+2. O M³ cria nela uma pasta para cada reunião futura, com a data no nome, como `2026-03-25 Quarta-feira`.
+3. Coloque arquivos na pasta de uma reunião, em qualquer computador. Eles são adicionados sozinhos a essa reunião.
 
-Set the folder to stay on the hall's computer, "available offline", so that its files are there even if the internet isn't.
+Configure a pasta para ficar sempre no computador do salão ("disponível off-line"), para que os arquivos estejam lá mesmo sem internet.
 
-When a week is over, M³ deletes that week's folders **for everyone who shares them**. To keep them, turn off [`app:deletePastWatchedFolders`](/settings-guide#delete-past-watched-folders).
+Quando a semana termina, o M³ exclui as pastas dessa semana **para todos que as compartilham**. Para manter essas pastas, desative a opção [`app:deletePastWatchedFolders`](/settings-guide#delete-past-watched-folders).
 
-## Put the list in order {#order}
+## Organizar a lista {#order}
 
-- **Move an item**: drag it, or choose `app:more-options`, then `app:move-to-section`.
-- **Put everything back in order**: click `app:reset-sort-order` at the top of the window.
-- **Hide an item you won't use**: choose `app:hide-from-list` in its menu. To get it back, choose `app:extra-media`, then `app:show-hidden-media`.
-- **Remove something you added**: choose `app:delete-media` in its menu.
-- **Remember when to show it**: with [`app:enableMediaItemNotes`](/settings-guide#enable-media-item-notes) turned on, write a note only you see, such as the speaker's last words before the video.
-- **Take back a mistake**: with [`app:enableMediaListUndo`](/settings-guide#enable-media-list-undo) turned on, press **Ctrl+Z**.
+- **Mover um item**: arraste-o, ou escolha `app:more-options` e depois `app:move-to-section`.
+- **Voltar tudo à ordem original**: clique em `app:reset-sort-order`, no topo da janela.
+- **Ocultar um item que não será usado**: escolha `app:hide-from-list` no menu dele. Para trazê-lo de volta, escolha `app:extra-media` e depois `app:show-hidden-media`.
+- **Remover algo que você adicionou**: escolha `app:delete-media` no menu do item.
+- **Lembrar o momento de mostrar**: com a opção [`app:enableMediaItemNotes`](/settings-guide#enable-media-item-notes) ativada, escreva uma nota que só você vê, como as últimas palavras do orador antes do vídeo.
+- **Desfazer um erro**: com a opção [`app:enableMediaListUndo`](/settings-guide#enable-media-list-undo) ativada, pressione **Ctrl+Z**.
 
-On a day without a meeting, `app:edit-sections` lets you divide the list as you like, for a special program for example.
+Em um dia sem reunião, `app:edit-sections` permite dividir a lista como você quiser, por exemplo para um programa especial.
 
-## Play only a part of a video {#trim}
+## Reproduzir só uma parte de um vídeo {#trim}
 
-1. Choose `app:media-prepare` in the item's menu, or click the duration on its thumbnail.
-2. Go to the moment where it should start and click `app:media-prepare-start-here`.
-3. Go to the moment where it should end and click `app:media-prepare-end-here`.
+1. Escolha `app:media-prepare` no menu do item, ou clique na duração que aparece na miniatura.
+2. Vá até o momento em que o vídeo deve começar e clique em `app:media-prepare-start-here`.
+3. Vá até o momento em que ele deve terminar e clique em `app:media-prepare-end-here`.
 
-Nobody else sees or hears what you do there. The arrow keys move one frame at a time, or one second with **Shift**. You can also type an exact time, such as `1:05.5`.
+Ninguém mais vê nem ouve o que você faz ali. As setas do teclado avançam ou voltam um quadro de cada vez, ou um segundo com **Shift**. Você também pode digitar um tempo exato, como `1:05.5`.
 
-To play the whole video again, click `app:reset` in the same view.
+Para reproduzir o vídeo inteiro de novo, clique em `app:reset` nessa mesma tela.
 
-## Zoom in on a picture in advance {#zoom-in}
+## Dar zoom em uma imagem com antecedência {#zoom-in}
 
-Choose `app:media-prepare` in the picture's menu. Zoom with the mouse wheel, then drag the picture to what matters. It will show on the TV just like that.
+Escolha `app:media-prepare` no menu da imagem. Dê zoom com a roda do mouse e arraste a imagem até a parte que interessa. Ela vai aparecer na TV exatamente assim.
 
-## Save the media to a folder {#export}
+## Salvar a mídia em uma pasta {#export}
 
-To have a copy of each meeting's media, on a USB drive for example, turn on [`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export). M³ keeps the folder up to date, with one folder per day.
+Para ter uma cópia da mídia de cada reunião, por exemplo em um pen drive, ative a opção [`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export). O M³ mantém a pasta atualizada, com uma subpasta para cada dia.
