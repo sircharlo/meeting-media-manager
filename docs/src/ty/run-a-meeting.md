@@ -15,6 +15,8 @@ Te mea e rave hou, i roto ’e i muri a’e i te hō’ē putuputura’a, mai te
 
 ’A pata i ni’a i te pitopito ha’amatara’a o te hō’ē media. E fa’a’ite-’oi’oi-hia te reira i ni’a i te ’āfata teata.
 
+<AppPicture name="main-window" />
+
 - **Te hō’ē video ’aore rā te hō’ē hīmene**: ’ia oti, e ho’i mai te parau nō te matahiti. Nō te fa’aoti nā mua a’e, ’a pata i ni’a i te pitopito fa’aotira’a.
 - **Te hō’ē hōho’a**: e vai noa te reira e tae roa ’oe e fa’aoti ai, ’aore rā e fa’a’ite ai i te media i muri nei.
 - **Nō te fa’arahi i te hō’ē hōho’a**, ’a fa’a’ohipa i te mau pitopito i ni’a i tōna hōho’a iti, ’aore rā ’a tāpe’a i te **Ctrl** ’e ’a fa’ati’a i te huira o te ’iore. I muri iho, ’a tāhuti i te hōho’a iti nō te fa’ane’e i te hōho’a.
