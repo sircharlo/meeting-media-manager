@@ -245,13 +245,11 @@ function getMediaWindowState(
   screens: ReturnType<typeof getAllScreens>,
 ): MediaWindowState {
   const shouldBeMaximizable = screens.length > 1;
-  // NOTE: alwaysOnTop is intentionally kept platform-agnostic here.
-  // On macOS, alwaysOnTop with 'screen-saver' level can interfere with
-  // the native fullscreen animation if issues arise, this is a candidate
-  // to gate behind PLATFORM !== 'darwin'.
-  const alwaysOnTop = !!(
-    boundsInfo.isEffectivelyFullscreen || isCurrentlyFullscreen
-  );
+  // Never on macOS: Zoom leaves windows above the normal window level out of
+  // the list of windows to share, so the media window couldn't be shared.
+  const alwaysOnTop =
+    PLATFORM !== 'darwin' &&
+    (boundsInfo.isEffectivelyFullscreen || isCurrentlyFullscreen);
 
   return {
     alwaysOnTop,
