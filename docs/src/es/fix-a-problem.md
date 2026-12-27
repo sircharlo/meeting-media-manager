@@ -22,73 +22,73 @@ Es posible que los archivos multimedia de las semanas siguientes aún no se haya
 5. **El televisor está en negro o parpadea**: elige otro modo en [`app:graphicsMode`](/settings-guide#disable-hardware-acceleration) y reinicia M³.
 6. **Está en negro solo cuando presentas el sitio web, en una Mac**: [vuelve a darle permiso a M³](/set-up#mac).
 
-## No sound in the hall {#hall-sound}
+## No hay sonido en el salón {#hall-sound}
 
-1. Check the volume of the computer and of the sound desk.
-2. In the computer's sound settings, choose the output that goes to the sound desk. Connecting a TV often changes it.
-3. Restart M³ after changing the output.
+1. Comprueba el volumen de la computadora y el de la consola de sonido.
+2. En la configuración de sonido de la computadora, elige la salida que va a la consola de sonido. Al conectar un televisor, suele cambiar.
+3. Reinicia M³ después de cambiar la salida.
 
-## Those on Zoom can't see the media {#zoom-picture}
+## Quienes están en Zoom no ven los archivos multimedia {#zoom-picture}
 
-- **With the Zoom Meeting Manager**: click its button at the bottom of the window, then `app:zoom-check-test-again`. M³ says what's wrong.
-- **With the sharing shortcut**: stop the sharing in Zoom, stop the media in M³, then play it again. The shortcut must be the same in both, and **Global shortcut** must be on in Zoom.
-- **With OBS Studio**: check that Zoom's camera is **OBS Virtual Camera**, and that it's started in OBS Studio.
+- **Con el Administrador de reuniones de Zoom**: haz clic en su botón, en la parte inferior de la ventana, y luego en `app:zoom-check-test-again`. M³ te dice qué falla.
+- **Con el atajo para compartir**: deja de compartir en Zoom, detén el archivo multimedia en M³ y vuelve a reproducirlo. El atajo debe ser el mismo en los dos programas, y **Atajo global** debe estar activado en Zoom.
+- **Con OBS Studio**: comprueba que la cámara de Zoom sea **OBS Virtual Camera** y que esté iniciada en OBS Studio.
 
-## Those on Zoom can't hear the media {#zoom-sound}
+## Quienes están en Zoom no oyen los archivos multimedia {#zoom-sound}
 
-1. If Zoom shares the media, stop sharing, start it again and turn on **Share sound**.
-2. If OBS Studio shows the media, the sound has to come from Zoom's microphone. [Here's why, and what to do](/zoom-obs#sound).
-3. If they hear it badly or in bits, choose **Original sound for musicians** in Zoom's settings, under **Audio**.
+1. Si es Zoom el que comparte los archivos multimedia, deja de compartir, vuelve a empezar y activa **Compartir sonido**.
+2. Si es OBS Studio el que muestra los archivos multimedia, el sonido tiene que venir del micrófono de Zoom. [Aquí se explica por qué y qué hacer](/zoom-obs#sound).
+3. Si lo oyen mal o a trozos, elige **Sonido original para músicos** en la configuración de Zoom, en **Audio**.
 
-## M³ can't connect to OBS Studio {#obs}
+## M³ no puede conectarse a OBS Studio {#obs}
 
-1. Open OBS Studio. If M³ doesn't connect within a few seconds, click the OBS Studio button at the bottom of M³'s window: it tries again.
-2. In OBS Studio, open **Tools**, then **WebSocket Server Settings**. The server must be on.
-3. Compare its port and password with those [in M³'s settings](/settings-guide#settings-guide-obs-integration).
-4. If scenes don't change, choose them again in M³'s settings. They may have been renamed or deleted.
+1. Abre OBS Studio. Si M³ no se conecta en unos segundos, haz clic en el botón de OBS Studio, en la parte inferior de la ventana de M³: volverá a intentarlo.
+2. En OBS Studio, abre **Herramientas** y luego **Configuración del servidor WebSocket**. El servidor debe estar activado.
+3. Compara su puerto y su contraseña con los que aparecen [en la configuración de M³](/settings-guide#settings-guide-obs-integration).
+4. Si las escenas no cambian, vuelve a elegirlas en la configuración de M³. Puede que se les haya cambiado el nombre o que se hayan eliminado.
 
-## A video or a sound file won't play {#wont-play}
+## Un video o un archivo de audio no se reproduce {#wont-play}
 
-Some files from phones are in a format that not every computer can play. Choose `app:convert-media-to-play` in the item's menu.
+Algunos archivos de teléfonos están en un formato que no todas las computadoras pueden reproducir. Elige `app:convert-media-to-play` en el menú del elemento.
 
-If the file is in a cloud folder, it may not be on the computer yet. In OneDrive, Dropbox, iCloud Drive or Google Drive, make it available offline.
+Si el archivo está en una carpeta en la nube, puede que todavía no esté en la computadora. En OneDrive, Dropbox, iCloud Drive o Google Drive, haz que esté disponible sin conexión.
 
-## M³ won't open after an update {#update}
+## M³ no se abre después de una actualización {#update}
 
-The update probably stopped halfway, for example because the computer was turned off. Your settings are still there.
+Lo más probable es que la actualización se detuviera a medias, por ejemplo, porque se apagó la computadora. Tu configuración sigue ahí.
 
-1. [Download M³](/download) again.
-2. Ejecuta el instalador. It repairs M³ and keeps your settings.
+1. [Descarga M³](/download) de nuevo.
+2. Ejecuta el instalador. Repara M³ y conserva tu configuración.
 
-**Don't uninstall M³ first**: that deletes its settings.
+**No desinstales M³ primero**: eso borra su configuración.
 
-If the computer can't go online, the installer is usually still on it. On Windows, press **Windows+R**, enter `%LOCALAPPDATA%\meeting-media-manager-updater\pending`, then run the installer in the folder that opens.
+Si la computadora no puede conectarse a internet, el instalador suele estar todavía en ella. En Windows, pulsa **Windows+R**, escribe `%LOCALAPPDATA%\meeting-media-manager-updater\pending` y ejecuta el instalador en la carpeta que se abre.
 
-## An antivirus blocks M³ {#antivirus}
+## Un antivirus bloquea M³ {#antivirus}
 
-An antivirus sometimes removes the files M³ needs to control Zoom, or stops its update. Allow M³ in the antivirus, then install it again over the version you have.
+A veces, un antivirus elimina los archivos que M³ necesita para controlar Zoom, o detiene su actualización. Autoriza M³ en el antivirus y vuelve a instalarlo encima de la versión que tienes.
 
-## M³ is slow {#slow}
+## M³ va lento {#slow}
 
-1. Close the programs you don't need, above all the browser.
-2. Let the downloads finish before the meeting: open M³ earlier.
-3. Choose a lower [`app:maxRes`](/settings-guide#maximum-resolution).
-4. Check that the disk isn't full. In the settings, `app:remove-unused-cache` makes some room.
-5. Turn off [`app:enableMediaPreview`](/settings-guide#enable-media-preview).
+1. Cierra los programas que no necesites, sobre todo el navegador.
+2. Deja que las descargas terminen antes de la reunión: abre M³ con más tiempo.
+3. Elige un valor más bajo en [`app:maxRes`](/settings-guide#maximum-resolution).
+4. Comprueba que el disco no esté lleno. En la configuración, `app:remove-unused-cache` libera algo de espacio.
+5. Desactiva la opción [`app:enableMediaPreview`](/settings-guide#enable-media-preview).
 
-## You forgot the PIN of the settings {#pin}
+## Olvidaste el PIN de la configuración {#pin}
 
-Only someone who's allowed to change M³'s settings should do this.
+Esto solo debería hacerlo alguien que tenga permiso para cambiar la configuración de M³.
 
-1. Enter a wrong PIN three times, then choose `app:settings-pin-forgot`. M³ shows a folder of this computer. Leave that window open.
-2. Go to that folder and open the file `M3 settings PIN reset code.txt`.
-3. Type its code in M³.
+1. Escribe tres veces un PIN incorrecto y luego elige `app:settings-pin-forgot`. M³ muestra una carpeta de esta computadora. Deja esa ventana abierta.
+2. Ve a esa carpeta y abre el archivo `M3 settings PIN reset code.txt`.
+3. Escribe en M³ el código que contiene.
 
-M³ removes the PIN and deletes the file. You can set a new PIN under `app:advanced`.
+M³ quita el PIN y elimina el archivo. Puedes poner un PIN nuevo en la sección `app:advanced`.
 
-## Something else {#report}
+## Otra cosa {#report}
 
-1. Click the M³ logo at the top left, then `app:debug-package`. It tells the developers what M³ was doing, without anything that identifies you or your congregation. You can look at it before you send it. M³ then gives you a short code.
-2. Click `app:debug-package-report-on-github`. Describe what happened and what you expected.
+1. Haz clic en el logotipo de M³, arriba a la izquierda, y luego en `app:debug-package`. El paquete les dice a los desarrolladores qué estaba haciendo M³, sin nada que te identifique a ti o a tu congregación. Puedes revisarlo antes de enviarlo. Después, M³ te da un código corto.
+2. Haz clic en `app:debug-package-report-on-github`. Describe lo que pasó y lo que esperabas.
 
-You can also [read what others have asked](https://github.com/sircharlo/meeting-media-manager/discussions).
+También puedes [leer lo que han preguntado otros](https://github.com/sircharlo/meeting-media-manager/discussions).

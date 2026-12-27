@@ -20,75 +20,75 @@ Huenda media ya wiki za baadaye bado haijachapishwa. M³ huitafuta tena kila ina
 3. **Huwezi kuchagua skrini**: kompyuta inaona moja tu. Angalia kebo na kama TV imewashwa, kisha uweke kompyuta **ipanue** eneo-kazi lake. Kwenye Windows, bonyeza **Windows+P**.
 4. **TV inaonyesha eneo-kazi la kompyuta**: skrini ya media imefichwa, au iko katika dirisha. Chagua `app:full-screen`.
 5. **TV ni nyeusi au inametameta**: chagua hali nyingine chini ya [`app:graphicsMode`](/settings-guide#disable-hardware-acceleration), kisha uanzishe M³ upya.
-6. **It's black only when you present the website, on a Mac**: [give M³ its permission again](/set-up#mac).
+6. **Ni nyeusi unapowasilisha tovuti tu, kwenye Mac**: [ipe M³ ruhusa yake tena](/set-up#mac).
 
-## No sound in the hall {#hall-sound}
+## Hakuna sauti jumbani {#hall-sound}
 
-1. Check the volume of the computer and of the sound desk.
-2. In the computer's sound settings, choose the output that goes to the sound desk. Connecting a TV often changes it.
-3. Restart M³ after changing the output.
+1. Angalia kiwango cha sauti cha kompyuta na cha mitambo ya sauti.
+2. Kwenye mipangilio ya sauti ya kompyuta, chagua njia ya kutoa sauti inayoenda kwenye mitambo ya sauti. Mara nyingi hubadilika TV inapounganishwa.
+3. Anzisha M³ upya baada ya kubadilisha njia ya kutoa sauti.
 
-## Those on Zoom can't see the media {#zoom-picture}
+## Walio kwenye Zoom hawaoni media {#zoom-picture}
 
-- **With the Zoom Meeting Manager**: click its button at the bottom of the window, then `app:zoom-check-test-again`. M³ says what's wrong.
-- **With the sharing shortcut**: stop the sharing in Zoom, stop the media in M³, then play it again. The shortcut must be the same in both, and **Global shortcut** must be on in Zoom.
-- **With OBS Studio**: check that Zoom's camera is **OBS Virtual Camera**, and that it's started in OBS Studio.
+- **Ukitumia Kidhibiti cha Mikutano cha Zoom**: bofya kitufe chake kilicho chini ya dirisha, kisha `app:zoom-check-test-again`. M³ hukuambia tatizo ni nini.
+- **Ukitumia njia ya mkato ya kushiriki**: simamisha kushiriki katika Zoom, simamisha media katika M³, kisha uicheze tena. Njia ya mkato lazima iwe ileile katika zote mbili, na **Global shortcut** lazima iwe imewashwa katika Zoom.
+- **Ukitumia OBS Studio**: hakikisha kwamba kamera ya Zoom ni **OBS Virtual Camera**, na kwamba imeanzishwa katika OBS Studio.
 
-## Those on Zoom can't hear the media {#zoom-sound}
+## Walio kwenye Zoom hawasikii media {#zoom-sound}
 
-1. If Zoom shares the media, stop sharing, start it again and turn on **Share sound**.
-2. If OBS Studio shows the media, the sound has to come from Zoom's microphone. [Here's why, and what to do](/zoom-obs#sound).
-3. If they hear it badly or in bits, choose **Original sound for musicians** in Zoom's settings, under **Audio**.
+1. Ikiwa Zoom ndiyo inayoshiriki media, simamisha kushiriki, anza tena na uwashe **Share sound**.
+2. Ikiwa OBS Studio ndiyo inayoonyesha media, sauti lazima itoke kwenye maikrofoni ya Zoom. [Hii hapa sababu, na la kufanya](/zoom-obs#sound).
+3. Ikiwa wanaisikia vibaya au ikikatika-katika, chagua **Original sound for musicians** kwenye mipangilio ya Zoom, chini ya **Audio**.
 
-## M³ can't connect to OBS Studio {#obs}
+## M³ haiwezi kuunganisha na OBS Studio {#obs}
 
-1. Open OBS Studio. If M³ doesn't connect within a few seconds, click the OBS Studio button at the bottom of M³'s window: it tries again.
-2. In OBS Studio, open **Tools**, then **WebSocket Server Settings**. The server must be on.
-3. Compare its port and password with those [in M³'s settings](/settings-guide#settings-guide-obs-integration).
-4. If scenes don't change, choose them again in M³'s settings. They may have been renamed or deleted.
+1. Fungua OBS Studio. M³ isipounganisha ndani ya sekunde chache, bofya kitufe cha OBS Studio kilicho chini ya dirisha la M³: itajaribu tena.
+2. Katika OBS Studio, fungua **Tools**, kisha **WebSocket Server Settings**. Seva lazima iwe imewashwa.
+3. Linganisha bandari na nenosiri lake na yale yaliyo [kwenye mipangilio ya M³](/settings-guide#settings-guide-obs-integration).
+4. Ikiwa scene hazibadiliki, zichague tena kwenye mipangilio ya M³. Huenda zimepewa majina mapya au zimefutwa.
 
-## A video or a sound file won't play {#wont-play}
+## Video au faili ya sauti haichezi {#wont-play}
 
-Some files from phones are in a format that not every computer can play. Choose `app:convert-media-to-play` in the item's menu.
+Baadhi ya faili kutoka kwenye simu ziko katika muundo ambao si kila kompyuta inaweza kucheza. Chagua `app:convert-media-to-play` kwenye menyu ya kipengele.
 
-If the file is in a cloud folder, it may not be on the computer yet. In OneDrive, Dropbox, iCloud Drive or Google Drive, make it available offline.
+Ikiwa faili iko kwenye folda ya wingu, huenda bado haijafika kwenye kompyuta. Kwenye OneDrive, Dropbox, iCloud Drive au Google Drive, iweke ipatikane nje ya mtandao.
 
-## M³ won't open after an update {#update}
+## M³ haifunguki baada ya sasisho {#update}
 
-The update probably stopped halfway, for example because the computer was turned off. Your settings are still there.
+Huenda sasisho liliishia katikati, kwa mfano kwa sababu kompyuta ilizimwa. Mipangilio yako bado ipo.
 
-1. [Download M³](/download) again.
-2. Endesha kisakinishi. It repairs M³ and keeps your settings.
+1. [Pakua M³](/download) tena.
+2. Endesha kisakinishi. Hurekebisha M³ na kutunza mipangilio yako.
 
-**Don't uninstall M³ first**: that deletes its settings.
+**Usiondoe M³ kwanza**: kufanya hivyo hufuta mipangilio yake.
 
-If the computer can't go online, the installer is usually still on it. On Windows, press **Windows+R**, enter `%LOCALAPPDATA%\meeting-media-manager-updater\pending`, then run the installer in the folder that opens.
+Ikiwa kompyuta haiwezi kuwa mtandaoni, kwa kawaida kisakinishi bado kipo ndani yake. Kwenye Windows, bonyeza **Windows+R**, weka `%LOCALAPPDATA%\meeting-media-manager-updater\pending`, kisha uendeshe kisakinishi kilicho kwenye folda itakayofunguka.
 
-## An antivirus blocks M³ {#antivirus}
+## Programu ya kuzuia virusi inaizuia M³ {#antivirus}
 
-An antivirus sometimes removes the files M³ needs to control Zoom, or stops its update. Allow M³ in the antivirus, then install it again over the version you have.
+Wakati mwingine programu ya kuzuia virusi huondoa faili ambazo M³ inahitaji ili kudhibiti Zoom, au huzuia sasisho lake. Iruhusu M³ katika programu ya kuzuia virusi, kisha uisakinishe tena juu ya toleo ulilo nalo.
 
-## M³ is slow {#slow}
+## M³ ni ya polepole {#slow}
 
-1. Close the programs you don't need, above all the browser.
-2. Let the downloads finish before the meeting: open M³ earlier.
-3. Choose a lower [`app:maxRes`](/settings-guide#maximum-resolution).
-4. Check that the disk isn't full. In the settings, `app:remove-unused-cache` makes some room.
-5. Turn off [`app:enableMediaPreview`](/settings-guide#enable-media-preview).
+1. Funga programu usizohitaji, hasa kivinjari.
+2. Acha upakuaji umalizike kabla ya mkutano: fungua M³ mapema zaidi.
+3. Chagua [`app:maxRes`](/settings-guide#maximum-resolution) ya chini zaidi.
+4. Hakikisha kwamba diski haijajaa. Kwenye mipangilio, `app:remove-unused-cache` hupunguza nafasi iliyotumika.
+5. Zima [`app:enableMediaPreview`](/settings-guide#enable-media-preview).
 
-## You forgot the PIN of the settings {#pin}
+## Umesahau PIN ya mipangilio {#pin}
 
-Only someone who's allowed to change M³'s settings should do this.
+Ni mtu anayeruhusiwa kubadilisha mipangilio ya M³ tu anayepaswa kufanya hivi.
 
-1. Enter a wrong PIN three times, then choose `app:settings-pin-forgot`. M³ shows a folder of this computer. Leave that window open.
-2. Go to that folder and open the file `M3 settings PIN reset code.txt`.
-3. Type its code in M³.
+1. Weka PIN isiyo sahihi mara tatu, kisha uchague `app:settings-pin-forgot`. M³ huonyesha folda ya kompyuta hii. Acha dirisha hilo likiwa wazi.
+2. Nenda kwenye folda hiyo na ufungue faili ya `M3 settings PIN reset code.txt`.
+3. Andika msimbo wake katika M³.
 
-M³ removes the PIN and deletes the file. You can set a new PIN under `app:advanced`.
+M³ huondoa PIN na kufuta faili hiyo. Unaweza kuweka PIN mpya chini ya `app:advanced`.
 
-## Something else {#report}
+## Tatizo lingine {#report}
 
-1. Click the M³ logo at the top left, then `app:debug-package`. It tells the developers what M³ was doing, without anything that identifies you or your congregation. You can look at it before you send it. M³ then gives you a short code.
-2. Click `app:debug-package-report-on-github`. Describe what happened and what you expected.
+1. Bofya nembo ya M³ juu kushoto, kisha `app:debug-package`. Huwaambia wasanidi kile ambacho M³ ilikuwa ikifanya, bila chochote kinachokutambulisha wewe au kutaniko lako. Unaweza kukiangalia kabla ya kukituma. Kisha M³ hukupa msimbo mfupi.
+2. Bofya `app:debug-package-report-on-github`. Eleza kilichotokea na ulichotarajia.
 
-You can also [read what others have asked](https://github.com/sircharlo/meeting-media-manager/discussions).
+Unaweza pia [kusoma yale ambayo wengine wameuliza](https://github.com/sircharlo/meeting-media-manager/discussions).

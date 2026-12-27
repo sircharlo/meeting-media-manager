@@ -1,49 +1,49 @@
-# Run a meeting {#run-a-meeting}
+# 集会で使う {#run-a-meeting}
 
-What to do before, during and after a meeting, in the order you'll need it.
+集会の前，集会中，集会の後にすることを，順番に説明します。
 
-## Before the meeting {#before}
+## 集会の前 {#before}
 
-Open M³ early enough to fix what might be missing, half an hour before for example. It opens on the day of the meeting.
+足りないものがあっても対処できるように，例えば30分前など，早めにM³を開いておきます。集会の日が表示されます。
 
-1. **Check the list.** Each item shows its picture and its play button. If M³ says that something is missing, [here's what to do](/fix-a-problem#media-missing).
-2. **Look at the TV.** It should show the yeartext.
-3. **Let the music play.** Background music starts by itself before the meeting and stops just before it begins. Its button at the bottom of the window shows the time that's left.
-4. **Go through the checklist.** M³ shows a panel with what's left to do before the meeting. You can [change its tasks](/settings-guide#before-after-meeting-quick-actions) to match those of your hall.
+1. **リストを確認する**：どの項目にも，画像と再生ボタンが表示されているはずです。足りないものがあるとM³が知らせたら，[こちらの方法で対処します](/fix-a-problem#media-missing)。
+2. **テレビを見る**：年句が表示されているはずです。
+3. **BGMを流しておく**：BGMは集会の前に自動で始まり，集会が始まる直前に止まります。ウィンドウの下にあるBGMのボタンに，残り時間が表示されます。
+4. **チェックリストを確認する**：集会の前にまだすることが，M³のパネルに表示されます。王国会館の実情に合わせて，[タスクを変更](/settings-guide#before-after-meeting-quick-actions)できます。
 
-## Show something {#show}
+## メディアを表示する {#show}
 
-Click the play button of an item. It shows on the TV at once.
+項目の再生ボタンをクリックします。すぐにテレビに表示されます。
 
-- **A video or a song** goes back to the yeartext when it ends. To end it sooner, click the stop button.
-- **A picture** stays until you stop it, or until you show the next item.
-- **To zoom in on a picture**, use the buttons on its thumbnail, or hold **Ctrl** and turn the mouse wheel. Then drag the thumbnail to move the picture.
+- **動画や歌**は，終わると年句に戻ります。途中で終えるには，停止ボタンをクリックします。
+- **画像**は，停止するか次の項目を表示するまで，そのまま表示されます。
+- **画像を拡大するには**，サムネイルのボタンを使うか，**Ctrl**を押しながらマウスのホイールを回します。その後，サムネイルをドラッグすると画像が動きます。
 
-To go from item to item, play, pause and stop with the keyboard, turn on [`app:enableKeyboardShortcuts`](/settings-guide#enable-keyboard-shortcuts) and choose the keys. They work even while another program is in front.
+キーボードで項目の移動，再生，一時停止，停止をするには，[`app:enableKeyboardShortcuts`](/settings-guide#enable-keyboard-shortcuts)をオンにして，キーを選びます。別のプログラムが前面にあるときでも使えます。
 
-## Hide the media display {#hide}
+## メディア画面を非表示にする {#hide}
 
-To show what's behind M³ on the TV, such as Zoom's window, click the button with a screen at the bottom of the window, then `app:hide-media-display`. The same button brings the yeartext back.
+Zoomのウィンドウなど，テレビでM³の後ろにあるものを見せるには，ウィンドウの下にある画面の形のボタンをクリックし，`app:hide-media-display`をクリックします。同じボタンで年句の表示に戻せます。
 
-For a part presented by someone on Zoom, [M³ can do more](/zoom-obs#remote-part).
+Zoomから参加している人が扱うパートについては，[M³にできることがほかにもあります](/zoom-obs#remote-part)。
 
-## Present the website {#website}
+## ウェブサイトを表示する {#website}
 
-1. On the left, click `app:titles.presentWebsite`.
-2. Click `app:open-website`. The website opens in its own window, which only you see.
-3. Go to the page you need.
-4. Click `app:start-mirroring`. The TV now shows that window, with a large pointer that's easy to follow.
-5. When you're done, click `app:stop-mirroring`.
+1. 左側の`app:titles.presentWebsite`をクリックします。
+2. `app:open-website`をクリックします。ウェブサイトが別のウィンドウで開きます。これはあなたにしか見えません。
+3. 見せたいページに移動します。
+4. `app:start-mirroring`をクリックします。これで，そのウィンドウがテレビに表示されます。大きくて目で追いやすいポインターも一緒に表示されます。
+5. 終わったら，`app:stop-mirroring`をクリックします。
 
-Only the official website of Jehovah's Witnesses can be presented.
+表示できるのは，エホバの証人の公式サイトだけです。
 
-## After the meeting {#after}
+## 集会の後 {#after}
 
-After the concluding prayer, start the music again with the button that M³ shows, or with the music button at the bottom of the window. A second checklist helps you leave the hall as it should be.
+閉会の祈りが終わったら，M³に表示されるボタンか，ウィンドウの下にあるBGMのボタンで，もう一度BGMを流します。もう1つのチェックリストを見れば，会場をきちんと片付けて帰ることができます。
 
-## Record the meeting {#record}
+## 集会を録画する {#record}
 
-M³ doesn't record by itself, but it can start and stop the program that does:
+M³自体に録画の機能はありませんが，録画するプログラムを開始したり停止したりできます。
 
-- **OBS Studio**: turn on [`app:obsEnableRecordingControls`](/settings-guide#obs-enable-recording-controls).
-- **Another program**: turn on [`app:recordingEnable`](/settings-guide#enable-external-recording-app-integration), then enter the shortcuts that start and stop it.
+- **OBS Studio**：[`app:obsEnableRecordingControls`](/settings-guide#obs-enable-recording-controls)をオンにします。
+- **別のプログラム**：[`app:recordingEnable`](/settings-guide#enable-external-recording-app-integration)をオンにして，録画の開始と停止のショートカットを入力します。

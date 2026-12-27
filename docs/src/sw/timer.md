@@ -1,38 +1,38 @@
-# Timer and tablet {#timer}
+# Kipima muda na kompyuta kibao {#timer}
 
-M³ can time each part, on a screen that the speaker sees or on a tablet at the lectern. The timer is in beta: use it only if the elders have approved it.
+M³ inaweza kupima muda wa kila sehemu, kwenye skrini ambayo mzungumzaji anaiona au kwenye kompyuta kibao iliyo kwenye stendi ya hotuba. Kipima muda kiko katika beta: kitumie tu ikiwa wazee wamekiidhinisha.
 
-## Turn the timer on {#turn-on}
+## Washa kipima muda {#turn-on}
 
-1. In the settings, under `app:meetingTimer`, turn on [`app:enableTimerDisplay`](/settings-guide#enable-meeting-timer).
-2. Click the timer button at the bottom of the window. The parts of the day's meeting are listed there.
-3. Show its window. Choose `app:full-screen` and the screen that the speaker sees, or `app:windowed` to place it yourself.
+1. Kwenye mipangilio, chini ya `app:meetingTimer`, washa [`app:enableTimerDisplay`](/settings-guide#enable-meeting-timer).
+2. Bofya kitufe cha kipima muda kilicho chini ya dirisha. Sehemu za mkutano wa siku hiyo zimeorodheshwa hapo.
+3. Onyesha dirisha lake. Chagua `app:full-screen` na skrini ambayo mzungumzaji anaiona, au `app:windowed` ili uliweke mahali unapotaka.
 
-## Time a meeting {#time}
+## Pima muda wa mkutano {#time}
 
-- **For the midweek meeting**, say how many parts each section has. M³ shares the minutes between them.
-- **To change a part's length**, use its **+** and **−** buttons. A warning tells you when a section's parts don't add up.
-- **Start a part** when it begins. The next one is one click away.
-- **To always see the parts**, turn on [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). They then stay on the right of the window.
-- **For a special program**, choose `app:add-custom-part`.
+- **Kwa mkutano wa katikati ya juma**, taja kila sehemu kuu ina sehemu ngapi. M³ huzigawia dakika zilizopo.
+- **Ili kubadilisha urefu wa sehemu**, tumia vitufe vyake vya **+** na **−**. Onyo hukujulisha jumla ya muda wa sehemu isipolingana na muda uliotengwa.
+- **Anzisha sehemu** inapoanza. Inayofuata iko mbofyo mmoja tu mbele.
+- **Ili kuona sehemu wakati wote**, washa [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). Kisha hubaki upande wa kulia wa dirisha.
+- **Kwa programu ya pekee**, chagua `app:add-custom-part`.
 
-M³ keeps each day's times. You can save them as a PDF report from the same place.
+M³ huhifadhi muda wa kila siku. Unaweza kuuhifadhi kama ripoti ya PDF kutoka mahali hapohapo.
 
-[All the timer's settings](/settings-guide#meeting-timer) cover its colors, its clock, the countdown to the meeting, and a separate time for counsel.
+[Mipangilio yote ya kipima muda](/settings-guide#meeting-timer) inahusu rangi zake, saa yake, hesabu kushuka hadi mkutano, na muda wa ushauri unaopimwa kivyake.
 
-## Get the chairman's attention {#hand}
+## Mvutie mwenyekiti {#hand}
 
-The hand button of the timer shows a large hand on the speaker's screen. M³ can also show it by itself when [someone on Zoom raises their hand](/zoom-obs#raised-hands).
+Kitufe cha mkono cha kipima muda huonyesha mkono mkubwa kwenye skrini ya mzungumzaji. M³ inaweza pia kuuonyesha yenyewe [mtu aliye kwenye Zoom anapoinua mkono](/zoom-obs#raised-hands).
 
-## Use a tablet or a phone {#tablet}
+## Tumia kompyuta kibao au simu {#tablet}
 
-A tablet at the lectern can show the timer, the countdown to the meeting, the raised hands, and the pictures and videos. It can't change anything in M³.
+Kompyuta kibao iliyo kwenye stendi ya hotuba inaweza kuonyesha kipima muda, hesabu kushuka hadi mkutano, mikono iliyoinuliwa, na picha na video. Haiwezi kubadilisha chochote katika M³.
 
-1. Connect the tablet to the same network as the computer.
-2. In the settings, under `app:remoteView`, turn on [`app:remoteViewEnable`](/settings-guide#remote-view-enable).
-3. Click the remote view button at the bottom of the window, then `app:remote-view-pair-open`.
-4. Scan the code with the tablet's camera, or open the address in its browser and type the code.
+1. Unganisha kompyuta kibao kwenye mtandao uleule wa kompyuta.
+2. Kwenye mipangilio, chini ya `app:remoteView`, washa [`app:remoteViewEnable`](/settings-guide#remote-view-enable).
+3. Bofya kitufe cha mwonekano wa mbali kilicho chini ya dirisha, kisha `app:remote-view-pair-open`.
+4. Soma msimbo kwa kamera ya kompyuta kibao, au fungua anwani kwenye kivinjari chake na uandike msimbo.
 
-M³ remembers the tablet: next time, just open the same page.
+M³ huikumbuka kompyuta kibao: wakati ujao, fungua tu ukurasa uleule.
 
-If the page doesn't open, the computer's firewall may be blocking it. M³ says so in the same window, and can allow it for you on Windows.
+Ukurasa usipofunguka, huenda firewall ya kompyuta inauzuia. M³ hukujulisha hilo kwenye dirisha hilohilo, na inaweza kukuruhusia kwenye Windows.

@@ -9,7 +9,7 @@
 3. コンピューターのインターネット接続を確認します。
 4. 設定で，[`app:lang`](/settings-guide#meeting-language)と集会の曜日を確認します。自分の言語のメディアがないことが多い場合は，[`app:langFallback`](/settings-guide#fallback-language)を選びます。
 
-先の週のメディアは，まだ公開されていないことがあります。M³は，開くたびにもう一度探します。
+先の週のメディアは，まだ公開されていないことがあります。 M³は，開くたびにもう一度探します。
 
 **あるはずの項目がリストにない場合**は，非表示になっているのかもしれません。`app:extra-media`，`app:show-hidden-media`の順に選びます。巡回監督の訪問中は，一部の項目が意図的に省かれます。公開講演のメディアは，[自分で追加します](/add-media#public-talk)。
 
@@ -17,7 +17,7 @@
 
 1. ウィンドウの下にある画面の形のボタンをクリックします。 `app:show-media-display`があれば，クリックします。
 2. **メディアが違う画面に表示される**：同じ場所で別の画面を選びます。
-3. **画面を選べない**：コンピューターが画面を1つしか認識していません。ケーブルがつながっていて，テレビの電源が入っていることを確認します。その後，コンピューターのデスクトップを**拡張**に設定します。Windowsでは，**Windows+P**を押します。
+3. **画面を選べない**：コンピューターが画面を1つしか認識していません。ケーブルがつながっていて，テレビの電源が入っていることを確認します。その後，コンピューターのデスクトップを**拡張**に設定します。 Windowsでは，**Windows+P**を押します。
 4. **テレビにコンピューターのデスクトップが映る**：メディア画面が非表示になっているか，ウィンドウ表示になっています。 `app:full-screen`を選びます。
 5. **テレビが黒い，またはちらつく**：[`app:graphicsMode`](/settings-guide#disable-hardware-acceleration)で別のモードを選び，M³を再起動します。
 6. **Macで，ウェブサイトを表示するときだけ黒くなる**：[M³にもう一度権限を与えます](/set-up#mac)。
@@ -51,7 +51,7 @@
 
 スマートフォンのファイルの中には，どのコンピューターでも再生できるとは限らない形式のものがあります。項目のメニューで`app:convert-media-to-play`を選びます。
 
-ファイルがクラウドのフォルダーにある場合は，まだコンピューターに保存されていないのかもしれません。OneDrive，Dropbox，iCloud Drive，Google Driveで，そのファイルをオフラインでも利用できるように設定します。
+ファイルがクラウドのフォルダーにある場合は，まだコンピューターに保存されていないのかもしれません。 OneDrive，Dropbox，iCloud Drive，Google Driveで，そのファイルをオフラインでも利用できるように設定します。
 
 ## アップデート後にM³が開かない {#update}
 
@@ -62,7 +62,7 @@
 
 **先にM³をアンインストールしないでください**。設定が削除されてしまいます。
 
-コンピューターをインターネットに接続できない場合でも，たいていインストーラーがまだ残っています。Windowsでは，**Windows+R**を押して`%LOCALAPPDATA%\meeting-media-manager-updater\pending`と入力し，開いたフォルダーにあるインストーラーを実行します。
+コンピューターをインターネットに接続できない場合でも，たいていインストーラーがまだ残っています。 Windowsでは，**Windows+R**を押して`%LOCALAPPDATA%\meeting-media-manager-updater\pending`と入力し，開いたフォルダーにあるインストーラーを実行します。
 
 ## ウイルス対策ソフトがM³をブロックする {#antivirus}
 
@@ -78,17 +78,17 @@ M³がZoomを操作するために必要なファイルをウイルス対策ソ�
 
 ## 設定のPINを忘れた {#pin}
 
-Only someone who's allowed to change M³'s settings should do this.
+この操作は，M³の設定を変更してもよい人だけが行ってください。
 
-1. Enter a wrong PIN three times, then choose `app:settings-pin-forgot`. M³ shows a folder of this computer. Leave that window open.
-2. Go to that folder and open the file `M3 settings PIN reset code.txt`.
-3. Type its code in M³.
+1. 間違ったPINを3回入力してから，`app:settings-pin-forgot`を選びます。 M³が，このコンピューターのフォルダーを1つ表示します。そのウィンドウは開いたままにしておきます。
+2. そのフォルダーに移動して，`M3 settings PIN reset code.txt`というファイルを開きます。
+3. その中のコードをM³に入力します。
 
-M³ removes the PIN and deletes the file. You can set a new PIN under `app:advanced`.
+M³がPINを解除し，ファイルを削除します。 `app:advanced`で新しいPINを設定できます。
 
-## Something else {#report}
+## そのほかの問題 {#report}
 
-1. Click the M³ logo at the top left, then `app:debug-package`. It tells the developers what M³ was doing, without anything that identifies you or your congregation. You can look at it before you send it. M³ then gives you a short code.
-2. Click `app:debug-package-report-on-github`. Describe what happened and what you expected.
+1. 左上にあるM³のロゴをクリックし，`app:debug-package`をクリックします。 M³が何をしていたかが開発者に伝わります。あなたや会衆を特定できる情報は含まれません。送信する前に内容を確認できます。送信すると，M³に短いコードが表示されます。
+2. `app:debug-package-report-on-github`をクリックします。何が起きたか，本当はどうなるはずだったかを説明してください。
 
-You can also [read what others have asked](https://github.com/sircharlo/meeting-media-manager/discussions).
+[ほかの人の質問を読む](https://github.com/sircharlo/meeting-media-manager/discussions)こともできます。

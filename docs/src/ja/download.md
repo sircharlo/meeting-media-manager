@@ -19,9 +19,9 @@ title: ダウンロード
 
 ## アップデートする {#update}
 
-M³は自動でアップデートを確認します。Microsoft StoreとSnap Storeのバージョンは，それぞれのストアがアップデートします。
+M³は自動でアップデートを確認します。 Microsoft StoreとSnap Storeのバージョンは，それぞれのストアがアップデートします。
 
-If M³ won't open after an update, [here's how to repair it](/fix-a-problem#update). 先にアンインストールしないでください。設定も削除されてしまいます。
+アップデート後にM³が開かなくなった場合は，[修復方法をご覧ください](/fix-a-problem#update)。先にアンインストールしないでください。設定も削除されてしまいます。
 
 ## 必要な環境 {#requirements}
 

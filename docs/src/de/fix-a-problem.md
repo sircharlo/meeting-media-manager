@@ -76,19 +76,19 @@ Manchmal entfernt ein Antivirenprogramm Dateien, die M³ zur Steuerung von Zoom 
 4. Prüfen Sie, ob die Festplatte voll ist. In den Einstellungen schafft `app:remove-unused-cache` etwas Platz.
 5. Schalten Sie [`app:enableMediaPreview`](/settings-guide#enable-media-preview) aus.
 
-## You forgot the PIN of the settings {#pin}
+## Sie haben die PIN der Einstellungen vergessen {#pin}
 
-Only someone who's allowed to change M³'s settings should do this.
+Das sollte nur jemand tun, der die Einstellungen von M³ ändern darf.
 
-1. Enter a wrong PIN three times, then choose `app:settings-pin-forgot`. M³ shows a folder of this computer. Leave that window open.
-2. Go to that folder and open the file `M3 settings PIN reset code.txt`.
-3. Type its code in M³.
+1. Geben Sie dreimal eine falsche PIN ein und wählen Sie dann `app:settings-pin-forgot`. M³ zeigt einen Ordner auf diesem Computer an. Lassen Sie dieses Fenster geöffnet.
+2. Gehen Sie zu diesem Ordner und öffnen Sie die Datei `M3 settings PIN reset code.txt`.
+3. Geben Sie den Code daraus in M³ ein.
 
-M³ removes the PIN and deletes the file. You can set a new PIN under `app:advanced`.
+M³ entfernt die PIN und löscht die Datei. Unter `app:advanced` können Sie eine neue PIN festlegen.
 
-## Something else {#report}
+## Etwas anderes {#report}
 
-1. Click the M³ logo at the top left, then `app:debug-package`. It tells the developers what M³ was doing, without anything that identifies you or your congregation. You can look at it before you send it. M³ then gives you a short code.
-2. Click `app:debug-package-report-on-github`. Describe what happened and what you expected.
+1. Klicken Sie oben links auf das M³-Logo und dann auf `app:debug-package`. Das Paket zeigt den Entwicklern, was M³ gerade getan hat, ohne etwas, woran man Sie oder Ihre Versammlung erkennen könnte. Sie können es sich ansehen, bevor Sie es senden. M³ gibt Ihnen dann einen kurzen Code.
+2. Klicken Sie auf `app:debug-package-report-on-github`. Beschreiben Sie, was passiert ist und was Sie erwartet haben.
 
-You can also [read what others have asked](https://github.com/sircharlo/meeting-media-manager/discussions).
+Sie können auch [lesen, was andere gefragt haben](https://github.com/sircharlo/meeting-media-manager/discussions).

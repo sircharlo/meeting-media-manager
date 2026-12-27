@@ -21,7 +21,7 @@ Verwenden Sie die untenstehenden Links, um die neueste Version von Meeting Media
 
 M³ sucht selbst nach Updates. Die Versionen aus dem Microsoft Store und dem Snap Store werden vom jeweiligen Store aktualisiert.
 
-If M³ won't open after an update, [here's how to repair it](/fix-a-problem#update). Deinstallieren Sie es nicht zuerst: Dabei werden auch die Einstellungen gelöscht.
+Wenn sich M³ nach einem Update nicht mehr öffnen lässt, [können Sie es so reparieren](/fix-a-problem#update). Deinstallieren Sie es nicht zuerst: Dabei werden auch die Einstellungen gelöscht.
 
 ## Systemanforderungen {#requirements}
 
