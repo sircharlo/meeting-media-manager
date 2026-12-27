@@ -1,34 +1,34 @@
-# Timer and tablet {#timer}
+# Časovnik in tablica {#timer}
 
-M³ can time each part, on a screen that the speaker sees or on a tablet at the lectern. The timer is in beta: use it only if the elders have approved it.
+M³ lahko meri čas posameznih točk na zaslonu, ki ga vidi govornik, ali na tablici na govorniškem pultu. Časovnik je še v beta različici, zato ga uporabljaj samo, če so to odobrili starešine.
 
-## Turn the timer on {#turn-on}
+## Vklopi časovnik {#turn-on}
 
-1. In the settings, under `app:meetingTimer`, turn on [`app:enableTimerDisplay`](/settings-guide#enable-meeting-timer).
-2. Click the timer button at the bottom of the window. The parts of the day's meeting are listed there.
-3. Show its window. Choose `app:full-screen` and the screen that the speaker sees, or `app:windowed` to place it yourself.
+1. V nastavitvah pod `app:meetingTimer` vklopi [`app:enableTimerDisplay`](/settings-guide#enable-meeting-timer).
+2. Klikni gumb časovnika na dnu okna. Prikaže se seznam točk shoda za izbrani dan.
+3. Prikaži okno časovnika. Izberi `app:full-screen` in zaslon, ki ga vidi govornik, ali `app:windowed`, da okno sam postaviš na želeno mesto.
 
-## Time a meeting {#time}
+## Merjenje časa med shodom {#time}
 
-- **For the midweek meeting**, say how many parts each section has. M³ shares the minutes between them.
-- **To change a part's length**, use its **+** and **−** buttons. A warning tells you when a section's parts don't add up.
-- **Start a part** when it begins. The next one is one click away.
-- **To always see the parts**, turn on [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). They then stay on the right of the window.
-- **For a special program**, choose `app:add-custom-part`.
+- **Za shod med tednom** določi, koliko točk vsebuje posamezen razdelek. M³ mednje razdeli razpoložljive minute.
+- **Če želiš spremeniti trajanje točke**, uporabi gumba **+** in **−**. Opozorilo te obvesti, kadar seštevek trajanja točk ne ustreza času, dodeljenemu razdelku.
+- **Začni meriti čas**, ko se točka začne. Na naslednjo točko lahko preideš z enim klikom.
+- **Če želiš imeti seznam točk vedno pred očmi**, vklopi [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). Seznam bo nato stalno prikazan na desni strani okna.
+- **Za poseben program** izberi `app:add-custom-part`.
 
-M³ keeps each day's times. You can save them as a PDF report from the same place.
+M³ shrani zabeležene čase za vsak dan posebej. Na istem mestu jih lahko izvoziš kot poročilo PDF.
 
-[All the timer's settings](/settings-guide#meeting-timer) cover its colors, its clock, the countdown to the meeting, and a separate time for counsel.
+[Nastavitve časovnika](/settings-guide#meeting-timer) omogočajo prilagajanje barv, ure, odštevanja do začetka shoda in ločenega časa za svetovanje.
 
-## Get the chairman's attention {#hand}
+## Pritegni pozornost predsedujočega {#hand}
 
-The hand button of the timer shows a large hand on the speaker's screen. M³ can also show it by itself when [someone on Zoom raises their hand](/zoom-obs#raised-hands).
+Gumb z roko na časovniku prikaže veliko roko na zaslonu, ki ga vidi govornik. M³ jo lahko prikaže tudi samodejno, ko [nekdo v Zoomu dvigne roko](/zoom-obs#raised-hands).
 
-## Use a tablet or a phone {#tablet}
+## Uporaba tablice ali telefona {#tablet}
 
-A tablet at the lectern can show the timer, the countdown to the meeting, the raised hands, and the pictures and videos. It can't change anything in M³.
+Tablica na govorniškem pultu lahko prikazuje časovnik, odštevanje do začetka shoda, dvignjene roke ter slike in videoposnetke. Ne omogoča pa spreminjanja nastavitev ali upravljanja M³.
 
-1. Connect the tablet to the same network as the computer.
+1. Poveži tablico v isto omrežje kot računalnik.
 2. In the settings, under `app:remoteView`, turn on [`app:remoteViewEnable`](/settings-guide#remote-view-enable).
 3. Click the remote view button at the bottom of the window, then `app:remote-view-pair-open`.
 4. Scan the code with the tablet's camera, or open the address in its browser and type the code.
