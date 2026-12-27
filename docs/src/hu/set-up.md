@@ -1,61 +1,61 @@
-# Set up M³ at your hall {#set-up}
+# Az M³ beállítása a teremben {#set-up}
 
-It takes about ten minutes. Have your congregation's name at hand, and connect the TV or projector first.
+Körülbelül tíz percet vesz igénybe. Legyen kéznél a gyülekezete neve, és először csatlakoztassa a tévét vagy a projektort.
 
-## Install M³ {#install}
+## Az M³ telepítése {#install}
 
-[Download M³](/download) on the computer that shows the media, then open it. If several people use that computer with their own accounts, install M³ for all users.
+[Töltse le az M³-at](/download) arra a számítógépre, amely a médiát megjeleníti, majd nyissa meg. Ha a számítógépet többen használják saját fiókkal, minden felhasználó számára telepítse az M³-at.
 
-## Answer its questions {#first-questions}
+## Válaszoljon a kérdéseire {#first-questions}
 
-The first time it opens, M³ asks a few questions. You can change every answer later in the [settings](/settings-guide).
+Az első megnyitáskor az M³ feltesz néhány kérdést. Később bármelyik választ módosíthatja a [beállításokban](/settings-guide).
 
-1. **Language of M³**: the language of its buttons and menus. It can differ from the language of the media.
-2. **Type of profile**: choose `app:regular` for a congregation. `app:other` is for an assembly or a school, where you add all the media yourself.
-3. **Your congregation**: click `app:congregation-lookup` and type its name and city. M³ then fills in its language and its meeting days and times. If it isn't found, type them yourself.
-4. **Media language**: the language of the videos, songs and pictures.
-5. **Meeting days and times**: check them, since M³ prepares the media, the music and the countdown from them.
-6. **Songbook videos**: downloading them all in advance makes each week's media ready sooner. It needs a few more gigabytes on the disk.
-7. **Shared folder**: say yes if your congregation keeps files for meetings in Dropbox, OneDrive, iCloud Drive or Google Drive. [Here's how it works](/add-media#shared-folder).
-8. **Zoom and OBS Studio**: say yes to what your hall uses, or set it up later. [Which one do you need?](/zoom-obs)
+1. **Az M³ nyelve**: a gombok és a menük nyelve. Ez eltérhet a média nyelvétől.
+2. **A profil típusa**: gyülekezethez válassza a `app:regular` lehetőséget. Az `app:other` típus kongresszushoz vagy iskolához való, ahol minden médiát Ön ad hozzá.
+3. **A gyülekezete**: kattintson a `app:congregation-lookup` gombra, és írja be a nevét és a települését. Az M³ ezután kitölti a nyelvét, valamint az összejövetelek napját és idejét. Ha nem találja a gyülekezetet, írja be ezeket Ön.
+4. **A média nyelve**: a videók, az énekek és a képek nyelve.
+5. **Az összejövetelek napja és ideje**: ellenőrizze őket, mert az M³ ezek alapján készíti elő a médiát, a zenét és a visszaszámlálást.
+6. **Az énekeskönyv videói**: ha mindet előre letölti, hamarabb elkészül az egyes hetek médiája. Ehhez néhány gigabájttal több hely kell a lemezen.
+7. **Megosztott mappa**: válaszoljon igennel, ha a gyülekezete a Dropboxban, a OneDrive-on, az iCloud Drive-on vagy a Google Drive-on tárolja az összejövetelekhez szükséges fájlokat. [Így működik](/add-media#shared-folder).
+8. **Zoom és OBS Studio**: válaszoljon igennel arra, amelyiket a teremben használják, vagy állítsa be később. [Melyikre van szüksége?](/zoom-obs)
 
-M³ then downloads the media of the coming meetings.
+Az M³ ezután letölti a következő összejövetelek médiáját.
 
-## Put the media on the TV {#tv}
+## A média megjelenítése a tévén {#tv}
 
-1. Set the TV or projector to **extend** the computer's desktop, not to duplicate it, in the computer's display settings.
-2. In M³, click the button with a screen at the bottom of the window.
-3. Under `app:window-type`, choose `app:full-screen`. With more than two screens, also choose the one for the media.
+1. A számítógép kijelzőbeállításaiban állítsa be, hogy a tévé vagy a projektor **kiterjessze** az asztalt, ne pedig megkettőzze.
+2. Az M³-ban kattintson az ablak alján a képernyőt ábrázoló gombra.
+3. Az `app:window-type` alatt válassza a `app:full-screen` lehetőséget. Ha kettőnél több képernyő van, azt is válassza ki, amelyiken a média megjelenjen.
 
-The TV now shows the yeartext. Between two items, that's what everyone sees.
+A tévén most az éviszöveg látható. Két elem között mindenki ezt látja.
 
-If there's no such button, turn on [`app:enableMediaDisplayButton`](/settings-guide#media-display-button).
+Ha nincs ilyen gomb, kapcsolja be a [`app:enableMediaDisplayButton`](/settings-guide#media-display-button) beállítást.
 
-## Add the dates M³ can't know {#dates}
+## Adja meg azokat a dátumokat, amelyeket az M³ nem tudhat {#dates}
 
-In the settings, under `app:congregationMeetings`:
+A beállításokban, a `app:congregationMeetings` alatt:
 
-- [`app:coWeek`](/settings-guide#circuit-overseer-week): that week, M³ moves the midweek meeting to Tuesday, and leaves out the Congregation Bible Study and the closing songs.
-- [`app:memorialDate`](/settings-guide#memorial-date): M³ prepares the picture to show during the Memorial.
-- [`app:meetingScheduleChangeDate`](/settings-guide#meeting-schedule-changes): new meeting days or times, from that date on. For a single week, also turn on `app:meetingScheduleChangeOnce`.
+- [`app:coWeek`](/settings-guide#circuit-overseer-week): azon a héten az M³ keddre teszi át a hét közbeni összejövetelt, és kihagyja a gyülekezeti bibliatanulmányozást és a záróénekeket.
+- [`app:memorialDate`](/settings-guide#memorial-date): az M³ előkészíti az emlékünnep alatt megjelenítendő képet.
+- [`app:meetingScheduleChangeDate`](/settings-guide#meeting-schedule-changes): az összejövetelek új napja vagy ideje, ettől a dátumtól kezdve. Ha csak egyetlen hétről van szó, kapcsolja be ezt is: `app:meetingScheduleChangeOnce`.
 
-## Try it before the meeting {#try-it}
+## Próbálja ki az összejövetel előtt {#try-it}
 
-1. Open the day of the next meeting. Its media should be there, without warnings.
-2. Play a video, and check its picture on the TV and its sound in the hall.
-3. Show a picture, then stop it. The yeartext should come back.
-4. If you use Zoom, check with someone at home that they see and hear the video.
+1. Nyissa meg a következő összejövetel napját. A médiának már ott kell lennie, figyelmeztetések nélkül.
+2. Játsszon le egy videót, és ellenőrizze a képet a tévén és a hangot a teremben.
+3. Jelenítsen meg egy képet, majd állítsa le. Ekkor újra az éviszövegnek kell megjelennie.
+4. Ha a Zoomot is használják, kérdezzen meg valakit, aki otthon van, hogy látja és hallja-e a videót.
 
-## More than one congregation or computer {#more}
+## Több gyülekezet vagy számítógép {#more}
 
-- **Several congregations or groups**: click `app:titles.profileSelection` at the bottom left. Each has its own profile, with its own meetings and settings.
-- **Another computer**: in the settings, under `app:advanced`, choose `app:export-profile-settings`. On the other computer, choose `app:import-profile-settings` in the first question.
-- **Settings that shouldn't be changed**: under `app:advanced`, [`app:settings-pin-title`](/settings-guide#settings-pin).
+- **Több gyülekezet vagy csoport**: kattintson a bal alsó sarokban a `app:titles.profileSelection` gombra. Mindegyiknek saját profilja van, saját összejövetelekkel és beállításokkal.
+- **Másik számítógép**: a beállításokban, a `app:advanced` alatt válassza a `app:export-profile-settings` lehetőséget. A másik számítógépen már az első kérdésnél válassza a `app:import-profile-settings` lehetőséget.
+- **Beállítások, amelyeket nem szabad módosítani**: a `app:advanced` alatt a [`app:settings-pin-title`](/settings-guide#settings-pin).
 
-## On a Mac {#mac}
+## Macen {#mac}
 
-To present the website, M³ needs the permission to record the screen. If the TV stays black while you present it, even though it worked before an update:
+A weboldal bemutatásához az M³-nak engedélyre van szüksége a képernyő felvételéhez. Ha a tévé közben fekete marad, pedig egy frissítés előtt még működött:
 
-1. Open the Mac's **System Settings**, then **Privacy & Security**, then **Screen Recording**.
-2. Remove M³ from the list with the minus button, then add it again with the plus button.
-3. Open M³ again.
+1. Nyissa meg a Macen a **Rendszerbeállítások** alkalmazást, majd az **Adatvédelem és biztonság**, végül a **Képernyőfelvétel** részt.
+2. A mínusz gombbal távolítsa el az M³-at a listáról, majd a plusz gombbal adja hozzá újra.
+3. Nyissa meg újra az M³-at.

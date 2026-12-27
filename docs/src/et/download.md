@@ -21,7 +21,7 @@ Kasuta allpool olevaid linke, et alla laadida oma operatsioonisüsteemi jaoks uu
 
 M³ otsib uuendusi ise. Microsoft Store’i ja Snap Store’i versioone uuendab nende pood.
 
-If M³ won't open after an update, [here's how to repair it](/fix-a-problem#update). Ära enne seda M³-i eemalda: see kustutab ka seaded.
+Kui M³ pärast uuendust ei avane, [saad selle nii korda teha](/fix-a-problem#update). Ära enne seda M³-i eemalda: see kustutab ka seaded.
 
 ## Nõuded arvutile {#requirements}
 

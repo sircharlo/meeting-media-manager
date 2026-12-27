@@ -1,7 +1,7 @@
-# Settings {#settings-guide}
+# Configurações {#settings-guide}
 
-Every setting of M³, in the order M³ shows them. To find one quickly in M³ itself, type a word in the search field at the top of its settings.
+Todas as configurações do M³, na ordem em que o M³ as mostra. Para encontrar uma delas rapidamente no próprio M³, digite uma palavra no campo de pesquisa, no topo das configurações.
 
-Most settings belong to the profile you're using. Those marked `app:shared-setting` are the same for every profile on the computer.
+A maioria das configurações pertence ao perfil que você está usando. As que têm a marca `app:shared-setting` são iguais em todos os perfis do computador.
 
 <!-- settings -->

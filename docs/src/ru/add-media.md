@@ -1,68 +1,68 @@
-# Add and prepare media {#add-media}
+# Добавить и подготовить мультимедиа {#add-media}
 
-M³ finds the media of the regular meetings by itself. Here's how to add the rest, and get it ready before anyone sees it.
+M³ сам находит медиа для обычных встреч. Здесь рассказано, как добавить остальное и все подготовить, прежде чем это кто-то увидит.
 
-## Add something {#add}
+## Добавьте что-нибудь {#add}
 
-Choose the day at the top of the window, then click `app:extra-media`:
+Выберите день вверху окна, а затем нажмите `app:extra-media`:
 
-- `app:song`: from the songbook.
-- `app:video`: from the official website.
-- `app:publication-media`: the pictures and videos of a magazine, a brochure or a book.
-- `app:study-bible`: the pictures, videos and maps of a Bible chapter.
-- `app:audio-bible`: verses read aloud.
-- `app:pt-media`: the media of a public talk. [See below](#public-talk).
+- `app:song`: из песенника.
+- `app:video`: с официального сайта.
+- `app:publication-media`: изображения и видео из журнала, брошюры или книги.
+- `app:study-bible`: изображения, видео и карты к главе Библии.
+- `app:audio-bible`: стихи, прочитанные вслух.
+- `app:pt-media`: изображения и видео к публичной речи. [Подробнее ниже](#public-talk).
 
-You can also drag files from your computer onto the list: pictures, videos, audio files, PDF files, JWPUB files and playlists from JW Library.
+Можно также перетащить в список файлы с компьютера: изображения, видео, аудиофайлы, файлы PDF и JWPUB, а также плейлисты из JW Library.
 
-## The public talk {#public-talk}
+## Публичная речь {#public-talk}
 
-M³ can't know which talk will be given, so its media is for you to add:
+M³ не может знать, какая речь прозвучит, поэтому медиа для нее добавляете вы:
 
-1. Get the speaker's outline number and the congregation's S-34 or S-34mp file.
-2. Choose the day of the weekend meeting, then `app:extra-media`, then `app:pt-media`.
-3. The first time, select the file. M³ keeps it for the next talks.
-4. Click the talk to add its media.
+1. Узнайте у докладчика номер плана речи и найдите файл S-34 или S-34mp вашего собрания.
+2. Выберите день встречи в выходные, затем `app:extra-media`, затем `app:pt-media`.
+3. В первый раз выберите этот файл. M³ сохранит его для следующих речей.
+4. Нажмите на речь, чтобы добавить ее медиа.
 
-If the speaker brings their own pictures or videos, drag the files onto the list.
+Если докладчик принес свои изображения или видео, перетащите файлы в список.
 
-## A shared folder {#shared-folder}
+## Общая папка {#shared-folder}
 
-A folder in Dropbox, OneDrive, iCloud Drive or Google Drive lets you prepare the media at home, or lets others send you theirs:
+С папкой в Dropbox, OneDrive, iCloud Drive или Google Drive вы можете подготовить медиа дома, а другие — прислать вам свои:
 
-1. In the settings, under `app:integrations`, turn on [`app:enableFolderWatcher`](/settings-guide#enable-folder-watcher) and choose a folder. A new one, used only for this, is best.
-2. M³ creates a folder in it for each meeting to come, named after its date, such as `2026-03-25 Wednesday`.
-3. Put files in a meeting's folder, from any computer. They're added to that meeting by themselves.
+1. В настройках, в разделе `app:integrations`, включите параметр [`app:enableFolderWatcher`](/settings-guide#enable-folder-watcher) и выберите папку. Лучше всего взять новую папку, только для этого.
+2. M³ создает в ней папку для каждой предстоящей встречи и называет ее по дате, например `2026-03-25 Среда`.
+3. Кладите файлы в папку встречи с любого компьютера. Они сами добавятся к этой встрече.
 
-Set the folder to stay on the hall's computer, "available offline", so that its files are there even if the internet isn't.
+Настройте папку так, чтобы она всегда хранилась на компьютере зала («доступно офлайн»): тогда файлы будут на месте даже без интернета.
 
-When a week is over, M³ deletes that week's folders **for everyone who shares them**. To keep them, turn off [`app:deletePastWatchedFolders`](/settings-guide#delete-past-watched-folders).
+Когда неделя заканчивается, M³ удаляет папки этой недели **у всех, кто ими пользуется**. Чтобы сохранить их, выключите параметр [`app:deletePastWatchedFolders`](/settings-guide#delete-past-watched-folders).
 
-## Put the list in order {#order}
+## Наведите порядок в списке {#order}
 
-- **Move an item**: drag it, or choose `app:more-options`, then `app:move-to-section`.
-- **Put everything back in order**: click `app:reset-sort-order` at the top of the window.
-- **Hide an item you won't use**: choose `app:hide-from-list` in its menu. To get it back, choose `app:extra-media`, then `app:show-hidden-media`.
-- **Remove something you added**: choose `app:delete-media` in its menu.
-- **Remember when to show it**: with [`app:enableMediaItemNotes`](/settings-guide#enable-media-item-notes) turned on, write a note only you see, such as the speaker's last words before the video.
-- **Take back a mistake**: with [`app:enableMediaListUndo`](/settings-guide#enable-media-list-undo) turned on, press **Ctrl+Z**.
+- **Переместить медиафайл**: перетащите его или выберите `app:more-options`, а затем `app:move-to-section`.
+- **Вернуть исходный порядок**: нажмите `app:reset-sort-order` вверху окна.
+- **Скрыть медиафайл, который не понадобится**: выберите `app:hide-from-list` в его меню. Чтобы вернуть его, выберите `app:extra-media`, а затем `app:show-hidden-media`.
+- **Удалить то, что вы добавили**: выберите `app:delete-media` в меню медиафайла.
+- **Не забыть, когда его показать**: включите параметр [`app:enableMediaItemNotes`](/settings-guide#enable-media-item-notes) и напишите заметку, которую видите только вы, например последние слова докладчика перед видео.
+- **Отменить ошибочное действие**: если включен параметр [`app:enableMediaListUndo`](/settings-guide#enable-media-list-undo), нажмите **Ctrl+Z**.
 
-On a day without a meeting, `app:edit-sections` lets you divide the list as you like, for a special program for example.
+В день без встречи с помощью команды `app:edit-sections` можно разделить список как угодно, например для особой программы.
 
-## Play only a part of a video {#trim}
+## Покажите только часть видео {#trim}
 
-1. Choose `app:media-prepare` in the item's menu, or click the duration on its thumbnail.
-2. Go to the moment where it should start and click `app:media-prepare-start-here`.
-3. Go to the moment where it should end and click `app:media-prepare-end-here`.
+1. Выберите `app:media-prepare` в меню медиафайла или нажмите на длительность на его миниатюре.
+2. Перейдите к моменту, с которого видео должно начаться, и нажмите `app:media-prepare-start-here`.
+3. Перейдите к моменту, на котором оно должно закончиться, и нажмите `app:media-prepare-end-here`.
 
-Nobody else sees or hears what you do there. The arrow keys move one frame at a time, or one second with **Shift**. You can also type an exact time, such as `1:05.5`.
+Никто другой не видит и не слышит, что вы там делаете. Клавиши со стрелками перемещают на один кадр, а вместе с **Shift** — на одну секунду. Можно также ввести точное время, например `1:05.5`.
 
-To play the whole video again, click `app:reset` in the same view.
+Чтобы снова показывать видео целиком, нажмите там же `app:reset`.
 
-## Zoom in on a picture in advance {#zoom-in}
+## Увеличьте изображение заранее {#zoom-in}
 
-Choose `app:media-prepare` in the picture's menu. Zoom with the mouse wheel, then drag the picture to what matters. It will show on the TV just like that.
+Выберите `app:media-prepare` в меню изображения. Увеличьте его колесиком мыши, а затем перетащите так, чтобы было видно главное. Именно так оно и появится на телевизоре.
 
-## Save the media to a folder {#export}
+## Сохраните медиа в папку {#export}
 
-To have a copy of each meeting's media, on a USB drive for example, turn on [`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export). M³ keeps the folder up to date, with one folder per day.
+Чтобы иметь копию медиа каждой встречи, например на USB-накопителе, включите параметр [`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export). M³ сам обновляет эту папку, и для каждого дня в ней есть своя папка.

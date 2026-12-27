@@ -1,23 +1,23 @@
-# Fix a problem {#fix-a-problem}
+# 解决问题 {#fix-a-problem}
 
-Find what you see below. During a meeting, start with the first step of each: it's the quickest.
+请在下面找到你看到的情况。如果正在聚会，请从每种情况的第一个步骤开始：这是最快的方法。
 
-## Some media is missing {#media-missing}
+## 缺少某些媒体 {#media-missing}
 
-1. Click the button with a cloud at the bottom of the window, then `app:refresh-all-meeting-media`.
-2. If you have the file, drag it onto the list, or choose `app:locate-missing-media` in the item's menu.
-3. Check the internet connection of the computer.
-4. In the settings, check your [`app:lang`](/settings-guide#meeting-language) and your meeting days. If media often isn't available in your language, choose a [`app:langFallback`](/settings-guide#fallback-language).
+1. 点击窗口底部的云图标按钮，然后点击`app:refresh-all-meeting-media`。
+2. 如果你有这个文件，请把它拖到列表中，或在项目的菜单中选择`app:locate-missing-media`。
+3. 检查计算机的互联网连接。
+4. 在设置中，检查[`app:lang`](/settings-guide#meeting-language)和聚会日期。如果经常没有你的语言的媒体，请选择[`app:langFallback`](/settings-guide#fallback-language)。
 
-Media for later weeks may not be published yet. M³ looks for it again each time it's opened.
+以后几周的媒体可能还没有发布。M³ 每次打开时都会重新查找。
 
-**If an item you expected isn't in the list**, it may be hidden: choose `app:extra-media`, then `app:show-hidden-media`. During the circuit overseer's visit, some items are left out on purpose. The media of the public talk is [for you to add](/add-media#public-talk).
+**如果列表中没有某个应有的项目**，它可能被隐藏了：请依次选择`app:extra-media`和`app:show-hidden-media`。分区监督探访期间，有些项目会被特意省去。公众演讲的媒体[需要你自己添加](/add-media#public-talk)。
 
-## Nothing on the TV, or the wrong thing {#tv}
+## 电视上什么都没有，或显示错误的内容 {#tv}
 
-1. Click the button with a screen at the bottom of the window. If you see `app:show-media-display`, click it.
-2. **The media shows on the wrong screen**: choose the other one in the same place.
-3. **You can't choose a screen**: the computer sees only one. Check the cable and that the TV is on, then set the computer to **extend** its desktop. On Windows, press **Windows+P**.
+1. 点击窗口底部的屏幕图标按钮。如果看到`app:show-media-display`，请点击它。
+2. **媒体显示在错误的屏幕上**：在同一个地方选择另一个屏幕。
+3. **无法选择屏幕**：计算机只检测到一个屏幕。Check the cable and that the TV is on, then set the computer to **extend** its desktop. On Windows, press **Windows+P**.
 4. **The TV shows the computer's desktop**: the media display is hidden, or in a window. Choose `app:full-screen`.
 5. **The TV is black or flickers**: choose another mode under [`app:graphicsMode`](/settings-guide#disable-hardware-acceleration), then restart M³.
 6. **It's black only when you present the website, on a Mac**: [give M³ its permission again](/set-up#mac).

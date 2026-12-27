@@ -1,73 +1,73 @@
-# Zoom and OBS Studio {#zoom-obs}
+# Zoom и OBS Studio {#zoom-obs}
 
-M³ can show the media to those who attend on Zoom at the same time as on the TV. How depends on what your hall uses.
+M³ может показывать медиа тем, кто присутствует через Zoom, одновременно с показом на телевизоре. Как это сделать, зависит от того, что используется в вашем зале.
 
-## Which one do you need? {#which}
+## Что из этого вам нужно? {#which}
 
-- **Zoom alone, on Windows**: use the [Zoom Meeting Manager](#zoom-manager). It shares the picture and the sound, and takes care of Zoom around the meeting.
-- **Zoom alone, on a Mac or Linux**: use the [sharing shortcut](#zoom-shortcut).
-- **OBS Studio sends the hall's video to Zoom**: [connect M³ to OBS Studio](#obs). It changes scenes for you, but doesn't carry the sound.
-- **OBS Studio, but the videos aren't smooth or have no sound on Zoom**: use both. [OBS Studio shows the pictures and Zoom shares the videos](#both).
+- **Только Zoom, в Windows**: используйте [менеджер конференций Zoom](#zoom-manager). Он передает изображение и звук и берет на себя управление Zoom до, во время и после встречи.
+- **Только Zoom, на Mac или в Linux**: используйте [горячую клавишу для демонстрации](#zoom-shortcut).
+- **OBS Studio передает видео из зала в Zoom**: [подключите M³ к OBS Studio](#obs). M³ будет сам переключать сцены, но звук так не передается.
+- **OBS Studio, но в Zoom видео идет рывками или без звука**: используйте и то и другое. [OBS Studio показывает изображения, а Zoom — видео](#both).
 
-## Zoom Meeting Manager {#zoom-manager}
+## Менеджер конференций Zoom {#zoom-manager}
 
-On Windows, M³ can work Zoom's buttons for you: open the meeting, turn on the microphone and the camera, mute everyone when the meeting starts, let them unmute afterwards, and share the media. It's new and still in beta.
+В Windows M³ может нажимать кнопки Zoom за вас: открывать конференцию, включать микрофон и камеру, выключать у всех звук в начале встречи, разрешать включать его после нее и демонстрировать медиа. Это новая функция, пока в бета-версии.
 
-1. Open your congregation's meeting in Zoom, as its host.
-2. In the settings, under `app:integrations`, turn on [`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable).
-3. Follow the assistant. It tries everything with you, then asks what M³ should do.
+1. Откройте в Zoom конференцию вашего собрания как организатор.
+2. В настройках, в разделе `app:integrations`, включите параметр [`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable).
+3. Следуйте указаниям помощника. Он все опробует вместе с вами, а затем спросит, что должен делать M³.
 
-Before each meeting, M³ can check that everything still works. If something doesn't, it says what, and leaves Zoom to you. While M³ is working Zoom's buttons, don't touch the mouse: it only takes a few seconds.
+Перед каждой встречей M³ может проверять, что все по-прежнему работает. Если что-то не работает, он скажет, что именно, и оставит управление Zoom вам. Пока M³ нажимает кнопки Zoom, не трогайте мышь: это займет всего несколько секунд.
 
-After Zoom is updated or its language is changed, M³ may ask you to go through the assistant again.
+Если Zoom обновился или в нем сменили язык, M³ может попросить вас снова пройти настройку с помощником.
 
-## Sharing with a shortcut {#zoom-shortcut}
+## Демонстрация с помощью горячей клавиши {#zoom-shortcut}
 
-On any system, M³ can press Zoom's shortcut to start and stop sharing:
+В любой системе M³ может нажимать горячую клавишу Zoom, чтобы начинать и останавливать демонстрацию экрана:
 
-1. In Zoom's settings, under **Keyboard shortcuts**, find the one that starts and stops screen sharing. Turn on **Global shortcut** for it.
-2. In M³'s settings, under `app:integrations`, turn on [`app:zoomEnable`](/settings-guide#enable-zoom) and enter the same shortcut.
-3. Play a video. The first time, Zoom asks what to share: choose the screen or the window that shows the media, and turn on **Share sound**.
+1. В настройках Zoom, в разделе **Сочетания клавиш**, найдите сочетание, которое начинает и останавливает демонстрацию экрана. Включите для него **Глобальное сочетание клавиш**.
+2. В настройках M³, в разделе `app:integrations`, включите параметр [`app:zoomEnable`](/settings-guide#enable-zoom) и введите то же сочетание.
+3. Включите видео. В первый раз Zoom спросит, что демонстрировать: выберите экран или окно, где показываются медиа, и включите **Совместно использовать звук**.
 
-During the meeting, let M³ stop the sharing. If you stop it in Zoom yourself, M³ doesn't know it, and the next item does the opposite of what you expect.
+Во время встречи пусть демонстрацию останавливает M³. Если вы сами остановите ее в Zoom, M³ об этом не узнает и со следующим медиафайлом все получится наоборот.
 
 ## OBS Studio {#obs}
 
-1. In OBS Studio, open **Tools**, then **WebSocket Server Settings**. Turn on the server and copy its port and password. There's nothing to install: it's part of OBS Studio since version 28.
-2. In OBS Studio, have at least two scenes: one that shows the platform, and one that captures M³'s media window.
-3. In M³'s settings, under `app:integrations`, turn on [`app:obsEnable`](/settings-guide#enable-obs). Enter the port and the password.
-4. Choose the scenes. M³ goes to the media scene when something plays, then back to the platform.
+1. В OBS Studio откройте **Инструменты**, затем **Настройки сервера WebSocket**. Включите сервер и скопируйте его порт и пароль. Устанавливать ничего не нужно: он входит в OBS Studio начиная с версии 28.
+2. В OBS Studio должно быть не меньше двух сцен: одна показывает докладчика на подиуме, а другая захватывает окно мультимедиа M³.
+3. В настройках M³, в разделе `app:integrations`, включите параметр [`app:obsEnable`](/settings-guide#enable-obs). Введите порт и пароль.
+4. Выберите сцены. Когда что-то воспроизводится, M³ переключается на сцену с медиа, а затем возвращается к подиуму.
 
-To show a picture in the hall first, and on Zoom only when you decide, turn on [`app:obsPostponeImages`](/settings-guide#obs-advanced-options).
+Чтобы сначала показывать изображение только в зале, а в Zoom — когда вы решите, включите параметр [`app:obsPostponeImages`](/settings-guide#obs-advanced-options).
 
-## The sound of the videos {#sound}
+## Звук видео {#sound}
 
-- **When Zoom shares the media**, it also shares the sound, as long as **Share sound** is on in Zoom's sharing window.
-- **When OBS Studio shows the media**, Zoom gets a picture without sound, as from any camera. The sound must come through Zoom's microphone: the hall's sound desk usually sends it there.
+- **Когда медиа демонстрирует Zoom**, он передает и звук, если в окне демонстрации Zoom включено **Совместно использовать звук**.
+- **Когда медиа показывает OBS Studio**, Zoom получает изображение без звука, как с любой камеры. Звук должен поступать через микрофон Zoom: обычно его передает туда микшерный пульт зала.
 
-If those on Zoom hear music badly, in bits, Zoom is treating it as noise. In Zoom's settings, under **Audio**, choose **Original sound for musicians**. Zoom remembers this choice.
+Если в Zoom музыка звучит плохо, обрывками, значит, Zoom принимает ее за шум. В настройках Zoom, в разделе **Звук**, выберите **Оригинальный звук для музыкантов**. Zoom запомнит этот выбор.
 
-If they hear it twice or with an echo, turn on [`app:zoomMeetingManagerMuteHostMicDuringMedia`](/settings-guide#zoom-meeting-manager-mute-host-mic-during-media), or mute the hall's microphone in Zoom during videos.
+Если звук слышен дважды или с эхом, включите параметр [`app:zoomMeetingManagerMuteHostMicDuringMedia`](/settings-guide#zoom-meeting-manager-mute-host-mic-during-media) или выключайте микрофон зала в Zoom на время видео.
 
-## Both together {#both}
+## И то и другое вместе {#both}
 
-With M³ connected to OBS Studio and set up to share in Zoom, turn on [`app:obsSplitMediaWithZoom`](/settings-guide#obs-split-media-with-zoom). OBS Studio then shows the pictures, and Zoom shares the videos with their sound.
+Если M³ подключен к OBS Studio и настроен на демонстрацию в Zoom, включите параметр [`app:obsSplitMediaWithZoom`](/settings-guide#obs-split-media-with-zoom). Тогда OBS Studio будет показывать изображения, а Zoom — видео со звуком.
 
-## When someone on Zoom has a part {#remote-part}
+## Когда кто-то выступает через Zoom {#remote-part}
 
-Zoom's window waits on the TV, behind the media display. Hiding the media display shows it.
+Окно Zoom ждет на телевизоре, позади окна мультимедиа. Если скрыть окно мультимедиа, его станет видно.
 
-1. Before the meeting, M³ asks whether anyone will present from Zoom. Answer yes, and choose the parts.
-2. M³ puts Zoom's window full screen on the TV, and adds two steps for each part to the list.
-3. When the part starts, click `app:hide-media-display` in the list. The TV shows Zoom.
-4. When it's over, click `app:show-media-display`.
+1. Перед встречей M³ спросит, будет ли кто-нибудь выступать через Zoom. Ответьте «да» и выберите части.
+2. M³ развернет окно Zoom на весь экран телевизора и добавит в список по два шага для каждой части.
+3. Когда часть начинается, нажмите в списке `app:hide-media-display`. На телевизоре показывается Zoom.
+4. Когда она закончится, нажмите `app:show-media-display`.
 
-[Try it in your browser](/zoom-display-setup-demo) to see how it goes.
+[Попробуйте в браузере](/zoom-display-setup-demo), чтобы увидеть, как это происходит.
 
-If a speaker turns out to be on Zoom at the last minute, choose `app:extra-media`, then `app:zoom-display-setup-run-again`.
+Если в последнюю минуту выяснится, что докладчик будет в Zoom, выберите `app:extra-media`, а затем `app:zoom-display-setup-run-again`.
 
-This works best with two Zoom windows. In Zoom's settings, set **Meeting window view** to **Dual window**.
+Лучше всего это работает с двумя окнами Zoom. В настройках Zoom выберите для параметра **Meeting window view** значение **Dual window**.
 
-## Raised hands {#raised-hands}
+## Поднятые руки {#raised-hands}
 
-With the Zoom Meeting Manager, M³ can tell you who raises their hand, let you unmute them with one click, then mute them and lower their hand. Turn on [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert). The names can also show on the [timer and the tablet](/timer) at the platform.
+С менеджером конференций Zoom M³ может сообщать, кто поднял руку. Одним нажатием вы включите этому участнику звук, а потом выключите его и опустите руку. Включите параметр [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert). Имена могут показываться и [на таймере и планшете](/timer) у докладчика.

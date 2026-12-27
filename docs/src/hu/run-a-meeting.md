@@ -1,49 +1,49 @@
-# Run a meeting {#run-a-meeting}
+# Összejövetel lebonyolítása {#run-a-meeting}
 
-What to do before, during and after a meeting, in the order you'll need it.
+Teendők az összejövetel előtt, alatt és után, abban a sorrendben, ahogy szükség lesz rájuk.
 
-## Before the meeting {#before}
+## Az összejövetel előtt {#before}
 
-Open M³ early enough to fix what might be missing, half an hour before for example. It opens on the day of the meeting.
+Nyissa meg az M³-at jó előre, például fél órával korábban, hogy legyen ideje pótolni, ami esetleg hiányzik. Az összejövetel napjánál nyílik meg.
 
-1. **Check the list.** Each item shows its picture and its play button. If M³ says that something is missing, [here's what to do](/fix-a-problem#media-missing).
-2. **Look at the TV.** It should show the yeartext.
-3. **Let the music play.** Background music starts by itself before the meeting and stops just before it begins. Its button at the bottom of the window shows the time that's left.
-4. **Go through the checklist.** M³ shows a panel with what's left to do before the meeting. You can [change its tasks](/settings-guide#before-after-meeting-quick-actions) to match those of your hall.
+1. **Nézze át a listát.** Minden elemnél látható a képe és a lejátszás gombja. Ha az M³ azt jelzi, hogy valami hiányzik, [itt találja a teendőket](/fix-a-problem#media-missing).
+2. **Nézzen rá a tévére.** Az éviszövegnek kell rajta lennie.
+3. **Hagyja szólni a zenét.** A háttérzene az összejövetel előtt magától elindul, és közvetlenül a kezdés előtt leáll. Az ablak alján lévő gombján látható a hátralévő idő.
+4. **Menjen végig az ellenőrzőlistán.** Az M³ egy panelen mutatja, mi a teendő még az összejövetel előtt. [A feladatokat módosíthatja](/settings-guide#before-after-meeting-quick-actions), hogy megfeleljenek a saját termüknek.
 
-## Show something {#show}
+## Valaminek a megjelenítése {#show}
 
-Click the play button of an item. It shows on the TV at once.
+Kattintson egy elem lejátszás gombjára. Azonnal megjelenik a tévén.
 
-- **A video or a song** goes back to the yeartext when it ends. To end it sooner, click the stop button.
-- **A picture** stays until you stop it, or until you show the next item.
-- **To zoom in on a picture**, use the buttons on its thumbnail, or hold **Ctrl** and turn the mouse wheel. Then drag the thumbnail to move the picture.
+- **Egy videó vagy ének** végén újra az éviszöveg jelenik meg. Ha hamarabb szeretné befejezni, kattintson a leállítás gombra.
+- **Egy kép** addig marad látható, amíg le nem állítja, vagy meg nem jeleníti a következő elemet.
+- **Kép nagyításához** használja a miniatűrjén lévő gombokat, vagy tartsa lenyomva a **Ctrl** billentyűt, és görgessen az egérrel. Ezután a miniatűr húzásával mozgathatja a képet.
 
-To go from item to item, play, pause and stop with the keyboard, turn on [`app:enableKeyboardShortcuts`](/settings-guide#enable-keyboard-shortcuts) and choose the keys. They work even while another program is in front.
+Ha a billentyűzettel szeretne az elemek között lépkedni, lejátszani, szüneteltetni és leállítani, kapcsolja be a [`app:enableKeyboardShortcuts`](/settings-guide#enable-keyboard-shortcuts) beállítást, és válassza ki a billentyűket. Ezek akkor is működnek, ha egy másik program van előtérben.
 
-## Hide the media display {#hide}
+## A médiamegjelenítés elrejtése {#hide}
 
-To show what's behind M³ on the TV, such as Zoom's window, click the button with a screen at the bottom of the window, then `app:hide-media-display`. The same button brings the yeartext back.
+Ha azt szeretné megmutatni a tévén, ami az M³ mögött van, például a Zoom ablakát, kattintson az ablak alján a képernyőt ábrázoló gombra, majd a `app:hide-media-display` gombra. Ugyanezzel a gombbal hozhatja vissza az éviszöveget.
 
-For a part presented by someone on Zoom, [M³ can do more](/zoom-obs#remote-part).
+Ha valaki a Zoomon keresztül mutat be egy programrészt, [az M³ még többet tud segíteni](/zoom-obs#remote-part).
 
-## Present the website {#website}
+## A weboldal bemutatása {#website}
 
-1. On the left, click `app:titles.presentWebsite`.
-2. Click `app:open-website`. The website opens in its own window, which only you see.
-3. Go to the page you need.
-4. Click `app:start-mirroring`. The TV now shows that window, with a large pointer that's easy to follow.
-5. When you're done, click `app:stop-mirroring`.
+1. A bal oldalon kattintson a `app:titles.presentWebsite` gombra.
+2. Kattintson a `app:open-website` gombra. A weboldal külön ablakban nyílik meg, amelyet csak Ön lát.
+3. Lépjen arra az oldalra, amelyikre szüksége van.
+4. Kattintson a `app:start-mirroring` gombra. A tévén most ez az ablak látható, egy nagy, könnyen követhető mutatóval.
+5. Ha végzett, kattintson a `app:stop-mirroring` gombra.
 
-Only the official website of Jehovah's Witnesses can be presented.
+Csak Jehova Tanúi hivatalos weboldalát lehet bemutatni.
 
-## After the meeting {#after}
+## Az összejövetel után {#after}
 
-After the concluding prayer, start the music again with the button that M³ shows, or with the music button at the bottom of the window. A second checklist helps you leave the hall as it should be.
+A záróima után indítsa el újra a zenét az M³ által megjelenített gombbal vagy az ablak alján lévő zene gombbal. Egy második ellenőrzőlista segít, hogy mindent rendben hagyjon a teremben.
 
-## Record the meeting {#record}
+## Az összejövetel felvétele {#record}
 
-M³ doesn't record by itself, but it can start and stop the program that does:
+Az M³ maga nem készít felvételt, de el tudja indítani és le tudja állítani az erre szolgáló programot:
 
-- **OBS Studio**: turn on [`app:obsEnableRecordingControls`](/settings-guide#obs-enable-recording-controls).
-- **Another program**: turn on [`app:recordingEnable`](/settings-guide#enable-external-recording-app-integration), then enter the shortcuts that start and stop it.
+- **OBS Studio**: kapcsolja be ezt a beállítást: [`app:obsEnableRecordingControls`](/settings-guide#obs-enable-recording-controls).
+- **Másik program**: kapcsolja be az [`app:recordingEnable`](/settings-guide#enable-external-recording-app-integration) beállítást, majd adja meg a felvételt elindító és leállító billentyűparancsokat.
