@@ -17,6 +17,10 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - 🛠️ **Documentation Website**: Keep readers in their own language when they follow a link from one page of the documentation to another, instead of sending them to the English page.
 - 🛠️ **Zoom Meeting Manager**: When M³ can't tell the buttons apart on a participant's row in Zoom's participants list, to unmute them, mute them or lower their hand, keep the buttons it saw there, without the participant's name, in M³'s log and error reports, so a debug package shows what Zoom showed.
 
+### 🐞 Bug Fixes
+
+- 🐞 **Pinyin Songs**: When the file of an added pinyin song is missing, no longer download the usual version of the song to the pinyin song folder under the pinyin song's name.
+
 ## v26.12.5
 
 ### ✨ New Features

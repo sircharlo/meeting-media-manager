@@ -1527,6 +1527,7 @@ import {
   getFileNameMaskFromPubMediaId,
   isAudio,
   isImage,
+  isPinyinSong,
   isVideo,
 } from 'src/utils/media';
 import { isMediaSplitBetweenObsAndZoom } from 'src/utils/media-sharing';
@@ -2339,6 +2340,9 @@ const redownloadMissingThumbnailIfNeeded = async () => {
 const attemptAdditionalMediaRedownload = async () => {
   if (redownloadInFlight) return;
   if (props.media.source !== 'additional' || !props.media.streamUrl) return;
+  // Its streamUrl is the usual version of the song, which would be saved in
+  // the user's own folder as if it were the one with pinyin.
+  if (isPinyinSong(props.media.fileUrl)) return;
   if (Date.now() - lastRedownloadAttemptAt < REDOWNLOAD_MIN_INTERVAL_MS) return;
 
   const filePath = fileUrlToPath(props.media.fileUrl);
