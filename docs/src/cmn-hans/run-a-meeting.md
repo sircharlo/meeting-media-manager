@@ -17,11 +17,11 @@
 
 - **视频或诗歌**结束后，会回到全年经文。要提前结束，请点击停止按钮。
 - **图片**会一直显示，直到你停止它或显示下一个项目。
-- **To zoom in on a picture**, use the buttons on its thumbnail, or hold **Ctrl** and turn the mouse wheel. Then drag the thumbnail to move the picture.
+- **要放大图片**，请使用缩略图上的按钮，或按住 **Ctrl** 并滚动鼠标滚轮。然后拖动缩略图来移动图片。
 
-To go from item to item, play, pause and stop with the keyboard, turn on [`app:enableKeyboardShortcuts`](/settings-guide#enable-keyboard-shortcuts) and choose the keys. They work even while another program is in front.
+要用键盘切换项目、播放、暂停和停止，请开启[`app:enableKeyboardShortcuts`](/settings-guide#enable-keyboard-shortcuts)，然后选择按键。即使前面是其他程序的窗口，这些按键也有效。
 
-## Hide the media display {#hide}
+## 隐藏媒体窗口 {#hide}
 
 To show what's behind M³ on the TV, such as Zoom's window, click the button with a screen at the bottom of the window, then `app:hide-media-display`. The same button brings the yeartext back.
 
