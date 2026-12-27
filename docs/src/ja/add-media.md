@@ -21,7 +21,7 @@
 
 1. 講演者の筋書きの番号を確認し，会衆のS-34またはS-34mpのファイルを用意します。
 2. 週末の集会の日を選び，`app:extra-media`，`app:pt-media`の順に選びます。
-3. 初回だけ，そのファイルを選びます。M³がファイルを保存しておき，次の講演からも使います。
+3. 初回だけ，そのファイルを選びます。 M³がファイルを保存しておき，次の講演からも使います。
 4. 講演をクリックすると，そのメディアが追加されます。
 
 講演者が自分の画像や動画を持ってきた場合は，そのファイルをリストにドラッグします。
@@ -47,6 +47,8 @@ Dropbox，OneDrive，iCloud Drive，Google Driveのフォルダーを使うと�
 - **表示するタイミングを忘れない**：[`app:enableMediaItemNotes`](/settings-guide#enable-media-item-notes)をオンにすると，動画の直前の話し手の言葉など，自分にだけ見えるメモを書けます。
 - **間違いを取り消す**：[`app:enableMediaListUndo`](/settings-guide#enable-media-list-undo)をオンにして，**Ctrl+Z**を押します。
 
+<AppPicture name="item-menu" />
+
 集会のない日には，`app:edit-sections`でリストを自由に区切ることができます。特別なプログラムのときなどに便利です。
 
 ## 動画の一部だけを再生する {#trim}
@@ -63,6 +65,8 @@ Dropbox，OneDrive，iCloud Drive，Google Driveのフォルダーを使うと�
 
 画像のメニューで`app:media-prepare`を選びます。マウスのホイールで拡大し，見せたい部分が見えるように画像をドラッグします。そのままの状態でテレビに表示されます。
 
+<AppPicture name="prepare" />
+
 ## メディアをフォルダーに保存する {#export}
 
-USBメモリーなどに各集会のメディアのコピーを残しておくには，[`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export)をオンにします。M³は1日ごとに1つのフォルダーを作り，いつも最新の状態に保ちます。
+USBメモリーなどに各集会のメディアのコピーを残しておくには，[`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export)をオンにします。 M³は1日ごとに1つのフォルダーを作り，いつも最新の状態に保ちます。
