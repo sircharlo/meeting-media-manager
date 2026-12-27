@@ -1,7 +1,7 @@
-# Settings {#settings-guide}
+# 설정 {#settings-guide}
 
-Every setting of M³, in the order M³ shows them. To find one quickly in M³ itself, type a word in the search field at the top of its settings.
+M³의 모든 설정을 M³에 표시되는 순서대로 설명합니다. M³에서 설정을 빨리 찾으려면 설정 맨 위에 있는 검색란에 단어를 입력하십시오.
 
-Most settings belong to the profile you're using. Those marked `app:shared-setting` are the same for every profile on the computer.
+대부분의 설정은 지금 사용하는 프로필에만 적용됩니다. `app:shared-setting` 표시가 있는 설정은 이 컴퓨터의 모든 프로필에 똑같이 적용됩니다.
 
 <!-- settings -->
