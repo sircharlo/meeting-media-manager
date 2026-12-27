@@ -15,80 +15,80 @@ Media voor latere weken zijn misschien nog niet gepubliceerd. M³ zoekt er elke 
 
 ## Niets op de tv, of het verkeerde {#tv}
 
-1. Click the button with a screen at the bottom of the window. If you see `app:show-media-display`, click it.
-2. **The media shows on the wrong screen**: choose the other one in the same place.
-3. **You can't choose a screen**: the computer sees only one. Check the cable and that the TV is on, then set the computer to **extend** its desktop. On Windows, press **Windows+P**.
-4. **The TV shows the computer's desktop**: the media display is hidden, or in a window. Choose `app:full-screen`.
-5. **The TV is black or flickers**: choose another mode under [`app:graphicsMode`](/settings-guide#disable-hardware-acceleration), then restart M³.
-6. **It's black only when you present the website, on a Mac**: [give M³ its permission again](/set-up#mac).
+1. Klik onderaan het venster op de knop met een scherm. Zie je `app:show-media-display`, klik daar dan op.
+2. **De media staan op het verkeerde scherm**: kies op dezelfde plek het andere scherm.
+3. **Je kunt geen scherm kiezen**: de computer ziet er maar één. Controleer de kabel en of de tv aanstaat, en stel de computer daarna in om het bureaublad **uit te breiden**. Druk op Windows op **Windows+P**.
+4. **Op de tv staat het bureaublad van de computer**: het mediavenster is verborgen of vult niet het hele scherm. Kies `app:full-screen`.
+5. **De tv is zwart of flikkert**: kies een andere modus onder [`app:graphicsMode`](/settings-guide#disable-hardware-acceleration) en start M³ daarna opnieuw.
+6. **De tv is alleen zwart als je op een Mac de website presenteert**: [geef M³ opnieuw toestemming](/set-up#mac).
 
-## No sound in the hall {#hall-sound}
+## Geen geluid in de zaal {#hall-sound}
 
-1. Check the volume of the computer and of the sound desk.
-2. In the computer's sound settings, choose the output that goes to the sound desk. Connecting a TV often changes it.
-3. Restart M³ after changing the output.
+1. Controleer het volume van de computer en van de mengtafel.
+2. Kies in de geluidsinstellingen van de computer de uitvoer die naar de mengtafel gaat. Die verandert vaak als je een tv aansluit.
+3. Start M³ opnieuw nadat je de uitvoer hebt gewijzigd.
 
-## Those on Zoom can't see the media {#zoom-picture}
+## De deelnemers op Zoom zien de media niet {#zoom-picture}
 
-- **With the Zoom Meeting Manager**: click its button at the bottom of the window, then `app:zoom-check-test-again`. M³ says what's wrong.
-- **With the sharing shortcut**: stop the sharing in Zoom, stop the media in M³, then play it again. The shortcut must be the same in both, and **Global shortcut** must be on in Zoom.
-- **With OBS Studio**: check that Zoom's camera is **OBS Virtual Camera**, and that it's started in OBS Studio.
+- **Met de Zoom-vergaderbeheerder**: klik op de knop ervan onderaan het venster en daarna op `app:zoom-check-test-again`. M³ zegt wat er mis is.
+- **Met de sneltoets om te delen**: stop het delen in Zoom, stop de media in M³ en speel ze daarna opnieuw af. De sneltoets moet in beide programma's dezelfde zijn, en **Globale sneltoets** moet aanstaan in Zoom.
+- **Met OBS Studio**: controleer of **OBS Virtual Camera** in Zoom als camera is gekozen en of die in OBS Studio is gestart.
 
-## Those on Zoom can't hear the media {#zoom-sound}
+## De deelnemers op Zoom horen de media niet {#zoom-sound}
 
-1. If Zoom shares the media, stop sharing, start it again and turn on **Share sound**.
-2. If OBS Studio shows the media, the sound has to come from Zoom's microphone. [Here's why, and what to do](/zoom-obs#sound).
-3. If they hear it badly or in bits, choose **Original sound for musicians** in Zoom's settings, under **Audio**.
+1. Als Zoom de media deelt, stop dan met delen, begin opnieuw en zet **Geluid delen** aan.
+2. Als OBS Studio de media toont, moet het geluid via de microfoon van Zoom komen. [Lees hier waarom, en wat je kunt doen](/zoom-obs#sound).
+3. Horen ze het slecht of met haperingen, kies dan **Origineel geluid voor muzikanten** in de instellingen van Zoom, onder **Audio**.
 
-## M³ can't connect to OBS Studio {#obs}
+## M³ kan geen verbinding maken met OBS Studio {#obs}
 
-1. Open OBS Studio. If M³ doesn't connect within a few seconds, click the OBS Studio button at the bottom of M³'s window: it tries again.
-2. In OBS Studio, open **Tools**, then **WebSocket Server Settings**. The server must be on.
-3. Compare its port and password with those [in M³'s settings](/settings-guide#settings-guide-obs-integration).
-4. If scenes don't change, choose them again in M³'s settings. They may have been renamed or deleted.
+1. Open OBS Studio. Maakt M³ niet binnen een paar seconden verbinding, klik dan op de OBS Studio-knop onderaan het venster van M³: het probeert het dan opnieuw.
+2. Open in OBS Studio **Extra** en dan **WebSocket-serverinstellingen**. De server moet aanstaan.
+3. Vergelijk de poort en het wachtwoord met die [in de instellingen van M³](/settings-guide#settings-guide-obs-integration).
+4. Wisselen de scènes niet, kies ze dan opnieuw in de instellingen van M³. Misschien zijn ze hernoemd of verwijderd.
 
-## A video or a sound file won't play {#wont-play}
+## Een video of audiobestand speelt niet af {#wont-play}
 
-Some files from phones are in a format that not every computer can play. Choose `app:convert-media-to-play` in the item's menu.
+Sommige bestanden van telefoons hebben een indeling die niet elke computer kan afspelen. Kies `app:convert-media-to-play` in het menu van het item.
 
-If the file is in a cloud folder, it may not be on the computer yet. In OneDrive, Dropbox, iCloud Drive or Google Drive, make it available offline.
+Staat het bestand in een cloudmap, dan staat het misschien nog niet op de computer. Maak het in OneDrive, Dropbox, iCloud Drive of Google Drive offline beschikbaar.
 
-## M³ won't open after an update {#update}
+## M³ opent niet meer na een update {#update}
 
-The update probably stopped halfway, for example because the computer was turned off. Your settings are still there.
+De update is waarschijnlijk halverwege gestopt, bijvoorbeeld doordat de computer werd uitgezet. Je instellingen zijn er nog.
 
-1. [Download M³](/download) again.
-2. Voer het installatieprogramma uit. It repairs M³ and keeps your settings.
+1. [Download M³](/download) opnieuw.
+2. Voer het installatieprogramma uit. Het herstelt M³ en behoudt je instellingen.
 
-**Don't uninstall M³ first**: that deletes its settings.
+**Verwijder M³ niet eerst**: daarmee verwijder je ook de instellingen.
 
-If the computer can't go online, the installer is usually still on it. On Windows, press **Windows+R**, enter `%LOCALAPPDATA%\meeting-media-manager-updater\pending`, then run the installer in the folder that opens.
+Kan de computer niet online, dan staat het installatieprogramma er meestal nog op. Druk op Windows op **Windows+R**, typ `%LOCALAPPDATA%\meeting-media-manager-updater\pending` en start daarna het installatieprogramma in de map die opent.
 
-## An antivirus blocks M³ {#antivirus}
+## Een antivirusprogramma blokkeert M³ {#antivirus}
 
-An antivirus sometimes removes the files M³ needs to control Zoom, or stops its update. Allow M³ in the antivirus, then install it again over the version you have.
+Een antivirusprogramma verwijdert soms de bestanden die M³ nodig heeft om Zoom te bedienen, of houdt de update tegen. Sta M³ toe in het antivirusprogramma en installeer het daarna opnieuw over de huidige versie heen.
 
-## M³ is slow {#slow}
+## M³ is traag {#slow}
 
-1. Close the programs you don't need, above all the browser.
-2. Let the downloads finish before the meeting: open M³ earlier.
-3. Choose a lower [`app:maxRes`](/settings-guide#maximum-resolution).
-4. Check that the disk isn't full. In the settings, `app:remove-unused-cache` makes some room.
-5. Turn off [`app:enableMediaPreview`](/settings-guide#enable-media-preview).
+1. Sluit de programma's die je niet nodig hebt, vooral de browser.
+2. Laat de downloads vóór de vergadering klaar zijn: open M³ eerder.
+3. Kies een lagere waarde bij [`app:maxRes`](/settings-guide#maximum-resolution).
+4. Controleer of de schijf niet vol is. In de instellingen maakt `app:remove-unused-cache` wat ruimte vrij.
+5. Zet [`app:enableMediaPreview`](/settings-guide#enable-media-preview) uit.
 
-## You forgot the PIN of the settings {#pin}
+## Je bent de pincode van de instellingen vergeten {#pin}
 
-Only someone who's allowed to change M³'s settings should do this.
+Alleen iemand die de instellingen van M³ mag wijzigen, zou dit moeten doen.
 
-1. Enter a wrong PIN three times, then choose `app:settings-pin-forgot`. M³ shows a folder of this computer. Leave that window open.
-2. Go to that folder and open the file `M3 settings PIN reset code.txt`.
-3. Type its code in M³.
+1. Voer drie keer een verkeerde pincode in en kies daarna `app:settings-pin-forgot`. M³ toont een map op deze computer. Laat dat venster open.
+2. Ga naar die map en open het bestand `M3 settings PIN reset code.txt`.
+3. Typ de code uit dat bestand in M³.
 
-M³ removes the PIN and deletes the file. You can set a new PIN under `app:advanced`.
+M³ verwijdert de pincode en het bestand. Je kunt onder `app:advanced` een nieuwe pincode instellen.
 
-## Something else {#report}
+## Iets anders {#report}
 
-1. Click the M³ logo at the top left, then `app:debug-package`. It tells the developers what M³ was doing, without anything that identifies you or your congregation. You can look at it before you send it. M³ then gives you a short code.
-2. Click `app:debug-package-report-on-github`. Describe what happened and what you expected.
+1. Klik linksboven op het M³-logo en daarna op `app:debug-package`. Zo zien de ontwikkelaars wat M³ aan het doen was, zonder iets waaraan jij of je gemeente te herkennen is. Je kunt het pakket bekijken voordat je het verstuurt. M³ geeft je daarna een korte code.
+2. Klik op `app:debug-package-report-on-github`. Beschrijf wat er gebeurde en wat je verwachtte.
 
-You can also [read what others have asked](https://github.com/sircharlo/meeting-media-manager/discussions).
+Je kunt ook [lezen wat anderen hebben gevraagd](https://github.com/sircharlo/meeting-media-manager/discussions).

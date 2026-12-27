@@ -1,15 +1,15 @@
-# Run a meeting {#run-a-meeting}
+# 在聚会中使用 {#run-a-meeting}
 
-What to do before, during and after a meeting, in the order you'll need it.
+聚会前、聚会中和聚会后要做的事，按先后顺序说明。
 
-## Before the meeting {#before}
+## 聚会前 {#before}
 
-Open M³ early enough to fix what might be missing, half an hour before for example. It opens on the day of the meeting.
+请早一点打开 M³，例如提前半小时，这样如果缺少什么，还有时间处理。M³ 打开后会显示聚会当天的内容。
 
-1. **Check the list.** Each item shows its picture and its play button. If M³ says that something is missing, [here's what to do](/fix-a-problem#media-missing).
-2. **Look at the TV.** It should show the yeartext.
-3. **Let the music play.** Background music starts by itself before the meeting and stops just before it begins. Its button at the bottom of the window shows the time that's left.
-4. **Go through the checklist.** M³ shows a panel with what's left to do before the meeting. You can [change its tasks](/settings-guide#before-after-meeting-quick-actions) to match those of your hall.
+1. **检查列表**：每个项目都会显示图片和播放按钮。如果 M³ 提示缺少某些内容，[请按此方法处理](/fix-a-problem#media-missing)。
+2. **看看电视**：上面应该显示全年经文。
+3. **让音乐继续播放**：背景音乐会在聚会前自动开始，并在聚会即将开始时停止。窗口底部的音乐按钮会显示剩余时间。
+4. **完成检查清单**：M³ 会在面板中显示聚会前还要做的事。你可以[更改其中的任务](/settings-guide#before-after-meeting-quick-actions)，以符合你们聚会所的需要。
 
 ## Show something {#show}
 

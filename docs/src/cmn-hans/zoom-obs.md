@@ -33,7 +33,7 @@ During the meeting, let M³ stop the sharing. If you stop it in Zoom yourself, M
 
 ## OBS Studio {#obs}
 
-1. In OBS Studio, open **Tools**, then **WebSocket Server Settings**. Turn on the server and copy its port and password. There's nothing to install: it's part of OBS Studio since version 28.
+1. 在 OBS Studio 中，依次打开**工具**和 **WebSocket 服务器设置**。Turn on the server and copy its port and password. There's nothing to install: it's part of OBS Studio since version 28.
 2. In OBS Studio, have at least two scenes: one that shows the platform, and one that captures M³'s media window.
 3. In M³'s settings, under `app:integrations`, turn on [`app:obsEnable`](/settings-guide#enable-obs). Enter the port and the password.
 4. Choose the scenes. M³ goes to the media scene when something plays, then back to the platform.

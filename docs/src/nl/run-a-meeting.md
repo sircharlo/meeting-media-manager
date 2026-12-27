@@ -1,14 +1,14 @@
-# Run a meeting {#run-a-meeting}
+# De media bedienen tijdens een vergadering {#run-a-meeting}
 
-What to do before, during and after a meeting, in the order you'll need it.
+Wat je vóór, tijdens en na een vergadering doet, in de volgorde waarin je het nodig hebt.
 
-## Before the meeting {#before}
+## Vóór de vergadering {#before}
 
-Open M³ early enough to fix what might be missing, half an hour before for example. It opens on the day of the meeting.
+Open M³ vroeg genoeg om nog iets te kunnen doen aan wat ontbreekt, bijvoorbeeld een half uur van tevoren. Het opent op de dag van de vergadering.
 
-1. **Check the list.** Each item shows its picture and its play button. If M³ says that something is missing, [here's what to do](/fix-a-problem#media-missing).
-2. **Look at the TV.** It should show the yeartext.
-3. **Let the music play.** Background music starts by itself before the meeting and stops just before it begins. Its button at the bottom of the window shows the time that's left.
+1. **Controleer de lijst.** Bij elk item zie je de afbeelding en de afspeelknop. Meldt M³ dat er iets ontbreekt, [lees dan wat je kunt doen](/fix-a-problem#media-missing).
+2. **Kijk naar de tv.** Daarop hoort de jaartekst te staan.
+3. **Laat de muziek spelen.** De achtergrondmuziek begint vóór de vergadering vanzelf en stopt vlak voordat die begint. Its button at the bottom of the window shows the time that's left.
 4. **Go through the checklist.** M³ shows a panel with what's left to do before the meeting. You can [change its tasks](/settings-guide#before-after-meeting-quick-actions) to match those of your hall.
 
 ## Show something {#show}
