@@ -4,19 +4,19 @@
 
 ## 聚会前 {#before}
 
-请早一点打开 M³，例如提前半小时，这样如果缺少什么，还有时间处理。M³ 打开后会显示聚会当天的内容。
+请早一点打开 M³，例如提前半小时，这样如果缺少什么，还有时间处理。 M³ 打开后会显示聚会当天的内容。
 
 1. **检查列表**：每个项目都会显示图片和播放按钮。如果 M³ 提示缺少某些内容，[请按此方法处理](/fix-a-problem#media-missing)。
 2. **看看电视**：上面应该显示全年经文。
 3. **让音乐继续播放**：背景音乐会在聚会前自动开始，并在聚会即将开始时停止。窗口底部的音乐按钮会显示剩余时间。
 4. **完成检查清单**：M³ 会在面板中显示聚会前还要做的事。你可以[更改其中的任务](/settings-guide#before-after-meeting-quick-actions)，以符合你们聚会所的需要。
 
-## Show something {#show}
+## 显示媒体 {#show}
 
-Click the play button of an item. It shows on the TV at once.
+点击项目的播放按钮。它会立即显示在电视上。
 
-- **A video or a song** goes back to the yeartext when it ends. To end it sooner, click the stop button.
-- **A picture** stays until you stop it, or until you show the next item.
+- **视频或诗歌**结束后，会回到全年经文。要提前结束，请点击停止按钮。
+- **图片**会一直显示，直到你停止它或显示下一个项目。
 - **To zoom in on a picture**, use the buttons on its thumbnail, or hold **Ctrl** and turn the mouse wheel. Then drag the thumbnail to move the picture.
 
 To go from item to item, play, pause and stop with the keyboard, turn on [`app:enableKeyboardShortcuts`](/settings-guide#enable-keyboard-shortcuts) and choose the keys. They work even while another program is in front.
