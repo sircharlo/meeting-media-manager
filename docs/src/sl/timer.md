@@ -29,10 +29,10 @@ Gumb z roko na časovniku prikaže veliko roko na zaslonu, ki ga vidi govornik. 
 Tablica na govorniškem pultu lahko prikazuje časovnik, odštevanje do začetka shoda, dvignjene roke ter slike in videoposnetke. Ne omogoča pa spreminjanja nastavitev ali upravljanja M³.
 
 1. Poveži tablico v isto omrežje kot računalnik.
-2. In the settings, under `app:remoteView`, turn on [`app:remoteViewEnable`](/settings-guide#remote-view-enable).
-3. Click the remote view button at the bottom of the window, then `app:remote-view-pair-open`.
-4. Scan the code with the tablet's camera, or open the address in its browser and type the code.
+2. V nastavitvah pod `app:remoteView` vklopi [`app:remoteViewEnable`](/settings-guide#remote-view-enable).
+3. Klikni gumb za oddaljeni prikaz na dnu okna in nato `app:remote-view-pair-open`.
+4. S kamero tablice optično preberi kodo ali pa v njenem brskalniku odpri navedeni naslov in vnesi kodo.
 
-M³ remembers the tablet: next time, just open the same page.
+M³ si tablico zapomni. Naslednjič samo odpri isto spletno stran.
 
-If the page doesn't open, the computer's firewall may be blocking it. M³ says so in the same window, and can allow it for you on Windows.
+Če se stran ne odpre, jo morda blokira požarni zid računalnika. M³ te o tem obvesti v istem oknu in lahko v sistemu Windows samodejno omogoči dostop.
