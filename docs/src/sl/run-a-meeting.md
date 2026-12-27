@@ -1,6 +1,6 @@
-# Run a meeting {#run-a-meeting}
+# Izvedi shod {#run-a-meeting}
 
-What to do before, during and after a meeting, in the order you'll need it.
+Kaj narediti pred shodom, med njim in po njem, po vrsti.
 
 ## Before the meeting {#before}
 

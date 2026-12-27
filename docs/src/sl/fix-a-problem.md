@@ -88,7 +88,7 @@ M³ odstrani kodo PIN in izbriše datoteko. Novo kodo PIN lahko nastaviš v razd
 
 ## Kaj drugega {#report}
 
-1. Klikni logotip M³ zgoraj levo in nato `app:debug-package`. Razvijalcem pove, kaj je M³ počel, ne vsebuje pa ničesar, kar bi identificiralo tebe ali tvojo občino. Preden ga pošlješ, si ga lahko ogledaš. M³ then gives you a short code.
-2. Click `app:debug-package-report-on-github`. Describe what happened and what you expected.
+1. Klikni logotip M³ zgoraj levo in nato `app:debug-package`. Razvijalcem pove, kaj je M³ počel, ne vsebuje pa ničesar, kar bi identificiralo tebe ali tvojo občino. Preden ga pošlješ, si ga lahko ogledaš. M³ ti nato da kratko kodo.
+2. Klikni `app:debug-package-report-on-github`. Opiši, kaj se je zgodilo in kaj si pričakoval.
 
-You can also [read what others have asked](https://github.com/sircharlo/meeting-media-manager/discussions).
+Lahko tudi [prebereš, kaj so vprašali drugi](https://github.com/sircharlo/meeting-media-manager/discussions).

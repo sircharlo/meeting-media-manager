@@ -8,12 +8,12 @@ Open M³ vroeg genoeg om nog iets te kunnen doen aan wat ontbreekt, bijvoorbeeld
 
 1. **Controleer de lijst.** Bij elk item zie je de afbeelding en de afspeelknop. Meldt M³ dat er iets ontbreekt, [lees dan wat je kunt doen](/fix-a-problem#media-missing).
 2. **Kijk naar de tv.** Daarop hoort de jaartekst te staan.
-3. **Laat de muziek spelen.** De achtergrondmuziek begint vóór de vergadering vanzelf en stopt vlak voordat die begint. Its button at the bottom of the window shows the time that's left.
-4. **Go through the checklist.** M³ shows a panel with what's left to do before the meeting. You can [change its tasks](/settings-guide#before-after-meeting-quick-actions) to match those of your hall.
+3. **Laat de muziek spelen.** De achtergrondmuziek begint vóór de vergadering vanzelf en stopt vlak voordat die begint. Op de muziekknop onderaan het venster zie je hoeveel tijd er nog is.
+4. **Loop de checklist na.** M³ toont een paneel met wat er vóór de vergadering nog moet gebeuren. Je kunt [de taken wijzigen](/settings-guide#before-after-meeting-quick-actions), zodat ze passen bij wat er in jouw zaal moet gebeuren.
 
-## Show something {#show}
+## Iets tonen {#show}
 
-Click the play button of an item. It shows on the TV at once.
+Klik op de afspeelknop van een item. Het staat meteen op de tv.
 
 - **A video or a song** goes back to the yeartext when it ends. To end it sooner, click the stop button.
 - **A picture** stays until you stop it, or until you show the next item.
