@@ -1,94 +1,94 @@
-# Fix a problem {#fix-a-problem}
+# 문제 해결하기 {#fix-a-problem}
 
-Find what you see below. During a meeting, start with the first step of each: it's the quickest.
+아래에서 해당하는 증상을 찾으십시오. 집회 중이라면 각 항목의 첫 번째 단계부터 해 보십시오. 가장 빠른 방법입니다.
 
-## Some media is missing {#media-missing}
+## 일부 미디어가 없는 경우 {#media-missing}
 
-1. Click the button with a cloud at the bottom of the window, then `app:refresh-all-meeting-media`.
-2. If you have the file, drag it onto the list, or choose `app:locate-missing-media` in the item's menu.
-3. Check the internet connection of the computer.
-4. In the settings, check your [`app:lang`](/settings-guide#meeting-language) and your meeting days. If media often isn't available in your language, choose a [`app:langFallback`](/settings-guide#fallback-language).
+1. 창 아래쪽에 있는 구름 모양 버튼을 클릭한 다음 `app:refresh-all-meeting-media`을 클릭하십시오.
+2. 파일이 있으면 목록으로 드래그하거나, 항목 메뉴에서 `app:locate-missing-media`를 선택하십시오.
+3. 컴퓨터의 인터넷 연결을 확인하십시오.
+4. 설정에서 [`app:lang`](/settings-guide#meeting-language)와 집회 요일을 확인하십시오. 사용하는 언어로 된 미디어가 없는 경우가 많다면 [`app:langFallback`](/settings-guide#fallback-language)를 선택하십시오.
 
-Media for later weeks may not be published yet. M³ looks for it again each time it's opened.
+몇 주 후의 미디어는 아직 발표되지 않았을 수 있습니다. M³는 열릴 때마다 미디어를 다시 찾아봅니다.
 
-**If an item you expected isn't in the list**, it may be hidden: choose `app:extra-media`, then `app:show-hidden-media`. During the circuit overseer's visit, some items are left out on purpose. The media of the public talk is [for you to add](/add-media#public-talk).
+**있어야 할 항목이 목록에 없다면** 숨겨져 있을 수 있습니다. `app:extra-media`, `app:show-hidden-media`를 차례로 선택하십시오. 순회 감독자 방문 주간에는 일부 항목이 일부러 제외됩니다. 공개 강연 미디어는 [직접 추가해야 합니다](/add-media#public-talk).
 
-## Nothing on the TV, or the wrong thing {#tv}
+## TV에 아무것도 나오지 않거나 다른 것이 나오는 경우 {#tv}
 
-1. Click the button with a screen at the bottom of the window. If you see `app:show-media-display`, click it.
-2. **The media shows on the wrong screen**: choose the other one in the same place.
-3. **You can't choose a screen**: the computer sees only one. Check the cable and that the TV is on, then set the computer to **extend** its desktop. On Windows, press **Windows+P**.
-4. **The TV shows the computer's desktop**: the media display is hidden, or in a window. Choose `app:full-screen`.
-5. **The TV is black or flickers**: choose another mode under [`app:graphicsMode`](/settings-guide#disable-hardware-acceleration), then restart M³.
-6. **It's black only when you present the website, on a Mac**: [give M³ its permission again](/set-up#mac).
+1. 창 아래쪽에 있는 화면 모양 버튼을 클릭하십시오. `app:show-media-display`가 보이면 클릭하십시오.
+2. **미디어가 다른 화면에 표시됨**: 같은 곳에서 다른 화면을 선택하십시오.
+3. **화면을 선택할 수 없음**: 컴퓨터가 화면을 하나만 인식하고 있습니다. 케이블을 확인하고 TV가 켜져 있는지 확인한 다음, 컴퓨터가 바탕 화면을 **확장**하도록 설정하십시오. Windows에서는 **Windows+P**를 누르십시오.
+4. **TV에 컴퓨터의 바탕 화면이 나옴**: 미디어 화면이 숨겨져 있거나 창으로 표시되어 있습니다. `app:full-screen`을 선택하십시오.
+5. **TV가 검게 나오거나 깜박임**: [`app:graphicsMode`](/settings-guide#disable-hardware-acceleration)에서 다른 모드를 선택한 다음 M³를 다시 시작하십시오.
+6. **Mac에서 웹사이트를 표시할 때만 검게 나옴**: [M³에 다시 권한을 부여하십시오](/set-up#mac).
 
-## No sound in the hall {#hall-sound}
+## 왕국회관에 소리가 나지 않는 경우 {#hall-sound}
 
-1. Check the volume of the computer and of the sound desk.
-2. In the computer's sound settings, choose the output that goes to the sound desk. Connecting a TV often changes it.
-3. Restart M³ after changing the output.
+1. 컴퓨터와 음향 콘솔의 음량을 확인하십시오.
+2. 컴퓨터의 소리 설정에서 음향 콘솔로 연결되는 출력을 선택하십시오. TV를 연결하면 출력이 바뀌는 경우가 많습니다.
+3. 출력을 바꾼 다음에는 M³를 다시 시작하십시오.
 
-## Those on Zoom can't see the media {#zoom-picture}
+## Zoom 참여자에게 미디어가 보이지 않는 경우 {#zoom-picture}
 
-- **With the Zoom Meeting Manager**: click its button at the bottom of the window, then `app:zoom-check-test-again`. M³ says what's wrong.
-- **With the sharing shortcut**: stop the sharing in Zoom, stop the media in M³, then play it again. The shortcut must be the same in both, and **Global shortcut** must be on in Zoom.
-- **With OBS Studio**: check that Zoom's camera is **OBS Virtual Camera**, and that it's started in OBS Studio.
+- **Zoom 회의 관리자를 사용하는 경우**: 창 아래쪽에 있는 해당 버튼을 클릭한 다음 `app:zoom-check-test-again`를 클릭하십시오. M³가 무엇이 문제인지 알려 줍니다.
+- **공유 단축키를 사용하는 경우**: Zoom에서 공유를 중지하고 M³에서 미디어를 중지한 다음, 미디어를 다시 재생하십시오. 단축키가 양쪽에서 같아야 하며, Zoom에서 **전역 단축키**가 켜져 있어야 합니다.
+- **OBS Studio를 사용하는 경우**: Zoom의 카메라가 **OBS Virtual Camera**로 되어 있고, OBS Studio에서 그 카메라가 시작되어 있는지 확인하십시오.
 
-## Those on Zoom can't hear the media {#zoom-sound}
+## Zoom 참여자에게 미디어 소리가 들리지 않는 경우 {#zoom-sound}
 
-1. If Zoom shares the media, stop sharing, start it again and turn on **Share sound**.
-2. If OBS Studio shows the media, the sound has to come from Zoom's microphone. [Here's why, and what to do](/zoom-obs#sound).
-3. If they hear it badly or in bits, choose **Original sound for musicians** in Zoom's settings, under **Audio**.
+1. Zoom이 미디어를 공유한다면 공유를 중지했다가 다시 시작하고 **소리 공유**를 켜십시오.
+2. OBS Studio가 미디어를 보여 준다면 소리는 Zoom의 마이크를 통해 들어가야 합니다. [그 이유와 해결 방법을 확인하십시오](/zoom-obs#sound).
+3. 소리가 좋지 않거나 끊겨 들린다면 Zoom 설정의 **오디오**에서 **Original sound for musicians**(음악가용 원본 사운드)를 선택하십시오.
 
-## M³ can't connect to OBS Studio {#obs}
+## M³가 OBS Studio에 연결되지 않는 경우 {#obs}
 
-1. Open OBS Studio. If M³ doesn't connect within a few seconds, click the OBS Studio button at the bottom of M³'s window: it tries again.
-2. In OBS Studio, open **Tools**, then **WebSocket Server Settings**. The server must be on.
-3. Compare its port and password with those [in M³'s settings](/settings-guide#settings-guide-obs-integration).
-4. If scenes don't change, choose them again in M³'s settings. They may have been renamed or deleted.
+1. OBS Studio를 여십시오. 몇 초가 지나도 M³가 연결되지 않으면 M³ 창 아래쪽에 있는 OBS Studio 버튼을 클릭하십시오. 그러면 M³가 다시 연결을 시도합니다.
+2. OBS Studio에서 **도구**를 연 다음 **WebSocket 서버 설정**을 여십시오. 서버가 켜져 있어야 합니다.
+3. 포트와 비밀번호가 [M³ 설정](/settings-guide#settings-guide-obs-integration)에 있는 것과 같은지 비교하십시오.
+4. 장면이 전환되지 않으면 M³ 설정에서 장면을 다시 선택하십시오. 장면의 이름이 바뀌었거나 장면이 삭제되었을 수 있습니다.
 
-## A video or a sound file won't play {#wont-play}
+## 동영상이나 소리 파일이 재생되지 않는 경우 {#wont-play}
 
-Some files from phones are in a format that not every computer can play. Choose `app:convert-media-to-play` in the item's menu.
+휴대폰에서 가져온 일부 파일은 모든 컴퓨터에서 재생할 수 있는 형식이 아닙니다. 항목 메뉴에서 `app:convert-media-to-play`을 선택하십시오.
 
-If the file is in a cloud folder, it may not be on the computer yet. In OneDrive, Dropbox, iCloud Drive or Google Drive, make it available offline.
+파일이 클라우드 폴더에 있다면 아직 컴퓨터에 없을 수 있습니다. OneDrive, Dropbox, iCloud Drive, Google Drive에서 그 파일을 오프라인에서도 사용할 수 있게 설정하십시오.
 
-## M³ won't open after an update {#update}
+## 업데이트 후 M³가 열리지 않는 경우 {#update}
 
-The update probably stopped halfway, for example because the computer was turned off. Your settings are still there.
+컴퓨터가 꺼지는 등의 이유로 업데이트가 도중에 멈춘 것 같습니다. 설정은 그대로 남아 있습니다.
 
-1. [Download M³](/download) again.
-2. 설치 프로그램을 실행합니다. It repairs M³ and keeps your settings.
+1. [M³를 다시 다운로드](/download)하십시오.
+2. 설치 프로그램을 실행합니다. 설치 프로그램이 M³를 복구하며 설정은 그대로 유지됩니다.
 
-**Don't uninstall M³ first**: that deletes its settings.
+**M³를 먼저 제거하지 마십시오**. 제거하면 설정이 삭제됩니다.
 
-If the computer can't go online, the installer is usually still on it. On Windows, press **Windows+R**, enter `%LOCALAPPDATA%\meeting-media-manager-updater\pending`, then run the installer in the folder that opens.
+컴퓨터를 인터넷에 연결할 수 없더라도 설치 프로그램은 대개 컴퓨터에 남아 있습니다. Windows에서는 **Windows+R**을 누르고 `%LOCALAPPDATA%\meeting-media-manager-updater\pending`을 입력한 다음, 열리는 폴더에서 설치 프로그램을 실행하십시오.
 
-## An antivirus blocks M³ {#antivirus}
+## 바이러스 백신이 M³를 차단하는 경우 {#antivirus}
 
-An antivirus sometimes removes the files M³ needs to control Zoom, or stops its update. Allow M³ in the antivirus, then install it again over the version you have.
+M³가 Zoom을 조작하는 데 필요한 파일을 바이러스 백신이 삭제하거나 업데이트를 막는 경우가 있습니다. 바이러스 백신에서 M³를 허용한 다음, 현재 버전 위에 다시 설치하십시오.
 
-## M³ is slow {#slow}
+## M³가 느린 경우 {#slow}
 
-1. Close the programs you don't need, above all the browser.
-2. Let the downloads finish before the meeting: open M³ earlier.
-3. Choose a lower [`app:maxRes`](/settings-guide#maximum-resolution).
-4. Check that the disk isn't full. In the settings, `app:remove-unused-cache` makes some room.
-5. Turn off [`app:enableMediaPreview`](/settings-guide#enable-media-preview).
+1. 필요 없는 프로그램, 특히 브라우저를 닫으십시오.
+2. 집회 전에 다운로드가 끝나도록 M³를 더 일찍 여십시오.
+3. [`app:maxRes`](/settings-guide#maximum-resolution)를 더 낮게 선택하십시오.
+4. 디스크가 가득 차지 않았는지 확인하십시오. 설정의 `app:remove-unused-cache`로 공간을 조금 확보할 수 있습니다.
+5. [`app:enableMediaPreview`](/settings-guide#enable-media-preview)를 끄십시오.
 
-## You forgot the PIN of the settings {#pin}
+## 설정의 PIN을 잊은 경우 {#pin}
 
-Only someone who's allowed to change M³'s settings should do this.
+이 작업은 M³의 설정을 바꾸어도 되는 사람만 해야 합니다.
 
-1. Enter a wrong PIN three times, then choose `app:settings-pin-forgot`. M³ shows a folder of this computer. Leave that window open.
-2. Go to that folder and open the file `M3 settings PIN reset code.txt`.
-3. Type its code in M³.
+1. 틀린 PIN을 세 번 입력한 다음 `app:settings-pin-forgot`를 선택하십시오. M³가 이 컴퓨터에 있는 폴더 하나를 보여 줍니다. 그 창은 열어 두십시오.
+2. 그 폴더로 이동하여 `M3 settings PIN reset code.txt` 파일을 여십시오.
+3. 파일에 있는 코드를 M³에 입력하십시오.
 
-M³ removes the PIN and deletes the file. You can set a new PIN under `app:advanced`.
+M³가 PIN을 제거하고 파일을 삭제합니다. `app:advanced`에서 새 PIN을 설정할 수 있습니다.
 
-## Something else {#report}
+## 다른 문제가 있는 경우 {#report}
 
-1. Click the M³ logo at the top left, then `app:debug-package`. It tells the developers what M³ was doing, without anything that identifies you or your congregation. You can look at it before you send it. M³ then gives you a short code.
-2. Click `app:debug-package-report-on-github`. Describe what happened and what you expected.
+1. 왼쪽 위에 있는 M³ 로고를 클릭한 다음 `app:debug-package`를 클릭하십시오. 디버그 패키지는 M³가 무엇을 하고 있었는지 개발자에게 알려 주며, 사용자나 회중을 식별할 수 있는 정보는 포함하지 않습니다. 보내기 전에 내용을 볼 수 있습니다. 보내고 나면 M³가 짧은 코드를 알려 줍니다.
+2. `app:debug-package-report-on-github`를 클릭하십시오. 무슨 일이 있었는지, 원래 어떻게 되어야 하는지 설명해 주십시오.
 
-You can also [read what others have asked](https://github.com/sircharlo/meeting-media-manager/discussions).
+[다른 사람들이 질문한 내용을 읽어 볼](https://github.com/sircharlo/meeting-media-manager/discussions) 수도 있습니다.
