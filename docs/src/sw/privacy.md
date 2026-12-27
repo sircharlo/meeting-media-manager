@@ -1,6 +1,6 @@
 # Sera ya faragha {#privacy-policy}
 
-Tarehe ya kuanza kutumika: Desemba 22, 2026
+Effective date: December 26, 2026
 
 Meeting Media Manager (M³) ni programu ya bure na huria iliyoundwa na watu wa kujitolea. Sera hii inaeleza ni data gani M³ inashughulikia na inakwenda wapi. Inatumika kwa kila toleo la M³: visakinishi na toleo la kubebeka kutoka tovuti hii, na matoleo ya Microsoft Store na Snap Store.
 
@@ -62,16 +62,17 @@ Watunzaji wa M³ hutumia data hii tu kupata na kurekebisha matatizo. Sentry huih
 Ili kufanya kazi yake, M³ huunganisha na seva zilizo hapa chini. Kama ilivyo kwa tovuti yoyote unayotembelea, seva hizi zinaweza kuona anwani ya IP ya kompyuta yako.
 
 - **Tovuti rasmi ya Mashahidi wa Yehova** na seva zake za upakuaji, ili kupakua media ya mikutano na machapisho, na taarifa zake. Sera ya faragha ya tovuti hiyo yenyewe inatumika kwa kile inachopokea.
-- **GitHub**, ambapo M³ inachapishwa, ili kuangalia na kupakua masasisho ya M³ na kuonyesha mambo mapya ndani yake. Matoleo ya Microsoft Store na Snap Store hupata masasisho yake kutoka dukani mwake badala yake.
+- **GitHub**, where M³ is published, to check for and download updates of M³, to show what's new in it and its developers' announcements, and to find the date of the Memorial. Matoleo ya Microsoft Store na Snap Store hupata masasisho yake kutoka dukani mwake badala yake.
 - **jsDelivr**, ili kupakua fonti ambazo lugha fulani zinahitaji, na kipengele ambacho M³ hutumia kusoma faili za PDF.
 - **Apple, Cloudflare, icanhazip.com na ipify.org**, ili kuangalia kama kompyuta yako imeunganishwa kwenye intaneti.
 - **Cloudflare, au Apple ikiwa Cloudflare haifikiwi**, ili kupata muda sahihi, ikiwa saa ya kompyuta yako si sahihi. Unaweza kuzima hii kwenye mipangilio ya M³.
+- **ip-api.com**, only when a download fails, to find out which country your computer is in. This helps M³ tell an expected problem from an error.
 - **Sentry**, ili kutuma data ya utambuzi iliyo juu.
 
 Ikiwa unazitumia, M³ pia hufanya kazi na hizi, kwenye kompyuta yako au mtandao wako wa ndani:
 
 - **Zoom:** M³ hudhibiti programu ya Zoom kwenye kompyuta yako. Yenyewe haitumi kitu kwa seva za Zoom.
-- **OBS Studio:** M³ huunganisha na OBS Studio kwenye kompyuta yako au mtandao wa ndani.
+- **OBS Studio:** M³ connects to OBS Studio on your computer.
 - **Mwonekano wa mbali:** M³ huendesha seva ndogo ya wavuti kwenye mtandao wako wa ndani, ili kompyuta kibao au simu uliyoioanisha nayo iweze kuonyesha kipima muda cha mkutano, hesabu kushuka kwa mkutano, mikono iliyoinuliwa ya Zoom na, ikiwa utaiwasha, picha au video inayoonyeshwa kwenye dirisha la media (faili hiyo tu, kwa vifaa vilivyooanishwa tu, wakati inaonyeshwa). Vifaa vilivyooanishwa hukumbukwa kwenye kompyuta yako tu.
 
 Unapoonyesha tovuti rasmi ya Mashahidi wa Yehova kwenye dirisha la tovuti la M³, inafanya kazi kama ilivyo kwenye kivinjari cha wavuti.
