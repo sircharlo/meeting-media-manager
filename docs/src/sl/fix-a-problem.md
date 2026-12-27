@@ -2,93 +2,93 @@
 
 Spodaj poišči, kaj se dogaja. Med shodom vedno začni s prvim korakom: ta je najhitrejši.
 
-## Some media is missing {#media-missing}
+## Nekaj multimedijske vsebine manjka {#media-missing}
 
-1. Click the button with a cloud at the bottom of the window, then `app:refresh-all-meeting-media`.
-2. If you have the file, drag it onto the list, or choose `app:locate-missing-media` in the item's menu.
-3. Check the internet connection of the computer.
-4. In the settings, check your [`app:lang`](/settings-guide#meeting-language) and your meeting days. If media often isn't available in your language, choose a [`app:langFallback`](/settings-guide#fallback-language).
+1. Klikni gumb z oblakom na dnu okna in nato `app:refresh-all-meeting-media`.
+2. Če imaš datoteko, jo povleci na seznam ali pa v meniju manjkajoče datoteke izberi `app:locate-missing-media`.
+3. Preveri internetno povezavo računalnika.
+4. V nastavitvah preveri [`app:lang`](/settings-guide#meeting-language) in dneve shodov. Če multimedijske vsebine v tvojem jeziku pogosto ni, izberi [`app:langFallback`](/settings-guide#fallback-language).
 
-Media for later weeks may not be published yet. M³ looks for it again each time it's opened.
+Multimedijska vsebina za poznejše tedne morda še ni objavljena. M³ jo znova poišče vsakič, ko ga odpreš.
 
-**If an item you expected isn't in the list**, it may be hidden: choose `app:extra-media`, then `app:show-hidden-media`. During the circuit overseer's visit, some items are left out on purpose. The media of the public talk is [for you to add](/add-media#public-talk).
+**Če na seznamu ni nečesa, kar si pričakoval**, je morda skrito: izberi `app:extra-media` in nato `app:show-hidden-media`. Med obiskom okrajnega nadzornika so nekatere datoteke namenoma izpuščene. Multimedijsko vsebino za javni govor [dodaš sam](/add-media#public-talk).
 
-## Nothing on the TV, or the wrong thing {#tv}
+## Na televizorju ni ničesar ali pa je nekaj napačnega {#tv}
 
-1. Click the button with a screen at the bottom of the window. If you see `app:show-media-display`, click it.
-2. **The media shows on the wrong screen**: choose the other one in the same place.
-3. **You can't choose a screen**: the computer sees only one. Check the cable and that the TV is on, then set the computer to **extend** its desktop. On Windows, press **Windows+P**.
-4. **The TV shows the computer's desktop**: the media display is hidden, or in a window. Choose `app:full-screen`.
-5. **The TV is black or flickers**: choose another mode under [`app:graphicsMode`](/settings-guide#disable-hardware-acceleration), then restart M³.
-6. **It's black only when you present the website, on a Mac**: [give M³ its permission again](/set-up#mac).
+1. Klikni gumb z zaslonom na dnu okna. Če vidiš gumb `app:show-media-display`, ga klikni.
+2. **Multimedijska vsebina je na napačnem zaslonu**: na istem mestu izberi drugega.
+3. **Zaslona ni mogoče izbrati**: računalnik vidi samo enega. Preveri kabel in ali je televizor vklopljen, nato računalnik nastavi tako, da **razširi** namizje. V sistemu Windows pritisni **Windows+P**.
+4. **Televizor prikazuje namizje računalnika**: multimedijski zaslon je skrit ali pa je v oknu. Izberi `app:full-screen`.
+5. **Televizor je črn ali utripa**: pod [`app:graphicsMode`](/settings-guide#disable-hardware-acceleration) izberi drug način, nato znova zaženi M³.
+6. **Črn je samo med predstavitvijo spletnega mesta, v računalniku Mac**: [znova daj M³ dovoljenje](/set-up#mac).
 
-## No sound in the hall {#hall-sound}
+## V dvorani ni zvoka {#hall-sound}
 
-1. Check the volume of the computer and of the sound desk.
-2. In the computer's sound settings, choose the output that goes to the sound desk. Connecting a TV often changes it.
-3. Restart M³ after changing the output.
+1. Preveri glasnost računalnika in mešalne mize.
+2. V nastavitvah zvoka v računalniku izberi izhod, ki vodi do mešalne mize. Ko priključiš televizor, se ta pogosto spremeni.
+3. Po spremembi izhoda znova zaženi M³.
 
-## Those on Zoom can't see the media {#zoom-picture}
+## Tisti na Zoomu ne vidijo multimedijske vsebine {#zoom-picture}
 
-- **With the Zoom Meeting Manager**: click its button at the bottom of the window, then `app:zoom-check-test-again`. M³ says what's wrong.
-- **With the sharing shortcut**: stop the sharing in Zoom, stop the media in M³, then play it again. The shortcut must be the same in both, and **Global shortcut** must be on in Zoom.
-- **With OBS Studio**: check that Zoom's camera is **OBS Virtual Camera**, and that it's started in OBS Studio.
+- **Z Upraviteljem Zoom shoda**: klikni njegov gumb na dnu okna in nato `app:zoom-check-test-again`. M³ pove, kaj je narobe.
+- **Z bližnjico za deljenje**: ustavi deljenje v Zoomu, ustavi multimedijsko vsebino v M³ in jo nato znova predvajaj. Bližnjica mora biti v obeh programih enaka, v Zoomu pa mora biti zanjo vklopljena možnost **Global shortcut**.
+- **S programom OBS Studio**: preveri, ali je v Zoomu izbrana kamera **OBS Virtual Camera** in ali je zagnana v programu OBS Studio.
 
-## Those on Zoom can't hear the media {#zoom-sound}
+## Tisti na Zoomu ne slišijo multimedijske vsebine {#zoom-sound}
 
-1. If Zoom shares the media, stop sharing, start it again and turn on **Share sound**.
-2. If OBS Studio shows the media, the sound has to come from Zoom's microphone. [Here's why, and what to do](/zoom-obs#sound).
-3. If they hear it badly or in bits, choose **Original sound for musicians** in Zoom's settings, under **Audio**.
+1. Če multimedijsko vsebino deli Zoom, ustavi deljenje, ga znova začni in vklopi **Share sound**.
+2. Če multimedijsko vsebino prikazuje OBS Studio, mora zvok priti prek mikrofona v Zoomu. [Tukaj izveš, zakaj in kaj storiti](/zoom-obs#sound).
+3. Če zvok slišijo slabo ali v presledkih, v Zoomovih nastavitvah izberi **Original sound for musicians** pod **Audio**.
 
-## M³ can't connect to OBS Studio {#obs}
+## M³ se ne more povezati s programom OBS Studio {#obs}
 
-1. Open OBS Studio. If M³ doesn't connect within a few seconds, click the OBS Studio button at the bottom of M³'s window: it tries again.
-2. In OBS Studio, open **Tools**, then **WebSocket Server Settings**. The server must be on.
-3. Compare its port and password with those [in M³'s settings](/settings-guide#settings-guide-obs-integration).
-4. If scenes don't change, choose them again in M³'s settings. They may have been renamed or deleted.
+1. Odpri OBS Studio. Če se M³ ne poveže v nekaj sekundah, klikni gumb OBS Studio na dnu okna M³, da poskusi znova.
+2. V programu OBS Studio odpri **Tools** in nato **WebSocket Server Settings**. Strežnik mora biti vklopljen.
+3. Primerjaj njegova vrata in geslo s tistimi [v nastavitvah M³](/settings-guide#settings-guide-obs-integration).
+4. Če se prizori ne preklapljajo, jih v nastavitvah M³ znova izberi. Morda so bili preimenovani ali izbrisani.
 
-## A video or a sound file won't play {#wont-play}
+## Videoposnetek ali zvočna datoteka se ne predvaja {#wont-play}
 
-Some files from phones are in a format that not every computer can play. Choose `app:convert-media-to-play` in the item's menu.
+Nekatere datoteke iz telefonov so v obliki, ki je ne more predvajati vsak računalnik. V meniju datoteke izberi `app:convert-media-to-play`.
 
-If the file is in a cloud folder, it may not be on the computer yet. In OneDrive, Dropbox, iCloud Drive or Google Drive, make it available offline.
+Če je datoteka v mapi v oblaku, je morda še ni v računalniku. V storitvi OneDrive, Dropbox, iCloud Drive ali Google Drive nastavi, da je na voljo brez povezave.
 
-## M³ won't open after an update {#update}
+## M³ se po posodobitvi ne odpre {#update}
 
-The update probably stopped halfway, for example because the computer was turned off. Your settings are still there.
+Posodobitev se je verjetno ustavila na pol poti, na primer zato, ker je bil računalnik izklopljen. Tvoje nastavitve so še vedno tam.
 
-1. [Download M³](/download) again.
-2. Zaženi namestitveni program. It repairs M³ and keeps your settings.
+1. Znova [prenesi M³](/download).
+2. Zaženi namestitveni program. Popravi M³ in ohrani tvoje nastavitve.
 
-**Don't uninstall M³ first**: that deletes its settings.
+**M³ pred tem ne odstrani**: s tem se izbrišejo njegove nastavitve.
 
-If the computer can't go online, the installer is usually still on it. On Windows, press **Windows+R**, enter `%LOCALAPPDATA%\meeting-media-manager-updater\pending`, then run the installer in the folder that opens.
+Če računalnik nima povezave z internetom, je namestitveni program običajno še vedno v njem. V sistemu Windows pritisni **Windows+R**, vpiši `%LOCALAPPDATA%\meeting-media-manager-updater\pending`, nato v mapi, ki se odpre, zaženi namestitveni program.
 
-## An antivirus blocks M³ {#antivirus}
+## Protivirusni program blokira M³ {#antivirus}
 
-An antivirus sometimes removes the files M³ needs to control Zoom, or stops its update. Allow M³ in the antivirus, then install it again over the version you have.
+Protivirusni program včasih odstrani datoteke, ki jih M³ potrebuje za upravljanje Zooma, ali ustavi njegovo posodobitev. V protivirusnem programu dovoli M³, nato ga znova namesti čez obstoječo različico.
 
-## M³ is slow {#slow}
+## M³ deluje počasi {#slow}
 
-1. Close the programs you don't need, above all the browser.
-2. Let the downloads finish before the meeting: open M³ earlier.
-3. Choose a lower [`app:maxRes`](/settings-guide#maximum-resolution).
-4. Check that the disk isn't full. In the settings, `app:remove-unused-cache` makes some room.
-5. Turn off [`app:enableMediaPreview`](/settings-guide#enable-media-preview).
+1. Zapri programe, ki jih ne potrebuješ, predvsem brskalnik.
+2. Naj se prenosi končajo pred shodom: M³ odpri prej.
+3. Izberi nižjo vrednost za [`app:maxRes`](/settings-guide#maximum-resolution).
+4. Preveri, da disk ni poln. Nekaj prostora sprostiš v nastavitvah z gumbom `app:remove-unused-cache`.
+5. Izklopi možnost [`app:enableMediaPreview`](/settings-guide#enable-media-preview).
 
-## You forgot the PIN of the settings {#pin}
+## Pozabil si kodo PIN za nastavitve {#pin}
 
-Only someone who's allowed to change M³'s settings should do this.
+To naj naredi samo nekdo, ki sme spreminjati nastavitve M³.
 
-1. Enter a wrong PIN three times, then choose `app:settings-pin-forgot`. M³ shows a folder of this computer. Leave that window open.
-2. Go to that folder and open the file `M3 settings PIN reset code.txt`.
-3. Type its code in M³.
+1. Trikrat vnesi napačno kodo PIN, nato izberi `app:settings-pin-forgot`. M³ prikaže mapo v tem računalniku. To okno pusti odprto.
+2. Pojdi v to mapo in odpri datoteko `M3 settings PIN reset code.txt`.
+3. Kodo iz nje vpiši v M³.
 
-M³ removes the PIN and deletes the file. You can set a new PIN under `app:advanced`.
+M³ odstrani kodo PIN in izbriše datoteko. Novo kodo PIN lahko nastaviš v razdelku `app:advanced`.
 
-## Something else {#report}
+## Kaj drugega {#report}
 
-1. Click the M³ logo at the top left, then `app:debug-package`. It tells the developers what M³ was doing, without anything that identifies you or your congregation. You can look at it before you send it. M³ then gives you a short code.
+1. Klikni logotip M³ zgoraj levo in nato `app:debug-package`. Razvijalcem pove, kaj je M³ počel, ne vsebuje pa ničesar, kar bi identificiralo tebe ali tvojo občino. Preden ga pošlješ, si ga lahko ogledaš. M³ then gives you a short code.
 2. Click `app:debug-package-report-on-github`. Describe what happened and what you expected.
 
 You can also [read what others have asked](https://github.com/sircharlo/meeting-media-manager/discussions).
