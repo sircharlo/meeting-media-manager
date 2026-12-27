@@ -9,7 +9,7 @@
 3. 检查计算机的互联网连接。
 4. 在设置中，检查[`app:lang`](/settings-guide#meeting-language)和聚会日期。如果经常没有你的语言的媒体，请选择[`app:langFallback`](/settings-guide#fallback-language)。
 
-以后几周的媒体可能还没有发布。 M³ 每次打开时都会重新查找。
+以后几周的媒体可能还没有发布。M³ 每次打开时都会重新查找。
 
 **如果列表中没有某个应有的项目**，它可能被隐藏了：请依次选择`app:extra-media`和`app:show-hidden-media`。分区监督探访期间，有些项目会被特意省去。公众演讲的媒体[需要你自己添加](/add-media#public-talk)。
 
@@ -17,7 +17,7 @@
 
 1. 点击窗口底部的屏幕图标按钮。如果看到`app:show-media-display`，请点击它。
 2. **媒体显示在错误的屏幕上**：在同一个地方选择另一个屏幕。
-3. **无法选择屏幕**：计算机只检测到一个屏幕。 Check the cable and that the TV is on, then set the computer to **extend** its desktop. On Windows, press **Windows+P**.
+3. **无法选择屏幕**：计算机只检测到一个屏幕。Check the cable and that the TV is on, then set the computer to **extend** its desktop. On Windows, press **Windows+P**.
 4. **The TV shows the computer's desktop**: the media display is hidden, or in a window. Choose `app:full-screen`.
 5. **The TV is black or flickers**: choose another mode under [`app:graphicsMode`](/settings-guide#disable-hardware-acceleration), then restart M³.
 6. **It's black only when you present the website, on a Mac**: [give M³ its permission again](/set-up#mac).
@@ -58,7 +58,7 @@ If the file is in a cloud folder, it may not be on the computer yet. In OneDrive
 The update probably stopped halfway, for example because the computer was turned off. Your settings are still there.
 
 1. [Download M³](/download) again.
-2. 运行安装程序。 It repairs M³ and keeps your settings.
+2. 运行安装程序。It repairs M³ and keeps your settings.
 
 **Don't uninstall M³ first**: that deletes its settings.
 
