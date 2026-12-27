@@ -507,6 +507,15 @@ let lastMaximizable: boolean | undefined;
 let lastScreensConfig = '';
 let hasInitialPositioningHappened = false;
 
+// Whether the user chose Windowed over Full Screen for the media window. The
+// main window remembers it and passes it on, so it's undefined at startup
+// until the main window's page has loaded.
+let prefersWindowed: boolean | undefined;
+
+export const setMediaWindowPrefersWindowed = (windowed: boolean) => {
+  prefersWindowed = windowed;
+};
+
 export const moveMediaWindow = async (
   displayNr?: number,
   fullscreen?: boolean,
@@ -525,6 +534,14 @@ export const moveMediaWindow = async (
       );
       return;
     }
+
+    const hasExplicitTarget =
+      displayNr !== undefined && fullscreen !== undefined;
+    if (hasExplicitTarget) setMediaWindowPrefersWindowed(!fullscreen);
+
+    // Moving the main window while it opens gets here before the user's
+    // choice is known. The media window isn't shown yet: it's placed when it is.
+    if (prefersWindowed === undefined) return;
 
     const screens = getAllScreens();
     const lastScreensConfigRef = { value: lastScreensConfig };
@@ -582,13 +599,16 @@ export const moveMediaWindow = async (
 
     // Determine target display and mode
     let targetInfo: null | TargetDisplayInfo = null;
-    const hasExplicitTarget =
-      displayNr !== undefined && fullscreen !== undefined;
+    const followsWindowedChoice =
+      !hasExplicitTarget && prefersWindowed && screens.length > 1;
+    const isFullscreen = mediaWindowInfo.mediaWindow.isFullScreen();
 
     // Keep user-defined windowed size/position when no explicit move request was made.
     // This prevents unrelated window sync events (e.g. starting a new media item)
     // from forcing a manually windowed media window back to fullscreen.
+    // Windowed is also kept at startup and when a screen is added or removed.
     if (
+      (followsWindowedChoice && !isFullscreen) ||
       shouldKeepWindowedWithoutExplicitTarget(
         displayNr,
         fullscreen,
@@ -608,6 +628,12 @@ export const moveMediaWindow = async (
     if (hasExplicitTarget) {
       // Explicit parameters provided
       targetInfo = { targetDisplayNr: displayNr, targetFullscreen: fullscreen };
+    } else if (followsWindowedChoice) {
+      // Full screen was restored from the last session, against the choice.
+      targetInfo = {
+        targetDisplayNr: boundsInfo.currentDisplayNr,
+        targetFullscreen: false,
+      };
     } else {
       // Calculate automatic target
       targetInfo = await calculateAutoTarget(
