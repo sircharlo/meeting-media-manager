@@ -21,7 +21,7 @@ M³ 无法知道会发表哪一篇演讲，所以需要你自己添加它的媒�
 
 1. 问清楚讲者的演讲提纲编号，并准备好会众的 S-34 或 S-34mp 文件。
 2. 选择周末聚会的日期，然后依次选择`app:extra-media`和`app:pt-media`。
-3. 第一次使用时，请选择这个文件。M³ 会保留它，供以后的演讲使用。
+3. 第一次使用时，请选择这个文件。 M³ 会保留它，供以后的演讲使用。
 4. 点击演讲，就会添加它的媒体。
 
 如果讲者带来自己的图片或视频，请把文件拖到列表中。
@@ -47,6 +47,8 @@ M³ 无法知道会发表哪一篇演讲，所以需要你自己添加它的媒�
 - **记住什么时候显示**：开启[`app:enableMediaItemNotes`](/settings-guide#enable-media-item-notes)后，可以写下只有你能看到的备注，例如讲者在视频开始前说的最后一句话。
 - **撤销错误操作**：开启[`app:enableMediaListUndo`](/settings-guide#enable-media-list-undo)后，按 **Ctrl+Z**。
 
+<AppPicture name="item-menu" />
+
 在没有聚会的日子，可以用`app:edit-sections`随意划分列表，例如用于特别节目。
 
 ## 只播放视频的一部分 {#trim}
@@ -63,6 +65,8 @@ M³ 无法知道会发表哪一篇演讲，所以需要你自己添加它的媒�
 
 在图片的菜单中选择`app:media-prepare`。用鼠标滚轮放大，然后拖动图片，让重要的部分显示出来。电视上显示的就会是这个样子。
 
+<AppPicture name="prepare" />
+
 ## 把媒体保存到文件夹 {#export}
 
-如果想为每次聚会的媒体保存一份副本，例如存到 U 盘，请开启[`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export)。M³ 会让其中的内容保持最新，每天一个子文件夹。
+如果想为每次聚会的媒体保存一份副本，例如存到 U 盘，请开启[`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export)。 M³ 会让其中的内容保持最新，每天一个子文件夹。
