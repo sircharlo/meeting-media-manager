@@ -697,6 +697,7 @@
   "meetingQuickActionsAllowDismiss": "パネルを閉じられるようにする",
   "meetingQuickActionsAllowDismiss-explain": "これをオフにすると，集会前と集会後のパネルを閉じられなくなります。集会後はやはり自動で閉じます。",
   "meeting-schedule-already-up-to-date": "あなたの集会スケジュールはすでに公式サイトと一致して最新です。",
+  "meeting-schedule-change-already-set": "A meeting schedule change is already set for {date}, so M³ didn’t check the official website. It will check again after that.",
   "meeting-schedule-change-applied": "予定されていた集会の時刻変更が適用されました。",
   "meeting-schedule-sync-unavailable": "公式サイトで集会スケジュールの更新を確認できませんでした。オンラインであることと，会衆名が正しく設定されていることを確認してください。",
   "meeting-song-check-add-song": "歌を追加",
