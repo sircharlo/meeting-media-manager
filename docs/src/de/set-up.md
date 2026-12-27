@@ -27,6 +27,8 @@ M³ lädt dann die Medien der nächsten Zusammenkünfte herunter.
 2. Klicken Sie in M³ unten im Fenster auf die Schaltfläche mit dem Bildschirm.
 3. Wählen Sie unter `app:window-type` die Option `app:full-screen`. Bei mehr als zwei Bildschirmen wählen Sie auch den Bildschirm für die Medien aus.
 
+<AppPicture name="media-display" />
+
 Auf dem Bildschirm im Saal erscheint jetzt der Jahrestext. Ihn sehen alle, wenn gerade nichts anderes gezeigt wird.
 
 Wenn es diese Schaltfläche nicht gibt, schalten Sie [`app:enableMediaDisplayButton`](/settings-guide#media-display-button) ein.
