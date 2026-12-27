@@ -2,11 +2,11 @@
 
 Kaj narediti pred shodom, med njim in po njem, po vrsti.
 
-## Before the meeting {#before}
+## Pred shodom {#before}
 
-Open M³ early enough to fix what might be missing, half an hour before for example. It opens on the day of the meeting.
+M³ odpri dovolj zgodaj, na primer pol ure prej, da lahko še urediš, če kaj manjka. Odpre se na dnevu shoda.
 
-1. **Check the list.** Each item shows its picture and its play button. If M³ says that something is missing, [here's what to do](/fix-a-problem#media-missing).
+1. **Preveri seznam.** Pri vsaki datoteki vidiš sličico in gumb za predvajanje. Če M³ sporoči, da nekaj manjka, [naredi tole](/fix-a-problem#media-missing).
 2. **Look at the TV.** It should show the yeartext.
 3. **Let the music play.** Background music starts by itself before the meeting and stops just before it begins. Its button at the bottom of the window shows the time that's left.
 4. **Go through the checklist.** M³ shows a panel with what's left to do before the meeting. You can [change its tasks](/settings-guide#before-after-meeting-quick-actions) to match those of your hall.

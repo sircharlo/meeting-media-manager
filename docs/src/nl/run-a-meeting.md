@@ -15,9 +15,9 @@ Open M³ vroeg genoeg om nog iets te kunnen doen aan wat ontbreekt, bijvoorbeeld
 
 Klik op de afspeelknop van een item. Het staat meteen op de tv.
 
-- **A video or a song** goes back to the yeartext when it ends. To end it sooner, click the stop button.
-- **A picture** stays until you stop it, or until you show the next item.
-- **To zoom in on a picture**, use the buttons on its thumbnail, or hold **Ctrl** and turn the mouse wheel. Then drag the thumbnail to move the picture.
+- **Na een video of lied** komt de jaartekst vanzelf terug. Klik op de stopknop om eerder te stoppen.
+- **Een afbeelding** blijft staan tot je die stopt of het volgende item toont.
+- **Inzoomen op een afbeelding** doe je met de knoppen op de miniatuur, of door **Ctrl** ingedrukt te houden en aan het muiswiel te draaien. Sleep daarna de miniatuur om de afbeelding te verschuiven.
 
 To go from item to item, play, pause and stop with the keyboard, turn on [`app:enableKeyboardShortcuts`](/settings-guide#enable-keyboard-shortcuts) and choose the keys. They work even while another program is in front.
 
