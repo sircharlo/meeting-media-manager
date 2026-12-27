@@ -1156,7 +1156,7 @@
   "settings-pin-reset-authorized": "Ti laeng addaan iti autorisasion a mangbaliw kadagiti setting daytoy nga app ti rumbeng a mangi-reset iti PIN.",
   "settings-pin-reset-code": "Reset code",
   "settings-pin-reset-code-wrong": "Saan nga umiso dayta a code",
-  "settings-pin-reset-explain": "Inkabil ti M³ iti daytoy a folder iti daytoy a kompiuter ti kasapulan tapno mai-reset ti PIN. Ilawlawag ti Giya ti agar-aramat no ania ti aramidem, iti paset ti Panangsolbar Kadagiti Problema.",
+  "settings-pin-reset-explain": "M³ has put what's needed to reset the PIN in this folder on this computer. The user guide explains what to do, under Fix a problem.",
   "settings-pin-reset-failed": "Saan a naaramid ti M³ ti reset code",
   "settings-pin-reset-file-note": "I-type daytoy a code iti M³ tapno maikkat ti PIN dagiti setting:",
   "settings-pin-saved": "Nai-save ti PIN",
