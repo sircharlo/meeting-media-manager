@@ -1156,7 +1156,7 @@
   "settings-pin-reset-authorized": "Скидати PIN-код повинен лише той, хто має право змінювати налаштування цієї програми.",
   "settings-pin-reset-code": "Код скидання",
   "settings-pin-reset-code-wrong": "Неправильний код",
-  "settings-pin-reset-explain": "M³ уже поклав усе необхідне для скидання PIN-коду в цю папку на цьому комп’ютері. Що робити, пояснює Довідка в розділі «Усунення проблем».",
+  "settings-pin-reset-explain": "M³ has put what's needed to reset the PIN in this folder on this computer. The user guide explains what to do, under Fix a problem.",
   "settings-pin-reset-failed": "M³ не вдалося створити код скидання",
   "settings-pin-reset-file-note": "Введіть цей код у M³, щоб видалити PIN-код налаштувань:",
   "settings-pin-saved": "PIN-код збережено",
