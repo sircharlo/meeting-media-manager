@@ -17,6 +17,7 @@ import {
   readJSON,
   remove,
   rename,
+  rmdir,
   stat,
   writeFile,
 } from 'fs-extra';
@@ -100,6 +101,10 @@ export const fs: ElectronFsApi = {
   rename: async (oldPath, newPath) => {
     await activatePaths(oldPath, newPath);
     return rename(oldPath, newPath);
+  },
+  rmdir: async (path) => {
+    await activatePaths(path);
+    return rmdir(path);
   },
   stat: async (path) => {
     await activatePaths(path);

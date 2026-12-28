@@ -18,12 +18,14 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - 🛠️ **Documentation Website**: Keep readers in their own language when they follow a link from one page of the documentation to another, instead of sending them to the English page.
 - 🛠️ **Zoom Meeting Manager**: When M³ can't tell the buttons apart on a participant's row in Zoom's participants list, to unmute them, mute them or lower their hand, keep the buttons it saw there, without the participant's name, in M³'s log and error reports, so a debug package shows what Zoom showed.
 - 🛠️ **Zoom Integration**: On macOS, say when the system may be blocking the shortcuts M³ presses in other programs, such as Zoom's sharing shortcut, with where to allow it and a button to System Settings, instead of having nothing happen.
+- 🛠️ **Shared Folder**: Move a meeting's folder in the shared folder, with everything in it, when the meeting's date changes, whether from a schedule change or a circuit overseer's visit, instead of leaving it under the old date and making another.
 
 ### 🐞 Bug Fixes
 
 - 🐞 **Media Display**: Show the Chinese publication titles in **Exclude videos from these publications during the Congregation Bible Study** as plain text, instead of with the HTML code of their pinyin, and find them when their title is typed.
 - 🐞 **Media Display**: Keep the media window in the list of windows Zoom can share on macOS when it's full screen.
 - 🐞 **Media Display**: Keep the media window **Windowed** when M³ restarts, or when a screen is connected or disconnected, if that's what was chosen, instead of making it full screen on the other screen.
+- 🐞 **Profiles**: Keep each profile's media in its own cache folder when switching between profiles, instead of carrying on with the previous profile's custom cache folder in one that has none, and guard against an error when switching while media is being fetched.
 - 🐞 **Meeting Schedule**: Pick up a congregation's upcoming schedule change from the official website again, and set it in the profile with its date, so it doesn't have to be entered by hand on each computer.
 - 🐞 **Meeting Schedule**: When checking for schedule updates while a schedule change is already set, say so with its date, instead of asking to check the internet connection and the congregation name.
 - 🐞 **Zoom Meeting Manager**: Keep muting and unmuting your microphone in Zoom when a screen share ends at that very moment, instead of showing an error.

@@ -63,6 +63,16 @@ const jwStore = {
   urlVariables: {},
 };
 
+const { applyPendingMovesMock, removeUnusedMovedFoldersMock } = vi.hoisted(
+  () => ({
+    applyPendingMovesMock: vi.fn(async () => undefined),
+    removeUnusedMovedFoldersMock: vi.fn(async () => undefined),
+  }),
+);
+vi.mock('../meeting-folders', () => ({
+  applyPendingMeetingFolderMoves: applyPendingMovesMock,
+  removeUnusedMovedMeetingFolders: removeUnusedMovedFoldersMock,
+}));
 vi.mock('boot/globals', () => ({
   queues: {},
 }));
@@ -1606,6 +1616,10 @@ describe('jw-media helpers', () => {
     expect(ensureDirMock).toHaveBeenCalledExactlyOnceWith(
       '/watch/2026-12-31 jeudi',
     );
+    // A meeting whose date changed keeps its folder: moved before new ones
+    // are made, and what's left unused is deleted after.
+    expect(applyPendingMovesMock).toHaveBeenCalledBefore(ensureDirMock);
+    expect(removeUnusedMovedFoldersMock).toHaveBeenCalledAfter(ensureDirMock);
   });
 
   it('keeps the folder a meeting already has, whatever follows its date', async () => {

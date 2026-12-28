@@ -34,6 +34,8 @@ A folder in Dropbox, OneDrive, iCloud Drive or Google Drive lets you prepare the
 2. M³ creates a folder in it for each meeting to come, named after its date, such as `2026-03-25 Wednesday`.
 3. Put files in a meeting's folder, from any computer. They're added to that meeting by themselves.
 
+If a meeting's date changes, M³ moves its folder to the new date, with the files in it.
+
 Set the folder to stay on the hall's computer, "available offline", so that its files are there even if the internet isn't.
 
 When a week is over, M³ deletes that week's folders **for everyone who shares them**. To keep them, turn off [`app:deletePastWatchedFolders`](/settings-guide#delete-past-watched-folders).

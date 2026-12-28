@@ -1,5 +1,7 @@
+import type { PublicationFetcher } from 'src/types';
+
 import { installPinia } from 'app/test/vitest/mocks/pinia';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 installPinia();
 
@@ -78,5 +80,77 @@ describe('getCachePath falsy base path guard', () => {
     );
 
     vi.stubGlobal('electronApi', realElectronApi);
+  });
+});
+
+describe('getCachePath across a profile switch', () => {
+  const realElectronApi = globalThis.electronApi;
+  const customPath = 'C:/custom-cache';
+  const publication: PublicationFetcher = { langwritten: 'E', pub: 'w' };
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.resetModules();
+  });
+
+  afterEach(() => {
+    vi.stubGlobal('electronApi', realElectronApi);
+  });
+
+  // MMM-V2-3QR
+  it('keeps the path it was checking when another profile is selected meanwhile', async () => {
+    const appDataPath = await realElectronApi.getAppDataPath();
+    const probes = new Map<string, (usable: boolean) => void>();
+    const isUsablePath = vi.fn(
+      (path: string) =>
+        new Promise<boolean>((resolve) => {
+          probes.set(path, resolve);
+        }),
+    );
+    vi.stubGlobal('electronApi', {
+      ...realElectronApi,
+      fs: { ...realElectronApi.fs, ensureDir: vi.fn() },
+      isUsablePath,
+    });
+
+    const { getPublicationDirectory, registerCachePathProvider } =
+      await import('../fs');
+    let cacheFolder: null | string = null;
+    registerCachePathProvider(() => cacheFolder);
+    await getPublicationDirectory(publication);
+
+    const inFlight = getPublicationDirectory(publication);
+    expect(isUsablePath).toHaveBeenCalledWith(appDataPath);
+    cacheFolder = customPath;
+    const afterSwitch = getPublicationDirectory(publication);
+    probes.get(appDataPath)?.(true);
+
+    expect(await inFlight).toContain(appDataPath);
+    probes.get(customPath)?.(true);
+    expect(await afterSwitch).toContain(customPath);
+    expect(errorCatcherMock).not.toHaveBeenCalled();
+  });
+
+  it("doesn't use the previous profile's custom folder for a profile without one", async () => {
+    vi.stubGlobal('electronApi', {
+      ...realElectronApi,
+      fs: { ...realElectronApi.fs, ensureDir: vi.fn() },
+      isUsablePath: vi.fn(async () => true),
+    });
+
+    const { getPublicationDirectory, registerCachePathProvider } =
+      await import('../fs');
+    let cacheFolder: null | string | undefined = customPath;
+    registerCachePathProvider(() => cacheFolder);
+    expect(await getPublicationDirectory(publication)).toContain(customPath);
+
+    // No profile active: what's still running keeps its folder.
+    cacheFolder = undefined;
+    expect(await getPublicationDirectory(publication)).toContain(customPath);
+
+    cacheFolder = null;
+    expect(await getPublicationDirectory(publication)).toContain(
+      await realElectronApi.getAppDataPath(),
+    );
   });
 });

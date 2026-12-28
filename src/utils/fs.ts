@@ -38,17 +38,20 @@ const isUsablePath = (path: string) => {
 const { ensureDir, ensureFile, pathExists, readFile, remove, writeFile } = fs;
 
 let defaultDataPath: null | string = null;
+// The custom cache folder defaultDataPath was last set to, if it was one.
+let resolvedCustomPath: null | string = null;
 
-let getCacheFolderProvider: (() => string | undefined) | null = null;
+type CacheFolderProvider = () => null | string | undefined;
+
+let getCacheFolderProvider: CacheFolderProvider | null = null;
 
 /**
  * Registers a provider to retrieve the cache folder path.
  * This helps avoid circular dependencies with stores.
- * @param provider A function that returns the cache folder path.
+ * @param provider A function that returns the active profile's custom cache
+ * folder: null if it has none, undefined if no profile is active.
  */
-export const registerCachePathProvider = (
-  provider: () => string | undefined,
-) => {
+export const registerCachePathProvider = (provider: CacheFolderProvider) => {
   getCacheFolderProvider = provider;
 };
 
@@ -107,24 +110,41 @@ const isPermissionError = (error: unknown) => {
   return !!code && PERMISSION_ERROR_CODES.has(code);
 };
 
+/**
+ * Whether an already resolved path is the one to use for a custom folder
+ * setting. With no profile active (undefined), any resolved path is kept.
+ */
+const isResolvedFor = (
+  resolvedPath: string,
+  customPath: null | string | undefined,
+) => {
+  if (customPath === undefined) return true;
+  if (customPath) return resolvedPath === customPath;
+  // Another profile's custom folder isn't for a profile without one.
+  return resolvedPath !== resolvedCustomPath;
+};
+
 export const getCachedUserDataPath = async (): Promise<string> => {
   const customPath = customCachePathDisabledForSession
-    ? undefined
+    ? null
     : getCacheFolderProvider?.();
 
-  // Fast path: already resolved
-  if (defaultDataPath) {
+  // Fast path: already resolved. Kept in a local: a concurrent call for
+  // another profile can clear or replace defaultDataPath while this one
+  // waits for the probe, and this one then returned null (MMM-V2-3QR).
+  const resolvedPath = defaultDataPath;
+  if (resolvedPath) {
     if (
-      (!customPath || defaultDataPath === customPath) &&
-      (await isUsablePath(defaultDataPath))
+      isResolvedFor(resolvedPath, customPath) &&
+      (await isUsablePath(resolvedPath))
     ) {
-      return defaultDataPath;
+      return resolvedPath;
     }
     log(
       '📁 Cached cache path became unusable. Resolving again.',
       'filesystem',
       'warn',
-      defaultDataPath,
+      resolvedPath,
     );
     defaultDataPath = null;
   }
@@ -136,12 +156,14 @@ export const getCachedUserDataPath = async (): Promise<string> => {
     (await isUsablePath(customPath))
   ) {
     defaultDataPath = customPath;
+    resolvedCustomPath = customPath;
     log('📁 Using custom cache path:', 'filesystem', 'log', customPath);
     return defaultDataPath;
   }
 
   // Fallback to resolved app data path
   defaultDataPath = await getAppDataPath();
+  resolvedCustomPath = null;
   log(
     '📁 Using default app data path as cache path:',
     'filesystem',
@@ -201,11 +223,11 @@ const getCachePath = async (
       ? await getAppDataPath()
       : await getCachedUserDataPath();
     if (!basePath) {
-      // Both resolvers are typed to always return a string, but the IPC
-      // call underlying getAppDataPath() has occasionally resolved to a
-      // falsy value in practice (cause unconfirmed - a main-process
-      // handler race is suspected). Turn that into a self-describing
-      // error instead of the opaque "path argument must be of type
+      // Both resolvers are typed to always return a string, but a falsy
+      // value has occasionally come back in practice. One cause, a race in
+      // getCachedUserDataPath(), is fixed (MMM-V2-3QR); a race in the
+      // main process's handler is possible too. Turn that into a
+      // self-describing error instead of the opaque "path argument must be of type
       // string" TypeError that join() would otherwise throw, so the next
       // occurrence is diagnosable from the Sentry report alone.
       throw new Error(
