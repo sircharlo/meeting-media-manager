@@ -241,6 +241,95 @@ describe('syncMeetingScheduleManually', () => {
   });
 });
 
+describe('a schedule change the meetings site announces', () => {
+  const change = {
+    futureMeetingTimesStartDate: '2099-01-05',
+    futureMidweekMeetingDay: 4, // Thursday
+    futureMidweekMeetingTime: '19:30:00',
+    futureWeekendMeetingDay: 6, // Saturday
+    futureWeekendMeetingTime: '17:00:00',
+  };
+
+  const answerWith = (meeting: object) => {
+    vi.mocked(fetchJson).mockImplementation(async (url: string) => {
+      if (url.includes('/congregations')) return [suggestion];
+      if (url.includes('/meeting-search')) {
+        return {
+          ...meetingSearchResponse,
+          items: [{ congregationMeetings: [{ ...onlineMeeting, ...meeting }] }],
+        };
+      }
+      return null;
+    });
+  };
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    currentStateStore.online = true;
+    currentStateStore.currentSettings = {
+      ...alreadyCurrentSettings,
+      enableAutomaticMeetingScheduleUpdates: true,
+    };
+  });
+
+  it('is set in the profile by the automatic sync, which says so', async () => {
+    answerWith(change);
+    const { syncMeetingSchedule } = await import('../congregation-schedule');
+
+    await expect(syncMeetingSchedule()).resolves.toBe(true);
+
+    expect(currentStateStore.currentSettings).toMatchObject({
+      ...alreadyCurrentSettings,
+      meetingScheduleChangeDate: '2099/01/05',
+      meetingScheduleChangeMwDay: '3',
+      meetingScheduleChangeMwStartTime: '19:30',
+      meetingScheduleChangeOnce: false,
+      meetingScheduleChangeWeDay: '5',
+      meetingScheduleChangeWeStartTime: '17:00',
+    });
+    expect(createTemporaryNotificationMock).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ message: 'meeting-future-schedule-updated' }),
+    );
+    expect(updateLookupPeriodMock).toHaveBeenCalledWith({ reset: true });
+  });
+
+  it('keeps the current day and time of a meeting the change leaves out', async () => {
+    answerWith({
+      ...change,
+      futureMidweekMeetingDay: null,
+      futureMidweekMeetingTime: null,
+      futureWeekendMeetingDay: 0, // Sunday
+    });
+    const { syncMeetingSchedule } = await import('../congregation-schedule');
+
+    await syncMeetingSchedule();
+
+    expect(currentStateStore.currentSettings).toMatchObject({
+      meetingScheduleChangeMwDay: '1',
+      meetingScheduleChangeMwStartTime: '19:00',
+      meetingScheduleChangeWeDay: '6',
+      meetingScheduleChangeWeStartTime: '17:00',
+    });
+  });
+
+  it('is the current schedule once its date has come', async () => {
+    answerWith({ ...change, futureMeetingTimesStartDate: '2020-01-06' });
+    const { syncMeetingSchedule } = await import('../congregation-schedule');
+
+    await syncMeetingSchedule();
+
+    expect(currentStateStore.currentSettings).toMatchObject({
+      mwDay: '3',
+      mwStartTime: '19:30',
+      weDay: '5',
+      weStartTime: '17:00',
+    });
+    expect(
+      currentStateStore.currentSettings?.meetingScheduleChangeDate,
+    ).toBeUndefined();
+  });
+});
+
 describe('a schedule the meetings site sent with mistakes', () => {
   const answerWith = (meeting: object) => {
     vi.mocked(fetchJson).mockImplementation(async (url: string) => {
