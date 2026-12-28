@@ -42,6 +42,7 @@ const currentStateStore = {
   extractedFiles: {} as Record<string, string | undefined>,
   getMeetingType: vi.fn((): null | string => null),
   meetingCheckStatus: {} as Record<string, string>,
+  online: true,
 };
 
 const jwStore = {
@@ -298,6 +299,19 @@ describe('jw-media edge cases', () => {
       expect(getParagraphNumbers(4, 'Vea los párrafos 4 y 5')).toBe('4 y 5');
       expect(getParagraphNumbers(4, 'Смотрите абзацы 4, 5.')).toBe('4, 5');
     });
+
+    it.each([
+      [5, 'A collage (See paragraphs 5, 8, 12)*', '5, 8, 12'],
+      [6, 'A collage (See paragraphs 6, 9-10, 13-14)*', '6, 9-10, 13-14'],
+      [4, 'Una escena (Vea los párrafos 4, 5 y 7).', '4, 5 y 7'],
+    ])(
+      'keeps every paragraph of a list (¶ %i, "%s")',
+      async (label, caption, expected) => {
+        const { getParagraphNumbers } = await import('../jw-media');
+
+        expect(getParagraphNumbers(label, caption)).toBe(expected);
+      },
+    );
   });
 
   describe('background-music library cache fallback', () => {
@@ -607,6 +621,222 @@ describe('jw-media edge cases', () => {
         'b',
         'c',
       ]);
+    });
+  });
+
+  describe("a meeting's program", () => {
+    const PAGE = '<header><div class="du-bgColor--indigo-600"></div></header>';
+    const STYLES = '.du-bgColor--indigo-600{background-color:#3f3c6d}';
+    const extractFromRemoteJwpub = vi.fn();
+    const remove = vi.fn(async () => undefined);
+    const dayWithMedia = () => ({
+      date: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+      mediaSections: [
+        {
+          config: { uniqueId: 'wt' },
+          items: [{ source: 'dynamic', uniqueId: 'picture' }],
+        },
+      ],
+      program: undefined as unknown,
+      status: 'complete',
+    });
+
+    /** Languages the EPUB is published in, and what its page says. */
+    const setUp = async (languages: string[], page = PAGE) => {
+      vi.mocked(findDb).mockResolvedValue('/pub-dir/w.db');
+      vi.mocked(isMediaLink).mockReturnValue(true);
+      const { subtractFromDate } = await import('src/utils/date');
+      vi.mocked(subtractFromDate).mockImplementation((date) => date as Date);
+      pathExistsMock.mockResolvedValue(true);
+      const meetingYear = dayWithMedia().date.getUTCFullYear();
+      vi.mocked(fetchPubMediaLinks).mockImplementation(
+        async ({ fileformat, langwritten }) =>
+          (fileformat === 'EPUB' && languages.includes(langwritten)
+            ? {
+                files: {
+                  [langwritten]: {
+                    EPUB: [
+                      {
+                        file: {
+                          checksum: 'abc',
+                          url: `https://cdn.test/w_${langwritten}.epub`,
+                        },
+                        filesize: 5000,
+                      },
+                    ],
+                  },
+                },
+              }
+            : null) as unknown as Publication,
+      );
+      extractFromRemoteJwpub
+        .mockReset()
+        .mockImplementation(
+          async (_source, dir: string, { names }: { names: string[] }) => ({
+            files: names.map((name) => `${dir}/${name}`),
+            ok: true,
+          }),
+        );
+      const electronApi = globalThis.electronApi;
+      vi.stubGlobal('electronApi', {
+        ...electronApi,
+        executeQuery: vi.fn((_db: string, sql: string) => {
+          if (sql.startsWith('PRAGMA')) return [];
+          if (sql.includes('MepsDocumentId')) {
+            return [{ MepsDocumentId: 2026761 }];
+          }
+          // The formatDate of this file gives '2027-01-04': read as 2027.
+          return [{ DocumentId: 3, FirstDateOffset: meetingYear }];
+        }),
+        extractFromRemoteJwpub,
+        fs: {
+          ...electronApi.fs,
+          readFile: vi.fn(async (path: string) =>
+            path.endsWith('.css') ? STYLES : page,
+          ),
+          remove,
+        },
+        // The issue itself was downloaded with the media.
+        getZipEntries: vi.fn(async () => ({ contents: 1 })),
+        isSqliteDbCorrupt: vi.fn(async () => false),
+        readdir: vi.fn(async () => [{ isFile: true, name: 'w.jwpub' }]),
+      });
+    };
+
+    const fetchDay = async (day: ReturnType<typeof dayWithMedia>) => {
+      currentStateStore.currentCongregation = 'cong-1';
+      currentStateStore.getMeetingType.mockReturnValue('we');
+      jwStore.urlVariables = {
+        base: 'example.org',
+        mediator: 'https://mediator.test',
+        pubMedia: 'https://pub-media.test',
+      };
+      jwStore.lookupPeriod = { 'cong-1': [day] };
+      const { fetchMedia } = await import('../jw-media');
+      await fetchMedia();
+    };
+
+    it('is read for a day whose media is already there, in the written language of a sign language', async () => {
+      await setUp(['F', 'E']);
+      currentStateStore.currentSettings = { lang: 'LSQ' };
+      const day = dayWithMedia();
+      const sections = day.mediaSections;
+      await fetchDay(day);
+
+      await vi.waitFor(() =>
+        expect(day.program).toEqual({
+          lang: 'LSQ',
+          meeting: 'we',
+          wtColor: '#3f3c6d',
+        }),
+      );
+      expect(extractFromRemoteJwpub).toHaveBeenCalledOnce();
+      expect(extractFromRemoteJwpub.mock.calls[0]?.[0]).toMatchObject({
+        url: 'https://cdn.test/w_F.epub',
+      });
+      expect(extractFromRemoteJwpub.mock.calls[0]?.[2]).toEqual({
+        epub: true,
+        names: ['OEBPS/2026761.xhtml', 'OEBPS/css/epubs.css'],
+      });
+      expect(day.mediaSections).toBe(sections);
+      expect(day.status).toBe('complete');
+      await vi.waitFor(() => expect(remove).toHaveBeenCalled());
+    });
+
+    it('is not looked for offline, which would show a failed download', async () => {
+      await setUp(['E']);
+      currentStateStore.currentSettings = { lang: 'E' };
+      currentStateStore.online = false;
+      const day = dayWithMedia();
+      await fetchDay(day);
+      currentStateStore.online = true;
+      expect(fetchPubMediaLinks).not.toHaveBeenCalled();
+      expect(currentStateStore.downloadProgress).toEqual({});
+      expect(day.program).toBeUndefined();
+    });
+
+    it('is left for later when the EPUB is not published', async () => {
+      await setUp([]);
+      currentStateStore.currentSettings = { lang: 'F' };
+      const day = dayWithMedia();
+      await fetchDay(day);
+      await vi.waitFor(() =>
+        expect(fetchPubMediaLinks).toHaveBeenCalledWith(
+          expect.objectContaining({ fileformat: 'EPUB', langwritten: 'E' }),
+          expect.any(String),
+          true,
+        ),
+      );
+      await Promise.resolve();
+      expect(day.program).toBeUndefined();
+      expect(errorCatcherMock).not.toHaveBeenCalled();
+    });
+
+    it('is reported once, with what was found, when the page is not as expected', async () => {
+      await setUp(['E'], '<header></header>');
+      currentStateStore.currentSettings = { lang: 'E' };
+      const day = dayWithMedia();
+      await fetchDay(day);
+      await vi.waitFor(() =>
+        expect(day.program).toEqual({ lang: 'E', meeting: 'we' }),
+      );
+      expect(errorCatcherMock.mock.calls[0]?.[1]).toMatchObject({
+        contexts: { fn: { found: { E: 'banner classes: ' } } },
+      });
+
+      await fetchDay(day);
+      expect(extractFromRemoteJwpub).toHaveBeenCalledOnce();
+    });
+
+    describe("a meeting's program that can't be read", () => {
+      it.each([
+        ['the EPUB', 'extractFromRemoteJwpub'],
+        ['the database', 'executeQuery'],
+      ])(
+        'leaves the day as it was when reading %s fails',
+        async (_what, method) => {
+          await setUp(['E']);
+          const read = vi.fn(async () => {
+            throw new Error('Broken');
+          });
+          vi.stubGlobal('electronApi', {
+            ...globalThis.electronApi,
+            [method]: read,
+          });
+          currentStateStore.currentSettings = { lang: 'E' };
+          const day = dayWithMedia();
+          const before = structuredClone(day);
+          await fetchDay(day);
+
+          await vi.waitFor(() => expect(read).toHaveBeenCalled());
+          await new Promise((resolve) => {
+            setTimeout(resolve, 50);
+          });
+          expect(day).toEqual(before);
+        },
+      );
+
+      it('is looked for in the next language', async () => {
+        await setUp(['F', 'E']);
+        const { readFile } = globalThis.electronApi.fs;
+        vi.mocked(readFile)
+          .mockResolvedValueOnce('<header></header>')
+          .mockResolvedValueOnce('');
+        currentStateStore.currentSettings = { lang: 'F' };
+        const day = dayWithMedia();
+        await fetchDay(day);
+
+        await vi.waitFor(() =>
+          expect(day.program).toEqual({
+            lang: 'F',
+            meeting: 'we',
+            wtColor: '#3f3c6d',
+          }),
+        );
+        expect(errorCatcherMock.mock.calls[0]?.[1]).toMatchObject({
+          contexts: { fn: { found: { F: 'banner classes: ' } } },
+        });
+      });
     });
   });
 

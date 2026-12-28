@@ -27,6 +27,9 @@ import { join } from 'upath';
  * own. So reading the end of the file finds both zip directories, and each
  * file inside 'contents' sits at a known place in the JWPUB.
  *
+ * An EPUB is a plain zip: with `epub`, its own files are read instead, the
+ * same way.
+ *
  * Anything unexpected fails the whole request with a reason, never with a
  * partial or unverified file, so the caller can fall back to downloading
  * the full JWPUB:
@@ -349,22 +352,29 @@ const getDataStart = (header: Buffer, entry: RemoteJwpubEntry) => {
 const readIndex = async (
   reader: RangeReader,
   source: RemoteJwpubSource,
+  epub = false,
 ): Promise<RemoteJwpubIndex> => {
   const tailStart = Math.max(0, source.size - TAIL_SIZE);
   const tail = await reader.read(tailStart, source.size);
   reader.tail = { data: tail, start: tailStart };
 
-  const outer = findEndOfCentralDirectory(tail, 'The JWPUB');
+  const label = epub ? 'The EPUB' : 'The JWPUB';
+  const outer = findEndOfCentralDirectory(tail, label);
   const outerDirectory = await reader.read(
     outer.directoryOffset,
     outer.directoryOffset + outer.directorySize,
   );
-  const contents = parseCentralDirectory(
+  const outerEntries = parseCentralDirectory(
     outerDirectory,
     outer.entryCount,
     0,
-    'The JWPUB',
-  ).find((entry) => entry.name === 'contents');
+    label,
+  );
+  if (epub) {
+    return { contentsEnd: outer.directoryOffset, entries: outerEntries };
+  }
+
+  const contents = outerEntries.find((entry) => entry.name === 'contents');
   if (!contents) {
     throw new RemoteJwpubError('The JWPUB has no contents entry');
   }
@@ -453,6 +463,10 @@ const isPlainFileName = (name: string) =>
   !name.includes('\\') &&
   !name.includes('\0');
 
+/** An EPUB's files are in folders: they're written without them. */
+const getFileName = (entry: RemoteJwpubEntry, epub: boolean) =>
+  epub ? entry.name.slice(entry.name.lastIndexOf('/') + 1) : entry.name;
+
 /**
  * Writes one file of 'contents' to `outputDir`, through a temporary file so
  * an unverified file never appears under its real name.
@@ -462,8 +476,10 @@ const extractEntry = async (
   index: RemoteJwpubIndex,
   entry: RemoteJwpubEntry,
   outputDir: string,
+  epub = false,
 ) => {
-  if (!isPlainFileName(entry.name)) {
+  const fileName = getFileName(entry, epub);
+  if (!isPlainFileName(fileName)) {
     throw new RemoteJwpubError(`${entry.name} is not a plain file name`);
   }
   if (entry.encrypted) {
@@ -475,7 +491,7 @@ const extractEntry = async (
     );
   }
 
-  const target = join(outputDir, entry.name);
+  const target = join(outputDir, fileName);
   // Not named after the file: a lookup for the .db must never find it.
   const temporary = join(outputDir, `.remote-jwpub-${uuid()}.part`);
   const headerEnd = Math.min(
@@ -553,7 +569,8 @@ const describeError = (error: unknown) => {
 
 /**
  * Extracts the database and/or the named files of a JWPUB's 'contents'
- * from the server, without downloading the JWPUB. See the top of this file.
+ * from the server, without downloading the JWPUB, or the named files of an
+ * EPUB. See the top of this file.
  */
 export const extractFromRemoteJwpub = async (
   source: RemoteJwpubSource,
@@ -572,7 +589,8 @@ export const extractFromRemoteJwpub = async (
       throw new RemoteJwpubError(`the file size ${source.size} is not usable`);
     }
 
-    const index = request.index ?? (await readIndex(reader, source));
+    const index =
+      request.index ?? (await readIndex(reader, source, request.epub));
     const wanted: RemoteJwpubEntry[] = [];
     if (request.db) {
       const db = index.entries.find((entry) => entry.name.endsWith('.db'));
@@ -584,14 +602,19 @@ export const extractFromRemoteJwpub = async (
     }
     for (const name of new Set(request.names ?? [])) {
       const entry = index.entries.find((candidate) => candidate.name === name);
-      if (!entry) throw new RemoteJwpubError(`contents has no ${name}`);
+      if (!entry) {
+        const container = request.epub ? 'The EPUB' : 'contents';
+        throw new RemoteJwpubError(`${container} has no ${name}`);
+      }
       wanted.push(entry);
     }
 
     await mkdir(outputDir, { recursive: true });
     const files: string[] = [];
     for (const entry of wanted) {
-      files.push(await extractEntry(reader, index, entry, outputDir)); // NOSONAR: sequential - one request at a time per publication
+      files.push(
+        await extractEntry(reader, index, entry, outputDir, request.epub),
+      ); // NOSONAR: sequential - one request at a time per publication
     }
     return { bytes: reader.bytes, files, index, ok: true };
   } catch (error) {

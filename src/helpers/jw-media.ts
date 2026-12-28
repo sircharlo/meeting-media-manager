@@ -13,6 +13,7 @@ import type {
   MediaLink,
   MediaSectionIdentifier,
   MediaVersions,
+  MeetingProgram,
   MultimediaExtractItem,
   MultimediaItem,
   PathProbe,
@@ -50,6 +51,7 @@ import {
   isWeMeetingDay,
   updateLookupPeriod,
 } from 'src/helpers/date';
+import { applyDayExtra, type DayForExtras } from 'src/helpers/day-extras';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { exportAllDays } from 'src/helpers/export-media';
 import {
@@ -60,6 +62,7 @@ import {
 } from 'src/helpers/fs';
 import { getPreferredVariant } from 'src/helpers/language-variants';
 import { findWatchedConversion } from 'src/helpers/media-conversion';
+import { MEDIA_LIST_RESTORED_EVENT } from 'src/helpers/media-undo';
 import {
   findVersionsOfPublication,
   fitsPublicationTimes,
@@ -152,6 +155,14 @@ import {
   applyPendingMeetingFolderMoves,
   removeUnusedMovedMeetingFolders,
 } from './meeting-folders';
+import {
+  EPUB_STYLES,
+  getEpubPage,
+  getProgramLanguages,
+  parseArticleColor,
+  parseMidweekParts,
+} from './meeting-program';
+import { isInFetchedOrder, repeatMediaInParts } from './part-repeats';
 
 const {
   basename,
@@ -2411,7 +2422,7 @@ const processQueuedMeetingDay = async (day: DateInfo) => {
   const fetchResult = await fetchMeetingMediaForDay(day.date, meetingType);
   if (!fetchResult) {
     log('❌ Failed to fetch media', 'mediaFetching', 'error');
-    day.status = isInPast(day.date) ? 'complete' : 'error';
+    updateFetchedMeetingDayStatus(day, true);
     return;
   }
 
@@ -2421,8 +2432,20 @@ const processQueuedMeetingDay = async (day: DateInfo) => {
   replaceMissingMediaByPubMediaId(day, fetchResult.media, {
     incomplete: fetchResult.incomplete,
   });
-  applyFetchedSectionTitles(day, fetchResult.sectionTitles);
   updateFetchedMeetingDayStatus(day, fetchResult.error);
+
+  // The meeting's media is listed, and its status is known. Only extras from
+  // here, each through applyDayExtra: none of them can fail the day.
+  repeatDayMediaInParts(day);
+  applyDayExtra(day, 'applyFetchedSectionTitles', (dayForExtras) =>
+    applyFetchedSectionTitles(dayForExtras, fetchResult.sectionTitles),
+  );
+};
+
+const repeatDayMediaInParts = (day: DateInfo) => {
+  applyDayExtra(day, 'repeatMediaInParts', repeatMediaInParts);
+  // The lists on screen keep their own copies: they take the day's again.
+  globalThis.dispatchEvent(new CustomEvent(MEDIA_LIST_RESTORED_EVENT));
 };
 
 // The document title (e.g. the specific Watchtower study article) isn't
@@ -2430,7 +2453,7 @@ const processQueuedMeetingDay = async (day: DateInfo) => {
 // the already-created section config rather than being part of the
 // standard section setup in createMeetingSections().
 const applyFetchedSectionTitles = (
-  day: DateInfo,
+  day: DayForExtras,
   sectionTitles?: Partial<Record<MediaSectionIdentifier, string>>,
 ) => {
   if (!sectionTitles) return;
@@ -2460,6 +2483,10 @@ const shouldSkipMeteredMeeting = (
   return true;
 };
 
+/**
+ * Tells whether a day's media could be fetched. The only place that says a day
+ * failed (ESLint checks it): only a problem with the media itself may.
+ */
 const updateFetchedMeetingDayStatus = (day: DateInfo, error: boolean) => {
   if (error && isInPast(day.date)) {
     log(
@@ -2471,6 +2498,7 @@ const updateFetchedMeetingDayStatus = (day: DateInfo, error: boolean) => {
     return;
   }
 
+  // eslint-disable-next-line no-restricted-syntax -- the place that does
   day.status = error ? 'error' : 'complete';
 };
 
@@ -2511,6 +2539,246 @@ const scheduleMeetingCheckStatusPrune = (dateKey: string) => {
 export const clearMeetingCheckStatusPruneTimers = () => {
   for (const timer of meetingCheckPruneTimers.values()) clearTimeout(timer);
   meetingCheckPruneTimers.clear();
+};
+
+/**
+ * Reads files of a publication's EPUB as text, without downloading the rest of
+ * it: pictures are nearly all of its size.
+ * @returns The files' text, in the order asked, or null if the language has
+ * no EPUB of it or it couldn't be read now.
+ */
+const readEpubFiles = async (
+  publication: PublicationFetcher,
+  names: string[],
+): Promise<null | string[]> => {
+  const { langwritten } = publication;
+  if (!langwritten) return null;
+  const outputDir = join(await getTempPath(), `epub-${uuid()}`);
+  try {
+    const info = await getPubMediaLinks(
+      { ...publication, fileformat: 'EPUB' },
+      undefined,
+      true,
+    );
+    const link = info?.files?.[langwritten]?.EPUB?.find((file) =>
+      isMediaLink(file),
+    );
+    if (!link?.file.url || !link.filesize) return null;
+
+    const result = await extractFromRemoteJwpub(
+      {
+        checksum: link.file.checksum,
+        size: link.filesize,
+        url: link.file.url,
+      },
+      outputDir,
+      { epub: true, names },
+    );
+    if (!result.ok) {
+      log(
+        `[readEpubFiles] Could not read ${names.join(', ')} of ${link.file.url}: ${result.reason}`,
+        'mediaFetching',
+        'warn',
+      );
+      return null;
+    }
+    return await Promise.all(
+      result.files.map((file) => readFile(file, 'utf8')),
+    );
+  } catch (error) {
+    errorCatcher(error, {
+      contexts: { fn: { langwritten, name: 'readEpubFiles', names } },
+    });
+    return null;
+  } finally {
+    await remove(outputDir).catch(() => undefined);
+  }
+};
+
+/**
+ * Finds the workbook week or the study article of a meeting.
+ * @returns The publication it's in and its MepsDocumentId, the same in every
+ * language, or null if there's none.
+ */
+const getMeetingDocument = async (date: Date, meeting: 'mw' | 'we') => {
+  const { db, docId, publication } =
+    meeting === 'mw'
+      ? await getMidweekDocument(date)
+      : await getWeekendIssueWithFallback(getSpecificWeekday(date, 0), date);
+  if (!db || docId < 0) return null;
+  const [document] = await executeQuery<{ MepsDocumentId: number }>(
+    db,
+    'SELECT MepsDocumentId FROM Document WHERE DocumentId = ?',
+    [docId],
+  );
+  if (!document?.MepsDocumentId) return null;
+  return { mepsDocumentId: document.MepsDocumentId, publication };
+};
+
+const parseMeetingProgram = (
+  meeting: 'mw' | 'we',
+  [page = '', styles = '']: string[],
+  useTitles: boolean,
+): Pick<MeetingProgram, 'parts' | 'wtColor'> | { found: string } => {
+  if (meeting === 'we') {
+    const result = parseArticleColor(page, styles);
+    return 'color' in result ? { wtColor: result.color } : result;
+  }
+  const result = parseMidweekParts(page);
+  if ('found' in result || useTitles) return result;
+  return { parts: result.parts.map((part) => ({ ...part, title: '' })) };
+};
+
+/**
+ * Reads the program of a meeting from its publication's EPUB: the workbook's
+ * parts, or the study article's color. What can't be read or isn't as expected
+ * in a language is looked for in the next one.
+ * @returns The program, or null if it can't be read for now.
+ */
+const readMeetingProgram = async (
+  date: Date,
+  meeting: 'mw' | 'we',
+  lang: JwLangCode,
+  langFallback?: JwLangCode | null,
+): Promise<MeetingProgram | null> => {
+  const document = await getMeetingDocument(date, meeting);
+  if (!document) return null;
+  const { mepsDocumentId, publication } = document;
+  const { issue, pub }: PublicationFetcher = publication;
+  const names = [getEpubPage(mepsDocumentId)];
+  if (meeting === 'we') names.push(EPUB_STYLES);
+
+  let program: MeetingProgram | null = null;
+  const unexpected: Record<string, string> = {};
+  for (const { lang: langwritten, useTitles } of getProgramLanguages([
+    publication.langwritten,
+    lang,
+    langFallback,
+  ])) {
+    const files = await readEpubFiles({ issue, langwritten, pub }, names); // NOSONAR: sequential - stops at first match
+    if (!files) continue;
+    const result = parseMeetingProgram(meeting, files, useTitles);
+    if (!('found' in result)) {
+      program = { lang, meeting, ...result };
+      break;
+    }
+    unexpected[langwritten] = result.found;
+    // Kept without parts or a color, so it isn't read and reported again
+    // each time: the meeting's usual ones are used.
+    program = { lang, meeting };
+  }
+  if (Object.keys(unexpected).length) {
+    errorCatcher(new Error('Unexpected meeting program in the EPUB'), {
+      contexts: {
+        fn: {
+          found: unexpected,
+          issue,
+          mepsDocumentId,
+          name: 'readMeetingProgram',
+          pub,
+        },
+      },
+    });
+  }
+  return program;
+};
+
+/** Without media from its publication, a day's publication isn't there yet. */
+const hasFetchedMedia = (day: DateInfo) =>
+  !!day.mediaSections?.some((section) =>
+    section.items?.some((item) => item.source === 'dynamic'),
+  );
+
+// The days whose program is being read, by profile and date.
+const programReads = new Set<string>();
+
+/**
+ * Keeps the program of a day's meeting on the day, for the timer, the media
+ * list and the Watchtower Study's color. They do without it until it's read,
+ * and so does the day's status: a program that can't be read is only missing.
+ */
+const updateMeetingProgram = async (day: DateInfo) => {
+  const { currentCongregation, currentSettings, getMeetingType, online } =
+    useCurrentStateStore();
+  // Looking for it offline would only show a failed download.
+  if (!online) return;
+  const key = `${currentCongregation}-${formatDate(day.date, 'YYYYMMDD')}`;
+  if (programReads.has(key)) return;
+  programReads.add(key);
+  try {
+    const lang = currentSettings?.lang;
+    const meeting = getMeetingType(day.date);
+    if (!lang || !meeting) return;
+    if (day.program?.lang === lang && day.program.meeting === meeting) return;
+    if (isInPast(day.date) || isReplacedByMemorial(day.date)) return;
+
+    const program = await readMeetingProgram(
+      dateFromString(day.date),
+      meeting,
+      lang,
+      currentSettings.langFallback,
+    );
+    // Another profile was opened meanwhile: this may be its program.
+    if (useCurrentStateStore().currentCongregation !== currentCongregation) {
+      return;
+    }
+    if (program) day.program = program;
+    // Another meeting's or language's: worse than none.
+    else delete day.program;
+    repeatDayMediaInParts(day);
+  } catch (error) {
+    errorCatcher(error, {
+      contexts: { fn: { date: key, name: 'updateMeetingProgram' } },
+    });
+  } finally {
+    programReads.delete(key);
+  }
+};
+
+/**
+ * Fetches the media of a day again, once, to know which parts share some: an
+ * earlier version of M³ didn't keep it. Its files are already there.
+ */
+const updateSharedMedia = async (day: DateInfo) => {
+  if (!day.program?.parts?.some(({ title }) => title)) return;
+  // Fetching puts the media back in its original order.
+  if (!isInFetchedOrder(day)) return;
+  const { getMeetingType } = useCurrentStateStore();
+  const result = await fetchMeetingMediaForDay(
+    day.date,
+    getMeetingType(day.date),
+  );
+  // The day is complete without it: a failure changes neither its media nor
+  // its status.
+  if (!result || result.error || result.incomplete) return;
+  replaceMissingMediaByPubMediaId(day, result.media);
+  repeatDayMediaInParts(day);
+};
+
+/** Reads the programs of days whose media was already there, one by one. */
+const updateMeetingPrograms = async (days: DateInfo[]) => {
+  const { currentCongregation } = useCurrentStateStore();
+  const queue = queues.meetings[currentCongregation];
+  for (const day of days) {
+    const isNew = !day.program;
+    await updateMeetingProgram(day); // NOSONAR: sequential - in the background, a few requests per day
+    if (useCurrentStateStore().currentCongregation !== currentCongregation) {
+      return;
+    }
+    if (!isNew || !day.program) continue;
+    try {
+      await queue?.add(() => updateSharedMedia(day)); // NOSONAR: sequential - same
+    } catch (error) {
+      errorCatcher(error, {
+        contexts: {
+          fn: {
+            date: formatDate(day.date, 'YYYYMMDD'),
+            name: 'updateMeetingPrograms',
+          },
+        },
+      });
+    }
+  }
 };
 
 export const fetchMedia = async () => {
@@ -2667,7 +2935,10 @@ export const fetchMedia = async () => {
           ?.add(async () => processQueuedMeetingDay(day))
           .catch((error) => {
             log('❌ Error during media processing:', 'mediaFetching', 'error');
-            day.status = isInPast(day.date) ? 'complete' : 'error';
+            // Once its media is listed, what fails after it doesn't matter.
+            if (day.status !== 'complete') {
+              updateFetchedMeetingDayStatus(day, true);
+            }
             errorCatcher(error, {
               contexts: { fn: { dateKey, name: 'fetchMedia' } },
             });
@@ -2676,13 +2947,25 @@ export const fetchMedia = async () => {
             currentStateStore.meetingCheckStatus[dateKey] =
               day.status === 'error' ? 'error' : 'complete';
             scheduleMeetingCheckStatusPrune(dateKey);
+            if (hasFetchedMedia(day)) void updateMeetingProgram(day);
           });
       } catch (error) {
         errorCatcher(error);
-        day.status = 'error';
+        updateFetchedMeetingDayStatus(day, true);
         currentStateStore.meetingCheckStatus[dateKey] = 'error';
       }
     }
+    const metered = !!currentStateStore.currentSettings?.meteredConnection;
+    void updateMeetingPrograms(
+      (
+        jwStore.lookupPeriod[currentStateStore.currentCongregation] ?? []
+      ).filter(
+        (day, index) =>
+          hasFetchedMedia(day) &&
+          !meetingsToFetch.includes(day) &&
+          !shouldSkipMeteredMeeting(day, index, metered),
+      ),
+    );
     // No queue.clear() afterwards: this run's days are all done once the
     // queue is idle, so anything queued since belongs to an overlapping
     // fetchMedia() run sharing this congregation's queue. p-queue 10's
@@ -4088,19 +4371,33 @@ const getWtIssue = async (
 };
 
 const CAPTION_NUMBER_PATTERN = /\d+/gu;
-// What can join a second number onto a caption number to make one range or
-// list ("11-12", "4, 5", "4 y 5"): a separator, or a short word between
-// spaces. Anchored: it's matched against the text right after a number.
+// What can join another number onto a caption number to make one range or list
+// ("11-12", "4 y 5", "6, 9-10, 13-14"): a separator, or a short word between
+// spaces. Anchored: it's matched against the text right after each number.
 const CAPTION_NUMBER_CONTINUATION_PATTERN =
   /^(?:\s*[-–—,;]\s*|\s+\p{L}{1,20}\s+)\d+/u;
 const REFERENCE_SYMBOL_PATTERN = /(?:[^\p{L}\p{N}\s]|\p{L}\.)\s*$/u;
-const TRAILING_PUNCTUATION_PATTERN = /^[\s.!?,;:，。！？；：)\]}»”'’…]*$/u;
+// With the mark of a footnote: "(See paragraphs 5, 8, 12)*".
+const TRAILING_PUNCTUATION_PATTERN = /^[\s.!?,;:，。！？；：)\]}»”'’…*]*$/u;
 
 interface CaptionNumberCandidate {
   end: number;
   start: number;
   text: string;
 }
+
+/** Where the range or list that a number starts ends. */
+const getCaptionNumbersEnd = (caption: string, numberEnd: number) => {
+  let end = numberEnd;
+  let length: number;
+  do {
+    length =
+      CAPTION_NUMBER_CONTINUATION_PATTERN.exec(caption.slice(end))?.[0]
+        .length ?? 0;
+    end += length;
+  } while (length > 0);
+  return end;
+};
 
 const getCaptionNumberCandidates = (caption: string) => {
   const candidates: CaptionNumberCandidate[] = [];
@@ -4109,11 +4406,7 @@ const getCaptionNumberCandidates = (caption: string) => {
     const start = match.index ?? 0;
     // Already part of the previous candidate's range or list.
     if (start < consumedUntil) continue;
-    const numberEnd = start + match[0].length;
-    const continuation = CAPTION_NUMBER_CONTINUATION_PATTERN.exec(
-      caption.slice(numberEnd),
-    );
-    const end = numberEnd + (continuation?.[0].length ?? 0);
+    const end = getCaptionNumbersEnd(caption, start + match[0].length);
     candidates.push({ end, start, text: caption.slice(start, end).trim() });
     consumedUntil = end;
   }
@@ -4149,7 +4442,7 @@ const isCandidateCompatibleWithParagraphLabel = (
 };
 
 const getTrailingParenthetical = (caption: string) => {
-  const match = /\([^()]*\)\s*[.!?,;:，。！？；：]*$/u.exec(caption);
+  const match = /\([^()]*\)\s*[.!?,;:，。！？；：*]*$/u.exec(caption);
   if (match?.index === undefined) return undefined;
 
   return {
@@ -4424,11 +4717,23 @@ const mapDynamicMedia = async (
     // brochure, cited by two field ministry parts) used to list all its
     // pictures twice in its group, and those repeated ids
     // (hasDuplicateMediaUniqueIds) had the day fetched again on every refresh.
-    const seenIds = new Set<string>();
+    // The other places are kept with it, for the parts to each list what they
+    // cite once their names are known (see repeatMediaInParts).
+    const listedItems = new Map<string, MediaItem>();
     const grouped = Object.values(
       mediaItems.reduce<Record<string, MediaItem>>((acc, item) => {
-        if (seenIds.has(item.uniqueId)) return acc;
-        seenIds.add(item.uniqueId);
+        const listed = listedItems.get(item.uniqueId);
+        if (listed) {
+          if (typeof item.sortOrderOriginal === 'number') {
+            listed.citedAt ??= [];
+            listed.citedAt.push({
+              caption: item.extractCaption,
+              paragraph: item.sortOrderOriginal,
+            });
+          }
+          return acc;
+        }
+        listedItems.set(item.uniqueId, item);
         if (!item.extractCaption) {
           acc[item.uniqueId] = item;
           return acc;
@@ -5105,6 +5410,24 @@ const getMidweekIssueDb = async (
   return await fetchIssueDb(currentStateStore.currentSettings?.langFallback);
 };
 
+/** The workbook week of a date, in the profile's media language if it has it. */
+const getMidweekDocument = async (lookupDate: Date) => {
+  // if not monday, get the previous monday
+  const monday = getSpecificWeekday(lookupDate, 0);
+  const issue = subtractFromDate(monday, {
+    months: (monday.getMonth() + 1) % 2 === 0 ? 1 : 0,
+  });
+  const issueString = formatDate(issue, 'YYYYMM') + '00';
+  const publication: PublicationFetcher = {
+    issue: issueString,
+    langwritten: '',
+    pub: '',
+  };
+  const db = await getMidweekIssueDb(publication, issueString, lookupDate);
+  const docId = db ? await getMidweekDocumentId(db, monday) : -1;
+  return { db, docId, issueString, monday, publication };
+};
+
 const checkMediaFileExistence = async (media: MultimediaItem) => {
   if (!media.KeySymbol && !media.MepsDocumentId) return null;
 
@@ -5499,22 +5822,10 @@ export const getMwMedia = async (
       };
     }
 
-    // if not monday, get the previous monday
-    const monday = getSpecificWeekday(lookupDate, 0);
-    const issue = subtractFromDate(monday, {
-      months: (monday.getMonth() + 1) % 2 === 0 ? 1 : 0,
-    });
-    const issueString = formatDate(issue, 'YYYYMM') + '00';
-    const publication: PublicationFetcher = {
-      issue: issueString,
-      langwritten: '',
-      pub: '',
-    };
-    const db = await getMidweekIssueDb(publication, issueString, lookupDate);
+    const { db, docId, issueString, monday, publication } =
+      await getMidweekDocument(lookupDate);
 
     if (!db) return { error: true, media: {} as Record<string, MediaItem[]> };
-
-    const docId = await getMidweekDocumentId(db, monday);
 
     if (docId < 0)
       throw new Error(

@@ -157,6 +157,54 @@ body.body--dark .feature-nudge__content {
   border: 2px solid $accent-200;
 }
 
+// The items of a meeting part, one band under its title: see MediaList.vue.
+.media-part {
+  background: color-mix(in srgb, var(--part-color) 9%, transparent);
+  // Keeps a group's own margins in the band, which they'd cut in two.
+  display: flow-root;
+  margin: 0 8px;
+
+  &--first {
+    border-start-end-radius: 8px;
+    border-start-start-radius: 8px;
+    margin-top: 8px;
+  }
+
+  &--last {
+    border-end-end-radius: 8px;
+    border-end-start-radius: 8px;
+    margin-bottom: 8px;
+  }
+}
+
+.body--dark .media-part {
+  background: color-mix(in srgb, var(--part-color) 16%, transparent);
+}
+
+// Apart from the items' own titles under it: a strip of its own, and the
+// section's color, darker or lighter for the text to stay readable.
+.media-part-heading {
+  background: color-mix(in srgb, var(--part-color) 16%, transparent);
+  border-start-end-radius: 8px;
+  border-start-start-radius: 8px;
+  margin-bottom: 4px;
+  padding: 6px 16px;
+}
+
+.media-part-label {
+  color: color-mix(in srgb, var(--part-color) 65%, black);
+}
+
+.body--dark {
+  .media-part-heading {
+    background: color-mix(in srgb, var(--part-color) 40%, transparent);
+  }
+
+  .media-part-label {
+    color: color-mix(in srgb, var(--part-color) 40%, white);
+  }
+}
+
 span.eloc {
   font-weight: 300;
 }
@@ -482,7 +530,7 @@ $notice-solids: (
   }
 
   &.wt:before {
-    background: $apply;
+    background: var(--wt-color, #{$apply});
   }
 
   &.circuit-overseer:before,
@@ -524,8 +572,19 @@ $notice-solids: (
   color: $living;
 }
 
+// The Watchtower Study takes its article's own color: see MediaList.vue.
 .text-wt {
-  color: $apply;
+  color: var(--wt-color, #{$apply});
+}
+
+// Whatever that color is, the section's title and buttons stay readable:
+// like .media-part-label.
+.media-section .text-wt {
+  color: color-mix(in srgb, var(--wt-color) 65%, black);
+}
+
+.body--dark .media-section .text-wt {
+  color: color-mix(in srgb, var(--wt-color) 40%, white);
 }
 
 .text-white-transparent {
@@ -652,7 +711,7 @@ $notice-solids: (
 }
 
 .bg-wt {
-  background: $apply;
+  background: var(--wt-color, #{$apply});
 }
 
 .bg-circuit-overseer,

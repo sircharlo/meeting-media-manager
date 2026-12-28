@@ -103,6 +103,10 @@ src/                         Renderer (Vue 3 + Quasar). Must NOT import src-elec
                              video-pictures.ts, language-variants.ts,
                              remote-view.ts, remote-view-data.ts, zoom*.ts,
                              meeting-quick-actions.ts, meeting-parts.ts,
+                             meeting-program.ts (the parts and article color,
+                             read from the EPUB), part-repeats.ts (media
+                             cited by several parts), day-extras.ts (what's
+                             added to a day can't fail it),
                              congregation-schedule.ts, background-music.ts,
                              export-media.ts, cleanup.ts, fs.ts, fs-retry.ts,
                              fonts.ts, error-catcher.ts, notifications.ts,

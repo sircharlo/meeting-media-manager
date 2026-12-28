@@ -102,6 +102,7 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia';
 import { toggleMediaWindowVisibility } from 'src/helpers/mediaPlayback';
+import { getDayPartCounts } from 'src/helpers/meeting-program';
 import {
   formatZoomPartName,
   getZoomPartLook,
@@ -135,7 +136,7 @@ const { selectedDateObject } = storeToRefs(currentState);
 const isHide = computed(() => props.step.zoomStep.action === 'hide');
 
 // The day's part counts, if set in the timer: they number some parts.
-const counts = computed(() => selectedDateObject.value?.timerPartCounts);
+const counts = computed(() => getDayPartCounts(selectedDateObject.value));
 
 const actionLabel = computed(() =>
   t(isHide.value ? 'hide-media-display' : 'show-media-display'),
@@ -232,9 +233,12 @@ const run = () => {
   --zoom-step-color: #{$treasures};
 }
 
-.media-section.ayfm .media-zoom-step,
-.media-section.wt .media-zoom-step {
+.media-section.ayfm .media-zoom-step {
   --zoom-step-color: #{$apply};
+}
+
+.media-section.wt .media-zoom-step {
+  --zoom-step-color: var(--wt-color, #{$apply});
 }
 
 .media-section.lac .media-zoom-step {

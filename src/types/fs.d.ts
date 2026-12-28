@@ -29,6 +29,8 @@ export interface RemoteJwpubIndex {
 export interface RemoteJwpubRequest {
   /** Extract the publication's database. */
   db?: boolean;
+  /** The file is an EPUB: `names` are paths in it, written without folders. */
+  epub?: boolean;
   /** An index an earlier request returned, so it isn't read again. */
   index?: RemoteJwpubIndex;
   /** The files of 'contents' to extract. */

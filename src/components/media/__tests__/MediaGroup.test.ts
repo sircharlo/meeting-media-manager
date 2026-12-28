@@ -263,3 +263,53 @@ describe('MediaGroup, hidden', () => {
     expect(group()).toBeNull();
   });
 });
+
+describe('MediaGroup, in a meeting part', () => {
+  it("has the part's title and length in its header", () => {
+    const wrapper = mount(MediaGroup, {
+      props: {
+        element: mockElement,
+        expanded: false,
+        part: {
+          begin: 1,
+          end: 2,
+          minutes: 4,
+          part: 'ayfm-2' as const,
+          title: '5. Another Visit',
+        },
+      },
+    });
+    expect(wrapper.get('.media-part-label').text()).toContain(
+      '5. Another Visit',
+    );
+    expect(wrapper.get('.media-part-label').text()).toContain('4 min.');
+  });
+
+  it('opens when one of its items starts playing', async () => {
+    const wrapper = mount(MediaGroup, {
+      props: {
+        element: {
+          ...mockElement,
+          children: mockElement.children.map((child) => ({
+            ...child,
+            fileUrl: 'file:///C:/media/a.jpg',
+          })),
+        },
+        expanded: false,
+      },
+    });
+    expect(wrapper.emitted('update:expanded')).toBeUndefined();
+
+    // The same picture, playing from another part: not this group's.
+    Object.assign(useCurrentStateStore().mediaPlaying, {
+      uniqueId: 'child-1@ayfm-2',
+      url: 'file:///C:/media/a.jpg',
+    });
+    await nextTick();
+    expect(wrapper.emitted('update:expanded')).toBeUndefined();
+
+    useCurrentStateStore().mediaPlaying.uniqueId = 'child-1';
+    await nextTick();
+    expect(wrapper.emitted('update:expanded')).toEqual([[true]]);
+  });
+});

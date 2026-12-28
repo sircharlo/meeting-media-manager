@@ -84,6 +84,7 @@
 import type { MediaSectionIdentifier, MediaSectionWithConfig } from 'src/types';
 
 import { storeToRefs } from 'pinia';
+import { useQuasar } from 'quasar';
 import { getJwIconFromKeyword } from 'src/helpers/fonts';
 import {
   getDisplayedMediaSections,
@@ -125,6 +126,7 @@ const currentState = useCurrentStateStore();
 const { selectedDateObject, selectedDayMeetingType } =
   storeToRefs(currentState);
 
+const $q = useQuasar();
 const demoMode = useDemoModeStore();
 
 const displayedSections = computed(() =>
@@ -146,7 +148,8 @@ const showJwIcon = (section: MediaSectionWithConfig) =>
 const getSwatchStyle = (section: MediaSectionWithConfig) => {
   const color = getSectionAccentColor(
     section.config.uniqueId,
-    displayedSections.value,
+    selectedDateObject.value,
+    $q.dark.isActive,
   );
   return { backgroundColor: color, color: getTextColorForBgColor(color) };
 };

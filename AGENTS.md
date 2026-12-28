@@ -73,6 +73,13 @@ it.
   `'electronDownloads'`, `'mediaPlayback'`). Renderer log prefixes may contain
   emojis; **log() message strings in Electron main/preload must not contain
   emojis** (ESLint).
+- **A feature must never fail a meeting day.** `day.status = 'error'` means the
+  meeting's own media couldn't be fetched, and only
+  `updateFetchedMeetingDayStatus` (`src/helpers/jw-media.ts`) sets it (ESLint).
+  Anything else done to a day (titles, headings, order, colors…) runs after the
+  status is known, through `applyDayExtra` (`src/helpers/day-extras.ts`), which
+  undoes and reports a failure; asynchronous extras catch their own errors and
+  leave the day as it was. Add a test that makes the extra throw.
 - Classify network errors with `isFetchNetworkError`
   (`src/shared/network-errors.ts`) and filesystem errors with
   `src/shared/filesystem-errors.ts` before deciding whether to report.

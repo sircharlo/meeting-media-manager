@@ -299,7 +299,7 @@
                 class="media-tag__value"
                 :class="TAG_VALUE_CLASSES[tagVariant]"
                 :style="[
-                  { fontSize: tagValueFontSize },
+                  tagValueStyle,
                   tagVariant === 'paragraph' ? paragraphValueStyle : {},
                 ]"
               >
@@ -1541,7 +1541,15 @@ import {
   useMediaConversionStore,
 } from 'stores/media-conversion';
 import { useObsStateStore } from 'stores/obs-state';
-import { computed, nextTick, onMounted, ref, useTemplateRef, watch } from 'vue';
+import {
+  computed,
+  type CSSProperties,
+  nextTick,
+  onMounted,
+  ref,
+  useTemplateRef,
+  watch,
+} from 'vue';
 import { useI18n } from 'vue-i18n';
 import VueZoomable from 'vue-zoomable';
 
@@ -1719,6 +1727,8 @@ const props = defineProps<{
   isDragging?: boolean;
   media: MediaItem;
   mediaFilterTerms?: string[];
+  /** The heading over the item already gives its paragraph. */
+  paragraphInHeading?: boolean;
   selected?: boolean;
   selectedMediaItems?: string[];
 }>();
@@ -2030,7 +2040,8 @@ const TAG_VALUE_CLASSES: Partial<Record<TagVariant, string>> = {
 const paragraphSectionColor = computed(() =>
   getSectionAccentColor(
     props.media.originalSection,
-    selectedDateObject.value?.mediaSections,
+    selectedDateObject.value,
+    $q.dark.isActive,
   ),
 );
 
@@ -2085,6 +2096,9 @@ const sourceTooltipText = computed(() => {
 // source tag is already showing, so a watched/additional item with no real
 // tag doesn't get a second, redundant badge next to the thumbnail.
 const showContentTag = computed(() => {
+  if (props.paragraphInHeading && props.media.tag?.type === 'paragraph') {
+    return false;
+  }
   if (props.media.tag?.type) return true;
   if (isDemoMode.value || showSourceTag.value) return false;
   return sourceTagFetchOk.value;
@@ -2148,10 +2162,12 @@ const showTagValue = computed(
 // Song/paragraph numbers are usually 1-2 digits, but paragraph ranges
 // ("88-93") or translated footnote labels can run longer than the fixed-width
 // tag comfortably fits at full size, so shrink the text instead of clipping it.
-const tagValueFontSize = computed(() => {
+const tagValueStyle = computed((): CSSProperties => {
   const length = tagValueText.value?.length ?? 0;
-  if (length <= 3) return '13px';
-  return '10.5px';
+  if (length <= 3) return { fontSize: '13px' };
+  if (length <= 7) return { fontSize: '10.5px' };
+  // A list of paragraphs ("6, 9-10, 13-14") takes two lines.
+  return { fontSize: '8.5px', textAlign: 'center', whiteSpace: 'normal' };
 });
 
 const startTitleEdit = () => {

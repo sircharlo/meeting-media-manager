@@ -29,6 +29,8 @@
       :class="{
         'cursor-pointer': isHovered && isCustom,
         'section-title': !isRenaming,
+        'section-title--with-document':
+          !isRenaming && !!mediaList.config?.documentTitle,
       }"
       @click.stop="isCustom && !canCollapse ? undefined : () => {}"
       @dblclick="isCustom ? handleDoubleClick() : undefined"
@@ -467,13 +469,15 @@ defineExpose({
   white-space: nowrap;
 }
 
-// Sits below the section title as a quieter second line, so the specific
-// document (e.g. this week's study article) reads as detail rather than
-// competing with the section name for attention.
-.section-subtitle {
-  font-size: 0.8em;
+// This week's study article, below the section's name: what tells one week
+// from another, so it's the bold one.
+.section-title--with-document {
   font-weight: 500;
-  opacity: 0.75;
+}
+
+.section-subtitle {
+  font-size: 0.9em;
+  font-weight: 700;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

@@ -374,6 +374,9 @@ const luminance = (val: number) => {
   return val <= 0.03928 ? val / 12.92 : Math.pow((val + 0.055) / 1.055, 2.4);
 };
 
+const getLuminance = ([r, g, b]: [number, number, number]) =>
+  0.2126 * luminance(r) + 0.7152 * luminance(g) + 0.0722 * luminance(b);
+
 // Gamma-corrected relative-luminance black/white contrast pick, usable for
 // any bgColor string (hex or rgb()) - not just a MediaSection's own color.
 // getTextColor() below wraps this for the section-shaped call sites; other
@@ -395,13 +398,9 @@ export const getTextColorForBgColor = (bgColor?: string) => {
     });
     return '#ffffff'; // Default to white if invalid input
   }
-  const [r, g, b] = rgb;
-
-  const lum =
-    0.2126 * luminance(r) + 0.7152 * luminance(g) + 0.0722 * luminance(b);
 
   // Return white or black based on contrast
-  return lum > 0.3 ? '#000000' : '#ffffff';
+  return getLuminance(rgb) > 0.3 ? '#000000' : '#ffffff';
 };
 
 export const getTextColor = (section?: MediaSectionWithConfig) =>
@@ -419,17 +418,70 @@ const STANDARD_SECTION_COLORS: Record<string, string> = {
   wt: 'rgb(214, 143, 0)',
 };
 
+/**
+ * A section's color. The Watchtower Study takes its article's own color, once
+ * it was read (see src/helpers/meeting-program.ts).
+ */
 export const getSectionAccentColor = (
   sectionId: MediaSectionIdentifier | undefined,
-  mediaSections?: MediaSectionWithConfig[],
+  day?: null | Pick<DateInfo, 'mediaSections' | 'program'>,
+  dark = false,
 ): string => {
+  if (sectionId === 'wt' && day?.program?.wtColor) {
+    return getVisibleColor(day.program.wtColor, dark);
+  }
   const standardColor = sectionId ? STANDARD_SECTION_COLORS[sectionId] : null;
   if (standardColor) return standardColor;
 
   const section = sectionId
-    ? findMediaSection(mediaSections ?? [], sectionId)
+    ? findMediaSection(day?.mediaSections ?? [], sectionId)
     : undefined;
   return section?.config.bgColor || defaultAdditionalSection.config.bgColor; // NOSONAR: '' means not set
+};
+
+// The section cards' backgrounds: $white and $dark (quasar.variables.scss).
+const CARD_BACKGROUNDS = {
+  dark: 'rgb(29, 29, 29)',
+  light: 'rgb(255, 255, 255)',
+};
+// Enough for a bar or an icon to stand out (WCAG's minimum for graphics).
+const MIN_COLOR_CONTRAST = 3;
+const COLOR_STEP = 0.05;
+
+const getContrast = (colorA: string, colorB: string) => {
+  const [lighter = 0, darker = 0] = [colorA, colorB]
+    .map((color) => getLuminance(parseColorToRgb(color) ?? [0, 0, 0]))
+    .sort((a, b) => b - a);
+  return (lighter + 0.05) / (darker + 0.05);
+};
+
+/** The color mixed with black (0) or white (255) until it's seen on another. */
+const mixUntilVisible = (
+  color: string,
+  target: 0 | 255,
+  background: string,
+): string => {
+  const rgb = parseColorToRgb(color);
+  if (!rgb) return color;
+  for (let weight = 0; weight < 1; weight += COLOR_STEP) {
+    const [r, g, b] = rgb.map((channel) =>
+      Math.round(channel * (1 - weight) + target * weight),
+    );
+    const mixed = `rgb(${r}, ${g}, ${b})`;
+    if (getContrast(mixed, background) >= MIN_COLOR_CONTRAST) return mixed;
+  }
+  return color;
+};
+
+/**
+ * A printed color, made darker just enough for the white icons on it to be
+ * seen, and lighter just enough to be seen itself on the dark theme's cards.
+ */
+export const getVisibleColor = (color: string, dark: boolean): string => {
+  const underWhite = mixUntilVisible(color, 0, CARD_BACKGROUNDS.light);
+  return dark
+    ? mixUntilVisible(underWhite, 255, CARD_BACKGROUNDS.dark)
+    : underWhite;
 };
 
 export const withAlpha = (color: string, alpha: number): string => {

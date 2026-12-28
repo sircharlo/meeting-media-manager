@@ -25,6 +25,10 @@ const isItemEffectivelyHidden = (item: MediaItem) =>
   item.hidden || // NOSONAR: boolean OR, not a default
   (!!item.children?.length && item.children.every((child) => child.hidden));
 
+// The groups the user opened or closed, by profile, day and group, until M³
+// closes: a list starts over whenever its number of items changes.
+const groupsLeftByUser = new Map<string, boolean>();
+
 export function useMediaSection(mediaList: MediaSectionWithConfig) {
   const currentStateStore = useCurrentStateStore();
   const selectedDateObject = computed(
@@ -167,6 +171,18 @@ export function useMediaSection(mediaList: MediaSectionWithConfig) {
   const isRenaming = ref(false);
   const expandedGroups = ref<Record<string, boolean>>({});
 
+  const getGroupKey = (uniqueId: string) =>
+    [
+      currentStateStore.currentCongregation,
+      currentStateStore.selectedDate,
+      uniqueId,
+    ].join('|');
+
+  const setGroupExpanded = (uniqueId: string, expanded: boolean) => {
+    expandedGroups.value[uniqueId] = expanded;
+    groupsLeftByUser.set(getGroupKey(uniqueId), expanded);
+  };
+
   // Initialize expanded groups
   watch(
     () => [sectionData.value?.items, selectedDateObject.value?.date], // Use sectionData.value?.items
@@ -189,13 +205,14 @@ export function useMediaSection(mediaList: MediaSectionWithConfig) {
       expandedGroups.value = items.reduce(
         (acc, item) => {
           if (item.children?.length && item.extractCaption) {
-            acc[item.uniqueId] = !!item.cbs;
+            acc[item.uniqueId] =
+              groupsLeftByUser.get(getGroupKey(item.uniqueId)) ?? !!item.cbs;
             log(
               '📂 Setting expanded state for group:',
               'mediaSections',
               'debug',
               {
-                expanded: !!item.cbs,
+                expanded: acc[item.uniqueId],
                 hasChildren: !!item.children?.length,
                 hasExtractCaption: !!item.extractCaption,
                 uniqueId: item.uniqueId,
@@ -453,6 +470,7 @@ export function useMediaSection(mediaList: MediaSectionWithConfig) {
     sectionConfig,
     sectionContainsSongs,
     sectionData,
+    setGroupExpanded,
     someItemsAreHidden,
     updateSectionColor,
     updateSectionLabel,
