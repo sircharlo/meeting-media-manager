@@ -690,6 +690,7 @@
   "mediaRetrievalAndPlaybackDescription": "メディアの取得，フィルタリング，再生，エクスポート，保存の方法",
   "medium": "中",
   "meeting-current-schedule-updated": "現在の集会スケジュールは公式サイトから同期されました。",
+  "meeting-folder-both-dates-have-files": "The meeting of {oldDate} is on {newDate} now, but the shared folder has files for both dates. Move the files you still need to the folder for {newDate}.",
   "meeting-future-schedule-updated": "今後の集会スケジュールの変更は公式サイトから同期されました。",
   "meeting-media-manager": "Meeting Media Manager",
   "meeting-part": "集会のパート",
