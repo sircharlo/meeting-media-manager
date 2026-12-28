@@ -21,7 +21,7 @@
 
 1. 講演者の筋書きの番号を確認し，会衆のS-34またはS-34mpのファイルを用意します。
 2. 週末の集会の日を選び，`app:extra-media`，`app:pt-media`の順に選びます。
-3. 初回だけ，そのファイルを選びます。M³がファイルを保存しておき，次の講演からも使います。
+3. 初回だけ，そのファイルを選びます。 M³がファイルを保存しておき，次の講演からも使います。
 4. 講演をクリックすると，そのメディアが追加されます。
 
 講演者が自分の画像や動画を持ってきた場合は，そのファイルをリストにドラッグします。
@@ -34,7 +34,7 @@ Dropbox，OneDrive，iCloud Drive，Google Driveのフォルダーを使うと�
 2. M³はその中に，これからの集会ごとのフォルダーを作ります。名前は`2026-03-25 水曜日`のように集会の日付になります。
 3. 集会のフォルダーに，どのコンピューターからでもファイルを入れます。ファイルは自動でその集会に追加されます。
 
-If a meeting's date changes, M³ moves its folder to the new date, with the files in it.
+集会の日付が変わると，M³はその集会のフォルダーを，中のファイルごと新しい日付に移動します。
 
 フォルダーが王国会館のコンピューターにいつも保存されるように，「オフラインでも利用可能」に設定しておきます。そうすれば，インターネットにつながらなくてもファイルを使えます。
 
@@ -71,4 +71,4 @@ If a meeting's date changes, M³ moves its folder to the new date, with the file
 
 ## メディアをフォルダーに保存する {#export}
 
-USBメモリーなどに各集会のメディアのコピーを残しておくには，[`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export)をオンにします。M³は1日ごとに1つのフォルダーを作り，いつも最新の状態に保ちます。
+USBメモリーなどに各集会のメディアのコピーを残しておくには，[`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export)をオンにします。 M³は1日ごとに1つのフォルダーを作り，いつも最新の状態に保ちます。
