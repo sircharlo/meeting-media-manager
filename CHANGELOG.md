@@ -27,6 +27,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - 🐞 **Meeting Schedule**: When checking for schedule updates while a schedule change is already set, say so with its date, instead of asking to check the internet connection and the congregation name.
 - 🐞 **Zoom Meeting Manager**: Keep muting and unmuting your microphone in Zoom when a screen share ends at that very moment, instead of showing an error.
 - 🐞 **Zoom Meeting Manager**: Guard against not recognizing the buttons on a participant's row when their hand is raised, on computers where Zoom presents the row's **More** button differently.
+- 🐞 **Pinyin Songs**: Keep the pinyin toggle on when M³ is closed with it on and started again, instead of showing it as off while the pinyin songs are still in use. Keep it in step with each profile's media when switching profiles.
 
 ## v26.12.5
 
