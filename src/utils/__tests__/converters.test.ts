@@ -11,11 +11,13 @@ vi.mock('src/helpers/error-catcher', () => ({
 const heicApi = vi.hoisted(() => {
   const api = {
     convertHeic: vi.fn<(image: unknown) => Promise<ArrayBuffer>>(),
-    readFile: vi.fn(async () => Buffer.from([1, 2, 3])),
-    writeFile: vi.fn(async () => undefined),
+    readFile: vi.fn(async () => new Uint8Array([1, 2, 3])),
+    writeFile: vi.fn<(path: string, data: Uint8Array) => Promise<void>>(
+      async () => undefined,
+    ),
   };
   const { electronApi } = globalThis;
-  globalThis.electronApi = {
+  const mockedApi = {
     ...electronApi,
     convertHeic: api.convertHeic,
     fs: {
@@ -24,7 +26,8 @@ const heicApi = vi.hoisted(() => {
       writeFile: api.writeFile,
     },
   } as unknown as typeof electronApi;
-  return api;
+  globalThis.electronApi = mockedApi;
+  return { ...api, electronApi: mockedApi };
 });
 
 // happy-dom never loads image sources, so stand in an Image that fails to
@@ -107,5 +110,93 @@ describe('convertImageIfNeeded with an SVG that fails to load', () => {
         },
       },
     );
+  });
+});
+
+describe('convertImageIfNeeded writing the picture made from an SVG', () => {
+  const filepath = '/publications/pub_T/picture.svg';
+  const newPath = '/publications/pub_T/picture.png';
+  // Plain bytes, as they cross from the preload script.
+  const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47]);
+  const lockedError = () =>
+    new Error(`EPERM: operation not permitted, open '${newPath}'`);
+
+  class LoadingImage {
+    naturalHeight = 100;
+    naturalWidth = 100;
+    onerror: (() => unknown) | null = null;
+    onload: (() => unknown) | null = null;
+    set src(_value: string) {
+      setTimeout(() => this.onload?.(), 0);
+    }
+  }
+
+  const convert = async () => {
+    const converted = convertImageIfNeeded(filepath);
+    await vi.runAllTimersAsync();
+    return converted;
+  };
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.mocked(errorCatcher).mockClear();
+    heicApi.writeFile.mockReset().mockResolvedValue(undefined);
+    heicApi.readFile.mockReset().mockRejectedValue(new Error('ENOENT'));
+    // unstubAllGlobals() takes it away too, and the retry reads it.
+    vi.stubGlobal('electronApi', heicApi.electronApi);
+    vi.stubGlobal('Image', LoadingImage);
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
+      drawImage: vi.fn(),
+      fillRect: vi.fn(),
+    } as unknown as CanvasRenderingContext2D);
+    vi.spyOn(HTMLCanvasElement.prototype, 'toDataURL').mockReturnValue(
+      `data:image/png;base64,${btoa(String.fromCodePoint(...png))}`,
+    );
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  // MMM-V2-3QN
+  it('tries again when the picture is locked for a moment', async () => {
+    heicApi.writeFile.mockRejectedValueOnce(lockedError());
+
+    await expect(convert()).resolves.toBe(newPath);
+    expect(heicApi.writeFile).toHaveBeenCalledTimes(2);
+    expect(errorCatcher).not.toHaveBeenCalled();
+  });
+
+  it('uses the same picture already there, even one that cannot be written', async () => {
+    heicApi.readFile.mockResolvedValue(png);
+    heicApi.writeFile.mockRejectedValue(lockedError());
+
+    await expect(convert()).resolves.toBe(newPath);
+    expect(heicApi.writeFile).not.toHaveBeenCalled();
+    expect(errorCatcher).not.toHaveBeenCalled();
+  });
+
+  it('replaces a different or incomplete picture', async () => {
+    heicApi.readFile.mockResolvedValue(png.subarray(0, 2));
+
+    await expect(convert()).resolves.toBe(newPath);
+    expect(heicApi.writeFile).toHaveBeenCalledOnce();
+    const [path, data] = heicApi.writeFile.mock.calls[0] ?? [];
+    expect(path).toBe(newPath);
+    expect([...(data ?? [])]).toEqual([...png]);
+  });
+
+  it('keeps the SVG and reports it once when the picture stays locked', async () => {
+    const error = lockedError();
+    heicApi.writeFile.mockRejectedValue(error);
+
+    await expect(convert()).resolves.toBe(filepath);
+    expect(errorCatcher).toHaveBeenCalledExactlyOnceWith(error, {
+      contexts: {
+        fn: { filepath, name: 'convertSvgToJpg write', newPath },
+      },
+    });
   });
 });

@@ -22,6 +22,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 ### 🐞 Bug Fixes
 
 - 🐞 **Media Display**: Show the Chinese publication titles in **Exclude videos from these publications during the Congregation Bible Study** as plain text, instead of with the HTML code of their pinyin, and find them when their title is typed.
+- 🐞 **Media Fetching**: Keep showing a publication's picture when the file M³ made from it is locked for a moment by another program, such as an antivirus, or can't be written again.
 - 🐞 **Media Display**: Keep the media window in the list of windows Zoom can share on macOS when it's full screen.
 - 🐞 **Media Import**: Guard against an unclear message when an added zip file is damaged or only partly downloaded: name the file, and say to copy or download it again.
 - 🐞 **Media Display**: Keep the media window **Windowed** when M³ restarts, or when a screen is connected or disconnected, if that's what was chosen, instead of making it full screen on the other screen.
