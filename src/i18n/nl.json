@@ -872,6 +872,8 @@
   "page-range": "Pagina's {first}-{last}",
   "paragraph": "Alinea",
   "paragraph-media-item-explain": "Er wordt naar dit media-item verwezen in paragraaf {value}",
+  "paragraph-number": "Paragraph {value}",
+  "paragraph-numbers": "Paragraphs {value}",
   "paragraphs-media-item-explain": "Er wordt naar dit media-item verwezen in paragraaf {value}",
   "part-duration-mismatch-warning": "De duur van dit onderdeel komt niet overeen met de totale tijd die voor deze sectie is ingepland.",
   "part-skipped": "Overgeslagen",
