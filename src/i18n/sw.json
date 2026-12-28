@@ -872,6 +872,8 @@
   "page-range": "Kurasa {first}-{last}",
   "paragraph": "Aya",
   "paragraph-media-item-explain": "Kipengele hiki cha media kimetajwa katika aya ya {value}",
+  "paragraph-number": "Paragraph {value}",
+  "paragraph-numbers": "Paragraphs {value}",
   "paragraphs-media-item-explain": "Kipengele hiki cha media kimetajwa katika aya za {value}",
   "part-duration-mismatch-warning": "Muda wa sehemu hii hauendani na jumla ya muda uliotengwa kwa ajili ya sehemu hii.",
   "part-skipped": "Imerukwa",

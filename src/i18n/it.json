@@ -872,6 +872,8 @@
   "page-range": "Pagine {first}-{last}",
   "paragraph": "Paragrafo",
   "paragraph-media-item-explain": "Questo elemento multimediale è citato nel paragrafo {value}",
+  "paragraph-number": "Paragraph {value}",
+  "paragraph-numbers": "Paragraphs {value}",
   "paragraphs-media-item-explain": "Questo elemento multimediale è citato nei paragrafi {value}",
   "part-duration-mismatch-warning": "La durata di questa parte non corrisponde al tempo totale assegnato per questa sezione.",
   "part-skipped": "Saltata",

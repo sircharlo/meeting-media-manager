@@ -872,6 +872,8 @@
   "page-range": "{first}-{last}페이지",
   "paragraph": "항",
   "paragraph-media-item-explain": "이 미디어 항목은 {value}항에서 참조됩니다.",
+  "paragraph-number": "Paragraph {value}",
+  "paragraph-numbers": "Paragraphs {value}",
   "paragraphs-media-item-explain": "이 미디어 항목은 {value}항에서 참조됩니다.",
   "part-duration-mismatch-warning": "이 파트의 시간이 이 섹션에 할당된 전체 시간과 일치하지 않습니다.",
   "part-skipped": "건너뜀",

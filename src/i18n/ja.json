@@ -872,6 +872,8 @@
   "page-range": "{first}〜{last}ページ",
   "paragraph": "段落",
   "paragraph-media-item-explain": "このメディア項目は段落{value}で参照されています",
+  "paragraph-number": "Paragraph {value}",
+  "paragraph-numbers": "Paragraphs {value}",
   "paragraphs-media-item-explain": "このメディア項目は段落{value}で参照されています",
   "part-duration-mismatch-warning": "このパートの所要時間は，このセクションに割り当てられた合計時間と一致しません。",
   "part-skipped": "スキップ済み",

@@ -872,6 +872,8 @@
   "page-range": "Lehed {first}-{last}",
   "paragraph": "Lõik",
   "paragraph-media-item-explain": "Sellele meediaelemendile viidatakse lõigus {value}",
+  "paragraph-number": "Paragraph {value}",
+  "paragraph-numbers": "Paragraphs {value}",
   "paragraphs-media-item-explain": "Sellele meediaelemendile viidatakse lõikudes {value}",
   "part-duration-mismatch-warning": "Selle osa kestus ei klapi selle jaotise jaoks ette nähtud koguajaga.",
   "part-skipped": "Vahele jäetud",

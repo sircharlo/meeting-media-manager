@@ -872,6 +872,8 @@
   "page-range": "{first}–{last}. oldal",
   "paragraph": "Bekezdés",
   "paragraph-media-item-explain": "Erre a médiaelemre a(z) {value}. bekezdés hivatkozik",
+  "paragraph-number": "Paragraph {value}",
+  "paragraph-numbers": "Paragraphs {value}",
   "paragraphs-media-item-explain": "Erre a médiaelemre a következő bekezdések hivatkoznak: {value}",
   "part-duration-mismatch-warning": "Ennek a programrésznek az időtartama nem egyezik az ehhez a szakaszhoz rendelt teljes idővel.",
   "part-skipped": "Kihagyva",

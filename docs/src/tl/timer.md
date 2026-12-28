@@ -10,7 +10,7 @@ Kayang orasan ng M³ ang bawat bahagi, sa isang screen na nakikita ng tagapagsal
 
 ## Orasan ang isang pulong {#time}
 
-- **Para sa pulong sa gitnang sanlinggo**, ilagay kung ilan ang bahagi sa bawat seksiyon. Hahatiin ng M³ ang mga minuto sa mga ito.
+- **Para sa pulong sa gitnang sanlinggo**, kinukuha ng M³ ang mga bahagi mula sa workbook para sa linggong iyon, kasama ang mga pamagat at haba ng mga ito. Kung hindi mabasa ang mga ito, itatanong ng M³ kung ilan ang bahagi sa bawat seksiyon at hahatiin ang mga minuto sa mga ito.
 - **Para baguhin ang haba ng isang bahagi**, gamitin ang mga button nito na **+** at **−**. May lalabas na babala kapag hindi tugma ang kabuuang oras ng mga bahagi ng isang seksiyon.
 - **Simulan ang timer ng isang bahagi** kapag nagsimula na ito. Isang click lang ang susunod.
 - **Para laging makita ang mga bahagi**, i-on ang [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). Mananatili na ang mga ito sa kanan ng window.

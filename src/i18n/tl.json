@@ -872,6 +872,8 @@
   "page-range": "Pahina {first}-{last}",
   "paragraph": "Parapo",
   "paragraph-media-item-explain": "Nasa parapo {value} ang media item na ito",
+  "paragraph-number": "Paragraph {value}",
+  "paragraph-numbers": "Paragraphs {value}",
   "paragraphs-media-item-explain": "Nasa mga parapo {value} ang media item na ito",
   "part-duration-mismatch-warning": "Hindi tumutugma ang haba ng bahaging ito sa kabuuang oras na nakalaan para sa seksiyong ito.",
   "part-skipped": "Nilaktawan",
