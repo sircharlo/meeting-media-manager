@@ -9,6 +9,7 @@ import {
   getZoomPostMeetingSequenceOutcome,
 } from 'src/helpers/zoom';
 import { getPendingMeetingSettingsTime } from 'src/helpers/zoom-meeting-day';
+import { isZoomSettingOn } from 'src/helpers/zoom-support';
 import { correctDate } from 'src/utils/correct-time';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useMeetingQuickActionsStore } from 'stores/meeting-quick-actions';
@@ -38,7 +39,11 @@ const getMusicStopNotice = (
   settings: SettingsValues,
   now: Date,
 ): null | ZoomChecklistNotice => {
-  if (!settings.zoomMeetingManagerAutomateMeetingAudioSettings) return null;
+  if (
+    !isZoomSettingOn(settings, 'zoomMeetingManagerAutomateMeetingAudioSettings')
+  ) {
+    return null;
+  }
   if (!zoomStateDoesChecklistItem(itemId, getZoomMeetingSequenceOutcome())) {
     return null;
   }
@@ -54,7 +59,10 @@ const getMusicStartNotice = (
   // After the meeting, only background music started by the user applies
   // the before/after-meeting settings (see automateZoomSettingsOnMusicStart).
   if (
-    !settings.zoomMeetingManagerAutomatePostMeetingAudioSettings ||
+    !isZoomSettingOn(
+      settings,
+      'zoomMeetingManagerAutomatePostMeetingAudioSettings',
+    ) ||
     !settings.enableMusicButton
   ) {
     return null;

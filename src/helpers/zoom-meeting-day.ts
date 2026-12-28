@@ -14,6 +14,7 @@ import {
   showMissingMeetingWarning,
 } from 'src/helpers/zoom-meeting-missing';
 import { runZoomStartupCheck } from 'src/helpers/zoom-startup-check';
+import { isZoomSettingOn } from 'src/helpers/zoom-support';
 import { log } from 'src/shared/vanilla';
 import { correctDate, correctNow } from 'src/utils/correct-time';
 import { SCREEN_PRIORITY, useAttentionStore } from 'stores/attention';
@@ -241,8 +242,10 @@ const launchIfDue = async (key: string, closed: boolean) => {
  * tried again).
  */
 const runStep = async (step: MeetingStep, key: string) => {
-  const applies =
-    !!useCurrentStateStore().currentSettings?.[STEP_SETTINGS[step]];
+  const applies = isZoomSettingOn(
+    useCurrentStateStore().currentSettings,
+    STEP_SETTINGS[step],
+  );
   if (!applies && !mayLaunch(key)) return true;
   if (mustWait()) return false;
 
@@ -312,8 +315,8 @@ const getWarningTime = (now: Date) => {
     !!settings?.zoomMeetingManagerEnable &&
     (settings.zoomMeetingManagerAutoLaunchMeeting ||
       settings.zoomMeetingManagerAutomateMediaSharing ||
-      settings.zoomMeetingManagerAutomateMeetingAudioSettings ||
-      settings.zoomMeetingManagerAutomatePostMeetingAudioSettings);
+      isZoomSettingOn(settings, STEP_SETTINGS.meeting) ||
+      isZoomSettingOn(settings, STEP_SETTINGS['before-meeting']));
   const times = getStepTimes(now);
   if (!needsMeeting || !times || warnedMeetings.has(times.key)) return null;
   const launchedAt = meetingLaunches.get(times.key)?.lastAt ?? 0;

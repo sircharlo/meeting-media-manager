@@ -20,19 +20,26 @@
 // GITHUB_RUN_ID, GITHUB_REF_NAME, and from the workflow ZOOM_CI_RESULT,
 // ZOOM_CI_SUMMARY, ZOOM_CI_FINGERPRINT, ZOOM_CI_TEST_JOB (the test job's
 // result), ZOOM_CI_ATTEMPT, ZOOM_CI_PREVIOUS_RUN, ZOOM_VERSION,
-// ZOOM_LATEST_VERSION, ZOOM_LAST_PASSED.
+// ZOOM_LATEST_VERSION, ZOOM_LAST_PASSED. ZOOM_CI_PLATFORM: macos for the check
+// on macOS (.github/workflows/zoom-compat-macos.yml), which has a label, and so
+// an issue, of its own.
 //
 // --dry-run makes no change: it prints what it would send instead.
 
 const MAX_ATTEMPTS = 2;
+const onMac = process.env.ZOOM_CI_PLATFORM === 'macos';
+const CHECK = onMac ? 'zoom-compat-macos' : 'zoom-compat';
+const SYSTEM = onMac ? 'macOS' : 'Windows';
 const LABEL = {
   color: '2D8CFF',
-  description: 'Found by the daily Zoom compatibility check',
-  name: 'zoom-compat',
+  description: `Found by the daily Zoom compatibility check on ${SYSTEM}`,
+  name: CHECK,
 };
-const WORKFLOW = 'zoom-compat.yml';
-const MARKER =
-  /<!-- zoom-compat result=(\S+) version=(\S+) fingerprint=(\S+) -->/g;
+const WORKFLOW = `${CHECK}.yml`;
+const MARKER = new RegExp(
+  String.raw`<!-- ${CHECK} result=(\S+) version=(\S+) fingerprint=(\S+) -->`,
+  'g',
+);
 
 const dryRun = process.argv.includes('--dry-run');
 const env = process.env;
@@ -92,7 +99,7 @@ const readOutcome = () => {
       '',
       `Its result: ${job}. See the [run log](${runUrl}).`,
       '',
-      `<!-- zoom-compat result=setup-failed version=${version} fingerprint=${fingerprint} -->`,
+      `<!-- ${CHECK} result=setup-failed version=${version} fingerprint=${fingerprint} -->`,
     ].join('\n'),
   };
 };
@@ -178,7 +185,7 @@ const fileIssue = async (summary, fingerprint) => {
     const latestNote =
       latest && latest !== version ? ` (the latest is ${latest})` : '';
     const body = [
-      `The daily Zoom compatibility check found a problem with **Zoom ${version}** for Windows${latestNote}. The last version that passed every check: ${env.ZOOM_LAST_PASSED || 'none recorded yet'}.${firstAttempt}`,
+      `The daily Zoom compatibility check found a problem with **Zoom ${version}** for ${SYSTEM}${latestNote}. The last version that passed every check: ${env.ZOOM_LAST_PASSED || 'none recorded yet'}.${firstAttempt}`,
       '',
       summary,
       '',
@@ -189,7 +196,9 @@ const fileIssue = async (summary, fingerprint) => {
     const created = await api('POST', '/issues', {
       body,
       labels: [LABEL.name, 'bug'],
-      title: `Zoom ${version} compatibility check failed`,
+      title: onMac
+        ? `Zoom ${version} for macOS compatibility check failed`
+        : `Zoom ${version} compatibility check failed`,
     });
     // Only its number, not text from the API.
     const number = Number(created?.number);

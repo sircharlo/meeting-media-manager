@@ -152,6 +152,7 @@ import {
   GRAPHICS_MODE_MIGRATION,
   GRAPHICS_SETTINGS_ROUTE,
 } from 'src/constants/graphics';
+import { ZOOM_HELPER_PLATFORMS } from 'src/constants/zoom';
 import {
   cleanCache,
   cleanPersistedStores,
@@ -2152,10 +2153,11 @@ watchImmediate(
 );
 
 // A profile loaded with the Zoom Meeting Manager on but never set up opens
-// the setup assistant (see openZoomSetupIfNotDone), on Windows, where Zoom
-// is operated; not over the first-run setup, which offers it itself.
+// the setup assistant (see openZoomSetupIfNotDone), on Windows and macOS,
+// where Zoom is operated; not over the first-run setup, which offers it itself.
 watchImmediate(currentCongregation, (congregationId) => {
-  if (!congregationId || getRendererPlatform() !== 'win32') return;
+  if (!congregationId) return;
+  if (!ZOOM_HELPER_PLATFORMS.has(getRendererPlatform())) return;
   if (router.currentRoute.value.path === '/setup-wizard') return;
   openZoomSetupIfNotDone(congregationId);
 });

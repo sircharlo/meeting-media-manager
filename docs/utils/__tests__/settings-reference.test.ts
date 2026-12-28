@@ -70,8 +70,11 @@ describe('getSettingsReference', () => {
     expect(timerMode).toContain('- Default: Count up');
     expect(timerMode).toContain('- Choices: Count up, Count down');
     expect(timerMode).toMatch(/- Needs: \[Enable meeting timer\]\(#[\w-]+\)/);
-    expect(getEntry(reference, 'zoomMeetingManagerHandAlert')).toContain(
+    expect(getEntry(reference, 'zoomMeetingManagerWindowLayout')).toContain(
       '- Only on Windows',
+    );
+    expect(getEntry(reference, 'zoomMeetingManagerHandAlert')).toContain(
+      '- Only on macOS, Windows',
     );
   });
 

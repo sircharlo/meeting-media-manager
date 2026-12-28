@@ -28,6 +28,7 @@ vi.mock('electron', () => ({
 }));
 
 vi.mock('src-electron/constants', () => ({
+  PLATFORM: 'win32',
   SENTRY_DSN: 'https://fake-key@fake.ingest.sentry.io/123456',
   TRUSTED_DOMAINS: [],
   WINDOW_MOVE_THROTTLE_MS: 100,

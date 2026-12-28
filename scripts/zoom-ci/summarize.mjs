@@ -16,7 +16,8 @@
 // Environment: ZOOM_CI_DIR (default $RUNNER_TEMP/zoom-ci), ZOOM_VERSION,
 // ZOOM_CI_SETUP (JSON: setup step id -> outcome), ZOOM_CI_ATTEMPT,
 // ZOOM_CI_RUN_URL, and ZOOM_TEST_MEETING_ID / ZOOM_TEST_PASSCODE /
-// ZOOM_TEST_HOST_KEY to blank out.
+// ZOOM_TEST_HOST_KEY to blank out. ZOOM_CI_PLATFORM: macos for the check on
+// macOS (.github/workflows/zoom-compat-macos.yml).
 
 import { createHash, randomUUID } from 'node:crypto';
 import {
@@ -27,10 +28,18 @@ import {
 } from 'node:fs';
 import { join } from 'node:path';
 
-// The live suites, in the order zoom-compat.yml runs them.
+const onMac = process.env.ZOOM_CI_PLATFORM === 'macos';
+const CHECK = onMac ? 'zoom-compat-macos' : 'zoom-compat';
+const ZOOM = onMac ? 'Zoom for macOS' : 'Zoom';
+
+// The live suites, in the order the workflow runs them.
 const SUITES = [
-  { id: 'share', title: 'Sharing the media window' },
-  { id: 'edge', title: 'Edge cases' },
+  ...(onMac
+    ? [{ id: 'mac', title: 'Sharing and edge cases' }]
+    : [
+        { id: 'share', title: 'Sharing the media window' },
+        { id: 'edge', title: 'Edge cases' },
+      ]),
   { id: 'startup', title: 'Startup check' },
   { id: 'actions', title: 'Every action, with a test participant' },
   { id: 'hand', title: 'Raised hands' },
@@ -209,13 +218,13 @@ const fingerprint = createHash('sha256')
 const headline = (() => {
   switch (result) {
     case 'passed':
-      return `✅ Zoom ${version} passed every check`;
+      return `✅ ${ZOOM} ${version} passed every check`;
     case 'setup-failed':
-      return `⚠️ Zoom ${version}: setup failed at "${failedSetup.title}"`;
+      return `⚠️ ${ZOOM} ${version}: setup failed at "${failedSetup.title}"`;
     case 'turned-away':
-      return `⚠️ Zoom ${version}: no failures, but Zoom turned the test participants away, so the checks that need them couldn't run`;
+      return `⚠️ ${ZOOM} ${version}: no failures, but Zoom turned the test participants away, so the checks that need them couldn't run`;
     default:
-      return `❌ Zoom ${version}: ${failures.length} check${failures.length === 1 ? '' : 's'} failed`;
+      return `❌ ${ZOOM} ${version}: ${failures.length} check${failures.length === 1 ? '' : 's'} failed`;
   }
 })();
 
@@ -277,16 +286,16 @@ if (skipNotes.length && !failedSetup) {
   );
 }
 
+const artifact = onMac
+  ? `Logs, reports and what Zoom showed are in the run's encrypted \`${CHECK}-private-${version}\` artifact (see test/zoom-live/README.md).`
+  : `Screenshots, logs and Zoom's UI Automation tree are in the run's encrypted \`${CHECK}-private-${version}\` artifact (7-Zip, password: the \`ZOOM_CI_ARTIFACT_KEY\` secret).`;
+const marker = `<!-- ${CHECK} result=${result} version=${version} fingerprint=${fingerprint} -->`;
 const runLink = runUrl ? `[Run log](${runUrl})` : 'Run log';
-lines.push(
-  `${runLink}, attempt ${attempt}. Screenshots, logs and Zoom's UI Automation tree are in the run's encrypted \`zoom-compat-private-${version}\` artifact (7-Zip, password: the \`ZOOM_CI_ARTIFACT_KEY\` secret).`,
-  '',
-  `<!-- zoom-compat result=${result} version=${version} fingerprint=${fingerprint} -->`,
-);
+lines.push(`${runLink}, attempt ${attempt}. ${artifact}`, '', marker);
 
 let summary = lines.join('\n');
 if (summary.length > MAX_SUMMARY_CHARS) {
-  summary = `${summary.slice(0, MAX_SUMMARY_CHARS)}\n\n… (cut short: see the run log)\n\n<!-- zoom-compat result=${result} version=${version} fingerprint=${fingerprint} -->`;
+  summary = `${summary.slice(0, MAX_SUMMARY_CHARS)}\n\n… (cut short: see the run log)\n\n${marker}`;
 }
 
 const publicDir = join(ciDir, 'public');

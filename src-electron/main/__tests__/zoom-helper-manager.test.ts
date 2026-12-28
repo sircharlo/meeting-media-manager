@@ -3,9 +3,14 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const mocks = vi.hoisted(() => ({
   appPath: 'C:/m3/resources/app.asar',
   existsSync: vi.fn<(path: string) => boolean>(),
-  helperOptions: null as null | { cacheDir?: string },
+  helperOptions: null as null | {
+    cacheDir?: string;
+    kind?: string;
+    scriptPath?: string;
+  },
   isDev: false,
   logToWindow: vi.fn(),
+  platform: 'win32',
   request: vi.fn(async () => ({ ok: true })),
   start: vi.fn(async () => ({ ok: true })),
   userData: 'C:/m3/user-data',
@@ -24,7 +29,9 @@ vi.mock('src-electron/constants', () => ({
   get IS_DEV() {
     return mocks.isDev;
   },
-  PLATFORM: 'win32',
+  get PLATFORM() {
+    return mocks.platform;
+  },
 }));
 
 vi.mock('src-electron/main/window/window-base', () => ({
@@ -53,6 +60,7 @@ describe('Zoom helper manager', () => {
     mocks.appPath = 'C:/m3/resources/app.asar';
     mocks.helperOptions = null;
     mocks.isDev = false;
+    mocks.platform = 'win32';
     mocks.userData = 'C:/m3/user-data';
     // Only Electron sets it: where packaged builds keep resources/zoom-helper.
     Object.defineProperty(process, 'resourcesPath', {
@@ -107,6 +115,38 @@ describe('Zoom helper manager', () => {
 
     await startZoomHelper();
     expect(mocks.helperOptions?.cacheDir).toBe(cacheDir);
+  });
+
+  it.each([
+    [false, 'C:/m3/resources/zoom-helper/zoom-helper'],
+    [true, 'C:/repo/build/zoom-helper-mac/zoom-helper'],
+  ])("runs macOS's own helper (development: %s)", async (isDev, scriptPath) => {
+    mocks.platform = 'darwin';
+    mocks.isDev = isDev;
+    mocks.appPath = 'C:/repo';
+    mocks.existsSync.mockReturnValue(true);
+    const { startZoomHelper } = await import('../zoom-helper-manager');
+
+    expect(await startZoomHelper()).toEqual({ ok: true });
+    expect(mocks.helperOptions).toMatchObject({
+      cacheDir: undefined,
+      kind: 'program',
+      scriptPath,
+    });
+  });
+
+  it('has no helper on Linux', async () => {
+    mocks.platform = 'linux';
+    mocks.existsSync.mockReturnValue(true);
+    const { runZoomHelperCommand, startZoomHelper } =
+      await import('../zoom-helper-manager');
+
+    const notSupported = { error: 'windows-only', ok: false };
+    expect(await startZoomHelper()).toEqual(notSupported);
+    expect(await runZoomHelperCommand({ type: 'meeting' })).toEqual(
+      notSupported,
+    );
+    expect(mocks.start).not.toHaveBeenCalled();
   });
 
   it('finds the helper in the repository under `yarn dev`', async () => {

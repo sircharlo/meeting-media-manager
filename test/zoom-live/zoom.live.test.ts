@@ -193,6 +193,10 @@ describe.skipIf(!canRunLive)('Zoom Meeting Manager, live', () => {
         step.status === 'failed' &&
         !(turnedAway && step.id === 'participants-join'),
     );
+    if (failed.length > 0 && participants) {
+      const seen = await participants.probe.list().catch(String);
+      print(`  Test participants at the end: ${JSON.stringify(seen)}`);
+    }
     expect(failed.map((step) => `${label(step)}: ${step.detail}`)).toEqual([]);
     if (turnedAway) skipTurnedAway(context);
   });

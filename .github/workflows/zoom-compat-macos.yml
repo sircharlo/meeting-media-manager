@@ -1,0 +1,491 @@
+name: Zoom compatibility check on macOS
+
+# The counterpart of zoom-compat.yml for macOS: once a day, when Zoom has
+# shipped a version of its Mac app that hasn't passed yet, installs it on a Mac,
+# joins the test meeting as a guest, claims host, and runs the live Zoom tests
+# (test/zoom-live) against it. What fails goes to an issue labelled
+# zoom-compat-macos. See test/zoom-live/README.md ("Daily check on GitHub").
+#
+# A pull request that changes the Mac helper or this check tests the newest
+# release of each of the latest minor versions, as does a run by hand with "all
+# minors". One that only changes what both systems share doesn't run it (the
+# Windows check does): minutes on the Mac runners are few. Run it by hand then.
+#
+# Same secrets as zoom-compat.yml, and the same one test meeting.
+
+on:
+  schedule:
+    - cron: '53 9 * * *'
+  workflow_dispatch:
+    inputs:
+      zoom-version:
+        description: Zoom version to test, such as 7.2.5.90525 (empty for the latest)
+        type: string
+        default: ''
+      force:
+        description: Test it even if it already passed
+        type: boolean
+        default: false
+      all-minors:
+        description: 'All minors: instead, test the newest release of each of the latest minor versions (no issue)'
+        type: boolean
+        default: false
+      attempt:
+        description: Leave at 1 (a second attempt sets it)
+        type: string
+        default: '1'
+      previous-run:
+        description: Leave empty (a second attempt sets it)
+        type: string
+        default: ''
+  pull_request:
+    paths:
+      - .github/workflows/zoom-compat-macos.yml
+      - scripts/build-zoom-helper-mac.mjs
+      - scripts/zoom-ci/zoom-act-mac.sh
+      - scripts/zoom-live/mac-tool.swift
+      - src-electron/zoom-helper-mac/**
+      - test/zoom-live/mac.ts
+      - test/zoom-live/zoom-mac.live.test.ts
+
+concurrency:
+  group: zoom-compat-macos-${{ github.head_ref || github.run_id }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # How many minor versions a pull request tests, the latest Zoom's included.
+  ZOOM_MINOR_VERSIONS: 4
+
+jobs:
+  version:
+    name: Pick the Zoom version
+    if: ${{ !startsWith(github.head_ref, 'mergify/merge-queue/') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      # Finds and downloads the last pass's artifact.
+      actions: read
+      contents: read
+    outputs:
+      last-passed: ${{ steps.decide.outputs.last-passed }}
+      latest: ${{ steps.pick.outputs.latest }}
+      several: ${{ steps.list.outputs.several }}
+      test: ${{ steps.decide.outputs.test }}
+      version: ${{ steps.pick.outputs.version }}
+      versions: ${{ steps.list.outputs.versions }}
+    steps:
+      - name: Ask Zoom for its latest Mac version
+        id: pick
+        env:
+          REQUESTED: ${{ inputs.zoom-version }}
+        run: |
+          latest=$(curl -fsSL --proto '=https' --proto-redir '=https' --retry 3 --max-time 30 'https://zoom.us/rest/download?os=mac' | jq -r '.result.downloadVO.zoomArm64.version')
+          version="${REQUESTED:-$latest}"
+          for value in "$latest" "$version"; do
+            if [[ ! "$value" =~ ^[0-9]+(\.[0-9]+){3}$ ]]; then
+              echo "::error::Not a Zoom version: '$value'"
+              exit 1
+            fi
+          done
+          echo "Latest Zoom for macOS: $latest. Testing: $version."
+          echo "latest=$latest" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      # Zoom only says which version is the latest. The older ones come from
+      # Homebrew's record of it: a commit "zoom <version>" for each.
+      - name: List the versions to test
+        id: list
+        env:
+          ALL_MINORS: ${{ inputs.all-minors }}
+          EVENT: ${{ github.event_name }}
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED: ${{ inputs.zoom-version }}
+          VERSION: ${{ steps.pick.outputs.version }}
+        run: |
+          versions=("$VERSION")
+          minors=" $(cut -d. -f1-2 <<< "$VERSION") "
+          if [ -z "$REQUESTED" ] && { [ "$EVENT" = pull_request ] || [ "$ALL_MINORS" = true ]; }; then
+            released=$(gh api 'repos/Homebrew/homebrew-cask/commits?path=Casks/z/zoom.rb&per_page=100' --jq '.[].commit.message | split("\n")[0]' | sed -nE 's/^zoom ([0-9]+(\.[0-9]+){3})$/\1/p' | sort -t. -k1,1nr -k2,2nr -k3,3nr -k4,4nr) || released=''
+            if [ -z "$released" ]; then
+              echo "::warning::Couldn't read Zoom's versions from Homebrew: testing the latest Zoom only."
+            fi
+            while read -r released_version; do
+              if [ "${#versions[@]}" -ge "$ZOOM_MINOR_VERSIONS" ]; then break; fi
+              minor=$(cut -d. -f1-2 <<< "$released_version")
+              if [ -z "$minor" ] || [[ "$minors" == *" $minor "* ]]; then continue; fi
+              versions+=("$released_version")
+              minors+="$minor "
+            done <<< "$released"
+          fi
+          json=$(jq -cn '$ARGS.positional' --args "${versions[@]}")
+          several=false
+          if [ "${#versions[@]}" -gt 1 ]; then several=true; fi
+          echo "Versions to test: $json"
+          echo "Versions to test: ${versions[*]}" >> "$GITHUB_STEP_SUMMARY"
+          echo "several=$several" >> "$GITHUB_OUTPUT"
+          echo "versions=$json" >> "$GITHUB_OUTPUT"
+
+      # As in zoom-compat.yml: the newest zoom-compat-macos-passed artifact from
+      # the default branch holds the last version that passed.
+      - name: Look for an earlier pass
+        id: passed
+        env:
+          BRANCH: ${{ github.event.repository.default_branch }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=zoom-compat-macos-passed&per_page=50" |
+            jq -r --arg branch "$BRANCH" '[.artifacts[] | select((.expired | not) and .workflow_run.head_branch == $branch)] | sort_by(.created_at) | last | .workflow_run.id // empty') || run_id=''
+          last_passed=''
+          if [ -n "$run_id" ] && gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name zoom-compat-macos-passed --dir zoom-compat-macos-passed; then
+            last_passed=$(tr -cd '0-9.' < zoom-compat-macos-passed/version.txt || true)
+          fi
+          echo "Last version that passed: ${last_passed:-none recorded} (run ${run_id:-none})."
+          echo "last-passed=$last_passed" >> "$GITHUB_OUTPUT"
+
+      - name: Decide whether to test
+        id: decide
+        env:
+          EVENT: ${{ github.event_name }}
+          FORCE: ${{ inputs.force }}
+          SEVERAL: ${{ steps.list.outputs.several }}
+          HAS_SECRETS: ${{ secrets.ZOOM_TEST_MEETING_ID != '' && secrets.ZOOM_TEST_PASSCODE != '' && secrets.ZOOM_TEST_HOST_KEY != '' && secrets.ZOOM_CI_ARTIFACT_KEY != '' }}
+          LAST_PASSED: ${{ steps.passed.outputs.last-passed }}
+          VERSION: ${{ steps.pick.outputs.version }}
+        run: |
+          last_passed="$LAST_PASSED"
+          passed=false
+          if [ -n "$last_passed" ] && [ "$last_passed" = "$VERSION" ]; then passed=true; fi
+          test=false
+          if [ "$HAS_SECRETS" != true ]; then
+            reason="the test meeting's secrets aren't available (pull requests from forks don't get them)"
+          elif [ "$EVENT" = pull_request ]; then
+            test=true
+            reason='this pull request changes the check'
+          elif [ "$SEVERAL" = true ]; then
+            test=true
+            reason='this run tests the latest minor versions'
+          elif [ "$passed" = true ] && [ "$FORCE" != true ]; then
+            reason="Zoom $VERSION already passed"
+          else
+            test=true
+            reason="Zoom $VERSION hasn't passed yet (last version that passed: ${last_passed:-none recorded})"
+          fi
+          echo "Test: $test, because $reason."
+          echo "Test: **$test**, because $reason." >> "$GITHUB_STEP_SUMMARY"
+          echo "last-passed=$last_passed" >> "$GITHUB_OUTPUT"
+          echo "test=$test" >> "$GITHUB_OUTPUT"
+
+  test:
+    name: Live Zoom tests on macOS (${{ matrix.zoom-version }})
+    needs: version
+    if: needs.version.outputs.test == 'true'
+    strategy:
+      # One after the other, as they share the test meeting.
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        zoom-version: ${{ fromJSON(needs.version.outputs.versions) }}
+    runs-on: groundbox-macos-6vcpu
+    timeout-minutes: 40
+    # One run at a time in the test meeting, on either system.
+    # The others wait their turn: without queue, a job that starts waiting
+    # cancels the one that was.
+    concurrency:
+      group: zoom-test-meeting
+      cancel-in-progress: false
+      queue: max
+    outputs:
+      fingerprint: ${{ steps.summary.outputs.fingerprint }}
+      result: ${{ steps.summary.outputs.result }}
+      summary: ${{ steps.summary.outputs.summary }}
+    env:
+      ZOOM_VERSION: ${{ matrix.zoom-version }}
+      # What the live tests need besides the secrets, in English: the names in
+      # Zoom's menu bar.
+      ZOOM_TEST_PARTICIPANTS: '1'
+      ZOOM_TEST_MIC_ON_TITLE: Mute audio
+      ZOOM_TEST_MIC_OFF_TITLE: Unmute audio
+      ZOOM_TEST_VIDEO_ON_TITLE: Stop video
+      ZOOM_TEST_VIDEO_OFF_TITLE: Start video
+      # The Macs have no camera, nor a way to add a virtual one unattended.
+      ZOOM_TEST_NO_CAMERA: '1'
+    steps:
+      # GitHub hides secrets in the log, but not the meeting ID as Zoom spaces
+      # it out.
+      - name: Hide the meeting ID as Zoom writes it
+        env:
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+        run: |
+          id=$(tr -cd '0-9' <<< "$ZOOM_TEST_MEETING_ID")
+          for sizes in '3 3 4' '3 4 4' '3 4 3' '3 3 5'; do
+            read -r a b c <<< "$sizes"
+            if [ $((a + b + c)) -ne "${#id}" ]; then continue; fi
+            for separator in ' ' '-' $'\u00a0'; do
+              echo "::add-mask::${id:0:a}$separator${id:a:b}$separator${id:a+b:c}"
+            done
+          done
+          mkdir -p "$RUNNER_TEMP/zoom-ci/private/reports"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Add a virtual microphone (BlackHole)
+        id: sound
+        timeout-minutes: 5
+        run: |
+          brew install --cask blackhole-2ch 2>&1 | tail -3
+          sudo killall coreaudiod || true
+          sleep 3
+          system_profiler SPAudioDataType | grep -q BlackHole
+
+      - name: Install Zoom ${{ matrix.zoom-version }}
+        id: install
+        timeout-minutes: 8
+        run: |
+          curl -fsSL --proto '=https' --proto-redir '=https' --retry 3 -o "$RUNNER_TEMP/zoom.pkg" "https://zoom.us/client/$ZOOM_VERSION/zoomusInstallerFull.pkg?archType=arm64"
+          signature=$(pkgutil --check-signature "$RUNNER_TEMP/zoom.pkg")
+          if ! grep -q 'Developer ID Installer: Zoom' <<< "$signature"; then
+            echo "::error::The Zoom installer is not signed by Zoom"
+            exit 1
+          fi
+          sudo installer -pkg "$RUNNER_TEMP/zoom.pkg" -target / | tail -1
+          # Zoom installs its sound driver the first time it shares sound, and
+          # waits for an administrator's password to.
+          driver=/Applications/zoom.us.app/Contents/PlugIns/ZoomAudioDevice.driver
+          if [ -d "$driver" ]; then
+            sudo cp -R "$driver" /Library/Audio/Plug-Ins/HAL/
+            sudo chown -R root:wheel /Library/Audio/Plug-Ins/HAL/ZoomAudioDevice.driver
+            sudo killall coreaudiod || true
+          fi
+          defaults read /Applications/zoom.us.app/Contents/Info.plist CFBundleShortVersionString
+
+      # What macOS would otherwise ask the user.
+      - name: Let Zoom use the microphone and record the screen
+        id: privacy
+        run: |
+          for service in kTCCServiceScreenCapture kTCCServiceAccessibility kTCCServiceMicrophone kTCCServiceCamera kTCCServiceAudioCapture; do
+            for home in '' "$HOME"; do
+              sudo sqlite3 "$home/Library/Application Support/com.apple.TCC/TCC.db" "insert or replace into access (service,client,client_type,auth_value,auth_reason,auth_version,indirect_object_identifier,flags) values ('$service','us.zoom.xos',0,2,4,1,'UNUSED',0)"
+            done
+          done
+          # The service behind these permissions can lose its database when it's
+          # written to, and then refuses everything. It ignores a polite stop.
+          sudo killall -9 tccd || true
+
+      - name: Set up Node
+        id: node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        id: deps
+        timeout-minutes: 8
+        # Their install scripts aren't needed here.
+        env:
+          YARN_ENABLE_SCRIPTS: 'false'
+        run: |
+          corepack enable
+          yarn install --immutable --mode=skip-build
+          yarn quasar prepare
+
+      - name: Start M³'s Zoom helper
+        id: helper
+        run: |
+          node scripts/build-zoom-helper-mac.mjs
+          mkdir -p build/zoom-live
+          xcrun swiftc scripts/zoom-live/mac-tool.swift -o build/zoom-live/mac-tool
+          for attempt in 1 2 3; do
+            if build/zoom-helper-mac/zoom-helper <<< '{"id":1,"type":"ping","echo":"hi"}' | tee /dev/stderr | grep -q '"echo":"hi"'; then exit 0; fi
+            echo "The helper didn't answer (attempt $attempt): restarting macOS's permission service"
+            sudo killall -9 tccd || true
+            sleep 3
+          done
+          exit 1
+
+      - name: Start Zoom
+        id: start
+        timeout-minutes: 3
+        run: scripts/zoom-ci/zoom-act-mac.sh start
+
+      - name: Join the test meeting as a guest
+        id: join
+        timeout-minutes: 4
+        env:
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+          ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
+          ZOOM_TEST_HOST_KEY: ${{ secrets.ZOOM_TEST_HOST_KEY }}
+        run: scripts/zoom-ci/zoom-act-mac.sh join
+
+      - name: Claim host with the host key
+        id: claim
+        timeout-minutes: 7
+        env:
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+          ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
+          ZOOM_TEST_HOST_KEY: ${{ secrets.ZOOM_TEST_HOST_KEY }}
+        run: scripts/zoom-ci/zoom-act-mac.sh claim
+
+      # Each suite writes what it found to $ZOOM_CI_REPORT, which the summary
+      # step reads. What it prints can name what Zoom shows: encrypted below.
+      - name: 'Live tests: sharing and edge cases'
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          ZOOM_CI_REPORT: ${{ runner.temp }}/zoom-ci/private/reports/mac.json
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+          ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
+        run: yarn vitest run --config test/zoom-live/vitest.config.mts test/zoom-live/zoom-mac.live.test.ts > "$RUNNER_TEMP/zoom-ci/private/mac.log" 2>&1
+
+      - name: 'Live tests: startup check'
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          ZOOM_CI_REPORT: ${{ runner.temp }}/zoom-ci/private/reports/startup.json
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+          ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
+        run: yarn vitest run --config test/zoom-live/vitest.config.mts test/zoom-live/zoom-startup.live.test.ts > "$RUNNER_TEMP/zoom-ci/private/startup.log" 2>&1
+
+      - name: 'Live tests: every action, with a test participant'
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          ZOOM_CI_REPORT: ${{ runner.temp }}/zoom-ci/private/reports/actions.json
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+          ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
+        run: yarn vitest run --config test/zoom-live/vitest.config.mts test/zoom-live/zoom.live.test.ts > "$RUNNER_TEMP/zoom-ci/private/actions.log" 2>&1
+
+      - name: 'Live tests: raised hands'
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          ZOOM_CI_REPORT: ${{ runner.temp }}/zoom-ci/private/reports/hand.json
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+          ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
+        run: yarn vitest run --config test/zoom-live/vitest.config.mts test/zoom-live/zoom-hand.live.test.ts > "$RUNNER_TEMP/zoom-ci/private/hand.log" 2>&1
+
+      - name: Look at Zoom at the end
+        if: always() && steps.helper.outcome == 'success'
+        continue-on-error: true
+        run: build/zoom-live/mac-tool tree > "$RUNNER_TEMP/zoom-ci/private/99-end.txt"
+
+      # Otherwise the next run finds this one still there, holding host.
+      - name: End the test meeting
+        if: always() && steps.join.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 2
+        run: scripts/zoom-ci/zoom-act-mac.sh leave
+
+      - name: Sum up
+        id: summary
+        if: always()
+        env:
+          ZOOM_CI_ATTEMPT: ${{ inputs.attempt || '1' }}
+          ZOOM_CI_PLATFORM: macos
+          ZOOM_CI_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          ZOOM_CI_SETUP: >-
+            {"devices":"${{ (steps.sound.outcome == 'success' && steps.privacy.outcome == 'success') && 'success' || 'failure' }}",
+            "install":"${{ steps.install.outcome }}",
+            "deps":"${{ (steps.node.outcome == 'success' && steps.deps.outcome == 'success') && 'success' || steps.deps.outcome }}",
+            "helper":"${{ steps.helper.outcome }}",
+            "start":"${{ steps.start.outcome }}",
+            "join":"${{ steps.join.outcome }}",
+            "claim":"${{ steps.claim.outcome }}"}
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+          ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
+          ZOOM_TEST_HOST_KEY: ${{ secrets.ZOOM_TEST_HOST_KEY }}
+        run: node scripts/zoom-ci/summarize.mjs
+
+      - name: Encrypt the logs and reports
+        if: always()
+        env:
+          ZOOM_CI_ARTIFACT_KEY: ${{ secrets.ZOOM_CI_ARTIFACT_KEY }}
+        run: |
+          private="$RUNNER_TEMP/zoom-ci/private"
+          # zoom-hand.live.test.ts's report.
+          if [ -d reports/zoom-live ]; then cp -R reports/zoom-live "$private/hand-reports"; fi
+          tar -czf - -C "$private" . | openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:ZOOM_CI_ARTIFACT_KEY -out "$RUNNER_TEMP/zoom-ci/zoom-compat-macos-private.tgz.enc"
+
+      - name: Upload them
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: zoom-compat-macos-private-${{ matrix.zoom-version }}
+          path: ${{ runner.temp }}/zoom-ci/zoom-compat-macos-private.tgz.enc
+          if-no-files-found: ignore
+          overwrite: true
+          retention-days: 14
+
+      - name: Fail when a check failed
+        if: always() && steps.summary.outputs.result != 'passed'
+        env:
+          RESULT: ${{ steps.summary.outputs.result }}
+        run: |
+          if [ "$RESULT" = turned-away ]; then
+            echo "::warning::Zoom's web client turned the test participants away, so the checks that need them couldn't run (everything else passed)."
+            exit 0
+          fi
+          echo "::error::The Zoom compatibility check didn't pass ($RESULT): see the job summary."
+          exit 1
+
+  report:
+    name: Report
+    needs: [version, test]
+    # One version only: a run of several (a pull request, or "all minors")
+    # opens no issue.
+    if: always() && github.event_name != 'pull_request' && needs.version.outputs.several != 'true' && needs.test.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      # Starts the second attempt.
+      actions: write
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/zoom-ci
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+
+      - name: Remember that this version passed
+        if: needs.test.outputs.result == 'passed'
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          mkdir -p zoom-compat-macos-passed
+          echo "$VERSION" > zoom-compat-macos-passed/version.txt
+
+      # Read back by the version job's "Look for an earlier pass", which only
+      # trusts passes on the default branch.
+      - name: Save it for the next runs
+        if: needs.test.outputs.result == 'passed'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: zoom-compat-macos-passed
+          path: zoom-compat-macos-passed/version.txt
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Open, update or close the issue, or try again
+        env:
+          ZOOM_CI_PLATFORM: macos
+          GITHUB_TOKEN: ${{ github.token }}
+          ZOOM_CI_ATTEMPT: ${{ inputs.attempt || '1' }}
+          ZOOM_CI_FINGERPRINT: ${{ needs.test.outputs.fingerprint }}
+          ZOOM_CI_PREVIOUS_RUN: ${{ inputs.previous-run }}
+          ZOOM_CI_RESULT: ${{ needs.test.outputs.result }}
+          ZOOM_CI_SUMMARY: ${{ needs.test.outputs.summary }}
+          ZOOM_CI_TEST_JOB: ${{ needs.test.result }}
+          ZOOM_LAST_PASSED: ${{ needs.version.outputs.last-passed }}
+          ZOOM_LATEST_VERSION: ${{ needs.version.outputs.latest }}
+          ZOOM_VERSION: ${{ needs.version.outputs.version }}
+        run: node scripts/zoom-ci/report.mjs

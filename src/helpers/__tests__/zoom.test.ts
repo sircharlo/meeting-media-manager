@@ -121,8 +121,10 @@ vi.mock('stores/zoom-state', () => ({
   useZoomStateStore: () => zoomState,
 }));
 
+const { platformIs } = vi.hoisted(() => ({ platformIs: { mac: false } }));
 vi.mock('quasar', () => ({
   Dialog: { create: vi.fn(() => ({ onOk: vi.fn() })) },
+  Platform: { is: platformIs },
 }));
 
 vi.mock('src/helpers/error-catcher', () => ({ errorCatcher: vi.fn() }));
@@ -872,6 +874,23 @@ describe('Zoom automations and the startup check', () => {
     expect(notifyMock).not.toHaveBeenCalled();
   });
 
+  // A profile set up on Windows, brought over to a Mac.
+  it('run on macOS too', async () => {
+    const { automateZoomMeetingSettings, automateZoomPostMeetingSettings } =
+      await import('../zoom');
+    currentSettings.zoomMeetingManagerAutomateMeetingAudioSettings = true;
+    currentSettings.zoomMeetingManagerAutomatePostMeetingAudioSettings = true;
+    platformIs.mac = true;
+    try {
+      await automateZoomMeetingSettings();
+      expect(commandTypes()).toContain('join-audio');
+      await automateZoomPostMeetingSettings();
+      expect(commandTypes()).toContain('leave-audio');
+    } finally {
+      platformIs.mac = false;
+    }
+  });
+
   it('wait for a check in progress, which uses Zoom too', async () => {
     const { automateZoomMeetingSettings, runWhileHoldingZoomAutomations } =
       await import('../zoom');
@@ -1132,8 +1151,11 @@ describe('Zoom setup assistant', () => {
 
   it('sends the names learned so far with every action and keeps what the helper learns', async () => {
     Object.assign(currentSettings, {
+      zoomAskToUnmuteTitle: 'Ask to unmute',
       zoomJoinAudioTitle: null,
+      zoomLowerHandTitle: null,
       zoomMuteAllTitle: null,
+      zoomParticipantMuteTitle: null,
       zoomParticipantsButtonTitle: 'Participants',
       zoomParticipantsPanelTitle: null,
       zoomStopShareTitle: null,
@@ -1142,7 +1164,9 @@ describe('Zoom setup assistant', () => {
       diagnosis: { meeting: true },
       learned: {
         joinAudio: 'Join audio',
+        lowerHand: 'Lower hand',
         muteAll: 'Mute all',
+        participantMute: 'Mute',
         participantsPanel: 'Participants',
       },
       ok: true,
@@ -1153,10 +1177,13 @@ describe('Zoom setup assistant', () => {
 
     expect(zoomCommandMock).toHaveBeenCalledWith({
       titles: {
+        askToUnmute: 'Ask to unmute',
         joinAudio: null,
+        lowerHand: null,
         micOff: 'Unmute',
         micOn: 'Mute',
         muteAll: null,
+        participantMute: null,
         participants: 'Participants',
         participantsPanel: null,
         stopShare: null,
@@ -1165,7 +1192,9 @@ describe('Zoom setup assistant', () => {
     });
     expect(currentSettings).toMatchObject({
       zoomJoinAudioTitle: 'Join audio',
+      zoomLowerHandTitle: 'Lower hand',
       zoomMuteAllTitle: 'Mute all',
+      zoomParticipantMuteTitle: 'Mute',
       zoomParticipantsButtonTitle: 'Participants',
       zoomParticipantsPanelTitle: 'Participants',
     });

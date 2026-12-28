@@ -104,7 +104,7 @@ const { busy, classes, color, textColor } = useIslandButton(
 const enabled = computed(
   () =>
     !!currentSettings.value?.zoomMeetingManagerEnable &&
-    getRendererPlatform() === 'win32',
+    getRendererPlatform() !== 'linux',
 );
 
 let polling = false;

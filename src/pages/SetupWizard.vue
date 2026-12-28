@@ -825,6 +825,7 @@ import { storeToRefs } from 'pinia';
 import { useMeta } from 'quasar';
 import { useLocale } from 'src/composables/useLocale';
 import { useScreenClaim } from 'src/composables/useScreenClaim';
+import { ZOOM_HELPER_PLATFORMS } from 'src/constants/zoom';
 import { removeCongregationCache } from 'src/helpers/cleanup';
 import { isMeetingDay } from 'src/helpers/date';
 import { errorCatcher } from 'src/helpers/error-catcher';
@@ -1078,9 +1079,9 @@ const finishSetup = () => {
   );
 };
 
-// The Zoom Meeting Manager (Windows only) is offered in place of the older
+// The Zoom Meeting Manager (Windows and macOS) is offered in place of the older
 // Zoom integration, which only sends a screen-sharing keyboard shortcut.
-const zoomManagerAvailable = getRendererPlatform() === 'win32';
+const zoomManagerAvailable = ZOOM_HELPER_PLATFORMS.has(getRendererPlatform());
 
 /** Whether the user answered "yes" to Zoom (in whichever form it's offered). */
 const zoomChosen = computed(() =>

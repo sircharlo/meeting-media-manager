@@ -25,8 +25,9 @@ know where something lives.
   pair with a rotating 6-digit code or QR key; only paired devices get data and
   per-item media, over SSE. Controls from the remote view are not implemented
   yet (`remote-view-controls-plan.md`, local only).
-- **Zoom integration**: Zoom Meeting Manager (Windows helper automation for
-  meeting start, roles, audio settings, raised hands, post-meeting actions),
+- **Zoom integration**: Zoom Meeting Manager (helper automation: on Windows,
+  meeting start, roles, audio settings, raised hands, post-meeting actions; on
+  macOS, everything but window layout),
   setup assistant, display-setup helper, self-test, meeting-missing/lost checks
   and shortcuts. Main logic in `src-electron/main/zoom-*.ts`; renderer helpers,
   stores and dialogs use the same `zoom-*` naming.
@@ -178,7 +179,8 @@ src-electron/                Electron main + preload. May import only src/types,
     remote-jwpub.ts          Fetch/extract remote JWPUB helpers.
     remote-view*.ts          Local HTTP server, SSE page/assets, pairing, paired
                              devices, media sharing, addresses.
-    zoom-*.ts                Zoom helper manager/process (PowerShell helper),
+    zoom-*.ts                Zoom helper manager/process (PowerShell helper on
+                             Windows, a Swift program on macOS),
                              layout, version detection, test participants.
     session.ts               CSP, trusted-domain/CORS headers, user agent.
     fs.ts, open-folder.ts    File dialogs, watch folders, zip/unzip, paths.
@@ -284,7 +286,11 @@ confuse them.
   `components/media/RemoteView*.vue` and `dialog/DialogRemoteViewPopup.vue`.
 - **Zoom**: main-process helper process/manager (`zoom-helper-manager.ts`,
   `zoom-helper-process.ts`, `zoom-layout.ts`, `zoom-version.ts`) talks to the
-  PowerShell helper in `src-electron/zoom-helper/`; renderer orchestration lives
+  PowerShell helper in `src-electron/zoom-helper/`, or on macOS to the Swift one
+  in `src-electron/zoom-helper-mac/` (same JSON protocol, compiled by
+  `scripts/build-zoom-helper-mac.mjs`, finds Zoom's controls by identifier). A
+  setting's `platforms` says whether macOS has it: gate Zoom features with
+  `src/helpers/zoom-support.ts`. Renderer orchestration lives
   in `src/helpers/zoom*.ts` and `src/stores/zoom-state.ts`,
   `zoom-display-setup.ts`, `hand-alert.ts`.
 - **Sentry state**: custom Pinia plugin (`src/stores/sentry-pinia.ts`) adds
@@ -320,7 +326,8 @@ confuse them.
 - **Remote view**: server/pairing in `src-electron/main/remote-view*.ts`,
   renderer side in `src/helpers/remote-view*.ts`, UI in
   `components/media/RemoteView*.vue` and `DialogRemoteViewPopup.vue`.
-- **Zoom**: `src-electron/main/zoom-*.ts` + `zoom-helper/` for automation;
+- **Zoom**: `src-electron/main/zoom-*.ts` + `zoom-helper/` (Windows) and
+  `zoom-helper-mac/` for automation;
   renderer helpers/stores/dialogs named `zoom*` / `DialogZoom*`.
 - **OBS behavior**: `src/utils/obs.ts` (connection), `src/helpers/obs.ts`
   (actions), `src/stores/obs-state.ts`, `ObsStatus.vue`.

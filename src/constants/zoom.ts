@@ -40,6 +40,12 @@ export const ZOOM_MEETING_ID_PATTERN = /^\d{9,11}$/;
 /** The setup assistant's id in the dialog-state store. */
 export const ZOOM_SETUP_ASSISTANT_DIALOG_ID = 'zoom-setup-assistant';
 
+/** Where M³ has a helper to operate Zoom with. */
+export const ZOOM_HELPER_PLATFORMS: ReadonlySet<string> = new Set([
+  'darwin',
+  'win32',
+]);
+
 /**
  * What the `diagnose` command checks in Zoom, with i18n keys for each check
  * and for how to fix it (shown by the setup assistant and the startup check).
@@ -77,6 +83,7 @@ export const ZOOM_DIAGNOSIS_CHECKS = [
 const ZOOM_HELPER_ERROR_MESSAGE_KEYS: Record<string, string> = {
   'helper-blocked': 'zoom-helper-error-helper-blocked',
   'helper-missing': 'zoom-helper-error-helper-missing',
+  'macos-permission-missing': 'zoom-helper-error-macos-permission-missing',
   'powershell-broken': 'zoom-helper-error-powershell-broken',
   'powershell-not-found': 'zoom-helper-error-powershell-not-found',
   'powershell-restricted': 'zoom-helper-error-powershell-restricted',
@@ -88,11 +95,13 @@ export const getZoomHelperErrorMessageKey = (error?: string) =>
   'zoom-helper-error-generic';
 
 // Why the helper can't run on this computer at all, whatever M³ does: it's
-// down to the computer (no Windows PowerShell, a locked-down one, one that
+// down to the computer (macOS not letting M³ control other apps yet, no
+// Windows PowerShell, a locked-down one, one that
 // doesn't start, or Windows App Control refusing the helper's files), so the
 // user is told, and it isn't reported.
 const ZOOM_HELPER_UNAVAILABLE_ERRORS = new Set([
   'helper-blocked',
+  'macos-permission-missing',
   'powershell-broken',
   'powershell-not-found',
   'powershell-restricted',

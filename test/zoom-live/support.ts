@@ -1,3 +1,4 @@
+import type { ZoomKnownTitles } from 'src/types';
 import type { TestContext } from 'vitest';
 
 import { type ChildProcess, spawn } from 'node:child_process';
@@ -5,6 +6,9 @@ import { readFileSync } from 'node:fs';
 import { request } from 'node:http';
 import { join } from 'node:path';
 import { ZoomHelperProcess } from 'src-electron/main/zoom-helper-process';
+
+import { openMacWindow } from './mac';
+import { withPretendCamera } from './pretend-camera';
 
 declare module 'vitest' {
   interface TaskMeta {
@@ -39,7 +43,9 @@ const readEnv = (): Record<string, string> => {
 
 export const env = { ...readEnv(), ...process.env } as Record<string, string>;
 export const meetingId = (env.ZOOM_TEST_MEETING_ID ?? '').replaceAll(/\D/g, '');
-export const canRunLive = !!meetingId && process.platform === 'win32';
+export const onMac = process.platform === 'darwin';
+export const canRunLive =
+  !!meetingId && (onMac || process.platform === 'win32');
 
 /**
  * Skips a test whose test participants Zoom's web client all turned away:
@@ -75,19 +81,61 @@ export const sleep = (ms: number) =>
 export const print = (line: string) => process.stdout.write(`${line}\n`);
 
 /**
+ * Sends the names learned so far with every request, as M³ does, for the tests
+ * that talk to the helper directly: on macOS, it tells whether audio is joined
+ * by them. What a request says itself comes first.
+ */
+const rememberTitles = (helper: ZoomHelperProcess) => {
+  const request = helper.request.bind(helper);
+  let known: ZoomKnownTitles = {
+    micOff: titles.micOffTitle,
+    micOn: titles.micOnTitle,
+  };
+  helper.request = async (command) => {
+    // M³'s own settings are empty here: what they lack is no name to send.
+    const sent = Object.fromEntries(
+      Object.entries(command.titles ?? {}).filter(([, title]) => !!title),
+    );
+    const result = await request({ ...command, titles: { ...known, ...sent } });
+    known = { ...known, ...result.learned };
+    return result;
+  };
+};
+
+/**
  * A helper process. Its log lines are printed, and also handed to `onLog`
  * for the tests that read them (the helper reports how long a share took).
  */
 export const createHelper = ({
   onLog,
-}: { onLog?: (line: string) => void } = {}) =>
-  new ZoomHelperProcess({
+}: { onLog?: (line: string) => void } = {}) => {
+  const helper = new ZoomHelperProcess({
+    kind: onMac ? 'program' : 'powershell',
     onLog: (line) => {
       print(`    [helper] ${line}`);
       onLog?.(line);
     },
-    scriptPath: join(ROOT, 'src-electron/zoom-helper/zoom-helper.ps1'),
+    scriptPath: join(
+      ROOT,
+      onMac
+        ? 'build/zoom-helper-mac/zoom-helper'
+        : 'src-electron/zoom-helper/zoom-helper.ps1',
+    ),
   });
+  if (onMac) rememberTitles(helper);
+  return env.ZOOM_TEST_NO_CAMERA
+    ? withPretendCamera(helper, titles.videoOnTitle, titles.videoOffTitle)
+    : helper;
+};
+
+/** Opens the test meeting, with its passcode, in the Zoom app. */
+export const launchMeeting = (id = meetingId) => {
+  const query = new URLSearchParams({ confno: id.replaceAll(/\D/g, '') });
+  if (env.ZOOM_TEST_PASSCODE) query.set('pwd', env.ZOOM_TEST_PASSCODE);
+  const url = `zoommtg://zoom.us/join?${query.toString()}`;
+  if (onMac) spawn('open', [url]);
+  else spawn('rundll32', ['url.dll,FileProtocolHandler', url]);
+};
 
 /** Starts the test meeting in Zoom unless a meeting is already open. */
 export const ensureMeeting = async (helper: ZoomHelperProcess) => {
@@ -95,12 +143,7 @@ export const ensureMeeting = async (helper: ZoomHelperProcess) => {
     !!(await helper.request({ type: 'meeting' })).meeting?.found;
   if (await isOpen()) return;
   print(`  Starting Zoom meeting ${meetingId}…`);
-  const query = new URLSearchParams({ confno: meetingId });
-  if (env.ZOOM_TEST_PASSCODE) query.set('pwd', env.ZOOM_TEST_PASSCODE);
-  spawn('rundll32', [
-    'url.dll,FileProtocolHandler',
-    `zoommtg://zoom.us/join?${query.toString()}`,
-  ]);
+  launchMeeting();
   const deadline = Date.now() + MEETING_LAUNCH_TIMEOUT_MS;
   while (!(await isOpen())) {
     if (Date.now() > deadline) throw new Error('The Zoom meeting did not open');
@@ -181,6 +224,7 @@ export const openFakeMediaWindow = (decoy?: {
   x: number;
   y: number;
 }): ChildProcess => {
+  if (onMac) return openMacWindow(decoy);
   const decoyArgs = decoy
     ? ['-Title', decoy.title, '-X', String(decoy.x), '-Y', String(decoy.y)]
     : [];

@@ -7,6 +7,7 @@ import type {
 } from 'src/types';
 import type { MediaPlayingState } from 'stores/current-state';
 
+import { isZoomSettingOn } from 'src/helpers/zoom-support';
 import { clockState } from 'src/utils/correct-time';
 import { isAudio, isImage, isVideo } from 'src/utils/media';
 
@@ -42,7 +43,7 @@ export const remoteViewShowsZoomHands = (
 ) =>
   !!settings?.remoteViewShowHands &&
   !!settings.zoomMeetingManagerEnable &&
-  !!settings.zoomMeetingManagerHandAlert;
+  isZoomSettingOn(settings, 'zoomMeetingManagerHandAlert');
 
 /** Whether the remote view is on and has something to show. */
 export const isRemoteViewOn = (settings?: null | RemoteViewSettings) =>
