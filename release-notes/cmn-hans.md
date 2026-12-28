@@ -8,7 +8,7 @@
 
 ### ✨ 新功能
 
-- ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, mute everyone and act on raised hands in Zoom on macOS too, in whichever language Zoom is, with the setup assistant's help. Window layout stays on Windows only. _(beta)_
+- ✨ **Zoom 会议管理器**：在 macOS 上也可以打开会议、共享媒体、开关麦克风和摄像头、将所有人静音，以及处理 Zoom 中的举手；无论 Zoom 使用哪种语言，设置助手都会帮助你完成设置。窗口布局仍然仅适用于 Windows。_（测试版）_
 - ✨ **聚会计时器**：周中聚会的节目会从当周的聚会手册读取，包括标题、数目和时长，而不必询问每个部分有几个节目。手动更改过的节目时长和数目会保留。
 - ✨ **媒体列表**：周中聚会的媒体会归在聚会手册中相应节目的标题和时长之下。如果一个节目的媒体全都来自同一份出版物，节目的标题会显示在该媒体组的标题栏中；多个节目都用到的媒体会列在每个节目之下。
 - ✨ **媒体列表**：《守望台》研究班的图片会归在相应的段落之下，就像周中聚会的节目一样。
