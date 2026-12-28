@@ -1,4 +1,4 @@
-import type { DateInfo, SettingsValues } from 'src/types';
+import type { DateInfo, MeetingProgram, SettingsValues } from 'src/types';
 
 import { createPinia, setActivePinia } from 'pinia';
 import { defaultSettings } from 'src/constants/settings';
@@ -710,5 +710,87 @@ describe('useTimer timer window', () => {
     expect(remoteViewUpdate).toHaveBeenLastCalledWith(
       expect.objectContaining({ timerClockSmallSeconds: true }),
     );
+  });
+});
+
+describe("useTimer with the workbook's program", () => {
+  const PROGRAM: MeetingProgram = {
+    lang: 'E',
+    meeting: 'mw',
+    parts: (
+      [
+        ['treasures', 10, '1. First Talk'],
+        ['gems', 10, '2. Second Talk'],
+        ['bible-reading', 4, '3. Reading'],
+        ['ayfm-1', 4, '4. A Visit'],
+        ['ayfm-2', 7, '5. Another Visit'],
+        ['lac-1', 15, '6. A Discussion'],
+        ['cbs', 30, '7. A Study'],
+      ] as const
+    ).map(([part, minutes, title], i) => ({
+      begin: i,
+      end: i,
+      minutes,
+      part,
+      title,
+    })),
+  };
+
+  const option = (timer: ReturnType<typeof useTimer>, part: string) =>
+    timer.meetingPartsOptions.value.find((o) => o.value === part);
+
+  beforeEach(() => {
+    const midweek = day(MIDWEEK);
+    if (!midweek) return;
+    delete midweek.timerPartCounts;
+    midweek.program = PROGRAM;
+  });
+
+  it("takes the week's parts, lengths and titles", () => {
+    const timer = useTimer();
+    expect(timer.ayfmPartsCount.value).toBe(2);
+    expect(timer.lacPartsCount.value).toBe(1);
+    expect(timer.partDurations.value).toMatchObject({
+      'ayfm-1': 4,
+      'ayfm-2': 7,
+      'ayfm-3': 0,
+      'lac-1': 15,
+      'lac-2': 0,
+    });
+    expect(option(timer, 'ayfm-2')).toMatchObject({
+      label: '5. Another Visit (7 min.)',
+      name: '5. Another Visit',
+    });
+    // 11 minutes rather than the usual, but as the workbook says.
+    expect(timer.meetingPartsOptions.value.some((o) => o.warning)).toBe(false);
+  });
+
+  it('starts a part without asking for the number of parts', () => {
+    const timer = useTimer();
+    timer.selectPart('introduction');
+    expect(timer.pendingPartStart.value).toBeNull();
+    expect(timer.timerRunning.value).toBe(true);
+  });
+
+  it("keeps the user's own length over the workbook's", () => {
+    const timer = useTimer();
+    timer.setPartDuration('ayfm-1', 6);
+    expect(timer.partDurations.value['ayfm-1']).toBe(6);
+    expect(option(timer, 'ayfm-1')?.warning).toBe(true);
+  });
+
+  it("drops the workbook's parts from a section given another number, and brings them back", () => {
+    const timer = useTimer();
+    timer.ayfmPartsCount.value = 3;
+    expect(option(timer, 'ayfm-1')?.name).not.toBe('4. A Visit');
+    expect(option(timer, 'lac-1')?.name).toBe('6. A Discussion');
+
+    timer.ayfmPartsCount.value = 2;
+    expect(option(timer, 'ayfm-1')?.name).toBe('4. A Visit');
+    expect(timer.partDurations.value).toMatchObject({
+      'ayfm-1': 4,
+      'ayfm-2': 7,
+      'ayfm-3': 0,
+    });
   });
 });

@@ -1,4 +1,5 @@
 import type { MediaItem, MediaSection } from './media';
+import type { MeetingProgram } from './meeting-program';
 import type {
   CustomTimerPart,
   MeetingPart,
@@ -25,6 +26,8 @@ export interface DateInfo {
    */
   keptMediaNotes?: KeptMediaNote[];
   mediaSections: MediaSectionWithConfig[];
+  /** What the meeting's publication says of its program, once read. */
+  program?: MeetingProgram;
   /**
    * The song check's problems the user said were fine for this day ("It's on
    * purpose"), by songProblemKey (src/helpers/meeting-song-check.ts).

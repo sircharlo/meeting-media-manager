@@ -1,4 +1,5 @@
 import type {
+  BuiltInMeetingPart,
   CounselMeetingPart,
   CustomTimerPart,
   DateInfo,
@@ -40,6 +41,11 @@ import {
   MAX_AYFM_PARTS,
   MAX_LAC_PARTS,
 } from 'src/helpers/meeting-parts';
+import {
+  getDayPartCounts,
+  getProgramPart,
+  getProgramPartCounts,
+} from 'src/helpers/meeting-program';
 import {
   createRemoteViewGate,
   isRemoteViewOn,
@@ -84,12 +90,13 @@ export const getSectionDurationWarning = (
   prefix: 'ayfm' | 'lac',
   count: number,
   partDurations: Partial<Record<MeetingPart, number>>,
+  sectionMinutes = getSectionPartMinutes(prefix, count),
 ): boolean => {
   let total = 0;
   for (let i = 1; i <= count; i++) {
     total += partDurations[`${prefix}-${i}` as MeetingPart] ?? 0;
   }
-  return total !== getSectionPartMinutes(prefix, count);
+  return total !== sectionMinutes;
 };
 
 export const formatMinutesSeconds = (totalSeconds: number): string => {
@@ -117,7 +124,11 @@ const t = (key: string, named?: Record<string, unknown>) =>
  */
 type TimerDayState = Pick<
   DateInfo,
-  'timerPartCounts' | 'timerPartDurations' | 'timerParts' | 'timerPartTimings'
+  | 'program'
+  | 'timerPartCounts'
+  | 'timerPartDurations'
+  | 'timerParts'
+  | 'timerPartTimings'
 >;
 
 const createCustomPartId = (): `custom-${string}` =>
@@ -222,13 +233,23 @@ const createTimer = () => {
   // --- Part counts (per day) --------------------------------------------------
 
   const getPartCounts = (): TimerPartCounts =>
-    dayState.value.timerPartCounts ?? { ...defaultPartCounts };
+    getDayPartCounts(dayState.value) ?? { ...defaultPartCounts };
 
   const setPartCount = (prefix: 'ayfm' | 'lac', count: number) => {
     const maxParts = prefix === 'ayfm' ? MAX_AYFM_PARTS : MAX_LAC_PARTS;
     const safeCount = Math.min(Math.max(1, Math.floor(count)), maxParts);
     const counts = { ...getPartCounts(), [prefix]: safeCount };
     dayState.value.timerPartCounts = counts;
+    // Back to the workbook's number of parts: its lengths too.
+    if (safeCount === getProgramPartCounts(dayState.value.program)?.[prefix]) {
+      dayState.value.timerPartDurations = Object.fromEntries(
+        Object.entries(dayState.value.timerPartDurations ?? {}).filter(
+          ([part]) => !part.startsWith(`${prefix}-`),
+        ),
+      );
+      refreshCountdownTarget();
+      return;
+    }
     // A new number of parts is a fresh start for the section: share its
     // minutes out evenly, then let the user adjust each part freely.
     const distributed = distributeSectionMinutes(
@@ -357,12 +378,47 @@ const createTimer = () => {
     part === 'wt' && isCoWeek(selectedDate.value) ? 'abbreviated-wt' : part;
 
   /**
-   * Every part's planned length in minutes: the defaults, the day's own
-   * changes over them, and the custom parts' lengths. 0 means the part is
-   * skipped (no planned length).
+   * The lengths the workbook gives the day's parts, once it was read. In a
+   * section that has its number of parts, the parts beyond it get 0.
+   */
+  const getProgramDurations = () => {
+    const durations: Partial<Record<BuiltInMeetingPart, number>> = {};
+    const programCounts = getProgramPartCounts(dayState.value.program);
+    if (!programCounts) return durations;
+    const counts = getPartCounts();
+    if (counts.ayfm === programCounts.ayfm) {
+      Object.assign(durations, distributeSectionMinutes('ayfm', 1, 0));
+    }
+    if (counts.lac === programCounts.lac) {
+      Object.assign(durations, distributeSectionMinutes('lac', 1, 0));
+    }
+    for (const { part } of dayState.value.program?.parts ?? []) {
+      const programPart = getProgramPart(dayState.value, part);
+      if (programPart) durations[part] = programPart.minutes;
+    }
+    return durations;
+  };
+
+  /** The minutes the workbook gives a section's parts, if they're its own. */
+  const getProgramSectionMinutes = (prefix: 'ayfm' | 'lac') => {
+    const parts = (dayState.value.program?.parts ?? []).filter(
+      ({ part }) =>
+        part.startsWith(`${prefix}-`) && getProgramPart(dayState.value, part),
+    );
+    if (!parts.length) return undefined;
+    return parts.reduce((total, { minutes }) => total + minutes, 0);
+  };
+
+  /**
+   * Every part's planned length in minutes: the defaults, the workbook's own
+   * lengths over them, then the day's own changes, and the custom parts'
+   * lengths. 0 means the part is skipped (no planned length).
    */
   const partDurations = computed<Record<MeetingPart, number>>(() => {
-    const durations: Record<MeetingPart, number> = { ...defaultPartDurations };
+    const durations: Record<MeetingPart, number> = {
+      ...defaultPartDurations,
+      ...getProgramDurations(),
+    };
     for (const [part, minutes] of Object.entries(
       dayState.value.timerPartDurations ?? {},
     )) {
@@ -518,6 +574,14 @@ const createTimer = () => {
     options.push({ label: t('counsel'), section, value: getCounselPart(part) });
   };
 
+  /** A part named as in the workbook, if it was read: "4. Following Up". */
+  const nameFromProgram = (option: MeetingPartOption): MeetingPartOption => {
+    const title = getProgramPart(dayState.value, option.value)?.title;
+    if (!title) return option;
+    const minutes = partDurations.value[option.value] ?? 0;
+    return { ...option, label: `${title} (${minutes} min.)`, name: title };
+  };
+
   const midweekPartOptions = (date: Date): MeetingPartOption[] => {
     const isCo = isCoWeek(date);
     const options: MeetingPartOption[] = [
@@ -551,6 +615,7 @@ const createTimer = () => {
       'ayfm',
       ayfmPartsCount.value,
       partDurations.value,
+      getProgramSectionMinutes('ayfm'),
     );
     for (let i = 1; i <= ayfmPartsCount.value; i++) {
       const part = `ayfm-${i}` as StudentMeetingPart;
@@ -572,6 +637,7 @@ const createTimer = () => {
       'lac',
       lacPartsCount.value,
       partDurations.value,
+      getProgramSectionMinutes('lac'),
     );
     for (let i = 1; i <= lacPartsCount.value; i++) {
       const part = `lac-${i}` as MeetingPart;
@@ -611,7 +677,7 @@ const createTimer = () => {
       label: t('concluding-comments'),
       value: 'concluding-comments',
     });
-    return options;
+    return options.map((option) => nameFromProgram(option));
   };
 
   const meetingPartsOptions = computed<MeetingPartOption[]>(() => {
@@ -749,7 +815,7 @@ const createTimer = () => {
 
   /**
    * A part the user asked to start on a midweek meeting day whose number of
-   * parts wasn't chosen yet, and when they asked: DialogTimerPartCounts asks
+   * parts isn't known yet, and when they asked: DialogTimerPartCounts asks
    * for the counts first, then the part is timed from that click.
    */
   const pendingPartStart = ref<null | {
@@ -758,7 +824,7 @@ const createTimer = () => {
   }>(null);
 
   const needsPartCounts = () =>
-    isMwMeetingDay(selectedDate.value) && !dayState.value.timerPartCounts;
+    isMwMeetingDay(selectedDate.value) && !getDayPartCounts(dayState.value);
 
   /**
    * Times a part (stopping the running one first, if any), once the day's

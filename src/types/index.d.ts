@@ -12,6 +12,7 @@ export * from './jw/sites';
 export * from './jw/sqlite';
 export * from './media';
 export * from './media-conversion';
+export * from './meeting-program';
 export * from './meeting-quick-actions';
 export * from './notices';
 export * from './obs';

@@ -230,6 +230,42 @@ describe('extractFromRemoteJwpub', () => {
     );
   });
 
+  it('reads pages of an EPUB, whose files are not in a second archive', async () => {
+    const epub = buildZip([
+      { data: FILLER, name: 'OEBPS/images/filler.jpg' },
+      { data: PICTURE_A, deflate: true, name: 'OEBPS/1.xhtml' },
+      { data: DB, deflate: true, name: 'OEBPS/css/epubs.css' },
+    ]);
+    serve(epub);
+
+    const result = await extractFromRemoteJwpub(sourceOf(epub), outputDir, {
+      epub: true,
+      names: ['OEBPS/1.xhtml', 'OEBPS/css/epubs.css'],
+    });
+
+    expect(result).toMatchObject({
+      files: [join(outputDir, '1.xhtml'), join(outputDir, 'epubs.css')],
+      ok: true,
+    });
+    expect(await readFile(join(outputDir, '1.xhtml'))).toEqual(PICTURE_A);
+    expect(await readFile(join(outputDir, 'epubs.css'))).toEqual(DB);
+  });
+
+  it('says which page an EPUB does not have', async () => {
+    const epub = buildZip([{ data: PICTURE_A, name: 'OEBPS/1.xhtml' }]);
+    serve(epub);
+
+    expect(
+      await extractFromRemoteJwpub(sourceOf(epub), outputDir, {
+        epub: true,
+        names: ['OEBPS/2.xhtml'],
+      }),
+    ).toMatchObject({
+      ok: false,
+      reason: expect.stringContaining('OEBPS/2.xhtml'),
+    });
+  });
+
   it('streams a file too large to read into memory', async () => {
     const jwpub = buildJwpub();
     serve(jwpub);

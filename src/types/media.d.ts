@@ -70,6 +70,13 @@ export interface JwMediaInfo {
   title: string;
 }
 
+export interface MediaCitation {
+  /** The group it's in there (extractCaption), if any. */
+  caption?: string;
+  /** The paragraph, numbered like BeginParagraphOrdinal in the database. */
+  paragraph: number;
+}
+
 export interface MediaDivider {
   bgColor?: string;
   section: MediaSectionIdentifier;
@@ -83,6 +90,11 @@ export interface MediaItem {
   bgColor?: string;
   cbs?: boolean;
   children?: MediaItem[];
+  /**
+   * The other places of the meeting's publication that cite this media, which
+   * is only listed where it first comes: see src/helpers/part-repeats.ts.
+   */
+  citedAt?: MediaCitation[];
   customDuration?: { max: number; min: number };
   duration?: number;
   extractCaption?: string;
@@ -105,6 +117,8 @@ export interface MediaItem {
   parentUniqueId?: string;
   pubMediaId?: string;
   repeat?: boolean;
+  /** The uniqueId of the media this repeats, for another part citing it. */
+  repeatOf?: string;
   sortOrderOriginal?: number | string;
   source?: 'additional' | 'dynamic' | 'watched';
   streamUrl?: string;

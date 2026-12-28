@@ -18,7 +18,7 @@
         <ZoomPartPicker
           v-if="meeting"
           v-model="parts"
-          :counts="selectedDateObject?.timerPartCounts"
+          :counts="getDayPartCounts(selectedDateObject)"
           :options="partOptions"
         />
       </q-card-section>
@@ -38,6 +38,7 @@ import ZoomPartPicker from 'components/dialog/ZoomPartPicker.vue';
 import { storeToRefs } from 'pinia';
 import { isCoWeek, isMwMeetingDay, isWeMeetingDay } from 'src/helpers/date';
 import { MEDIA_LIST_RESTORED_EVENT } from 'src/helpers/media-undo';
+import { getDayPartCounts } from 'src/helpers/meeting-program';
 import {
   getInitialZoomParts,
   getZoomPartOptions,
@@ -76,7 +77,7 @@ const meeting = computed((): 'mw' | 'we' | null => {
 const partOptions = computed(() =>
   meeting.value
     ? getZoomPartOptions(meeting.value, {
-        counts: selectedDateObject.value?.timerPartCounts,
+        counts: getDayPartCounts(selectedDateObject.value),
         coWeek: isCoWeek(selectedDateObject.value?.date),
       })
     : [],
