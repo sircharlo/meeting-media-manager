@@ -690,6 +690,7 @@
   "mediaRetrievalAndPlaybackDescription": "Kung paano kinukuha, fini-filter, pine-play, ine-export, at iniimbak ang media",
   "medium": "Katamtaman",
   "meeting-current-schedule-updated": "Na-sync na mula sa opisyal na website ang kasalukuyang iskedyul ng pulong.",
+  "meeting-folder-both-dates-have-files": "The meeting of {oldDate} is on {newDate} now, but the shared folder has files for both dates. Move the files you still need to the folder for {newDate}.",
   "meeting-future-schedule-updated": "Na-sync na mula sa opisyal na website ang mga pagbabago sa iskedyul ng mga darating na pulong.",
   "meeting-media-manager": "Meeting Media Manager",
   "meeting-part": "Bahagi ng pulong",
