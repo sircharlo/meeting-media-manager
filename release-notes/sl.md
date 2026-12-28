@@ -4,14 +4,15 @@
 
 Za celoten seznam sprememb med različicami si oglej našo datoteko CHANGELOG.md na GitHubu.
 
-## UPCOMING VERSION
+## PRIHAJAJOČA RAZLIČICA
 
 ### ✨ Nove funkcije
 
-- ✨ **Meeting Timer**: Take the midweek meeting's parts from the week's workbook, with their titles, their number and their lengths, instead of asking how many parts each section has. Lengths and numbers of parts changed by hand are kept.
-- ✨ **Media List**: Group the midweek meeting's media under the title and length of the workbook part it goes with. A part whose media all comes from one publication has its title in that group's header, and media that several parts use is listed under each of them.
-- ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts.
-- ✨ **Media List**: Give the Watchtower Study the color of the week's article, as in the magazine.
+- ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, mute everyone and act on raised hands in Zoom on macOS too, in whichever language Zoom is, with the setup assistant's help. Window layout stays on Windows only. _(beta)_
+- ✨ **Časovnik shodov**: Točke shoda med tednom se prevzamejo iz delovnega zvezka za ta teden, skupaj z njihovimi naslovi, številom in trajanjem, zato ni treba navesti, koliko točk vsebuje posamezen razdelek. Ročno spremenjena trajanja in števila točk se ohranijo.
+- ✨ **Seznam multimedijske vsebine**: Multimedijska vsebina shoda med tednom je razvrščena pod naslov in trajanje točke iz delovnega zvezka, h kateri spada. Če je vsa multimedijska vsebina točke iz ene same publikacije, je naslov točke v glavi te skupine, vsebina, ki jo uporablja več točk, pa je navedena pod vsako od njih.
+- ✨ **Seznam multimedijske vsebine**: Slike za Preučevanje Stražnega stolpa so razvrščene pod odstavke, h katerim spadajo, tako kot točke shoda med tednom.
+- ✨ **Seznam multimedijske vsebine**: Preučevanje Stražnega stolpa dobi barvo članka za ta teden, tako kot v reviji.
 
 ## v26.12.5
 
