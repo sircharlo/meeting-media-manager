@@ -1,22 +1,22 @@
-# Frequently asked questions {#frequently-asked-questions}
+# Mga karaniwang tanong {#frequently-asked-questions}
 
-To learn how to do something, see the menu. If something isn't working, see [Fix a problem](/fix-a-problem).
+Para malaman kung paano gawin ang isang bagay, tingnan ang menu. Kung may hindi gumagana, tingnan ang [Ayusin ang isang problema](/fix-a-problem).
 
-## What is M³? {#what-is-this-app}
+## Ano ang M³? {#what-is-this-app}
 
-Meeting Media Manager, or M³, is a free app for Windows, macOS and Linux. It downloads the songs, pictures and videos of the congregation meetings of Jehovah's Witnesses, and shows them at the Kingdom Hall and on Zoom.
+Ang Meeting Media Manager, o M³, ay isang libreng app para sa Windows, macOS, at Linux. Dina-download nito ang mga awit, larawan, at video para sa mga pulong ng kongregasyon ng mga Saksi ni Jehova, at ipinapakita ang mga ito sa Kingdom Hall at sa Zoom.
 
-It's made by volunteers, in their spare time. Until May 2022, it was called JW Meeting Media Fetcher (JWMMF).
+Ginagawa ito ng mga boluntaryo sa bakanteng oras nila. Hanggang Mayo 2022, JW Meeting Media Fetcher (JWMMF) ang tawag dito.
 
-## Where does the media come from? {#external-dependencies}
+## Saan galing ang media? {#external-dependencies}
 
-Directly from the official website of Jehovah's Witnesses, as in JW Library. No one else chooses or changes it.
+Direkta mula sa opisyal na website ng mga Saksi ni Jehova, gaya ng sa JW Library. Walang ibang pumipili o nagbabago nito.
 
-[Anyone can read M³'s code](https://github.com/sircharlo/meeting-media-manager) to verify this.
+Para matiyak ito, [puwedeng basahin ng sinuman ang code ng M³](https://github.com/sircharlo/meeting-media-manager).
 
-## Does M³ respect the website's Terms of Use? {#terms-of-use}
+## Sinusunod ba ng M³ ang Kasunduan sa Paggamit ng website? {#terms-of-use}
 
-Oo. The [Terms of Use](https://www.jw.org/finder?docid=1011511&prefer=content) of the official website of Jehovah's Witnesses allow this kind of app. Here's the part that applies (emphasis added):
+Oo. Pinapayagan ng [Kasunduan sa Paggamit](https://www.jw.org/finder?docid=1011511&prefer=content) ng opisyal na website ng mga Saksi ni Jehova ang ganitong uri ng app. Ito ang bahaging tungkol dito (amin ang pagdiriin):
 
 > Hindi ka puwedeng:
 >
@@ -24,33 +24,33 @@ Oo. The [Terms of Use](https://www.jw.org/finder?docid=1011511&prefer=content) o
 
 ## Gumagana ba ang M³ sa wika ko? {#language-support}
 
-M³ downloads media in every language of the official website, sign languages included. If something isn't available in yours, it can use [a second language](/settings-guide#fallback-language).
+Nagda-download ang M³ ng media sa bawat wika ng opisyal na website, kasama na ang mga sign language. Kung may hindi available sa wika mo, puwede itong gumamit ng [ikalawang wika](/settings-guide#fallback-language).
 
-Its own buttons and menus are translated into many languages, by volunteers. You can use M³ in one language and show media in another.
+Isinalin ng mga boluntaryo sa maraming wika ang mga button at menu nito. Puwede mong gamitin ang M³ sa isang wika at magpakita ng media sa iba.
 
-## What does M³ know about me or my congregation? {#security-privacy}
+## Ano ang alam ng M³ tungkol sa akin o sa kongregasyon ko? {#security-privacy}
 
-Nananatili sa computer mo ang mga setting at media mo. M³ has no accounts and no ads. When something goes wrong, it sends its developers a report, and leaves out what could identify you or your congregation. The [privacy policy](/privacy) says exactly what.
+Nananatili sa computer mo ang mga setting at media mo. Walang account at walang ad ang M³. Kapag may nangyaring mali, nagpapadala ito ng report sa mga developer nito, at hindi nito isinasama ang anumang puwedeng magpakilala sa iyo o sa kongregasyon mo. Nasa [patakaran sa privacy](/privacy) ang eksaktong detalye.
 
-## How much disk space does it use? {#disk-space}
+## Gaano kalaking disk space ang ginagamit nito? {#disk-space}
 
-Usually between 2 and 10 GB. It depends on the [resolution of the videos](/settings-guide#maximum-resolution), and on whether you download all the songbook videos in advance.
+Karaniwang 2 hanggang 10 GB. Depende ito sa [resolution ng mga video](/settings-guide#maximum-resolution), at kung ida-download mo nang patiuna ang lahat ng video ng songbook.
 
-M³ deletes what it no longer needs by itself, unless you turn off [`app:enableCacheAutoClear`](/settings-guide#enable-cache-auto-clear).
+Kusang dine-delete ng M³ ang hindi na nito kailangan, maliban kung i-off mo ang [`app:enableCacheAutoClear`](/settings-guide#enable-cache-auto-clear).
 
-## Does M³ update itself? {#update-frequency}
+## Kusa bang nag-a-update ang M³? {#update-frequency}
 
-Yes, it looks for a new version each time it's opened. [More about updates](/download#update).
+Oo, naghahanap ito ng bagong bersiyon tuwing bubuksan ito. [Higit pa tungkol sa mga update](/download#update).
 
-## Can I make a donation? {#can-i-make-a-donation-to-the-project}
+## Puwede ba akong magbigay ng donasyon? {#can-i-make-a-donation-to-the-project}
 
-Thank you, but no: donations aren't accepted, and never will be. "Tinanggap ninyo nang walang bayad, ibigay ninyo nang walang bayad." (Matthew 10:8)
+Salamat, pero hindi: hindi tumatanggap ng donasyon ang proyekto, at hindi ito kailanman tatanggap. "Tinanggap ninyo nang walang bayad, ibigay ninyo nang walang bayad." (Mateo 10:8)
 
-## Can I suggest an idea? {#how-can-i-request-a-new-feature-or-enhancement}
+## Puwede ba akong magmungkahi ng ideya? {#how-can-i-request-a-new-feature-or-enhancement}
 
-Please do. If you know what you'd like, [request a feature](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml). If you'd rather talk it over first, [start a discussion](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas).
+Oo naman. Kung alam mo na kung ano ang gusto mo, [humiling ng feature](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml). Kung gusto mo muna itong pag-usapan, [magsimula ng talakayan](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas).
 
-## How can I help? {#support-community}
+## Paano ako makakatulong? {#support-community}
 
-- **With translations**: join [the project on Crowdin](https://crowdin.com/project/meeting-media-manager) and choose your language.
-- **With code**: read the [guide for contributors](https://github.com/sircharlo/meeting-media-manager/blob/master/CONTRIBUTING.md).
+- **Sa pagsasalin**: sumali sa [project sa Crowdin](https://crowdin.com/project/meeting-media-manager) at piliin ang wika mo.
+- **Sa code**: basahin ang [gabay para sa mga contributor](https://github.com/sircharlo/meeting-media-manager/blob/master/CONTRIBUTING.md).

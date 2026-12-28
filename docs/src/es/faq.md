@@ -1,14 +1,14 @@
-# Frequently asked questions {#frequently-asked-questions}
+# Preguntas frecuentes {#frequently-asked-questions}
 
-To learn how to do something, see the menu. If something isn't working, see [Fix a problem](/fix-a-problem).
+Para saber cómo hacer algo, consulta el menú. Si algo no funciona, consulta [Solucionar un problema](/fix-a-problem).
 
-## What is M³? {#what-is-this-app}
+## ¿Qué es M³? {#what-is-this-app}
 
-Meeting Media Manager, or M³, is a free app for Windows, macOS and Linux. It downloads the songs, pictures and videos of the congregation meetings of Jehovah's Witnesses, and shows them at the Kingdom Hall and on Zoom.
+Meeting Media Manager, o M³, es una aplicación gratuita para Windows, macOS y Linux. Descarga las canciones, las imágenes y los videos de las reuniones de congregación de los testigos de Jehová, y los muestra en el Salón del Reino y en Zoom.
 
-It's made by volunteers, in their spare time. Until May 2022, it was called JW Meeting Media Fetcher (JWMMF).
+La hacen voluntarios en su tiempo libre. Hasta mayo de 2022 se llamaba JW Meeting Media Fetcher (JWMMF).
 
-## Where does the media come from? {#external-dependencies}
+## ¿De dónde vienen los archivos multimedia? {#external-dependencies}
 
 Directly from the official website of Jehovah's Witnesses, as in JW Library. No one else chooses or changes it.
 
