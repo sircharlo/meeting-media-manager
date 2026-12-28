@@ -29,6 +29,14 @@ Pe orice sistem, M³ poate acționa scurtătura din Zoom care pornește și opre
 2. În setările M³, la `app:integrations`, activează opțiunea [`app:zoomEnable`](/settings-guide#enable-zoom) și introdu aceeași scurtătură.
 3. Redă un videoclip. Prima dată, Zoom te întreabă ce să partajeze: alege ecranul sau fereastra cu conținutul media și activează **Share sound**.
 
+Pe un Mac, și macOS trebuie să-i permită lui M³ să apese taste în alte programe. Dacă nu se întâmplă nimic în Zoom, deschide **Setările sistemului**, apoi **Confidențialitate și securitate**:
+
+- **macOS 27.3 și versiunile ulterioare**: deschide **System & App Protection Override**, fă clic pe **+**, adaugă Meeting Media Manager, fă clic pe **Choose Apps** și alege Zoom.
+- **macOS 27.0 - 27.2**: deschide **Device Control and Data Access** și activează Meeting Media Manager.
+- **macOS 26 și versiunile anterioare**: deschide **Accesibilitate** și activează Meeting Media Manager.
+
+Apoi închide M³ și deschide-l din nou.
+
 În timpul întrunirii, lasă M³ să oprească partajarea. Dacă o oprești tu în Zoom, M³ nu știe, iar elementul următor face opusul a ceea ce te aștepți.
 
 ## OBS Studio {#obs}

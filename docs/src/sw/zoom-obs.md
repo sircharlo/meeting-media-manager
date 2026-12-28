@@ -29,6 +29,14 @@ Kwenye mfumo wowote, M³ inaweza kubonyeza njia ya mkato ya Zoom ili kuanza na k
 2. Kwenye mipangilio ya M³, chini ya `app:integrations`, washa [`app:zoomEnable`](/settings-guide#enable-zoom) na uweke njia hiyohiyo ya mkato.
 3. Cheza video. Mara ya kwanza, Zoom huuliza ushiriki nini: chagua skrini au dirisha linaloonyesha media, na uwashe **Share sound**.
 
+Kwenye Mac, macOS pia lazima iruhusu M³ kubonyeza vitufe katika programu nyingine. Ikiwa hakuna kinachotokea katika Zoom, fungua **System Settings**, kisha **Privacy & Security**:
+
+- **macOS 27.3 na matoleo mapya zaidi**: fungua **System & App Protection Override**, bofya **+**, ongeza Meeting Media Manager, bofya **Choose Apps** na uchague Zoom.
+- **macOS 27.0 hadi 27.2**: fungua **Device Control and Data Access** na uwashe Meeting Media Manager.
+- **macOS 26 na matoleo ya zamani zaidi**: fungua **Accessibility** na uwashe Meeting Media Manager.
+
+Kisha funga M³ na uifungue tena.
+
 Wakati wa mkutano, acha M³ isimamishe kushiriki. Ukisimamisha mwenyewe katika Zoom, M³ haijui, na kipengele kinachofuata kitafanya kinyume cha unachotarajia.
 
 ## OBS Studio {#obs}

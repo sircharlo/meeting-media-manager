@@ -31,7 +31,7 @@ I media delle settimane successive potrebbero non essere ancora stati pubblicati
 ## Chi è su Zoom non vede i media {#zoom-picture}
 
 - **Con Zoom Meeting Manager**: fai clic sul suo pulsante in basso nella finestra, poi su `app:zoom-check-test-again`. M³ ti dice che cosa non va.
-- **Con la scorciatoia di condivisione**: interrompi la condivisione in Zoom, ferma il media in M³, poi riproducilo di nuovo. La scorciatoia deve essere la stessa in entrambi i programmi, e **Scorciatoia globale** deve essere attivata in Zoom.
+- **Con la scorciatoia di condivisione**: interrompi la condivisione in Zoom, ferma il media in M³, poi riproducilo di nuovo. La scorciatoia deve essere la stessa in entrambi i programmi, e **Scorciatoia globale** deve essere attivata in Zoom. Su un Mac, [anche macOS deve permettere a M³ di premere i tasti](/zoom-obs#zoom-shortcut).
 - **Con OBS Studio**: controlla che la videocamera di Zoom sia **OBS Virtual Camera** e che sia avviata in OBS Studio.
 
 ## Chi è su Zoom non sente i media {#zoom-sound}

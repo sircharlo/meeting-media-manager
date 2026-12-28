@@ -31,7 +31,7 @@ A mídia das próximas semanas talvez ainda não tenha sido publicada. O M³ pro
 ## Quem está no Zoom não vê a mídia {#zoom-picture}
 
 - **Com o Gerenciador de Reuniões do Zoom**: clique no botão dele, na parte de baixo da janela, e depois em `app:zoom-check-test-again`. O M³ diz o que está errado.
-- **Com o atalho de compartilhamento**: pare o compartilhamento no Zoom, pare a mídia no M³ e reproduza de novo. O atalho precisa ser o mesmo nos dois, e a opção **Atalho global** precisa estar ativada no Zoom.
+- **Com o atalho de compartilhamento**: pare o compartilhamento no Zoom, pare a mídia no M³ e reproduza de novo. O atalho precisa ser o mesmo nos dois, e a opção **Atalho global** precisa estar ativada no Zoom. No Mac, [o macOS também precisa permitir que o M³ pressione teclas](/zoom-obs#zoom-shortcut).
 - **Com o OBS Studio**: verifique se a câmera do Zoom é a **OBS Virtual Camera** e se ela foi iniciada no OBS Studio.
 
 ## Quem está no Zoom não ouve a mídia {#zoom-sound}

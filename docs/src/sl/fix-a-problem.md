@@ -31,7 +31,7 @@ Multimedijska vsebina za poznejše tedne morda še ni objavljena. M³ jo znova p
 ## Tisti na Zoomu ne vidijo multimedijske vsebine {#zoom-picture}
 
 - **Z Upraviteljem Zoom shoda**: klikni njegov gumb na dnu okna in nato `app:zoom-check-test-again`. M³ pove, kaj je narobe.
-- **Z bližnjico za deljenje**: ustavi deljenje v Zoomu, ustavi multimedijsko vsebino v M³ in jo nato znova predvajaj. Bližnjica mora biti v obeh programih enaka, v Zoomu pa mora biti zanjo vklopljena možnost **Global shortcut**.
+- **Z bližnjico za deljenje**: ustavi deljenje v Zoomu, ustavi multimedijsko vsebino v M³ in jo nato znova predvajaj. Bližnjica mora biti v obeh programih enaka, v Zoomu pa mora biti zanjo vklopljena možnost **Global shortcut**. V računalniku Mac [mora tudi macOS dovoliti, da M³ pritiska tipke](/zoom-obs#zoom-shortcut).
 - **S programom OBS Studio**: preveri, ali je v Zoomu izbrana kamera **OBS Virtual Camera** in ali je zagnana v programu OBS Studio.
 
 ## Tisti na Zoomu ne slišijo multimedijske vsebine {#zoom-sound}

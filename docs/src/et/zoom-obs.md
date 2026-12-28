@@ -29,6 +29,14 @@ Igas süsteemis saab M³ vajutada Zoomi kiirklahvi, et jagamist alustada ja lõp
 2. Lülita M³ seadete jaotises `app:integrations` sisse [`app:zoomEnable`](/settings-guide#enable-zoom) ja sisesta sama kiirklahv.
 3. Esita mõni video. Esimesel korral küsib Zoom, mida jagada: vali ekraan või aken, mis meediat näitab, ja lülita sisse **Share sound**.
 
+Macis peab ka macOS lubama M³-l teistes programmides klahve vajutada. Kui Zoomis midagi ei juhtu, ava **System Settings** ja seejärel **Privacy & Security**:
+
+- **macOS 27.3 ja uuemad**: ava **System & App Protection Override**, klõpsa **+**, lisa Meeting Media Manager, klõpsa **Choose Apps** ja vali Zoom.
+- **macOS 27.0 kuni 27.2**: ava **Device Control and Data Access** ja lülita Meeting Media Manager sisse.
+- **macOS 26 ja vanemad**: ava **Accessibility** ja lülita Meeting Media Manager sisse.
+
+Seejärel sulge M³ ja ava see uuesti.
+
 Lase koosoleku ajal jagamine lõpetada M³-l. Kui lõpetad selle ise Zoomis, ei saa M³ sellest teada ja järgmise elemendi puhul juhtub vastupidine sellele, mida ootad.
 
 ## OBS Studio {#obs}

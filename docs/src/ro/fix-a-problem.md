@@ -31,7 +31,7 @@ Conținutul media pentru săptămânile următoare poate să nu fie încă publi
 ## Cei de pe Zoom nu văd conținutul media {#zoom-picture}
 
 - **Cu Managerul întrunirilor Zoom**: fă clic pe butonul lui din partea de jos a ferestrei, apoi pe `app:zoom-check-test-again`. M³ îți spune ce nu este în regulă.
-- **Cu scurtătura de partajare**: oprește partajarea în Zoom, oprește elementul media în M³, apoi redă-l din nou. Scurtătura trebuie să fie aceeași în amândouă, iar **Global shortcut** trebuie să fie activată în Zoom.
+- **Cu scurtătura de partajare**: oprește partajarea în Zoom, oprește elementul media în M³, apoi redă-l din nou. Scurtătura trebuie să fie aceeași în amândouă, iar **Global shortcut** trebuie să fie activată în Zoom. Pe un Mac, [și macOS trebuie să-i permită lui M³ să apese taste](/zoom-obs#zoom-shortcut).
 - **Cu OBS Studio**: verifică dacă în Zoom este aleasă camera **OBS Virtual Camera** și dacă este pornită în OBS Studio.
 
 ## Cei de pe Zoom nu aud conținutul media {#zoom-sound}

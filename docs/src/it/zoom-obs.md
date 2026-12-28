@@ -29,6 +29,14 @@ Su qualsiasi sistema, M³ può usare la scorciatoia di Zoom per avviare e interr
 2. Nelle impostazioni di M³, nella sezione `app:integrations`, attiva l'opzione [`app:zoomEnable`](/settings-guide#enable-zoom) e inserisci la stessa scorciatoia.
 3. Riproduci un video. La prima volta, Zoom chiede che cosa condividere: scegli lo schermo o la finestra che mostra i media e attiva **Condividi audio**.
 
+Su un Mac, anche macOS deve permettere a M³ di premere i tasti in altri programmi. Se in Zoom non succede nulla, apri **Impostazioni di sistema**, poi **Privacy e sicurezza**:
+
+- **macOS 27.3 e successivi**: apri **System & App Protection Override**, fai clic su **+**, aggiungi Meeting Media Manager, fai clic su **Choose Apps** e scegli Zoom.
+- **Da macOS 27.0 a 27.2**: apri **Device Control and Data Access** e attiva Meeting Media Manager.
+- **macOS 26 e precedenti**: apri **Accessibilità** e attiva Meeting Media Manager.
+
+Poi esci da M³ e aprilo di nuovo.
+
 Durante l'adunanza, lascia che sia M³ a interrompere la condivisione. Se la interrompi tu in Zoom, M³ non lo sa, e l'elemento successivo fa il contrario di quello che ti aspetti.
 
 ## OBS Studio {#obs}

@@ -34,7 +34,7 @@ Babaen ti folder iti Dropbox, OneDrive, iCloud Drive wenno Google Drive, mabalin
 2. Mangaramid ti M³ iti folder iti uneg dayta para iti tunggal dumteng a gimong, a nanaganan iti petsana, kas iti `2026-03-25 Miercoles`.
 3. Mangikabilka kadagiti file iti folder ti maysa a gimong, manipud iti aniaman a kompiuter. Automatiko a mainayon dagitoy iti dayta a gimong.
 
-If a meeting's date changes, M³ moves its folder to the new date, with the files in it.
+No agbaliw ti petsa ti maysa a gimong, iyakar ti M³ ti folder-na iti baro a petsa, agraman dagiti file iti uneg dayta.
 
 I-set-mo ti folder nga agtalinaed iti kompiuter ti Kingdom Hall, "available offline", tapno adda latta sadiay dagiti file uray awan ti internet.
 

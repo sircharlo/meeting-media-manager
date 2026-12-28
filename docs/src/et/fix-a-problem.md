@@ -31,7 +31,7 @@ Hilisemate nädalate meedia ei pruugi veel avaldatud olla. M³ otsib seda uuesti
 ## Zoomis ei nähta meediat {#zoom-picture}
 
 - **Zoomi koosolekuhalduri puhul**: klõpsa akna allosas selle nuppu ja siis `app:zoom-check-test-again`. M³ ütleb, mis on valesti.
-- **Jagamise kiirklahvi puhul**: lõpeta Zoomis jagamine, peata M³-s meedia ja esita see siis uuesti. Kiirklahv peab mõlemas olema sama ja Zoomis peab olema sisse lülitatud **Global shortcut**.
+- **Jagamise kiirklahvi puhul**: lõpeta Zoomis jagamine, peata M³-s meedia ja esita see siis uuesti. Kiirklahv peab mõlemas olema sama ja Zoomis peab olema sisse lülitatud **Global shortcut**. Macis [peab ka macOS lubama M³-l klahve vajutada](/zoom-obs#zoom-shortcut).
 - **OBS Studio puhul**: kontrolli, kas Zoomi kaameraks on **OBS Virtual Camera** ja kas see on OBS Studios käivitatud.
 
 ## Zoomis ei kuulda meediat {#zoom-sound}

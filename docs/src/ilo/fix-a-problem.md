@@ -31,7 +31,7 @@ Nalabit saan pay a naipablaak ti media para kadagiti sumaruno a lawas. Sapulen m
 ## Saan a makita dagiti adda iti Zoom ti media {#zoom-picture}
 
 - **No Zoom Meeting Manager ti us-usarem**: i-click-mo ti button-na iti baba ti window, sa ti `app:zoom-check-test-again`. Ibaga ti M³ no ania ti problema.
-- **No shortcut a pang-share ti us-usarem**: isardengmo ti panangi-share iti Zoom, isardengmo ti media iti M³, sa i-play-mo manen. Masapul nga agpada ti shortcut kadagiti dua, ken masapul a naka-on ti **Global shortcut** iti Zoom.
+- **No shortcut a pang-share ti us-usarem**: isardengmo ti panangi-share iti Zoom, isardengmo ti media iti M³, sa i-play-mo manen. Masapul nga agpada ti shortcut kadagiti dua, ken masapul a naka-on ti **Global shortcut** iti Zoom. Iti Mac, [masapul met a palubosan ti macOS ti M³ a mangpindut kadagiti key](/zoom-obs#zoom-shortcut).
 - **No OBS Studio ti us-usarem**: siguraduem a ti kamera ti Zoom ket ti **OBS Virtual Camera**, ken nairugi dayta iti OBS Studio.
 
 ## Saan a mangngeg dagiti adda iti Zoom ti media {#zoom-sound}

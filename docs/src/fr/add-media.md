@@ -34,7 +34,7 @@ Un dossier dans Dropbox, OneDrive, iCloud Drive ou Google Drive vous permet de p
 2. M³ y crée un dossier pour chaque réunion à venir, qui porte sa date, comme `2026-03-25 Mercredi`.
 3. Placez des fichiers dans le dossier d'une réunion, depuis n'importe quel ordinateur. Ils s'ajoutent tout seuls à cette réunion.
 
-If a meeting's date changes, M³ moves its folder to the new date, with the files in it.
+Si la date d'une réunion change, M³ déplace son dossier à la nouvelle date, avec les fichiers qu'il contient.
 
 Réglez le dossier pour qu'il reste sur l'ordinateur de la salle, « disponible hors ligne », afin que ses fichiers soient là même sans Internet.
 

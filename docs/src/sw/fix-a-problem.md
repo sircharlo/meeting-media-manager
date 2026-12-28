@@ -31,7 +31,7 @@ Huenda media ya wiki za baadaye bado haijachapishwa. M³ huitafuta tena kila ina
 ## Walio kwenye Zoom hawaoni media {#zoom-picture}
 
 - **Ukitumia Kidhibiti cha Mikutano cha Zoom**: bofya kitufe chake kilicho chini ya dirisha, kisha `app:zoom-check-test-again`. M³ hukuambia tatizo ni nini.
-- **Ukitumia njia ya mkato ya kushiriki**: simamisha kushiriki katika Zoom, simamisha media katika M³, kisha uicheze tena. Njia ya mkato lazima iwe ileile katika zote mbili, na **Global shortcut** lazima iwe imewashwa katika Zoom.
+- **Ukitumia njia ya mkato ya kushiriki**: simamisha kushiriki katika Zoom, simamisha media katika M³, kisha uicheze tena. Njia ya mkato lazima iwe ileile katika zote mbili, na **Global shortcut** lazima iwe imewashwa katika Zoom. Kwenye Mac, [macOS pia lazima iruhusu M³ kubonyeza vitufe](/zoom-obs#zoom-shortcut).
 - **Ukitumia OBS Studio**: hakikisha kwamba kamera ya Zoom ni **OBS Virtual Camera**, na kwamba imeanzishwa katika OBS Studio.
 
 ## Walio kwenye Zoom hawasikii media {#zoom-sound}

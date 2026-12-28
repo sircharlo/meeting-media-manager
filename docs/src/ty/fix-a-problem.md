@@ -31,7 +31,7 @@
 ## ’Aita te feiā i ni’a iā Zoom e ’ite i te media {#zoom-picture}
 
 - **Nā roto i te Fa’atere Putuputura’a Zoom**: ’a pata i ni’a i tōna pitopito i raro i te ha’amāramarama, i muri iho `app:zoom-check-test-again`. E fa’a’ite M³ eaha te fifi.
-- **Nā roto i te pā’atā ’ōpere**: ’a fa’aoti i te ’ōperera’a i roto iā Zoom, ’a fa’aoti i te media i roto iā M³, i muri iho ’a ha’uti fa’ahou i te reira. E ti’a ’ia hō’ē ā pā’atā i roto i nā porotarama e piti, ’e ’ia fa’atupuhia te **Global shortcut** i roto iā Zoom.
+- **Nā roto i te pā’atā ’ōpere**: ’a fa’aoti i te ’ōperera’a i roto iā Zoom, ’a fa’aoti i te media i roto iā M³, i muri iho ’a ha’uti fa’ahou i te reira. E ti’a ’ia hō’ē ā pā’atā i roto i nā porotarama e piti, ’e ’ia fa’atupuhia te **Global shortcut** i roto iā Zoom. I ni’a i te Mac, [e ti’a ato’a iā macOS ’ia fa’ati’a iā M³ ’ia pata i te mau pātene](/zoom-obs#zoom-shortcut).
 - **Nā roto iā OBS Studio**: ’a hi’opo’a ē ’o te **OBS Virtual Camera** te mātini hōho’a a Zoom, ’e ē ’ua ha’amatahia te reira i roto iā OBS Studio.
 
 ## ’Aita te feiā i ni’a iā Zoom e fa’aro’o i te media {#zoom-sound}
