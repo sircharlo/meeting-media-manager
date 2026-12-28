@@ -5,13 +5,14 @@ M³ inaweza kuwaonyesha media wale wanaohudhuria kupitia Zoom wakati uleule inap
 ## Unahitaji ipi? {#which}
 
 - **Zoom peke yake, kwenye Windows**: tumia [Kidhibiti cha Mikutano cha Zoom](#zoom-manager). Hushiriki picha na sauti, na hushughulikia Zoom kabla, wakati na baada ya mkutano.
-- **Zoom peke yake, kwenye Mac au Linux**: tumia [njia ya mkato ya kushiriki](#zoom-shortcut).
+- **Zoom alone, on a Mac**: use the [Zoom Meeting Manager](#zoom-manager) to share the media and take care of Zoom around the meeting, or the [sharing shortcut](#zoom-shortcut).
+- **Zoom alone, on Linux**: use the [sharing shortcut](#zoom-shortcut).
 - **OBS Studio hutuma video ya jumba kwenye Zoom**: [unganisha M³ na OBS Studio](#obs). Hukubadilishia scene, lakini haipitishi sauti.
 - **OBS Studio, lakini video zinakwama-kwama au hazina sauti kwenye Zoom**: tumia zote mbili. [OBS Studio huonyesha picha na Zoom hushiriki video](#both).
 
 ## Kidhibiti cha Mikutano cha Zoom {#zoom-manager}
 
-Kwenye Windows, M³ inaweza kukubonyezea vitufe vya Zoom: kufungua mkutano, kuwasha maikrofoni na kamera, kunyamazisha kila mtu mkutano unapoanza, kuwaruhusu waondoe ukimya baadaye, na kushiriki media. Ni kipya na bado kiko katika beta.
+On Windows and macOS, M³ can work Zoom's buttons for you: open the meeting, turn on the microphone and the camera, mute everyone when the meeting starts, let them unmute afterwards, share the media, and tell you about raised hands. Arranging the windows is only on Windows. The first time Zoom shares sound on a Mac, it may ask for the Mac's administrator password, to install its audio device. Ni kipya na bado kiko katika beta.
 
 1. Fungua mkutano wa kutaniko lako katika Zoom, ukiwa mwenyeji wake.
 2. Kwenye mipangilio, chini ya `app:integrations`, washa [`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable).
