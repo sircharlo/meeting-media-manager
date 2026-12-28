@@ -29,6 +29,14 @@ Auf jedem System kann M³ das Tastenkürzel von Zoom auslösen, um das Teilen zu
 2. Schalten Sie in den Einstellungen von M³ unter `app:integrations` die Option [`app:zoomEnable`](/settings-guide#enable-zoom) ein und geben Sie dasselbe Tastenkürzel ein.
 3. Spielen Sie ein Video ab. Beim ersten Mal fragt Zoom, was geteilt werden soll: Wählen Sie den Bildschirm oder das Fenster mit den Medien und schalten Sie **Ton freigeben** ein.
 
+Auf einem Mac muss auch macOS M³ erlauben, in anderen Programmen Tasten zu drücken. Wenn in Zoom nichts passiert, öffnen Sie die **Systemeinstellungen** und dann **Datenschutz & Sicherheit**:
+
+- **macOS 27.3 und neuer**: Öffnen Sie **System & App Protection Override**, klicken Sie auf **+**, fügen Sie Meeting Media Manager hinzu, klicken Sie auf **Choose Apps** und wählen Sie Zoom.
+- **macOS 27.0 bis 27.2**: Öffnen Sie **Device Control and Data Access** und schalten Sie Meeting Media Manager ein.
+- **macOS 26 und älter**: Öffnen Sie **Bedienungshilfen** und schalten Sie Meeting Media Manager ein.
+
+Beenden Sie dann M³ und öffnen Sie es wieder.
+
 Lassen Sie während der Zusammenkunft M³ das Teilen beenden. Wenn Sie es selbst in Zoom beenden, weiß M³ das nicht, und beim nächsten Element passiert das Gegenteil von dem, was Sie erwarten.
 
 ## OBS Studio {#obs}
