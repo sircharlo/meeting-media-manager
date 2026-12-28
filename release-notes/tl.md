@@ -8,7 +8,7 @@ Para makita ang buong listahan ng mga pagbabago sa pagitan ng mga bersiyon, ting
 
 ### ✨ Mga Bagong Feature
 
-- ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, mute everyone and act on raised hands in Zoom on macOS too, in whichever language Zoom is, with the setup assistant's help. Window layout stays on Windows only. _(beta)_
+- ✨ **Zoom Meeting Manager**: Buksan ang meeting, i-share ang media, i-on o i-off ang mikropono at camera, i-mute ang lahat, at tugunan ang mga nakataas na kamay sa Zoom sa macOS din, anuman ang wika ng Zoom, sa tulong ng setup assistant. Sa Windows pa rin lang available ang layout ng window. _(beta)_
 - ✨ **Timer ng Pulong**: Kinukuha ang mga bahagi ng pulong sa gitnang sanlinggo mula sa workbook para sa linggong iyon, kasama ang mga pamagat, bilang, at haba ng mga ito, sa halip na itanong kung ilan ang bahagi sa bawat seksiyon. Pinananatili ang haba at bilang ng mga bahagi na manu-manong binago.
 - ✨ **Listahan ng Media**: Nakagrupo ang media ng pulong sa gitnang sanlinggo sa ilalim ng pamagat at haba ng bahagi sa workbook kung saan ito kabilang. Kung galing sa iisang publikasyon ang lahat ng media ng isang bahagi, nasa header ng grupong iyon ang pamagat ng bahagi, at ang media na ginagamit sa ilang bahagi ay nakalista sa ilalim ng bawat isa sa mga ito.
 - ✨ **Listahan ng Media**: Nakagrupo ang mga larawan ng Pag-aaral sa Bantayan sa ilalim ng mga parapo kung saan kabilang ang mga ito, gaya ng mga bahagi ng pulong sa gitnang sanlinggo.
