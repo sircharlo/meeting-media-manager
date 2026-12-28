@@ -8,7 +8,7 @@ A verziók közötti változások teljes listáját megtalálja a GitHubon talá
 
 ### ✨ Új funkciók
 
-- ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, mute everyone and act on raised hands in Zoom on macOS too, in whichever language Zoom is, with the setup assistant's help. Window layout stays on Windows only. _(beta)_
+- ✨ **Zoom-értekezletkezelő**: Nyissa meg az értekezletet, ossza meg a médiát, kapcsolja a mikrofont és a kamerát, némítson el mindenkit, és kezelje a felemelt kezeket a Zoomban macOS-en is, bármilyen nyelvű a Zoom, a beállítási segéd segítségével. Az ablakelrendezés továbbra is csak Windowson érhető el. _(béta)_
 - ✨ **Összejöveteli időzítő**: A hét közbeni összejövetel programrészei a heti munkafüzetből származnak, a címükkel, a számukkal és a hosszukkal együtt, így nem kell megadni, hány programrész van az egyes szakaszokban. A programrészek kézzel módosított hossza és száma megmarad.
 - ✨ **Médialista**: A hét közbeni összejövetel médiaelemei annak a munkafüzetbeli programrésznek a címe és hossza alatt vannak csoportosítva, amelyikhez tartoznak. Ha egy programrész összes médiaeleme egyetlen kiadványból származik, a címe annak a csoportnak a fejlécében látható, a több programrészhez is használt médiaelemek pedig mindegyik alatt szerepelnek.
 - ✨ **Médialista**: Az Őrtorony-tanulmányozás képei azok alatt a bekezdések alatt vannak csoportosítva, amelyekhez tartoznak, ahogyan a hét közbeni összejövetel programrészei is.
