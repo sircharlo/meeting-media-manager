@@ -23,9 +23,11 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - 🐞 **Media Display**: Show the Chinese publication titles in **Exclude videos from these publications during the Congregation Bible Study** as plain text, instead of with the HTML code of their pinyin, and find them when their title is typed.
 - 🐞 **Media Display**: Keep the media window in the list of windows Zoom can share on macOS when it's full screen.
 - 🐞 **Media Display**: Keep the media window **Windowed** when M³ restarts, or when a screen is connected or disconnected, if that's what was chosen, instead of making it full screen on the other screen.
+- 🐞 **Meeting Schedule**: Pick up a congregation's upcoming schedule change from the official website again, and set it in the profile with its date, so it doesn't have to be entered by hand on each computer.
 - 🐞 **Meeting Schedule**: When checking for schedule updates while a schedule change is already set, say so with its date, instead of asking to check the internet connection and the congregation name.
 - 🐞 **Zoom Meeting Manager**: Keep muting and unmuting your microphone in Zoom when a screen share ends at that very moment, instead of showing an error.
 - 🐞 **Zoom Meeting Manager**: Keep muting, unmuting and lowering the hands of participants on computers where Zoom adds a **Profile** button to their row in its participants list.
+- 🐞 **Pinyin Songs**: Keep the pinyin toggle on when M³ is closed with it on and started again, instead of showing it as off while the pinyin songs are still in use. Keep it in step with each profile's media when switching profiles.
 
 ## v26.12.5
 

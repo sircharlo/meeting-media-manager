@@ -697,7 +697,7 @@
   "meetingQuickActionsAllowDismiss": "Consenti di chiudere i pannelli",
   "meetingQuickActionsAllowDismiss-explain": "Quando questa opzione è disattivata, i pannelli prima e dopo l'adunanza non possono essere chiusi. Si chiudono comunque da soli dopo l'adunanza.",
   "meeting-schedule-already-up-to-date": "Il programma delle adunanze è già aggiornato rispetto al sito ufficiale.",
-  "meeting-schedule-change-already-set": "A meeting schedule change is already set for {date}, so M³ didn’t check the official website. It will check again after that.",
+  "meeting-schedule-change-already-set": "È già prevista una modifica dell'orario delle adunanze ({date}), quindi M³ non ha controllato il sito ufficiale. Lo controllerà di nuovo dopo questa modifica.",
   "meeting-schedule-change-applied": "È stato applicato un cambiamento dell'orario delle adunanze.",
   "meeting-schedule-sync-unavailable": "Impossibile controllare sul sito ufficiale gli aggiornamenti del programma delle adunanze. Assicurati di essere online e che il nome della tua congregazione sia impostato correttamente.",
   "meeting-song-check-add-song": "Aggiungi il cantico",

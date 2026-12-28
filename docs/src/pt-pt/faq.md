@@ -1,22 +1,22 @@
-# Frequently asked questions {#frequently-asked-questions}
+# Perguntas frequentes {#frequently-asked-questions}
 
-To learn how to do something, see the menu. If something isn't working, see [Fix a problem](/fix-a-problem).
+Para saber como fazer algo, consulte o menu. Se algo não estiver a funcionar, consulte [Resolver um problema](/fix-a-problem).
 
-## What is M³? {#what-is-this-app}
+## O que é o M³? {#what-is-this-app}
 
-Meeting Media Manager, or M³, is a free app for Windows, macOS and Linux. It downloads the songs, pictures and videos of the congregation meetings of Jehovah's Witnesses, and shows them at the Kingdom Hall and on Zoom.
+O Meeting Media Manager, ou M³, é uma aplicação gratuita para Windows, macOS e Linux. Descarrega os cânticos, as imagens e os vídeos das reuniões de congregação das Testemunhas de Jeová e mostra-os no Salão do Reino e no Zoom.
 
-It's made by volunteers, in their spare time. Until May 2022, it was called JW Meeting Media Fetcher (JWMMF).
+É feito por voluntários, nos seus tempos livres. Até maio de 2022, chamava-se JW Meeting Media Fetcher (JWMMF).
 
-## Where does the media come from? {#external-dependencies}
+## De onde vem a multimédia? {#external-dependencies}
 
-Directly from the official website of Jehovah's Witnesses, as in JW Library. No one else chooses or changes it.
+Diretamente do site oficial das Testemunhas de Jeová, tal como na JW Library. Mais ninguém a escolhe nem a altera.
 
-[Anyone can read M³'s code](https://github.com/sircharlo/meeting-media-manager) to verify this.
+[Qualquer pessoa pode ler o código do M³](https://github.com/sircharlo/meeting-media-manager) para o confirmar.
 
-## Does M³ respect the website's Terms of Use? {#terms-of-use}
+## O M³ respeita os Termos de Utilização do site? {#terms-of-use}
 
-Sim. The [Terms of Use](https://www.jw.org/finder?docid=1011511&prefer=content) of the official website of Jehovah's Witnesses allow this kind of app. Here's the part that applies (emphasis added):
+Sim. Os [Termos de Utilização](https://www.jw.org/finder?docid=1011511&prefer=content) do site oficial das Testemunhas de Jeová permitem este tipo de aplicação. Aqui está o excerto que se aplica (ênfase adicionada):
 
 > Não pode:
 >
@@ -24,33 +24,33 @@ Sim. The [Terms of Use](https://www.jw.org/finder?docid=1011511&prefer=content) 
 
 ## O M³ funciona na minha língua? {#language-support}
 
-M³ downloads media in every language of the official website, sign languages included. If something isn't available in yours, it can use [a second language](/settings-guide#fallback-language).
+O M³ descarrega multimédia em todas as línguas do site oficial, incluindo as línguas gestuais. Se algo não estiver disponível na sua, pode usar [uma segunda língua](/settings-guide#fallback-language).
 
-Its own buttons and menus are translated into many languages, by volunteers. You can use M³ in one language and show media in another.
+Os botões e os menus do M³ são traduzidos para muitas línguas, por voluntários. Pode utilizar o M³ numa língua e mostrar a multimédia noutra.
 
-## What does M³ know about me or my congregation? {#security-privacy}
+## O que sabe o M³ sobre mim ou sobre a minha congregação? {#security-privacy}
 
-As suas definições e a sua multimédia ficam no seu computador. M³ has no accounts and no ads. When something goes wrong, it sends its developers a report, and leaves out what could identify you or your congregation. The [privacy policy](/privacy) says exactly what.
+As suas definições e a sua multimédia ficam no seu computador. O M³ não tem contas nem anúncios. Quando algo corre mal, envia um relatório aos programadores, sem incluir o que o possa identificar a si ou à sua congregação. A [política de privacidade](/privacy) diz exatamente o que é enviado.
 
-## How much disk space does it use? {#disk-space}
+## Quanto espaço em disco utiliza? {#disk-space}
 
-Usually between 2 and 10 GB. It depends on the [resolution of the videos](/settings-guide#maximum-resolution), and on whether you download all the songbook videos in advance.
+Normalmente, entre 2 e 10 GB. Depende da [resolução dos vídeos](/settings-guide#maximum-resolution) e de descarregar ou não todos os vídeos do cancioneiro com antecedência.
 
-M³ deletes what it no longer needs by itself, unless you turn off [`app:enableCacheAutoClear`](/settings-guide#enable-cache-auto-clear).
+O M³ elimina sozinho o que já não é necessário, a não ser que desative a opção [`app:enableCacheAutoClear`](/settings-guide#enable-cache-auto-clear).
 
-## Does M³ update itself? {#update-frequency}
+## O M³ atualiza-se sozinho? {#update-frequency}
 
-Yes, it looks for a new version each time it's opened. [More about updates](/download#update).
+Sim, procura uma nova versão sempre que é aberto. [Mais sobre as atualizações](/download#update).
 
-## Can I make a donation? {#can-i-make-a-donation-to-the-project}
+## Posso fazer um donativo? {#can-i-make-a-donation-to-the-project}
 
-Thank you, but no: donations aren't accepted, and never will be. "Vocês receberam de graça; portanto, deem de graça." (Matthew 10:8)
+Obrigado, mas não: os donativos não são aceites, nem nunca serão. "Vocês receberam de graça; portanto, deem de graça." (Mateus 10:8)
 
-## Can I suggest an idea? {#how-can-i-request-a-new-feature-or-enhancement}
+## Posso sugerir uma ideia? {#how-can-i-request-a-new-feature-or-enhancement}
 
-Please do. If you know what you'd like, [request a feature](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml). If you'd rather talk it over first, [start a discussion](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas).
+Claro que sim! Se já souber o que gostaria, [peça uma funcionalidade](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml). Se preferir conversar primeiro sobre a ideia, [abra uma discussão](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas).
 
-## How can I help? {#support-community}
+## Como posso ajudar? {#support-community}
 
-- **With translations**: join [the project on Crowdin](https://crowdin.com/project/meeting-media-manager) and choose your language.
-- **With code**: read the [guide for contributors](https://github.com/sircharlo/meeting-media-manager/blob/master/CONTRIBUTING.md).
+- **Com traduções**: junte-se ao [projeto no Crowdin](https://crowdin.com/project/meeting-media-manager) e escolha a sua língua.
+- **Com código**: leia o [guia de contribuição](https://github.com/sircharlo/meeting-media-manager/blob/master/CONTRIBUTING.md).
