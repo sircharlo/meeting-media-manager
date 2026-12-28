@@ -11,8 +11,8 @@ import {
 } from 'node:child_process';
 import { createInterface } from 'node:readline';
 
-// Runs the Zoom helper (src-electron/zoom-helper/zoom-helper.ps1) and talks
-// to it over stdin/stdout: one JSON request per line, one JSON reply per
+// Runs the Zoom helper (src-electron/zoom-helper/zoom-helper.ps1 on Windows,
+// src-electron/zoom-helper-mac on macOS) and talks to it over stdin/stdout: one JSON request per line, one JSON reply per
 // line. Requests go one at a time, since every Zoom action moves focus and
 // two at once would close each other's menus.
 //
@@ -89,9 +89,32 @@ export const isZoomCommand = (value: unknown): value is ZoomCommand =>
   typeof value.type === 'string' &&
   COMMAND_TYPES.has(value.type as ZoomCommandType);
 
+/** How to run the helper: a PowerShell script, or a program of its own. */
+const getHelperCommand = ({
+  cacheDir,
+  kind,
+  scriptPath,
+}: ZoomHelperProcessOptions): { args: string[]; file: string } =>
+  kind === 'program'
+    ? { args: [], file: scriptPath }
+    : {
+        args: [
+          '-NoProfile',
+          '-NonInteractive',
+          '-ExecutionPolicy',
+          'Bypass',
+          '-File',
+          scriptPath,
+          ...(cacheDir ? ['-CacheDir', cacheDir] : []),
+        ],
+        file: 'powershell.exe',
+      };
+
 export interface ZoomHelperProcessOptions {
   /** Where the helper keeps the UI Automation interop it generates. */
   cacheDir?: string;
+  /** What `scriptPath` is: a PowerShell script (Windows) unless said otherwise. */
+  kind?: 'powershell' | 'program';
   onExit?: (code: null | number) => void;
   /** The helper's log lines (its stderr). */
   onLog?: (line: string) => void;
@@ -172,14 +195,16 @@ export class ZoomHelperProcess {
 
   private launch(): Promise<ZoomHelperStartResult> {
     const {
-      cacheDir,
+      kind,
       onExit,
       onLog,
       onReady,
-      scriptPath,
       spawn = nodeSpawn,
       startTimeoutMs = DEFAULT_START_TIMEOUT_MS,
     } = this.options;
+    const command = getHelperCommand(this.options);
+    const notFoundError =
+      kind === 'program' ? 'helper-not-started' : 'powershell-not-found';
 
     return new Promise((resolve) => {
       let startResult: null | ZoomHelperStartResult = null;
@@ -193,23 +218,11 @@ export class ZoomHelperProcess {
 
       let child: ChildProcessWithoutNullStreams;
       try {
-        child = spawn(
-          'powershell.exe',
-          [
-            '-NoProfile',
-            '-NonInteractive',
-            '-ExecutionPolicy',
-            'Bypass',
-            '-File',
-            scriptPath,
-            ...(cacheDir ? ['-CacheDir', cacheDir] : []),
-          ],
-          { windowsHide: true },
-        );
+        child = spawn(command.file, command.args, { windowsHide: true });
       } catch (error) {
         resolve({
           detail: String(error),
-          error: 'powershell-not-found',
+          error: notFoundError,
           ok: false,
         });
         return;
@@ -283,7 +296,7 @@ export class ZoomHelperProcess {
       child.on('error', (error) => {
         finishStart({
           detail: error.message,
-          error: 'powershell-not-found',
+          error: notFoundError,
           ok: false,
         });
       });

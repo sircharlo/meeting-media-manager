@@ -48,9 +48,11 @@ import {
   type ZoomChecklistState,
 } from './meeting-quick-actions';
 import { createTemporaryNotification } from './notifications';
+import { isZoomOnMac, isZoomSettingOn } from './zoom-support';
 
-// The Zoom Meeting Manager drives the Zoom desktop app through a UI
-// Automation helper (src-electron/zoom-helper), which performs each action
+// The Zoom Meeting Manager drives the Zoom desktop app through a helper
+// (src-electron/zoom-helper on Windows, zoom-helper-mac on macOS, which
+// can't read the participants list or arrange windows yet), which performs each action
 // below in one go. Every action resolves to a ZoomCommandResult rather than
 // throwing, so a missing Zoom window or a Zoom update never breaks M³'s own
 // flows.
@@ -1158,7 +1160,14 @@ export const getZoomPostMeetingSequenceOutcome = (
  * zoom-meeting-day.ts.)
  */
 export const automateZoomMeetingSettings = async () => {
-  if (!getSettings()?.zoomMeetingManagerAutomateMeetingAudioSettings) return;
+  if (
+    !isZoomSettingOn(
+      getSettings(),
+      'zoomMeetingManagerAutomateMeetingAudioSettings',
+    )
+  ) {
+    return;
+  }
   if (!(await zoomAutomationsAllowed('Zoom meeting settings'))) return;
   await runZoomMeetingSequence();
 };
@@ -1169,7 +1178,12 @@ export const automateZoomMeetingSettings = async () => {
  * it when background music starts: see zoom-meeting-day.ts.)
  */
 export const automateZoomPostMeetingSettings = async () => {
-  if (!getSettings()?.zoomMeetingManagerAutomatePostMeetingAudioSettings) {
+  if (
+    !isZoomSettingOn(
+      getSettings(),
+      'zoomMeetingManagerAutomatePostMeetingAudioSettings',
+    )
+  ) {
     return;
   }
   if (!(await zoomAutomationsAllowed('Zoom before/after-meeting settings'))) {
@@ -1383,7 +1397,7 @@ const mutesHostMicForMedia = () => {
   return (
     !!settings?.zoomMeetingManagerEnable &&
     !!settings.zoomMeetingManagerAutomateMediaSharing &&
-    !!settings.zoomMeetingManagerMuteHostMicDuringMedia
+    isZoomSettingOn(settings, 'zoomMeetingManagerMuteHostMicDuringMedia')
   );
 };
 
@@ -2117,6 +2131,8 @@ export const getZoomShareEntries = async (): Promise<{
   more: string[];
   toolbar: string[];
 }> => {
+  // Nothing to pick on macOS: M³ finds Share by its identifier.
+  if (isZoomOnMac()) return { more: [], toolbar: [] };
   const result = await runCommand({ type: 'share-entries' });
   if (!result.ok) return { more: [], toolbar: [] };
   return { more: result.moreEntries ?? [], toolbar: result.entries ?? [] };

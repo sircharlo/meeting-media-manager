@@ -220,7 +220,8 @@ export interface ZoomHelperStartResult {
    * `powershell-restricted`, `powershell-broken` (PowerShell itself fails
    * to start), `helper-blocked` (Windows App Control refuses the files the
    * helper generates), `helper-not-compiled`, `helper-start-timeout`,
-   * `helper-exited`.
+   * `helper-exited`, `macos-permission-missing` (macOS doesn't let M³ control
+   * other apps).
    */
   error?: string;
   ok: boolean;

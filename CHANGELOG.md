@@ -6,6 +6,10 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 
 ## UPCOMING VERSION
 
+### ✨ New Features
+
+- ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, and mute everyone in Zoom automatically on macOS too, in whichever language Zoom is, with the setup assistant's help. Raised hands and window layout stay on Windows only for now. _(beta)_
+
 ### 🛠️ Improvements and Tweaks
 
 - 🛠️ **Remote View**: Show **Show raised hands from Zoom** and **Always show raised hands as a list** greyed out until the Zoom Meeting Manager's raised-hand helper is on, with a link to the setting to turn on first, instead of hiding them, so the remote view's raised hands can be found from its own settings.

@@ -107,6 +107,31 @@ describe('ZoomHelperProcess', () => {
     );
   });
 
+  it("runs macOS's helper, a program, by itself", async () => {
+    const { helper, spawn } = createHelper({
+      kind: 'program',
+      scriptPath: '/M3.app/zoom-helper',
+    });
+
+    expect(await startReady(helper)).toEqual({ ok: true });
+    expect(spawn).toHaveBeenCalledWith('/M3.app/zoom-helper', [], {
+      windowsHide: true,
+    });
+  });
+
+  it("doesn't blame PowerShell when macOS's helper can't run", async () => {
+    const { helper } = createHelper({ kind: 'program' });
+    const started = helper.start();
+    await vi.waitFor(() => expect(fakes).toHaveLength(1));
+    fakes[0]?.emit('error', new Error('spawn EACCES'));
+
+    expect(await started).toEqual({
+      detail: 'spawn EACCES',
+      error: 'helper-not-started',
+      ok: false,
+    });
+  });
+
   it('reports why the helper could not start', async () => {
     const onReady = vi.fn();
     const { helper } = createHelper({ onReady });

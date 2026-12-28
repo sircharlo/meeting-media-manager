@@ -42,10 +42,23 @@ export function getDevRepoPath(relativePath: string): string {
   return join(devRepoRoot, relativePath);
 }
 
-const getZoomHelperScriptPath = () =>
+/** The systems M³ has a Zoom helper for. */
+const IS_SUPPORTED = PLATFORM === 'win32' || PLATFORM === 'darwin';
+const IS_MAC = PLATFORM === 'darwin';
+
+// macOS's is a compiled program (scripts/build-zoom-helper-mac.mjs).
+const getMacHelperPath = () =>
+  IS_DEV
+    ? getDevRepoPath('build/zoom-helper-mac/zoom-helper')
+    : join(process.resourcesPath, 'zoom-helper', 'zoom-helper');
+
+const getWindowsHelperPath = () =>
   IS_DEV
     ? getDevRepoPath('src-electron/zoom-helper/zoom-helper.ps1')
     : join(process.resourcesPath, 'zoom-helper', 'zoom-helper.ps1');
+
+const getZoomHelperPath = () =>
+  IS_MAC ? getMacHelperPath() : getWindowsHelperPath();
 
 // The helper caches a file about 70 characters deeper than its cache folder,
 // and Windows PowerShell can't write a path past 260 characters: from a
@@ -66,7 +79,8 @@ let helper: null | ZoomHelperProcess = null;
 
 const getHelper = () => {
   helper ??= new ZoomHelperProcess({
-    cacheDir: getCacheDir(),
+    cacheDir: IS_MAC ? undefined : getCacheDir(),
+    kind: IS_MAC ? 'program' : 'powershell',
     onExit: (code) => {
       logToWindow(
         mainWindowInfo.mainWindow,
@@ -91,17 +105,17 @@ const getHelper = () => {
         'info',
       );
     },
-    scriptPath: getZoomHelperScriptPath(),
+    scriptPath: getZoomHelperPath(),
   });
   return helper;
 };
 
-const WINDOWS_ONLY = { error: 'windows-only', ok: false } as const;
+const NOT_SUPPORTED = { error: 'windows-only', ok: false } as const;
 // The helper's files didn't ship with this build (or were removed, e.g. by
 // an antivirus), which PowerShell would only report as a failed start.
 const HELPER_MISSING = { error: 'helper-missing', ok: false } as const;
 
-const isHelperMissing = () => !existsSync(getZoomHelperScriptPath());
+const isHelperMissing = () => !existsSync(getZoomHelperPath());
 
 export async function restartZoomHelper(): Promise<ZoomHelperStartResult> {
   stopZoomHelper();
@@ -112,13 +126,13 @@ export async function restartZoomHelper(): Promise<ZoomHelperStartResult> {
 export function runZoomHelperCommand(
   command: ZoomCommand,
 ): Promise<ZoomCommandResult> {
-  if (PLATFORM !== 'win32') return Promise.resolve(WINDOWS_ONLY);
+  if (!IS_SUPPORTED) return Promise.resolve(NOT_SUPPORTED);
   if (isHelperMissing()) return Promise.resolve(HELPER_MISSING);
   return getHelper().request(command);
 }
 
 export async function startZoomHelper(): Promise<ZoomHelperStartResult> {
-  if (PLATFORM !== 'win32') return WINDOWS_ONLY;
+  if (!IS_SUPPORTED) return NOT_SUPPORTED;
   const result: ZoomHelperStartResult = isHelperMissing()
     ? HELPER_MISSING
     : await getHelper().start();

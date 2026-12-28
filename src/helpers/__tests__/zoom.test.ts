@@ -121,8 +121,10 @@ vi.mock('stores/zoom-state', () => ({
   useZoomStateStore: () => zoomState,
 }));
 
+const { platformIs } = vi.hoisted(() => ({ platformIs: { mac: false } }));
 vi.mock('quasar', () => ({
   Dialog: { create: vi.fn(() => ({ onOk: vi.fn() })) },
+  Platform: { is: platformIs },
 }));
 
 vi.mock('src/helpers/error-catcher', () => ({ errorCatcher: vi.fn() }));
@@ -870,6 +872,23 @@ describe('Zoom automations and the startup check', () => {
     expect(await automateZoomMediaSharing(true)).toBe(false);
 
     expect(notifyMock).not.toHaveBeenCalled();
+  });
+
+  // A profile set up on Windows, brought over to a Mac.
+  it('run on macOS too', async () => {
+    const { automateZoomMeetingSettings, automateZoomPostMeetingSettings } =
+      await import('../zoom');
+    currentSettings.zoomMeetingManagerAutomateMeetingAudioSettings = true;
+    currentSettings.zoomMeetingManagerAutomatePostMeetingAudioSettings = true;
+    platformIs.mac = true;
+    try {
+      await automateZoomMeetingSettings();
+      expect(commandTypes()).toContain('join-audio');
+      await automateZoomPostMeetingSettings();
+      expect(commandTypes()).toContain('leave-audio');
+    } finally {
+      platformIs.mac = false;
+    }
   });
 
   it('wait for a check in progress, which uses Zoom too', async () => {

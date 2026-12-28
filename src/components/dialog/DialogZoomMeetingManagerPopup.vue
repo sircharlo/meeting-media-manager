@@ -115,7 +115,12 @@
       </p>
       <div class="row q-px-md q-col-gutter-xs">
         <div
-          v-if="currentSettings?.zoomMeetingManagerAutomateMeetingAudioSettings"
+          v-if="
+            isZoomSettingOn(
+              currentSettings,
+              'zoomMeetingManagerAutomateMeetingAudioSettings',
+            )
+          "
           class="col-12"
         >
           <q-btn
@@ -139,7 +144,10 @@
         </div>
         <div
           v-if="
-            currentSettings?.zoomMeetingManagerAutomatePostMeetingAudioSettings
+            isZoomSettingOn(
+              currentSettings,
+              'zoomMeetingManagerAutomatePostMeetingAudioSettings',
+            )
           "
           class="col-12"
         >
@@ -167,7 +175,9 @@
       </div>
     </template>
 
-    <template v-if="currentSettings?.zoomMeetingManagerHandAlert">
+    <template
+      v-if="isZoomSettingOn(currentSettings, 'zoomMeetingManagerHandAlert')"
+    >
       <p class="card-section-title text-dark-grey row q-px-md q-pt-sm">
         {{ t('zoom-raised-hands') }}
       </p>
@@ -339,7 +349,7 @@
         />
         <!-- Not until M³ has looked: it may be open already -->
         <q-btn
-          v-else
+          v-else-if="footerAction === 'launch'"
           class="col"
           color="primary"
           :disable="searchingForWindow"
@@ -348,6 +358,7 @@
           unelevated
           @click="launchZoomMeeting(meetingId)"
         />
+        <q-space v-else />
         <q-btn
           :aria-label="t('more-options')"
           class="btn-tonal"
@@ -455,6 +466,10 @@ import {
 } from 'src/helpers/zoom-display-setup';
 import { arrangeZoomWindows } from 'src/helpers/zoom-layout';
 import { runZoomStartupCheck } from 'src/helpers/zoom-startup-check';
+import {
+  isZoomSettingOn,
+  isZoomSettingSupported,
+} from 'src/helpers/zoom-support';
 import { parseZoomMeetingId } from 'src/utils/zoom';
 import { useAppSettingsStore } from 'stores/app-settings';
 import { useCurrentStateStore } from 'stores/current-state';
@@ -464,7 +479,7 @@ import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 
-type FooterAction = 'arrange' | 'launch' | 'layout' | 'settings';
+type FooterAction = 'arrange' | 'launch' | 'layout' | 'none' | 'settings';
 type ZoomAction = 'meeting' | 'postMeeting';
 
 const MAIN_WINDOW_POLL_INTERVAL_MS = 5000;
@@ -595,8 +610,14 @@ const meetingId = computed(
 
 const showMeetingSettingsSection = computed(
   () =>
-    !!currentSettings.value?.zoomMeetingManagerAutomateMeetingAudioSettings ||
-    !!currentSettings.value?.zoomMeetingManagerAutomatePostMeetingAudioSettings,
+    isZoomSettingOn(
+      currentSettings.value,
+      'zoomMeetingManagerAutomateMeetingAudioSettings',
+    ) ||
+    isZoomSettingOn(
+      currentSettings.value,
+      'zoomMeetingManagerAutomatePostMeetingAudioSettings',
+    ),
 );
 
 const meetingFound = computed(() => !!meeting.value?.found);
@@ -606,7 +627,11 @@ const searchingForWindow = computed(
 );
 
 const footerAction = computed<FooterAction>(() => {
-  if (meetingFound.value) return zoomLayout.enabled ? 'arrange' : 'layout';
+  if (meetingFound.value) {
+    if (!isZoomSettingSupported('zoomMeetingManagerWindowLayout'))
+      return 'none';
+    return zoomLayout.enabled ? 'arrange' : 'layout';
+  }
   return meetingId.value ? 'launch' : 'settings';
 });
 

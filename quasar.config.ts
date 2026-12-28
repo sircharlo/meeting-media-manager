@@ -258,6 +258,18 @@ export default defineConfig((ctx) => {
             NSScreenCaptureUsageDescription:
               'Screen recording access is required in order to use the website mirroring feature. Please note that this app will never record your screen content.',
           },
+          // The Zoom Meeting Manager's helper, which `yarn build` compiles into
+          // a universal binary (scripts/build-zoom-helper-mac.mjs). An
+          // absolute path, like the Windows one's below.
+          extraResources: [
+            {
+              filter: ['zoom-helper'],
+              from: fileURLToPath(
+                new URL('./build/zoom-helper-mac', import.meta.url),
+              ),
+              to: 'zoom-helper',
+            },
+          ],
           // robotjs ships Node-API prebuilds for darwin-x64 and darwin-arm64
           // that node-gyp-build picks at runtime. @electron/rebuild only
           // recognises the arm64 one under an "armv8.node" name, so it

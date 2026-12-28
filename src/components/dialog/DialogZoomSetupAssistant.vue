@@ -58,6 +58,9 @@
             <p class="text-caption text-grey q-mt-md">
               {{ t('zoom-setup-requirements') }}
             </p>
+            <p v-if="onMac" class="text-caption text-grey">
+              {{ t('zoom-setup-macos-limits') }}
+            </p>
             <StatusRow
               :status="helperStatus"
               :text="
@@ -68,6 +71,15 @@
                     : t('zoom-setup-helper-checking')
               "
             >
+              <q-btn
+                v-if="helperStatus === 'failed' && macPermissionMissing"
+                color="primary"
+                dense
+                flat
+                :label="t('open-system-settings')"
+                no-caps
+                @click="openMacPermission"
+              />
               <q-btn
                 v-if="helperStatus === 'failed'"
                 color="primary"
@@ -454,7 +466,10 @@
               <div
                 v-if="
                   !currentSettings.enableMusicButton &&
-                  currentSettings.zoomMeetingManagerAutomatePostMeetingAudioSettings
+                  isZoomSettingOn(
+                    currentSettings,
+                    'zoomMeetingManagerAutomatePostMeetingAudioSettings',
+                  )
                 "
                 class="row items-center no-wrap q-mt-sm text-caption text-notice-warning"
               >
@@ -525,6 +540,7 @@
           <div v-else-if="step === 'test'" key="test">
             <div class="text-h6 q-mb-sm">{{ t('zoom-setup-test-title') }}</div>
             <p>{{ t('zoom-setup-test-intro') }}</p>
+            <p v-if="onMac">{{ t('zoom-setup-test-macos-password') }}</p>
             <ZoomSelfTestSteps v-if="testSteps.length" :steps="testSteps" />
             <StatusRow
               v-if="testOutcome"
@@ -698,6 +714,11 @@ import {
   type ZoomSelfTestStep,
 } from 'src/helpers/zoom-self-test';
 import { dismissFailedZoomCheckNotice } from 'src/helpers/zoom-startup-check';
+import {
+  isZoomOnMac,
+  isZoomSettingOn,
+  isZoomSettingSupported,
+} from 'src/helpers/zoom-support';
 import { isMediaSplitOptionOn } from 'src/utils/media-sharing';
 import { isSettingInEffect } from 'src/utils/settings';
 import { parseZoomMeetingId } from 'src/utils/zoom';
@@ -725,13 +746,38 @@ const STEPS = [
 ] as const;
 type Step = (typeof STEPS)[number];
 
-const FEATURES = [
+// On macOS, M³ doesn't watch for raised hands or arrange windows yet, and finds
+// Share by its identifier. The microphone and the camera are found that way
+// too, but only their names tell whether they're on.
+const MAC_STEPS = [
+  'welcome',
+  'meeting',
+  'video',
+  'mic',
+  'share',
+  'automations',
+  'test',
+  'done',
+] as const satisfies readonly Step[];
+const onMac = isZoomOnMac();
+const ALL_STEPS: readonly Step[] = onMac ? MAC_STEPS : STEPS;
+
+const MAC_FEATURES = new Set([
+  'zoom-setup-feature-audio',
+  'zoom-setup-feature-launch',
+  'zoom-setup-feature-mute',
+  'zoom-setup-feature-share',
+]);
+const ALL_FEATURES = [
   { icon: 'mmm-arrow-outward', text: 'zoom-setup-feature-launch' },
   { icon: 'mmm-volume-off', text: 'zoom-setup-feature-mute' },
   { icon: 'mmm-groups', text: 'zoom-setup-feature-audio' },
   { icon: 'mmm-media-display-active', text: 'zoom-setup-feature-share' },
   { icon: 'mmm-microphone', text: 'zoom-setup-feature-hand' },
 ] as const;
+const FEATURES = ALL_FEATURES.filter(
+  ({ text }) => !onMac || MAC_FEATURES.has(text),
+);
 
 const VIDEO_CHOICES = [
   { icon: 'mmm-video', isOn: true, label: 'zoom-setup-video-on' },
@@ -790,7 +836,7 @@ const isStepShown = (candidate: Step) =>
   candidate !== 'layout-split' || zoomLayout.enabled;
 
 const shownSteps = computed(() =>
-  (layoutOnly.value ? LAYOUT_STEPS : STEPS).filter(isStepShown),
+  (layoutOnly.value ? LAYOUT_STEPS : ALL_STEPS).filter(isStepShown),
 );
 const stepIndex = computed(() => shownSteps.value.indexOf(step.value));
 const lastLayoutStep = computed(
@@ -801,11 +847,16 @@ const lastLayoutStep = computed(
 
 const helperStatus = ref<Status>('pending');
 const helperErrorKey = ref('zoom-helper-error-generic');
+const macPermissionMissing = ref(false);
+
+const openMacPermission = () =>
+  globalThis.electronApi.openKeyPressPermissionSettings();
 
 const startHelper = async () => {
   helperStatus.value = 'running';
   const result = await globalThis.electronApi.startZoomHelper();
   helperErrorKey.value = getZoomHelperErrorMessageKey(result.error);
+  macPermissionMissing.value = result.error === 'macos-permission-missing';
   helperStatus.value = result.ok ? 'passed' : 'failed';
 };
 
@@ -1199,7 +1250,7 @@ const obsShowsMedia = computed(
     !isMediaSplitOptionOn(currentSettings.value),
 );
 
-const automations = computed(() => [
+const allAutomations = computed(() => [
   {
     disabled: !currentSettings.value?.zoomMeetingManagerMeetingId,
     setting: 'zoomMeetingManagerAutoLaunchMeeting' as const,
@@ -1224,6 +1275,9 @@ const automations = computed(() => [
     setting: 'zoomMeetingManagerHandAlert' as const,
   },
 ]);
+const automations = computed(() =>
+  allAutomations.value.filter(({ setting }) => isZoomSettingSupported(setting)),
+);
 
 /**
  * Lets Zoom share the media window instead of OBS Studio switching to its
@@ -1339,7 +1393,7 @@ const summary = computed(() => {
   const enabledCount = automations.value.filter(
     (a) => settings?.[a.setting],
   ).length;
-  return [
+  const lines: { status: Status; step?: Step; text: string }[] = [
     {
       status: settings?.zoomMeetingManagerMeetingId ? 'passed' : 'pending',
       text: settings?.zoomMeetingManagerMeetingId
@@ -1350,10 +1404,12 @@ const summary = computed(() => {
     },
     {
       status: videoStatus.value === 'passed' ? 'passed' : 'pending',
+      step: 'video',
       text: t('zoom-setup-summary-camera'),
     },
     {
       status: micStatus.value === 'passed' ? 'passed' : 'pending',
+      step: 'mic',
       text: t('zoom-setup-summary-mic'),
     },
     {
@@ -1362,6 +1418,7 @@ const summary = computed(() => {
     },
     {
       status: handStatus.value === 'passed' ? 'passed' : 'pending',
+      step: 'hand',
       text: t('zoom-setup-summary-hand'),
     },
     {
@@ -1370,13 +1427,16 @@ const summary = computed(() => {
     },
     {
       status: zoomLayout.enabled ? 'passed' : 'pending',
+      step: 'layout',
       text: t(
         zoomLayout.enabled
           ? 'zoom-setup-summary-layout'
           : 'zoom-setup-summary-no-layout',
       ),
     },
-  ] as { status: Status; text: string }[];
+  ];
+  // Only for the steps there are on this system.
+  return lines.filter(({ step: of }) => !of || ALL_STEPS.includes(of));
 });
 
 // --- Navigation ----------------------------------------------------------------

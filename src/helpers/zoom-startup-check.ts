@@ -45,6 +45,7 @@ import {
   ZOOM_SELF_TEST_STEP_LABELS,
   type ZoomSelfTestStepId,
 } from 'src/helpers/zoom-self-test';
+import { isZoomSettingSupported } from 'src/helpers/zoom-support';
 import { log } from 'src/shared/vanilla';
 import { correctDate } from 'src/utils/correct-time';
 import { describeZoomMeetingIdShape } from 'src/utils/zoom';
@@ -830,6 +831,7 @@ const mayCheck = (congregationId: string, manual: boolean) => {
   const settings = useCurrentStateStore().currentSettings;
   const zoomState = useZoomStateStore();
   if (!settings?.zoomMeetingManagerEnable) return false;
+  if (!isZoomSettingSupported('zoomMeetingManagerStartupCheck')) return false;
   if (isZoomSetupNeeded() || zoomState.checkRunning) return false;
   // The setup assistant operates Zoom and tests everything itself, and its
   // names are half learned on the way (which also makes Zoom look changed):
