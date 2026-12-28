@@ -8,10 +8,11 @@ Para a lista completa de alterações entre versões, consulte o ficheiro CHANGE
 
 ### ✨ Novas Funcionalidades
 
-- ✨ **Meeting Timer**: Take the midweek meeting's parts from the week's workbook, with their titles, their number and their lengths, instead of asking how many parts each section has. Lengths and numbers of parts changed by hand are kept.
-- ✨ **Media List**: Group the midweek meeting's media under the title and length of the workbook part it goes with. A part whose media all comes from one publication has its title in that group's header, and media that several parts use is listed under each of them.
-- ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts.
-- ✨ **Media List**: Give the Watchtower Study the color of the week's article, as in the magazine.
+- ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, mute everyone and act on raised hands in Zoom on macOS too, in whichever language Zoom is, with the setup assistant's help. Window layout stays on Windows only. _(beta)_
+- ✨ **Temporizador da Reunião**: As partes da reunião de semana vêm do manual de atividades da semana, com os respetivos títulos, número e durações, em vez de perguntar quantas partes tem cada secção. As durações e os números de partes alterados à mão são mantidos.
+- ✨ **Lista de Multimédia**: Os itens multimédia da reunião de semana são agrupados sob o título e a duração da parte do manual de atividades a que pertencem. Se todos os itens multimédia de uma parte forem da mesma publicação, o título da parte fica no cabeçalho desse grupo, e os que são usados em várias partes aparecem em cada uma delas.
+- ✨ **Lista de Multimédia**: As imagens do Estudo de A Sentinela são agrupadas sob os parágrafos a que pertencem, tal como as partes da reunião de semana.
+- ✨ **Lista de Multimédia**: O Estudo de A Sentinela usa a cor do artigo da semana, tal como na revista.
 
 ## v26.12.5
 

@@ -8,10 +8,11 @@
 
 ### ✨ Новые возможности
 
-- ✨ **Meeting Timer**: Take the midweek meeting's parts from the week's workbook, with their titles, their number and their lengths, instead of asking how many parts each section has. Lengths and numbers of parts changed by hand are kept.
-- ✨ **Media List**: Group the midweek meeting's media under the title and length of the workbook part it goes with. A part whose media all comes from one publication has its title in that group's header, and media that several parts use is listed under each of them.
-- ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts.
-- ✨ **Media List**: Give the Watchtower Study the color of the week's article, as in the magazine.
+- ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, mute everyone and act on raised hands in Zoom on macOS too, in whichever language Zoom is, with the setup assistant's help. Window layout stays on Windows only. _(beta)_
+- ✨ **Таймер встречи**: Части встречи в будние дни берутся из рабочей тетради на эту неделю вместе с их названиями, количеством и длительностью, и не нужно указывать, сколько частей в каждом разделе. Длительность и количество частей, измененные вручную, сохраняются.
+- ✨ **Список медиа**: Медиафайлы встречи в будние дни сгруппированы под названием и длительностью той части рабочей тетради, к которой они относятся. Если все медиафайлы части взяты из одной публикации, название части показано в заголовке этой группы, а медиафайлы, которые используются в нескольких частях, показаны в каждой из них.
+- ✨ **Список медиа**: Иллюстрации к изучению «Сторожевой башни» сгруппированы по абзацам, к которым они относятся, так же как части встречи в будние дни.
+- ✨ **Список медиа**: Изучение «Сторожевой башни» выделено цветом статьи этой недели, как в журнале.
 
 ## v26.12.5
 

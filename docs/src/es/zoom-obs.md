@@ -5,13 +5,14 @@ M³ puede mostrar los archivos multimedia a quienes asisten por Zoom al mismo ti
 ## ¿Cuál necesitas? {#which}
 
 - **Solo Zoom, en Windows**: usa el [Administrador de reuniones de Zoom](#zoom-manager). Comparte la imagen y el sonido, y se encarga de Zoom antes y después de la reunión.
-- **Solo Zoom, en una Mac o en Linux**: usa el [atajo para compartir](#zoom-shortcut).
+- **Zoom alone, on a Mac**: use the [Zoom Meeting Manager](#zoom-manager) to share the media and take care of Zoom around the meeting, or the [sharing shortcut](#zoom-shortcut).
+- **Zoom alone, on Linux**: use the [sharing shortcut](#zoom-shortcut).
 - **OBS Studio envía el video del salón a Zoom**: [conecta M³ a OBS Studio](#obs). Cambia las escenas por ti, pero no transmite el sonido.
 - **OBS Studio, pero los videos no se ven fluidos o no tienen sonido en Zoom**: usa los dos. [OBS Studio muestra las imágenes y Zoom comparte los videos](#both).
 
 ## Administrador de reuniones de Zoom {#zoom-manager}
 
-En Windows, M³ puede usar los botones de Zoom por ti: abrir la reunión, activar el micrófono y la cámara, silenciar a todos cuando empieza la reunión, permitir que activen su micrófono después y compartir los archivos multimedia. Es una función nueva y todavía está en fase beta.
+On Windows and macOS, M³ can work Zoom's buttons for you: open the meeting, turn on the microphone and the camera, mute everyone when the meeting starts, let them unmute afterwards, share the media, and tell you about raised hands. Arranging the windows is only on Windows. The first time Zoom shares sound on a Mac, it may ask for the Mac's administrator password, to install its audio device. Es una función nueva y todavía está en fase beta.
 
 1. Abre la reunión de tu congregación en Zoom, como anfitrión.
 2. En la configuración, en la sección `app:integrations`, activa la opción [`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable).

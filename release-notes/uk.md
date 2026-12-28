@@ -8,10 +8,11 @@
 
 ### ✨ Нові функції
 
-- ✨ **Meeting Timer**: Take the midweek meeting's parts from the week's workbook, with their titles, their number and their lengths, instead of asking how many parts each section has. Lengths and numbers of parts changed by hand are kept.
-- ✨ **Media List**: Group the midweek meeting's media under the title and length of the workbook part it goes with. A part whose media all comes from one publication has its title in that group's header, and media that several parts use is listed under each of them.
-- ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts.
-- ✨ **Media List**: Give the Watchtower Study the color of the week's article, as in the magazine.
+- ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, mute everyone and act on raised hands in Zoom on macOS too, in whichever language Zoom is, with the setup assistant's help. Window layout stays on Windows only. _(beta)_
+- ✨ **Таймер зібрання**: Частини зібрання серед тижня беруться з посібника для зібрання на цей тиждень разом з їхніми назвами, кількістю й тривалістю, і не потрібно вказувати, скільки частин у кожному розділі. Тривалість і кількість частин, змінені вручну, зберігаються.
+- ✨ **Список медіа**: Медіафайли зібрання серед тижня згруповано під назвою і тривалістю тієї частини посібника, до якої вони належать. Якщо всі медіафайли частини взято з однієї публікації, назву частини показано в заголовку цієї групи, а медіафайли, які використовуються в кількох частинах, показано в кожній з них.
+- ✨ **Список медіа**: Ілюстрації до вивчення «Вартової башти» згруповано за абзацами, до яких вони належать, так само як частини зібрання серед тижня.
+- ✨ **Список медіа**: Вивчення «Вартової башти» має колір статті цього тижня, як у журналі.
 
 ## v26.12.5
 

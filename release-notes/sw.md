@@ -8,10 +8,11 @@ Kwa orodha kamili ya mabadiliko kati ya matoleo, angalia faili letu la CHANGELOG
 
 ### ✨ Vipengele Vipya
 
-- ✨ **Meeting Timer**: Take the midweek meeting's parts from the week's workbook, with their titles, their number and their lengths, instead of asking how many parts each section has. Lengths and numbers of parts changed by hand are kept.
-- ✨ **Media List**: Group the midweek meeting's media under the title and length of the workbook part it goes with. A part whose media all comes from one publication has its title in that group's header, and media that several parts use is listed under each of them.
-- ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts.
-- ✨ **Media List**: Give the Watchtower Study the color of the week's article, as in the magazine.
+- ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, mute everyone and act on raised hands in Zoom on macOS too, in whichever language Zoom is, with the setup assistant's help. Window layout stays on Windows only. _(beta)_
+- ✨ **Kipima Muda cha Mkutano**: Sehemu za mkutano wa katikati ya juma huchukuliwa kutoka katika daftari la mkutano la juma hilo, pamoja na vichwa, idadi na muda wake, badala ya kuuliza kila sehemu kuu ina sehemu ngapi. Muda na idadi ya sehemu zilizobadilishwa kwa mkono huhifadhiwa.
+- ✨ **Orodha ya Media**: Media za mkutano wa katikati ya juma hupangwa chini ya kichwa na muda wa sehemu ya daftari la mkutano inayohusika. Media zote za sehemu zikitoka katika chapisho moja, kichwa cha sehemu hiyo huonyeshwa juu ya kikundi hicho, na media zinazotumiwa na sehemu kadhaa huorodheshwa chini ya kila moja.
+- ✨ **Orodha ya Media**: Picha za Funzo la Mnara wa Mlinzi hupangwa chini ya aya zinazohusika, kama sehemu za mkutano wa katikati ya juma.
+- ✨ **Orodha ya Media**: Funzo la Mnara wa Mlinzi hutumia rangi ya makala ya juma hilo, kama ilivyo katika gazeti.
 
 ## v26.12.5
 

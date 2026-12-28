@@ -8,10 +8,11 @@
 
 ### ✨ 新機能
 
-- ✨ **Meeting Timer**: Take the midweek meeting's parts from the week's workbook, with their titles, their number and their lengths, instead of asking how many parts each section has. Lengths and numbers of parts changed by hand are kept.
-- ✨ **Media List**: Group the midweek meeting's media under the title and length of the workbook part it goes with. A part whose media all comes from one publication has its title in that group's header, and media that several parts use is listed under each of them.
-- ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts.
-- ✨ **Media List**: Give the Watchtower Study the color of the week's article, as in the magazine.
+- ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, mute everyone and act on raised hands in Zoom on macOS too, in whichever language Zoom is, with the setup assistant's help. Window layout stays on Windows only. _(beta)_
+- ✨ **集会タイマー**：各セクションにパートがいくつあるかを尋ねる代わりに，週日の集会のパートをその週の集会ワークブックから，タイトル，数，長さと一緒に読み込みます。手動で変更したパートの長さと数はそのまま保たれます。
+- ✨ **メディアリスト**：週日の集会のメディアは，対応する集会ワークブックのパートのタイトルと長さの下にまとめられます。パートのメディアがすべて1つの出版物のものである場合，パートのタイトルはそのグループの見出しに表示されます。複数のパートで使うメディアは，それぞれのパートの下に表示されます。
+- ✨ **メディアリスト**：「ものみの塔」研究の画像は，週日の集会のパートと同じように，対応する段落の下にまとめられます。
+- ✨ **メディアリスト**：「ものみの塔」研究は，雑誌と同じように，その週の記事の色で表示されます。
 
 ## v26.12.5
 
