@@ -29,6 +29,14 @@ I ni’a i te mau fa’anahora’a tōna’o ato’a, e nehenehe tā M³ e pata 
 2. I roto i te mau fa’anahora’a a M³, i raro a’e i `app:integrations`, ’a fa’atupu i [`app:zoomEnable`](/settings-guide#enable-zoom) ’e ’a pāpa’i i taua pā’atā ra.
 3. ’A ha’uti i te hō’ē video. I te taime mātāmua, e ui Zoom eaha te mea e ’ōpere: ’a mā’iti i te paruai ’aore rā te ha’amāramarama e fa’a’ite i te media, ’e ’a fa’atupu i te **Share sound**.
 
+I ni’a i te Mac, e ti’a ato’a iā macOS ’ia fa’ati’a iā M³ ’ia pata i te mau pātene i roto i te tahi atu mau porotarama. Mai te peu ē ’aita e mea e tupu i roto iā Zoom, ’a ’īriti i te **System Settings**, i muri iho te **Privacy & Security**:
+
+- **macOS 27.3 ’e te mau mea ’āpī a’e**: ’a ’īriti i te **System & App Protection Override**, ’a pata i te **+**, ’a ’āmui iā Meeting Media Manager, ’a pata i te **Choose Apps**, ’e ’a mā’iti iā Zoom.
+- **macOS 27.0 e tae atu i te 27.2**: ’a ’īriti i te **Device Control and Data Access** ’e ’a fa’atupu iā Meeting Media Manager.
+- **macOS 26 ’e te mau mea tahito a’e**: ’a ’īriti i te **Accessibility** ’e ’a fa’atupu iā Meeting Media Manager.
+
+I muri iho, ’a ’ōpani iā M³ ’e ’a ’īriti fa’ahou.
+
 I roto i te putuputura’a, ’a vaiiho iā M³ ’ia fa’aoti i te ’ōperera’a. Mai te peu ē nā ’oe iho e fa’aoti i te reira i roto iā Zoom, ’aita M³ e ’ite, ’e e rave te media i muri nei i te mea ’ē roa i tā ’oe e tīa’i ra.
 
 ## OBS Studio {#obs}
