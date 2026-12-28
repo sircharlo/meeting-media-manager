@@ -31,7 +31,7 @@
 ## Zoom 参与者看不到媒体 {#zoom-picture}
 
 - **使用 Zoom 会议管理器**：点击窗口底部的 Zoom 会议管理器按钮，然后点击`app:zoom-check-test-again`。M³ 会说明哪里有问题。
-- **使用共享快捷键**：在 Zoom 中停止共享，在 M³ 中停止媒体，然后重新播放。两边的快捷键必须相同，而且 Zoom 中必须开启**全局快捷键**。
+- **使用共享快捷键**：在 Zoom 中停止共享，在 M³ 中停止媒体，然后重新播放。两边的快捷键必须相同，而且 Zoom 中必须开启**全局快捷键**。在 Mac 上，[macOS 也必须允许 M³ 按下按键](/zoom-obs#zoom-shortcut)。
 - **使用 OBS Studio**：检查 Zoom 的摄像头是否为 **OBS Virtual Camera**，以及它是否已在 OBS Studio 中启动。
 
 ## Zoom 参与者听不到媒体的声音 {#zoom-sound}

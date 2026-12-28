@@ -34,7 +34,7 @@ Nā roto i te hō’ē pu’e ’ite i roto ia Dropbox, OneDrive, iCloud Drive �
 2. E hāmani M³ i roto i te hō’ē pu’e ’ite nō te putuputura’a tāta’itahi e tae mai, ’e ’o tōna mahana te i’oa, mai te `2026-03-25 Mahana toru`.
 3. ’A tu’u i te mau putu’ite i roto i te pu’e ’ite o te hō’ē putuputura’a, mai ni’a mai i te mau roro uira ato’a. E ’āmui-noa-hia te reira i roto i taua putuputura’a ra.
 
-If a meeting's date changes, M³ moves its folder to the new date, with the files in it.
+’Ia taui te mahana o te hō’ē putuputura’a, e fa’anu’u M³ i tāna pu’e ’ite i te mahana ’āpī, ’e te mau putu’ite i roto.
 
 ’A fa’anaho i te pu’e ’ite ’ia vai noa i ni’a i te roro uira o te Piha, "available offline", ’ia vai tāna mau putu’ite i reira noa atu ē ’aita e itenati.
 

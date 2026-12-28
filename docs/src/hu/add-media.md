@@ -34,7 +34,7 @@ Egy Dropboxban, OneDrive-on, iCloud Drive-on vagy Google Drive-on lévő mappa s
 2. Az M³ minden közelgő összejövetelhez létrehoz benne egy mappát, amelynek a neve a dátum, például `2026-03-25 szerda`.
 3. Tegyen fájlokat egy összejövetel mappájába, bármelyik számítógépről. Ezek maguktól hozzáadódnak ahhoz az összejövetelhez.
 
-If a meeting's date changes, M³ moves its folder to the new date, with the files in it.
+Ha egy összejövetel dátuma megváltozik, az M³ áthelyezi a mappáját az új dátumhoz, a benne lévő fájlokkal együtt.
 
 Állítsa be, hogy a mappa mindig a terem számítógépén maradjon („offline elérhető”), így a fájljai akkor is meglesznek, ha nincs internet.
 

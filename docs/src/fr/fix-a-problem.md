@@ -31,7 +31,7 @@ Les médias des semaines suivantes ne sont peut-être pas encore publiés. M³ l
 ## Ceux qui sont sur Zoom ne voient pas les médias {#zoom-picture}
 
 - **Avec le Gestionnaire de réunions Zoom** : cliquez sur son bouton en bas de la fenêtre, puis sur `app:zoom-check-test-again`. M³ dit ce qui ne va pas.
-- **Avec le raccourci de partage** : arrêtez le partage dans Zoom, arrêtez le média dans M³, puis relancez-le. Le raccourci doit être le même dans les deux programmes, et **Raccourci global** doit être activé dans Zoom.
+- **Avec le raccourci de partage** : arrêtez le partage dans Zoom, arrêtez le média dans M³, puis relancez-le. Le raccourci doit être le même dans les deux programmes, et **Raccourci global** doit être activé dans Zoom. Sur un Mac, [macOS doit aussi autoriser M³ à appuyer sur des touches](/zoom-obs#zoom-shortcut).
 - **Avec OBS Studio** : vérifiez que la caméra de Zoom est **OBS Virtual Camera**, et qu'elle est démarrée dans OBS Studio.
 
 ## Ceux qui sont sur Zoom n'entendent pas les médias {#zoom-sound}

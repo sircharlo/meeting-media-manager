@@ -29,6 +29,14 @@ Zoom 更新或更改语言后，M³ 可能会请你再次按照助手的指示�
 2. 在 M³ 设置的`app:integrations`下，开启[`app:zoomEnable`](/settings-guide#enable-zoom)，并输入相同的快捷键。
 3. 播放一个视频。第一次使用时，Zoom 会询问要共享什么：请选择显示媒体的屏幕或窗口，并开启**共享声音**。
 
+在 Mac 上，macOS 也必须允许 M³ 在其他程序中按下按键。如果 Zoom 没有任何反应，请打开**系统设置**，然后打开**隐私与安全性**：
+
+- **macOS 27.3 及更高版本**：打开 **System & App Protection Override**，点击“**+**”，添加 Meeting Media Manager，点击 **Choose Apps**，然后选择 Zoom。
+- **macOS 27.0 至 27.2**：打开 **Device Control and Data Access**，然后开启 Meeting Media Manager。
+- **macOS 26 及更早版本**：打开**辅助功能**，然后开启 Meeting Media Manager。
+
+然后退出 M³，再重新打开。
+
 聚会期间，请让 M³ 来停止共享。如果你自己在 Zoom 中停止共享，M³ 并不知道，下一个项目的效果就会与你预期的相反。
 
 ## OBS Studio {#obs}

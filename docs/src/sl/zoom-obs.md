@@ -29,6 +29,14 @@ M³ lahko v katerem koli operacijskem sistemu uporabi Zoomovo tipkovno bližnjic
 2. V nastavitvah M³ pod `app:integrations` vklopi [`app:zoomEnable`](/settings-guide#enable-zoom) in vnesi isto bližnjico.
 3. Predvajaj videoposnetek. Ob prvi uporabi te Zoom vpraša, kaj želiš deliti: izberi zaslon ali okno, ki prikazuje multimedijsko vsebino, in vklopi **Share Sound**.
 
+V računalniku Mac mora tudi macOS dovoliti, da M³ pritiska tipke v drugih programih. Če se v Zoomu nič ne zgodi, odpri **System Settings** in nato **Privacy & Security**:
+
+- **macOS 27.3 in novejši**: odpri **System & App Protection Override**, klikni **+**, dodaj Meeting Media Manager, klikni **Choose Apps** in izberi Zoom.
+- **macOS od 27.0 do 27.2**: odpri **Device Control and Data Access** in vklopi Meeting Media Manager.
+- **macOS 26 in starejši**: odpri **Accessibility** in vklopi Meeting Media Manager.
+
+Nato zapri M³ in ga znova odpri.
+
 Med shodom prepusti ustavitev deljenja zaslona aplikaciji M³. Če deljenje ročno ustaviš v Zoomu, M³ tega ne zazna, zato se ob naslednji multimedijski datoteki zgodi nasprotno od pričakovanega.
 
 ## OBS Studio {#obs}

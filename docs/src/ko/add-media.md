@@ -34,7 +34,7 @@ Dropbox, OneDrive, iCloud Drive, Google Drive에 있는 폴더를 사용하면 �
 2. M³는 그 안에 다가오는 집회마다 폴더를 하나씩 만들고, `2026-03-25 수요일`처럼 집회 날짜로 이름을 붙입니다.
 3. 어느 컴퓨터에서든 집회 폴더에 파일을 넣으십시오. 파일이 그 집회에 자동으로 추가됩니다.
 
-If a meeting's date changes, M³ moves its folder to the new date, with the files in it.
+집회 날짜가 바뀌면 M³가 그 집회의 폴더를 안에 있는 파일과 함께 새 날짜로 옮깁니다.
 
 인터넷이 안 될 때도 파일을 사용할 수 있도록, 폴더가 왕국회관 컴퓨터에 항상 남아 있게 ‘오프라인 사용 가능’으로 설정하십시오.
 

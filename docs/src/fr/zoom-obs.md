@@ -29,6 +29,14 @@ Sur n'importe quel système, M³ peut utiliser le raccourci de Zoom pour démarr
 2. Dans les paramètres de M³, dans la section `app:integrations`, activez l'option [`app:zoomEnable`](/settings-guide#enable-zoom) et entrez le même raccourci.
 3. Lancez une vidéo. La première fois, Zoom demande ce qu'il faut partager : choisissez l'écran ou la fenêtre où s'affichent les médias, et activez **Partager le son**.
 
+Sur un Mac, macOS doit aussi autoriser M³ à appuyer sur des touches dans d'autres programmes. Si rien ne se passe dans Zoom, ouvrez **Réglages Système**, puis **Confidentialité et sécurité** :
+
+- **macOS 27.3 et versions ultérieures** : ouvrez **System & App Protection Override**, cliquez sur **+**, ajoutez Meeting Media Manager, cliquez sur **Choose Apps** et choisissez Zoom.
+- **macOS 27.0 à 27.2** : ouvrez **Device Control and Data Access** et activez Meeting Media Manager.
+- **macOS 26 et versions antérieures** : ouvrez **Accessibilité** et activez Meeting Media Manager.
+
+Quittez ensuite M³ et ouvrez-le de nouveau.
+
 Pendant la réunion, laissez M³ arrêter le partage. Si vous l'arrêtez vous-même dans Zoom, M³ ne le sait pas, et l'élément suivant fait l'inverse de ce que vous attendez.
 
 ## OBS Studio {#obs}

@@ -29,6 +29,14 @@ Iti aniaman nga operating system, mabalin a pinduten ti M³ ti shortcut ti Zoom 
 2. Kadagiti setting ti M³, iti `app:integrations`, i-on-mo ti [`app:zoomEnable`](/settings-guide#enable-zoom) ken ikabilmo ti isu met laeng a shortcut.
 3. Mangi-play-ka iti video. Iti umuna a gundaway, damagen ti Zoom no ania ti i-share: piliem ti iskrin wenno window a mangipakpakita iti media, ken i-on-mo ti **Share sound**.
 
+Iti Mac, masapul met a palubosan ti macOS ti M³ a mangpindut kadagiti key iti dadduma a programa. No awan ti mapasamak iti Zoom, luktam ti **System Settings**, sa ti **Privacy & Security**:
+
+- **macOS 27.3 ken nabarbaro**: luktam ti **System & App Protection Override**, i-click-mo ti **+**, inayonmo ti Meeting Media Manager, i-click-mo ti **Choose Apps**, ken piliem ti Zoom.
+- **macOS 27.0 agingga iti 27.2**: luktam ti **Device Control and Data Access** ken i-on-mo ti Meeting Media Manager.
+- **macOS 26 ken dadduma a daan**: luktam ti **Accessibility** ken i-on-mo ti Meeting Media Manager.
+
+Kalpasanna, iserram ti M³ ken luktam manen.
+
 Bayat ti gimong, bay-am a ti M³ ti mangisardeng iti panangi-share. No sika a mismo ti mangisardeng iti dayta iti Zoom, saan a maammuan ti M³, ket baliktad iti ninamnamam ti mapasamak iti sumaruno a media.
 
 ## OBS Studio {#obs}

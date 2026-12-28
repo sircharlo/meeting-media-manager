@@ -31,7 +31,7 @@ Es posible que los archivos multimedia de las semanas siguientes aún no se haya
 ## Quienes están en Zoom no ven los archivos multimedia {#zoom-picture}
 
 - **Con el Administrador de reuniones de Zoom**: haz clic en su botón, en la parte inferior de la ventana, y luego en `app:zoom-check-test-again`. M³ te dice qué falla.
-- **Con el atajo para compartir**: deja de compartir en Zoom, detén el archivo multimedia en M³ y vuelve a reproducirlo. El atajo debe ser el mismo en los dos programas, y **Atajo global** debe estar activado en Zoom.
+- **Con el atajo para compartir**: deja de compartir en Zoom, detén el archivo multimedia en M³ y vuelve a reproducirlo. El atajo debe ser el mismo en los dos programas, y **Atajo global** debe estar activado en Zoom. En una Mac, [macOS también tiene que permitir que M³ pulse teclas](/zoom-obs#zoom-shortcut).
 - **Con OBS Studio**: comprueba que la cámara de Zoom sea **OBS Virtual Camera** y que esté iniciada en OBS Studio.
 
 ## Quienes están en Zoom no oyen los archivos multimedia {#zoom-sound}

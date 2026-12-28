@@ -31,7 +31,7 @@ Lehet, hogy a későbbi hetek médiája még nem jelent meg. Az M³ minden megny
 ## A Zoomon részt vevők nem látják a médiát {#zoom-picture}
 
 - **A Zoom-értekezletkezelővel**: kattintson az ablak alján a gombjára, majd az `app:zoom-check-test-again` gombra. Az M³ jelzi, mi a baj.
-- **A megosztás billentyűparancsával**: állítsa le a megosztást a Zoomban, állítsa le a médiát az M³-ban, majd játssza le újra. A billentyűparancsnak mindkét programban ugyanannak kell lennie, és a Zoomban be kell kapcsolni a **Global shortcut** (globális billentyűparancs) lehetőséget.
+- **A megosztás billentyűparancsával**: állítsa le a megosztást a Zoomban, állítsa le a médiát az M³-ban, majd játssza le újra. A billentyűparancsnak mindkét programban ugyanannak kell lennie, és a Zoomban be kell kapcsolni a **Global shortcut** (globális billentyűparancs) lehetőséget. Macen [a macOS-nek is engedélyeznie kell, hogy az M³ billentyűket nyomjon le](/zoom-obs#zoom-shortcut).
 - **Az OBS Studióval**: ellenőrizze, hogy a Zoomban az **OBS Virtual Camera** van-e kiválasztva kameraként, és hogy el van-e indítva az OBS Studióban.
 
 ## A Zoomon részt vevők nem hallják a médiát {#zoom-sound}

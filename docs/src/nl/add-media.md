@@ -34,7 +34,7 @@ Met een map in Dropbox, OneDrive, iCloud Drive of Google Drive kun je de media t
 2. M³ maakt daarin een map voor elke komende vergadering, met de datum als naam, zoals `2026-03-25 Woensdag`.
 3. Zet bestanden in de map van een vergadering, vanaf welke computer dan ook. Ze worden vanzelf aan die vergadering toegevoegd.
 
-If a meeting's date changes, M³ moves its folder to the new date, with the files in it.
+Als de datum van een vergadering verandert, verplaatst M³ de map ervan naar de nieuwe datum, met de bestanden erin.
 
 Stel in dat de map op de computer in de zaal blijft staan ("offline beschikbaar"), zodat de bestanden er ook zijn als het internet uitvalt.
 

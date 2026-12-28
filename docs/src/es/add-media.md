@@ -34,7 +34,7 @@ Una carpeta de Dropbox, OneDrive, iCloud Drive o Google Drive te permite prepara
 2. M³ crea en ella una carpeta para cada reunión próxima, con su fecha como nombre, por ejemplo, `2026-03-25 Miércoles`.
 3. Pon archivos en la carpeta de una reunión desde cualquier computadora. Se añaden solos a esa reunión.
 
-If a meeting's date changes, M³ moves its folder to the new date, with the files in it.
+Si cambia la fecha de una reunión, M³ mueve su carpeta a la nueva fecha, con los archivos que contiene.
 
 Configura la carpeta para que permanezca en la computadora del salón, "disponible sin conexión", y así sus archivos estarán ahí aunque no haya internet.
 

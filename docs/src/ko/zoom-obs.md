@@ -29,6 +29,14 @@ Zoom이 업데이트되거나 Zoom의 언어가 바뀌면, M³가 도우미를 �
 2. M³ 설정의 `app:integrations`에서 [`app:zoomEnable`](/settings-guide#enable-zoom)을 켜고 같은 단축키를 입력하십시오.
 3. 동영상을 재생하십시오. 처음에는 Zoom이 무엇을 공유할지 묻습니다. 미디어가 표시되는 화면이나 창을 선택하고 **소리 공유**를 켜십시오.
 
+Mac에서는 M³가 다른 프로그램에서 키를 누르도록 macOS에서도 허용해야 합니다. Zoom에서 아무 일도 일어나지 않으면 **시스템 설정**을 열고 **개인정보 보호 및 보안**으로 가십시오.
+
+- **macOS 27.3 이상**: **System & App Protection Override** 항목을 열고 ‘**+**’를 클릭하여 Meeting Media Manager를 추가한 다음, **Choose Apps** 버튼을 클릭하고 Zoom을 선택하십시오.
+- **macOS 27.0~27.2**: **Device Control and Data Access** 항목을 열고 Meeting Media Manager를 켜십시오.
+- **macOS 26 이하**: **손쉬운 사용** 항목을 열고 Meeting Media Manager를 켜십시오.
+
+그런 다음 M³를 종료하고 다시 여십시오.
+
 집회 중에는 M³가 공유를 중지하게 두십시오. Zoom에서 직접 공유를 중지하면 M³가 그 사실을 알지 못해서, 다음 항목에서는 공유의 시작과 중지가 반대로 됩니다.
 
 ## OBS Studio {#obs}

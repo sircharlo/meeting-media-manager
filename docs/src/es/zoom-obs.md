@@ -29,6 +29,14 @@ En cualquier sistema, M³ puede usar el atajo de Zoom para empezar y dejar de co
 2. En la configuración de M³, en la sección `app:integrations`, activa la opción [`app:zoomEnable`](/settings-guide#enable-zoom) e introduce el mismo atajo.
 3. Reproduce un video. La primera vez, Zoom pregunta qué compartir: elige la pantalla o la ventana donde se ven los archivos multimedia y activa **Compartir sonido**.
 
+En una Mac, macOS también tiene que permitir que M³ pulse teclas en otros programas. Si no pasa nada en Zoom, abre **Configuración del Sistema** y luego **Privacidad y seguridad**:
+
+- **macOS 27.3 y posteriores**: abre **System & App Protection Override**, haz clic en **+**, añade Meeting Media Manager, haz clic en **Choose Apps** y elige Zoom.
+- **macOS 27.0 a 27.2**: abre **Device Control and Data Access** y activa Meeting Media Manager.
+- **macOS 26 y anteriores**: abre **Accesibilidad** y activa Meeting Media Manager.
+
+Después, cierra M³ y ábrelo de nuevo.
+
 Durante la reunión, deja que sea M³ quien deje de compartir. Si lo haces tú en Zoom, M³ no se entera, y el siguiente elemento hace lo contrario de lo que esperas.
 
 ## OBS Studio {#obs}
