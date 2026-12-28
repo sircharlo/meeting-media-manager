@@ -928,7 +928,12 @@ const downloadMemorialStreamSource = async (
   if (existingPath && (await pathExists(existingPath))) return;
 
   const fallbackFilename = basename(mediaItem.streamUrl);
-  const targetFilename = basename(existingPath || fallbackFilename);
+  // Its streamUrl is the usual version of a song, even for one with pinyin
+  const targetFilename = basename(
+    existingPath && !isPinyinSong(existingPath)
+      ? existingPath
+      : fallbackFilename,
+  );
 
   await downloadFileIfNeeded({
     dir: datedAdditionalMediaDir,
