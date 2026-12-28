@@ -15,6 +15,8 @@ Was vor, während und nach einer Zusammenkunft zu tun ist, in der Reihenfolge, i
 
 Klicken Sie bei einem Element auf die Wiedergabe-Schaltfläche. Es erscheint sofort auf dem Bildschirm im Saal.
 
+<AppPicture name="main-window" />
+
 - **Nach einem Video oder Lied** erscheint wieder der Jahrestext. Um es früher zu beenden, klicken Sie auf die Stopp-Schaltfläche.
 - **Ein Bild** bleibt stehen, bis Sie es stoppen oder das nächste Element zeigen.
 - **Um in ein Bild hineinzuzoomen**, verwenden Sie die Schaltflächen auf dem Vorschaubild oder halten Sie **Strg** gedrückt und drehen Sie das Mausrad. Ziehen Sie dann das Vorschaubild, um das Bild zu verschieben.

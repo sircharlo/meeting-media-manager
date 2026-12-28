@@ -33,24 +33,29 @@ vi.mock('vue-router', async (importOriginal) => ({
 
 installQuasarPlugin();
 
-const PINYIN_SONG = 'file:///songs/sjjm_s-Pi_CHS_001_r720P.mp4';
-const USUAL_SONG = 'file:///cache/sjjm_CHS_001_r720P.mp4';
+const PINYIN_SONG = 'file:///C:/songs/sjjm_s-Pi_CHS_001_r720P.mp4';
+const USUAL_SONG = 'file:///C:/cache/sjjm_CHS_001_r720P.mp4';
 
 let wrapper: undefined | VueWrapper;
 
 // What the app saved when it was closed: the toggle, and each profile's media.
-const startApp = (saved: { pinyinActive: boolean }, enabled = true) => {
+const startApp = (
+  saved: { pinyinActive: boolean },
+  { chosen = '', enabled = true } = {},
+) => {
   localStorage.setItem('current-state', JSON.stringify(saved));
   const pinia = createPersistedPinia();
   setActivePinia(pinia);
 
+  const chinese = {
+    ...defaultSettings,
+    enablePinyinSongs: enabled,
+    lang: 'CHS' as const,
+    pinyinSongFolder: '/songs',
+  };
   useCongregationSettingsStore().congregations = {
-    chinese: {
-      ...defaultSettings,
-      enablePinyinSongs: enabled,
-      lang: 'CHS',
-      pinyinSongFolder: '/songs',
-    },
+    chinese,
+    chineseUsual: { ...chinese },
     korean: { ...defaultSettings, lang: 'KO' },
   };
   // As in a profile from before there were pinyin songs
@@ -65,6 +70,7 @@ const startApp = (saved: { pinyinActive: boolean }, enabled = true) => {
     const song = {
       fileUrl,
       source: 'dynamic',
+      tag: { type: 'song', value: 1 },
       title: 'Song 1',
       type: 'media',
       uniqueId: 'song-1',
@@ -78,6 +84,7 @@ const startApp = (saved: { pinyinActive: boolean }, enabled = true) => {
   const jwStore = useJwStore();
   jwStore.lookupPeriod = {
     chinese: [day(PINYIN_SONG)],
+    chineseUsual: [day(USUAL_SONG)],
     korean: [day(USUAL_SONG)],
   };
   jwStore.urlVariables = {
@@ -86,7 +93,9 @@ const startApp = (saved: { pinyinActive: boolean }, enabled = true) => {
     pubMedia: 'https://pubmedia.example',
   };
 
-  // The page is there first, under the profile picker.
+  // The page is there first, under the profile picker, unless the profile was
+  // chosen on another page.
+  useCurrentStateStore().currentCongregation = chosen;
   wrapper = shallowMount(MediaCalendarPage, { global: { plugins: [pinia] } });
   return useCurrentStateStore();
 };
@@ -153,6 +162,31 @@ describe('MediaCalendarPage - the pinyin toggle', () => {
     expect(getSongs('chinese')).toEqual([PINYIN_SONG]);
   });
 
+  it('follows the profile when both can use pinyin songs', async () => {
+    const currentState = startApp({ pinyinActive: false });
+    await chooseProfile('chineseUsual');
+    expect(currentState.pinyinActive).toBe(false);
+
+    await chooseProfile('chinese');
+    expect(currentState.pinyinActive).toBe(true);
+
+    await chooseProfile('chineseUsual');
+    expect(currentState.pinyinActive).toBe(false);
+    expect(getSongs('chinese')).toEqual([PINYIN_SONG]);
+    expect(getSongs('chineseUsual')).toEqual([USUAL_SONG]);
+  });
+
+  it('follows a profile that was chosen on another page', async () => {
+    const currentState = startApp(
+      { pinyinActive: true },
+      { chosen: 'chineseUsual' },
+    );
+    await flushPromises();
+
+    expect(currentState.pinyinActive).toBe(false);
+    expect(getSongs('chineseUsual')).toEqual([USUAL_SONG]);
+  });
+
   it('fetches the songs again when it is clicked', async () => {
     const currentState = startApp({ pinyinActive: true });
     await chooseProfile('chinese');
@@ -176,7 +210,7 @@ describe('MediaCalendarPage - the pinyin toggle', () => {
   });
 
   it('does so at the next start, when the app was closed right after', async () => {
-    const currentState = startApp({ pinyinActive: true }, false);
+    const currentState = startApp({ pinyinActive: true }, { enabled: false });
     await chooseProfile('chinese');
 
     expect(currentState.pinyinActive).toBe(false);

@@ -146,6 +146,12 @@ describe('createWebsiteWindow - links that open a new window', () => {
     expect(captureElectronError).not.toHaveBeenCalled();
   });
 
+  it("doesn't report a link that leads on to another page (MMM-V2-3QM)", async () => {
+    await openLink('https://example.org/login', loadError('ERR_ABORTED', -3));
+
+    expect(captureElectronError).not.toHaveBeenCalled();
+  });
+
   it('still reports a page that fails to load', async () => {
     const error = loadError('ERR_EMPTY_RESPONSE', -324);
     await openLink('https://example.org/page', error);

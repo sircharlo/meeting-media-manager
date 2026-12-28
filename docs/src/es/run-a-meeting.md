@@ -15,6 +15,8 @@ Abre M³ con tiempo para resolver lo que pueda faltar, por ejemplo, media hora a
 
 Haz clic en el botón de reproducción de un elemento. Se muestra al instante en el televisor.
 
+<AppPicture name="main-window" />
+
 - **Un video o una canción** da paso al texto del año cuando termina. Para terminar antes, haz clic en el botón de detener.
 - **Una imagen** se queda hasta que la detienes o muestras el elemento siguiente.
 - **Para ampliar una imagen**, usa los botones de su miniatura, o mantén pulsada la tecla **Ctrl** y gira la rueda del ratón. Luego arrastra la miniatura para mover la imagen.

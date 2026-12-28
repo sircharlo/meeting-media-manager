@@ -15,6 +15,8 @@ Nasapa a luktam ti M³ tapno adda tiempo a mangtarimaan iti mabalin a kurang, ka
 
 I-click-mo ti button a pang-play ti maysa a media. Dagus nga agparang dayta iti TV.
 
+<AppPicture name="main-window" />
+
 - **Ti video wenno kanta** ket agsubli iti teksto para iti tawen no malpas. Tapno nasapsapa a malpas, i-click-mo ti button a pangisardeng.
 - **Ti ladawan** ket agtalinaed agingga nga isardengmo, wenno agingga nga ipakitam ti sumaruno a media.
 - **Tapno i-zoom in ti ladawan**, usarem dagiti button iti thumbnail-na, wenno pindutem ti **Ctrl** ken pagpusiposem ti wheel ti mouse. Kalpasanna, i-drag-mo ti thumbnail tapno iyakar ti ladawan.

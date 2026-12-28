@@ -13,4 +13,4 @@ Avant une réunion où quelqu'un présentera une partie depuis Zoom, M³ aide à
 
 Rien n'est enregistré ici, et rien n'est envoyé nulle part. **Recommencer** reprend tout depuis le début, et vous pouvez aussi essayer la réunion de fin de semaine. Pour montrer cette démonstration à quelqu'un, envoyez-lui le lien de cette page.
 
-Pour en savoir plus, consultez [Étapes des parties sur Zoom](/user-guide#zoom-part-steps) et [Aider à configurer Zoom pour les participants à distance](/settings-guide#zoom-display-setup-help).
+To learn more, see [When someone on Zoom has a part](/zoom-obs#remote-part) and [Help Set Up Zoom for Remote Participants](/settings-guide#zoom-display-setup-help).

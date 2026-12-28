@@ -135,6 +135,16 @@ const INACCESSIBLE_PATH_ERROR_CODES = new Set([
 export const isInaccessiblePathError = (error: unknown) =>
   INACCESSIBLE_PATH_ERROR_CODES.has(getFilesystemErrorCode(error) ?? '');
 
+/**
+ * Whether an error means a zip isn't whole, or isn't a zip at all: damaged,
+ * or still being written or synced. Read from the message, the only part
+ * that crosses from the main process.
+ */
+export const isIncompleteZipError = (error: unknown) => {
+  const message = error instanceof Error ? error.message : String(error);
+  return /end of central directory|truncated|not a zip file/i.test(message);
+};
+
 // A full disk, or a used-up disk quota.
 const DISK_FULL_ERROR_CODES = new Set(['EDQUOT', 'ENOSPC']);
 

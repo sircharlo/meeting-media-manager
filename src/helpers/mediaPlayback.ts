@@ -1,4 +1,5 @@
 import { errorCatcher } from 'src/helpers/error-catcher';
+import { useAppSettingsStore } from 'stores/app-settings';
 import { useCurrentStateStore } from 'stores/current-state';
 
 const { toggleMediaWindow } = globalThis.electronApi;
@@ -15,6 +16,7 @@ export const toggleMediaWindowVisibility = (state?: boolean) => {
     toggleMediaWindow(
       newState,
       currentState.currentSettings?.enableMediaWindowFadeTransitions,
+      !!useAppSettingsStore().screenPreferences.preferWindowed,
     );
   } catch (error) {
     errorCatcher(error, {

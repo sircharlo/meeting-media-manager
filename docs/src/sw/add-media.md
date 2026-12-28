@@ -47,6 +47,8 @@ Wiki inapoisha, M³ hufuta folda za wiki hiyo **kwa kila mtu anayezishiriki**. I
 - **Kumbuka wakati wa kukionyesha**: [`app:enableMediaItemNotes`](/settings-guide#enable-media-item-notes) ikiwa imewashwa, andika dokezo ambalo ni wewe tu unayeliona, kama vile maneno ya mwisho ya mzungumzaji kabla ya video.
 - **Tendua kosa**: [`app:enableMediaListUndo`](/settings-guide#enable-media-list-undo) ikiwa imewashwa, bonyeza **Ctrl+Z**.
 
+<AppPicture name="item-menu" />
+
 Katika siku isiyo na mkutano, `app:edit-sections` hukuwezesha kugawanya orodha upendavyo, kwa mfano kwa ajili ya programu ya pekee.
 
 ## Cheza sehemu tu ya video {#trim}
@@ -62,6 +64,8 @@ Ili kucheza tena video nzima, bofya `app:reset` hapohapo.
 ## Kuza picha mapema {#zoom-in}
 
 Chagua `app:media-prepare` kwenye menyu ya picha. Kuza kwa gurudumu la kipanya, kisha buruta picha hadi kwenye jambo la muhimu. Itaonekana hivyohivyo kwenye TV.
+
+<AppPicture name="prepare" />
 
 ## Hifadhi media kwenye folda {#export}
 

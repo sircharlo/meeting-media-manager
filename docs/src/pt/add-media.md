@@ -47,6 +47,8 @@ Quando a semana termina, o M³ exclui as pastas dessa semana **para todos que as
 - **Lembrar o momento de mostrar**: com a opção [`app:enableMediaItemNotes`](/settings-guide#enable-media-item-notes) ativada, escreva uma nota que só você vê, como as últimas palavras do orador antes do vídeo.
 - **Desfazer um erro**: com a opção [`app:enableMediaListUndo`](/settings-guide#enable-media-list-undo) ativada, pressione **Ctrl+Z**.
 
+<AppPicture name="item-menu" />
+
 Em um dia sem reunião, `app:edit-sections` permite dividir a lista como você quiser, por exemplo para um programa especial.
 
 ## Reproduzir só uma parte de um vídeo {#trim}
@@ -62,6 +64,8 @@ Para reproduzir o vídeo inteiro de novo, clique em `app:reset` nessa mesma tela
 ## Dar zoom em uma imagem com antecedência {#zoom-in}
 
 Escolha `app:media-prepare` no menu da imagem. Dê zoom com a roda do mouse e arraste a imagem até a parte que interessa. Ela vai aparecer na TV exatamente assim.
+
+<AppPicture name="prepare" />
 
 ## Salvar a mídia em uma pasta {#export}
 

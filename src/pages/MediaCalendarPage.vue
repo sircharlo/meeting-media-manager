@@ -301,7 +301,10 @@ import { getPageBanners } from 'src/helpers/page-banners';
 import { withPendingSectionImport } from 'src/helpers/pending-section-imports';
 import { updateLastUsedDate } from 'src/helpers/usage';
 import { stopZoomSharingAfterMedia } from 'src/helpers/zoom';
-import { isExpectedNetworkPathAccessError } from 'src/shared/filesystem-errors';
+import {
+  isExpectedNetworkPathAccessError,
+  isIncompleteZipError,
+} from 'src/shared/filesystem-errors';
 import { log, uuid } from 'src/shared/vanilla';
 import { convertImageIfNeeded, convertPdfToImages } from 'src/utils/converters';
 import { correctDate } from 'src/utils/correct-time';
@@ -1436,15 +1439,28 @@ const restoreAdditionalSongsForPinyin = async (
   }
 };
 
-// Whether the profile's media was fetched with the pinyin songs on
-const hasPinyinMedia = () =>
+const someFetchedMedia = (matches: (item: MediaItem) => boolean) =>
   (lookupPeriod.value?.[currentCongregation.value] ?? []).some((day) =>
     day.mediaSections?.some((section) =>
-      section.items?.some(
-        (item) => item.source === 'dynamic' && isPinyinSong(item.fileUrl),
-      ),
+      section.items?.some((item) => item.source === 'dynamic' && matches(item)),
     ),
   );
+
+// Whether the profile's media was fetched with the pinyin songs on
+const hasPinyinMedia = () =>
+  someFetchedMedia((item) => isPinyinSong(item.fileUrl));
+
+const hasMeetingSongs = () =>
+  someFetchedMedia((item) => item.tag?.type === 'song');
+
+// For a profile that can use pinyin songs: make the toggle show whether its
+// media has them. Without any songs yet, there's nothing to go by.
+const matchPinyinToggleToMedia = () => {
+  const madeWithPinyin = hasPinyinMedia();
+  if (madeWithPinyin || hasMeetingSongs()) {
+    currentState.pinyinActive = madeWithPinyin;
+  }
+};
 
 // Make the pinyin toggle show what the chosen profile's media was fetched
 // with. When the app starts, this page is there before a profile is chosen:
@@ -1453,14 +1469,13 @@ const syncPinyinState = () => {
   const settings = currentSettings.value;
   if (!settings) return;
 
-  const madeWithPinyin = hasPinyinMedia();
   if (!settings.enablePinyinSongs) {
     currentState.pinyinActive = false;
     // Turned off since the media was fetched: it has to be fetched again (see
     // the pinyinActive watcher)
-    if (madeWithPinyin) return;
-  } else if (settings.pinyinSongFolder && madeWithPinyin) {
-    currentState.pinyinActive = true;
+    if (hasPinyinMedia()) return;
+  } else if (settings.pinyinSongFolder) {
+    matchPinyinToggleToMedia();
   }
   lastPinyinState = currentState.pinyinActive;
 };
@@ -1854,6 +1869,48 @@ const finishImportedMediaItems = (mediaItemsToAdd: MediaItem[]) => {
   sectionToAddTo.value = undefined;
 };
 
+/**
+ * Tells the user a file couldn't be added, and reports it unless it's the
+ * file itself, or where it's kept, that is at fault.
+ */
+const reportImportFailure = (error: unknown, file: File | string) => {
+  const filepath = getLocalPathFromFileObject(file);
+  createTemporaryNotification({
+    caption: filepath ? basename(filepath) : filepath,
+    message: t('fileProcessError'),
+    type: 'negative',
+  });
+  // A cloud-synced source (Dropbox, OneDrive, ...) can transiently
+  // fail to read while its sync client holds or hydrates the file
+  // (MMM-V2-3KA) - the user is told above; it isn't an app bug.
+  if (
+    filepath &&
+    isExpectedNetworkPathAccessError(error, filepath, getRendererPlatform())
+  ) {
+    log(
+      `Could not import ${filepath} from a cloud/network path`,
+      'mediaCalendar',
+      'warn',
+      error,
+    );
+    return;
+  }
+  // A damaged or half-copied archive (MMM-V2-3F9): only a good copy of the
+  // file helps.
+  if (filepath && isArchive(filepath) && isIncompleteZipError(error)) {
+    log(
+      `Could not import ${filepath}: the archive is damaged or incomplete`,
+      'mediaCalendar',
+      'warn',
+      error,
+    );
+    return;
+  }
+  errorCatcher(error, {
+    contexts: { fn: { args: { filepath }, name: 'addToFiles' } },
+  });
+};
+
 const addToFiles = async (files: (File | string)[] | FileList) => {
   if (!files) return;
   let selectedFiles = Array.isArray(files) ? files : Array.from(files);
@@ -1882,39 +1939,7 @@ const addToFiles = async (files: (File | string)[] | FileList) => {
             totalFiles.value = selectedFiles.length;
           }
         } catch (error) {
-          const filepath = getLocalPathFromFileObject(file);
-          createTemporaryNotification({
-            caption: filepath ? basename(filepath) : filepath,
-            message: t('fileProcessError'),
-            type: 'negative',
-          });
-          // A cloud-synced source (Dropbox, OneDrive, ...) can transiently
-          // fail to read while its sync client holds or hydrates the file
-          // (MMM-V2-3KA) - the user is told above; it isn't an app bug.
-          if (
-            filepath &&
-            isExpectedNetworkPathAccessError(
-              error,
-              filepath,
-              getRendererPlatform(),
-            )
-          ) {
-            log(
-              `Could not import ${filepath} from a cloud/network path`,
-              'mediaCalendar',
-              'warn',
-              error,
-            );
-          } else {
-            errorCatcher(error, {
-              contexts: {
-                fn: {
-                  args: { filepath },
-                  name: 'addToFiles',
-                },
-              },
-            });
-          }
+          reportImportFailure(error, file);
         }
         currentFile.value++;
       }
@@ -3514,15 +3539,13 @@ onMounted(() => {
     selectedDate.value = formatDate(correctDate(), 'YYYY/MM/DD');
   }
 
-  // Restore pinyin state from persisted media (handles migration from non-persisted state)
+  // Restore pinyin state from persisted media (handles migration from
+  // non-persisted state, and a profile chosen while page was unmounted)
   if (
     currentSettings.value?.enablePinyinSongs &&
-    currentSettings.value?.pinyinSongFolder &&
-    !currentState.pinyinActive
+    currentSettings.value?.pinyinSongFolder
   ) {
-    if (hasPinyinMedia()) {
-      currentState.pinyinActive = true;
-    }
+    matchPinyinToggleToMedia();
   }
 
   // Detect pinyin state change (settings disabled or toggled while page was unmounted)

@@ -1,5 +1,7 @@
 import type { MarkdownRenderer } from 'vitepress';
 
+import { getNewPlace } from './moved.ts';
+
 type HasPage = (locale: string, page: string) => boolean;
 
 /**
@@ -41,7 +43,19 @@ export const localizeLink = (
 };
 
 /**
- * Applies {@link localizeLink} to every Markdown link of the site.
+ * Points a link to a page or a section that moved at its new place. A
+ * translated page keeps its former links until its next translation arrives.
+ * @param href The link, as written in the page.
+ * @returns The link to use on the page.
+ */
+export const updateLink = (href: string) => {
+  const match = /^(?:\/|\.\/)?([a-z-]+)(?:\.md|\.html)?(?:#(.*))?$/.exec(href);
+  const place = match?.[1] && getNewPlace(match[1], match[2]);
+  return place ? `/${place}` : href;
+};
+
+/**
+ * Applies {@link updateLink} and {@link localizeLink} to every Markdown link of the site.
  * @param md VitePress's Markdown renderer.
  * @param localeIndexes Every language folder of the site.
  * @param hasPage Whether a language has a page.
@@ -58,7 +72,7 @@ export const localizeMarkdownLinks = (
       if (href) {
         token.attrSet(
           'href',
-          localizeLink(href, localeIndex, localeIndexes, hasPage),
+          localizeLink(updateLink(href), localeIndex, localeIndexes, hasPage),
         );
       }
     }

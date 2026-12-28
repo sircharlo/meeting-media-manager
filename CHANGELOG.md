@@ -13,13 +13,20 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - 🛠️ **Documentation Website**: Give the documentation M³'s own look, with its colors, font and icons, a home page that starts from what you need to do, a menu that lists every page, and pictures of the app in the reader's language and theme.
 - 🛠️ **Documentation Website**: Suggest the right download for the visitor's computer first, list the Microsoft Store and Snap Store versions with the others, and say how to install and update M³ and what it needs.
 - 🛠️ **Documentation Website**: Add short pages for each thing to do: set up M³ at your hall, run a meeting, add and prepare media, connect Zoom or OBS Studio, use the timer and a tablet, and fix a problem.
+- 🛠️ **Documentation Website**: Replace the long user guide and the About page with these pages, shorten the FAQ, and keep every earlier link leading to the right section, in the reader's language.
 - 🛠️ **Documentation Website**: Describe every setting in the settings guide exactly as M³ does, in the reader's language, with its default, its choices and what it needs.
 - 🛠️ **Documentation Website**: Keep readers in their own language when they follow a link from one page of the documentation to another, instead of sending them to the English page.
 - 🛠️ **Zoom Meeting Manager**: When M³ can't tell the buttons apart on a participant's row in Zoom's participants list, to unmute them, mute them or lower their hand, keep the buttons it saw there, without the participant's name, in M³'s log and error reports, so a debug package shows what Zoom showed.
 
 ### 🐞 Bug Fixes
 
-- 🐞 **Pinyin Songs**: Keep the pinyin toggle on when M³ is closed with it on and started again: it was shown as off, although the pinyin songs were still in use. Switching to another profile now also makes it show what that profile's media uses.
+- 🐞 **Media Display**: Show the Chinese publication titles in **Exclude videos from these publications during the Congregation Bible Study** as plain text, instead of with the HTML code of their pinyin, and find them when their title is typed.
+- 🐞 **Media Display**: Keep the media window in the list of windows Zoom can share on macOS when it's full screen.
+- 🐞 **Media Display**: Keep the media window **Windowed** when M³ restarts, or when a screen is connected or disconnected, if that's what was chosen, instead of making it full screen on the other screen.
+- 🐞 **Meeting Schedule**: When checking for schedule updates while a schedule change is already set, say so with its date, instead of asking to check the internet connection and the congregation name.
+- 🐞 **Zoom Meeting Manager**: Keep muting and unmuting your microphone in Zoom when a screen share ends at that very moment, instead of showing an error.
+- 🐞 **Zoom Meeting Manager**: Guard against not recognizing the buttons on a participant's row when their hand is raised, on computers where Zoom presents the row's **More** button differently.
+- 🐞 **Pinyin Songs**: Keep the pinyin toggle on when M³ is closed with it on and started again, instead of showing it as off while the pinyin songs are still in use. Keep it in step with each profile's media when switching profiles.
 
 ## v26.12.5
 

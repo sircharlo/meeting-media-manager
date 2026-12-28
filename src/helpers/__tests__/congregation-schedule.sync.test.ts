@@ -184,6 +184,28 @@ describe('syncMeetingScheduleManually', () => {
     );
   });
 
+  it('says a schedule change is already set, instead of warning about the connection, when there is one', async () => {
+    currentStateStore.currentSettings = {
+      ...alreadyCurrentSettings,
+      meetingScheduleChangeDate: '2099/01/05',
+    };
+    const { syncMeetingScheduleManually } =
+      await import('../congregation-schedule');
+
+    await syncMeetingScheduleManually();
+
+    expect(fetchJson).not.toHaveBeenCalled();
+    expect(tMock).toHaveBeenCalledWith('meeting-schedule-change-already-set', {
+      date: expect.stringContaining('2099'),
+    });
+    expect(createTemporaryNotificationMock).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        message: 'meeting-schedule-change-already-set',
+        type: 'info',
+      }),
+    );
+  });
+
   it('notifies the same actionable warning when the congregation name has no exact match', async () => {
     vi.mocked(fetchJson).mockImplementation(async (url: string) => {
       if (url.includes('/congregations')) return [];

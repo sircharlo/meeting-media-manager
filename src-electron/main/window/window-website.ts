@@ -20,6 +20,7 @@ import { mainWindowInfo } from 'src-electron/main/window/window-main';
 import {
   CHROMIUM_NETWORK_ERROR_CODES,
   isChromiumNetworkError,
+  isLoadReplaced,
   isLoadWithoutPage,
 } from 'src/shared/network-errors';
 import { log } from 'src/shared/vanilla';
@@ -124,6 +125,9 @@ export function createWebsiteWindow(websiteParams?: JwSiteParams) {
           .catch((error: unknown) => {
             // did-fail-load above tells the user.
             if (isChromiumNetworkError(error)) return;
+            // The site's login link sends the window on to another page
+            // before it has loaded itself (MMM-V2-3QM).
+            if (isLoadReplaced(error)) return;
             // The link was a file, like a publication to download: the page
             // stays as it was and Electron downloads the file, but loadURL
             // calls it a failure (MMM-V2-3PV).

@@ -155,6 +155,10 @@ older ones come from the winget package index (`microsoft/winget-pkgs`),
 which has a folder for each Zoom that was the latest. It misses the rare
 release Zoom puts out beside a newer one (7.1.9.48550, next to 7.2.1.48556).
 
+The pull requests Mergify opens to test a batch in its merge queue don't run
+it: the merge doesn't wait for this check, and each batch would take the one
+test meeting for every version again.
+
 To check a version now, run the workflow from the Actions tab: leave
 "Zoom version" empty for the latest, and tick "force" to test a version
 that already passed. Tick "all minors" instead to test the same versions as

@@ -128,7 +128,7 @@ interface ParticipantsRequest {
 // picked entry once it found the button (to close and reopen the panel).
 // Then looks for the Share button in each toolbar of $ShareIn.
 const NAMES_PROBE = String.raw`
-param([string]$Interop, [string]$Source, [string]$In, [string]$Out, [string]$ShareIn, [string]$ShareOut, [string]$JoinIn, [string]$JoinOut)
+param([string]$Interop, [string]$Source, [string]$In, [string]$Out, [string]$ShareIn, [string]$ShareOut, [string]$JoinIn, [string]$JoinOut, [string]$RowsIn, [string]$RowsOut)
 $ErrorActionPreference = 'Stop'
 [Reflection.Assembly]::LoadFrom($Interop) | Out-Null
 Add-Type -Path $Source -ReferencedAssemblies $Interop, 'System.Web.Extensions', 'WindowsBase'
@@ -181,6 +181,11 @@ foreach ($scenario in $json.DeserializeObject([IO.File]::ReadAllText($JoinIn, [T
   [void]$joinAudioShown.Add([M3.ZoomHelper.Helper]::ShareToolbarShowsJoinAudio([string[]]$scenario['toolbar']))
 }
 [IO.File]::WriteAllText($JoinOut, $json.Serialize($joinAudioShown), (New-Object Text.UTF8Encoding $false))
+$rowButtons = New-Object System.Collections.ArrayList
+foreach ($types in $json.DeserializeObject([IO.File]::ReadAllText($RowsIn, [Text.Encoding]::UTF8))) {
+  [void]$rowButtons.Add([M3.ZoomHelper.Helper]::PlainRowButtons([int[]]$types))
+}
+[IO.File]::WriteAllText($RowsOut, $json.Serialize($rowButtons), (New-Object Text.UTF8Encoding $false))
 `;
 
 const PARTICIPANTS_SCENARIOS: {
@@ -461,6 +466,38 @@ foreach ($text in $inputs) { [void]$outputs.Add([M3.ZoomHelper.Helper]::MaskNumb
 // --- Masking a participant's name in their row's buttons ------------------
 // When a row's buttons can't be told apart, the report lists them (#11760):
 // Zoom may name them after the person, whose name must not reach it.
+// UI Automation's control types for a participant row's buttons.
+const BUTTON = 50000;
+const SPLIT_BUTTON = 50031;
+const ROW_BUTTONS_SCENARIOS: {
+  /** The positions of the buttons that aren't "More". */
+  expected: number[];
+  name: string;
+  types: number[];
+}[] = [
+  {
+    expected: [0, 1, 2],
+    name: 'leaves out "More" by its split button',
+    types: [BUTTON, BUTTON, BUTTON, SPLIT_BUTTON],
+  },
+  {
+    // Issue #11760: lower hand, ask to unmute, video, "More".
+    expected: [0, 1, 2],
+    name: 'leaves out the last button when Zoom shows no split button',
+    types: [BUTTON, BUTTON, BUTTON, BUTTON],
+  },
+  {
+    expected: [0],
+    name: 'keeps the microphone of a row without video',
+    types: [BUTTON, SPLIT_BUTTON],
+  },
+  {
+    expected: [],
+    name: 'keeps nothing of a row with a single button',
+    types: [BUTTON],
+  },
+];
+
 const PARTICIPANT_MASK_PROBE = String.raw`
 param([string]$Interop, [string]$Source, [string]$Cases, [string]$Out)
 $ErrorActionPreference = 'Stop'
@@ -1000,6 +1037,7 @@ describe.runIf(process.platform === 'win32')(
       let replies: ParticipantsReply[][] = [];
       let shareButtons: number[] = [];
       let joinAudioShown: boolean[] = [];
+      let rowButtons: number[][] = [];
 
       // Compiles the helper's C# once for every scenario.
       beforeAll(async () => {
@@ -1018,6 +1056,13 @@ describe.runIf(process.platform === 'win32')(
           const shareOutput = join(probeDir, 'share-buttons.json');
           const joinInput = join(probeDir, 'join-audio-toolbars.json');
           const joinOutput = join(probeDir, 'join-audio-shown.json');
+          const rowsInput = join(probeDir, 'rows.json');
+          const rowsOutput = join(probeDir, 'row-buttons.json');
+          writeFileSync(
+            rowsInput,
+            JSON.stringify(ROW_BUTTONS_SCENARIOS.map(({ types }) => types)),
+            'utf8',
+          );
           writeFileSync(probe, NAMES_PROBE, 'utf8');
           writeFileSync(
             shareInput,
@@ -1064,6 +1109,10 @@ describe.runIf(process.platform === 'win32')(
             joinInput,
             '-JoinOut',
             joinOutput,
+            '-RowsIn',
+            rowsInput,
+            '-RowsOut',
+            rowsOutput,
           ]);
           if (code !== 0) {
             throw new Error(`The probe exited with ${code}: ${stderr}`);
@@ -1077,6 +1126,9 @@ describe.runIf(process.platform === 'win32')(
           joinAudioShown = JSON.parse(
             readFileSync(joinOutput, 'utf8'),
           ) as boolean[];
+          rowButtons = JSON.parse(
+            readFileSync(rowsOutput, 'utf8'),
+          ) as number[][];
         } finally {
           await removeWhenReleased(probeDir);
         }
@@ -1098,6 +1150,17 @@ describe.runIf(process.platform === 'win32')(
           SHARE_SCENARIOS.map((scenario, index) => ({ ...scenario, index })),
         )('$name', ({ expected, index }) => {
           expect(shareButtons[index]).toBe(expected);
+        });
+      });
+
+      describe("the buttons of a participant's row", () => {
+        it.each(
+          ROW_BUTTONS_SCENARIOS.map((scenario, index) => ({
+            ...scenario,
+            index,
+          })),
+        )('$name', ({ expected, index }) => {
+          expect(rowButtons[index]).toEqual(expected);
         });
       });
 

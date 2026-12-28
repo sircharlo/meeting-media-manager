@@ -27,6 +27,8 @@ M³ then downloads the media of the coming meetings.
 2. In M³, click the button with a screen at the bottom of the window.
 3. Under `app:window-type`, choose `app:full-screen`. With more than two screens, also choose the one for the media.
 
+<AppPicture name="media-display" />
+
 The TV now shows the yeartext. Between two items, that's what everyone sees.
 
 If there's no such button, turn on [`app:enableMediaDisplayButton`](/settings-guide#media-display-button).

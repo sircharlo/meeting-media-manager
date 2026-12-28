@@ -1,6 +1,6 @@
 # 개인정보 처리방침 {#privacy-policy}
 
-시행일: 2026년 12월 22일
+Effective date: December 26, 2026
 
 Meeting Media Manager(M³)는 자원봉사자들이 만든 무료 오픈 소스 프로그램입니다. 이 방침은 M³가 어떤 데이터를 처리하며 그 데이터가 어디로 가는지 설명합니다. 이 방침은 이 웹사이트의 설치 프로그램과 포터블 버전은 물론 Microsoft Store와 Snap Store의 버전까지 M³의 모든 버전에 적용됩니다.
 
@@ -62,16 +62,17 @@ M³ 개발진은 문제를 찾아 해결하는 목적으로만 이 데이터를 
 M³는 작업을 수행하기 위해 아래 서버에 연결합니다. 사용자가 방문하는 모든 웹사이트와 마찬가지로, 이 서버들은 사용자 컴퓨터의 IP 주소를 볼 수 있습니다.
 
 - **여호와의 증인 공식 웹사이트**와 그 다운로드 서버: 집회 미디어와 출판물 및 관련 정보를 다운로드합니다. 이 웹사이트가 받는 정보에는 해당 웹사이트의 자체 개인정보 처리방침이 적용됩니다.
-- **GitHub**: M³가 게시되는 곳으로, M³의 업데이트를 확인하고 다운로드하며 M³의 새로운 점을 보여 줍니다. Microsoft Store와 Snap Store 버전은 대신 해당 스토어에서 업데이트를 받습니다.
+- **GitHub**, where M³ is published, to check for and download updates of M³, to show what's new in it and its developers' announcements, and to find the date of the Memorial. Microsoft Store와 Snap Store 버전은 대신 해당 스토어에서 업데이트를 받습니다.
 - **jsDelivr**: 일부 언어에 필요한 글꼴과 M³가 PDF 파일을 읽는 데 사용하는 구성 요소를 다운로드합니다.
 - **Apple, Cloudflare, icanhazip.com 및 ipify.org**: 컴퓨터가 인터넷에 연결되어 있는지 확인합니다.
 - **Cloudflare, 또는 Cloudflare에 연결할 수 없는 경우 Apple**: 컴퓨터의 시계가 맞지 않을 경우에 대비해 정확한 시간을 가져옵니다. 이 기능은 M³ 설정에서 끌 수 있습니다.
+- **ip-api.com**, only when a download fails, to find out which country your computer is in. This helps M³ tell an expected problem from an error.
 - **Sentry**: 위에서 설명한 진단 데이터를 보냅니다.
 
 또한 M³는 다음 항목을 사용하는 경우 사용자의 컴퓨터나 로컬 네트워크에서 이들과 함께 작동합니다.
 
 - **Zoom:** M³가 사용자의 컴퓨터에 있는 Zoom 앱을 제어합니다. M³ 자체는 Zoom 서버로 아무것도 보내지 않습니다.
-- **OBS Studio:** M³가 사용자의 컴퓨터나 로컬 네트워크에 있는 OBS Studio에 연결합니다.
+- **OBS Studio:** M³ connects to OBS Studio on your computer.
 - **원격 화면:** M³와 페어링한 태블릿이나 휴대폰에서 집회 타이머, 집회 시작 카운트다운, Zoom에서 손을 든 참여자, 그리고 이 기능을 켠 경우 미디어 창에 표시되는 사진이나 동영상을 볼 수 있도록 M³가 로컬 네트워크에서 작은 웹 서버를 실행합니다(해당 파일만, 페어링된 기기에만, 표시되는 동안에만 제공합니다). 페어링된 기기 정보는 사용자의 컴퓨터에만 저장됩니다.
 
 M³의 웹사이트 창에 여호와의 증인 공식 웹사이트를 표시하면, 이 웹사이트는 웹 브라우저에서와 같은 방식으로 작동합니다.
