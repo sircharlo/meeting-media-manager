@@ -29,6 +29,14 @@ Sa anumang system, kayang pindutin ng M³ ang shortcut ng Zoom para simulan at i
 2. Sa mga setting ng M³, sa ilalim ng `app:integrations`, i-on ang [`app:zoomEnable`](/settings-guide#enable-zoom) at ilagay ang shortcut ding iyon.
 3. Mag-play ng video. Sa unang pagkakataon, itatanong ng Zoom kung ano ang ise-share: piliin ang screen o window na nagpapakita ng media, at i-on ang **Share sound**.
 
+Sa Mac, kailangan ding payagan ng macOS ang M³ na pumindot ng mga key sa ibang program. Kung walang nangyayari sa Zoom, buksan ang **System Settings**, pagkatapos ang **Privacy & Security**:
+
+- **macOS 27.3 at mas bago**: buksan ang **System & App Protection Override**, i-click ang **+**, idagdag ang Meeting Media Manager, i-click ang **Choose Apps**, at piliin ang Zoom.
+- **macOS 27.0 hanggang 27.2**: buksan ang **Device Control and Data Access** at i-on ang Meeting Media Manager.
+- **macOS 26 at mas luma**: buksan ang **Accessibility** at i-on ang Meeting Media Manager.
+
+Pagkatapos, isara ang M³ at buksan ulit ito.
+
 Habang nagpupulong, hayaang M³ ang maghinto ng pagse-share. Kung ikaw mismo ang maghihinto nito sa Zoom, hindi iyon malalaman ng M³, at kabaligtaran ng inaasahan mo ang mangyayari sa susunod na item.
 
 ## OBS Studio {#obs}
