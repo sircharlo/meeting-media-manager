@@ -10,7 +10,7 @@ M³ saab mõõta iga osa aega ekraanil, mida näeb kõneleja, või kõnepuldi ju
 
 ## Mõõda koosoleku aega {#time}
 
-- **Nädalasisese koosoleku puhul** märgi, mitu osa igas jaotises on. M³ jagab minutid nende vahel ära.
+- **Nädalasisese koosoleku puhul** võtab M³ osad nädala töövihikust koos nende pealkirjade ja kestustega. Kui neid ei saa lugeda, küsib M³, mitu osa igas jaotises on, ja jagab minutid nende vahel ära.
 - **Osa kestuse muutmiseks** kasuta selle nuppe **+** ja **−**. Kui jaotise osad ei anna kokku õiget aega, näed hoiatust.
 - **Käivita osa**, kui see algab. Järgmiseni on vaid üks klõps.
 - **Et osad oleksid alati näha**, lülita sisse [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). Siis jäävad need akna paremasse serva.

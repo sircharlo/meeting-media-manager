@@ -872,6 +872,8 @@
   "page-range": "Страницы {first}–{last}",
   "paragraph": "Абзац",
   "paragraph-media-item-explain": "На этот медиафайл есть ссылка в абзаце {value}",
+  "paragraph-number": "Paragraph {value}",
+  "paragraph-numbers": "Paragraphs {value}",
   "paragraphs-media-item-explain": "На этот медиафайл есть ссылки в абзацах {value}",
   "part-duration-mismatch-warning": "Длительность этой части не совпадает с общим временем, отведенным на этот раздел.",
   "part-skipped": "Пропущено",

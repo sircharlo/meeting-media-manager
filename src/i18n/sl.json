@@ -872,6 +872,8 @@
   "page-range": "Strani {first}-{last}",
   "paragraph": "Odstavek",
   "paragraph-media-item-explain": "Ta multimedijska datoteka je navedena v odstavku {value}",
+  "paragraph-number": "Paragraph {value}",
+  "paragraph-numbers": "Paragraphs {value}",
   "paragraphs-media-item-explain": "Ta multimedijska datoteka je navedena v odstavkih {value}",
   "part-duration-mismatch-warning": "Trajanje tega dela se ne ujema s skupnim časom, dodeljenim temu razdelku.",
   "part-skipped": "Preskočeno",

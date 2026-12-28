@@ -10,7 +10,7 @@ M³ peut chronométrer chaque partie, sur un écran que l'orateur voit ou sur un
 
 ## Chronométrer une réunion {#time}
 
-- **Pour la réunion de semaine**, indiquez le nombre de parties de chaque section. M³ répartit les minutes entre elles.
+- **Pour la réunion de semaine**, M³ prend les parties dans le cahier de la semaine, avec leurs titres et leurs durées. S'il ne peut pas les lire, il demande combien de parties compte chaque section et répartit les minutes entre elles.
 - **Pour changer la durée d'une partie**, utilisez ses boutons **+** et **−**. Un avertissement vous prévient quand le total des parties ne correspond pas à la durée de la section.
 - **Lancez une partie** quand elle commence. La suivante se lance en un clic.
 - **Pour toujours voir les parties**, activez l'option [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). Elles restent alors à droite de la fenêtre.

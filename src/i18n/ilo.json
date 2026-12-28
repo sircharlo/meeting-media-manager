@@ -872,6 +872,8 @@
   "page-range": "Panid {first}-{last}",
   "paragraph": "Parapo",
   "paragraph-media-item-explain": "Nadakamat daytoy a media iti parapo {value}",
+  "paragraph-number": "Paragraph {value}",
+  "paragraph-numbers": "Paragraphs {value}",
   "paragraphs-media-item-explain": "Nadakamat daytoy a media kadagiti parapo {value}",
   "part-duration-mismatch-warning": "Saan nga agpada ti kabayag daytoy a paset ken ti intero nga oras a naituding para iti daytoy a seksion.",
   "part-skipped": "Nalaktawan",

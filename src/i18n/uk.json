@@ -872,6 +872,8 @@
   "page-range": "Сторінки {first}–{last}",
   "paragraph": "Абзац",
   "paragraph-media-item-explain": "На цей медіаелемент є посилання в абзаці {value}",
+  "paragraph-number": "Paragraph {value}",
+  "paragraph-numbers": "Paragraphs {value}",
   "paragraphs-media-item-explain": "На цей медіаелемент є посилання в абзацах {value}",
   "part-duration-mismatch-warning": "Тривалість цієї частини не збігається із загальним часом, відведеним на цей розділ.",
   "part-skipped": "Пропущено",
