@@ -34,6 +34,8 @@ Com uma pasta na Dropbox, no OneDrive, no iCloud Drive ou no Google Drive, pode 
 2. O M³ cria nela uma pasta para cada reunião futura, com a data no nome, como `2026-03-25 Quarta`.
 3. Coloque ficheiros na pasta de uma reunião, a partir de qualquer computador. São adicionados automaticamente a essa reunião.
 
+If a meeting's date changes, M³ moves its folder to the new date, with the files in it.
+
 Defina a pasta para ficar sempre no computador do salão ("disponível offline"), para que os ficheiros lá estejam mesmo sem Internet.
 
 Quando uma semana termina, o M³ elimina as pastas dessa semana **para todos os que as partilham**. Para as manter, desative a opção [`app:deletePastWatchedFolders`](/settings-guide#delete-past-watched-folders).

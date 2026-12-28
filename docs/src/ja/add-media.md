@@ -34,6 +34,8 @@ Dropbox，OneDrive，iCloud Drive，Google Driveのフォルダーを使うと�
 2. M³はその中に，これからの集会ごとのフォルダーを作ります。名前は`2026-03-25 水曜日`のように集会の日付になります。
 3. 集会のフォルダーに，どのコンピューターからでもファイルを入れます。ファイルは自動でその集会に追加されます。
 
+If a meeting's date changes, M³ moves its folder to the new date, with the files in it.
+
 フォルダーが王国会館のコンピューターにいつも保存されるように，「オフラインでも利用可能」に設定しておきます。そうすれば，インターネットにつながらなくてもファイルを使えます。
 
 週が終わると，M³はその週のフォルダーを削除します。フォルダーは，**共有している全員のところから**なくなります。残しておきたい場合は，[`app:deletePastWatchedFolders`](/settings-guide#delete-past-watched-folders)をオフにします。

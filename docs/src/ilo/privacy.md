@@ -1,6 +1,6 @@
 # Pagannurotan iti Kinapribado {#privacy-policy}
 
-Effective date: December 26, 2026
+Petsa ti panagepekto: Disiembre 26, 2026
 
 Ti Meeting Media Manager (M³) ket libre ken open-source nga app nga inaramid dagiti boluntario. Ilawlawag daytoy a pagannurotan no ania a data ti imanehoen ti M³ ken no sadino ti papananna. Agaplikar daytoy iti amin a bersion ti M³: dagiti installer ken ti portable a bersion manipud iti daytoy a website, ken dagiti bersion iti Microsoft Store ken Snap Store.
 
@@ -62,17 +62,17 @@ Usaren laeng dagiti mangmantener iti M³ daytoy a data tapno masarakan ken masim
 Tapno maaramidna ti trabahona, kumonektar ti M³ kadagiti server iti baba. Kas iti aniaman a website a sarungkaram, mabalin a makita dagitoy a server ti IP address ti kompiutermo.
 
 - **Ti opisial a website dagiti Saksi ni Jehova** ken dagiti server-na para iti panangi-download, tapno mai-download ti media ken publikasion ti gimong, ken ti impormasionda. Ti bukod a Pagannurotan iti Kinapribado dayta a website ti agaplikar kadagiti awatenna.
-- **GitHub**, where M³ is published, to check for and download updates of M³, to show what's new in it and its developers' announcements, and to find the date of the Memorial. Dagiti bersion iti Microsoft Store ken Snap Store ket alaenda ketdi dagiti update-da iti store-da.
+- **GitHub**, a pakaipablaakan ti M³, tapno agsapul ken mangi-download kadagiti update ti M³, tapno ipakita no ania ti baro iti dayta ken dagiti pakaammo dagiti developer-na, ken tapno masarakan ti petsa ti Memorial. Dagiti bersion iti Microsoft Store ken Snap Store ket alaenda ketdi dagiti update-da iti store-da.
 - **jsDelivr**, tapno mai-download dagiti font a kasapulan ti dadduma a lengguahe, ken ti component nga us-usaren ti M³ a pangbasa kadagiti PDF a file.
 - **Apple, Cloudflare, icanhazip.com ken ipify.org**, tapno sukimaten no nakakonektar ti kompiutermo iti Internet.
 - **Cloudflare, wenno Apple no saan a ma-access ti Cloudflare**, tapno maala ti umiso nga oras, no kas pagarigan ket saan nga umiso ti relo ti kompiutermo. Mabalinmo nga i-off daytoy kadagiti setting ti M³.
-- **ip-api.com**, only when a download fails, to find out which country your computer is in. This helps M³ tell an expected problem from an error.
+- **ip-api.com**, no laeng saan a naballigi ti maysa a panag-download, tapno maammuan no ania a pagilian ti ayan ti kompiutermo. Makatulong daytoy iti M³ a mangilasin no ninamnama a problema dayta wenno error.
 - **Sentry**, tapno maitulod ti diagnostic a data a nadakamat iti ngato.
 
 No us-usarem dagitoy, agtrabaho met ti M³ a kadua dagitoy, iti kompiutermo wenno iti lokal a network-mo:
 
 - **Zoom:** Kontrolen ti M³ ti Zoom app iti kompiutermo. Ti M³ a mismo ket saan nga agitulod iti aniaman kadagiti server ti Zoom.
-- **OBS Studio:** M³ connects to OBS Studio on your computer.
+- **OBS Studio:** Kumonektar ti M³ iti OBS Studio iti kompiutermo.
 - **Ti remote view:** Agpaandar ti M³ iti bassit a web server iti lokal a network-mo, tapno mabalin nga ipakita ti tablet wenno telepono nga in-pair-mo iti dayta ti timer ti gimong, ti countdown ti gimong, dagiti nakangato nga ima iti Zoom, ken, no i-on-mo, ti ladawan wenno video nga ipakpakita ti window ti media (dayta laeng a file, kadagiti naka-pair laeng a device, ken bayat laeng nga ipakpakita dayta). Iti kompiutermo laeng a malagip dagiti naka-pair a device.
 
 No ipakitam ti opisial a website dagiti Saksi ni Jehova iti window ti website ti M³, agandar dayta a kas iti panagandarna iti web browser.

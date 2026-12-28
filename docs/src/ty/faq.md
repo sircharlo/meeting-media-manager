@@ -10,13 +10,13 @@ Nā te mau rima tauturu i hāmani i te reira, i tō rātou taime vata. E tae roa
 
 ## Nō hea mai te media? {#external-dependencies}
 
-Directly from the official website of Jehovah's Witnesses, as in JW Library. No one else chooses or changes it.
+Nō ni’a roa mai i te tahua natirara mana a te mau Ite nō Iehova, mai iā JW Library. ’Aita te tahi atu ta’ata e mā’iti ’aore rā e taui i te reira.
 
-[Anyone can read M³'s code](https://github.com/sircharlo/meeting-media-manager) to verify this.
+[E nehenehe te ta’ata ato’a e tai’o i te nira’a parau a M³](https://github.com/sircharlo/meeting-media-manager) nō te hi’opo’a i te reira.
 
-## Does M³ respect the website's Terms of Use? {#terms-of-use}
+## Tē fa’atura ra ānei M³ i te mau Parau Nō te Fariira’a i te Fa’a’ohipara’a o te tahua natirara? {#terms-of-use}
 
-E. The [Terms of Use](https://www.jw.org/finder?docid=1011511&prefer=content) of the official website of Jehovah's Witnesses allow this kind of app. Here's the part that applies (emphasis added):
+E. Tē fa’ati’a ra te mau [Parau Nō te Fariira’a i te Fa’a’ohipara’a](https://www.jw.org/finder?docid=1011511&prefer=content) o te tahua natirara mana a te mau Ite nō Iehova i teie huru porotarama. Teie te tuha’a e tano (ha’apāpūra’a tu’uhia):
 
 > ’Eiaha ’oe e:
 >
@@ -24,33 +24,33 @@ E. The [Terms of Use](https://www.jw.org/finder?docid=1011511&prefer=content) of
 
 ## E tano ānei te M³ i roto i tō’u reo? {#language-support}
 
-M³ downloads media in every language of the official website, sign languages included. If something isn't available in yours, it can use [a second language](/settings-guide#fallback-language).
+E tātari M³ i te media i roto i te mau reo ato’a o te tahua natirara mana, tae noa atu i te mau reo ’āparaa rima. Mai te peu ē ’aita te hō’ē mea i roto i tō ’oe reo, e nehenehe tāna e fa’a’ohipa i te [piti o te reo](/settings-guide#fallback-language).
 
-Its own buttons and menus are translated into many languages, by volunteers. You can use M³ in one language and show media in another.
+’Ua huri te mau rima tauturu i tōna iho mau pitopito ’e tōna mau tāpura i roto e rave rahi reo. E nehenehe tā ’oe e fa’a’ohipa iā M³ i roto i te hō’ē reo, ’e e fa’a’ite i te media i roto i te tahi atu.
 
-## What does M³ know about me or my congregation? {#security-privacy}
+## Eaha tā M³ e ’ite nō ni’a iā ’oe ’aore rā i tō ’oe ’āmuira’a? {#security-privacy}
 
-E vai noa tā ’oe mau fa’anahora’a ’e tā ’oe mau media i ni’a i tō ’oe roro uira. M³ has no accounts and no ads. When something goes wrong, it sends its developers a report, and leaves out what could identify you or your congregation. The [privacy policy](/privacy) says exactly what.
+E vai noa tā ’oe mau fa’anahora’a ’e tā ’oe mau media i ni’a i tō ’oe roro uira. ’Aita tō M³ e pāpa’ira’a i’oa, ’e ’aita e poro’i ho’ora’a. ’Ia tupu te hō’ē fifi, e hāpono ’oia i te hō’ē parau i tōna feiā hāmani, ’e e vaiiho ’oia i rāpae i te mau mea e nehenehe e fa’a’ite ’o vai ’oe ’aore rā ’o fea tō ’oe ’āmuira’a. Tē fa’a’ite pāpū ra te [fa’aturera’a nō te mau ha’amāramaramara’a](/privacy) i te reira.
 
-## How much disk space does it use? {#disk-space}
+## Ehia rahira’a vāhi i ni’a i te disk tāna e fa’a’ohipa? {#disk-space}
 
-Usually between 2 and 10 GB. It depends on the [resolution of the videos](/settings-guide#maximum-resolution), and on whether you download all the songbook videos in advance.
+I te rahira’a o te taime, i rotopū i te 2 ’e te 10 GB. Tei te [fā’atōrea o te mau video](/settings-guide#maximum-resolution) te reira, ’e tei te mea ē e tātari ānei ’oe nā mua i te mau video ato’a o te puta hīmene.
 
-M³ deletes what it no longer needs by itself, unless you turn off [`app:enableCacheAutoClear`](/settings-guide#enable-cache-auto-clear).
+E fa’a’ore M³ iho i te mau mea tāna e ’ore e hina’aro fa’ahou, maori rā ’ia tāpohe ’oe i te fa’anahora’a [`app:enableCacheAutoClear`](/settings-guide#enable-cache-auto-clear).
 
-## Does M³ update itself? {#update-frequency}
+## E fa’ahou noa ānei M³ iāna iho? {#update-frequency}
 
-Yes, it looks for a new version each time it's opened. [More about updates](/download#update).
+’Ē, e ’imi ’oia i te hō’ē version ’āpī i te mau taime ato’a e matara ai ’oia. [Te tahi atu mau ha’amāramaramara’a nō ni’a i te mau fa’ahoura’a](/download#update).
 
-## Can I make a donation? {#can-i-make-a-donation-to-the-project}
+## E nehenehe ānei iā’u ’ia hōro’a i te hō’ē ō? {#can-i-make-a-donation-to-the-project}
 
-Thank you, but no: donations aren't accepted, and never will be. “’Ua fāri’i ’outou ma te ō, ’a hōro’a ma te ō.” (Matthew 10:8)
+Māuruuru, ’aita rā: ’aita te mau ō e fāri’ihia nei, ’e ’aita roa e fāri’ihia i te hō’ē a’e taime. “’Ua fāri’i ’outou ma te ō, ’a hōro’a ma te ō.” (Mataio 10:8)
 
-## Can I suggest an idea? {#how-can-i-request-a-new-feature-or-enhancement}
+## E nehenehe ānei iā’u ’ia hōro’a i te hō’ē mana’o? {#how-can-i-request-a-new-feature-or-enhancement}
 
-Please do. If you know what you'd like, [request a feature](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml). If you'd rather talk it over first, [start a discussion](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas).
+’Ē, e mea au roa nā mātou. Mai te peu ē ’ua ’ite ’oe i te mea tā ’oe e hina’aro, [’a ani i te hō’ē rāve’a ’āpī](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml). Mai te peu ē e hina’aro ’oe e ’āparau nā mua nō ni’a i te reira, [’a ha’amata i te hō’ē ’āparaura’a](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas).
 
-## How can I help? {#support-community}
+## E nāfea vau e tauturu ai? {#support-community}
 
-- **With translations**: join [the project on Crowdin](https://crowdin.com/project/meeting-media-manager) and choose your language.
-- **With code**: read the [guide for contributors](https://github.com/sircharlo/meeting-media-manager/blob/master/CONTRIBUTING.md).
+- **Nā roto i te mau hurira’a parau**: ’a haere i ni’a i [te ’ohipa i ni’a iā Crowdin](https://crowdin.com/project/meeting-media-manager) ’e ’a mā’iti i tō ’oe reo.
+- **Nā roto i te nira’a parau (code)**: ’a tai’o i te [arata’ira’a nō te feiā e tauturu](https://github.com/sircharlo/meeting-media-manager/blob/master/CONTRIBUTING.md).

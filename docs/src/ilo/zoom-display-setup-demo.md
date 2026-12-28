@@ -13,4 +13,4 @@ Sakbay ti gimong nga addanto agaramid iti paset babaen ti Zoom, tumulong ti M³ 
 
 Awan ti mai-save ditoy, ken awan ti maipatulod iti sadinoman. Ti **Irugi manen** ket mangrugi manen manipud iti umuna, ken mabalin met a padasen ti gimong iti ngudo ti lawas. Tapno ipakitam daytoy a demo iti maysa a tao, itulodmo kenkuana ti link daytoy a panid.
 
-To learn more, see [When someone on Zoom has a part](/zoom-obs#remote-part) and [Help Set Up Zoom for Remote Participants](/settings-guide#zoom-display-setup-help).
+Tapno ad-adda a maammuam, kitaem ti [No adda paset ti maysa nga adda iti Zoom](/zoom-obs#remote-part) ken ti [Tulong iti Panangi-set Up iti Zoom para kadagiti Participant manipud iti Adayo](/settings-guide#zoom-display-setup-help).

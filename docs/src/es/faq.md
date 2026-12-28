@@ -10,13 +10,13 @@ La hacen voluntarios en su tiempo libre. Hasta mayo de 2022 se llamaba JW Meetin
 
 ## ¿De dónde vienen los archivos multimedia? {#external-dependencies}
 
-Directly from the official website of Jehovah's Witnesses, as in JW Library. No one else chooses or changes it.
+Directamente del sitio web oficial de los testigos de Jehová, como en JW Library. Nadie más los elige ni los cambia.
 
-[Anyone can read M³'s code](https://github.com/sircharlo/meeting-media-manager) to verify this.
+[Cualquiera puede leer el código de M³](https://github.com/sircharlo/meeting-media-manager) para comprobarlo.
 
-## Does M³ respect the website's Terms of Use? {#terms-of-use}
+## ¿Respeta M³ las Condiciones de uso del sitio web? {#terms-of-use}
 
-Sí. The [Terms of Use](https://www.jw.org/finder?docid=1011511&prefer=content) of the official website of Jehovah's Witnesses allow this kind of app. Here's the part that applies (emphasis added):
+Sí. Las [Condiciones de uso](https://www.jw.org/finder?docid=1011511&prefer=content) del sitio web oficial de los testigos de Jehová permiten este tipo de aplicación. Este es el fragmento correspondiente (se añadió el énfasis):
 
 > No puedes:
 >
@@ -24,33 +24,33 @@ Sí. The [Terms of Use](https://www.jw.org/finder?docid=1011511&prefer=content) 
 
 ## ¿M³ funciona en mi idioma? {#language-support}
 
-M³ downloads media in every language of the official website, sign languages included. If something isn't available in yours, it can use [a second language](/settings-guide#fallback-language).
+M³ descarga archivos multimedia en todos los idiomas del sitio web oficial, incluidos los lenguajes de señas. Si algo no está disponible en el tuyo, puede usar [un segundo idioma](/settings-guide#fallback-language).
 
-Its own buttons and menus are translated into many languages, by volunteers. You can use M³ in one language and show media in another.
+Sus propios botones y menús están traducidos a muchos idiomas, por voluntarios. Puedes usar M³ en un idioma y mostrar los archivos multimedia en otro.
 
-## What does M³ know about me or my congregation? {#security-privacy}
+## ¿Qué sabe M³ de mí o de mi congregación? {#security-privacy}
 
-Tu configuración y tus archivos multimedia se quedan en tu computadora. M³ has no accounts and no ads. When something goes wrong, it sends its developers a report, and leaves out what could identify you or your congregation. The [privacy policy](/privacy) says exactly what.
+Tu configuración y tus archivos multimedia se quedan en tu computadora. M³ no tiene cuentas ni anuncios. Cuando algo falla, envía un informe a sus desarrolladores y excluye lo que podría identificarte a ti o a tu congregación. La [política de privacidad](/privacy) lo explica con exactitud.
 
-## How much disk space does it use? {#disk-space}
+## ¿Cuánto espacio en disco usa? {#disk-space}
 
-Usually between 2 and 10 GB. It depends on the [resolution of the videos](/settings-guide#maximum-resolution), and on whether you download all the songbook videos in advance.
+Normalmente, entre 2 y 10 GB. Depende de la [resolución de los videos](/settings-guide#maximum-resolution) y de si descargas todos los videos del cancionero por adelantado.
 
-M³ deletes what it no longer needs by itself, unless you turn off [`app:enableCacheAutoClear`](/settings-guide#enable-cache-auto-clear).
+M³ elimina por sí solo lo que ya no necesita, a menos que desactives la opción [`app:enableCacheAutoClear`](/settings-guide#enable-cache-auto-clear).
 
-## Does M³ update itself? {#update-frequency}
+## ¿Se actualiza M³ solo? {#update-frequency}
 
-Yes, it looks for a new version each time it's opened. [More about updates](/download#update).
+Sí, busca una versión nueva cada vez que se abre. [Más información sobre las actualizaciones](/download#update).
 
-## Can I make a donation? {#can-i-make-a-donation-to-the-project}
+## ¿Puedo hacer una donación? {#can-i-make-a-donation-to-the-project}
 
-Thank you, but no: donations aren't accepted, and never will be. "Recibieron gratis; den gratis." (Matthew 10:8)
+Gracias, pero no: no se aceptan donaciones ni se aceptarán nunca. "Recibieron gratis; den gratis." (Mateo 10:8)
 
-## Can I suggest an idea? {#how-can-i-request-a-new-feature-or-enhancement}
+## ¿Puedo sugerir una idea? {#how-can-i-request-a-new-feature-or-enhancement}
 
-Please do. If you know what you'd like, [request a feature](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml). If you'd rather talk it over first, [start a discussion](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas).
+¡Claro que sí! Si sabes lo que te gustaría, [solicita una función](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml). Si prefieres comentarlo primero, [abre una conversación](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas).
 
-## How can I help? {#support-community}
+## ¿Cómo puedo ayudar? {#support-community}
 
-- **With translations**: join [the project on Crowdin](https://crowdin.com/project/meeting-media-manager) and choose your language.
-- **With code**: read the [guide for contributors](https://github.com/sircharlo/meeting-media-manager/blob/master/CONTRIBUTING.md).
+- **Con las traducciones**: únete al [proyecto en Crowdin](https://crowdin.com/project/meeting-media-manager) y elige tu idioma.
+- **Con el código**: lee la [guía para contribuir](https://github.com/sircharlo/meeting-media-manager/blob/master/CONTRIBUTING.md).

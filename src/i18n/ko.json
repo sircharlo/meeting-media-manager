@@ -690,6 +690,7 @@
   "mediaRetrievalAndPlaybackDescription": "미디어 다운로드, 필터링, 재생, 내보내기 및 저장 방법을 설정합니다.",
   "medium": "중간",
   "meeting-current-schedule-updated": "현재 집회 일정이 공식 웹사이트의 정보와 동기화되었습니다.",
+  "meeting-folder-both-dates-have-files": "The meeting of {oldDate} is on {newDate} now, but the shared folder has files for both dates. Move the files you still need to the folder for {newDate}.",
   "meeting-future-schedule-updated": "향후 집회 일정 변경 사항이 공식 웹사이트의 정보와 동기화되었습니다.",
   "meeting-media-manager": "Meeting Media Manager",
   "meeting-part": "집회 파트",

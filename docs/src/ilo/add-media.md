@@ -34,6 +34,8 @@ Babaen ti folder iti Dropbox, OneDrive, iCloud Drive wenno Google Drive, mabalin
 2. Mangaramid ti M³ iti folder iti uneg dayta para iti tunggal dumteng a gimong, a nanaganan iti petsana, kas iti `2026-03-25 Miercoles`.
 3. Mangikabilka kadagiti file iti folder ti maysa a gimong, manipud iti aniaman a kompiuter. Automatiko a mainayon dagitoy iti dayta a gimong.
 
+If a meeting's date changes, M³ moves its folder to the new date, with the files in it.
+
 I-set-mo ti folder nga agtalinaed iti kompiuter ti Kingdom Hall, "available offline", tapno adda latta sadiay dagiti file uray awan ti internet.
 
 No malpas ti maysa a lawas, i-delete ti M³ dagiti folder dayta a lawas **para iti amin nga agus-usar kadagitoy**. Tapno pagtalinaedem dagitoy, i-off-mo ti [`app:deletePastWatchedFolders`](/settings-guide#delete-past-watched-folders).

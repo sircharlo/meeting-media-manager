@@ -10,13 +10,13 @@ Meeting Media Manager（简称 M³）是一款免费应用程序，适用于 Win
 
 ## 媒体来自哪里？ {#external-dependencies}
 
-Directly from the official website of Jehovah's Witnesses, as in JW Library. No one else chooses or changes it.
+直接来自耶和华见证人官方网站，和 JW Library 一样。没有其他人挑选或更改这些媒体。
 
-[Anyone can read M³'s code](https://github.com/sircharlo/meeting-media-manager) to verify this.
+[任何人都可以查看 M³ 的代码](https://github.com/sircharlo/meeting-media-manager)来核实这一点。
 
-## Does M³ respect the website's Terms of Use? {#terms-of-use}
+## M³ 遵守网站的使用条款吗？ {#terms-of-use}
 
-有。The [Terms of Use](https://www.jw.org/finder?docid=1011511&prefer=content) of the official website of Jehovah's Witnesses allow this kind of app. Here's the part that applies (emphasis added):
+有。耶和华见证人官方网站的[使用条款](https://www.jw.org/finder?docid=1011511&prefer=content)允许这类应用程序。以下是相关部分（重要内容已标明）：
 
 > 你不得：
 >
@@ -24,33 +24,33 @@ Directly from the official website of Jehovah's Witnesses, as in JW Library. No 
 
 ## M³ 支持我的语言吗？ {#language-support}
 
-M³ downloads media in every language of the official website, sign languages included. If something isn't available in yours, it can use [a second language](/settings-guide#fallback-language).
+M³ 可以下载官方网站上所有语言的媒体，包括手语。如果某些内容没有你的语言版本，它可以使用[第二种语言](/settings-guide#fallback-language)。
 
-Its own buttons and menus are translated into many languages, by volunteers. You can use M³ in one language and show media in another.
+M³ 的按钮和菜单也由志愿者翻译成多种语言。你可以用一种语言使用 M³，同时显示另一种语言的媒体。
 
-## What does M³ know about me or my congregation? {#security-privacy}
+## M³ 知道哪些关于我或我的会众的信息？ {#security-privacy}
 
-你的设置和媒体都保留在你的计算机上。M³ has no accounts and no ads. When something goes wrong, it sends its developers a report, and leaves out what could identify you or your congregation. The [privacy policy](/privacy) says exactly what.
+你的设置和媒体都保留在你的计算机上。M³ 没有账户，也没有广告。出现问题时，它会向开发者发送报告，并排除可能识别出你或你的会众的信息。[隐私政策](/privacy)中有详细的说明。
 
-## How much disk space does it use? {#disk-space}
+## 它占用多少磁盘空间？ {#disk-space}
 
-Usually between 2 and 10 GB. It depends on the [resolution of the videos](/settings-guide#maximum-resolution), and on whether you download all the songbook videos in advance.
+通常为 2 到 10 GB。这取决于[视频的分辨率](/settings-guide#maximum-resolution)，以及你是否提前下载所有诗歌视频。
 
-M³ deletes what it no longer needs by itself, unless you turn off [`app:enableCacheAutoClear`](/settings-guide#enable-cache-auto-clear).
+M³ 会自动删除不再需要的内容，除非你关闭[`app:enableCacheAutoClear`](/settings-guide#enable-cache-auto-clear)。
 
-## Does M³ update itself? {#update-frequency}
+## M³ 会自动更新吗？ {#update-frequency}
 
-Yes, it looks for a new version each time it's opened. [More about updates](/download#update).
+会，每次打开时，它都会检查是否有新版本。[进一步了解更新](/download#update)。
 
-## Can I make a donation? {#can-i-make-a-donation-to-the-project}
+## 我可以捐款吗？ {#can-i-make-a-donation-to-the-project}
 
-Thank you, but no: donations aren't accepted, and never will be. “你们免费得来，也要无偿施与。” (Matthew 10:8)
+谢谢你的好意，但我们不接受捐款，将来也不会接受。“你们免费得来，也要无偿施与。”（马太福音 10:8）
 
-## Can I suggest an idea? {#how-can-i-request-a-new-feature-or-enhancement}
+## 我可以提出建议吗？ {#how-can-i-request-a-new-feature-or-enhancement}
 
-Please do. If you know what you'd like, [request a feature](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml). If you'd rather talk it over first, [start a discussion](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas).
+当然可以。如果你清楚自己想要什么，请[提交功能请求](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml)。如果你想先讨论一下，请[发起讨论](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas)。
 
-## How can I help? {#support-community}
+## 我可以怎样帮忙？ {#support-community}
 
-- **With translations**: join [the project on Crowdin](https://crowdin.com/project/meeting-media-manager) and choose your language.
-- **With code**: read the [guide for contributors](https://github.com/sircharlo/meeting-media-manager/blob/master/CONTRIBUTING.md).
+- **翻译**：加入 [Crowdin 上的项目](https://crowdin.com/project/meeting-media-manager)，然后选择你的语言。
+- **编写代码**：请阅读[贡献指南](https://github.com/sircharlo/meeting-media-manager/blob/master/CONTRIBUTING.md)。

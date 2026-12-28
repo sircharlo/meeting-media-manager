@@ -8,15 +8,15 @@ Meeting Media Manager ali M³ je brezplačna aplikacija za Windows, macOS in Lin
 
 Izdelujejo jo prostovoljci v svojem prostem času. Do maja 2022 se je imenovala JW Meeting Media Fetcher (JWMMF).
 
-## Where does the media come from? {#external-dependencies}
+## Od kod je multimedijska vsebina? {#external-dependencies}
 
-Directly from the official website of Jehovah's Witnesses, as in JW Library. No one else chooses or changes it.
+Neposredno z uradnega spletnega mesta Jehovovih prič, tako kot v JW Library. Nihče drug je ne izbira in ne spreminja.
 
-[Anyone can read M³'s code](https://github.com/sircharlo/meeting-media-manager) to verify this.
+To lahko preveri vsak: [koda M³ je javna](https://github.com/sircharlo/meeting-media-manager).
 
-## Does M³ respect the website's Terms of Use? {#terms-of-use}
+## Ali M³ upošteva pogoje uporabe spletnega mesta? {#terms-of-use}
 
-Da. The [Terms of Use](https://www.jw.org/finder?docid=1011511&prefer=content) of the official website of Jehovah's Witnesses allow this kind of app. Here's the part that applies (emphasis added):
+Da. [Pogoji uporabe](https://www.jw.org/finder?docid=1011511&prefer=content) uradnega spletnega mesta Jehovovih prič dovoljujejo takšne aplikacije. Tole je ustrezni odlomek (poudarili mi):
 
 > Ni ti dovoljeno:
 >
@@ -24,33 +24,33 @@ Da. The [Terms of Use](https://www.jw.org/finder?docid=1011511&prefer=content) o
 
 ## Ali M³ deluje v mojem jeziku? {#language-support}
 
-M³ downloads media in every language of the official website, sign languages included. If something isn't available in yours, it can use [a second language](/settings-guide#fallback-language).
+M³ prenaša multimedijsko vsebino v vseh jezikih uradnega spletnega mesta, tudi v znakovnih. Če kaj v tvojem jeziku ni na voljo, lahko uporabi [drugi jezik](/settings-guide#fallback-language).
 
-Its own buttons and menus are translated into many languages, by volunteers. You can use M³ in one language and show media in another.
+Njegove gumbe in menije so prostovoljci prevedli v veliko jezikov. M³ lahko uporabljaš v enem jeziku, multimedijsko vsebino pa prikazuješ v drugem.
 
-## What does M³ know about me or my congregation? {#security-privacy}
+## Kaj M³ ve o meni ali moji občini? {#security-privacy}
 
-Tvoje nastavitve in multimedijska vsebina ostanejo na tvojem računalniku. M³ has no accounts and no ads. When something goes wrong, it sends its developers a report, and leaves out what could identify you or your congregation. The [privacy policy](/privacy) says exactly what.
+Tvoje nastavitve in multimedijska vsebina ostanejo na tvojem računalniku. M³ nima uporabniških računov in nima oglasov. Ko gre kaj narobe, svojim razvijalcem pošlje poročilo, iz katerega izpusti vse, kar bi lahko identificiralo tebe ali tvojo občino. Kaj točno, piše v [pravilniku o zasebnosti](/privacy).
 
-## How much disk space does it use? {#disk-space}
+## Koliko prostora na disku porabi? {#disk-space}
 
-Usually between 2 and 10 GB. It depends on the [resolution of the videos](/settings-guide#maximum-resolution), and on whether you download all the songbook videos in advance.
+Običajno od 2 do 10 GB. Odvisno je od [ločljivosti videoposnetkov](/settings-guide#maximum-resolution) in od tega, ali vnaprej preneseš vse videoposnetke pesmi iz pesmarice.
 
-M³ deletes what it no longer needs by itself, unless you turn off [`app:enableCacheAutoClear`](/settings-guide#enable-cache-auto-clear).
+M³ sam izbriše, česar ne potrebuje več, razen če izklopiš možnost [`app:enableCacheAutoClear`](/settings-guide#enable-cache-auto-clear).
 
-## Does M³ update itself? {#update-frequency}
+## Ali se M³ posodablja sam? {#update-frequency}
 
-Yes, it looks for a new version each time it's opened. [More about updates](/download#update).
+Da, novo različico poišče vsakič, ko ga odpreš. [Več o posodobitvah](/download#update).
 
-## Can I make a donation? {#can-i-make-a-donation-to-the-project}
+## Ali lahko kaj doniram? {#can-i-make-a-donation-to-the-project}
 
-Thank you, but no: donations aren't accepted, and never will be. »Zastonj ste prejeli, zastonj dajajte.« (Matthew 10:8)
+Hvala, vendar ne: donacij ne sprejemamo in jih nikoli ne bomo. »Zastonj ste prejeli, zastonj dajajte.« (Matej 10:8)
 
-## Can I suggest an idea? {#how-can-i-request-a-new-feature-or-enhancement}
+## Ali lahko predlagam idejo? {#how-can-i-request-a-new-feature-or-enhancement}
 
-Please do. If you know what you'd like, [request a feature](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml). If you'd rather talk it over first, [start a discussion](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas).
+Seveda. Če veš, kaj želiš, [predlagaj novo funkcijo](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml). Če bi se o tem raje najprej pogovoril, [začni razpravo](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas).
 
-## How can I help? {#support-community}
+## Kako lahko pomagam? {#support-community}
 
-- **With translations**: join [the project on Crowdin](https://crowdin.com/project/meeting-media-manager) and choose your language.
-- **With code**: read the [guide for contributors](https://github.com/sircharlo/meeting-media-manager/blob/master/CONTRIBUTING.md).
+- **S prevodi**: pridruži se [projektu na Crowdinu](https://crowdin.com/project/meeting-media-manager) in izberi svoj jezik.
+- **S kodo**: preberi [vodnik za sodelavce](https://github.com/sircharlo/meeting-media-manager/blob/master/CONTRIBUTING.md).
