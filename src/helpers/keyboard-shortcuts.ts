@@ -1,6 +1,7 @@
 import { log } from 'src/shared/vanilla';
 
 import { errorCatcher } from './error-catcher';
+import { warnIfKeyPressesBlocked } from './key-press-permission';
 
 class UnsupportedKeyboardShortcutError extends Error {
   constructor(shortcut: string) {
@@ -29,6 +30,7 @@ export const sendKeyboardShortcut = (
     );
 
     const { sendKeyTap } = globalThis.electronApi;
+    void warnIfKeyPressesBlocked();
 
     // Parse the shortcut string (e.g., "ctrl+shift+s" or "cmd+shift+s")
     const keys = shortcut.toLowerCase().split('+');

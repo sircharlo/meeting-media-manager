@@ -2198,7 +2198,8 @@ export const triggerZoomScreenShare = (startSharing: boolean) => {
       // Send the keyboard shortcut
       sendKeyboardShortcut(zoomScreenShareShortcut, 'Zoom');
 
-      log(` [Zoom] Screen sharing shortcut sent successfully`, 'zoom', 'log');
+      // Nothing says whether Zoom got it (on macOS, it can be dropped).
+      log(` [Zoom] Screen sharing shortcut pressed`, 'zoom', 'log');
 
       // Only attempt to focus media window if the setting is enabled
       if (zoomAutoFocusMediaWindow) {

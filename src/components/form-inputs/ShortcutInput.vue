@@ -95,6 +95,7 @@ import type { SettingsValues } from 'src/types';
 
 import BaseDialog from 'components/dialog/BaseDialog.vue';
 import { errorCatcher } from 'src/helpers/error-catcher';
+import { warnIfKeyPressesBlocked } from 'src/helpers/key-press-permission';
 import {
   getConflictingShortcutName,
   getCurrentShortcuts,
@@ -121,6 +122,9 @@ const emit = defineEmits(['update:modelValue']);
 const localValue = ref(props.modelValue);
 
 const { unregisterShortcut } = globalThis.electronApi;
+
+// The shortcuts M³ presses in other programs, rather than listens to.
+const PRESSED_BY_M3 = /^(?:zoomScreenShare|recordingSt(?:art|op)|customEvent)/;
 
 const handleKeyPress = (event: KeyboardEvent) => {
   log('🎹 Key pressed:', 'shortcutInput', 'log', event.code, event.key, {
@@ -217,6 +221,9 @@ watch(localValue, (newValue, oldValue) => {
     emit('update:modelValue', newValue);
     if (oldValue) unregisterShortcut(oldValue);
     if (newValue) registerCustomShortcut(props.shortcutName, newValue);
+    if (newValue && PRESSED_BY_M3.test(props.shortcutName)) {
+      void warnIfKeyPressesBlocked();
+    }
   }
 });
 
