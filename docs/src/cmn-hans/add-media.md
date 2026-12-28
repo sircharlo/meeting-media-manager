@@ -21,7 +21,7 @@ M³ 无法知道会发表哪一篇演讲，所以需要你自己添加它的媒�
 
 1. 问清楚讲者的演讲提纲编号，并准备好会众的 S-34 或 S-34mp 文件。
 2. 选择周末聚会的日期，然后依次选择`app:extra-media`和`app:pt-media`。
-3. 第一次使用时，请选择这个文件。M³ 会保留它，供以后的演讲使用。
+3. 第一次使用时，请选择这个文件。 M³ 会保留它，供以后的演讲使用。
 4. 点击演讲，就会添加它的媒体。
 
 如果讲者带来自己的图片或视频，请把文件拖到列表中。
@@ -33,6 +33,8 @@ M³ 无法知道会发表哪一篇演讲，所以需要你自己添加它的媒�
 1. 在设置的`app:integrations`下，开启[`app:enableFolderWatcher`](/settings-guide#enable-folder-watcher)，然后选择一个文件夹。最好新建一个专门用于此用途的文件夹。
 2. M³ 会在其中为接下来的每次聚会创建一个文件夹，并以聚会日期命名，例如 `2026-03-25 周三`。
 3. 无论使用哪台计算机，都可以把文件放入某次聚会的文件夹。这些文件会自动添加到那次聚会。
+
+If a meeting's date changes, M³ moves its folder to the new date, with the files in it.
 
 请把这个文件夹设为始终保留在聚会所的计算机上（“可离线使用”），这样即使没有网络，文件也在那里。
 
@@ -69,4 +71,4 @@ M³ 无法知道会发表哪一篇演讲，所以需要你自己添加它的媒�
 
 ## 把媒体保存到文件夹 {#export}
 
-如果想为每次聚会的媒体保存一份副本，例如存到 U 盘，请开启[`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export)。M³ 会让其中的内容保持最新，每天一个子文件夹。
+如果想为每次聚会的媒体保存一份副本，例如存到 U 盘，请开启[`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export)。 M³ 会让其中的内容保持最新，每天一个子文件夹。
