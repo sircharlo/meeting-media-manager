@@ -690,6 +690,7 @@
   "mediaRetrievalAndPlaybackDescription": "Comment les fichiers multimédias sont récupérés, filtrés, lus, exportés et stockés",
   "medium": "Moyen",
   "meeting-current-schedule-updated": "L'horaire actuel des réunions a été synchronisé à partir du site web officiel.",
+  "meeting-folder-both-dates-have-files": "The meeting of {oldDate} is on {newDate} now, but the shared folder has files for both dates. Move the files you still need to the folder for {newDate}.",
   "meeting-future-schedule-updated": "Des changements futurs qui seront apportés à l'horaire des réunions ont été synchronisés à partir du site web officiel.",
   "meeting-media-manager": "M³ - Meeting Media Manager",
   "meeting-part": "Partie de la réunion",

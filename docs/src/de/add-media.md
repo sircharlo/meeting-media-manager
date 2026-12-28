@@ -34,6 +34,8 @@ Mit einem Ordner in Dropbox, OneDrive, iCloud Drive oder Google Drive können Si
 2. M³ legt darin für jede kommende Zusammenkunft einen Ordner an, der nach dem Datum benannt ist, zum Beispiel `2026-03-25 Mittwoch`.
 3. Legen Sie Dateien in den Ordner einer Zusammenkunft, von jedem beliebigen Computer aus. Sie werden dieser Zusammenkunft von selbst hinzugefügt.
 
+If a meeting's date changes, M³ moves its folder to the new date, with the files in it.
+
 Stellen Sie ein, dass der Ordner immer auf dem Computer im Saal bleibt ("offline verfügbar"), damit die Dateien auch ohne Internet da sind.
 
 Wenn eine Woche vorbei ist, löscht M³ die Ordner dieser Woche **für alle, die sie teilen**. Um sie zu behalten, schalten Sie [`app:deletePastWatchedFolders`](/settings-guide#delete-past-watched-folders) aus.

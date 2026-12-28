@@ -34,6 +34,8 @@ Cu un dosar din Dropbox, OneDrive, iCloud Drive sau Google Drive poți pregăti 
 2. M³ creează în el câte un dosar pentru fiecare întrunire care urmează, denumit după data ei, de exemplu `2026-03-25 miercuri`.
 3. Pune fișiere în dosarul unei întruniri, de pe orice computer. Ele se adaugă singure la acea întrunire.
 
+If a meeting's date changes, M³ moves its folder to the new date, with the files in it.
+
 Setează dosarul să rămână pe computerul din sală, „disponibil offline”, pentru ca fișierele să fie acolo chiar dacă nu merge internetul.
 
 Când se încheie o săptămână, M³ șterge dosarele acelei săptămâni **pentru toți cei cu care sunt partajate**. Ca să le păstrezi, dezactivează opțiunea [`app:deletePastWatchedFolders`](/settings-guide#delete-past-watched-folders).

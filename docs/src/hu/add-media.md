@@ -34,6 +34,8 @@ Egy Dropboxban, OneDrive-on, iCloud Drive-on vagy Google Drive-on lévő mappa s
 2. Az M³ minden közelgő összejövetelhez létrehoz benne egy mappát, amelynek a neve a dátum, például `2026-03-25 szerda`.
 3. Tegyen fájlokat egy összejövetel mappájába, bármelyik számítógépről. Ezek maguktól hozzáadódnak ahhoz az összejövetelhez.
 
+If a meeting's date changes, M³ moves its folder to the new date, with the files in it.
+
 Állítsa be, hogy a mappa mindig a terem számítógépén maradjon („offline elérhető”), így a fájljai akkor is meglesznek, ha nincs internet.
 
 Amikor egy hét véget ér, az M³ törli annak a hétnek a mappáit **mindenkinél, akivel meg vannak osztva**. Ha meg szeretné tartani őket, kapcsolja ki a [`app:deletePastWatchedFolders`](/settings-guide#delete-past-watched-folders) beállítást.

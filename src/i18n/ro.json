@@ -690,6 +690,7 @@
   "mediaRetrievalAndPlaybackDescription": "Cum sunt obținute, filtrate, redate, exportate și stocate materialele media",
   "medium": "Mediu",
   "meeting-current-schedule-updated": "Programul actual al întrunirilor a fost sincronizat de pe site-ul oficial.",
+  "meeting-folder-both-dates-have-files": "The meeting of {oldDate} is on {newDate} now, but the shared folder has files for both dates. Move the files you still need to the folder for {newDate}.",
   "meeting-future-schedule-updated": "Schimbările viitoare ale programului întrunirilor au fost sincronizate de pe site-ul oficial.",
   "meeting-media-manager": "Meeting Media Manager",
   "meeting-part": "Parte a întrunirii",

@@ -6,17 +6,17 @@ Wil je weten hoe je iets doet, kijk dan in het menu. Werkt er iets niet, zie dan
 
 Meeting Media Manager, of M³, is een gratis app voor Windows, macOS en Linux. De app downloadt de liederen, afbeeldingen en video's van de gemeentevergaderingen van Jehovah's Getuigen en toont ze in de Koninkrijkszaal en op Zoom.
 
-It's made by volunteers, in their spare time. Until May 2022, it was called JW Meeting Media Fetcher (JWMMF).
+Vrijwilligers maken de app in hun vrije tijd. Tot mei 2022 heette de app JW Meeting Media Fetcher (JWMMF).
 
-## Where does the media come from? {#external-dependencies}
+## Waar komen de media vandaan? {#external-dependencies}
 
-Directly from the official website of Jehovah's Witnesses, as in JW Library. No one else chooses or changes it.
+Rechtstreeks van de officiële website van Jehovah's Getuigen, net als bij JW Library. Niemand anders kiest of verandert ze.
 
-[Anyone can read M³'s code](https://github.com/sircharlo/meeting-media-manager) to verify this.
+[Iedereen kan de broncode van M³ bekijken](https://github.com/sircharlo/meeting-media-manager) om dit te controleren.
 
-## Does M³ respect the website's Terms of Use? {#terms-of-use}
+## Houdt M³ zich aan de gebruiksvoorwaarden van de website? {#terms-of-use}
 
-Ja. The [Terms of Use](https://www.jw.org/finder?docid=1011511&prefer=content) of the official website of Jehovah's Witnesses allow this kind of app. Here's the part that applies (emphasis added):
+Ja. De [gebruiksvoorwaarden](https://www.jw.org/finder?docid=1011511&prefer=content) van de officiële website van Jehovah's Getuigen staan dit soort apps toe. Dit is het gedeelte waar het om gaat (nadruk toegevoegd):
 
 > Het is niet toegestaan:
 >
@@ -24,33 +24,33 @@ Ja. The [Terms of Use](https://www.jw.org/finder?docid=1011511&prefer=content) o
 
 ## Werkt M³ in mijn eigen taal? {#language-support}
 
-M³ downloads media in every language of the official website, sign languages included. If something isn't available in yours, it can use [a second language](/settings-guide#fallback-language).
+M³ downloadt media in elke taal van de officiële website, ook in gebarentalen. Is iets niet beschikbaar in jouw taal, dan kan M³ [een tweede taal](/settings-guide#fallback-language) gebruiken.
 
-Its own buttons and menus are translated into many languages, by volunteers. You can use M³ in one language and show media in another.
+De knoppen en menu's van M³ zelf worden door vrijwilligers in veel talen vertaald. Je kunt M³ in de ene taal gebruiken en media in een andere taal tonen.
 
-## What does M³ know about me or my congregation? {#security-privacy}
+## Wat weet M³ over mij of mijn gemeente? {#security-privacy}
 
-Je instellingen en media blijven op je computer. M³ has no accounts and no ads. When something goes wrong, it sends its developers a report, and leaves out what could identify you or your congregation. The [privacy policy](/privacy) says exactly what.
+Je instellingen en media blijven op je computer. M³ heeft geen accounts en geen advertenties. Als er iets misgaat, stuurt M³ de ontwikkelaars een rapport, zonder wat jou of je gemeente zou kunnen identificeren. In het [privacybeleid](/privacy) staat precies wat er wordt verstuurd.
 
-## How much disk space does it use? {#disk-space}
+## Hoeveel schijfruimte gebruikt M³? {#disk-space}
 
-Usually between 2 and 10 GB. It depends on the [resolution of the videos](/settings-guide#maximum-resolution), and on whether you download all the songbook videos in advance.
+Meestal tussen de 2 en 10 GB. Dat hangt af van de [resolutie van de video's](/settings-guide#maximum-resolution) en van of je alle video's van koninkrijksliederen vooraf downloadt.
 
-M³ deletes what it no longer needs by itself, unless you turn off [`app:enableCacheAutoClear`](/settings-guide#enable-cache-auto-clear).
+M³ verwijdert vanzelf wat het niet meer nodig heeft, tenzij je [`app:enableCacheAutoClear`](/settings-guide#enable-cache-auto-clear) uitzet.
 
-## Does M³ update itself? {#update-frequency}
+## Werkt M³ zichzelf bij? {#update-frequency}
 
-Yes, it looks for a new version each time it's opened. [More about updates](/download#update).
+Ja, elke keer dat je het opent, zoekt het naar een nieuwe versie. [Meer over updates](/download#update).
 
-## Can I make a donation? {#can-i-make-a-donation-to-the-project}
+## Kan ik een donatie doen? {#can-i-make-a-donation-to-the-project}
 
-Thank you, but no: donations aren't accepted, and never will be. "Jullie hebben het gratis gekregen, geef het gratis." (Matthew 10:8)
+Bedankt, maar nee: donaties worden niet aangenomen, en dat zal ook nooit gebeuren. "Jullie hebben het gratis gekregen, geef het gratis." (Mattheüs 10:8)
 
-## Can I suggest an idea? {#how-can-i-request-a-new-feature-or-enhancement}
+## Kan ik een idee voorstellen? {#how-can-i-request-a-new-feature-or-enhancement}
 
-Please do. If you know what you'd like, [request a feature](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml). If you'd rather talk it over first, [start a discussion](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas).
+Graag! Weet je al wat je wilt, [vraag dan een functie aan](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml). Wil je er liever eerst over praten, [start dan een discussie](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas).
 
-## How can I help? {#support-community}
+## Hoe kan ik helpen? {#support-community}
 
-- **With translations**: join [the project on Crowdin](https://crowdin.com/project/meeting-media-manager) and choose your language.
-- **With code**: read the [guide for contributors](https://github.com/sircharlo/meeting-media-manager/blob/master/CONTRIBUTING.md).
+- **Met vertalingen**: ga naar [het project op Crowdin](https://crowdin.com/project/meeting-media-manager) en kies je taal.
+- **Met code**: lees de [handleiding voor bijdragers](https://github.com/sircharlo/meeting-media-manager/blob/master/CONTRIBUTING.md).

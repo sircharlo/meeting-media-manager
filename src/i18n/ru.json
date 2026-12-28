@@ -690,6 +690,7 @@
   "mediaRetrievalAndPlaybackDescription": "Как медиа загружаются, фильтруются, воспроизводятся, экспортируются и хранятся",
   "medium": "Средний",
   "meeting-current-schedule-updated": "Текущее расписание встреч было синхронизировано с официального сайта.",
+  "meeting-folder-both-dates-have-files": "The meeting of {oldDate} is on {newDate} now, but the shared folder has files for both dates. Move the files you still need to the folder for {newDate}.",
   "meeting-future-schedule-updated": "Изменения будущего расписания встреч были синхронизированы с официального сайта.",
   "meeting-media-manager": "Meeting Media Manager",
   "meeting-part": "Часть встречи",

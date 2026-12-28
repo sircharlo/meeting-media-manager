@@ -1,6 +1,6 @@
 # Privaatsuspoliitika {#privacy-policy}
 
-Effective date: December 26, 2026
+Jõustumise kuupäev: 26. detsember 2026
 
 Meeting Media Manager (M³) on tasuta avatud lähtekoodiga rakendus, mille on loonud vabatahtlikud. Selles poliitikas selgitatakse, milliseid andmeid M³ töötleb ja kuhu need lähevad. See kehtib M³ kõigi versioonide kohta: sellelt veebisaidilt saadavad installifailid ja kaasaskantav versioon ning versioonid Microsoft Store'is ja Snap Store'is.
 
@@ -62,17 +62,17 @@ M³ hooldajad kasutavad neid andmeid ainult probleemide leidmiseks ja parandamis
 Oma töö tegemiseks ühendub M³ allpool loetletud serveritega. Nagu iga veebisait, mida külastad, näevad ka need serverid sinu arvuti IP-aadressi.
 
 - **Jehoova tunnistajate ametlik veebisait** ja selle allalaadimisserverid, et laadida alla koosolekute meediat ja väljaandeid ning nende kohta käivat teavet. Selle veebisaidi enda privaatsuspoliitika kehtib selle kohta, mida see saab.
-- **GitHub**, where M³ is published, to check for and download updates of M³, to show what's new in it and its developers' announcements, and to find the date of the Memorial. Microsoft Store'i ja Snap Store'i versioonid saavad oma uuendused hoopis oma poest.
+- **GitHub**, kus M³ avaldatakse, et kontrollida M³ uuendusi ja neid alla laadida, näidata, mis M³-s uut on ja mida selle arendajad teada annavad, ning leida mälestusõhtu kuupäev. Microsoft Store'i ja Snap Store'i versioonid saavad oma uuendused hoopis oma poest.
 - **jsDelivr**, et laadida alla fonte, mida mõned keeled vajavad, ja komponenti, mida M³ kasutab PDF-failide lugemiseks.
 - **Apple, Cloudflare, icanhazip.com ja ipify.org**, et kontrollida, kas sinu arvuti on internetiga ühendatud.
 - **Cloudflare või Apple, kui Cloudflare pole kättesaadav**, et saada õige aeg juhuks, kui sinu arvuti kell on vale. Saad selle M³ seadetes välja lülitada.
-- **ip-api.com**, only when a download fails, to find out which country your computer is in. This helps M³ tell an expected problem from an error.
+- **ip-api.com**, ainult siis, kui allalaadimine ebaõnnestub, et teada saada, mis riigis sinu arvuti on. See aitab M³-l eristada oodatavat probleemi veast.
 - **Sentry**, et saata ülalkirjeldatud diagnostikaandmeid.
 
 M³ töötab ka järgmiste programmide ja funktsioonidega sinu arvutis või kohalikus võrgus, kui neid kasutad:
 
 - **Zoom:** M³ juhib sinu arvutis olevat Zoomi rakendust. M³ ise ei saada Zoomi serveritesse midagi.
-- **OBS Studio:** M³ connects to OBS Studio on your computer.
+- **OBS Studio:** M³ ühendub OBS Studioga sinu arvutis.
 - **Kaugkuva:** M³ käitab sinu kohalikus võrgus väikest veebiserverit, et sellega seotud tahvelarvuti või telefon saaks näidata koosoleku taimerit, tagasilugemist koosoleku alguseni, Zoomis tõstetud käsi ja, kui sa selle sisse lülitad, meediaaknas näidatavat pilti või videot (ainult seda faili, ainult seotud seadmetele ja ainult seni, kuni seda näidatakse). Seotud seadmed jäetakse meelde ainult sinu arvutis.
 
 Kui kuvad Jehoova tunnistajate ametlikku veebisaiti M³ veebisaidi aknas, töötab see samamoodi nagu veebibrauseris.

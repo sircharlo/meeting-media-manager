@@ -690,6 +690,7 @@
   "mediaRetrievalAndPlaybackDescription": "Jinsi media inavyopatikana, kuchujwa, kuchezwa, kuhamishwa na kuhifadhiwa",
   "medium": "Wastani",
   "meeting-current-schedule-updated": "Ratiba ya sasa ya mkutano imesawazishwa kutoka tovuti rasmi.",
+  "meeting-folder-both-dates-have-files": "The meeting of {oldDate} is on {newDate} now, but the shared folder has files for both dates. Move the files you still need to the folder for {newDate}.",
   "meeting-future-schedule-updated": "Mabadiliko ya ratiba ya mikutano ijayo yamesawazishwa kutoka tovuti rasmi.",
   "meeting-media-manager": "Meeting Media Manager",
   "meeting-part": "Sehemu ya mkutano",

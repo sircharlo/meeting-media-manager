@@ -34,6 +34,8 @@ Folda iliyo kwenye Dropbox, OneDrive, iCloud Drive au Google Drive hukuwezesha k
 2. Ndani yake, M³ huunda folda kwa ajili ya kila mkutano unaokuja, yenye jina la tarehe yake, kama vile `2026-03-25 Jumatano`.
 3. Weka faili kwenye folda ya mkutano, kutoka kompyuta yoyote. Zinaongezwa kwenye mkutano huo zenyewe.
 
+If a meeting's date changes, M³ moves its folder to the new date, with the files in it.
+
 Weka folda hiyo ibaki kwenye kompyuta ya jumba, “available offline”, ili faili zake ziwepo hata kama hakuna intaneti.
 
 Wiki inapoisha, M³ hufuta folda za wiki hiyo **kwa kila mtu anayezishiriki**. Ili zibaki, zima [`app:deletePastWatchedFolders`](/settings-guide#delete-past-watched-folders).

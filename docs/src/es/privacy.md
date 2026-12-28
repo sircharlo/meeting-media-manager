@@ -1,6 +1,6 @@
 # Política de privacidad {#privacy-policy}
 
-Effective date: December 26, 2026
+Fecha de entrada en vigor: 26 de diciembre de 2026
 
 Meeting Media Manager (M³) es una aplicación gratuita y de código abierto creada por voluntarios. Esta política explica qué datos maneja M³ y adónde van. Se aplica a todas las versiones de M³: los instaladores y la versión portátil de este sitio web, y las versiones de Microsoft Store y Snap Store.
 
@@ -62,17 +62,17 @@ Los responsables de mantener M³ usan estos datos solo para encontrar y corregir
 Para hacer su trabajo, M³ se conecta a los servidores que se indican a continuación. Como ocurre con cualquier sitio web que visitas, estos servidores pueden ver la dirección IP de tu computadora.
 
 - **El sitio web oficial de los testigos de Jehová** y sus servidores de descarga, para descargar los archivos multimedia de las reuniones y las publicaciones, así como su información. La política de privacidad propia de ese sitio web se aplica a lo que recibe.
-- **GitHub**, where M³ is published, to check for and download updates of M³, to show what's new in it and its developers' announcements, and to find the date of the Memorial. Las versiones de Microsoft Store y Snap Store, en cambio, reciben sus actualizaciones de su tienda.
+- **GitHub**, donde se publica M³, para buscar y descargar actualizaciones de M³, para mostrar sus novedades y los anuncios de sus desarrolladores, y para encontrar la fecha de la Conmemoración. Las versiones de Microsoft Store y Snap Store, en cambio, reciben sus actualizaciones de su tienda.
 - **jsDelivr**, para descargar las fuentes que necesitan algunos idiomas y el componente que usa M³ para leer archivos PDF.
 - **Apple, Cloudflare, icanhazip.com y ipify.org**, para comprobar si tu computadora está conectada a internet.
 - **Cloudflare, o Apple si no se puede acceder a Cloudflare**, para obtener la hora correcta, por si el reloj de tu computadora está mal. Puedes desactivarlo en la configuración de M³.
-- **ip-api.com**, only when a download fails, to find out which country your computer is in. This helps M³ tell an expected problem from an error.
+- **ip-api.com**, solo cuando falla una descarga, para saber en qué país está tu computadora. Esto ayuda a M³ a distinguir un problema previsible de un error.
 - **Sentry**, para enviar los datos de diagnóstico descritos más arriba.
 
 Si los usas, M³ también funciona con los siguientes, en tu computadora o en tu red local:
 
 - **Zoom:** M³ controla la aplicación de Zoom en tu computadora. M³ no envía nada por sí mismo a los servidores de Zoom.
-- **OBS Studio:** M³ connects to OBS Studio on your computer.
+- **OBS Studio:** M³ se conecta a OBS Studio en tu computadora.
 - **La vista remota:** M³ ejecuta un pequeño servidor web en tu red local para que una tableta o un teléfono que hayas vinculado pueda mostrar el cronómetro de la reunión, la cuenta regresiva para la reunión, las manos levantadas en Zoom y, si lo activas, la imagen o el video que muestra la ventana de archivos multimedia (solo ese archivo, solo a los dispositivos vinculados y solo mientras se muestra). Los dispositivos vinculados se recuerdan solo en tu computadora.
 
 Cuando muestras el sitio web oficial de los testigos de Jehová en la ventana del sitio web de M³, funciona igual que en un navegador web.

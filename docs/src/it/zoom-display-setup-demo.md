@@ -13,4 +13,4 @@ Prima di un'adunanza in cui qualcuno presenterà una parte da Zoom, M³ aiuta a 
 
 Qui non viene salvato nulla e nulla viene inviato altrove. **Ricomincia** riparte dall'inizio, e puoi provare anche l'adunanza del fine settimana. Per mostrare questa demo a qualcuno, inviagli il link di questa pagina.
 
-To learn more, see [When someone on Zoom has a part](/zoom-obs#remote-part) and [Help Set Up Zoom for Remote Participants](/settings-guide#zoom-display-setup-help).
+Per saperne di più, vedi [Quando qualcuno su Zoom ha una parte](/zoom-obs#remote-part) e [Aiuta a configurare Zoom per i partecipanti da remoto](/settings-guide#zoom-display-setup-help).

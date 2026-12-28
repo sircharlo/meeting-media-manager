@@ -34,6 +34,8 @@ Una cartella in Dropbox, OneDrive, iCloud Drive o Google Drive ti permette di pr
 2. M³ vi crea una cartella per ogni adunanza in arrivo, con la data come nome, per esempio `2026-03-25 Mercoledì`.
 3. Metti i file nella cartella di un'adunanza, da qualsiasi computer. Vengono aggiunti da soli a quell'adunanza.
 
+If a meeting's date changes, M³ moves its folder to the new date, with the files in it.
+
 Imposta la cartella in modo che resti sul computer della sala, "disponibile offline", così i suoi file ci sono anche quando manca internet.
 
 Quando una settimana è finita, M³ elimina le cartelle di quella settimana **per tutti quelli che le condividono**. Per conservarle, disattiva l'opzione [`app:deletePastWatchedFolders`](/settings-guide#delete-past-watched-folders).

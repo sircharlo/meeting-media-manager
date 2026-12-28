@@ -13,4 +13,4 @@ Enne koosolekut, kus keegi esitab osa Zoomi kaudu, aitab M³ Zoomi akna teleris 
 
 Siin ei salvestata midagi ega saadeta midagi kuhugi. Nupp **Alusta uuesti** viib tagasi algusesse ja proovida saab ka nädalavahetuse koosolekut. Kui soovid seda demot kellelegi näidata, saada talle selle lehe link.
 
-To learn more, see [When someone on Zoom has a part](/zoom-obs#remote-part) and [Help Set Up Zoom for Remote Participants](/settings-guide#zoom-display-setup-help).
+Lisateabe saamiseks vaata jaotisi [Kui keegi esitab oma osa Zoomi kaudu](/zoom-obs#remote-part) ja [Abi Zoomi seadistamisel kaugosalejate jaoks](/settings-guide#zoom-display-setup-help).

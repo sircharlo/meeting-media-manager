@@ -690,6 +690,7 @@
   "mediaRetrievalAndPlaybackDescription": "Wie Medien abgerufen, gefiltert, wiedergegeben, exportiert und gespeichert werden",
   "medium": "Mittel",
   "meeting-current-schedule-updated": "Das aktuelle Zusammenkunftsprogramm wurde von der offiziellen Website synchronisiert.",
+  "meeting-folder-both-dates-have-files": "The meeting of {oldDate} is on {newDate} now, but the shared folder has files for both dates. Move the files you still need to the folder for {newDate}.",
   "meeting-future-schedule-updated": "Zukünftige Änderungen am Zusammenkunftsprogramm wurden von der offiziellen Website synchronisiert.",
   "meeting-media-manager": "Meeting Media Manager",
   "meeting-part": "Programmpunkt",

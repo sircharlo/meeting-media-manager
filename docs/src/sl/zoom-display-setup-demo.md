@@ -13,4 +13,4 @@ Pred shodom, na katerem bo kdo točko predstavil prek Zooma, ti M³ pomaga pripr
 
 Tu se nič ne shrani in nič se nikamor ne pošlje. Z gumbom **Začni znova** začneš od začetka, preizkusiš pa lahko tudi javni shod. Če želiš to predstavitev pokazati komu drugemu, mu pošlji povezavo do te strani.
 
-To learn more, see [When someone on Zoom has a part](/zoom-obs#remote-part) and [Help Set Up Zoom for Remote Participants](/settings-guide#zoom-display-setup-help).
+Za več informacij glej [Ko ima nekdo točko prek Zooma](/zoom-obs#remote-part) in [Pomoč pri nastavitvi Zooma za udeležence na daljavo](/settings-guide#zoom-display-setup-help).

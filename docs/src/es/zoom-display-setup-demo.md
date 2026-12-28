@@ -13,4 +13,4 @@ Antes de una reunión en la que alguien presentará una parte desde Zoom, M³ ay
 
 Aquí no se guarda nada ni se envía nada a ninguna parte. **Volver a empezar** reinicia la demostración, y también puedes probar la reunión del fin de semana. Para mostrarle esta demostración a alguien, envíale el enlace de esta página.
 
-To learn more, see [When someone on Zoom has a part](/zoom-obs#remote-part) and [Help Set Up Zoom for Remote Participants](/settings-guide#zoom-display-setup-help).
+Para obtener más información, consulta [Cuando alguien que está en Zoom tiene una parte](/zoom-obs#remote-part) y [Ayudar a configurar Zoom para los participantes remotos](/settings-guide#zoom-display-setup-help).

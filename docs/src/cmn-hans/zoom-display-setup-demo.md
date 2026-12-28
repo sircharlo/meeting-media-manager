@@ -13,4 +13,4 @@
 
 这里的任何操作都不会被保存，也不会被发送到任何地方。点击**重新开始**可以从头再来，也可以试试周末聚会。如果想给别人看这个演示，把这个页面的链接发给他们就可以了。
 
-To learn more, see [When someone on Zoom has a part](/zoom-obs#remote-part) and [Help Set Up Zoom for Remote Participants](/settings-guide#zoom-display-setup-help).
+要了解更多，请参阅 [有人通过 Zoom 担任节目时](/zoom-obs#remote-part)和[协助为远程参与者设置 Zoom](/settings-guide#zoom-display-setup-help)。
