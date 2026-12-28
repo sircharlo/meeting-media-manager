@@ -31,7 +31,10 @@ const code = (text) => {
     .replaceAll(/[\r\n]+/g, ' ')
     .replaceAll(/[`<>|]/g, '')
     .trim();
-  return `\`${clean.length > MAX_TEXT ? `${clean.slice(0, MAX_TEXT)}…` : clean || '(the whole answer)'}\``;
+  if (!clean) return '`(the whole answer)`';
+  const isCut = clean.length > MAX_TEXT;
+  const shown = isCut ? clean.slice(0, MAX_TEXT) + '…' : clean;
+  return `\`${shown}\``;
 };
 
 export const emptyState = () => ({ reported: {}, unreachable: {} });
