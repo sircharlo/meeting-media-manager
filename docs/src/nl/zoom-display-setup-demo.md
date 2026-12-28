@@ -13,4 +13,4 @@ Vóór een vergadering waarin iemand een onderdeel via Zoom heeft, helpt M³ om 
 
 Hier wordt niets opgeslagen en niets verstuurd. Met **Opnieuw beginnen** start je de demo opnieuw, en je kunt ook de weekendvergadering uitproberen. Om iemand deze demo te laten zien, stuur je diegene de link naar deze pagina.
 
-To learn more, see [When someone on Zoom has a part](/zoom-obs#remote-part) and [Help Set Up Zoom for Remote Participants](/settings-guide#zoom-display-setup-help).
+Zie voor meer informatie [Als iemand op Zoom een onderdeel heeft](/zoom-obs#remote-part) en [Hulp bij het instellen van Zoom voor deelnemers op afstand](/settings-guide#zoom-display-setup-help).
