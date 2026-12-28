@@ -481,7 +481,7 @@ const ROW_BUTTONS_SCENARIOS: {
     types: [BUTTON, BUTTON, BUTTON, SPLIT_BUTTON],
   },
   {
-    // Issue #11760: lower hand, ask to unmute, video, "More".
+    // Lower hand, ask to unmute, video, "More".
     expected: [0, 1, 2],
     name: 'leaves out the last button when Zoom shows no split button',
     types: [BUTTON, BUTTON, BUTTON, BUTTON],
@@ -495,6 +495,272 @@ const ROW_BUTTONS_SCENARIOS: {
     expected: [],
     name: 'keeps nothing of a row with a single button',
     types: [BUTTON],
+  },
+];
+
+// --- Telling a participant row's buttons apart ----------------------------
+// Runs the helper's private ReadRowLayout on made-up buttons, "More" being a
+// split button: which one it takes for the microphone and for "Lower hand",
+// and the names it learns from them.
+const ROW_LAYOUT_PROBE = String.raw`
+param([string]$Interop, [string]$Source, [string]$Cases, [string]$Out)
+$ErrorActionPreference = 'Stop'
+[Reflection.Assembly]::LoadFrom($Interop) | Out-Null
+Add-Type -Path $Source -ReferencedAssemblies $Interop, 'System.Web.Extensions', 'WindowsBase'
+$json = New-Object System.Web.Script.Serialization.JavaScriptSerializer
+$elType = [M3.ZoomHelper.El]
+$read = [M3.ZoomHelper.Helper].GetMethod('ReadRowLayout', [Reflection.BindingFlags]'NonPublic, Static')
+$outputs = New-Object System.Collections.ArrayList
+foreach ($case in $json.DeserializeObject([IO.File]::ReadAllText($Cases, [Text.Encoding]::UTF8))) {
+  $buttons = New-Object 'System.Collections.Generic.List[M3.ZoomHelper.El]'
+  $last = $case['buttons'].Count - 1
+  for ($i = 0; $i -le $last; $i++) {
+    $el = [Runtime.Serialization.FormatterServices]::GetUninitializedObject($elType)
+    $elType.GetField('Name').SetValue($el, [string]$case['buttons'][$i])
+    $type = ${BUTTON}
+    if ($i -eq $last) { $type = ${SPLIT_BUTTON} }
+    $elType.GetField('ControlType').SetValue($el, $type)
+    $buttons.Add($el)
+  }
+  $layout = $read.Invoke($null, [object[]]@($buttons.PSObject.BaseObject, [string]$case['name'], 'Mute', 'Unmute', [string]$case['lowerHand'], [string]$case['ask'], [bool]$case['handRaised']))
+  if ($null -eq $layout) { [void]$outputs.Add($null); continue }
+  $result = @{}
+  foreach ($field in $layout.GetType().GetFields()) {
+    $value = $field.GetValue($layout)
+    if ($value -is $elType) { $value = $value.Name }
+    $result[$field.Name] = $value
+  }
+  [void]$outputs.Add($result)
+}
+[IO.File]::WriteAllText($Out, $json.Serialize($outputs), (New-Object Text.UTF8Encoding $false))
+`;
+
+interface RowLayout {
+  AskToUnmuteTitle: null | string;
+  LowerHand: null | string;
+  LowerHandTitle: null | string;
+  Mic: null | string;
+  Unmuted: boolean;
+}
+
+const rowLayout = (layout: Partial<RowLayout>): RowLayout => ({
+  AskToUnmuteTitle: null,
+  LowerHand: null,
+  LowerHandTitle: null,
+  Mic: null,
+  Unmuted: false,
+  ...layout,
+});
+
+const PERSON = 'Ann Example';
+const PROFILE = `${PERSON} Profile`;
+const LOWER = 'Lower hand';
+const ASK = 'Ask to unmute';
+const VIDEO = 'Ask to start video';
+const MORE = `More options for ${PERSON}`;
+const UNMUTED_HAND_UP = rowLayout({
+  LowerHand: LOWER,
+  LowerHandTitle: LOWER,
+  Mic: 'Mute',
+  Unmuted: true,
+});
+const MUTED_HAND_UP = rowLayout({
+  AskToUnmuteTitle: ASK,
+  LowerHand: LOWER,
+  LowerHandTitle: LOWER,
+  Mic: ASK,
+});
+
+const ROW_LAYOUT_SCENARIOS: {
+  /** The learned "Ask to unmute" name. */
+  ask?: string;
+  buttons: string[];
+  /** Null: the row is left alone. */
+  expected: null | RowLayout;
+  handRaised: boolean;
+  /** The learned "Lower hand" name. */
+  lowerHand?: string;
+  name: string;
+  /** The participant's name. */
+  person?: string;
+}[] = [
+  {
+    // The row a debug package showed on Zoom 7.3.0.55624.
+    buttons: [PROFILE, LOWER, 'Mute', VIDEO, MORE],
+    expected: UNMUTED_HAND_UP,
+    handRaised: true,
+    name: 'leaves out Profile, with the hand up',
+  },
+  {
+    buttons: [PROFILE, LOWER, ASK, VIDEO, MORE],
+    expected: MUTED_HAND_UP,
+    handRaised: true,
+    name: 'leaves out Profile, muted with the hand up',
+  },
+  {
+    buttons: [PROFILE, LOWER, 'Mute', MORE],
+    expected: UNMUTED_HAND_UP,
+    handRaised: true,
+    name: 'leaves out Profile, with the hand up and no video button',
+  },
+  {
+    buttons: [PROFILE, LOWER, ASK, MORE],
+    expected: MUTED_HAND_UP,
+    handRaised: true,
+    name: 'leaves out Profile, muted with the hand up and no video button',
+  },
+  {
+    buttons: [PROFILE, ASK, VIDEO, MORE],
+    expected: rowLayout({ AskToUnmuteTitle: ASK, Mic: ASK }),
+    handRaised: false,
+    name: 'leaves out Profile, muted with the hand down',
+  },
+  {
+    buttons: [PROFILE, ASK, MORE],
+    expected: rowLayout({ AskToUnmuteTitle: ASK, Mic: ASK }),
+    handRaised: false,
+    name: 'leaves out Profile, muted with the hand down and no video button',
+  },
+  {
+    buttons: [
+      '山田太郎さんのプロフィール',
+      '手を下ろす',
+      'ミュート解除を求める',
+      'ビデオ',
+      'その他',
+    ],
+    expected: rowLayout({
+      AskToUnmuteTitle: 'ミュート解除を求める',
+      LowerHand: '手を下ろす',
+      LowerHandTitle: '手を下ろす',
+      Mic: 'ミュート解除を求める',
+    }),
+    handRaised: true,
+    name: 'leaves out Profile in another language, by its place for a short name',
+    person: '山田太郎',
+  },
+  {
+    buttons: [PROFILE, 'Mute', VIDEO, MORE],
+    expected: null,
+    handRaised: true,
+    name: "doesn't take Profile for Lower hand when the hand just went down",
+  },
+  // Names learned by an earlier M³, which took Profile for "Lower hand" and
+  // "Lower hand" for the microphone.
+  {
+    ask: LOWER,
+    buttons: [PROFILE, LOWER, ASK, VIDEO, MORE],
+    expected: MUTED_HAND_UP,
+    handRaised: true,
+    lowerHand: PROFILE,
+    name: 'replaces the names learned from a Profile button',
+  },
+  {
+    ask: LOWER,
+    buttons: [PROFILE, LOWER, ASK, MORE],
+    expected: rowLayout({
+      AskToUnmuteTitle: ASK,
+      LowerHand: LOWER,
+      Mic: ASK,
+    }),
+    handRaised: true,
+    lowerHand: LOWER,
+    name: 'replaces Lower hand learned as the microphone',
+  },
+  {
+    ask: PROFILE,
+    buttons: [PROFILE, ASK, MORE],
+    expected: rowLayout({ AskToUnmuteTitle: ASK, Mic: ASK }),
+    handRaised: false,
+    name: 'replaces Profile learned as the microphone',
+  },
+  // Names that a button's own title can hold.
+  {
+    buttons: ['M Profile', LOWER, 'Mute', 'More options for M'],
+    expected: UNMUTED_HAND_UP,
+    handRaised: true,
+    name: "tells a very short name's Profile by the microphone's place",
+    person: 'M',
+  },
+  {
+    buttons: ['M Profile', LOWER, ASK, 'More options for M'],
+    expected: null,
+    handRaised: true,
+    name: "leaves a very short name's row alone when nothing tells",
+    person: 'M',
+  },
+  {
+    buttons: ['M Profile', LOWER, ASK, 'More options for M'],
+    expected: rowLayout({ AskToUnmuteTitle: ASK, LowerHand: LOWER, Mic: ASK }),
+    handRaised: true,
+    lowerHand: LOWER,
+    name: "tells a very short name's Profile once Lower hand is learned",
+    person: 'M',
+  },
+  {
+    buttons: ['Mute', VIDEO, 'More options for M'],
+    expected: rowLayout({ Mic: 'Mute', Unmuted: true }),
+    handRaised: false,
+    name: "keeps the microphone of a participant called 'M'",
+    person: 'M',
+  },
+  {
+    buttons: ['Mute', VIDEO, 'More options for Mute'],
+    expected: rowLayout({ Mic: 'Mute', Unmuted: true }),
+    handRaised: false,
+    name: "keeps the microphone of a participant called 'Mute'",
+    person: 'Mute',
+  },
+  {
+    buttons: ['Lower Hand', 'Mute', VIDEO, 'More'],
+    expected: rowLayout({
+      LowerHand: 'Lower Hand',
+      LowerHandTitle: 'Lower Hand',
+      Mic: 'Mute',
+      Unmuted: true,
+    }),
+    handRaised: true,
+    name: "keeps Lower Hand for a participant called 'Hand'",
+    person: 'Hand',
+  },
+  {
+    buttons: ['Lower Hand', ASK, VIDEO, 'More'],
+    expected: null,
+    handRaised: true,
+    name: "leaves a muted participant called 'Hand' alone, since nothing tells",
+    person: 'Hand',
+  },
+  {
+    buttons: [LOWER, ASK, VIDEO, 'More'],
+    expected: null,
+    handRaised: true,
+    name: "leaves a muted participant called 'Lower hand' alone, since nothing tells",
+    person: LOWER,
+  },
+  // Rows without Profile.
+  {
+    buttons: [LOWER, 'Mute', VIDEO, MORE],
+    expected: UNMUTED_HAND_UP,
+    handRaised: true,
+    name: 'reads a row without Profile, with the hand up',
+  },
+  {
+    buttons: [LOWER, ASK, MORE],
+    expected: MUTED_HAND_UP,
+    handRaised: true,
+    name: 'reads a row without Profile, muted with the hand up and no video button',
+  },
+  {
+    buttons: [ASK, VIDEO, MORE],
+    expected: rowLayout({ AskToUnmuteTitle: ASK, Mic: ASK }),
+    handRaised: false,
+    name: 'reads a row without Profile, muted with the hand down',
+  },
+  {
+    buttons: ['Something', LOWER, 'Mute', VIDEO, MORE],
+    expected: null,
+    handRaised: true,
+    name: "leaves a row alone when the extra button doesn't name the person",
   },
 ];
 
@@ -1032,6 +1298,61 @@ describe.runIf(process.platform === 'win32')(
       },
       TIMEOUT,
     );
+
+    describe("a participant row's layout", () => {
+      let layouts: (null | RowLayout)[] = [];
+
+      // Compiles the helper's C# once for every row.
+      beforeAll(async () => {
+        const interop = await findInterop();
+        const probeDir = mkdtempSync(join(tmpdir(), 'm3-zoom-helper-row-'));
+        try {
+          const probe = join(probeDir, 'probe.ps1');
+          const cases = join(probeDir, 'cases.json');
+          const output = join(probeDir, 'layouts.json');
+          writeFileSync(probe, ROW_LAYOUT_PROBE, 'utf8');
+          writeFileSync(
+            cases,
+            JSON.stringify(
+              ROW_LAYOUT_SCENARIOS.map((scenario) => ({
+                ask: scenario.ask ?? '',
+                buttons: scenario.buttons,
+                handRaised: scenario.handRaised,
+                lowerHand: scenario.lowerHand ?? '',
+                name: scenario.person ?? PERSON,
+              })),
+            ),
+            'utf8',
+          );
+          const { code, stderr } = await runPowerShell([
+            '-File',
+            probe,
+            '-Interop',
+            interop ?? '',
+            '-Source',
+            SOURCE,
+            '-Cases',
+            cases,
+            '-Out',
+            output,
+          ]);
+          if (code !== 0) {
+            throw new Error(`The probe exited with ${code}: ${stderr}`);
+          }
+          layouts = JSON.parse(
+            readFileSync(output, 'utf8'),
+          ) as (null | RowLayout)[];
+        } finally {
+          await removeWhenReleased(probeDir);
+        }
+      }, TIMEOUT);
+
+      it.each(
+        ROW_LAYOUT_SCENARIOS.map((scenario, index) => ({ ...scenario, index })),
+      )('$name', ({ expected, index }) => {
+        expect(layouts[index]).toEqual(expected);
+      });
+    });
 
     describe("Zoom's toolbar names", () => {
       let replies: ParticipantsReply[][] = [];
