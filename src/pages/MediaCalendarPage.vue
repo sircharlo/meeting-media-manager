@@ -1444,6 +1444,47 @@ const restoreAdditionalSongsForPinyin = async (
   }
 };
 
+const someFetchedMedia = (matches: (item: MediaItem) => boolean) =>
+  (lookupPeriod.value?.[currentCongregation.value] ?? []).some((day) =>
+    day.mediaSections?.some((section) =>
+      section.items?.some((item) => item.source === 'dynamic' && matches(item)),
+    ),
+  );
+
+// Whether the profile's media was fetched with the pinyin songs on
+const hasPinyinMedia = () =>
+  someFetchedMedia((item) => isPinyinSong(item.fileUrl));
+
+const hasMeetingSongs = () =>
+  someFetchedMedia((item) => item.tag?.type === 'song');
+
+// For a profile that can use pinyin songs: make the toggle show whether its
+// media has them. Without any songs yet, there's nothing to go by.
+const matchPinyinToggleToMedia = () => {
+  const madeWithPinyin = hasPinyinMedia();
+  if (madeWithPinyin || hasMeetingSongs()) {
+    currentState.pinyinActive = madeWithPinyin;
+  }
+};
+
+// Make the pinyin toggle show what the chosen profile's media was fetched
+// with. When the app starts, this page is there before a profile is chosen:
+// nothing is known about its settings or media until then.
+const syncPinyinState = () => {
+  const settings = currentSettings.value;
+  if (!settings) return;
+
+  if (!settings.enablePinyinSongs) {
+    currentState.pinyinActive = false;
+    // Turned off since the media was fetched: it has to be fetched again (see
+    // the pinyinActive watcher)
+    if (hasPinyinMedia()) return;
+  } else if (settings.pinyinSongFolder) {
+    matchPinyinToggleToMedia();
+  }
+  lastPinyinState = currentState.pinyinActive;
+};
+
 // Handle pinyin state change: save additional songs, reset all media, re-fetch, re-add songs
 const handlePinyinChange = async (newPinyinActive: boolean) => {
   const selectedDay = selectedDateObject.value ?? undefined;
@@ -3503,30 +3544,22 @@ onMounted(() => {
     selectedDate.value = formatDate(correctDate(), 'YYYY/MM/DD');
   }
 
-  // Restore pinyin state from persisted media (handles migration from non-persisted state)
+  // Restore pinyin state from persisted media (handles migration from
+  // non-persisted state, and a profile chosen while page was unmounted)
   if (
     currentSettings.value?.enablePinyinSongs &&
-    currentSettings.value?.pinyinSongFolder &&
-    !currentState.pinyinActive
+    currentSettings.value?.pinyinSongFolder
   ) {
-    const days = lookupPeriod.value?.[currentCongregation.value] ?? [];
-    const hasPinyinMedia = days.some((day) =>
-      day.mediaSections?.some((section) =>
-        section.items?.some(
-          (item) =>
-            item.source === 'dynamic' &&
-            item.fileUrl?.includes('sjjm_s-Pi_CHS'),
-        ),
-      ),
-    );
-    if (hasPinyinMedia) {
-      currentState.pinyinActive = true;
-    }
+    matchPinyinToggleToMedia();
   }
 
   // Detect pinyin state change (settings disabled or toggled while page was unmounted)
   let pinyinChanged = false;
-  if (!currentSettings.value?.enablePinyinSongs && currentState.pinyinActive) {
+  if (
+    currentSettings.value &&
+    !currentSettings.value.enablePinyinSongs &&
+    currentState.pinyinActive
+  ) {
     currentState.pinyinActive = false;
     pinyinChanged = true;
   } else if (
@@ -3578,6 +3611,8 @@ onMounted(() => {
     async (newVal, oldVal) => {
       if (oldVal === undefined) return;
       if (newVal === oldVal) return;
+      // Only shown right now (see syncPinyinState): the media is right already
+      if (newVal === lastPinyinState) return;
       lastPinyinState = newVal;
       await handlePinyinChange(newVal);
     },
@@ -3609,6 +3644,7 @@ watch(
   () => currentCongregation.value,
   (newCongregation, oldCongregation) => {
     if (!newCongregation || newCongregation === oldCongregation) return;
+    syncPinyinState();
     // Reset first, rather than leaving whatever day the previous
     // congregation had selected in place until goToNextDayWithMedia()
     // manages to recompute one - that recompute depends on this

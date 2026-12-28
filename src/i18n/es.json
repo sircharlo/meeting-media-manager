@@ -697,7 +697,7 @@
   "meetingQuickActionsAllowDismiss": "Permitir cerrar los paneles",
   "meetingQuickActionsAllowDismiss-explain": "Cuando esta opción está desactivada, los paneles de antes y después de la reunión no se pueden cerrar. De todos modos, se cierran solos después de la reunión.",
   "meeting-schedule-already-up-to-date": "Tu programa de reuniones ya está actualizado con el sitio web oficial.",
-  "meeting-schedule-change-already-set": "A meeting schedule change is already set for {date}, so M³ didn’t check the official website. It will check again after that.",
+  "meeting-schedule-change-already-set": "Ya hay un cambio del programa de reuniones previsto ({date}), así que M³ no consultó el sitio web oficial. Lo consultará de nuevo después de ese cambio.",
   "meeting-schedule-change-applied": "Se aplicó un cambio programado en la hora de la reunión.",
   "meeting-schedule-sync-unavailable": "No se pudo consultar el sitio web oficial para buscar actualizaciones del programa de reuniones. Asegúrate de tener conexión y de que el nombre de tu congregación esté configurado correctamente.",
   "meeting-song-check-add-song": "Añadir la canción",

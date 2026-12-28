@@ -697,7 +697,7 @@
   "meetingQuickActionsAllowDismiss": "Ipalubos ti panangiserra kadagiti panel",
   "meetingQuickActionsAllowDismiss-explain": "No naka-off daytoy, saan a mabalin a maiserra dagiti panel sakbay ken kalpasan ti gimong. Agserra latta dagita iti bagbagida kalpasan ti gimong.",
   "meeting-schedule-already-up-to-date": "Na-update metten ti eskediul ti gimongmo segun iti opisial a website.",
-  "meeting-schedule-change-already-set": "A meeting schedule change is already set for {date}, so M³ didn’t check the official website. It will check again after that.",
+  "meeting-schedule-change-already-set": "Naisaad metten ti panagbaliw ti eskediul ti gimong ({date}), isu a saan a sinukimat ti M³ ti opisial a website. Sukimatennanto manen kalpasan dayta a panagbaliw.",
   "meeting-schedule-change-applied": "Nai-apply ti nayeskediul a panagbaliw ti oras ti gimong.",
   "meeting-schedule-sync-unavailable": "Saan a nasukimat ti opisial a website para kadagiti update iti eskediul ti gimong. Siguraduem a nakakonektarka iti Internet ken umiso ti naisaad a nagan ti kongregasionmo.",
   "meeting-song-check-add-song": "Inayon ti kanta",

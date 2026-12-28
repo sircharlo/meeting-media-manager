@@ -24,6 +24,12 @@ export interface CongregationLanguage {
 export interface CongregationMeeting {
   $type?: string;
   address: string;
+  // Only there while the congregation has a schedule change coming up.
+  futureMeetingTimesStartDate?: null | string;
+  futureMidweekMeetingDay?: null | number;
+  futureMidweekMeetingTime?: null | string;
+  futureWeekendMeetingDay?: null | number;
+  futureWeekendMeetingTime?: null | string;
   groupMeetings: unknown[];
   id: string;
   isPrivateHome: boolean;
