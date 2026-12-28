@@ -8,7 +8,7 @@ Kwa orodha kamili ya mabadiliko kati ya matoleo, angalia faili letu la CHANGELOG
 
 ### ✨ Vipengele Vipya
 
-- ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, mute everyone and act on raised hands in Zoom on macOS too, in whichever language Zoom is, with the setup assistant's help. Window layout stays on Windows only. _(beta)_
+- ✨ **Kidhibiti cha Mikutano cha Zoom**: Fungua mkutano, shiriki media, washa au zima maikrofoni na kamera, nyamazisha kila mtu na ushughulikie mikono iliyoinuliwa kwenye Zoom katika macOS pia, katika lugha yoyote ambayo Zoom inatumia, kwa msaada wa msaidizi wa usanidi. Mpangilio wa madirisha unabaki kwenye Windows tu. _(beta)_
 - ✨ **Kipima Muda cha Mkutano**: Sehemu za mkutano wa katikati ya juma huchukuliwa kutoka katika daftari la mkutano la juma hilo, pamoja na vichwa, idadi na muda wake, badala ya kuuliza kila sehemu kuu ina sehemu ngapi. Muda na idadi ya sehemu zilizobadilishwa kwa mkono huhifadhiwa.
 - ✨ **Orodha ya Media**: Media za mkutano wa katikati ya juma hupangwa chini ya kichwa na muda wa sehemu ya daftari la mkutano inayohusika. Media zote za sehemu zikitoka katika chapisho moja, kichwa cha sehemu hiyo huonyeshwa juu ya kikundi hicho, na media zinazotumiwa na sehemu kadhaa huorodheshwa chini ya kila moja.
 - ✨ **Orodha ya Media**: Picha za Funzo la Mnara wa Mlinzi hupangwa chini ya aya zinazohusika, kama sehemu za mkutano wa katikati ya juma.

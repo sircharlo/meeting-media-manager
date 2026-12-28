@@ -5,14 +5,14 @@ M³ 在电视上显示媒体的同时，也可以让通过 Zoom 参加聚会的�
 ## 你需要哪一个？ {#which}
 
 - **在 Windows 上只使用 Zoom**：使用 [Zoom 会议管理器](#zoom-manager)。它会共享画面和声音，并处理聚会前后的 Zoom 操作。
-- **Zoom alone, on a Mac**: use the [Zoom Meeting Manager](#zoom-manager) to share the media and take care of Zoom around the meeting, or the [sharing shortcut](#zoom-shortcut).
-- **Zoom alone, on Linux**: use the [sharing shortcut](#zoom-shortcut).
+- **在 Mac 上只使用 Zoom**：使用 [Zoom 会议管理器](#zoom-manager)来共享媒体并处理聚会前后的 Zoom 操作，或使用[共享快捷键](#zoom-shortcut)。
+- **在 Linux 上只使用 Zoom**：使用[共享快捷键](#zoom-shortcut)。
 - **由 OBS Studio 把聚会所的画面发送到 Zoom**：[将 M³ 连接到 OBS Studio](#obs)。它会为你切换场景，但不会传送声音。
 - **使用 OBS Studio，但视频在 Zoom 上不流畅或没有声音**：两者一起使用。[由 OBS Studio 显示图片，由 Zoom 共享视频](#both)。
 
 ## Zoom 会议管理器 {#zoom-manager}
 
-On Windows and macOS, M³ can work Zoom's buttons for you: open the meeting, turn on the microphone and the camera, mute everyone when the meeting starts, let them unmute afterwards, share the media, and tell you about raised hands. Arranging the windows is only on Windows. The first time Zoom shares sound on a Mac, it may ask for the Mac's administrator password, to install its audio device. 这是新功能，仍处于测试阶段。
+在 Windows 和 macOS 上，M³ 可以为你操作 Zoom 的按钮：打开会议，开启麦克风和摄像头，聚会开始时将所有人静音，聚会后允许他们解除静音，共享媒体，以及在有人举手时通知你。只有在 Windows 上才能排列窗口。Zoom 第一次在 Mac 上共享声音时，可能会要求输入这台 Mac 的管理员密码，以安装它的音频设备。这是新功能，仍处于测试阶段。
 
 1. 在 Zoom 中，以主持人身份打开会众的会议。
 2. 在设置的`app:integrations`下，开启[`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable)。

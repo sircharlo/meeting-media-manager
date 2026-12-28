@@ -8,7 +8,7 @@ Para obter a lista completa das mudanças entre versões, consulte nosso arquivo
 
 ### ✨ Novos Recursos
 
-- ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, mute everyone and act on raised hands in Zoom on macOS too, in whichever language Zoom is, with the setup assistant's help. Window layout stays on Windows only. _(beta)_
+- ✨ **Gerenciador de Reuniões do Zoom**: Abra a reunião, compartilhe mídia, ligue e desligue o microfone e a câmera, desative o áudio de todos e responda às mãos levantadas no Zoom também no macOS, em qualquer idioma que o Zoom esteja, com a ajuda do assistente de configuração. O layout das janelas continua disponível só no Windows. _(beta)_
 - ✨ **Temporizador da reunião**: As partes da reunião do meio de semana vêm da apostila da semana, com seus títulos, sua quantidade e suas durações, em vez de perguntar quantas partes cada seção tem. As durações e as quantidades de partes mudadas à mão são mantidas.
 - ✨ **Lista de mídias**: As mídias da reunião do meio de semana são agrupadas sob o título e a duração da parte da apostila a que pertencem. Se todas as mídias de uma parte são da mesma publicação, o título dela fica no cabeçalho desse grupo, e as mídias usadas em várias partes aparecem em cada uma delas.
 - ✨ **Lista de mídias**: As imagens do Estudo de A Sentinela são agrupadas sob os parágrafos a que pertencem, como as partes da reunião do meio de semana.

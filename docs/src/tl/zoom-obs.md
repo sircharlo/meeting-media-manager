@@ -5,14 +5,14 @@ Kayang ipakita ng M³ ang media sa mga dumadalo sa Zoom kasabay ng pagpapakita n
 ## Alin ang kailangan mo? {#which}
 
 - **Zoom lang, sa Windows**: gamitin ang [Zoom Meeting Manager](#zoom-manager). Ito ang nagse-share ng video at tunog, at ito rin ang bahala sa Zoom bago, habang, at pagkatapos ng pulong.
-- **Zoom alone, on a Mac**: use the [Zoom Meeting Manager](#zoom-manager) to share the media and take care of Zoom around the meeting, or the [sharing shortcut](#zoom-shortcut).
-- **Zoom alone, on Linux**: use the [sharing shortcut](#zoom-shortcut).
+- **Zoom lang, sa Mac**: gamitin ang [Zoom Meeting Manager](#zoom-manager) para i-share ang media at asikasuhin ang Zoom bago, habang, at pagkatapos ng pulong, o ang [shortcut para sa pagse-share](#zoom-shortcut).
+- **Zoom lang, sa Linux**: gamitin ang [shortcut para sa pagse-share](#zoom-shortcut).
 - **OBS Studio ang nagpapadala ng video ng Kingdom Hall sa Zoom**: [ikonekta ang M³ sa OBS Studio](#obs). Ito ang magpapalit ng mga scene para sa iyo, pero hindi nito ipinapadala ang tunog.
 - **OBS Studio, pero putol-putol o walang tunog ang mga video sa Zoom**: gamitin ang dalawa. [OBS Studio ang nagpapakita ng mga larawan at Zoom ang nagse-share ng mga video](#both).
 
 ## Zoom Meeting Manager {#zoom-manager}
 
-On Windows and macOS, M³ can work Zoom's buttons for you: open the meeting, turn on the microphone and the camera, mute everyone when the meeting starts, let them unmute afterwards, share the media, and tell you about raised hands. Arranging the windows is only on Windows. The first time Zoom shares sound on a Mac, it may ask for the Mac's administrator password, to install its audio device. Bago ito at beta pa.
+Sa Windows at macOS, kaya ng M³ na pindutin ang mga button ng Zoom para sa iyo: buksan ang meeting, i-on ang mikropono at camera, i-mute ang lahat kapag nagsimula ang pulong, payagan silang mag-unmute pagkatapos, i-share ang media, at sabihin sa iyo kapag may nagtaas ng kamay. Sa Windows lang puwedeng ayusin ang mga window. Sa unang pagse-share ng Zoom ng tunog sa Mac, baka hingin nito ang administrator password ng Mac para ma-install ang audio device nito. Bago ito at beta pa.
 
 1. Buksan sa Zoom ang meeting ng kongregasyon mo, bilang host nito.
 2. Sa mga setting, sa ilalim ng `app:integrations`, i-on ang [`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable).

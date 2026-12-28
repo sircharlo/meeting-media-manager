@@ -8,7 +8,7 @@ Täielik nimekiri versioonide vahelistest muudatustest on esitatud failis CHANGE
 
 ### ✨ Uued funktsioonid
 
-- ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, mute everyone and act on raised hands in Zoom on macOS too, in whichever language Zoom is, with the setup assistant's help. Window layout stays on Windows only. _(beta)_
+- ✨ **Zoomi koosolekuhaldur**: Ava koosolek, jaga meediat, lülita mikrofoni ja kaamerat, vaigista kõik ja reageeri tõstetud kätele Zoomis ka macOS-is, ükskõik mis keeles Zoom on, seadistusabilise abiga. Akende paigutus jääb ainult Windowsi. _(beeta)_
 - ✨ **Koosoleku taimer**: Nädalasisese koosoleku osad võetakse nädala töövihikust koos nende pealkirjade, arvu ja kestustega, selle asemel et küsida, mitu osa igas jaotises on. Käsitsi muudetud kestused ja osade arv jäävad alles.
 - ✨ **Meedialoend**: Nädalasisese koosoleku meedia on rühmitatud selle töövihiku osa pealkirja ja kestuse alla, mille juurde see kuulub. Kui kogu osa meedia on pärit ühest väljaandest, on osa pealkiri selle rühma päises, ja mitme osa juurde kuuluv meedia on näha neist igaühe all.
 - ✨ **Meedialoend**: Vahitorni-uurimise pildid on rühmitatud nende lõikude alla, mille juurde need kuuluvad, nagu nädalasisese koosoleku osadki.

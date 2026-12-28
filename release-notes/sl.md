@@ -8,7 +8,7 @@ Za celoten seznam sprememb med različicami si oglej našo datoteko CHANGELOG.md
 
 ### ✨ Nove funkcije
 
-- ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, mute everyone and act on raised hands in Zoom on macOS too, in whichever language Zoom is, with the setup assistant's help. Window layout stays on Windows only. _(beta)_
+- ✨ **Upravitelj Zoom shoda**: Tudi v sistemu macOS odpri shod, deli multimedijsko vsebino, vklopi ali izklopi mikrofon in kamero, utišaj vse in se odzovi na dvignjene roke v Zoomu, ne glede na jezik Zooma, s pomočjo nastavitvenega pomočnika. Postavitev oken ostaja samo v sistemu Windows. _(beta)_
 - ✨ **Časovnik shodov**: Točke shoda med tednom se prevzamejo iz delovnega zvezka za ta teden, skupaj z njihovimi naslovi, številom in trajanjem, zato ni treba navesti, koliko točk vsebuje posamezen razdelek. Ročno spremenjena trajanja in števila točk se ohranijo.
 - ✨ **Seznam multimedijske vsebine**: Multimedijska vsebina shoda med tednom je razvrščena pod naslov in trajanje točke iz delovnega zvezka, h kateri spada. Če je vsa multimedijska vsebina točke iz ene same publikacije, je naslov točke v glavi te skupine, vsebina, ki jo uporablja več točk, pa je navedena pod vsako od njih.
 - ✨ **Seznam multimedijske vsebine**: Slike za Preučevanje Stražnega stolpa so razvrščene pod odstavke, h katerim spadajo, tako kot točke shoda med tednom.
