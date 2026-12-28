@@ -62,7 +62,7 @@ Vzdrževalci M³ te podatke uporabljajo samo za iskanje in odpravljanje težav. 
 Za svoje delovanje se M³ povezuje s spodaj navedenimi strežniki. Kot pri vsakem spletnem mestu, ki ga obiščeš, lahko ti strežniki vidijo naslov IP tvojega računalnika.
 
 - **Uradno spletno mesto Jehovovih prič** in njegovi strežniki za prenos, za prenašanje multimedijske vsebine za shode in publikacij ter podatkov o njih. Za to, kar to spletno mesto prejme, velja njegov lastni pravilnik o zasebnosti.
-- **GitHub**, kjer je M³ objavljen, za preverjanje in prenos posodobitev M³, za prikaz novosti v njem in obvestil njegovih razvijalcev ter za pridobitev datuma spominske slovesnosti. Različici iz trgovin Microsoft Store in Snap Store namesto tega posodobitve prejemata iz svoje trgovine.
+- **GitHub**, kjer je M³ objavljen, za preverjanje in prenos posodobitev M³, za prikaz novosti v programu in obvestil njegovih razvijalcev ter za pridobitev datuma spominske slovesnosti. Različici iz trgovin Microsoft Store in Snap Store namesto tega posodobitve prejemata iz svoje trgovine.
 - **jsDelivr**, za prenos pisav, ki jih potrebujejo nekateri jeziki, in komponente, ki jo M³ uporablja za branje datotek PDF.
 - **Apple, Cloudflare, icanhazip.com in ipify.org**, za preverjanje, ali je tvoj računalnik povezan z internetom.
 - **Cloudflare ali Apple, če Cloudflare ni dosegljiv**, za pridobitev točnega časa, če ura tvojega računalnika ni točna. To lahko izklopiš v nastavitvah M³.
