@@ -5,14 +5,14 @@ M³ kann die Medien denen, die per Zoom dabei sind, gleichzeitig mit dem Bildsch
 ## Was davon brauchen Sie? {#which}
 
 - **Nur Zoom, unter Windows**: Verwenden Sie den [Zoom Meeting Manager](#zoom-manager). Er teilt Bild und Ton und kümmert sich vor, während und nach der Zusammenkunft um Zoom.
-- **Zoom alone, on a Mac**: use the [Zoom Meeting Manager](#zoom-manager) to share the media and take care of Zoom around the meeting, or the [sharing shortcut](#zoom-shortcut).
-- **Zoom alone, on Linux**: use the [sharing shortcut](#zoom-shortcut).
+- **Nur Zoom, auf einem Mac**: Verwenden Sie den [Zoom Meeting Manager](#zoom-manager), um die Medien zu teilen und sich vor, während und nach der Zusammenkunft um Zoom zu kümmern, oder das [Tastenkürzel zum Teilen](#zoom-shortcut).
+- **Nur Zoom, unter Linux**: Verwenden Sie das [Tastenkürzel zum Teilen](#zoom-shortcut).
 - **OBS Studio überträgt das Video aus dem Saal an Zoom**: [Verbinden Sie M³ mit OBS Studio](#obs). M³ wechselt dann die Szenen für Sie, der Ton wird so aber nicht übertragen.
 - **OBS Studio, aber die Videos ruckeln oder haben in Zoom keinen Ton**: Verwenden Sie beides. [OBS Studio zeigt die Bilder und Zoom teilt die Videos](#both).
 
 ## Zoom Meeting Manager {#zoom-manager}
 
-On Windows and macOS, M³ can work Zoom's buttons for you: open the meeting, turn on the microphone and the camera, mute everyone when the meeting starts, let them unmute afterwards, share the media, and tell you about raised hands. Arranging the windows is only on Windows. The first time Zoom shares sound on a Mac, it may ask for the Mac's administrator password, to install its audio device. Diese Funktion ist neu und noch in der Beta-Phase.
+Unter Windows und macOS kann M³ die Schaltflächen von Zoom für Sie bedienen: das Meeting öffnen, Mikrofon und Kamera einschalten, zu Beginn der Zusammenkunft alle stummschalten, ihnen danach erlauben, die Stummschaltung aufzuheben, die Medien teilen und Sie auf erhobene Hände hinweisen. Die Fenster anordnen kann M³ nur unter Windows. Wenn Zoom auf einem Mac zum ersten Mal Ton teilt, fragt es möglicherweise nach dem Administratorpasswort des Macs, um sein Audiogerät zu installieren. Diese Funktion ist neu und noch in der Beta-Phase.
 
 1. Öffnen Sie das Zoom-Meeting Ihrer Versammlung als Host.
 2. Schalten Sie in den Einstellungen unter `app:integrations` die Option [`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable) ein.
