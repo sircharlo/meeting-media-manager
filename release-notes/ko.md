@@ -8,10 +8,11 @@
 
 ### ✨ 새로운 기능
 
-- ✨ **Meeting Timer**: Take the midweek meeting's parts from the week's workbook, with their titles, their number and their lengths, instead of asking how many parts each section has. Lengths and numbers of parts changed by hand are kept.
-- ✨ **Media List**: Group the midweek meeting's media under the title and length of the workbook part it goes with. A part whose media all comes from one publication has its title in that group's header, and media that several parts use is listed under each of them.
-- ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts.
-- ✨ **Media List**: Give the Watchtower Study the color of the week's article, as in the magazine.
+- ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, mute everyone and act on raised hands in Zoom on macOS too, in whichever language Zoom is, with the setup assistant's help. Window layout stays on Windows only. _(beta)_
+- ✨ **집회 타이머**: 각 섹션에 파트가 몇 개인지 묻는 대신 평일 집회의 파트를 그 주의 집회 교재에서 제목, 개수, 길이와 함께 가져옵니다. 직접 변경한 파트의 길이와 개수는 그대로 유지됩니다.
+- ✨ **미디어 목록**: 평일 집회의 미디어가 해당하는 집회 교재 파트의 제목과 길이 아래에 묶여 표시됩니다. 한 파트의 미디어가 모두 하나의 출판물에서 나온 것이면 파트의 제목이 그 그룹의 머리글에 표시되고, 여러 파트에서 사용하는 미디어는 각 파트 아래에 표시됩니다.
+- ✨ **미디어 목록**: 「파수대」 연구의 그림이 평일 집회의 파트처럼 해당하는 항 아래에 묶여 표시됩니다.
+- ✨ **미디어 목록**: 「파수대」 연구가 잡지에서처럼 그 주 기사의 색으로 표시됩니다.
 
 ## v26.12.5
 
