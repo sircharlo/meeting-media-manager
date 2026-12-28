@@ -430,6 +430,39 @@ jobs:
         run: |
           echo "::error::The arm64 Linux build failed - see its log. It doesn't fail the workflow (continue-on-error), so the release isn't held up, but it has no arm64 AppImage, and arm64 AppImages already installed get no update."
 
+  # Whether to build the snap. A pull request only needs it when it changes how
+  # the app is packaged: otherwise the Linux build's AppImage covers it, and the
+  # snap is the slowest job. Everything else (master, betas, releases) always
+  # builds it. If the changed files can't be read, it's built too.
+  snap-needed:
+    name: Is the snap needed
+    runs-on: ubuntu-latest
+    if: ${{ !inputs.quality-only && !inputs.macos-only }}
+    timeout-minutes: 5
+    outputs:
+      build: ${{ steps.files.outputs.build }}
+    steps:
+      - name: Look at the changed files
+        id: files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PULL_REQUEST: ${{ github.event.pull_request.number }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          build=true
+          if [[ -z "$PULL_REQUEST" ]]; then
+            echo "Not a pull request: the snap is built."
+          elif ! files=$(gh api --paginate "repos/$REPOSITORY/pulls/$PULL_REQUEST/files" --jq '.[] | .filename, (.previous_filename // empty)'); then
+            echo "::warning::Couldn't read the pull request's changed files, so the snap is built."
+          elif packaging=$(grep -E '^(\.github/workflows/(build|ci)\.yml|build/linux/.*|build/post-install\.cjs|quasar\.config\.ts|(src-electron/)?(package\.json|yarn\.lock))$' <<< "$files"); then
+            echo "The snap is built, as these changed:"
+            echo "$packaging"
+          else
+            build=false
+            echo "Nothing about packaging changed: no snap needed."
+          fi
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+
   # The Snap Store build: the same app as the Linux build's AppImage, packed
   # as a snap instead (M3_SNAP, see quasar.config.ts). A job of its own, as
   # snapcraft builds in an LXD container, and one that can't fail the
@@ -449,8 +482,8 @@ jobs:
   snap:
     name: build (snap${{ matrix.runner == 'ubuntu-24.04-arm' && ', arm64' || '' }})
     runs-on: ${{ matrix.runner }}
-    needs: [quality]
-    if: ${{ !inputs.quality-only && !inputs.macos-only }}
+    needs: [quality, snap-needed]
+    if: ${{ needs.snap-needed.outputs.build == 'true' }}
     continue-on-error: true
     timeout-minutes: 50
     strategy:
