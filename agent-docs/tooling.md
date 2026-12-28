@@ -25,6 +25,10 @@ availability, or work on tests' setup or the release flow.
 - `yarn test:zoom-hand`, `yarn test:zoom-live`, `yarn test:zoom-share` run the
   live Zoom tests in `test/zoom-live/` (need local `.env.zoom-test` and a real
   Zoom install; not part of `test:unit`).
+- `yarn test:external-apis` asks the external APIs M³ depends on, for real, and
+  compares their answers with what M³ reads (`test/external-apis/checks.ts`).
+  `external-apis.yml` runs it weekly and keeps an `external-api` issue up to
+  date. When M³ starts to read another API or another field, add it there.
 - `yarn depcheck` checks for unused/missing dependencies.
 - `yarn format` runs Prettier over everything; check with
   `yarn prettier --check <files>`.

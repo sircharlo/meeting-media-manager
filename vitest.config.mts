@@ -64,7 +64,9 @@ export default defineConfig({
               settings: { fetch: { disableSameOriginPolicy: true } },
             },
           },
-          include: ['src/**/*.test.ts'],
+          // Of test/external-apis, only the unit tests of the check itself: it
+          // asks nothing outside (see its own vitest.config.mts for that).
+          include: ['src/**/*.test.ts', 'test/external-apis/**/*.test.ts'],
           name: 'quasar',
           server: { deps: { inline: ['fs-extra', 'graceful-fs'] } },
           setupFiles: 'test/vitest/setup/setup.quasar.ts',
