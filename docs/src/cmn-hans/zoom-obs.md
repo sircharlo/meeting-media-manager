@@ -17,7 +17,7 @@ M³ 在电视上显示媒体的同时，也可以让通过 Zoom 参加聚会的�
 2. 在设置的`app:integrations`下，开启[`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable)。
 3. 按照助手的指示操作。它会和你一起测试所有功能，然后询问要让 M³ 做什么。
 
-每次聚会前，M³ 可以检查一切是否仍然正常运作。如果有什么不正常，它会告诉你是什么，并把 Zoom 交给你操作。M³ 操作 Zoom 的按钮时，请不要碰鼠标：只需要几秒钟。
+每次聚会前，M³ 可以检查一切是否仍然正常运作。如果有什么不正常，它会告诉你是什么，并把 Zoom 交给你操作。 M³ 操作 Zoom 的按钮时，请不要碰鼠标：只需要几秒钟。
 
 Zoom 更新或更改语言后，M³ 可能会请你再次按照助手的指示操作。
 
@@ -28,6 +28,14 @@ Zoom 更新或更改语言后，M³ 可能会请你再次按照助手的指示�
 1. 在 Zoom 设置的**键盘快捷键**下，找到用来开始和停止屏幕共享的快捷键。为它开启**全局快捷键**。
 2. 在 M³ 设置的`app:integrations`下，开启[`app:zoomEnable`](/settings-guide#enable-zoom)，并输入相同的快捷键。
 3. 播放一个视频。第一次使用时，Zoom 会询问要共享什么：请选择显示媒体的屏幕或窗口，并开启**共享声音**。
+
+在 Mac 上，macOS 也必须允许 M³ 在其他程序中按下按键。如果 Zoom 没有任何反应，请打开**系统设置**，然后打开**隐私与安全性**：
+
+- **macOS 27.3 及更高版本**：打开 **System & App Protection Override**，点击“**+**”，添加 Meeting Media Manager，点击 **Choose Apps**，然后选择 Zoom。
+- **macOS 27.0 至 27.2**：打开 **Device Control and Data Access**，然后开启 Meeting Media Manager。
+- **macOS 26 及更早版本**：打开**辅助功能**，然后开启 Meeting Media Manager。
+
+然后退出 M³，再重新打开。
 
 聚会期间，请让 M³ 来停止共享。如果你自己在 Zoom 中停止共享，M³ 并不知道，下一个项目的效果就会与你预期的相反。
 
@@ -45,7 +53,7 @@ Zoom 更新或更改语言后，M³ 可能会请你再次按照助手的指示�
 - **由 Zoom 共享媒体时**，只要 Zoom 的共享窗口中已开启**共享声音**，声音也会一起共享。
 - **由 OBS Studio 显示媒体时**，Zoom 收到的是没有声音的画面，就像来自普通摄像头一样。声音必须通过 Zoom 的麦克风传入：通常由聚会所的调音台把声音送到那里。
 
-如果 Zoom 参与者听到的音乐效果很差、断断续续，那是因为 Zoom 把音乐当成了噪音。在 Zoom 设置的**音频**下，选择 **Original sound for musicians**（适合音乐家的原始声音）。Zoom 会记住这个选择。
+如果 Zoom 参与者听到的音乐效果很差、断断续续，那是因为 Zoom 把音乐当成了噪音。在 Zoom 设置的**音频**下，选择 **Original sound for musicians**（适合音乐家的原始声音）。 Zoom 会记住这个选择。
 
 如果他们听到两遍声音或有回声，请开启[`app:zoomMeetingManagerMuteHostMicDuringMedia`](/settings-guide#zoom-meeting-manager-mute-host-mic-during-media)，或在播放视频时在 Zoom 中将聚会所的麦克风静音。
 
