@@ -5,14 +5,14 @@ Mabalin nga ipakita ti M³ ti media kadagiti tumabtabuno iti Zoom a kagiddan ti 
 ## Ania kadagitoy ti kasapulam? {#which}
 
 - **Zoom laeng, iti Windows**: usarem ti [Zoom Meeting Manager](#zoom-manager). I-share-na ti ladawan ken uni, ken asikasuenna ti Zoom sakbay, bayat, ken kalpasan ti gimong.
-- **Zoom alone, on a Mac**: use the [Zoom Meeting Manager](#zoom-manager) to share the media and take care of Zoom around the meeting, or the [sharing shortcut](#zoom-shortcut).
-- **Zoom alone, on Linux**: use the [sharing shortcut](#zoom-shortcut).
+- **Zoom laeng, iti Mac**: usarem ti [Zoom Meeting Manager](#zoom-manager) tapno i-share ti media ken asikasuen ti Zoom sakbay, bayat, ken kalpasan ti gimong, wenno ti [shortcut a pang-share](#zoom-shortcut).
+- **Zoom laeng, iti Linux**: usarem ti [shortcut a pang-share](#zoom-shortcut).
 - **Ti OBS Studio ti mangitultulod iti video ti Kingdom Hall iti Zoom**: [ikonektam ti M³ iti OBS Studio](#obs). Sukatanna dagiti scene para kenka, ngem saanna nga itulod ti uni.
 - **OBS Studio, ngem saan a nasayaat ti panagandar dagiti video wenno awan ti unida iti Zoom**: usarem dagiti dua. [Ipakita ti OBS Studio dagiti ladawan ket i-share ti Zoom dagiti video](#both).
 
 ## Zoom Meeting Manager {#zoom-manager}
 
-On Windows and macOS, M³ can work Zoom's buttons for you: open the meeting, turn on the microphone and the camera, mute everyone when the meeting starts, let them unmute afterwards, share the media, and tell you about raised hands. Arranging the windows is only on Windows. The first time Zoom shares sound on a Mac, it may ask for the Mac's administrator password, to install its audio device. Baro daytoy ken beta pay laeng.
+Iti Windows ken macOS, mabalin a ti M³ ti mangpindot kadagiti button ti Zoom para kenka: luktanna ti gimong, i-on-na ti mikropono ken kamera, i-mute-na ti amin no mangrugi ti gimong, palubosanna ida nga ag-unmute kalpasanna, i-share-na ti media, ken ibagana kenka no adda mangitag-ay iti imana. Iti Windows laeng a mabalin nga urnosen dagiti window. Iti umuna a panag-share ti Zoom iti uni iti Mac, mabalin a dawatenna ti administrator password ti Mac, tapno ma-install ti audio device-na. Baro daytoy ken beta pay laeng.
 
 1. Luktam ti gimong ti kongregasionmo iti Zoom, kas host.
 2. Kadagiti setting, iti `app:integrations`, i-on-mo ti [`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable).
