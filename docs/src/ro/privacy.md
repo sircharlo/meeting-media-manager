@@ -1,6 +1,6 @@
 # Politica de confidențialitate {#privacy-policy}
 
-Effective date: December 26, 2026
+Data intrării în vigoare: 26 decembrie 2026
 
 Meeting Media Manager (M³) este o aplicație gratuită și cu cod sursă deschis, creată de voluntari. Această politică explică ce date prelucrează M³ și unde ajung acestea. Se aplică tuturor versiunilor M³: instalatoarelor și versiunii portabile de pe acest site web, precum și versiunilor din Microsoft Store și Snap Store.
 
@@ -62,17 +62,17 @@ Responsabilii de întreținere ai M³ folosesc aceste date doar pentru a găsi �
 Pentru a-și face treaba, M³ se conectează la serverele de mai jos. Ca în cazul oricărui site web pe care îl vizitați, aceste servere pot vedea adresa IP a computerului dumneavoastră.
 
 - **Site-ul oficial al Martorilor lui Iehova** și serverele sale de descărcare, pentru a descărca media și publicațiile pentru întruniri, precum și informațiile despre acestea. Acelui site i se aplică propria politică de confidențialitate pentru ceea ce primește.
-- **GitHub**, where M³ is published, to check for and download updates of M³, to show what's new in it and its developers' announcements, and to find the date of the Memorial. Versiunile din Microsoft Store și Snap Store își primesc actualizările de la magazinul lor.
+- **GitHub**, unde este publicat M³, pentru a verifica și descărca actualizări ale M³, pentru a arăta ce este nou în acesta și anunțurile dezvoltatorilor săi și pentru a afla data Comemorării. Versiunile din Microsoft Store și Snap Store își primesc actualizările de la magazinul lor.
 - **jsDelivr**, pentru a descărca fonturile de care au nevoie unele limbi și componenta folosită de M³ pentru a citi fișierele PDF.
 - **Apple, Cloudflare, icanhazip.com și ipify.org**, pentru a verifica dacă computerul dumneavoastră este conectat la internet.
 - **Cloudflare sau Apple, dacă Cloudflare nu poate fi contactat**, pentru a obține ora corectă, în cazul în care ceasul computerului dumneavoastră este greșit. Puteți dezactiva această opțiune din setările M³.
-- **ip-api.com**, only when a download fails, to find out which country your computer is in. This helps M³ tell an expected problem from an error.
+- **ip-api.com**, doar când o descărcare eșuează, pentru a afla în ce țară se află computerul dumneavoastră. Astfel, M³ poate deosebi o problemă previzibilă de o eroare.
 - **Sentry**, pentru a trimite datele de diagnosticare de mai sus.
 
 Dacă le folosiți, M³ funcționează și cu următoarele, pe computerul dumneavoastră sau în rețeaua locală:
 
 - **Zoom:** M³ controlează aplicația Zoom de pe computerul dumneavoastră. Nu trimite nimic către serverele Zoom.
-- **OBS Studio:** M³ connects to OBS Studio on your computer.
+- **OBS Studio:** M³ se conectează la OBS Studio de pe computerul dumneavoastră.
 - **Vizualizarea de la distanță:** M³ rulează un mic server web în rețeaua dumneavoastră locală, astfel încât o tabletă sau un telefon pe care l-ați împerecheat cu M³ să poată afișa cronometrul întrunirii, numărătoarea inversă până la întrunire, mâinile ridicate ale participanților Zoom și, dacă o activați, imaginea sau videoclipul afișate în fereastra media (doar acel fișier, doar către dispozitivele împerecheate, cât timp este afișat). Dispozitivele împerecheate sunt memorate doar pe computerul dumneavoastră.
 
 Când afișați site-ul oficial al Martorilor lui Iehova în fereastra de site web a M³, aceasta funcționează ca într-un browser web.

@@ -13,4 +13,4 @@ Zoomからパートを発表する人がいる集会の前に，M³はテレビ�
 
 ここでは何も保存されず，どこにも送信されません。**最初からやり直す**をクリックすると始めに戻り，週末の集会も試せます。このデモを誰かに見せるには，このページのリンクを送ってください。
 
-To learn more, see [When someone on Zoom has a part](/zoom-obs#remote-part) and [Help Set Up Zoom for Remote Participants](/settings-guide#zoom-display-setup-help).
+詳しくは，[Zoomの参加者がパートを扱う場合](/zoom-obs#remote-part)と[リモート参加者のためのZoom設定を手伝う](/settings-guide#zoom-display-setup-help)をご覧ください。
