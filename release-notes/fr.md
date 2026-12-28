@@ -8,7 +8,7 @@ Pour la liste complète des changements entre les versions, consultez notre fich
 
 ### ✨ Nouvelles fonctionnalités
 
-- ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, mute everyone and act on raised hands in Zoom on macOS too, in whichever language Zoom is, with the setup assistant's help. Window layout stays on Windows only. _(beta)_
+- ✨ **Gestionnaire de réunions Zoom** : Ouvrez la réunion, partagez les médias, activez ou désactivez le microphone et la caméra, coupez le son de tout le monde et réagissez aux mains levées dans Zoom, désormais sous macOS aussi, quelle que soit la langue de Zoom, avec l'aide de l'assistant de configuration. La disposition des fenêtres reste réservée à Windows. _(bêta)_
 - ✨ **Minuteur de réunion** : Les parties de la réunion de semaine viennent du cahier de la semaine, avec leurs titres, leur nombre et leurs durées, au lieu de demander combien de parties compte chaque section. Les durées et les nombres de parties modifiés à la main sont conservés.
 - ✨ **Liste des médias** : Les médias de la réunion de semaine sont regroupés sous le titre et la durée de la partie du cahier à laquelle ils correspondent. Quand tous les médias d'une partie viennent d'une même publication, son titre est dans l'en-tête de ce groupe, et les médias utilisés par plusieurs parties sont affichés sous chacune d'elles.
 - ✨ **Liste des médias** : Les images de l'Étude de La Tour de Garde sont regroupées sous les paragraphes auxquels elles correspondent, comme les parties de la réunion de semaine.
