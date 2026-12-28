@@ -17,6 +17,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - 🛠️ **Documentation Website**: Describe every setting in the settings guide exactly as M³ does, in the reader's language, with its default, its choices and what it needs.
 - 🛠️ **Documentation Website**: Keep readers in their own language when they follow a link from one page of the documentation to another, instead of sending them to the English page.
 - 🛠️ **Zoom Meeting Manager**: When M³ can't tell the buttons apart on a participant's row in Zoom's participants list, to unmute them, mute them or lower their hand, keep the buttons it saw there, without the participant's name, in M³'s log and error reports, so a debug package shows what Zoom showed.
+- 🛠️ **Shared Folder**: Move a meeting's folder in the shared folder, with everything in it, when the meeting's date changes, whether from a schedule change or a circuit overseer's visit, instead of leaving it under the old date and making another.
 
 ### 🐞 Bug Fixes
 

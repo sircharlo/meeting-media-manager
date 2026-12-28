@@ -702,6 +702,8 @@ export type ElectronFsApi = Pick<
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
   ) => Promise<any>;
   rename: (oldPath: string, newPath: string) => Promise<void>;
+  /** Deletes a folder only if it's empty, unlike `remove`. */
+  rmdir: (path: string) => Promise<void>;
   stat: (path: string) => Promise<Stats>;
   writeFile: (
     path: string,
