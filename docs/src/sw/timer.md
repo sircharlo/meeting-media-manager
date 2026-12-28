@@ -10,7 +10,7 @@ M³ inaweza kupima muda wa kila sehemu, kwenye skrini ambayo mzungumzaji anaiona
 
 ## Pima muda wa mkutano {#time}
 
-- **Kwa mkutano wa katikati ya juma**, taja kila sehemu kuu ina sehemu ngapi. M³ huzigawia dakika zilizopo.
+- **Kwa mkutano wa katikati ya juma**, M³ huchukua sehemu kutoka katika daftari la mkutano la juma hilo, pamoja na vichwa na muda wake. Isipoweza kuzisoma, huuliza kila sehemu kuu ina sehemu ngapi na kuzigawia dakika zilizopo.
 - **Ili kubadilisha urefu wa sehemu**, tumia vitufe vyake vya **+** na **−**. Onyo hukujulisha jumla ya muda wa sehemu isipolingana na muda uliotengwa.
 - **Anzisha sehemu** inapoanza. Inayofuata iko mbofyo mmoja tu mbele.
 - **Ili kuona sehemu wakati wote**, washa [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). Kisha hubaki upande wa kulia wa dirisha.
