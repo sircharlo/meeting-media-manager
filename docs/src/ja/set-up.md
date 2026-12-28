@@ -39,7 +39,7 @@
 
 - [`app:coWeek`](/settings-guide#circuit-overseer-week)：その週は，M³が週日の集会を火曜日に移し，会衆の聖書研究と閉会の歌を省きます。
 - [`app:memorialDate`](/settings-guide#memorial-date)：記念式の間に表示する画像をM³が準備します。
-- [`app:meetingScheduleChangeDate`](/settings-guide#meeting-schedule-changes)：その日から，集会の曜日や時刻が新しくなります。 1週間だけの変更なら，`app:meetingScheduleChangeOnce`もオンにします。
+- [`app:meetingScheduleChangeDate`](/settings-guide#meeting-schedule-changes)：その日から，集会の曜日や時刻が新しくなります。1週間だけの変更なら，`app:meetingScheduleChangeOnce`もオンにします。
 
 ## 集会の前に試す {#try-it}
 
