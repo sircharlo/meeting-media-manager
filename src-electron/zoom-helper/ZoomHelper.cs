@@ -2623,8 +2623,9 @@ namespace M3.ZoomHelper
         /// the host's own Mute/Unmute button names (learned by the setup
         /// assistant), the "Lower hand" and "Ask to unmute" names (learned
         /// from the first rows M3 acts on). Only a button nobody could name
-        /// falls back to Zoom's layout, [Lower hand, only while the hand is up]
-        /// [microphone] [video, when any] [More], which also
+        /// falls back to Zoom's layout, [Profile, on some computers] [Lower
+        /// hand, only while the hand is up] [microphone] [video, when any]
+        /// [More], which also
         /// teaches the names; a stale learned name is then replaced rather
         /// than refused. A row that fits neither is left alone.</summary>
         sealed class RowLayout
@@ -2646,9 +2647,8 @@ namespace M3.ZoomHelper
 
         /// <summary>Which of a row's buttons, given their control types left to
         /// right, aren't "More". That one is the split button, or the last one
-        /// where Zoom shows no split button: some computers on Zoom 7.3 seem to
-        /// get it as a plain button, and counted among the others it made every
-        /// row with a raised hand look unknown (issue #11760).</summary>
+        /// should Zoom show no split button (never seen so far, but counted
+        /// among the others it would make a row look unknown).</summary>
         public static int[] PlainRowButtons(int[] types)
         {
             var hasSplit = Array.IndexOf(types, Uia.SplitButtonType) >= 0;
@@ -2661,7 +2661,39 @@ namespace M3.ZoomHelper
             return plain.ToArray();
         }
 
-        static RowLayout ReadRowLayout(List<El> buttons, string micOnTitle, string micOffTitle, string lowerHandTitle, string askToUnmuteTitle, bool handRaised)
+        static bool Mentions(El button, string name)
+        {
+            return button.Name.IndexOf(name, StringComparison.Ordinal) >= 0;
+        }
+
+        // A shorter name may well be part of a button's own title ("Hand" in
+        // "Lower Hand"), so finding it there doesn't prove a Profile button.
+        const int TellingNameLength = 5;
+
+        /// <summary>Whether a row's buttons, "More" left out, start with the one
+        /// some computers on Zoom 7.3 add, "[participant's name] Profile"
+        /// (issue #11760). It's known in any language by the person's name in
+        /// it, or, when that name is too short to tell, by the place of the
+        /// buttons after it. Null when neither tells: taken for "Lower hand" or
+        /// the microphone, the wrong button would be pressed and its name
+        /// learned. `mic` is the one found by the host's own Mute/Unmute
+        /// names: unlike the names learned from rows, those can't have come
+        /// from a Profile button.</summary>
+        static bool? StartsWithProfile(List<El> plain, string name, El mic, El lowerHand, bool handRaised)
+        {
+            if (plain.Count == 0 || plain[0] == mic || !Mentions(plain[0], name)) return false;
+            // "Lower hand" comes first, but for a Profile button.
+            if (plain.IndexOf(lowerHand) > 0) return true;
+            var othersMention = plain.FindIndex(1, button => Mentions(button, name)) > 0;
+            if (!othersMention && name.Length >= TellingNameLength && plain[0].Name.Length > name.Length) return true;
+            var micPlace = handRaised ? 1 : 0;
+            if (mic != null) return plain.IndexOf(mic) > micPlace;
+            // More than [Lower hand, hand up] [microphone] [video].
+            if (!othersMention && plain.Count > micPlace + 2) return true;
+            return null;
+        }
+
+        static RowLayout ReadRowLayout(List<El> buttons, string name, string micOnTitle, string micOffTitle, string lowerHandTitle, string askToUnmuteTitle, bool handRaised)
         {
             var types = new List<int>();
             foreach (var button in buttons) types.Add(button.ControlType);
@@ -2670,11 +2702,24 @@ namespace M3.ZoomHelper
             var layout = new RowLayout();
 
             // By name.
-            layout.LowerHand = ByName(plain, lowerHandTitle);
             layout.Mic = ByName(plain, micOnTitle);
             if (layout.Mic != null) layout.Unmuted = true;
             if (layout.Mic == null) layout.Mic = ByName(plain, micOffTitle);
-            if (layout.Mic == null) layout.Mic = ByName(plain, askToUnmuteTitle);
+            var profile = StartsWithProfile(plain, name, layout.Mic, ByName(plain, lowerHandTitle), handRaised);
+            if (profile == null) return null;
+            // Left out before the learned names are looked for: an earlier M3
+            // may have learned this very button's as "Lower hand".
+            if (profile == true) plain.RemoveAt(0);
+            layout.LowerHand = ByName(plain, lowerHandTitle);
+            if (layout.Mic == null)
+            {
+                var ask = ByName(plain, askToUnmuteTitle);
+                // Nor is "Lower hand" the microphone, though an earlier M3 may
+                // have learned it as such, having taken Profile for it: it's
+                // the first of three buttons while the hand is up.
+                var isLowerHand = ask == layout.LowerHand || (handRaised && plain.Count == 3 && ask == plain[0]);
+                if (!isLowerHand) layout.Mic = ask;
+            }
 
             // By place, for what no name could tell.
             if (handRaised && layout.LowerHand == null)
@@ -3354,7 +3399,7 @@ namespace M3.ZoomHelper
             var pressed = WithRowButtons(window, row, name, buttons =>
             {
                 seenButtons = buttons;
-                var layout = ReadRowLayout(buttons, muteTitle, unmuteTitle, lowerTitle, askTitle, handRaised);
+                var layout = ReadRowLayout(buttons, name, muteTitle, unmuteTitle, lowerTitle, askTitle, handRaised);
                 if (layout == null) return false;
                 found = true;
                 buttonTitle = FirstSegment(layout.Mic.Name);
@@ -3411,7 +3456,7 @@ namespace M3.ZoomHelper
             var pressed = WithRowButtons(window, row, name, buttons =>
             {
                 seenButtons = buttons;
-                var layout = ReadRowLayout(buttons, muteTitle, unmuteTitle, lowerTitle, askTitle, true);
+                var layout = ReadRowLayout(buttons, name, muteTitle, unmuteTitle, lowerTitle, askTitle, true);
                 if (layout == null || layout.LowerHand == null) return false;
                 learnedLowerHandTitle = layout.LowerHandTitle;
                 Press(layout.LowerHand);
