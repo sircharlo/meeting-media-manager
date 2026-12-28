@@ -872,6 +872,8 @@
   "page-range": "Pages {first}-{last}",
   "paragraph": "Paragraphe",
   "paragraph-media-item-explain": "Cet élément multimédia est utilisé dans le paragraphe {value}",
+  "paragraph-number": "Paragraph {value}",
+  "paragraph-numbers": "Paragraphs {value}",
   "paragraphs-media-item-explain": "Cet élément multimédia est utilisé dans les paragraphes {value}",
   "part-duration-mismatch-warning": "La durée de cette partie ne correspond pas au temps total alloué à cette section.",
   "part-skipped": "Ignoré",
