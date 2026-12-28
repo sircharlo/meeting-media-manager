@@ -8,10 +8,11 @@ Per l'elenco completo delle modifiche tra le versioni, consulta il file CHANGELO
 
 ### ✨ Nuove funzionalità
 
-- ✨ **Meeting Timer**: Take the midweek meeting's parts from the week's workbook, with their titles, their number and their lengths, instead of asking how many parts each section has. Lengths and numbers of parts changed by hand are kept.
-- ✨ **Media List**: Group the midweek meeting's media under the title and length of the workbook part it goes with. A part whose media all comes from one publication has its title in that group's header, and media that several parts use is listed under each of them.
-- ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts.
-- ✨ **Media List**: Give the Watchtower Study the color of the week's article, as in the magazine.
+- ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, mute everyone and act on raised hands in Zoom on macOS too, in whichever language Zoom is, with the setup assistant's help. Window layout stays on Windows only. _(beta)_
+- ✨ **Timer dell'adunanza**: le parti dell'adunanza infrasettimanale vengono prese dalla guida della settimana, con i loro titoli, il loro numero e le loro durate, invece di chiedere quante parti ha ogni sezione. Le durate e i numeri di parti modificati a mano vengono mantenuti.
+- ✨ **Elenco dei media**: i media dell'adunanza infrasettimanale sono raggruppati sotto il titolo e la durata della parte della guida a cui si riferiscono. Se tutti i media di una parte vengono da una sola pubblicazione, il suo titolo è nell'intestazione di quel gruppo, e i media usati in più parti compaiono sotto ognuna di esse.
+- ✨ **Elenco dei media**: le immagini dello Studio Torre di Guardia sono raggruppate sotto i paragrafi a cui si riferiscono, come le parti dell'adunanza infrasettimanale.
+- ✨ **Elenco dei media**: lo Studio Torre di Guardia prende il colore dell'articolo della settimana, come nella rivista.
 
 ## v26.12.5
 
