@@ -117,6 +117,15 @@ export const isVideo = (filepath: string) => {
 };
 
 /**
+ * Checks if a file is one of the songs with pinyin, which the user keeps in
+ * a folder of their own (`pinyinSongFolder`).
+ * @param filepath The path or URL of the file.
+ * @returns The result of the check.
+ */
+export const isPinyinSong = (filepath?: string) =>
+  !!filepath?.includes('sjjm_s-Pi_CHS');
+
+/**
  * Checks if a file is an audio file.
  * @param filepath The path to the file.
  * @returns The result of the check.

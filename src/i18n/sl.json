@@ -697,7 +697,7 @@
   "meetingQuickActionsAllowDismiss": "Dovoli zapiranje plošč",
   "meetingQuickActionsAllowDismiss-explain": "Ko je ta možnost izklopljena, plošč pred shodom in po njem ni mogoče zapreti. Po shodu se še vedno zaprejo same.",
   "meeting-schedule-already-up-to-date": "Tvoj urnik shodov je že usklajen z uradnim spletnim mestom.",
-  "meeting-schedule-change-already-set": "A meeting schedule change is already set for {date}, so M³ didn’t check the official website. It will check again after that.",
+  "meeting-schedule-change-already-set": "Sprememba urnika shodov je že nastavljena ({date}), zato M³ ni preveril uradnega spletnega mesta. Znova ga bo preveril po tej spremembi.",
   "meeting-schedule-change-applied": "Sprememba načrtovanega časa shoda je bila upoštevana.",
   "meeting-schedule-sync-unavailable": "Na uradnem spletnem mestu ni bilo mogoče preveriti posodobitev urnika shodov. Prepričaj se, da si povezan v splet in da je ime tvoje občine pravilno napisano.",
   "meeting-song-check-add-song": "Dodaj pesem",

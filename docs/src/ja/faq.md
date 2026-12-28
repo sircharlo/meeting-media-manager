@@ -1,22 +1,22 @@
-# Frequently asked questions {#frequently-asked-questions}
+# よくある質問 {#frequently-asked-questions}
 
-To learn how to do something, see the menu. If something isn't working, see [Fix a problem](/fix-a-problem).
+使い方を知りたいときは，メニューをご覧ください。うまく動かないときは，[問題を解決する](/fix-a-problem)をご覧ください。
 
-## What is M³? {#what-is-this-app}
+## M³とは何ですか？ {#what-is-this-app}
 
-Meeting Media Manager, or M³, is a free app for Windows, macOS and Linux. It downloads the songs, pictures and videos of the congregation meetings of Jehovah's Witnesses, and shows them at the Kingdom Hall and on Zoom.
+Meeting Media Manager（M³）は，Windows，macOS，Linux用の無料のアプリです。エホバの証人の会衆の集会で使う歌，画像，動画をダウンロードして，王国会館とZoomで表示します。
 
-It's made by volunteers, in their spare time. Until May 2022, it was called JW Meeting Media Fetcher (JWMMF).
+ボランティアが余暇の時間を使って作っています。2022年5月までは，JW Meeting Media Fetcher（JWMMF）という名前でした。
 
-## Where does the media come from? {#external-dependencies}
+## メディアはどこから来ますか？ {#external-dependencies}
 
-Directly from the official website of Jehovah's Witnesses, as in JW Library. No one else chooses or changes it.
+JW Libraryと同じように，エホバの証人の公式サイトから直接ダウンロードされます。ほかの誰かがメディアを選んだり変更したりすることはありません。
 
-[Anyone can read M³'s code](https://github.com/sircharlo/meeting-media-manager) to verify this.
+[M³のコードは誰でも読めるので](https://github.com/sircharlo/meeting-media-manager)，これが本当かどうか確かめることができます。
 
-## Does M³ respect the website's Terms of Use? {#terms-of-use}
+## M³はウェブサイトの利用規約を守っていますか？ {#terms-of-use}
 
-はい。The [Terms of Use](https://www.jw.org/finder?docid=1011511&prefer=content) of the official website of Jehovah's Witnesses allow this kind of app. Here's the part that applies (emphasis added):
+はい。エホバの証人の公式サイトの[利用規約](https://www.jw.org/finder?docid=1011511&prefer=content)は，このようなアプリを許可しています。以下は，その関連部分です（強調を追加）：
 
 > 次のことはできません：
 >
@@ -24,33 +24,33 @@ Directly from the official website of Jehovah's Witnesses, as in JW Library. No 
 
 ## M³は自分の言語で使えますか？ {#language-support}
 
-M³ downloads media in every language of the official website, sign languages included. If something isn't available in yours, it can use [a second language](/settings-guide#fallback-language).
+M³は，手話を含め，公式サイトにあるすべての言語のメディアをダウンロードできます。あなたの言語にないものがあれば，[2番目の言語](/settings-guide#fallback-language)を使えます。
 
-Its own buttons and menus are translated into many languages, by volunteers. You can use M³ in one language and show media in another.
+M³のボタンやメニューも，ボランティアによって多くの言語に翻訳されています。M³をある言語で使いながら，別の言語のメディアを表示することもできます。
 
-## What does M³ know about me or my congregation? {#security-privacy}
+## M³は私や会衆についてどんなことを知っていますか？ {#security-privacy}
 
-設定とメディアはお使いのコンピューターに残ります。M³ has no accounts and no ads. When something goes wrong, it sends its developers a report, and leaves out what could identify you or your congregation. The [privacy policy](/privacy) says exactly what.
+設定とメディアはお使いのコンピューターに残ります。M³にはアカウントも広告もありません。問題が起きると，M³は開発者にレポートを送りますが，あなたや会衆を特定できるものは除きます。詳しい内容は[プライバシーポリシー](/privacy)に書かれています。
 
-## How much disk space does it use? {#disk-space}
+## ディスク容量はどれくらい使いますか？ {#disk-space}
 
-Usually between 2 and 10 GB. It depends on the [resolution of the videos](/settings-guide#maximum-resolution), and on whether you download all the songbook videos in advance.
+通常は2〜10 GBです。[動画の解像度](/settings-guide#maximum-resolution)と，歌集の動画をすべて前もってダウンロードするかどうかによって変わります。
 
-M³ deletes what it no longer needs by itself, unless you turn off [`app:enableCacheAutoClear`](/settings-guide#enable-cache-auto-clear).
+[`app:enableCacheAutoClear`](/settings-guide#enable-cache-auto-clear)をオフにしない限り，必要のなくなったものはM³が自動で削除します。
 
-## Does M³ update itself? {#update-frequency}
+## M³は自動でアップデートされますか？ {#update-frequency}
 
-Yes, it looks for a new version each time it's opened. [More about updates](/download#update).
+はい。M³を開くたびに，新しいバージョンがないか確認します。[アップデートについて詳しくはこちら](/download#update)。
 
-## Can I make a donation? {#can-i-make-a-donation-to-the-project}
+## 寄付はできますか？ {#can-i-make-a-donation-to-the-project}
 
-Thank you, but no: donations aren't accepted, and never will be. 「ただで受けたのだから，ただで与えなさい。」 (Matthew 10:8)
+お気持ちはありがたいのですが，寄付は受け付けていませんし，今後も受け付けません。「ただで受けたのだから，ただで与えなさい。」（マタイ 10:8）
 
-## Can I suggest an idea? {#how-can-i-request-a-new-feature-or-enhancement}
+## アイデアを提案できますか？ {#how-can-i-request-a-new-feature-or-enhancement}
 
-Please do. If you know what you'd like, [request a feature](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml). If you'd rather talk it over first, [start a discussion](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas).
+ぜひお願いします。希望がはっきりしている場合は，[機能をリクエスト](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml)してください。まず話し合いたい場合は，[ディスカッションを始めて](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas)ください。
 
-## How can I help? {#support-community}
+## どうすれば手伝えますか？ {#support-community}
 
-- **With translations**: join [the project on Crowdin](https://crowdin.com/project/meeting-media-manager) and choose your language.
-- **With code**: read the [guide for contributors](https://github.com/sircharlo/meeting-media-manager/blob/master/CONTRIBUTING.md).
+- **翻訳**：[Crowdinのプロジェクト](https://crowdin.com/project/meeting-media-manager)に参加して，自分の言語を選びます。
+- **コード**：[コントリビューションガイド](https://github.com/sircharlo/meeting-media-manager/blob/master/CONTRIBUTING.md)をご覧ください。

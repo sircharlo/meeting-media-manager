@@ -359,23 +359,48 @@ const handleScheduleSyncChanges = async (changes: {
 const getOnlineMeetingTime = (time: unknown) =>
   String(time).slice(0, 5) as `${number}:${number}`;
 
+const toOnlineSchedule = (meeting: {
+  midweekMeetingDay: number;
+  midweekMeetingTime: string;
+  weekendMeetingDay: number;
+  weekendMeetingTime: string;
+}): Schedule => ({
+  midweek: {
+    time: getOnlineMeetingTime(meeting.midweekMeetingTime),
+    weekday: getOnlineMeetingWeekday(meeting.midweekMeetingDay),
+  },
+  weekend: {
+    time: getOnlineMeetingTime(meeting.weekendMeetingTime),
+    weekday: getOnlineMeetingWeekday(meeting.weekendMeetingDay),
+  },
+});
+
+/**
+ * The schedule from the change's date on. A day or time the site doesn't give
+ * for it stays as it is now.
+ */
+const getOnlineFutureSchedule = (meeting: CongregationMeeting) =>
+  toOnlineSchedule({
+    midweekMeetingDay:
+      meeting.futureMidweekMeetingDay ?? meeting.midweekMeetingDay,
+    midweekMeetingTime:
+      meeting.futureMidweekMeetingTime ?? meeting.midweekMeetingTime,
+    weekendMeetingDay:
+      meeting.futureWeekendMeetingDay ?? meeting.weekendMeetingDay,
+    weekendMeetingTime:
+      meeting.futureWeekendMeetingTime ?? meeting.weekendMeetingTime,
+  });
+
 export const normalizeOnlineMeetingSchedule = (
   selectedMeeting: CongregationMeeting,
 ) =>
   normalizeSchedule({
     changeStamp: null,
-    current: {
-      midweek: {
-        time: getOnlineMeetingTime(selectedMeeting.midweekMeetingTime),
-        weekday: getOnlineMeetingWeekday(selectedMeeting.midweekMeetingDay),
-      },
-      weekend: {
-        time: getOnlineMeetingTime(selectedMeeting.weekendMeetingTime),
-        weekday: getOnlineMeetingWeekday(selectedMeeting.weekendMeetingDay),
-      },
-    },
-    future: null,
-    futureDate: null,
+    current: toOnlineSchedule(selectedMeeting),
+    future: selectedMeeting.futureMeetingTimesStartDate
+      ? getOnlineFutureSchedule(selectedMeeting)
+      : null,
+    futureDate: selectedMeeting.futureMeetingTimesStartDate ?? null,
   });
 
 const notifyScheduleSyncChanges = (changes: {
