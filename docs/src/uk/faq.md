@@ -1,22 +1,22 @@
-# Frequently asked questions {#frequently-asked-questions}
+# Найчастіші питання {#frequently-asked-questions}
 
-To learn how to do something, see the menu. If something isn't working, see [Fix a problem](/fix-a-problem).
+Про те, як щось зробити, читайте в розділах меню. Якщо щось не працює, відкрийте розділ [Вирішити проблему](/fix-a-problem).
 
-## What is M³? {#what-is-this-app}
+## Що таке M³? {#what-is-this-app}
 
-Meeting Media Manager, or M³, is a free app for Windows, macOS and Linux. It downloads the songs, pictures and videos of the congregation meetings of Jehovah's Witnesses, and shows them at the Kingdom Hall and on Zoom.
+Meeting Media Manager, або M³, — це безкоштовна програма для Windows, macOS і Linux. Вона завантажує пісні, зображення та відео для зібрань зборів Свідків Єгови й показує їх у Залі Царства та в Zoom.
 
-It's made by volunteers, in their spare time. Until May 2022, it was called JW Meeting Media Fetcher (JWMMF).
+Її створюють волонтери у вільний час. До травня 2022 року вона називалася JW Meeting Media Fetcher (JWMMF).
 
-## Where does the media come from? {#external-dependencies}
+## Звідки беруться медіа? {#external-dependencies}
 
-Directly from the official website of Jehovah's Witnesses, as in JW Library. No one else chooses or changes it.
+Безпосередньо з офіційного вебсайту Свідків Єгови, як і в JW Library. Ніхто інший їх не вибирає й не змінює.
 
-[Anyone can read M³'s code](https://github.com/sircharlo/meeting-media-manager) to verify this.
+Щоб переконатися в цьому, [будь-хто може переглянути код M³](https://github.com/sircharlo/meeting-media-manager).
 
-## Does M³ respect the website's Terms of Use? {#terms-of-use}
+## Чи дотримується M³ умов використання вебсайту? {#terms-of-use}
 
-Так. The [Terms of Use](https://www.jw.org/finder?docid=1011511&prefer=content) of the official website of Jehovah's Witnesses allow this kind of app. Here's the part that applies (emphasis added):
+Так. [Умови використання](https://www.jw.org/finder?docid=1011511&prefer=content) офіційного вебсайту Свідків Єгови дозволяють такі програми. Ось відповідний уривок (виділення додано):
 
 > Ви не можете:
 >
@@ -24,33 +24,33 @@ Directly from the official website of Jehovah's Witnesses, as in JW Library. No 
 
 ## Чи працює M³ моєю мовою? {#language-support}
 
-M³ downloads media in every language of the official website, sign languages included. If something isn't available in yours, it can use [a second language](/settings-guide#fallback-language).
+M³ завантажує медіа всіма мовами офіційного вебсайту, зокрема жестовими. Якщо вашою мовою чогось немає, він може використати [другу мову](/settings-guide#fallback-language).
 
-Its own buttons and menus are translated into many languages, by volunteers. You can use M³ in one language and show media in another.
+Його власні кнопки й меню волонтери переклали багатьма мовами. Можна користуватися M³ однією мовою, а медіа показувати іншою.
 
-## What does M³ know about me or my congregation? {#security-privacy}
+## Що M³ знає про мене та мій збір? {#security-privacy}
 
-Ваші налаштування й медіа залишаються на вашому комп’ютері. M³ has no accounts and no ads. When something goes wrong, it sends its developers a report, and leaves out what could identify you or your congregation. The [privacy policy](/privacy) says exactly what.
+Ваші налаштування й медіа залишаються на вашому комп’ютері. У M³ немає ні облікових записів, ні реклами. Коли щось іде не так, він надсилає розробникам звіт, не включаючи до нього те, за чим можна ідентифікувати вас або ваш збір. Докладніше — у [політиці конфіденційності](/privacy).
 
-## How much disk space does it use? {#disk-space}
+## Скільки місця на диску він займає? {#disk-space}
 
-Usually between 2 and 10 GB. It depends on the [resolution of the videos](/settings-guide#maximum-resolution), and on whether you download all the songbook videos in advance.
+Зазвичай від 2 до 10 ГБ. Це залежить від [роздільної здатності відео](/settings-guide#maximum-resolution) і від того, чи завантажуєте ви заздалегідь усі відео з пісенника.
 
-M³ deletes what it no longer needs by itself, unless you turn off [`app:enableCacheAutoClear`](/settings-guide#enable-cache-auto-clear).
+M³ сам видаляє те, що більше не потрібне, хіба що ви вимкнете параметр [`app:enableCacheAutoClear`](/settings-guide#enable-cache-auto-clear).
 
-## Does M³ update itself? {#update-frequency}
+## Чи оновлюється M³ сам? {#update-frequency}
 
-Yes, it looks for a new version each time it's opened. [More about updates](/download#update).
+Так, він шукає нову версію під час кожного запуску. [Докладніше про оновлення](/download#update).
 
-## Can I make a donation? {#can-i-make-a-donation-to-the-project}
+## Чи можна зробити пожертву? {#can-i-make-a-donation-to-the-project}
 
-Thank you, but no: donations aren't accepted, and never will be. «Ви отримали даром — даром і давайте». (Matthew 10:8)
+Дякуємо, але ні: пожертви не приймаються і ніколи не прийматимуться. «Ви отримали даром — даром і давайте». (Матвія 10:8).
 
-## Can I suggest an idea? {#how-can-i-request-a-new-feature-or-enhancement}
+## Чи можна запропонувати ідею? {#how-can-i-request-a-new-feature-or-enhancement}
 
-Please do. If you know what you'd like, [request a feature](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml). If you'd rather talk it over first, [start a discussion](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas).
+Звісно. Якщо ви знаєте, чого хочете, [запропонуйте нову функцію](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml). Якщо хочете спершу обговорити ідею, [почніть обговорення](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas).
 
-## How can I help? {#support-community}
+## Чим я можу допомогти? {#support-community}
 
-- **With translations**: join [the project on Crowdin](https://crowdin.com/project/meeting-media-manager) and choose your language.
-- **With code**: read the [guide for contributors](https://github.com/sircharlo/meeting-media-manager/blob/master/CONTRIBUTING.md).
+- **З перекладами**: приєднуйтеся до [проєкту на Crowdin](https://crowdin.com/project/meeting-media-manager) і виберіть свою мову.
+- **З кодом**: прочитайте [посібник для учасників](https://github.com/sircharlo/meeting-media-manager/blob/master/CONTRIBUTING.md).
