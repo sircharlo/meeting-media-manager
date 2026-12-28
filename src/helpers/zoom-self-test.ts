@@ -103,6 +103,9 @@ export interface ZoomTestParticipantsProbe {
 
 const DEFAULT_TIMEOUTS = {
   participantsJoinMs: 240_000,
+  // For Zoom to tell the participants who may unmute: being muted, they can
+  // learn before.
+  permissionMs: 1500,
   pollMs: 500,
   stateChangeMs: 12_000,
 };
@@ -199,6 +202,11 @@ const runSteps = async (
     const probe = connectedParticipants();
     if (!participantsReady) skip('Test participants did not join');
     return probe;
+  };
+
+  const tryUnmute = async (probe: ZoomTestParticipantsProbe) => {
+    await sleep(timeouts.permissionMs);
+    await probe.act('try-unmute');
   };
 
   const inMeeting = async () =>
@@ -312,7 +320,7 @@ const runSteps = async (
       if (!participants || !participantsReady) return 'Host side only';
       await participants.act('reset-events');
       await expectParticipants('Everyone is muted', (p) => p.micMuted === true);
-      await participants.act('try-unmute');
+      await tryUnmute(participants);
       return expectParticipants(
         'Nobody can unmute themselves',
         (p) => hasEvent(p, 'unmute-blocked') && p.micMuted === true,
@@ -333,7 +341,7 @@ const runSteps = async (
       await probe.act('reset-events');
       expectOk(await muteAllZoomParticipants(false), 'Mute everyone');
       await expectParticipants('Everyone is muted', (p) => p.micMuted === true);
-      await probe.act('try-unmute');
+      await tryUnmute(probe);
       return expectParticipants(
         'Nobody can unmute themselves',
         (p) => hasEvent(p, 'unmute-blocked') && p.micMuted === true,
@@ -344,7 +352,7 @@ const runSteps = async (
       await probe.act('reset-events');
       expectOk(await muteAllZoomParticipants(true), 'Mute everyone');
       await expectParticipants('Everyone is muted', (p) => p.micMuted === true);
-      await probe.act('try-unmute');
+      await tryUnmute(probe);
       return expectParticipants(
         'Everyone could unmute themselves',
         (p) => p.micMuted === false,

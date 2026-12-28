@@ -176,17 +176,48 @@ struct Zoom {
 
 // MARK: - Putting back the app that was in front
 
+/// The app to put back in front, while Zoom may still come forward.
+var frontToKeep: NSRunningApplication?
+
+/// Which app is in front. Only kept up to date by the run loop.
+func frontApp() -> NSRunningApplication? {
+  RunLoop.main.run(until: Date().addingTimeInterval(0.01))
+  return NSWorkspace.shared.frontmostApplication
+}
+
+func putBack(_ app: NSRunningApplication) {
+  guard !app.isTerminated, frontApp()?.bundleIdentifier == zoomBundleId else { return }
+  let element = AXUIElementCreateApplication(app.processIdentifier)
+  AXUIElementSetMessagingTimeout(element, 1)
+  let result = AXUIElementSetAttributeValue(
+    element, kAXFrontmostAttribute as CFString, kCFBooleanTrue)
+  if result != .success { app.activate(options: []) }
+}
+
 /// Zoom comes to the front to share or stop sharing: M³ (or whichever app
 /// was in front) is put back once done.
 func keepingFrontApp<T>(_ run: () throws -> T) rethrows -> T {
-  let system = El(raw: AXUIElementCreateSystemWide())
-  let front = system.element(kAXFocusedApplicationAttribute)
+  let front = frontApp()
+  let kept = front?.bundleIdentifier == zoomBundleId ? nil : front
   defer {
-    if let front, system.element(kAXFocusedApplicationAttribute) != front {
-      AXUIElementSetAttributeValue(front.raw, kAXFrontmostAttribute as CFString, kCFBooleanTrue)
+    if let kept {
+      putBack(kept)
+      frontToKeep = kept
     }
   }
   return try run()
+}
+
+/// Zoom can come forward a moment after it's done: watched for once the reply
+/// is sent, so that M³ doesn't wait for it.
+func settleFrontApp() {
+  guard let app = frontToKeep else { return }
+  frontToKeep = nil
+  let deadline = Date().addingTimeInterval(0.8)
+  while Date() < deadline {
+    putBack(app)
+    usleep(50_000)
+  }
 }
 
 // MARK: - Sharing
@@ -247,19 +278,50 @@ func closePicker(_ zoom: Zoom, _ picker: El) {
   _ = waitUntil(1500) { zoom.sharePicker == nil }
 }
 
+/// The button that shows the rest of a long section: unlike an entry, it's
+/// made of a text and an arrow.
+func moreButton(_ picker: El) -> El? {
+  pickerEntries(picker).first { button in
+    let roles = Set(button.children.map(\.role))
+    return roles.contains(kAXStaticTextRole) && roles.contains(kAXImageRole)
+  }
+}
+
+/// Finds a window in the picker. With many windows open, Zoom only lists the
+/// first ones, above a button for the others, and only what's near what the
+/// list shows is there at all.
+func findEntry(_ picker: El, _ windowTitle: String) -> El? {
+  // Zoom fills the list a moment after opening it.
+  let hasEntry = { pickerEntry(picker, windowTitle) != nil }
+  if waitUntil(1500, hasEntry) { return pickerEntry(picker, windowTitle) }
+  let bar = {
+    picker.children.first { $0.role == kAXScrollAreaRole }?.element(kAXVerticalScrollBarAttribute)
+  }
+  let pages = 12
+  for _ in 0..<2 {
+    for page in 0...pages {
+      if let bar = bar() {
+        AXUIElementSetAttributeValue(
+          bar.raw, kAXValueAttribute as CFString, NSNumber(value: Double(page) / Double(pages)))
+      }
+      if waitUntil(150, everyMs: 50, hasEntry) { return pickerEntry(picker, windowTitle) }
+      if let more = moreButton(picker) {
+        more.press()
+        // Then from the top again, now that they're all listed.
+        _ = waitUntil(1000) { moreButton(picker) == nil }
+        break
+      }
+    }
+  }
+  return pickerEntry(picker, windowTitle)
+}
+
 /// Selects the window to share: nil once done, else what went wrong.
 func selectWindow(_ picker: El, _ windowTitle: String) -> String? {
-  var entry: El?
-  // Zoom fills the list a moment after opening it.
-  guard
-    waitUntil(5000, {
-      entry = pickerEntry(picker, windowTitle)
-      return entry != nil
-    }), let entry
-  else { return "window-to-share-not-found" }
+  guard let entry = findEntry(picker, windowTitle) else { return "window-to-share-not-found" }
   for _ in 0..<3 {
     if confirmButton(picker, windowTitle) != nil { return nil }
-    entry.press()
+    (pickerEntry(picker, windowTitle) ?? entry).press()
     if waitUntil(1500, { confirmButton(picker, windowTitle) != nil }) { return nil }
   }
   return "window-to-share-not-selected"
@@ -547,7 +609,10 @@ func joinAudio() throws -> [String: Any] {
   let zoom = try Zoom.require()
   let title = try zoom.requireTitle(of: micSwitch)
   if zoom.audioJoined(title) == true { return ["changed": false] }
+  return try keepingFrontApp { try joinAudio(zoom, from: title) }
+}
 
+func joinAudio(_ zoom: Zoom, from title: String) throws -> [String: Any] {
   // Zoom shows its window by itself as a meeting opens, or once asked to
   // join; set to join by itself, it does so without one.
   if zoom.joinButton == nil {
@@ -776,20 +841,38 @@ func openParticipantsList(_ zoom: Zoom) throws -> El {
   try zoom.requireMeeting()
   if let open = zoom.participantsList { return open }
   return try keepingFrontApp {
-    // Closes the list when it's open: pressed once, only when it isn't.
-    guard let item = zoom.menuItem(participantsMenuId), item.press() else {
-      throw ZoomActionError("participants-button-not-found")
-    }
     var list: El?
-    _ = waitUntil(5000) {
+    let isOpen = {
       list = zoom.participantsList
       return list != nil
+    }
+    // As a share starts or stops, the list moves to another window: it's
+    // gone for a moment, and pressing would close it.
+    if waitUntil(700, isOpen), let list { return list }
+    // Pressed again only if it's still not there.
+    for _ in 0..<2 {
+      guard let item = zoom.menuItem(participantsMenuId), item.press() else {
+        throw ZoomActionError("participants-button-not-found")
+      }
+      if waitUntil(3000, isOpen) { break }
     }
     guard let list else {
       try zoom.requireAnswer()
       throw ZoomActionError("participants-not-found")
     }
     return list
+  }
+}
+
+/// Reads the list, opening it if needed. A list being opened, or moved to
+/// another window, reads as empty at first: never as a meeting without anyone.
+func readRows(_ zoom: Zoom, _ read: (El) -> [ParticipantRow]) throws -> [ParticipantRow] {
+  let deadline = Date().addingTimeInterval(4)
+  while true {
+    let rows = read(try openParticipantsList(zoom))
+    if !rows.isEmpty { return rows }
+    guard Date() < deadline else { throw ZoomActionError("participants-not-found") }
+    usleep(100_000)
   }
 }
 
@@ -869,9 +952,7 @@ func participants(peek: Bool) throws -> [String: Any] {
   let zoom = try Zoom.require()
   try zoom.requireMeeting()
   if peek, zoom.participantsList == nil { return [:] }
-  let rows = allRows(try openParticipantsList(zoom))
-  // A list being filled reads as empty: never as a meeting without anyone.
-  guard !rows.isEmpty else { throw ZoomActionError("participants-not-found") }
+  let rows = try readRows(zoom, allRows)
   return ["participants": rows.map(describe)]
 }
 
@@ -880,13 +961,12 @@ func participants(peek: Bool) throws -> [String: Any] {
 func raisedHands(_ phrase: String) throws -> [String: Any] {
   guard !phrase.isEmpty else { throw ZoomActionError("hand-phrase-not-learned") }
   let zoom = try Zoom.require()
-  let list = try openParticipantsList(zoom)
-  var rows = visibleRows(list)
-  if !rows.contains(where: \.isOwn) {
+  let rows = try readRows(zoom) { list in
+    let shown = visibleRows(list)
+    if shown.isEmpty || shown.contains(where: \.isOwn) { return shown }
     scroll(list, to: 0)
-    rows = visibleRows(list)
+    return visibleRows(list)
   }
-  guard !rows.isEmpty else { throw ZoomActionError("participants-not-found") }
   learnLowerHand(rows)
   if knownTitles["participantMute"] == nil { learnMuteLabel(zoom) }
   var names: [String] = []
@@ -1237,6 +1317,7 @@ struct Main {
       }
       reply["id"] = request["id"] ?? NSNull()
       send(reply)
+      settleFrontApp()
     }
   }
 }

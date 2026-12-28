@@ -92,10 +92,11 @@ const rememberTitles = (helper: ZoomHelperProcess) => {
     micOn: titles.micOnTitle,
   };
   helper.request = async (command) => {
-    const result = await request({
-      ...command,
-      titles: { ...known, ...command.titles },
-    });
+    // M³'s own settings are empty here: what they lack is no name to send.
+    const sent = Object.fromEntries(
+      Object.entries(command.titles ?? {}).filter(([, title]) => !!title),
+    );
+    const result = await request({ ...command, titles: { ...known, ...sent } });
     known = { ...known, ...result.learned };
     return result;
   };

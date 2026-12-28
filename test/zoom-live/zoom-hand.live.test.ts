@@ -452,6 +452,8 @@ describe.skipIf(!canRunLive)('Zoom Meeting Manager, raised hands', () => {
       () => testParticipants.act('mute'),
       (pressed) => ({ pressed }),
     );
+    // Zoom takes a moment to show the host.
+    await sleep(2000);
     const unmuted = await report.reply(
       'participant.unmute',
       'M³ asks the participant to unmute',

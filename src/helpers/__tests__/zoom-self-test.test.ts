@@ -128,7 +128,12 @@ const TITLES = {
   videoOnTitle: 'Stop Video',
 };
 
-const FAST = { participantsJoinMs: 200, pollMs: 5, stateChangeMs: 100 };
+const FAST = {
+  participantsJoinMs: 200,
+  permissionMs: 5,
+  pollMs: 5,
+  stateChangeMs: 100,
+};
 
 const statuses = (steps: ZoomSelfTestStep[]) =>
   Object.fromEntries(steps.map((step) => [step.id, step.status]));
