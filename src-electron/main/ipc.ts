@@ -77,6 +77,10 @@ import {
   watchFolder,
 } from 'src-electron/main/fs';
 import { convertHeic } from 'src-electron/main/heic';
+import {
+  getKeyPressPermission,
+  openKeyPressPermissionSettings,
+} from 'src-electron/main/key-press-permission';
 import { setStartupTaskEnabled } from 'src-electron/main/msix';
 import { openFolder } from 'src-electron/main/open-folder';
 import { exportHtmlToPdf } from 'src-electron/main/pdf';
@@ -686,6 +690,11 @@ handleIpcInvoke('getScreenAccessStatus', (): MediaAccessStatus =>
   PLATFORM === 'linux'
     ? 'granted'
     : systemPreferences.getMediaAccessStatus('screen'),
+);
+
+handleIpcInvoke('getKeyPressPermission', () => getKeyPressPermission());
+handleIpcSend('openKeyPressPermissionSettings', () =>
+  openKeyPressPermissionSettings(),
 );
 
 handleIpcInvoke('getAllScreens', () => getAllScreens());

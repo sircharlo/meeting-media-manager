@@ -29,6 +29,14 @@ On any system, M³ can press Zoom's shortcut to start and stop sharing:
 2. In M³'s settings, under `app:integrations`, turn on [`app:zoomEnable`](/settings-guide#enable-zoom) and enter the same shortcut.
 3. Play a video. The first time, Zoom asks what to share: choose the screen or the window that shows the media, and turn on **Share sound**.
 
+On a Mac, macOS also has to let M³ press keys in other programs. If nothing happens in Zoom, open **System Settings**, then **Privacy & Security**:
+
+- **macOS 27.3 and later**: open **System & App Protection Override**, click **+**, add Meeting Media Manager, click **Choose Apps** and choose Zoom.
+- **macOS 27.0 to 27.2**: open **Device Control and Data Access** and turn on Meeting Media Manager.
+- **macOS 26 and earlier**: open **Accessibility** and turn on Meeting Media Manager.
+
+Then quit M³ and open it again.
+
 During the meeting, let M³ stop the sharing. If you stop it in Zoom yourself, M³ doesn't know it, and the next item does the opposite of what you expect.
 
 ## OBS Studio {#obs}

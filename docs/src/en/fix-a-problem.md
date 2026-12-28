@@ -31,7 +31,7 @@ Media for later weeks may not be published yet. M³ looks for it again each time
 ## Those on Zoom can't see the media {#zoom-picture}
 
 - **With the Zoom Meeting Manager**: click its button at the bottom of the window, then `app:zoom-check-test-again`. M³ says what's wrong.
-- **With the sharing shortcut**: stop the sharing in Zoom, stop the media in M³, then play it again. The shortcut must be the same in both, and **Global shortcut** must be on in Zoom.
+- **With the sharing shortcut**: stop the sharing in Zoom, stop the media in M³, then play it again. The shortcut must be the same in both, and **Global shortcut** must be on in Zoom. On a Mac, [macOS also has to let M³ press keys](/zoom-obs#zoom-shortcut).
 - **With OBS Studio**: check that Zoom's camera is **OBS Virtual Camera**, and that it's started in OBS Studio.
 
 ## Those on Zoom can't hear the media {#zoom-sound}

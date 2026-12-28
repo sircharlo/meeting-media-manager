@@ -309,6 +309,8 @@ export interface ElectronApi {
    * where it can't be told.
    */
   getInstalledZoomVersion: () => Promise<null | string>;
+  /** Null where the system asks no permission for it (not macOS). */
+  getKeyPressPermission: () => Promise<KeyPressPermission | null>;
   getLocales: () => Promise<string[]>;
   getLocalPathFromFileObject: (fileObject: File | string | undefined) => string;
   getLowDiskSpaceStatus: () => Promise<boolean>;
@@ -524,6 +526,7 @@ export interface ElectronApi {
   ) => Promise<Electron.OpenDialogReturnValue | undefined>;
   openFolder: (path: string) => Promise<string>;
   openFolderDialog: () => Promise<Electron.OpenDialogReturnValue | undefined>;
+  openKeyPressPermissionSettings: () => void;
   /** Starts showing pairing codes (M3's pairing screen opened). */
   openRemoteViewPairing: () => Promise<RemoteViewPairingOpened>;
   openWebsiteWindow: (websiteParams?: JwSiteParams) => void;
@@ -737,6 +740,7 @@ export type ElectronIpcInvokeKey =
   | 'getBundledFfmpegPath'
   | 'getClockState'
   | 'getInstalledZoomVersion'
+  | 'getKeyPressPermission'
   | 'getLocales'
   | 'getLowDiskSpaceStatus'
   | 'getMediaWindowCaptureSize'
@@ -834,6 +838,7 @@ export type ElectronIpcSendKey =
   | 'openBugReport'
   | 'openDiscussion'
   | 'openExternal'
+  | 'openKeyPressPermissionSettings'
   | 'pauseAllDownloads'
   | 'quitAndInstall'
   | 'relaunchApp'
@@ -886,6 +891,13 @@ export interface ExtractNestedZipEntryOptions {
 
 export type FileDialogFilter =
   'image' | 'image+pdf' | 'json' | 'jwpub' | 'jwpub+image' | 'jwpub+image+pdf';
+
+/** Whether macOS lets M³ press keys in other programs. */
+export interface KeyPressPermission {
+  granted: boolean;
+  /** The page of System Settings that has it, on this version of macOS. */
+  page: 'accessibility' | 'device-control' | 'override';
+}
 
 export interface MacosFolderPermissionResult {
   errorCode?: string;

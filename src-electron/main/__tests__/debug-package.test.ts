@@ -44,6 +44,10 @@ vi.mock('electron', () => ({
   },
 }));
 
+vi.mock('src-electron/main/key-press-permission', () => ({
+  getKeyPressPermission: () => null,
+}));
+
 vi.mock('src-electron/constants', async (importOriginal) => ({
   ...(await importOriginal<typeof Constants>()),
   SENTRY_DSN: 'https://key@example.invalid/1',

@@ -14,6 +14,7 @@ import { randomUUID } from 'node:crypto';
 import { readdir, readFile, statfs } from 'node:fs/promises';
 import { arch, cpus, freemem, totalmem, type, uptime } from 'node:os';
 import { SENTRY_DSN, SENTRY_ENVIRONMENT } from 'src-electron/constants';
+import { getKeyPressPermission } from 'src-electron/main/key-press-permission';
 import { getSentryTags } from 'src-electron/main/sentry-tags';
 import {
   getMachineValues,
@@ -154,6 +155,8 @@ const getSystemInfo = async () => {
   return {
     app: {
       environment: SENTRY_ENVIRONMENT,
+      // macOS only: whether shortcuts M³ presses reach other programs.
+      keyPressPermission: getKeyPressPermission(),
       locale: app.getLocale(),
       packaged: app.isPackaged,
       preferredLanguages: app.getPreferredSystemLanguages(),
