@@ -5,13 +5,14 @@ M³ saab näidata meediat neile, kes on koosolekul Zoomi kaudu, samal ajal kui s
 ## Kumba sul on vaja? {#which}
 
 - **Ainult Zoom, Windowsis**: kasuta [Zoomi koosolekuhaldurit](#zoom-manager). See jagab pilti ja heli ning hoolitseb Zoomi eest enne koosolekut, selle ajal ja pärast seda.
-- **Ainult Zoom, Macis või Linuxis**: kasuta [jagamise kiirklahvi](#zoom-shortcut).
+- **Zoom alone, on a Mac**: use the [Zoom Meeting Manager](#zoom-manager) to share the media and take care of Zoom around the meeting, or the [sharing shortcut](#zoom-shortcut).
+- **Zoom alone, on Linux**: use the [sharing shortcut](#zoom-shortcut).
 - **OBS Studio saadab saali video Zoomi**: [ühenda M³ OBS Studioga](#obs). See vahetab stseene sinu eest, kuid ei edasta heli.
 - **OBS Studio, kuid videod on Zoomis hakitud või ilma helita**: kasuta mõlemat. [OBS Studio näitab pilte ja Zoom jagab videoid](#both).
 
 ## Zoomi koosolekuhaldur {#zoom-manager}
 
-Windowsis saab M³ Zoomi nuppe sinu eest vajutada: avada koosoleku, lülitada sisse mikrofoni ja kaamera, vaigistada koosoleku alguses kõik, lubada neil hiljem heli sisse lülitada ja jagada meediat. See on uus ja veel beetaversioonis.
+On Windows and macOS, M³ can work Zoom's buttons for you: open the meeting, turn on the microphone and the camera, mute everyone when the meeting starts, let them unmute afterwards, share the media, and tell you about raised hands. Arranging the windows is only on Windows. The first time Zoom shares sound on a Mac, it may ask for the Mac's administrator password, to install its audio device. See on uus ja veel beetaversioonis.
 
 1. Ava Zoomis oma koguduse koosolek selle korraldajana.
 2. Lülita seadete jaotises `app:integrations` sisse [`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable).
