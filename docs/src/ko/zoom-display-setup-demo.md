@@ -13,4 +13,4 @@
 
 여기서는 아무것도 저장되지 않으며 어디로도 전송되지 않습니다. **처음으로**를 클릭하면 데모를 처음부터 다시 시작할 수 있으며, 공개 집회도 체험해 볼 수 있습니다. 이 데모를 다른 사람에게 보여 주려면 이 페이지의 링크를 보내십시오.
 
-To learn more, see [When someone on Zoom has a part](/zoom-obs#remote-part) and [Help Set Up Zoom for Remote Participants](/settings-guide#zoom-display-setup-help).
+자세한 내용은 [Zoom 참여자가 파트를 다룰 때](/zoom-obs#remote-part)와 [원격 참여자를 위한 Zoom 준비 돕기](/settings-guide#zoom-display-setup-help)를 참조하십시오.

@@ -13,4 +13,4 @@
 
 Nimic de aici nu este salvat și nimic nu este trimis nicăieri. **Începe de la capăt** reia demonstrația, iar întrunirea de la sfârșitul săptămânii poate fi încercată și ea. Pentru a arăta cuiva această demonstrație, trimite-i linkul către această pagină.
 
-To learn more, see [When someone on Zoom has a part](/zoom-obs#remote-part) and [Help Set Up Zoom for Remote Participants](/settings-guide#zoom-display-setup-help).
+Pentru a afla mai multe, vezi [Când cineva de pe Zoom are o parte](/zoom-obs#remote-part) și [Ajută la configurarea Zoom pentru participanții de la distanță](/settings-guide#zoom-display-setup-help).

@@ -1,14 +1,14 @@
-# Frequently asked questions {#frequently-asked-questions}
+# Te mau uira’a e uihia pinepine nei {#frequently-asked-questions}
 
-To learn how to do something, see the menu. If something isn't working, see [Fix a problem](/fix-a-problem).
+Nō te ha’api’i i te rāve’a nō te rave i te hō’ē mea, ’a hi’o i te tāpura. Mai te peu ē ’aita te hō’ē mea e ’ohipa ra, ’a hi’o i te [Fa’aāfaro i te hō’ē fifi](/fix-a-problem).
 
-## What is M³? {#what-is-this-app}
+## Eaha M³? {#what-is-this-app}
 
-Meeting Media Manager, or M³, is a free app for Windows, macOS and Linux. It downloads the songs, pictures and videos of the congregation meetings of Jehovah's Witnesses, and shows them at the Kingdom Hall and on Zoom.
+E porotarama tāmoni ’ore te Meeting Media Manager, ’oia ho’i M³, nō Windows, macOS ’e Linux. E tātari ’oia i te mau hīmene, te mau hōho’a ’e te mau video o te mau putuputura’a a te ’āmuira’a a te mau Ite nō Iehova, ’e e fa’a’ite ’oia i te reira i roto i te Piha a te Basileia ’e i ni’a iā Zoom.
 
-It's made by volunteers, in their spare time. Until May 2022, it was called JW Meeting Media Fetcher (JWMMF).
+Nā te mau rima tauturu i hāmani i te reira, i tō rātou taime vata. E tae roa i te ’āva’e Mē 2022, ’o JW Meeting Media Fetcher (JWMMF) tōna i’oa.
 
-## Where does the media come from? {#external-dependencies}
+## Nō hea mai te media? {#external-dependencies}
 
 Directly from the official website of Jehovah's Witnesses, as in JW Library. No one else chooses or changes it.
 

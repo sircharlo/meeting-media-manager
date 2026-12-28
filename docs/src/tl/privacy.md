@@ -1,6 +1,6 @@
 # Patakaran sa privacy {#privacy-policy}
 
-Effective date: December 26, 2026
+Epektibo simula: Disyembre 26, 2026
 
 Ang Meeting Media Manager (M³) ay isang libre at open-source na app na ginawa ng mga boluntaryo. Ipinapaliwanag ng patakarang ito kung anong data ang hinahawakan ng M³ at kung saan ito napupunta. Saklaw nito ang bawat bersiyon ng M³: ang mga installer at portable na bersiyon mula sa website na ito, at ang mga bersiyon sa Microsoft Store at Snap Store.
 
@@ -62,17 +62,17 @@ Ginagamit lang ng mga maintainer ng M³ ang data na ito para mahanap at maayos a
 Para magawa ang trabaho nito, kumokonekta ang M³ sa mga server sa ibaba. Gaya ng anumang website na binibisita mo, nakikita ng mga server na ito ang IP address ng computer mo.
 
 - **Ang opisyal na website ng mga Saksi ni Jehova** at ang mga download server nito, para i-download ang media at mga publikasyon para sa pulong, at ang impormasyon tungkol sa mga ito. Ang sariling patakaran sa privacy ng website na iyon ang sumasaklaw sa natatanggap nito.
-- **GitHub**, where M³ is published, to check for and download updates of M³, to show what's new in it and its developers' announcements, and to find the date of the Memorial. Ang mga bersiyon sa Microsoft Store at Snap Store naman ay kumukuha ng mga update mula sa store nila.
+- **GitHub**, kung saan inilalabas ang M³, para tingnan kung may update ang M³ at i-download ang mga ito, para ipakita kung ano ang bago rito at ang mga patalastas ng mga developer nito, at para malaman ang petsa ng Memoryal. Ang mga bersiyon sa Microsoft Store at Snap Store naman ay kumukuha ng mga update mula sa store nila.
 - **jsDelivr**, para i-download ang mga font na kailangan ng ilang wika, at ang component na ginagamit ng M³ para magbasa ng mga PDF file.
 - **Apple, Cloudflare, icanhazip.com, at ipify.org**, para tingnan kung nakakonekta sa internet ang computer mo.
 - **Cloudflare, o Apple kung hindi ma-access ang Cloudflare**, para makuha ang tamang oras, sakaling mali ang orasan ng computer mo. Puwede mo itong i-off sa mga setting ng M³.
-- **ip-api.com**, only when a download fails, to find out which country your computer is in. This helps M³ tell an expected problem from an error.
+- **ip-api.com**, kapag may hindi na-download lang, para malaman kung nasaang bansa ang computer mo. Tumutulong ito sa M³ na makita ang pagkakaiba ng inaasahang problema at ng error.
 - **Sentry**, para ipadala ang diagnostic data na nabanggit sa itaas.
 
 Kung ginagamit mo ang mga ito, gumagana rin ang M³ kasama ng mga sumusunod, sa computer mo o sa local network mo:
 
 - **Zoom:** Kinokontrol ng M³ ang Zoom app sa computer mo. Wala itong ipinapadala mismo sa mga server ng Zoom.
-- **OBS Studio:** M³ connects to OBS Studio on your computer.
+- **OBS Studio:** Kumokonekta ang M³ sa OBS Studio sa computer mo.
 - **Ang remote view:** Nagpapatakbo ang M³ ng isang maliit na web server sa local network mo, para maipakita ng tablet o phone na na-pair mo rito ang timer ng pulong, ang countdown bago ang pulong, ang mga nakataas na kamay sa Zoom, at, kung i-o-on mo ito, ang larawan o video na ipinapakita ng media window (ang file lang na iyon, sa mga naka-pair na device lang, habang ipinapakita ito). Sa computer mo lang tinatandaan ang mga naka-pair na device.
 
 Kapag ipinakita mo ang opisyal na website ng mga Saksi ni Jehova sa website window ng M³, gumagana ito gaya sa isang web browser.
