@@ -31,7 +31,7 @@ Media voor latere weken zijn misschien nog niet gepubliceerd. M³ zoekt er elke 
 ## De deelnemers op Zoom zien de media niet {#zoom-picture}
 
 - **Met de Zoom-vergaderbeheerder**: klik op de knop ervan onderaan het venster en daarna op `app:zoom-check-test-again`. M³ zegt wat er mis is.
-- **Met de sneltoets om te delen**: stop het delen in Zoom, stop de media in M³ en speel ze daarna opnieuw af. De sneltoets moet in beide programma's dezelfde zijn, en **Globale sneltoets** moet aanstaan in Zoom.
+- **Met de sneltoets om te delen**: stop het delen in Zoom, stop de media in M³ en speel ze daarna opnieuw af. De sneltoets moet in beide programma's dezelfde zijn, en **Globale sneltoets** moet aanstaan in Zoom. Op een Mac [moet ook macOS toestaan dat M³ toetsen indrukt](/zoom-obs#zoom-shortcut).
 - **Met OBS Studio**: controleer of **OBS Virtual Camera** in Zoom als camera is gekozen en of die in OBS Studio is gestart.
 
 ## De deelnemers op Zoom horen de media niet {#zoom-sound}
