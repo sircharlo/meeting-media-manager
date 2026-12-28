@@ -21,7 +21,7 @@
 
 1. 講演者の筋書きの番号を確認し，会衆のS-34またはS-34mpのファイルを用意します。
 2. 週末の集会の日を選び，`app:extra-media`，`app:pt-media`の順に選びます。
-3. 初回だけ，そのファイルを選びます。 M³がファイルを保存しておき，次の講演からも使います。
+3. 初回だけ，そのファイルを選びます。M³がファイルを保存しておき，次の講演からも使います。
 4. 講演をクリックすると，そのメディアが追加されます。
 
 講演者が自分の画像や動画を持ってきた場合は，そのファイルをリストにドラッグします。
@@ -71,4 +71,4 @@ If a meeting's date changes, M³ moves its folder to the new date, with the file
 
 ## メディアをフォルダーに保存する {#export}
 
-USBメモリーなどに各集会のメディアのコピーを残しておくには，[`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export)をオンにします。 M³は1日ごとに1つのフォルダーを作り，いつも最新の状態に保ちます。
+USBメモリーなどに各集会のメディアのコピーを残しておくには，[`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export)をオンにします。M³は1日ごとに1つのフォルダーを作り，いつも最新の状態に保ちます。
