@@ -8,10 +8,11 @@ Nō te tā’āto’ara’a o te mau fa’ahopura’a i rotopū i te mau version
 
 ### ✨ Te mau rave’a ’āpī
 
-- ✨ **Meeting Timer**: Take the midweek meeting's parts from the week's workbook, with their titles, their number and their lengths, instead of asking how many parts each section has. Lengths and numbers of parts changed by hand are kept.
-- ✨ **Media List**: Group the midweek meeting's media under the title and length of the workbook part it goes with. A part whose media all comes from one publication has its title in that group's header, and media that several parts use is listed under each of them.
-- ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts.
-- ✨ **Media List**: Give the Watchtower Study the color of the week's article, as in the magazine.
+- ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, mute everyone and act on raised hands in Zoom on macOS too, in whichever language Zoom is, with the setup assistant's help. Window layout stays on Windows only. _(beta)_
+- ✨ **Fa’atere-hora nō te putuputura’a**: E ravehia te mau tuha’a o te putuputura’a Orara’a ’e tāvinira’a Kerisetiano i roto i te puta ’ohipa o te hepetoma, ’e tō rātou upo’o parau, te rahira’a ’e te maoro, ’eiaha rā e ui e hia tuha’a i roto i te tuha’a rahi tāta’itahi. E tāpe’ahia te maoro ’e te rahira’a o te mau tuha’a tei tauihia e te rima.
+- ✨ **Tāpura media**: E fa’aputuhia te mau media o te putuputura’a Orara’a ’e tāvinira’a Kerisetiano i raro a’e i te upo’o parau ’e te maoro o te tuha’a o te puta ’ohipa e tū’ati ra. Mai te mea nō roto mai te mau media ato’a o te hō’ē tuha’a i te hō’ē noa iho puta, tei ni’a te upo’o parau o te tuha’a i taua pupu ra, ’e e fa’a’itehia te mau media e fa’a’ohipahia e rave rahi tuha’a i raro a’e i te tuha’a tāta’itahi.
+- ✨ **Tāpura media**: E fa’aputuhia te mau hōho’a o te Ha’api’ira’a o Te Pare Tia’ira’a i raro a’e i te mau paratarafa e tū’ati ra, mai te mau tuha’a o te putuputura’a Orara’a ’e tāvinira’a Kerisetiano.
+- ✨ **Tāpura media**: E fa’a’ohipa te Ha’api’ira’a o Te Pare Tia’ira’a i te ’ū o te tumu parau o te hepetoma, mai roto i te ve’a.
 
 ## v26.12.5
 
