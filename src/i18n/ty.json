@@ -872,6 +872,8 @@
   "page-range": "’Api {first}-{last}",
   "paragraph": "Tuha’a pāpa’i",
   "paragraph-media-item-explain": "’Ua fa’ahitihia teie media i roto i te paratarafa {value}",
+  "paragraph-number": "Paragraph {value}",
+  "paragraph-numbers": "Paragraphs {value}",
   "paragraphs-media-item-explain": "’Ua fa’ahitihia teie media i roto i te mau paratarafa {value}",
   "part-duration-mismatch-warning": "Te taime nō teie tuha’a, e ’ere ïa i te mea tuea e te taime taatoa i fa’ata’ahia nō teie tuha’a rahi.",
   "part-skipped": "’Ua ta’ahia",
