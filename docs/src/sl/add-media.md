@@ -34,7 +34,7 @@ Mapa v Dropboxu, OneDrivu, iCloud Drivu ali Google Drivu ti omogoča, da multime
 2. M³ v njej ustvari mapo za vsak prihajajoči shod, poimenovano z datumom shoda, na primer `2026-03-25 Sreda`.
 3. V mapo posameznega shoda dodaj datoteke iz katerega koli računalnika. Samodejno bodo dodane k ustreznemu shodu.
 
-If a meeting's date changes, M³ moves its folder to the new date, with the files in it.
+Če se datum shoda spremeni, M³ premakne njegovo mapo na novi datum, skupaj z datotekami v njej.
 
 V aplikaciji za shranjevanje v oblaku nastavi, da je mapa vedno na voljo na računalniku v kraljestveni dvorani (»na voljo brez povezave«), da bodo datoteke dostopne tudi brez internetne povezave.
 
