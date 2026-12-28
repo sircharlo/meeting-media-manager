@@ -29,6 +29,14 @@ Op elk systeem kan M³ de sneltoets van Zoom gebruiken om het delen te starten e
 2. Zet in de instellingen van M³, onder `app:integrations`, [`app:zoomEnable`](/settings-guide#enable-zoom) aan en voer dezelfde sneltoets in.
 3. Speel een video af. De eerste keer vraagt Zoom wat je wilt delen: kies het scherm of het venster met de media en zet **Geluid delen** aan.
 
+Op een Mac moet ook macOS toestaan dat M³ toetsen indrukt in andere programma's. Gebeurt er niets in Zoom, open dan **Systeeminstellingen** en daarna **Privacy en beveiliging**:
+
+- **macOS 27.3 en nieuwer**: open **System & App Protection Override**, klik op **+**, voeg Meeting Media Manager toe, klik op **Choose Apps** en kies Zoom.
+- **macOS 27.0 tot en met 27.2**: open **Device Control and Data Access** en zet Meeting Media Manager aan.
+- **macOS 26 en ouder**: open **Toegankelijkheid** en zet Meeting Media Manager aan.
+
+Sluit M³ daarna af en open het opnieuw.
+
 Laat M³ tijdens de vergadering het delen stoppen. Als je het zelf in Zoom stopt, weet M³ dat niet en gebeurt er bij het volgende item het omgekeerde van wat je verwacht.
 
 ## OBS Studio {#obs}
