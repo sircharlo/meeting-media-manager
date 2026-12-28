@@ -1,3 +1,5 @@
+import type { PublicationFetcher } from 'src/types';
+
 import { installPinia } from 'app/test/vitest/mocks/pinia';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -84,7 +86,7 @@ describe('getCachePath falsy base path guard', () => {
 describe('getCachePath across a profile switch', () => {
   const realElectronApi = globalThis.electronApi;
   const customPath = 'C:/custom-cache';
-  const publication = { langwritten: 'E', pub: 'w' };
+  const publication: PublicationFetcher = { langwritten: 'E', pub: 'w' };
 
   beforeEach(() => {
     vi.clearAllMocks();
