@@ -31,7 +31,7 @@ Medien für spätere Wochen sind vielleicht noch nicht veröffentlicht. M³ such
 ## Die Teilnehmer in Zoom sehen die Medien nicht {#zoom-picture}
 
 - **Mit dem Zoom Meeting Manager**: Klicken Sie unten im Fenster auf seine Schaltfläche und dann auf `app:zoom-check-test-again`. M³ sagt Ihnen, was nicht stimmt.
-- **Mit dem Tastenkürzel zum Teilen**: Beenden Sie das Teilen in Zoom, stoppen Sie das Medium in M³ und spielen Sie es dann erneut ab. Das Tastenkürzel muss in beiden Programmen gleich sein und in Zoom muss **Globales Tastenkürzel** eingeschaltet sein.
+- **Mit dem Tastenkürzel zum Teilen**: Beenden Sie das Teilen in Zoom, stoppen Sie das Medium in M³ und spielen Sie es dann erneut ab. Das Tastenkürzel muss in beiden Programmen gleich sein und in Zoom muss **Globales Tastenkürzel** eingeschaltet sein. Auf einem Mac [muss auch macOS M³ erlauben, Tasten zu drücken](/zoom-obs#zoom-shortcut).
 - **Mit OBS Studio**: Prüfen Sie, ob in Zoom als Kamera **OBS Virtual Camera** ausgewählt ist und ob sie in OBS Studio gestartet wurde.
 
 ## Die Teilnehmer in Zoom hören die Medien nicht {#zoom-sound}
