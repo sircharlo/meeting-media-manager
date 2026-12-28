@@ -8,10 +8,11 @@ Pentru lista completă a modificărilor dintre versiuni, vezi fișierul nostru C
 
 ### ✨ Funcții noi
 
-- ✨ **Meeting Timer**: Take the midweek meeting's parts from the week's workbook, with their titles, their number and their lengths, instead of asking how many parts each section has. Lengths and numbers of parts changed by hand are kept.
-- ✨ **Media List**: Group the midweek meeting's media under the title and length of the workbook part it goes with. A part whose media all comes from one publication has its title in that group's header, and media that several parts use is listed under each of them.
-- ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts.
-- ✨ **Media List**: Give the Watchtower Study the color of the week's article, as in the magazine.
+- ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, mute everyone and act on raised hands in Zoom on macOS too, in whichever language Zoom is, with the setup assistant's help. Window layout stays on Windows only. _(beta)_
+- ✨ **Cronometrul întrunirii**: părțile întrunirii din timpul săptămânii sunt luate din caietul pentru întrunire al săptămânii, cu titlurile, numărul și duratele lor, în loc să se întrebe câte părți are fiecare secțiune. Duratele și numărul părților modificate manual se păstrează.
+- ✨ **Lista elementelor media**: elementele media ale întrunirii din timpul săptămânii sunt grupate sub titlul și durata părții din caiet căreia îi corespund. Dacă toate elementele media ale unei părți provin dintr-o singură publicație, titlul părții apare în antetul acelui grup, iar elementele folosite în mai multe părți apar la fiecare dintre ele.
+- ✨ **Lista elementelor media**: imaginile de la Studiul Turnului de veghe sunt grupate sub paragrafele cărora le corespund, la fel ca părțile întrunirii din timpul săptămânii.
+- ✨ **Lista elementelor media**: Studiul Turnului de veghe are culoarea articolului săptămânii, ca în revistă.
 
 ## v26.12.5
 
