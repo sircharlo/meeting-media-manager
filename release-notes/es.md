@@ -8,7 +8,7 @@ Para ver la lista completa de cambios entre versiones, consulta nuestro archivo 
 
 ### ✨ Nuevas funciones
 
-- ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, mute everyone and act on raised hands in Zoom on macOS too, in whichever language Zoom is, with the setup assistant's help. Window layout stays on Windows only. _(beta)_
+- ✨ **Administrador de reuniones de Zoom**: Abre la reunión, comparte archivos multimedia, activa o desactiva el micrófono y la cámara, silencia a todos y atiende las manos levantadas en Zoom también en macOS, sin importar el idioma de Zoom, con la ayuda del asistente de configuración. La disposición de ventanas sigue estando solo en Windows. _(beta)_
 - ✨ **Cronómetro de la reunión**: Las partes de la reunión de entre semana se toman de la guía de actividades de la semana, con sus títulos, su número y sus duraciones, en vez de preguntar cuántas partes tiene cada sección. Se conservan las duraciones y los números de partes que se hayan cambiado a mano.
 - ✨ **Lista de archivos multimedia**: Los archivos multimedia de la reunión de entre semana se agrupan bajo el título y la duración de la parte de la guía de actividades a la que corresponden. Si todos los archivos multimedia de una parte son de una misma publicación, su título aparece en el encabezado de ese grupo, y los que se usan en varias partes aparecen en cada una de ellas.
 - ✨ **Lista de archivos multimedia**: Las imágenes del Estudio de La Atalaya se agrupan bajo los párrafos a los que corresponden, igual que las partes de la reunión de entre semana.

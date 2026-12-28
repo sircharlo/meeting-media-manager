@@ -8,7 +8,7 @@ Die vollständige Liste der Änderungen zwischen den Versionen finden Sie in uns
 
 ### ✨ Neue Funktionen
 
-- ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, mute everyone and act on raised hands in Zoom on macOS too, in whichever language Zoom is, with the setup assistant's help. Window layout stays on Windows only. _(beta)_
+- ✨ **Zoom Meeting Manager**: Auch unter macOS das Meeting öffnen, Medien teilen, Mikrofon und Kamera ein- und ausschalten, alle stummschalten und auf erhobene Hände in Zoom reagieren, egal in welcher Sprache Zoom ist, mithilfe des Einrichtungsassistenten. Die Fensteranordnung gibt es weiterhin nur unter Windows. _(Beta)_
 - ✨ **Zusammenkunfts-Timer**: Die Programmpunkte der Zusammenkunft unter der Woche werden aus dem Arbeitsheft der Woche übernommen, mit Titeln, Anzahl und Dauer, statt zu fragen, wie viele Programmpunkte jeder Abschnitt hat. Von Hand geänderte Zeiten und Anzahlen von Programmpunkten bleiben erhalten.
 - ✨ **Medienliste**: Die Medien der Zusammenkunft unter der Woche werden unter dem Titel und der Dauer des Programmpunkts aus dem Arbeitsheft gruppiert, zu dem sie gehören. Stammen alle Medien eines Programmpunkts aus einer einzigen Publikation, steht sein Titel in der Kopfzeile dieser Gruppe, und Medien, die zu mehreren Programmpunkten gehören, werden unter jedem davon aufgeführt.
 - ✨ **Medienliste**: Die Bilder des Wachtturm-Studiums werden unter den Absätzen gruppiert, zu denen sie gehören, wie die Programmpunkte der Zusammenkunft unter der Woche.

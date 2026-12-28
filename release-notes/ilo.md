@@ -8,7 +8,7 @@ Para iti kompleto a listaan dagiti nabaliwan iti nagbaetan dagiti bersion, kitae
 
 ### ✨ Dagiti Baro a Feature
 
-- ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, mute everyone and act on raised hands in Zoom on macOS too, in whichever language Zoom is, with the setup assistant's help. Window layout stays on Windows only. _(beta)_
+- ✨ **Zoom Meeting Manager**: Luktam ti gimong, i-share-mo ti media, i-on wenno i-off-mo ti mikropono ken kamera, i-mute-mo ti amin, ken sungbatam dagiti nakangato nga ima iti Zoom uray iti macOS, aniaman ti lengguahe ti Zoom, babaen ti tulong ti setup assistant. Iti Windows latta laeng ti layout dagiti window. _(beta)_
 - ✨ **Timer ti Gimong**: Maala dagiti paset ti gimong iti tengnga ti lawas manipud iti workbook iti gimong para iti dayta a lawas, agraman dagiti paulo, bilang, ken kabayagda, imbes a saludsoden no mano ti paset ti tunggal seksion. Agtalinaed ti kabayag ken bilang dagiti paset a manual a nabaliwan.
 - ✨ **Listaan ti Media**: Nagrupo dagiti media ti gimong iti tengnga ti lawas iti sidong ti paulo ken kabayag ti paset ti workbook a pakainaiganda. No naggapu amin iti maymaysa a publikasion dagiti media ti maysa a paset, adda iti header dayta a grupo ti paulo ti paset, ket dagiti media nga us-usaren ti sumagmamano a paset ket nailista iti sidong ti tunggal maysa kadagitoy.
 - ✨ **Listaan ti Media**: Nagrupo dagiti ladawan ti Panagadal iti Pagwanawanan iti sidong dagiti parapo a pakainaiganda, kas kadagiti paset ti gimong iti tengnga ti lawas.

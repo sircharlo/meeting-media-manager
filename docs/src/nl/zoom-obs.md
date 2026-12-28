@@ -5,14 +5,14 @@ M³ kan de media tegelijk op de tv tonen en aan degenen die de vergadering via Z
 ## Welke heb je nodig? {#which}
 
 - **Alleen Zoom, op Windows**: gebruik de [Zoom-vergaderbeheerder](#zoom-manager). Die deelt het beeld en het geluid, en regelt Zoom voor je rondom de vergadering.
-- **Zoom alone, on a Mac**: use the [Zoom Meeting Manager](#zoom-manager) to share the media and take care of Zoom around the meeting, or the [sharing shortcut](#zoom-shortcut).
-- **Zoom alone, on Linux**: use the [sharing shortcut](#zoom-shortcut).
+- **Alleen Zoom, op een Mac**: gebruik de [Zoom-vergaderbeheerder](#zoom-manager) om de media te delen en Zoom rondom de vergadering te regelen, of de [sneltoets om te delen](#zoom-shortcut).
+- **Alleen Zoom, op Linux**: gebruik de [sneltoets om te delen](#zoom-shortcut).
 - **OBS Studio stuurt het beeld van de zaal naar Zoom**: [verbind M³ met OBS Studio](#obs). M³ wisselt dan van scène voor je, maar geeft het geluid niet door.
 - **OBS Studio, maar de video's haperen of hebben geen geluid op Zoom**: gebruik beide. [OBS Studio toont de afbeeldingen en Zoom deelt de video's](#both).
 
 ## Zoom-vergaderbeheerder {#zoom-manager}
 
-On Windows and macOS, M³ can work Zoom's buttons for you: open the meeting, turn on the microphone and the camera, mute everyone when the meeting starts, let them unmute afterwards, share the media, and tell you about raised hands. Arranging the windows is only on Windows. The first time Zoom shares sound on a Mac, it may ask for the Mac's administrator password, to install its audio device. Deze functie is nieuw en nog in bèta.
+Op Windows en macOS kan M³ de knoppen van Zoom voor je bedienen: de vergadering openen, de microfoon en de camera aanzetten, iedereen dempen als de vergadering begint, deelnemers daarna toestaan hun dempen op te heffen, de media delen en je opgestoken handen melden. De vensters schikken kan alleen op Windows. De eerste keer dat Zoom geluid deelt op een Mac, vraagt het misschien om het beheerderswachtwoord van de Mac, om zijn audioapparaat te installeren. Deze functie is nieuw en nog in bèta.
 
 1. Open de Zoom-vergadering van je gemeente als host.
 2. Zet in de instellingen, onder `app:integrations`, [`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable) aan.

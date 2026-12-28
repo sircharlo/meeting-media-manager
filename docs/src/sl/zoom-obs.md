@@ -5,14 +5,14 @@ M³ lahko multimedijsko vsebino hkrati prikazuje na televizorju in udeležencem,
 ## Katero možnost potrebujete? {#which}
 
 - **Samo Zoom v sistemu Windows**: uporabi [Upravitelja Zoom shodov](#zoom-manager). Ta deli sliko in zvok ter poskrbi za upravljanje Zooma pred shodom, med njim in po njem.
-- **Zoom alone, on a Mac**: use the [Zoom Meeting Manager](#zoom-manager) to share the media and take care of Zoom around the meeting, or the [sharing shortcut](#zoom-shortcut).
-- **Zoom alone, on Linux**: use the [sharing shortcut](#zoom-shortcut).
+- **Samo Zoom v sistemu Mac**: uporabi [Upravitelja Zoom shodov](#zoom-manager) za deljenje multimedijske vsebine in upravljanje Zooma pred shodom, med njim in po njem ali pa [bližnjico za deljenje zaslona](#zoom-shortcut).
+- **Samo Zoom v sistemu Linux**: uporabi [bližnjico za deljenje zaslona](#zoom-shortcut).
 - **OBS Studio pošilja videoposnetek iz kraljestvene dvorane v Zoom**: [poveži M³ z OBS Studiem](#obs). Ta namesto tebe preklaplja med prizori, vendar ne prenaša zvoka.
 - **Uporabljate OBS Studio, vendar se videoposnetki v Zoomu ne predvajajo tekoče ali so brez zvoka**: uporabi oba programa. [OBS Studio prikazuje slike, Zoom pa deli videoposnetke](#both).
 
 ## Upravitelj Zoom shodov {#zoom-manager}
 
-On Windows and macOS, M³ can work Zoom's buttons for you: open the meeting, turn on the microphone and the camera, mute everyone when the meeting starts, let them unmute afterwards, share the media, and tell you about raised hands. Arranging the windows is only on Windows. The first time Zoom shares sound on a Mac, it may ask for the Mac's administrator password, to install its audio device. To je nova funkcija, ki je še v beta različici.
+V sistemih Windows in macOS lahko M³ namesto tebe upravlja gumbe v Zoomu: začne shod, vklopi mikrofon in kamero, ob začetku shoda utiša vse udeležence, jim po shodu znova dovoli vklop mikrofonov, deli multimedijsko vsebino in te opozori na dvignjene roke. Razporejanje oken je na voljo samo v sistemu Windows. Ko Zoom v računalniku Mac prvič deli zvok, lahko zahteva skrbniško geslo tega računalnika, da namesti svojo zvočno napravo. To je nova funkcija, ki je še v beta različici.
 
 1. Odpri Zoom shod svoje občine in se prijavi kot gostitelj.
 2. V nastavitvah pod `app:integrations` vklopi [`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable).

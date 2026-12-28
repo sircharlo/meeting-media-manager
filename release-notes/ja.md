@@ -8,7 +8,7 @@
 
 ### ✨ 新機能
 
-- ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, mute everyone and act on raised hands in Zoom on macOS too, in whichever language Zoom is, with the setup assistant's help. Window layout stays on Windows only. _(beta)_
+- ✨ **Zoomミーティングマネージャー**：macOSでも，Zoomがどの言語でも，セットアップアシスタントの助けを借りて，ミーティングを開く，メディアを共有する，マイクとカメラを切り替える，全員をミュートする，Zoomの挙手に対応するといった操作ができます。ウィンドウレイアウトは引き続きWindowsのみです。_（ベータ版）_
 - ✨ **集会タイマー**：各セクションにパートがいくつあるかを尋ねる代わりに，週日の集会のパートをその週の集会ワークブックから，タイトル，数，長さと一緒に読み込みます。手動で変更したパートの長さと数はそのまま保たれます。
 - ✨ **メディアリスト**：週日の集会のメディアは，対応する集会ワークブックのパートのタイトルと長さの下にまとめられます。パートのメディアがすべて1つの出版物のものである場合，パートのタイトルはそのグループの見出しに表示されます。複数のパートで使うメディアは，それぞれのパートの下に表示されます。
 - ✨ **メディアリスト**：「ものみの塔」研究の画像は，週日の集会のパートと同じように，対応する段落の下にまとめられます。

@@ -5,14 +5,14 @@ M³は，テレビに表示するのと同時に，Zoomで参加している人�
 ## どちらが必要ですか？ {#which}
 
 - **WindowsでZoomだけを使う場合**：[Zoomミーティングマネージャー](#zoom-manager)を使います。映像と音声を共有し，集会の前後のZoomの操作も引き受けます。
-- **Zoom alone, on a Mac**: use the [Zoom Meeting Manager](#zoom-manager) to share the media and take care of Zoom around the meeting, or the [sharing shortcut](#zoom-shortcut).
-- **Zoom alone, on Linux**: use the [sharing shortcut](#zoom-shortcut).
+- **MacでZoomだけを使う場合**：[Zoomミーティングマネージャー](#zoom-manager)を使ってメディアを共有し，集会の前後のZoomの操作を任せるか，[共有のショートカット](#zoom-shortcut)を使います。
+- **LinuxでZoomだけを使う場合**：[共有のショートカット](#zoom-shortcut)を使います。
 - **OBS Studioで会場の映像をZoomに送っている場合**：[M³をOBS Studioに接続します](#obs)。シーンは自動で切り替わりますが，音声は送られません。
 - **OBS Studioを使っていて，Zoomで動画が滑らかに動かない，または音が出ない場合**：両方を使います。[画像はOBS Studioで見せ，動画はZoomで共有します](#both)。
 
 ## Zoomミーティングマネージャー {#zoom-manager}
 
-On Windows and macOS, M³ can work Zoom's buttons for you: open the meeting, turn on the microphone and the camera, mute everyone when the meeting starts, let them unmute afterwards, share the media, and tell you about raised hands. Arranging the windows is only on Windows. The first time Zoom shares sound on a Mac, it may ask for the Mac's administrator password, to install its audio device. 新しい機能で，まだベータ版です。
+WindowsとmacOSでは，M³があなたに代わってZoomのボタンを操作できます。ミーティングを開き，マイクとカメラをオンにし，集会が始まるときに全員をミュートし，終わったらミュートを解除できるようにし，メディアを共有し，挙手を知らせます。ウィンドウを配置できるのはWindowsだけです。MacでZoomが初めて音声を共有するとき，Zoomのオーディオデバイスをインストールするために，Macの管理者パスワードを求められることがあります。新しい機能で，まだベータ版です。
 
 1. Zoomで会衆のミーティングをホストとして開きます。
 2. 設定の`app:integrations`で，[`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable)をオンにします。

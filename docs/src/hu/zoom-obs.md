@@ -5,14 +5,14 @@ Az M³ a tévével egy időben azoknak is meg tudja mutatni a médiát, akik a Z
 ## Melyikre van szüksége? {#which}
 
 - **Csak Zoom, Windowson**: használja a [Zoom-értekezletkezelőt](#zoom-manager). Megosztja a képet és a hangot, és az összejövetel előtt, alatt és után is kezeli a Zoomot.
-- **Zoom alone, on a Mac**: use the [Zoom Meeting Manager](#zoom-manager) to share the media and take care of Zoom around the meeting, or the [sharing shortcut](#zoom-shortcut).
-- **Zoom alone, on Linux**: use the [sharing shortcut](#zoom-shortcut).
+- **Csak Zoom, Macen**: használja a [Zoom-értekezletkezelőt](#zoom-manager) a média megosztásához és a Zoom kezeléséhez az összejövetel előtt, alatt és után, vagy a [megosztás billentyűparancsát](#zoom-shortcut).
+- **Csak Zoom, Linuxon**: használja a [megosztás billentyűparancsát](#zoom-shortcut).
 - **Az OBS Studio küldi a terem videóját a Zoomba**: [csatlakoztassa az M³-at az OBS Studióhoz](#obs). Az M³ ilyenkor vált a jelenetek között Ön helyett, de a hangot nem továbbítja.
 - **OBS Studio, de a videók akadoznak, vagy nincs hangjuk a Zoomon**: használja mindkettőt. [Az OBS Studio mutatja a képeket, a Zoom pedig megosztja a videókat](#both).
 
 ## Zoom-értekezletkezelő {#zoom-manager}
 
-On Windows and macOS, M³ can work Zoom's buttons for you: open the meeting, turn on the microphone and the camera, mute everyone when the meeting starts, let them unmute afterwards, share the media, and tell you about raised hands. Arranging the windows is only on Windows. The first time Zoom shares sound on a Mac, it may ask for the Mac's administrator password, to install its audio device. Ez a funkció új, és még béta állapotban van.
+Windowson és macOS-en az M³ kezelni tudja Ön helyett a Zoom gombjait: megnyitja az értekezletet, bekapcsolja a mikrofont és a kamerát, az összejövetel kezdetén mindenkit elnémít, utána engedélyezi a némítás feloldását, megosztja a médiát, és jelzi a felemelt kezeket. Az ablakok elrendezése csak Windowson lehetséges. Amikor a Zoom először oszt meg hangot egy Macen, kérheti a Mac rendszergazdai jelszavát, hogy telepítse a hangeszközét. Ez a funkció új, és még béta állapotban van.
 
 1. Nyissa meg házigazdaként a gyülekezete Zoom-értekezletét.
 2. A beállításokban, az `app:integrations` alatt kapcsolja be a [`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable) beállítást.

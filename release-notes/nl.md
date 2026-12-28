@@ -8,7 +8,7 @@ Voor de volledige lijst van wijzigingen tussen versies, zie ons CHANGELOG.md bes
 
 ### ✨ Nieuwe functies
 
-- ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, mute everyone and act on raised hands in Zoom on macOS too, in whichever language Zoom is, with the setup assistant's help. Window layout stays on Windows only. _(beta)_
+- ✨ **Zoom-vergaderbeheerder**: Open de vergadering, deel media, zet de microfoon en de camera aan of uit, demp iedereen en reageer op opgestoken handen in Zoom, nu ook op macOS, in welke taal Zoom ook staat, met hulp van de configuratieassistent. De vensterindeling blijft alleen op Windows beschikbaar. _(bèta)_
 - ✨ **Vergadertimer**: De onderdelen van de doordeweekse vergadering komen uit het werkboek van de week, met hun titels, aantal en tijden, in plaats van dat er wordt gevraagd hoeveel onderdelen elke sectie heeft. Tijden en aantallen onderdelen die met de hand zijn aangepast, blijven behouden.
 - ✨ **Medialijst**: De media van de doordeweekse vergadering staan gegroepeerd onder de titel en de tijd van het onderdeel uit het werkboek waar ze bij horen. Als alle media van een onderdeel uit één publicatie komen, staat de titel in de kop van die groep, en media die bij meerdere onderdelen horen, staan onder elk daarvan.
 - ✨ **Medialijst**: De afbeeldingen van de Wachttoren-studie staan gegroepeerd onder de paragrafen waar ze bij horen, net als de onderdelen van de doordeweekse vergadering.
