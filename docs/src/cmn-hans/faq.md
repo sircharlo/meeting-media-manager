@@ -1,14 +1,14 @@
-# Frequently asked questions {#frequently-asked-questions}
+# 常见问题 {#frequently-asked-questions}
 
-To learn how to do something, see the menu. If something isn't working, see [Fix a problem](/fix-a-problem).
+要了解如何做某件事，请查看菜单。如果有什么不正常，请参阅[解决问题](/fix-a-problem)。
 
-## What is M³? {#what-is-this-app}
+## M³ 是什么？ {#what-is-this-app}
 
-Meeting Media Manager, or M³, is a free app for Windows, macOS and Linux. It downloads the songs, pictures and videos of the congregation meetings of Jehovah's Witnesses, and shows them at the Kingdom Hall and on Zoom.
+Meeting Media Manager（简称 M³）是一款免费应用程序，适用于 Windows、macOS 和 Linux。它会下载耶和华见证人会众聚会的诗歌、图片和视频，并在王国聚会所和 Zoom 上显示。
 
-It's made by volunteers, in their spare time. Until May 2022, it was called JW Meeting Media Fetcher (JWMMF).
+它由志愿者利用业余时间制作。在 2022 年 5 月之前，它叫做 JW Meeting Media Fetcher（JWMMF）。
 
-## Where does the media come from? {#external-dependencies}
+## 媒体来自哪里？ {#external-dependencies}
 
 Directly from the official website of Jehovah's Witnesses, as in JW Library. No one else chooses or changes it.
 
@@ -16,7 +16,7 @@ Directly from the official website of Jehovah's Witnesses, as in JW Library. No 
 
 ## Does M³ respect the website's Terms of Use? {#terms-of-use}
 
-有。The [Terms of Use](https://www.jw.org/finder?docid=1011511&prefer=content) of the official website of Jehovah's Witnesses allow this kind of app. Here's the part that applies (emphasis added):
+有。 The [Terms of Use](https://www.jw.org/finder?docid=1011511&prefer=content) of the official website of Jehovah's Witnesses allow this kind of app. Here's the part that applies (emphasis added):
 
 > 你不得：
 >
@@ -30,7 +30,7 @@ Its own buttons and menus are translated into many languages, by volunteers. You
 
 ## What does M³ know about me or my congregation? {#security-privacy}
 
-你的设置和媒体都保留在你的计算机上。M³ has no accounts and no ads. When something goes wrong, it sends its developers a report, and leaves out what could identify you or your congregation. The [privacy policy](/privacy) says exactly what.
+你的设置和媒体都保留在你的计算机上。 M³ has no accounts and no ads. When something goes wrong, it sends its developers a report, and leaves out what could identify you or your congregation. The [privacy policy](/privacy) says exactly what.
 
 ## How much disk space does it use? {#disk-space}
 

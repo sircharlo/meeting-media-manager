@@ -13,4 +13,4 @@ Bago ang isang pulong kung saan may gaganap ng bahagi mula sa Zoom, tinutulungan
 
 Walang nase-save dito, at walang ipinapadala kahit saan. Ibinabalik ka ng **Simulan uli** sa umpisa, at puwede mo ring subukan ang pulong sa dulong sanlinggo. Para maipakita sa iba ang demo na ito, ipadala sa kanila ang link ng page na ito.
 
-To learn more, see [When someone on Zoom has a part](/zoom-obs#remote-part) and [Help Set Up Zoom for Remote Participants](/settings-guide#zoom-display-setup-help).
+Para matuto pa, tingnan ang [Kapag may bahagi ang isang nasa Zoom](/zoom-obs#remote-part) at ang [Tumulong sa Pag-set Up ng Zoom Para sa mga Remote Participant](/settings-guide#zoom-display-setup-help).
