@@ -34,7 +34,7 @@ Dropboxis, OneDrive’is, iCloud Drive’is või Google Drive’is oleva kausta 
 2. M³ loob selles iga eelseisva koosoleku jaoks kausta, mille nimeks on koosoleku kuupäev, näiteks `2026-03-25 Kolmapäev`.
 3. Pane failid koosoleku kausta mis tahes arvutist. Need lisatakse sellele koosolekule automaatselt.
 
-If a meeting's date changes, M³ moves its folder to the new date, with the files in it.
+Kui koosoleku kuupäev muutub, tõstab M³ selle kausta koos seal olevate failidega uuele kuupäevale.
 
 Määra, et kaust oleks alati saali arvutis olemas ehk „võrguühenduseta kättesaadav“, et selle failid oleksid seal ka siis, kui internetti pole.
 
