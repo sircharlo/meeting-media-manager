@@ -1,22 +1,22 @@
-# Frequently asked questions {#frequently-asked-questions}
+# Întrebări frecvente {#frequently-asked-questions}
 
-To learn how to do something, see the menu. If something isn't working, see [Fix a problem](/fix-a-problem).
+Ca să afli cum să faci ceva, vezi meniul. Dacă ceva nu funcționează, vezi [Rezolvă o problemă](/fix-a-problem).
 
-## What is M³? {#what-is-this-app}
+## Ce este M³? {#what-is-this-app}
 
-Meeting Media Manager, or M³, is a free app for Windows, macOS and Linux. It downloads the songs, pictures and videos of the congregation meetings of Jehovah's Witnesses, and shows them at the Kingdom Hall and on Zoom.
+Meeting Media Manager, sau M³, este o aplicație gratuită pentru Windows, macOS și Linux. Descarcă cântările, imaginile și videoclipurile pentru întrunirile de congregație ale Martorilor lui Iehova și le afișează la sala Regatului și pe Zoom.
 
-It's made by volunteers, in their spare time. Until May 2022, it was called JW Meeting Media Fetcher (JWMMF).
+Este făcută de voluntari, în timpul lor liber. Până în mai 2022, s-a numit JW Meeting Media Fetcher (JWMMF).
 
-## Where does the media come from? {#external-dependencies}
+## De unde provine conținutul media? {#external-dependencies}
 
-Directly from the official website of Jehovah's Witnesses, as in JW Library. No one else chooses or changes it.
+Direct de pe site-ul oficial al Martorilor lui Iehova, ca în JW Library. Nimeni altcineva nu îl alege și nu îl modifică.
 
-[Anyone can read M³'s code](https://github.com/sircharlo/meeting-media-manager) to verify this.
+[Oricine poate citi codul M³](https://github.com/sircharlo/meeting-media-manager) ca să verifice acest lucru.
 
-## Does M³ respect the website's Terms of Use? {#terms-of-use}
+## M³ respectă Termenii de utilizare ai site-ului? {#terms-of-use}
 
-Da. The [Terms of Use](https://www.jw.org/finder?docid=1011511&prefer=content) of the official website of Jehovah's Witnesses allow this kind of app. Here's the part that applies (emphasis added):
+Da. [Termenii de utilizare](https://www.jw.org/finder?docid=1011511&prefer=content) ai site-ului oficial al Martorilor lui Iehova permit acest tip de aplicație. Iată partea care se aplică (subliniere adăugată):
 
 > Nu aveți voie să:
 >
@@ -24,33 +24,33 @@ Da. The [Terms of Use](https://www.jw.org/finder?docid=1011511&prefer=content) o
 
 ## Funcționează M³ în limba mea? {#language-support}
 
-M³ downloads media in every language of the official website, sign languages included. If something isn't available in yours, it can use [a second language](/settings-guide#fallback-language).
+M³ descarcă conținut media în toate limbile de pe site-ul oficial, inclusiv în limbajele semnelor. Dacă ceva nu este disponibil în limba ta, poate folosi [o a doua limbă](/settings-guide#fallback-language).
 
-Its own buttons and menus are translated into many languages, by volunteers. You can use M³ in one language and show media in another.
+Butoanele și meniurile din M³ sunt traduse în multe limbi, de voluntari. Poți folosi M³ într-o limbă și afișa conținutul media în alta.
 
-## What does M³ know about me or my congregation? {#security-privacy}
+## Ce știe M³ despre mine sau despre congregația mea? {#security-privacy}
 
-Setările și media dumneavoastră rămân pe computer. M³ has no accounts and no ads. When something goes wrong, it sends its developers a report, and leaves out what could identify you or your congregation. The [privacy policy](/privacy) says exactly what.
+Setările și media dumneavoastră rămân pe computer. M³ nu are conturi și nici reclame. Când ceva nu merge bine, le trimite dezvoltatorilor un raport, fără ceea ce te-ar putea identifica pe tine sau congregația ta. [Politica de confidențialitate](/privacy) spune exact ce conține.
 
-## How much disk space does it use? {#disk-space}
+## Cât spațiu pe disc folosește? {#disk-space}
 
-Usually between 2 and 10 GB. It depends on the [resolution of the videos](/settings-guide#maximum-resolution), and on whether you download all the songbook videos in advance.
+De obicei, între 2 și 10 GB. Depinde de [rezoluția videoclipurilor](/settings-guide#maximum-resolution) și de faptul că descarci sau nu dinainte toate videoclipurile din cartea de cântări.
 
-M³ deletes what it no longer needs by itself, unless you turn off [`app:enableCacheAutoClear`](/settings-guide#enable-cache-auto-clear).
+M³ șterge singur ce nu mai este necesar, dacă nu dezactivezi opțiunea [`app:enableCacheAutoClear`](/settings-guide#enable-cache-auto-clear).
 
-## Does M³ update itself? {#update-frequency}
+## M³ se actualizează singur? {#update-frequency}
 
-Yes, it looks for a new version each time it's opened. [More about updates](/download#update).
+Da, caută o versiune nouă de fiecare dată când este deschis. [Mai multe despre actualizări](/download#update).
 
-## Can I make a donation? {#can-i-make-a-donation-to-the-project}
+## Pot face o donație? {#can-i-make-a-donation-to-the-project}
 
-Thank you, but no: donations aren't accepted, and never will be. „Ați primit gratuit, dați gratuit.” (Matthew 10:8)
+Îți mulțumim, dar nu: donațiile nu sunt acceptate și nu vor fi niciodată. „Ați primit gratuit, dați gratuit.” (Matei 10:8)
 
-## Can I suggest an idea? {#how-can-i-request-a-new-feature-or-enhancement}
+## Pot propune o idee? {#how-can-i-request-a-new-feature-or-enhancement}
 
-Please do. If you know what you'd like, [request a feature](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml). If you'd rather talk it over first, [start a discussion](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas).
+Sigur că da! Dacă știi ce ți-ar plăcea, [solicită o funcție](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml). Dacă preferi să discuți mai întâi despre idee, [deschide o discuție](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas).
 
-## How can I help? {#support-community}
+## Cum pot ajuta? {#support-community}
 
-- **With translations**: join [the project on Crowdin](https://crowdin.com/project/meeting-media-manager) and choose your language.
-- **With code**: read the [guide for contributors](https://github.com/sircharlo/meeting-media-manager/blob/master/CONTRIBUTING.md).
+- **Cu traduceri**: alătură-te [proiectului de pe Crowdin](https://crowdin.com/project/meeting-media-manager) și alege limba ta.
+- **Cu cod**: citește [ghidul de contribuție](https://github.com/sircharlo/meeting-media-manager/blob/master/CONTRIBUTING.md).
