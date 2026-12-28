@@ -1,6 +1,6 @@
 import type { IAudioMetadata } from 'music-metadata';
 import type { Stats } from 'node:fs';
-import type { ElectronApi, ElectronFsApi } from 'src/types';
+import type { Display, ElectronApi, ElectronFsApi } from 'src/types';
 import type { ParsedPath } from 'upath';
 
 // The demos run the app's renderer code in a plain browser page: no Electron
@@ -166,7 +166,23 @@ const fsAnswers = {
       : Promise.reject(noSuchFile(path)),
 } satisfies Partial<ElectronFsApi>;
 
+/** A screen of the demos' computer, side by side with the others. */
+const screen = (id: number, use: Partial<Display>) =>
+  ({
+    bounds: { height: 1080, width: 1920, x: (id - 1) * 1920, y: 0 },
+    id,
+    ...use,
+  }) as Display;
+
 const otherAnswers = {
+  // As in most halls: the operator's screen, and the TV.
+  getAllScreens: () =>
+    Promise.resolve([
+      screen(1, { mainWindow: true }),
+      screen(2, { mediaWindow: true }),
+    ]),
+  // Without it, the download button warns that the computer is offline.
+  isOnline: () => Promise.resolve(true),
   // Checked as the media list shows them, for tracks this computer can't
   // play (see checkMediaPlayback): the demos' videos have none to read.
   parseMediaFile: () =>

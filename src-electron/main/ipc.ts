@@ -162,6 +162,7 @@ import {
   focusMediaWindow,
   mediaWindowInfo,
   moveMediaWindow,
+  setMediaWindowPrefersWindowed,
 } from 'src-electron/main/window/window-media';
 import {
   createTimerWindow,
@@ -290,7 +291,14 @@ handleIpcSendSync('getSentryTagsSync', () => getSentryTags());
 
 handleIpcSend(
   'toggleMediaWindow',
-  async (_e, show: boolean, enableFadeTransitions = false) => {
+  async (
+    _e,
+    show: boolean,
+    enableFadeTransitions = false,
+    prefersWindowed = false,
+  ) => {
+    setMediaWindowPrefersWindowed(prefersWindowed === true);
+
     const win = mediaWindowInfo.mediaWindow;
     if (!win) return;
 

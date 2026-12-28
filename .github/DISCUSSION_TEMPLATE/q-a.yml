@@ -4,7 +4,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for asking! The [user guide](https://sircharlo.github.io/meeting-media-manager/user-guide) and the [FAQ](https://sircharlo.github.io/meeting-media-manager/faq) answer many questions, and so may [earlier discussions](https://github.com/sircharlo/meeting-media-manager/discussions/categories/q-a).
+        Thanks for asking! The [documentation](https://sircharlo.github.io/meeting-media-manager/) and the [FAQ](https://sircharlo.github.io/meeting-media-manager/faq) answer many questions, and so may [earlier discussions](https://github.com/sircharlo/meeting-media-manager/discussions/categories/q-a).
 
         If something in M³ doesn't work as it should, please [report a bug](https://github.com/sircharlo/meeting-media-manager/issues/new?template=bug_report.yml) instead.
 

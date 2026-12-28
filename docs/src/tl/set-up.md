@@ -27,6 +27,8 @@ Pagkatapos, ida-download ng M³ ang media para sa susunod na mga pulong.
 2. Sa M³, i-click ang button na may screen sa ibaba ng window.
 3. Sa `app:window-type`, piliin ang `app:full-screen`. Kung mahigit dalawa ang screen, piliin din kung alin ang para sa media.
 
+<AppPicture name="media-display" />
+
 Ipinapakita na ngayon ng TV ang taunang teksto. Ito ang nakikita ng lahat kapag walang ibang ipinapakita.
 
 Kung walang ganoong button, i-on ang [`app:enableMediaDisplayButton`](/settings-guide#media-display-button).

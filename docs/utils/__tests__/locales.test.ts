@@ -107,6 +107,10 @@ describe('Locales', () => {
         'utf-8',
       ),
       readFile(
+        resolve(__dirname, '../../.vitepress/theme/components/AppPicture.vue'),
+        'utf-8',
+      ),
+      readFile(
         resolve(__dirname, '../../.vitepress/theme/components/HomePage.vue'),
         'utf-8',
       ),

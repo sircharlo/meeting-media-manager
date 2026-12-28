@@ -1,6 +1,6 @@
 # Privacybeleid {#privacy-policy}
 
-Ingangsdatum: 22 december 2026
+Effective date: December 26, 2026
 
 Meeting Media Manager (M³) is een gratis opensource-app die door vrijwilligers is gemaakt. Dit beleid legt uit welke gegevens M³ verwerkt en waar ze naartoe gaan. Het geldt voor elke versie van M³: de installatieprogramma's en de portable versie van deze website, en de versies in de Microsoft Store en de Snap Store.
 
@@ -62,16 +62,17 @@ De beheerders van M³ gebruiken deze gegevens alleen om problemen te vinden en o
 Om zijn werk te doen, maakt M³ verbinding met de onderstaande servers. Zoals bij elke website die je bezoekt, kunnen deze servers het IP-adres van je computer zien.
 
 - **De officiële website van Jehovah's Getuigen** en de downloadservers ervan, om vergadermedia en publicaties te downloaden, en de informatie erover. Voor wat die website ontvangt, geldt het eigen privacybeleid van die website.
-- **GitHub**, waar M³ wordt gepubliceerd, om te controleren op updates van M³, ze te downloaden en te laten zien wat er nieuw in is. De versies uit de Microsoft Store en de Snap Store krijgen hun updates in plaats daarvan via hun store.
+- **GitHub**, where M³ is published, to check for and download updates of M³, to show what's new in it and its developers' announcements, and to find the date of the Memorial. De versies uit de Microsoft Store en de Snap Store krijgen hun updates in plaats daarvan via hun store.
 - **jsDelivr**, om de lettertypen te downloaden die sommige talen nodig hebben, en het onderdeel dat M³ gebruikt om PDF-bestanden te lezen.
 - **Apple, Cloudflare, icanhazip.com en ipify.org**, om te controleren of je computer met internet verbonden is.
 - **Cloudflare, of Apple als Cloudflare niet bereikbaar is**, om de juiste tijd op te halen, voor het geval de klok van je computer niet goed staat. Je kunt dit uitschakelen in de instellingen van M³.
+- **ip-api.com**, only when a download fails, to find out which country your computer is in. This helps M³ tell an expected problem from an error.
 - **Sentry**, om de diagnostische gegevens hierboven te versturen.
 
 M³ werkt ook samen met de volgende programma's en functies op je computer of in je lokale netwerk, als je ze gebruikt:
 
 - **Zoom:** M³ bestuurt de Zoom-app op je computer. Het stuurt zelf niets naar de servers van Zoom.
-- **OBS Studio:** M³ maakt verbinding met OBS Studio op je computer of in je lokale netwerk.
+- **OBS Studio:** M³ connects to OBS Studio on your computer.
 - **De weergave op afstand:** M³ draait een kleine webserver in je lokale netwerk, zodat een tablet of telefoon die je eraan hebt gekoppeld de vergadertimer, het aftellen tot de vergadering, de opgestoken handen in Zoom en, als je dat inschakelt, de foto of video in het mediavenster kan tonen (alleen dat bestand, alleen aan gekoppelde apparaten en alleen zolang het wordt getoond). Gekoppelde apparaten worden alleen op je computer onthouden.
 
 Als je de officiële website van Jehovah's Getuigen in het websitevenster van M³ weergeeft, werkt die zoals in een webbrowser.

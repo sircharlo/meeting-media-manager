@@ -15,6 +15,8 @@ Ouvrez M³ assez tôt pour pouvoir régler ce qui manquerait, par exemple une de
 
 Cliquez sur le bouton de lecture d'un élément. Il s'affiche aussitôt sur le téléviseur.
 
+<AppPicture name="main-window" />
+
 - **Une vidéo ou un cantique** laisse la place au texte de l'année à la fin. Pour l'arrêter avant, cliquez sur le bouton d'arrêt.
 - **Une image** reste affichée jusqu'à ce que vous l'arrêtiez ou que vous affichiez l'élément suivant.
 - **Pour agrandir une image**, utilisez les boutons sur sa miniature, ou maintenez la touche **Ctrl** enfoncée et tournez la molette de la souris. Faites ensuite glisser la miniature pour déplacer l'image.

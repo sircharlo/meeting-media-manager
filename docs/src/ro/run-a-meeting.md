@@ -15,6 +15,8 @@ Deschide M³ suficient de devreme ca să poți rezolva ce lipsește, de exemplu 
 
 Fă clic pe butonul de redare al unui element. Apare imediat pe televizor.
 
+<AppPicture name="main-window" />
+
 - **Un videoclip sau o cântare** lasă din nou loc textului anului când se termină. Ca să se termine mai devreme, fă clic pe butonul de oprire.
 - **O imagine** rămâne până când o oprești sau până când afișezi elementul următor.
 - **Ca să mărești o imagine**, folosește butoanele de pe miniatura ei sau ține apăsat **Ctrl** și rotește rotița mouse-ului. Apoi trage miniatura ca să muți imaginea.

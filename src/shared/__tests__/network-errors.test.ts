@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   isChromiumNetworkError,
   isFetchNetworkError,
+  isLoadReplaced,
   isLoadWithoutPage,
 } from '../network-errors';
 
@@ -54,6 +55,20 @@ describe('isLoadWithoutPage', () => {
   ])('tells a load without a page from a failed one: %o', (error, expected) => {
     expect(isLoadWithoutPage(error)).toBe(expected);
   });
+});
+
+describe('isLoadReplaced', () => {
+  it.each([
+    [{ code: 'ERR_ABORTED', errno: -3 }, true],
+    [{ code: 'ERR_FAILED', errno: -2 }, false],
+    [{ code: 'ERR_EMPTY_RESPONSE', errno: -324 }, false],
+    [undefined, false],
+  ])(
+    'tells a load another one replaced from the rest: %o',
+    (error, expected) => {
+      expect(isLoadReplaced(error)).toBe(expected);
+    },
+  );
 });
 
 describe('isFetchNetworkError', () => {

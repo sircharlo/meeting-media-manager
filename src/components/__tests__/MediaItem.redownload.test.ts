@@ -5,6 +5,7 @@ import { installQuasarPlugin } from 'app/test/vitest/helpers/install-quasar-plug
 import { installPinia } from 'app/test/vitest/mocks/pinia';
 import { downloadFileIfNeeded } from 'src/helpers/jw-media';
 import { getFileSizeIfExists } from 'src/utils/fs';
+import { dirname } from 'upath';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import MediaItem from '../media/MediaItem.vue';
@@ -59,17 +60,18 @@ afterEach(() => {
 
 describe('MediaItem - a song whose file is missing', () => {
   it('is downloaded again', async () => {
-    await mountSong('file:///cache/2026-12-27/sjjm_CHS_012_r720P.mp4');
+    const fileUrl = 'file:///C:/cache/2026-12-27/sjjm_CHS_012_r720P.mp4';
+    await mountSong(fileUrl);
 
     expect(downloadFileIfNeeded).toHaveBeenCalledWith({
-      dir: '/cache/2026-12-27',
+      dir: dirname(window.electronApi.fileUrlToPath(fileUrl)),
       filename: 'sjjm_CHS_012_r720P.mp4',
       url: STREAM_URL,
     });
   });
 
   it("isn't replaced with the usual version when it's one with pinyin", async () => {
-    await mountSong('file:///songs/sjjm_s-Pi_CHS_012_r720P.mp4');
+    await mountSong('file:///C:/songs/sjjm_s-Pi_CHS_012_r720P.mp4');
 
     expect(downloadFileIfNeeded).not.toHaveBeenCalled();
   });

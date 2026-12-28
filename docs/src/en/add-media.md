@@ -47,6 +47,8 @@ When a week is over, M³ deletes that week's folders **for everyone who shares t
 - **Remember when to show it**: with [`app:enableMediaItemNotes`](/settings-guide#enable-media-item-notes) turned on, write a note only you see, such as the speaker's last words before the video.
 - **Take back a mistake**: with [`app:enableMediaListUndo`](/settings-guide#enable-media-list-undo) turned on, press **Ctrl+Z**.
 
+<AppPicture name="item-menu" />
+
 On a day without a meeting, `app:edit-sections` lets you divide the list as you like, for a special program for example.
 
 ## Play only a part of a video {#trim}
@@ -62,6 +64,8 @@ To play the whole video again, click `app:reset` in the same view.
 ## Zoom in on a picture in advance {#zoom-in}
 
 Choose `app:media-prepare` in the picture's menu. Zoom with the mouse wheel, then drag the picture to what matters. It will show on the TV just like that.
+
+<AppPicture name="prepare" />
 
 ## Save the media to a folder {#export}
 

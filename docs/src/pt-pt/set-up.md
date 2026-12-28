@@ -27,6 +27,8 @@ Depois, o M³ descarrega a multimédia das próximas reuniões.
 2. No M³, clique no botão com um ecrã, na parte inferior da janela.
 3. Em `app:window-type`, escolha `app:full-screen`. Se houver mais de dois ecrãs, escolha também o que se destina à multimédia.
 
+<AppPicture name="media-display" />
+
 A televisão mostra agora o texto do ano. É isso que todos veem entre um item e outro.
 
 Se esse botão não existir, ative a opção [`app:enableMediaDisplayButton`](/settings-guide#media-display-button).

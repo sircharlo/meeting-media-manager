@@ -13,4 +13,4 @@ Antes de uma reunião em que alguém vai apresentar uma parte pelo Zoom, o M³ a
 
 Nada aqui é salvo, e nada é enviado para lugar nenhum. **Recomeçar** volta ao início, e você também pode experimentar a reunião do fim de semana. Para mostrar esta demonstração a alguém, envie o link desta página para essa pessoa.
 
-Para saber mais, veja [Etapas das partes no Zoom](/user-guide#zoom-part-steps) e [Ajudar a configurar o Zoom para participantes remotos](/settings-guide#zoom-display-setup-help).
+To learn more, see [When someone on Zoom has a part](/zoom-obs#remote-part) and [Help Set Up Zoom for Remote Participants](/settings-guide#zoom-display-setup-help).

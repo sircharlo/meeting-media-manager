@@ -47,6 +47,8 @@ Nā roto i te hō’ē pu’e ’ite i roto ia Dropbox, OneDrive, iCloud Drive �
 - **Ha’amana’o ’ahea e fa’a’ite ai**: ’ia fa’atupuhia [`app:enableMediaItemNotes`](/settings-guide#enable-media-item-notes), ’a pāpa’i i te hō’ē nota tā ’oe ana’e e ’ite, mai te mau ta’o hope’a a te ’ōrero hou te video.
 - **Fa’aāfaro i te hō’ē hape**: ’ia fa’atupuhia [`app:enableMediaListUndo`](/settings-guide#enable-media-list-undo), ’a pata i te **Ctrl+Z**.
 
+<AppPicture name="item-menu" />
+
 I te hō’ē mahana putuputura’a ’ore, nā roto i `app:edit-sections` e nehenehe ai tā ’oe e vāhi i te tāpura mai tā ’oe e hina’aro, ’ei hi’ora’a nō te hō’ē porotarama ta’a ’ē.
 
 ## Ha’uti i te hō’ē noa tuha’a o te video {#trim}
@@ -62,6 +64,8 @@ Nō te ha’uti fa’ahou i te video tā’āto’a, ’a pata i ni’a i `app:r
 ## Fa’arahi i te hō’ē hōho’a nā mua {#zoom-in}
 
 ’A mā’iti i `app:media-prepare` i roto i te tāpura o te hōho’a. ’A fa’arahi nā roto i te huira o te ’iore, i muri iho ’a tāhuti i te hōho’a i ni’a i te mea faufa’a. Mai te reira ïa tōna huru i ni’a i te ’āfata teata.
+
+<AppPicture name="prepare" />
 
 ## Vaiiho i te media i roto i te hō’ē pu’e ’ite {#export}
 

@@ -47,6 +47,8 @@ M³ 无法知道会发表哪一篇演讲，所以需要你自己添加它的媒�
 - **记住什么时候显示**：开启[`app:enableMediaItemNotes`](/settings-guide#enable-media-item-notes)后，可以写下只有你能看到的备注，例如讲者在视频开始前说的最后一句话。
 - **撤销错误操作**：开启[`app:enableMediaListUndo`](/settings-guide#enable-media-list-undo)后，按 **Ctrl+Z**。
 
+<AppPicture name="item-menu" />
+
 在没有聚会的日子，可以用`app:edit-sections`随意划分列表，例如用于特别节目。
 
 ## 只播放视频的一部分 {#trim}
@@ -62,6 +64,8 @@ M³ 无法知道会发表哪一篇演讲，所以需要你自己添加它的媒�
 ## 提前放大图片 {#zoom-in}
 
 在图片的菜单中选择`app:media-prepare`。用鼠标滚轮放大，然后拖动图片，让重要的部分显示出来。电视上显示的就会是这个样子。
+
+<AppPicture name="prepare" />
 
 ## 把媒体保存到文件夹 {#export}
 

@@ -6,7 +6,7 @@
   "compilerOptions": {
     "exactOptionalPropertyTypes": false,
     "noUncheckedSideEffectImports": false,
-    "types": ["node", "vite/client"]
+    "types": ["electron", "node", "vite/client"]
   },
   "include": [
     "../../.quasar/*.d.ts",

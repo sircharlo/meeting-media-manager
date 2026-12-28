@@ -47,6 +47,8 @@ Quand une semaine est terminée, M³ supprime les dossiers de cette semaine **po
 - **Vous rappeler quand l'afficher** : quand l'option [`app:enableMediaItemNotes`](/settings-guide#enable-media-item-notes) est activée, écrivez une note que vous seul verrez, comme les derniers mots de l'orateur avant la vidéo.
 - **Rattraper une erreur** : quand l'option [`app:enableMediaListUndo`](/settings-guide#enable-media-list-undo) est activée, appuyez sur **Ctrl+Z**.
 
+<AppPicture name="item-menu" />
+
 Un jour sans réunion, `app:edit-sections` vous permet de diviser la liste comme vous le voulez, pour un programme spécial par exemple.
 
 ## Lire seulement une partie d'une vidéo {#trim}
@@ -62,6 +64,8 @@ Pour lire à nouveau toute la vidéo, cliquez sur `app:reset` au même endroit.
 ## Agrandir une image à l'avance {#zoom-in}
 
 Choisissez `app:media-prepare` dans le menu de l'image. Agrandissez-la avec la molette de la souris, puis faites-la glisser jusqu'à ce qui compte. Elle s'affichera exactement ainsi sur le téléviseur.
+
+<AppPicture name="prepare" />
 
 ## Enregistrer les médias dans un dossier {#export}
 

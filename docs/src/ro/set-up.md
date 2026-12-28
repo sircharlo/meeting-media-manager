@@ -27,6 +27,8 @@ Apoi M³ descarcă conținutul media pentru întrunirile următoare.
 2. În M³, fă clic pe butonul cu un ecran din partea de jos a ferestrei.
 3. La `app:window-type`, alege `app:full-screen`. Dacă ai mai mult de două ecrane, alege și ecranul pentru conținutul media.
 
+<AppPicture name="media-display" />
+
 Televizorul afișează acum textul anului. Asta văd toți între două elemente.
 
 Dacă nu există un astfel de buton, activează opțiunea [`app:enableMediaDisplayButton`](/settings-guide#media-display-button).

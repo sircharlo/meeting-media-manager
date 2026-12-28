@@ -72,6 +72,12 @@ const AT_REST = {
 
 const mediaPlaying = reactive({ ...AT_REST });
 
+vi.mock('stores/app-settings', () => ({
+  useAppSettingsStore: () => ({
+    screenPreferences: { preferWindowed: false },
+  }),
+}));
+
 vi.mock('stores/current-state', () => ({
   useCurrentStateStore: () => ({ currentSettings, mediaPlaying }),
 }));

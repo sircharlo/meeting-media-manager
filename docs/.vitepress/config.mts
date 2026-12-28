@@ -13,8 +13,9 @@ import messages, { enabled, localeOptions } from './../locales/index.ts';
 import { loadAppSettings } from './../utils/app-settings.ts';
 import { showAppTexts } from './../utils/app-text.ts';
 import { CANONICAL_URL, GH_REPO, GH_REPO_URL } from './../utils/constants.ts';
+import { writeForwardingPages } from './../utils/forwarding-pages.ts';
 import { camelToKebabCase, kebabToCamelCase } from './../utils/general.ts';
-import { mapLocales, mapSearch } from './../utils/locales.ts';
+import { link, mapLocales, mapSearch } from './../utils/locales.ts';
 import { localizeMarkdownLinks } from './../utils/localize-links.ts';
 import { describePages } from './../utils/page-description.ts';
 import { hasPage, SRC_DIR } from './../utils/pages.ts';
@@ -55,6 +56,12 @@ const getCreatedDate = async (filePath: string) => {
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   base,
+  buildEnd: ({ outDir }) =>
+    writeForwardingPages(
+      outDir,
+      ['en', ...localeIndexes],
+      (locale, page) => `${base.slice(0, -1)}${link(locale, page)}`,
+    ),
   cleanUrls: true,
   head: [
     // Favicon variants

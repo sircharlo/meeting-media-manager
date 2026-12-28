@@ -13,4 +13,4 @@ Vor einer Zusammenkunft, in der jemand einen Programmpunkt per Zoom übernimmt, 
 
 Hier wird nichts gespeichert und nichts irgendwohin gesendet. Mit **Von vorne anfangen** beginnt die Demo noch einmal, und Sie können auch die Zusammenkunft am Wochenende ausprobieren. Wenn Sie diese Demo jemandem zeigen möchten, schicken Sie ihm einfach den Link zu dieser Seite.
 
-Mehr dazu erfahren Sie unter [Schritte für Programmpunkte per Zoom](/user-guide#zoom-part-steps) und [Hilfe beim Einrichten von Zoom für zugeschaltete Teilnehmer](/settings-guide#zoom-display-setup-help).
+To learn more, see [When someone on Zoom has a part](/zoom-obs#remote-part) and [Help Set Up Zoom for Remote Participants](/settings-guide#zoom-display-setup-help).
