@@ -10,7 +10,7 @@ M³ kann die Zeit für jeden Programmpunkt messen und sie auf einem Bildschirm, 
 
 ## Die Zeit einer Zusammenkunft messen {#time}
 
-- **Für die Zusammenkunft unter der Woche** geben Sie an, wie viele Programmpunkte jeder Abschnitt hat. M³ verteilt die Minuten darauf.
+- **Für die Zusammenkunft unter der Woche** übernimmt M³ die Programmpunkte aus dem Arbeitsheft der Woche, mit Titeln und Dauer. Kann M³ sie nicht lesen, fragt es, wie viele Programmpunkte jeder Abschnitt hat, und verteilt die Minuten darauf.
 - **Um die Dauer eines Programmpunkts zu ändern**, verwenden Sie die Schaltflächen **+** und **−**. Eine Warnung zeigt Ihnen, wenn die Zeiten der Programmpunkte eines Abschnitts nicht aufgehen.
 - **Starten Sie einen Programmpunkt**, wenn er beginnt. Zum nächsten kommen Sie mit einem Klick.
 - **Um die Programmpunkte immer zu sehen**, schalten Sie [`app:timerDockedPanel`](/settings-guide#timer-docked-panel) ein. Sie bleiben dann rechts im Fenster sichtbar.
