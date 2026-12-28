@@ -40,6 +40,12 @@ export const ZOOM_MEETING_ID_PATTERN = /^\d{9,11}$/;
 /** The setup assistant's id in the dialog-state store. */
 export const ZOOM_SETUP_ASSISTANT_DIALOG_ID = 'zoom-setup-assistant';
 
+/** Where M³ has a helper to operate Zoom with. */
+export const ZOOM_HELPER_PLATFORMS: ReadonlySet<string> = new Set([
+  'darwin',
+  'win32',
+]);
+
 /**
  * What the `diagnose` command checks in Zoom, with i18n keys for each check
  * and for how to fix it (shown by the setup assistant and the startup check).

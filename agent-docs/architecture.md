@@ -27,7 +27,7 @@ know where something lives.
   yet (`remote-view-controls-plan.md`, local only).
 - **Zoom integration**: Zoom Meeting Manager (helper automation: on Windows,
   meeting start, roles, audio settings, raised hands, post-meeting actions; on
-  macOS, everything but raised hands, window layout and the daily check so far),
+  macOS, everything but window layout),
   setup assistant, display-setup helper, self-test, meeting-missing/lost checks
   and shortcuts. Main logic in `src-electron/main/zoom-*.ts`; renderer helpers,
   stores and dialogs use the same `zoom-*` naming.

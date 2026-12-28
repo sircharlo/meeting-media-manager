@@ -19,7 +19,7 @@ import {
   canRunLive,
   createHelper,
   describePhases,
-  env,
+  launchMeeting,
   meetingId,
   openFakeMediaWindow,
   print,
@@ -76,16 +76,6 @@ const VISIBLE_ACTIONS = [
 ];
 const PARTICIPANTS_START_TIMEOUT_MS = 30_000;
 const PARTICIPANTS_JOIN_TIMEOUT_MS = 240_000;
-
-/** Opens the test meeting the way M³ does, with its passcode. */
-const launchMeeting = (id: string) => {
-  const query = new URLSearchParams({ confno: id.replaceAll(/\D/g, '') });
-  if (env.ZOOM_TEST_PASSCODE) query.set('pwd', env.ZOOM_TEST_PASSCODE);
-  spawn('rundll32', [
-    'url.dll,FileProtocolHandler',
-    `zoommtg://zoom.us/join?${query.toString()}`,
-  ]);
-};
 
 /** How many times the check asked before touching Zoom. */
 const asked = { times: 0 };

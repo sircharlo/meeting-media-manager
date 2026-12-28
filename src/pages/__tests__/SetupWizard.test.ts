@@ -40,9 +40,9 @@ vi.mock('src/utils/dialog-plugin', () => ({
 }));
 
 // What getRendererPlatform reads.
-const setPlatform = (windows: boolean) => {
-  Platform.is.win = windows;
-  Platform.is.mac = !windows;
+const setPlatform = (platform: 'linux' | 'mac' | 'win') => {
+  Platform.is.win = platform === 'win';
+  Platform.is.mac = platform === 'mac';
 };
 
 installQuasarPlugin();
@@ -74,8 +74,8 @@ const goToStep = async (step: number) => {
   await flushPromises();
 };
 
-const mountWizard = async ({ windows = true } = {}) => {
-  setPlatform(windows);
+const mountWizard = async (platform: 'linux' | 'mac' | 'win' = 'win') => {
+  setPlatform(platform);
   useCongregationSettingsStore().congregations = {
     [CONGREGATION_ID]: { ...defaultSettings },
   };
@@ -104,36 +104,39 @@ const click = async (label: string) => {
 };
 
 describe('SetupWizard, Zoom', () => {
-  it('offers the Zoom Meeting Manager on Windows, with its setup assistant', async () => {
-    const dispatchSpy = vi.spyOn(globalThis, 'dispatchEvent');
-    await mountWizard();
+  it.each(['mac', 'win'] as const)(
+    'offers the Zoom Meeting Manager on %s, with its setup assistant',
+    async (platform) => {
+      const dispatchSpy = vi.spyOn(globalThis, 'dispatchEvent');
+      await mountWizard(platform);
 
-    expect(text()).toContain('take care of Zoom around each meeting');
-    await click('Yes');
+      expect(text()).toContain('take care of Zoom around each meeting');
+      await click('Yes');
 
-    expect(settings().zoomMeetingManagerEnable).toBe(true);
-    expect(settings().zoomEnable).toBe(false);
-    expect(text()).toContain('The Zoom setup assistant checks your Zoom');
-    // No keyboard shortcut to enter, unlike the older integration.
-    expect(text()).not.toContain('Zoom screen sharing shortcut');
+      expect(settings().zoomMeetingManagerEnable).toBe(true);
+      expect(settings().zoomEnable).toBe(false);
+      expect(text()).toContain('The Zoom setup assistant checks your Zoom');
+      // No keyboard shortcut to enter, unlike the older integration.
+      expect(text()).not.toContain('Zoom screen sharing shortcut');
 
-    await click('Open setup assistant');
-    expect(dispatchSpy).toHaveBeenCalledWith(
-      expect.objectContaining({ type: 'openZoomSetupAssistant' }),
-    );
+      await click('Open setup assistant');
+      expect(dispatchSpy).toHaveBeenCalledWith(
+        expect.objectContaining({ type: 'openZoomSetupAssistant' }),
+      );
 
-    // What the assistant saves once it has learned the camera button...
-    settings().zoomVideoOnTitle = 'Stop Video';
-    settings().zoomVideoOffTitle = 'Start Video';
-    await flushPromises();
-    expect(text()).not.toContain('The Zoom Meeting Manager is set up.');
+      // What the assistant saves once it has learned the camera button...
+      settings().zoomVideoOnTitle = 'Stop Video';
+      settings().zoomVideoOffTitle = 'Start Video';
+      await flushPromises();
+      expect(text()).not.toContain('The Zoom Meeting Manager is set up.');
 
-    // ...and the microphone button.
-    settings().zoomMicOnTitle = 'Mute';
-    settings().zoomMicOffTitle = 'Unmute';
-    await flushPromises();
-    expect(text()).toContain('The Zoom Meeting Manager is set up.');
-  });
+      // ...and the microphone button.
+      settings().zoomMicOnTitle = 'Mute';
+      settings().zoomMicOffTitle = 'Unmute';
+      await flushPromises();
+      expect(text()).toContain('The Zoom Meeting Manager is set up.');
+    },
+  );
 
   it('lets Zoom be set up later, and turns it off when the answer is no', async () => {
     await mountWizard();
@@ -148,7 +151,7 @@ describe('SetupWizard, Zoom', () => {
   });
 
   it('keeps the screen-sharing shortcut integration where the Manager is unavailable', async () => {
-    await mountWizard({ windows: false });
+    await mountWizard('linux');
 
     expect(text()).not.toContain('take care of Zoom around each meeting');
     await click('Yes');
@@ -324,7 +327,7 @@ describe('SetupWizard, leaving before the end', () => {
 
   // Through the router, as in the app: its leave guard needs a RouterView.
   const mountInRouter = async () => {
-    setPlatform(true);
+    setPlatform('win');
     removedCaches.length = 0;
     useCongregationSettingsStore().congregations = {
       [CONGREGATION_ID]: { ...defaultSettings },
@@ -421,7 +424,7 @@ describe('SetupWizard, unfinished setup', () => {
     useCongregationSettingsStore().setupUnfinished[CONGREGATION_ID];
 
   const mountInRouter = async () => {
-    setPlatform(true);
+    setPlatform('win');
     useCongregationSettingsStore().congregations = {
       [CONGREGATION_ID]: { ...defaultSettings },
     };
@@ -503,7 +506,7 @@ describe('SetupWizard, another profile to set up', () => {
 
   // As in the main layout, whose page view gives each profile its wizard.
   const mountInPageView = async () => {
-    setPlatform(true);
+    setPlatform('win');
     removedCaches.length = 0;
     useCongregationSettingsStore().congregations = {
       [CONGREGATION_ID]: { ...defaultSettings },

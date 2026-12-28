@@ -37,7 +37,9 @@ describe('Zoom features by system', () => {
     'zoomMeetingManagerAutomateMeetingAudioSettings',
     'zoomMeetingManagerAutomatePostMeetingAudioSettings',
     'zoomMeetingManagerEnable',
+    'zoomMeetingManagerHandAlert',
     'zoomMeetingManagerMuteHostMicDuringMedia',
+    'zoomMeetingManagerStartupCheck',
   ] as const)('has %s on macOS', (setting) => {
     useMac(true);
     expect(isZoomSettingOn({ [setting]: true }, setting)).toBe(true);
@@ -46,12 +48,9 @@ describe('Zoom features by system', () => {
   });
 
   // Turned on in a profile set up on Windows.
-  it.each([
-    'zoomMeetingManagerHandAlert',
-    'zoomMeetingManagerStartupCheck',
-    'zoomMeetingManagerWindowLayout',
-  ] as const)('leaves %s alone on macOS, even turned on', (setting) => {
+  it('leaves the window layout alone on macOS, even turned on', () => {
     useMac(true);
-    expect(isZoomSettingOn({ [setting]: true }, setting)).toBe(false);
+    const setting = 'zoomMeetingManagerWindowLayout';
+    expect(isZoomSettingOn({ [setting]: true } as never, setting)).toBe(false);
   });
 });

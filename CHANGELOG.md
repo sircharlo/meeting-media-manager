@@ -8,7 +8,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 
 ### ✨ New Features
 
-- ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, and mute everyone in Zoom automatically on macOS too, in whichever language Zoom is, with the setup assistant's help. Raised hands and window layout stay on Windows only for now. _(beta)_
+- ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, mute everyone and act on raised hands in Zoom on macOS too, in whichever language Zoom is, with the setup assistant's help. Window layout stays on Windows only. _(beta)_
 
 ### 🛠️ Improvements and Tweaks
 

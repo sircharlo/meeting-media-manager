@@ -1734,7 +1734,7 @@
   "zoom-setup-layout-too-small": "This screen is too small for both windows at their smallest: Zoom keeps its minimum size, and M³ gets the rest.",
   "zoom-setup-layout-zoom-screen": "Zoom's screen",
   "zoom-setup-learn-again": "Learn again",
-  "zoom-setup-macos-limits": "On macOS, M³ can't tell you about raised hands or arrange the windows yet.",
+  "zoom-setup-macos-limits": "On macOS, M³ can't arrange the windows for you.",
   "zoom-setup-meeting-found": "Connected to your Zoom meeting",
   "zoom-setup-meeting-host-hint": "Start or join the meeting from the Zoom app, signed in as its host.",
   "zoom-setup-meeting-id-invalid": "That doesn't look like a Zoom meeting ID. It has 9 to 11 digits, like 123 4567 8901.",

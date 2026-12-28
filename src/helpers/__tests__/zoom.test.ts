@@ -1151,8 +1151,11 @@ describe('Zoom setup assistant', () => {
 
   it('sends the names learned so far with every action and keeps what the helper learns', async () => {
     Object.assign(currentSettings, {
+      zoomAskToUnmuteTitle: 'Ask to unmute',
       zoomJoinAudioTitle: null,
+      zoomLowerHandTitle: null,
       zoomMuteAllTitle: null,
+      zoomParticipantMuteTitle: null,
       zoomParticipantsButtonTitle: 'Participants',
       zoomParticipantsPanelTitle: null,
       zoomStopShareTitle: null,
@@ -1161,7 +1164,9 @@ describe('Zoom setup assistant', () => {
       diagnosis: { meeting: true },
       learned: {
         joinAudio: 'Join audio',
+        lowerHand: 'Lower hand',
         muteAll: 'Mute all',
+        participantMute: 'Mute',
         participantsPanel: 'Participants',
       },
       ok: true,
@@ -1172,10 +1177,13 @@ describe('Zoom setup assistant', () => {
 
     expect(zoomCommandMock).toHaveBeenCalledWith({
       titles: {
+        askToUnmute: 'Ask to unmute',
         joinAudio: null,
+        lowerHand: null,
         micOff: 'Unmute',
         micOn: 'Mute',
         muteAll: null,
+        participantMute: null,
         participants: 'Participants',
         participantsPanel: null,
         stopShare: null,
@@ -1184,7 +1192,9 @@ describe('Zoom setup assistant', () => {
     });
     expect(currentSettings).toMatchObject({
       zoomJoinAudioTitle: 'Join audio',
+      zoomLowerHandTitle: 'Lower hand',
       zoomMuteAllTitle: 'Mute all',
+      zoomParticipantMuteTitle: 'Mute',
       zoomParticipantsButtonTitle: 'Participants',
       zoomParticipantsPanelTitle: 'Participants',
     });

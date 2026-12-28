@@ -4,8 +4,7 @@ import { Platform } from 'quasar';
 import { settingsDefinitions } from 'src/constants/settings';
 
 // What the Zoom Meeting Manager does depends on the system: everything on
-// Windows, and on macOS, so far, everything but raised hands, the window
-// layout and the daily check.
+// Windows, and on macOS everything but the window layout.
 // The settings' `platforms` say which is which, so a feature that comes to
 // macOS only has to be added there.
 

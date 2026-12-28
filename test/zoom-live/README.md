@@ -24,6 +24,9 @@ desktop app on your computer:
   takes to answer once Zoom has started sharing (the "Sharing started"
   notification waits for that answer), whether Zoom really shares the media
   window and nothing else, and starting and stopping again.
+- `zoom-mac.live.test.ts` is the macOS counterpart of the two above: sharing
+  again and again, out of sight in the picker, from a minimized Zoom window,
+  the microphone and the participants while sharing, and side effects.
 - `zoom-hand.live.test.ts` covers raised hands: learning how Zoom marks one
   (with reactions on, and through Zoom's plain "Raise hand" button where
   they're turned off), learning again with the names M³ remembered, noticing
@@ -169,6 +172,34 @@ granted: `zoom-act.ps1` starts Zoom, joins and claims host, `probe.ps1`
 records the runner and Zoom's windows, `helper-requests.ps1` sends requests
 to the helper, and `summarize.mjs` and `report.mjs` turn the suites' reports
 (written by `ci-reporter.ts`) into the job summary and the issue.
+
+### On macOS
+
+`.github/workflows/zoom-compat-macos.yml` does the same on a Mac, for Zoom's
+Mac app, with an issue label of its own (`zoom-compat-macos`). What differs:
+
+- It runs `zoom-mac` (in place of `zoom-share` and `zoom-edge`, which work
+  Windows' own windows), then `zoom-startup`, `zoom` and `zoom-hand`.
+- The Mac has no camera, so the tests only pretend to switch it
+  (`ZOOM_TEST_NO_CAMERA`, `pretend-camera.ts`).
+- The microphone's and the camera's names are those in Zoom's menu bar
+  ("Mute audio"), not its toolbar's.
+- Its older versions come from Homebrew's history of the Zoom cask.
+- A pull request only runs it when it changes the Mac helper or the check, as
+  minutes on the Mac runners are few: run it by hand, with "all minors", for a
+  change to what both systems share.
+- `scripts/zoom-live/mac-tool.swift` is its stand-in media window and its hands
+  (`mac.ts`), and `scripts/zoom-ci/zoom-act-mac.sh` starts Zoom, joins and
+  claims host.
+- What each suite printed is only in the encrypted artifact:
+
+```sh
+openssl enc -d -aes-256-cbc -pbkdf2 -pass env:ZOOM_CI_ARTIFACT_KEY -in zoom-compat-macos-private.tgz.enc | tar xz
+```
+
+To run the tests on your own Mac, build the helper first
+(`node scripts/build-zoom-helper-mac.mjs`) and let the terminal control the
+computer (System Settings, Privacy & Security, Accessibility).
 
 ### What the check can't cover
 

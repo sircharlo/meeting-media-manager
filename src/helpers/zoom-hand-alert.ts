@@ -1,5 +1,6 @@
 import { i18n } from 'boot/i18n';
 import useTimer from 'src/composables/useTimer';
+import { ZOOM_HELPER_PLATFORMS } from 'src/constants/zoom';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { getRendererPlatform } from 'src/helpers/fs';
 import { createTemporaryNotification } from 'src/helpers/notifications';
@@ -46,7 +47,7 @@ let stopDisplaySync: (() => void) | undefined;
 export const isZoomHandAlertEnabled = () => {
   const settings = useCurrentStateStore().currentSettings;
   return (
-    getRendererPlatform() === 'win32' &&
+    ZOOM_HELPER_PLATFORMS.has(getRendererPlatform()) &&
     !!settings?.zoomMeetingManagerEnable &&
     !!settings?.zoomMeetingManagerHandAlert &&
     !!settings?.zoomHandRaisedPhrase

@@ -4,6 +4,15 @@ import { defineConfig } from 'vitest/config';
 
 import baseConfig from '../../vitest.config.mjs';
 
+// Zoom's windows differ too much for one suite: these work each system's own.
+const SUITES_OF_THE_OTHER_SYSTEM =
+  process.platform === 'darwin'
+    ? [
+        'test/zoom-live/zoom-edge.live.test.ts',
+        'test/zoom-live/zoom-share.live.test.ts',
+      ]
+    : ['test/zoom-live/zoom-mac.live.test.ts'];
+
 // The live Zoom test drives the real Zoom desktop app on this computer (see
 // test/zoom-live/README.md). It is deliberately not one of the projects in
 // the main Vitest config, so `yarn test:unit` and the regular CI never run
@@ -28,6 +37,7 @@ export default defineConfig({
     environmentOptions: {
       happyDOM: { settings: { fetch: { disableSameOriginPolicy: true } } },
     },
+    exclude: SUITES_OF_THE_OTHER_SYSTEM,
     fileParallelism: false,
     hookTimeout: 180_000,
     include: ['test/zoom-live/**/*.live.test.ts'],

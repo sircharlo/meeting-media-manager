@@ -746,39 +746,20 @@ const STEPS = [
 ] as const;
 type Step = (typeof STEPS)[number];
 
-// On macOS, M³ doesn't watch for raised hands or arrange windows yet, and finds
-// Share by its identifier. The microphone and the camera are found that way
-// too, but only their names tell whether they're on.
-const MAC_STEPS = [
-  'welcome',
-  'meeting',
-  'video',
-  'mic',
-  'share',
-  'automations',
-  'test',
-  'done',
-] as const satisfies readonly Step[];
+// On macOS, M³ doesn't arrange windows.
+const MAC_STEPS = STEPS.filter(
+  (candidate) => candidate !== 'layout' && candidate !== 'layout-split',
+);
 const onMac = isZoomOnMac();
 const ALL_STEPS: readonly Step[] = onMac ? MAC_STEPS : STEPS;
 
-const MAC_FEATURES = new Set([
-  'zoom-setup-feature-audio',
-  'zoom-setup-feature-launch',
-  'zoom-setup-feature-mute',
-  'zoom-setup-feature-share',
-]);
-const ALL_FEATURES = [
+const FEATURES = [
   { icon: 'mmm-arrow-outward', text: 'zoom-setup-feature-launch' },
   { icon: 'mmm-volume-off', text: 'zoom-setup-feature-mute' },
   { icon: 'mmm-groups', text: 'zoom-setup-feature-audio' },
   { icon: 'mmm-media-display-active', text: 'zoom-setup-feature-share' },
   { icon: 'mmm-microphone', text: 'zoom-setup-feature-hand' },
 ] as const;
-const FEATURES = ALL_FEATURES.filter(
-  ({ text }) => !onMac || MAC_FEATURES.has(text),
-);
-
 const VIDEO_CHOICES = [
   { icon: 'mmm-video', isOn: true, label: 'zoom-setup-video-on' },
   { icon: 'mmm-video-off', isOn: false, label: 'zoom-setup-video-off' },

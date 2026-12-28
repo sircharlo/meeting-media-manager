@@ -499,6 +499,7 @@ export interface SettingsValues {
   zoomMicOffTitle: null | string;
   zoomMicOnTitle: null | string;
   zoomMuteAllTitle: null | string;
+  zoomParticipantMuteTitle: null | string;
   zoomParticipantsButtonTitle: null | string;
   zoomParticipantsPanelTitle: null | string;
   zoomReactButtonTitle: null | string;

@@ -465,7 +465,12 @@ func toggleSwitch(_ control: ZoomSwitch) throws -> [String: Any] {
   let zoom = try Zoom.require()
   let before = try zoom.requireTitle(of: control)
   try zoom.requireAudio(control, before)
-  return ["after": try flip(zoom, control, from: before), "before": before]
+  let rowBefore = control.what == micSwitch.what ? ownMicLabel(zoom) : nil
+  let after = try flip(zoom, control, from: before)
+  if let rowBefore, waitUntil(2000, { ownMicLabel(zoom) ?? rowBefore != rowBefore }) {
+    ownMicLabels = [before: rowBefore, after: ownMicLabel(zoom) ?? ""]
+  }
+  return ["after": after, "before": before]
 }
 
 func switchTitle(_ control: ZoomSwitch) throws -> [String: Any] {
@@ -518,13 +523,24 @@ extension Zoom {
     return nil
   }
 
-  func type(_ key: CGKeyCode) {
+  /// Types a key into Zoom alone, whichever app is in front.
+  func type(_ key: CGKeyCode, _ modifiers: CGEventFlags = []) {
     for down in [true, false] {
-      CGEvent(keyboardEventSource: nil, virtualKey: key, keyDown: down)?
-        .postToPid(running.processIdentifier)
+      let event = CGEvent(keyboardEventSource: nil, virtualKey: key, keyDown: down)
+      if !modifiers.isEmpty { event?.flags = modifiers }
+      event?.postToPid(running.processIdentifier)
       usleep(40_000)
     }
   }
+}
+
+/// Runs with Zoom's toolbar shown for as long as it takes, if Zoom hides it.
+func withControlsShown<T>(_ zoom: Zoom, _ isShown: () -> Bool, _ run: () throws -> T) rethrows -> T {
+  let showControls = isShown() ? nil : zoom.showControlsItem
+  showControls?.press()
+  defer { if showControls != nil { zoom.showControlsItem?.press() } }
+  if showControls != nil { _ = waitUntil(5000, isShown) }
+  return try run()
 }
 
 func joinAudio() throws -> [String: Any] {
@@ -598,33 +614,31 @@ func leaveAudio() throws -> [String: Any] {
     throw ZoomActionError("mic-title-unrecognized:\(title)")
   }
   return try keepingFrontApp {
-    // Shown for as long as it takes, if Zoom hides its toolbar.
-    let showControls = zoom.audioMenuButton == nil ? zoom.showControlsItem : nil
-    showControls?.press()
-    defer { if showControls != nil { zoom.showControlsItem?.press() } }
-    guard waitUntil(5000, { zoom.audioMenuButton != nil }) else {
-      throw ZoomActionError("audio-menu-not-found:no menu arrows")
+    try withControlsShown(zoom, { zoom.audioMenuButton != nil }) {
+      guard zoom.audioMenuButton != nil else {
+        throw ZoomActionError("audio-menu-not-found:no menu arrows")
+      }
+      if zoom.audioMenu == nil { zoom.audioMenuButton?.press() }
+      do { try chooseLeaveAudio(zoom) } catch {
+        zoom.type(53)
+        throw error
+      }
+      var after = title
+      let left = waitUntil(waitTimeoutMs) {
+        after = zoom.title(of: micSwitch) ?? title
+        return after != title && zoom.audioJoined(after) != true
+      }
+      guard left else {
+        zoom.type(53)
+        throw ZoomActionError("audio-not-left")
+      }
+      learnedTitles["joinAudio"] = after
+      return ["changed": true]
     }
-    if zoom.audioMenu == nil { zoom.audioMenuButton?.press() }
-    do { try chooseLeaveAudio(zoom) } catch {
-      zoom.type(53)
-      throw error
-    }
-    var after = title
-    let left = waitUntil(waitTimeoutMs) {
-      after = zoom.title(of: micSwitch) ?? title
-      return after != title && zoom.audioJoined(after) != true
-    }
-    guard left else {
-      zoom.type(53)
-      throw ZoomActionError("audio-not-left")
-    }
-    learnedTitles["joinAudio"] = after
-    return ["changed": true]
   }
 }
 
-// MARK: - Participants
+// MARK: - Muting everyone
 
 let muteAllMenuId = "onMuteAll:"
 let unmuteAllMenuId = "onUnmuteAll:"
@@ -674,7 +688,417 @@ func askAllToUnmute() throws -> [String: Any] {
   return ["changed": true]
 }
 
+// MARK: - Participants list
+
+let participantsMenuId = "onManageParticipants:"
+let participantCellId = "ZMHCTableItemType_PANELIST"
+let anyCellIdPrefix = "ZMHCTableItemType"
+
+/// Someone in the list. Their buttons are, in order: the camera (if they have
+/// one), the microphone, and "Lower hand" while their hand is up.
+struct ParticipantRow {
+  let index: Int
+  /// The host's own row: the first of those in the meeting.
+  let isOwn: Bool
+  let cellId: String
+  let text: String
+  let name: String
+  let buttons: [El]
+  let buttonNames: [String]
+  /// What its icons say: on the host's own row, that their hand is up.
+  let marks: [String]
+
+  var inMeeting: Bool { cellId == participantCellId }
+
+  /// "Lower hand", or nil with the hand down. The camera and the microphone
+  /// are the only other buttons, so a third one can be nothing else.
+  var lowerHandIndex: Int? {
+    if isOwn { return nil }
+    if let known = knownTitles["lowerHand"], let index = buttonNames.firstIndex(of: known) {
+      return index
+    }
+    return buttons.count == 3 ? 2 : nil
+  }
+
+  func isHandRaised(_ phrase: String) -> Bool { marks.contains(phrase) || lowerHandIndex != nil }
+}
+
+/// The start of a row's text that is the participant's name, without what Zoom
+/// adds, such as "(Host, me)": as named by the row's "More options for <name>".
+func participantName(_ text: String, _ menuName: String) -> String {
+  if menuName.isEmpty || menuName.contains(text) { return text }
+  var name = text
+  while let open = name.lastIndex(where: { "(（".contains($0) }) {
+    name = String(name[..<open]).trimmingCharacters(in: .whitespaces)
+    if !name.isEmpty, menuName.contains(name) { return name }
+  }
+  return text
+}
+
+/// Nil for a row Zoom leaves empty, being scrolled out of view.
+func readParticipantRow(_ cell: El, _ index: Int, isOwn: Bool) -> ParticipantRow? {
+  let parts = cell.descendants(maxDepth: 3) { _ in true }
+  var text = ""
+  var menuName = ""
+  var buttons: [El] = []
+  var marks: [String] = []
+  for part in parts {
+    switch part.role {
+    case kAXStaticTextRole: if text.isEmpty { text = part.text(kAXValueAttribute) }
+    case kAXMenuButtonRole: menuName = part.name
+    case kAXButtonRole: if !part.name.isEmpty { buttons.append(part) }
+    default: if !part.name.isEmpty { marks.append(part.name) }
+    }
+  }
+  guard !text.isEmpty else { return nil }
+  return ParticipantRow(
+    index: index, isOwn: isOwn, cellId: cell.identifier, text: text, name: participantName(text, menuName),
+    buttons: buttons, buttonNames: buttons.map(\.name), marks: marks)
+}
+
+extension Zoom {
+  /// The participants list: in the meeting's window, or in one of its own
+  /// while sharing or once popped out.
+  var participantsList: El? {
+    for window in windows {
+      for area in window.children where area.role == kAXScrollAreaRole {
+        for outline in area.children where outline.role == kAXOutlineRole {
+          let cell = outline.elements(kAXRowsAttribute).first?.children.first
+          if cell?.identifier.hasPrefix(anyCellIdPrefix) == true { return outline }
+        }
+      }
+    }
+    return nil
+  }
+}
+
+func openParticipantsList(_ zoom: Zoom) throws -> El {
+  try zoom.requireMeeting()
+  if let open = zoom.participantsList { return open }
+  return try keepingFrontApp {
+    // Closes the list when it's open: pressed once, only when it isn't.
+    guard let item = zoom.menuItem(participantsMenuId), item.press() else {
+      throw ZoomActionError("participants-button-not-found")
+    }
+    var list: El?
+    _ = waitUntil(5000) {
+      list = zoom.participantsList
+      return list != nil
+    }
+    guard let list else {
+      try zoom.requireAnswer()
+      throw ZoomActionError("participants-not-found")
+    }
+    return list
+  }
+}
+
+func visibleRows(_ list: El) -> [ParticipantRow] {
+  let cells = list.elements(kAXRowsAttribute).map { $0.children.first }
+  let own = cells.firstIndex { $0?.identifier == participantCellId }
+  return cells.enumerated().compactMap { index, cell in
+    cell.flatMap { readParticipantRow($0, index, isOwn: index == own) }
+  }
+}
+
+func scroll(_ list: El, to position: Double) {
+  guard let bar = list.element(kAXParentAttribute)?.element(kAXVerticalScrollBarAttribute) else {
+    return
+  }
+  AXUIElementSetAttributeValue(
+    bar.raw, kAXValueAttribute as CFString, NSNumber(value: min(max(position, 0), 1)))
+  usleep(200_000)
+}
+
+/// Every row, scrolling through the list if it doesn't show them all.
+func allRows(_ list: El) -> [ParticipantRow] {
+  let count = list.elements(kAXRowsAttribute).count
+  let shown = visibleRows(list)
+  if shown.count >= count || shown.isEmpty { return shown }
+  var rows = Dictionary(shown.map { ($0.index, $0) }) { first, _ in first }
+  let pages = min(count / max(shown.count - 1, 1) + 1, 60)
+  for page in 0...pages where rows.count < count {
+    scroll(list, to: Double(page) / Double(pages))
+    for row in visibleRows(list) { rows[row.index] = row }
+  }
+  // Raised hands come first.
+  scroll(list, to: 0)
+  return rows.values.sorted { $0.index < $1.index }
+}
+
+/// The host's own microphone button in the open list, whose names are those of
+/// the other rows' too, unlike the menu's.
+func ownMicLabel(_ zoom: Zoom) -> String? {
+  guard let list = zoom.participantsList else { return nil }
+  return visibleRows(list).first { $0.isOwn }?.buttonNames.last
+}
+
+/// Own microphone labels by the menu's title at the time, from the assistant
+/// switching it: which one means unmuted is only known once the user said so.
+var ownMicLabels: [String: String] = [:]
+
+/// Learns "Mute" from the host's own row, whenever they're unmuted.
+func learnMuteLabel(_ zoom: Zoom) {
+  guard let micOn = knownTitles["micOn"] else { return }
+  var label = ownMicLabels[micOn]
+  if zoom.title(of: micSwitch) == micOn { label = ownMicLabel(zoom) ?? label }
+  guard let label, !label.isEmpty, label != knownTitles["participantMute"] else { return }
+  knownTitles["participantMute"] = label
+  learnedTitles["participantMute"] = label
+}
+
+func learnLowerHand(_ rows: [ParticipantRow]) {
+  guard knownTitles["lowerHand"] == nil else { return }
+  for row in rows {
+    guard let index = row.lowerHandIndex else { continue }
+    knownTitles["lowerHand"] = row.buttonNames[index]
+    learnedTitles["lowerHand"] = row.buttonNames[index]
+    return
+  }
+}
+
+func describe(_ row: ParticipantRow) -> [String: Any] {
+  [
+    "details": ([row.text] + row.marks + row.buttonNames).joined(separator: ", "),
+    "name": row.name,
+    "section": row.inMeeting ? "meeting" : "waiting",
+  ]
+}
+
+func participants(peek: Bool) throws -> [String: Any] {
+  let zoom = try Zoom.require()
+  try zoom.requireMeeting()
+  if peek, zoom.participantsList == nil { return [:] }
+  let rows = allRows(try openParticipantsList(zoom))
+  // A list being filled reads as empty: never as a meeting without anyone.
+  guard !rows.isEmpty else { throw ZoomActionError("participants-not-found") }
+  return ["participants": rows.map(describe)]
+}
+
+/// Whose hands are up. Read every second: only what the list shows, back at
+/// its top, where Zoom puts raised hands.
+func raisedHands(_ phrase: String) throws -> [String: Any] {
+  guard !phrase.isEmpty else { throw ZoomActionError("hand-phrase-not-learned") }
+  let zoom = try Zoom.require()
+  let list = try openParticipantsList(zoom)
+  var rows = visibleRows(list)
+  if !rows.contains(where: \.isOwn) {
+    scroll(list, to: 0)
+    rows = visibleRows(list)
+  }
+  guard !rows.isEmpty else { throw ZoomActionError("participants-not-found") }
+  learnLowerHand(rows)
+  if knownTitles["participantMute"] == nil { learnMuteLabel(zoom) }
+  var names: [String] = []
+  for row in rows where row.inMeeting && row.isHandRaised(phrase) && !names.contains(row.name) {
+    names.append(row.name)
+  }
+  return ["raisedHands": names]
+}
+
+/// The only one in the meeting with that name, scrolled into view.
+func requireRow(_ list: El, _ name: String) throws -> ParticipantRow {
+  guard !name.isEmpty else { throw ZoomActionError("participant-name-missing") }
+  let matches = allRows(list).filter { $0.inMeeting && $0.name == name }
+  guard let match = matches.first else { throw ZoomActionError("participant-not-found") }
+  guard matches.count == 1 else { throw ZoomActionError("participant-name-ambiguous") }
+  // Read again: its place in the list may have changed since.
+  let find = { visibleRows(list).first { $0.inMeeting && $0.name == name } }
+  if let row = find() { return row }
+  scroll(list, to: Double(match.index) / Double(max(list.elements(kAXRowsAttribute).count - 1, 1)))
+  guard let row = find() else { throw ZoomActionError("participant-not-found") }
+  return row
+}
+
+/// Someone's microphone button, and whether it says they're unmuted.
+func micButton(_ row: ParticipantRow) throws -> (button: El, name: String, unmuted: Bool) {
+  var indices = Array(row.buttons.indices)
+  if let lowerHand = row.lowerHandIndex { indices.removeAll { $0 == lowerHand } }
+  let mute = knownTitles["participantMute"]
+  let ask = knownTitles["askToUnmute"]
+  if let index = indices.first(where: { row.buttonNames[$0] == mute }) {
+    return (row.buttons[index], row.buttonNames[index], true)
+  }
+  if let index = indices.first(where: { row.buttonNames[$0] == ask }) {
+    return (row.buttons[index], row.buttonNames[index], false)
+  }
+  // Without audio, the only button could be the camera's.
+  guard indices.count == 2, ask == nil || mute == nil else {
+    throw ZoomActionError(
+      "participant-mic-button-not-found:\(row.buttonNames.joined(separator: " | "))")
+  }
+  // Whether it would mute or unmute can't be told yet.
+  guard mute != nil || ask != nil else { throw ZoomActionError("mic-titles-not-captured") }
+  let name = row.buttonNames[indices[1]]
+  return (row.buttons[indices[1]], name, mute == nil)
+}
+
+func setParticipantMic(_ request: [String: Any]) throws -> [String: Any] {
+  let name = request["name"] as? String ?? ""
+  let on = request["on"] as? Bool ?? false
+  let zoom = try Zoom.require()
+  let list = try openParticipantsList(zoom)
+  let row = try requireRow(list, name)
+  learnLowerHand([row])
+  // Before every press: Zoom's language may have changed.
+  learnMuteLabel(zoom)
+  if row.isOwn {
+    var result = try setSwitch(
+      micSwitch,
+      ["offTitle": knownTitles["micOff"] ?? "", "on": on, "onTitle": knownTitles["micOn"] ?? ""])
+    result["pressed"] = result["changed"]
+    return result
+  }
+  let mic = try micButton(row)
+  var result: [String: Any] = ["buttonTitle": mic.name, "changed": false, "pressed": false]
+  if let lowerHand = row.lowerHandIndex { result["lowerHandTitle"] = row.buttonNames[lowerHand] }
+  if !mic.unmuted { result["askToUnmuteTitle"] = mic.name }
+  if mic.unmuted == on { return result }
+  guard mic.button.press() else { throw ZoomActionError("participant-mic-button-not-pressed") }
+  result["pressed"] = true
+  // Muting changes the row at once; asking someone to unmute only sends them
+  // a request, so the row may well stay as it was.
+  result["changed"] = waitUntil(3000) {
+    guard let latest = visibleRows(list).first(where: { $0.name == name }) else { return false }
+    return latest.buttonNames != row.buttonNames
+  }
+  return result
+}
+
+func lowerParticipantHand(_ name: String, _ phrase: String) throws -> [String: Any] {
+  guard !phrase.isEmpty else { throw ZoomActionError("hand-phrase-not-learned") }
+  let zoom = try Zoom.require()
+  let list = try openParticipantsList(zoom)
+  let row = try requireRow(list, name)
+  guard row.isHandRaised(phrase) else { return ["changed": false] }
+  learnLowerHand([row])
+  if row.isOwn {
+    zoom.type(raiseHandKey, .maskAlternate)
+  } else {
+    guard let index = row.lowerHandIndex, row.buttons[index].press() else {
+      throw ZoomActionError("lower-hand-item-not-found")
+    }
+  }
+  let lowered = waitUntil(4000) {
+    guard let latest = visibleRows(list).first(where: { $0.name == name }) else { return false }
+    return !latest.isHandRaised(phrase)
+  }
+  guard lowered else { throw ZoomActionError("hand-not-lowered") }
+  var result: [String: Any] = ["changed": true]
+  if let index = row.lowerHandIndex { result["lowerHandTitle"] = row.buttonNames[index] }
+  return result
+}
+
+/// For the live tests.
+func inspectParticipant(_ name: String) throws -> [String: Any] {
+  let list = try openParticipantsList(try Zoom.require())
+  let row = try requireRow(list, name)
+  return ["buttons": row.buttonNames, "details": describe(row)["details"] ?? ""]
+}
+
+// MARK: - Raising a hand
+
+/// Zoom's shortcut for it is Option+Y.
+let raiseHandKey: CGKeyCode = 16
+let raisedHandEmoji = "✋"
+
+extension Zoom {
+  var reactButton: El? { meetingWindow?.children.first { $0.identifier == "react" } }
+  /// The entry of Zoom's reactions that raises or lowers the host's hand: the
+  /// one with the emoji that isn't a reaction itself. Those have identifiers
+  /// such as ":heart:", which tell their window from the participants list's,
+  /// whose count of raised hands has the emoji too.
+  var handEntry: El? {
+    for window in windows where window.identifier.isEmpty {
+      let buttons = window.descendants(maxDepth: 6) { $0.role == kAXButtonRole }
+      guard buttons.contains(where: { $0.identifier.hasPrefix(":") }) else { continue }
+      return buttons.first { $0.identifier.isEmpty && $0.name.contains(raisedHandEmoji) }
+    }
+    return nil
+  }
+}
+
+/// Opens Zoom's reactions, for what `use` does with the hand's entry.
+func withHandEntry(_ zoom: Zoom, _ use: (El) -> Void) {
+  withControlsShown(zoom, { zoom.reactButton != nil }) {
+    zoom.reactButton?.press()
+    if waitUntil(3000, { zoom.handEntry != nil }), let entry = zoom.handEntry { use(entry) }
+    if zoom.handEntry != nil { zoom.reactButton?.press() }
+    if !waitUntil(1000, { zoom.handEntry == nil }) { zoom.type(53) }
+  }
+}
+
+/// "✋ Lower hand, Option+Y" becomes "Lower hand".
+func handEntryLabel(_ name: String) -> String? {
+  let label = name.replacingOccurrences(of: raisedHandEmoji, with: "")
+    .split(whereSeparator: { ",，、".contains($0) }).first
+    .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+  return label?.isEmpty == false ? label : nil
+}
+
+/// Raises and lowers the host's own hand, to see how Zoom marks it. While it's
+/// up, Zoom's own entry to lower it reads as other people's rows do.
+func learnHandRaised() throws -> [String: Any] {
+  let zoom = try Zoom.require()
+  return try keepingFrontApp {
+    let list = try openParticipantsList(zoom)
+    scroll(list, to: 0)
+    let ownMarks = { Set(visibleRows(list).first { $0.isOwn }?.marks ?? []) }
+    guard waitUntil(2000, { visibleRows(list).contains(where: \.isOwn) }) else {
+      throw ZoomActionError("participants-not-found")
+    }
+    let before = ownMarks()
+    var added: Set<String> = []
+    let isRaised = {
+      added = ownMarks().subtracting(before)
+      return !added.isEmpty
+    }
+    zoom.type(raiseHandKey, .maskAlternate)
+    if !waitUntil(3000, isRaised) {
+      // Zoom's shortcuts can be changed or turned off.
+      withHandEntry(zoom) { $0.press() }
+      guard waitUntil(5000, isRaised) else {
+        try zoom.requireAnswer()
+        throw ZoomActionError("hand-not-raised")
+      }
+    }
+    let phrase = added.sorted()[0]
+    withHandEntry(zoom) { entry in
+      if let label = handEntryLabel(entry.name) { learnedTitles["lowerHand"] = label }
+      entry.press()
+    }
+    let isLowered = { !ownMarks().contains(phrase) }
+    if !waitUntil(3000, isLowered) {
+      zoom.type(raiseHandKey, .maskAlternate)
+      guard waitUntil(5000, isLowered) else { throw ZoomActionError("hand-not-lowered") }
+    }
+    learnMuteLabel(zoom)
+    return ["phrase": phrase]
+  }
+}
+
 // MARK: - Reading
+
+/// Whether everything M³ relies on is there, for the setup assistant and the
+/// check before a meeting.
+func diagnose() throws -> [String: Any] {
+  guard let zoom = Zoom.find() else { return ["meeting": false] }
+  try zoom.requireAnswer()
+  guard zoom.isSharing || zoom.meetingWindow != nil else { return ["meeting": false] }
+  let mic = zoom.title(of: micSwitch)
+  let video = zoom.title(of: videoSwitch)
+  let list = try? openParticipantsList(zoom)
+  return [
+    "audioJoined": zoom.audioJoined(mic) ?? (mic != nil),
+    // Only the host's and the co-hosts' menus have it.
+    "hostControls": zoom.menuItem(muteAllMenuId)?.isEnabled ?? false,
+    "meeting": true,
+    "participantsPanel": list != nil,
+    "toolbar": mic != nil && zoom.menuItem(shareMenuId) != nil,
+    "videoButton": video != nil,
+    "videoTitle": video ?? NSNull(),
+  ]
+}
 
 func meetingState() throws -> [String: Any] {
   guard let zoom = Zoom.find() else { return ["found": false, "sharing": false] }
@@ -745,18 +1169,27 @@ func handle(_ request: [String: Any]) throws -> [String: Any] {
   }
   // Can be taken away while the helper runs.
   guard AXIsProcessTrusted() else { throw ZoomActionError("macos-permission-missing") }
+  let name = request["name"] as? String ?? ""
+  let phrase = request["phrase"] as? String ?? ""
   let windowTitle = request["windowTitle"] as? String ?? ""
   // Null where M³ hasn't learned a name yet.
   knownTitles = (request["titles"] as? [String: Any] ?? [:]).compactMapValues { $0 as? String }
   learnedTitles = [:]
   switch type {
   case "ask-all-to-unmute": return try askAllToUnmute()
+  case "diagnose": return ["diagnosis": try diagnose()]
+  case "inspect-participant": return try inspectParticipant(name)
   case "join-audio": return try joinAudio()
+  case "learn-hand-raised": return try learnHandRaised()
   case "leave-audio": return try leaveAudio()
+  case "lower-participant-hand": return try lowerParticipantHand(name, phrase)
   case "mute-all": return try muteAll(allowSelfUnmute: request["allowSelfUnmute"] as? Bool ?? false)
   case "meeting": return ["meeting": try meetingState()]
   case "mic-title": return try switchTitle(micSwitch)
+  case "participants": return try participants(peek: request["peek"] as? Bool ?? false)
+  case "raised-hands": return try raisedHands(phrase)
   case "set-mic": return try setSwitch(micSwitch, request)
+  case "set-participant-mic": return try setParticipantMic(request)
   case "set-video": return try setSwitch(videoSwitch, request)
   case "snapshot": return ["snapshot": snapshot()]
   case "start-share": return try startShare(windowTitle)

@@ -234,7 +234,9 @@ const LEARNED_TITLE_SETTINGS: Partial<
   Record<keyof ZoomKnownTitles, keyof SettingsValues>
 > = {
   joinAudio: 'zoomJoinAudioTitle',
+  lowerHand: 'zoomLowerHandTitle',
   muteAll: 'zoomMuteAllTitle',
+  participantMute: 'zoomParticipantMuteTitle',
   participants: 'zoomParticipantsButtonTitle',
   participantsPanel: 'zoomParticipantsPanelTitle',
   stopShare: 'zoomStopShareTitle',
@@ -244,10 +246,13 @@ const LEARNED_TITLE_SETTINGS: Partial<
 const knownZoomTitles = (): ZoomKnownTitles => {
   const settings = getSettings();
   return {
+    askToUnmute: settings?.zoomAskToUnmuteTitle ?? null,
     joinAudio: settings?.zoomJoinAudioTitle ?? null,
+    lowerHand: settings?.zoomLowerHandTitle ?? null,
     micOff: settings?.zoomMicOffTitle ?? null,
     micOn: settings?.zoomMicOnTitle ?? null,
     muteAll: settings?.zoomMuteAllTitle ?? null,
+    participantMute: settings?.zoomParticipantMuteTitle ?? null,
     participants: settings?.zoomParticipantsButtonTitle ?? null,
     participantsPanel: settings?.zoomParticipantsPanelTitle ?? null,
     stopShare: settings?.zoomStopShareTitle ?? null,

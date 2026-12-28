@@ -948,10 +948,10 @@ describe('DialogZoomSetupAssistant', () => {
       (Platform.is as { mac?: boolean }).mac = false;
     });
 
-    it('sets up everything but raised hands and window layout', async () => {
+    it('sets up everything but the window layout', async () => {
       await mountAssistant();
-      expect(text()).toContain("M³ can't tell you about raised hands");
-      expect(text()).not.toContain('Tells you when someone raises their hand');
+      expect(text()).toContain("M³ can't arrange the windows for you");
+      expect(text()).toContain('Tells you when someone raises their hand');
 
       await click('Continue'); // welcome
       await typeMeetingId('987 654 3210');
@@ -959,12 +959,17 @@ describe('DialogZoomSetupAssistant', () => {
         expect(text()).toContain('Connected to your Zoom meeting'),
       );
       await click('Continue'); // meeting
+      expect(zoom.diagnoseZoom).toHaveBeenCalled();
+      await click('Continue'); // checks
       await click("Yes, it's on");
       expect(zoom.learnZoomVideoTitles).toHaveBeenCalledWith(true);
       await click('Continue'); // camera
       await click("No, it's muted");
       expect(zoom.learnZoomMicTitles).toHaveBeenCalledWith(false, false);
       await click('Continue'); // microphone
+      await click('Raise and lower my hand');
+      expect(zoom.learnZoomHandRaisedPhrase).toHaveBeenCalled();
+      await click('Continue'); // raised hands
       expect(text()).toContain('Sharing the media window');
       await click('Check sharing');
       await click('Continue'); // sharing
@@ -972,9 +977,10 @@ describe('DialogZoomSetupAssistant', () => {
         zoomMeetingManagerAutoLaunchMeeting: true,
         zoomMeetingManagerAutomateMediaSharing: true,
         zoomMeetingManagerAutomateMeetingAudioSettings: true,
-        zoomMeetingManagerHandAlert: false,
+        zoomMeetingManagerHandAlert: true,
       });
       await click('Continue'); // automations
+      expect(text()).not.toContain('Where the windows go');
       await click('Run the test');
       expect(zoom.runZoomSelfTest).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -994,12 +1000,9 @@ describe('DialogZoomSetupAssistant', () => {
       );
       await click('Continue');
       expect(text()).toContain('Camera button learned');
-      expect(text()).not.toContain('raised hand');
       await click('Finish');
 
       expect(settings().zoomMeetingManagerEnable).toBe(true);
-      expect(zoom.diagnoseZoom).not.toHaveBeenCalled();
-      expect(zoom.learnZoomHandRaisedPhrase).not.toHaveBeenCalled();
     });
 
     it('leads to System Settings when macOS keeps M³ from controlling Zoom', async () => {

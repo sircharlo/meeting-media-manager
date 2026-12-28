@@ -4,6 +4,8 @@ import type {
   SettingsValues,
 } from 'src/types';
 
+import { ZOOM_HELPER_PLATFORMS } from 'src/constants/zoom';
+
 // Features the "Did you know?" dialog (DialogFeatureNudge) can suggest to a
 // profile that isn't using them yet, in the order they're suggested. When
 // building a new feature, add it here if it's a good candidate: off by
@@ -78,7 +80,7 @@ export const FEATURE_NUDGES: FeatureNudge[] = [
     // Not for halls using the screen-sharing shortcut, which excludes it,
     // nor for OBS Studio setups doing more than showing media.
     isEligible: (context) =>
-      context.platform === 'win32' &&
+      ZOOM_HELPER_PLATFORMS.has(context.platform) &&
       !context.settings.zoomMeetingManagerEnable &&
       !context.settings.zoomEnable &&
       (!obsShowsMedia(context.settings) || hasSimpleObsSetup(context)),
@@ -169,7 +171,7 @@ export const FEATURE_NUDGES: FeatureNudge[] = [
     // The Zoom Meeting Manager without its raised-hand alert: the hands it
     // would list at the lectern, on the remote view.
     isEligible: ({ platform, settings }) =>
-      platform === 'win32' &&
+      ZOOM_HELPER_PLATFORMS.has(platform) &&
       settings.zoomMeetingManagerEnable &&
       !settings.zoomMeetingManagerHandAlert,
     title: 'feature-nudge-remote-view-hands-title',

@@ -99,6 +99,8 @@ build/ffmpeg/bin/
 build/startup-task-helper/
 # The macOS Zoom helper (scripts/build-zoom-helper-mac.mjs)
 build/zoom-helper-mac/
+# What the live Zoom tests use on macOS (scripts/zoom-live/mac-tool.swift)
+build/zoom-live/
 # A local Flatpak build (build/flatpak): flatpak-node-generator's sources and
 # flatpak-builder's state
 build/flatpak/generated-sources*.json

@@ -240,6 +240,9 @@ describe('FEATURE_NUDGES', () => {
       ),
     ).toBe(false);
     expect(eligible('remote-view-hands', { platform: 'darwin' }, zoom)).toBe(
+      true,
+    );
+    expect(eligible('remote-view-hands', { platform: 'linux' }, zoom)).toBe(
       false,
     );
     expect(eligible('remote-view-hands', { platform: 'win32' })).toBe(false);
@@ -284,9 +287,10 @@ describe('FEATURE_NUDGES', () => {
       obsPort: '4455',
     };
 
-    it('is suggested on Windows when no Zoom integration is on', () => {
+    it('is suggested on Windows and macOS when no Zoom integration is on', () => {
       expect(eligible('zoom')).toBe(true);
-      expect(eligible('zoom', { platform: 'darwin' })).toBe(false);
+      expect(eligible('zoom', { platform: 'darwin' })).toBe(true);
+      expect(eligible('zoom', { platform: 'linux' })).toBe(false);
       expect(eligible('zoom', {}, { zoomMeetingManagerEnable: true })).toBe(
         false,
       );

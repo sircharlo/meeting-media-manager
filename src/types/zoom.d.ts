@@ -234,12 +234,18 @@ export interface ZoomHelperStartResult {
  * command learns anew comes back in its result's `learned`.
  */
 export interface ZoomKnownTitles {
+  /** "Ask to unmute" on other people's rows (macOS). */
+  askToUnmute?: null | string;
   /** The first toolbar button while not joined to computer audio. */
   joinAudio?: null | string;
+  /** "Lower hand" on other people's rows (macOS). */
+  lowerHand?: null | string;
   micOff?: null | string;
   micOn?: null | string;
   /** The participants panel's "Mute all" button. */
   muteAll?: null | string;
+  /** "Mute" on the participants list's rows (macOS). */
+  participantMute?: null | string;
   /** The Participants button, in the toolbar or Zoom's "More" menu. */
   participants?: null | string;
   /**

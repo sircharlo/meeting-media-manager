@@ -26,6 +26,7 @@ import {
   ensureMeeting,
   env,
   meetingId,
+  onMac,
   print,
   ROOT,
   skipTurnedAway,
@@ -261,6 +262,17 @@ describe.skipIf(!canRunLive)('Zoom Meeting Manager, raised hands', () => {
       (found) => ({ more: found.more.length, toolbar: found.toolbar.length }),
     );
     report.note('entries', entries.value ?? null);
+
+    // Unmuted, the host's own row says "Mute" as the others' do, which M³
+    // learns on macOS (in the setup assistant, by switching the microphone).
+    if (onMac) {
+      await helper.request({
+        offTitle: titles.micOffTitle,
+        on: true,
+        onTitle: titles.micOnTitle,
+        type: 'set-mic',
+      });
+    }
 
     // --- Learning how Zoom marks a raised hand ------------------------------
     // Run 1 is what the setup assistant does from a fresh install: M³'s own
