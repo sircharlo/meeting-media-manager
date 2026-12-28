@@ -5,13 +5,14 @@ M³ poate afișa conținutul media pentru cei care asistă pe Zoom în același 
 ## De care ai nevoie? {#which}
 
 - **Doar Zoom, pe Windows**: folosește [Managerul întrunirilor Zoom](#zoom-manager). Partajează imaginea și sunetul și se ocupă de Zoom înainte, în timpul și după întrunire.
-- **Doar Zoom, pe Mac sau Linux**: folosește [scurtătura de partajare](#zoom-shortcut).
+- **Zoom alone, on a Mac**: use the [Zoom Meeting Manager](#zoom-manager) to share the media and take care of Zoom around the meeting, or the [sharing shortcut](#zoom-shortcut).
+- **Zoom alone, on Linux**: use the [sharing shortcut](#zoom-shortcut).
 - **OBS Studio trimite imaginea din sală către Zoom**: [conectează M³ la OBS Studio](#obs). M³ schimbă scenele pentru tine, dar nu transmite sunetul.
 - **OBS Studio, dar videoclipurile se văd sacadat sau nu au sunet pe Zoom**: folosește-le pe amândouă. [OBS Studio afișează imaginile, iar Zoom partajează videoclipurile](#both).
 
 ## Managerul întrunirilor Zoom {#zoom-manager}
 
-Pe Windows, M³ poate folosi butoanele din Zoom în locul tău: deschide întrunirea, pornește microfonul și camera, dezactivează microfoanele tuturor când începe întrunirea, le permite apoi să și le activeze și partajează conținutul media. Este o funcție nouă, încă în versiune beta.
+On Windows and macOS, M³ can work Zoom's buttons for you: open the meeting, turn on the microphone and the camera, mute everyone when the meeting starts, let them unmute afterwards, share the media, and tell you about raised hands. Arranging the windows is only on Windows. The first time Zoom shares sound on a Mac, it may ask for the Mac's administrator password, to install its audio device. Este o funcție nouă, încă în versiune beta.
 
 1. Deschide în Zoom întrunirea congregației tale, ca gazdă.
 2. În setări, la `app:integrations`, activează opțiunea [`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable).
