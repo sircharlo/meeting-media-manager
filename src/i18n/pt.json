@@ -872,6 +872,8 @@
   "page-range": "Páginas {first}-{last}",
   "paragraph": "Parágrafo",
   "paragraph-media-item-explain": "Este item de mídia é referenciado no parágrafo {value}",
+  "paragraph-number": "Paragraph {value}",
+  "paragraph-numbers": "Paragraphs {value}",
   "paragraphs-media-item-explain": "Este item de mídia é referenciado em parágrafos {value}",
   "part-duration-mismatch-warning": "A duração desta parte não corresponde ao tempo total reservado para esta seção.",
   "part-skipped": "Pulada",

@@ -872,6 +872,8 @@
   "page-range": "Páginas {first}-{last}",
   "paragraph": "Párrafo",
   "paragraph-media-item-explain": "Este archivo multimedia se menciona en el párrafo {value}",
+  "paragraph-number": "Paragraph {value}",
+  "paragraph-numbers": "Paragraphs {value}",
   "paragraphs-media-item-explain": "Este archivo multimedia se menciona en los párrafos {value}",
   "part-duration-mismatch-warning": "La duración de esta parte no coincide con el tiempo total asignado a esta sección.",
   "part-skipped": "Omitida",

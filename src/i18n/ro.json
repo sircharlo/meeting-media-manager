@@ -872,6 +872,8 @@
   "page-range": "Paginile {first}-{last}",
   "paragraph": "Paragraf",
   "paragraph-media-item-explain": "Acest element media este menționat în paragraful {value}",
+  "paragraph-number": "Paragraph {value}",
+  "paragraph-numbers": "Paragraphs {value}",
   "paragraphs-media-item-explain": "Acest element media este menționat în paragrafele {value}",
   "part-duration-mismatch-warning": "Durata acestei părți nu corespunde timpului total alocat secțiunii.",
   "part-skipped": "Omis",

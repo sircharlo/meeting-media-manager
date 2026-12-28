@@ -10,7 +10,7 @@ M³ poate cronometra fiecare parte, pe un ecran pe care îl vede vorbitorul sau 
 
 ## Cronometrează o întrunire {#time}
 
-- **Pentru întrunirea din timpul săptămânii**, spune câte părți are fiecare secțiune. M³ împarte minutele între ele.
+- **Pentru întrunirea din timpul săptămânii**, M³ ia părțile din caietul pentru întrunire al săptămânii, cu titlurile și duratele lor. Dacă nu le poate citi, întreabă câte părți are fiecare secțiune și împarte minutele între ele.
 - **Ca să schimbi durata unei părți**, folosește butoanele ei **+** și **−**. Un avertisment îți spune când duratele părților dintr-o secțiune nu corespund cu timpul prevăzut.
 - **Pornește fiecare parte** când începe. Următoarea este la un clic distanță.
 - **Ca să vezi mereu părțile**, activează opțiunea [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). Atunci rămân în partea dreaptă a ferestrei.

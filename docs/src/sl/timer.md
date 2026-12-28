@@ -10,7 +10,7 @@ M³ lahko meri čas posameznih točk na zaslonu, ki ga vidi govornik, ali na tab
 
 ## Merjenje časa med shodom {#time}
 
-- **Za shod med tednom** določi, koliko točk vsebuje posamezen razdelek. M³ mednje razdeli razpoložljive minute.
+- **Za shod med tednom** M³ prevzame točke iz delovnega zvezka za ta teden, skupaj z njihovimi naslovi in trajanjem. Če jih ne more prebrati, vpraša, koliko točk vsebuje posamezen razdelek, in mednje razdeli razpoložljive minute.
 - **Če želiš spremeniti trajanje točke**, uporabi gumba **+** in **−**. Opozorilo te obvesti, kadar seštevek trajanja točk ne ustreza času, dodeljenemu razdelku.
 - **Začni meriti čas**, ko se točka začne. Na naslednjo točko lahko preideš z enim klikom.
 - **Če želiš imeti seznam točk vedno pred očmi**, vklopi [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). Seznam bo nato stalno prikazan na desni strani okna.

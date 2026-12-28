@@ -872,6 +872,8 @@
   "page-range": "第 {first}-{last} 页",
   "paragraph": "段",
   "paragraph-media-item-explain": "此媒体项目在第 {value} 段中提到",
+  "paragraph-number": "Paragraph {value}",
+  "paragraph-numbers": "Paragraphs {value}",
   "paragraphs-media-item-explain": "此媒体项目在第 {value} 段中提到",
   "part-duration-mismatch-warning": "此节目部分的时长总和与该部分分配的总时间不一致。",
   "part-skipped": "已跳过",

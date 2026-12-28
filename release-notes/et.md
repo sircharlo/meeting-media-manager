@@ -4,6 +4,15 @@
 
 Täielik nimekiri versioonide vahelistest muudatustest on esitatud failis CHANGELOG.md GitHubis.
 
+## TULEVANE VERSIOON
+
+### ✨ Uued funktsioonid
+
+- ✨ **Meeting Timer**: Take the midweek meeting's parts from the week's workbook, with their titles, their number and their lengths, instead of asking how many parts each section has. Lengths and numbers of parts changed by hand are kept.
+- ✨ **Media List**: Group the midweek meeting's media under the title and length of the workbook part it goes with. A part whose media all comes from one publication has its title in that group's header, and media that several parts use is listed under each of them.
+- ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts.
+- ✨ **Media List**: Give the Watchtower Study the color of the week's article, as in the magazine.
+
 ## v26.12.5
 
 ### ✨ Uued funktsioonid
