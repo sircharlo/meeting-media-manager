@@ -872,6 +872,8 @@
   "page-range": "Seiten {first}-{last}",
   "paragraph": "Absatz",
   "paragraph-media-item-explain": "Auf dieses Medienelement wird in Absatz {value} verwiesen",
+  "paragraph-number": "Paragraph {value}",
+  "paragraph-numbers": "Paragraphs {value}",
   "paragraphs-media-item-explain": "Auf dieses Medienelement wird in den Absätzen {value} verwiesen",
   "part-duration-mismatch-warning": "Die Dauer dieses Programmpunkts entspricht nicht der für diesen Abschnitt vorgesehenen Gesamtzeit.",
   "part-skipped": "Übersprungen",
