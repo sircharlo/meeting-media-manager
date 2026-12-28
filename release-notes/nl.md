@@ -8,10 +8,11 @@ Voor de volledige lijst van wijzigingen tussen versies, zie ons CHANGELOG.md bes
 
 ### ✨ Nieuwe functies
 
-- ✨ **Meeting Timer**: Take the midweek meeting's parts from the week's workbook, with their titles, their number and their lengths, instead of asking how many parts each section has. Lengths and numbers of parts changed by hand are kept.
-- ✨ **Media List**: Group the midweek meeting's media under the title and length of the workbook part it goes with. A part whose media all comes from one publication has its title in that group's header, and media that several parts use is listed under each of them.
-- ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts.
-- ✨ **Media List**: Give the Watchtower Study the color of the week's article, as in the magazine.
+- ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, mute everyone and act on raised hands in Zoom on macOS too, in whichever language Zoom is, with the setup assistant's help. Window layout stays on Windows only. _(beta)_
+- ✨ **Vergadertimer**: De onderdelen van de doordeweekse vergadering komen uit het werkboek van de week, met hun titels, aantal en tijden, in plaats van dat er wordt gevraagd hoeveel onderdelen elke sectie heeft. Tijden en aantallen onderdelen die met de hand zijn aangepast, blijven behouden.
+- ✨ **Medialijst**: De media van de doordeweekse vergadering staan gegroepeerd onder de titel en de tijd van het onderdeel uit het werkboek waar ze bij horen. Als alle media van een onderdeel uit één publicatie komen, staat de titel in de kop van die groep, en media die bij meerdere onderdelen horen, staan onder elk daarvan.
+- ✨ **Medialijst**: De afbeeldingen van de Wachttoren-studie staan gegroepeerd onder de paragrafen waar ze bij horen, net als de onderdelen van de doordeweekse vergadering.
+- ✨ **Medialijst**: De Wachttoren-studie krijgt de kleur van het artikel van de week, net als in het tijdschrift.
 
 ## v26.12.5
 
