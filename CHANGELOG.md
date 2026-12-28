@@ -23,11 +23,14 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 ### 🐞 Bug Fixes
 
 - 🐞 **Media Display**: Show the Chinese publication titles in **Exclude videos from these publications during the Congregation Bible Study** as plain text, instead of with the HTML code of their pinyin, and find them when their title is typed.
+- 🐞 **Media Fetching**: Keep showing a publication's picture when the file M³ made from it is locked for a moment by another program, such as an antivirus, or can't be written again.
 - 🐞 **Media Display**: Keep the media window in the list of windows Zoom can share on macOS when it's full screen.
+- 🐞 **Media Import**: Guard against an unclear message when an added zip file is damaged or only partly downloaded: name the file, and say to copy or download it again.
 - 🐞 **Media Display**: Keep the media window **Windowed** when M³ restarts, or when a screen is connected or disconnected, if that's what was chosen, instead of making it full screen on the other screen.
 - 🐞 **Profiles**: Keep each profile's media in its own cache folder when switching between profiles, instead of carrying on with the previous profile's custom cache folder in one that has none, and guard against an error when switching while media is being fetched.
 - 🐞 **Meeting Schedule**: Pick up a congregation's upcoming schedule change from the official website again, and set it in the profile with its date, so it doesn't have to be entered by hand on each computer.
 - 🐞 **Meeting Schedule**: When checking for schedule updates while a schedule change is already set, say so with its date, instead of asking to check the internet connection and the congregation name.
+- 🐞 **Pinyin Songs**: Guard against saving the usual version of a song in the pinyin song folder, under the pinyin song's name, when an added pinyin song's file is missing.
 - 🐞 **Zoom Meeting Manager**: Keep muting and unmuting your microphone in Zoom when a screen share ends at that very moment, instead of showing an error.
 - 🐞 **Zoom Meeting Manager**: Guard against not recognizing the buttons on a participant's row when their hand is raised, on computers where Zoom presents the row's **More** button differently.
 - 🐞 **Pinyin Songs**: Keep the pinyin toggle on when M³ is closed with it on and started again, instead of showing it as off while the pinyin songs are still in use. Keep it in step with each profile's media when switching profiles.

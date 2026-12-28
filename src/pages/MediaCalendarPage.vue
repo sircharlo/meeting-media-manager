@@ -928,7 +928,12 @@ const downloadMemorialStreamSource = async (
   if (existingPath && (await pathExists(existingPath))) return;
 
   const fallbackFilename = basename(mediaItem.streamUrl);
-  const targetFilename = basename(existingPath || fallbackFilename);
+  // Its streamUrl is the usual version of a song, even for one with pinyin
+  const targetFilename = basename(
+    existingPath && !isPinyinSong(existingPath)
+      ? existingPath
+      : fallbackFilename,
+  );
 
   await downloadFileIfNeeded({
     dir: datedAdditionalMediaDir,
@@ -1875,6 +1880,23 @@ const finishImportedMediaItems = (mediaItemsToAdd: MediaItem[]) => {
  */
 const reportImportFailure = (error: unknown, file: File | string) => {
   const filepath = getLocalPathFromFileObject(file);
+  // A damaged or half-copied archive (MMM-V2-3F9): only a good copy of the
+  // file helps, so say that.
+  if (filepath && isArchive(filepath) && isIncompleteZipError(error)) {
+    log(
+      `Could not import ${filepath}: the archive is damaged or incomplete`,
+      'mediaCalendar',
+      'warn',
+      error,
+    );
+    createTemporaryNotification({
+      caption: t('media-cannot-open-notice-caption', 1),
+      message: t('media-cannot-open-notice', { name: basename(filepath) }),
+      timeout: 15_000,
+      type: 'negative',
+    });
+    return;
+  }
   createTemporaryNotification({
     caption: filepath ? basename(filepath) : filepath,
     message: t('fileProcessError'),
@@ -1889,17 +1911,6 @@ const reportImportFailure = (error: unknown, file: File | string) => {
   ) {
     log(
       `Could not import ${filepath} from a cloud/network path`,
-      'mediaCalendar',
-      'warn',
-      error,
-    );
-    return;
-  }
-  // A damaged or half-copied archive (MMM-V2-3F9): only a good copy of the
-  // file helps.
-  if (filepath && isArchive(filepath) && isIncompleteZipError(error)) {
-    log(
-      `Could not import ${filepath}: the archive is damaged or incomplete`,
       'mediaCalendar',
       'warn',
       error,
