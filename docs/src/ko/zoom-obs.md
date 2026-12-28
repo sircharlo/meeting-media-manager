@@ -5,13 +5,14 @@ M³는 TV에 미디어를 표시하면서 동시에 Zoom으로 참석한 사람�
 ## 어느 것이 필요합니까? {#which}
 
 - **Windows에서 Zoom만 사용하는 경우**: [Zoom 회의 관리자](#zoom-manager)를 사용하십시오. 화면과 소리를 공유하고, 집회 전후에 필요한 Zoom 작업도 처리합니다.
-- **Mac이나 Linux에서 Zoom만 사용하는 경우**: [공유 단축키](#zoom-shortcut)를 사용하십시오.
+- **Zoom alone, on a Mac**: use the [Zoom Meeting Manager](#zoom-manager) to share the media and take care of Zoom around the meeting, or the [sharing shortcut](#zoom-shortcut).
+- **Zoom alone, on Linux**: use the [sharing shortcut](#zoom-shortcut).
 - **OBS Studio가 왕국회관 영상을 Zoom으로 보내는 경우**: [M³를 OBS Studio에 연결하십시오](#obs). 장면은 자동으로 전환되지만 소리는 전달되지 않습니다.
 - **OBS Studio를 사용하는데 Zoom에서 동영상이 끊기거나 소리가 나지 않는 경우**: 둘 다 사용하십시오. [OBS Studio로 이미지를 보여 주고 Zoom으로 동영상을 공유합니다](#both).
 
 ## Zoom 회의 관리자 {#zoom-manager}
 
-Windows에서는 M³가 Zoom 버튼을 대신 조작할 수 있습니다. 회의를 열고, 마이크와 카메라를 켜고, 집회가 시작되면 모두 음소거하고, 집회 후에는 음소거를 해제할 수 있게 하고, 미디어를 공유합니다. 새로운 기능이며 아직 베타 버전입니다.
+On Windows and macOS, M³ can work Zoom's buttons for you: open the meeting, turn on the microphone and the camera, mute everyone when the meeting starts, let them unmute afterwards, share the media, and tell you about raised hands. Arranging the windows is only on Windows. The first time Zoom shares sound on a Mac, it may ask for the Mac's administrator password, to install its audio device. 새로운 기능이며 아직 베타 버전입니다.
 
 1. Zoom에서 회중의 회의를 호스트로 여십시오.
 2. 설정의 `app:integrations`에서 [`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable)을 켜십시오.

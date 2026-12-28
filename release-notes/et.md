@@ -8,10 +8,11 @@ Täielik nimekiri versioonide vahelistest muudatustest on esitatud failis CHANGE
 
 ### ✨ Uued funktsioonid
 
-- ✨ **Meeting Timer**: Take the midweek meeting's parts from the week's workbook, with their titles, their number and their lengths, instead of asking how many parts each section has. Lengths and numbers of parts changed by hand are kept.
-- ✨ **Media List**: Group the midweek meeting's media under the title and length of the workbook part it goes with. A part whose media all comes from one publication has its title in that group's header, and media that several parts use is listed under each of them.
-- ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts.
-- ✨ **Media List**: Give the Watchtower Study the color of the week's article, as in the magazine.
+- ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, mute everyone and act on raised hands in Zoom on macOS too, in whichever language Zoom is, with the setup assistant's help. Window layout stays on Windows only. _(beta)_
+- ✨ **Koosoleku taimer**: Nädalasisese koosoleku osad võetakse nädala töövihikust koos nende pealkirjade, arvu ja kestustega, selle asemel et küsida, mitu osa igas jaotises on. Käsitsi muudetud kestused ja osade arv jäävad alles.
+- ✨ **Meedialoend**: Nädalasisese koosoleku meedia on rühmitatud selle töövihiku osa pealkirja ja kestuse alla, mille juurde see kuulub. Kui kogu osa meedia on pärit ühest väljaandest, on osa pealkiri selle rühma päises, ja mitme osa juurde kuuluv meedia on näha neist igaühe all.
+- ✨ **Meedialoend**: Vahitorni-uurimise pildid on rühmitatud nende lõikude alla, mille juurde need kuuluvad, nagu nädalasisese koosoleku osadki.
+- ✨ **Meedialoend**: Vahitorni-uurimine on nädala artikli värvi, nagu ajakirjas.
 
 ## v26.12.5
 

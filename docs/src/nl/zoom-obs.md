@@ -5,13 +5,14 @@ M³ kan de media tegelijk op de tv tonen en aan degenen die de vergadering via Z
 ## Welke heb je nodig? {#which}
 
 - **Alleen Zoom, op Windows**: gebruik de [Zoom-vergaderbeheerder](#zoom-manager). Die deelt het beeld en het geluid, en regelt Zoom voor je rondom de vergadering.
-- **Alleen Zoom, op een Mac of Linux**: gebruik de [sneltoets om te delen](#zoom-shortcut).
+- **Zoom alone, on a Mac**: use the [Zoom Meeting Manager](#zoom-manager) to share the media and take care of Zoom around the meeting, or the [sharing shortcut](#zoom-shortcut).
+- **Zoom alone, on Linux**: use the [sharing shortcut](#zoom-shortcut).
 - **OBS Studio stuurt het beeld van de zaal naar Zoom**: [verbind M³ met OBS Studio](#obs). M³ wisselt dan van scène voor je, maar geeft het geluid niet door.
 - **OBS Studio, maar de video's haperen of hebben geen geluid op Zoom**: gebruik beide. [OBS Studio toont de afbeeldingen en Zoom deelt de video's](#both).
 
 ## Zoom-vergaderbeheerder {#zoom-manager}
 
-Op Windows kan M³ de knoppen van Zoom voor je bedienen: de vergadering openen, de microfoon en de camera aanzetten, iedereen dempen als de vergadering begint, deelnemers daarna toestaan hun dempen op te heffen en de media delen. Deze functie is nieuw en nog in bèta.
+On Windows and macOS, M³ can work Zoom's buttons for you: open the meeting, turn on the microphone and the camera, mute everyone when the meeting starts, let them unmute afterwards, share the media, and tell you about raised hands. Arranging the windows is only on Windows. The first time Zoom shares sound on a Mac, it may ask for the Mac's administrator password, to install its audio device. Deze functie is nieuw en nog in bèta.
 
 1. Open de Zoom-vergadering van je gemeente als host.
 2. Zet in de instellingen, onder `app:integrations`, [`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable) aan.

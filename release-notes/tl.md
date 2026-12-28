@@ -8,10 +8,11 @@ Para makita ang buong listahan ng mga pagbabago sa pagitan ng mga bersiyon, ting
 
 ### ✨ Mga Bagong Feature
 
-- ✨ **Meeting Timer**: Take the midweek meeting's parts from the week's workbook, with their titles, their number and their lengths, instead of asking how many parts each section has. Lengths and numbers of parts changed by hand are kept.
-- ✨ **Media List**: Group the midweek meeting's media under the title and length of the workbook part it goes with. A part whose media all comes from one publication has its title in that group's header, and media that several parts use is listed under each of them.
-- ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts.
-- ✨ **Media List**: Give the Watchtower Study the color of the week's article, as in the magazine.
+- ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, mute everyone and act on raised hands in Zoom on macOS too, in whichever language Zoom is, with the setup assistant's help. Window layout stays on Windows only. _(beta)_
+- ✨ **Timer ng Pulong**: Kinukuha ang mga bahagi ng pulong sa gitnang sanlinggo mula sa workbook para sa linggong iyon, kasama ang mga pamagat, bilang, at haba ng mga ito, sa halip na itanong kung ilan ang bahagi sa bawat seksiyon. Pinananatili ang haba at bilang ng mga bahagi na manu-manong binago.
+- ✨ **Listahan ng Media**: Nakagrupo ang media ng pulong sa gitnang sanlinggo sa ilalim ng pamagat at haba ng bahagi sa workbook kung saan ito kabilang. Kung galing sa iisang publikasyon ang lahat ng media ng isang bahagi, nasa header ng grupong iyon ang pamagat ng bahagi, at ang media na ginagamit sa ilang bahagi ay nakalista sa ilalim ng bawat isa sa mga ito.
+- ✨ **Listahan ng Media**: Nakagrupo ang mga larawan ng Pag-aaral sa Bantayan sa ilalim ng mga parapo kung saan kabilang ang mga ito, gaya ng mga bahagi ng pulong sa gitnang sanlinggo.
+- ✨ **Listahan ng Media**: Ginagamit ng Pag-aaral sa Bantayan ang kulay ng artikulo para sa linggong iyon, gaya ng nasa magasin.
 
 ## v26.12.5
 

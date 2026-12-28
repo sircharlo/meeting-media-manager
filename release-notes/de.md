@@ -8,10 +8,11 @@ Die vollständige Liste der Änderungen zwischen den Versionen finden Sie in uns
 
 ### ✨ Neue Funktionen
 
-- ✨ **Meeting Timer**: Take the midweek meeting's parts from the week's workbook, with their titles, their number and their lengths, instead of asking how many parts each section has. Lengths and numbers of parts changed by hand are kept.
-- ✨ **Media List**: Group the midweek meeting's media under the title and length of the workbook part it goes with. A part whose media all comes from one publication has its title in that group's header, and media that several parts use is listed under each of them.
-- ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts.
-- ✨ **Media List**: Give the Watchtower Study the color of the week's article, as in the magazine.
+- ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, mute everyone and act on raised hands in Zoom on macOS too, in whichever language Zoom is, with the setup assistant's help. Window layout stays on Windows only. _(beta)_
+- ✨ **Zusammenkunfts-Timer**: Die Programmpunkte der Zusammenkunft unter der Woche werden aus dem Arbeitsheft der Woche übernommen, mit Titeln, Anzahl und Dauer, statt zu fragen, wie viele Programmpunkte jeder Abschnitt hat. Von Hand geänderte Zeiten und Anzahlen von Programmpunkten bleiben erhalten.
+- ✨ **Medienliste**: Die Medien der Zusammenkunft unter der Woche werden unter dem Titel und der Dauer des Programmpunkts aus dem Arbeitsheft gruppiert, zu dem sie gehören. Stammen alle Medien eines Programmpunkts aus einer einzigen Publikation, steht sein Titel in der Kopfzeile dieser Gruppe, und Medien, die zu mehreren Programmpunkten gehören, werden unter jedem davon aufgeführt.
+- ✨ **Medienliste**: Die Bilder des Wachtturm-Studiums werden unter den Absätzen gruppiert, zu denen sie gehören, wie die Programmpunkte der Zusammenkunft unter der Woche.
+- ✨ **Medienliste**: Das Wachtturm-Studium erhält die Farbe des Artikels der Woche, wie in der Zeitschrift.
 
 ## v26.12.5
 

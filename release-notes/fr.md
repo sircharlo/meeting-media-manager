@@ -8,10 +8,11 @@ Pour la liste complète des changements entre les versions, consultez notre fich
 
 ### ✨ Nouvelles fonctionnalités
 
-- ✨ **Meeting Timer**: Take the midweek meeting's parts from the week's workbook, with their titles, their number and their lengths, instead of asking how many parts each section has. Lengths and numbers of parts changed by hand are kept.
-- ✨ **Media List**: Group the midweek meeting's media under the title and length of the workbook part it goes with. A part whose media all comes from one publication has its title in that group's header, and media that several parts use is listed under each of them.
-- ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts.
-- ✨ **Media List**: Give the Watchtower Study the color of the week's article, as in the magazine.
+- ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, mute everyone and act on raised hands in Zoom on macOS too, in whichever language Zoom is, with the setup assistant's help. Window layout stays on Windows only. _(beta)_
+- ✨ **Minuteur de réunion** : Les parties de la réunion de semaine viennent du cahier de la semaine, avec leurs titres, leur nombre et leurs durées, au lieu de demander combien de parties compte chaque section. Les durées et les nombres de parties modifiés à la main sont conservés.
+- ✨ **Liste des médias** : Les médias de la réunion de semaine sont regroupés sous le titre et la durée de la partie du cahier à laquelle ils correspondent. Quand tous les médias d'une partie viennent d'une même publication, son titre est dans l'en-tête de ce groupe, et les médias utilisés par plusieurs parties sont affichés sous chacune d'elles.
+- ✨ **Liste des médias** : Les images de l'Étude de La Tour de Garde sont regroupées sous les paragraphes auxquels elles correspondent, comme les parties de la réunion de semaine.
+- ✨ **Liste des médias** : L'Étude de La Tour de Garde prend la couleur de l'article de la semaine, comme dans la revue.
 
 ## v26.12.5
 

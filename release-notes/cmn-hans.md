@@ -8,10 +8,11 @@
 
 ### ✨ 新功能
 
-- ✨ **Meeting Timer**: Take the midweek meeting's parts from the week's workbook, with their titles, their number and their lengths, instead of asking how many parts each section has. Lengths and numbers of parts changed by hand are kept.
-- ✨ **Media List**: Group the midweek meeting's media under the title and length of the workbook part it goes with. A part whose media all comes from one publication has its title in that group's header, and media that several parts use is listed under each of them.
-- ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts.
-- ✨ **Media List**: Give the Watchtower Study the color of the week's article, as in the magazine.
+- ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, mute everyone and act on raised hands in Zoom on macOS too, in whichever language Zoom is, with the setup assistant's help. Window layout stays on Windows only. _(beta)_
+- ✨ **聚会计时器**：周中聚会的节目会从当周的聚会手册读取，包括标题、数目和时长，而不必询问每个部分有几个节目。手动更改过的节目时长和数目会保留。
+- ✨ **媒体列表**：周中聚会的媒体会归在聚会手册中相应节目的标题和时长之下。如果一个节目的媒体全都来自同一份出版物，节目的标题会显示在该媒体组的标题栏中；多个节目都用到的媒体会列在每个节目之下。
+- ✨ **媒体列表**：《守望台》研究班的图片会归在相应的段落之下，就像周中聚会的节目一样。
+- ✨ **媒体列表**：《守望台》研究班会采用当周课文的颜色，跟杂志一样。
 
 ## v26.12.5
 
