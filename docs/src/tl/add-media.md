@@ -34,7 +34,7 @@ Sa tulong ng isang folder sa Dropbox, OneDrive, iCloud Drive, o Google Drive, ma
 2. Gumagawa roon ang M³ ng folder para sa bawat darating na pulong, at petsa ng pulong ang pangalan nito, gaya ng `2026-03-25 Miyerkules`.
 3. Maglagay ng mga file sa folder ng isang pulong, mula sa anumang computer. Kusang idadagdag ang mga ito sa pulong na iyon.
 
-If a meeting's date changes, M³ moves its folder to the new date, with the files in it.
+Kapag nagbago ang petsa ng isang pulong, inililipat ng M³ ang folder nito sa bagong petsa, kasama ang mga file na nandoon.
 
 I-set ang folder na manatili sa computer ng Kingdom Hall, o "available offline", para naroon ang mga file nito kahit walang Internet.
 
