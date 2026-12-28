@@ -145,7 +145,7 @@ export const clearFetchCache = () => {
 
 // An AWS WAF bot challenge: a 2xx with no content, so `ok` alone can't
 // tell it apart from a real answer.
-const isWafChallengeResponse = (response: Response) =>
+export const isWafChallengeResponse = (response: Response) =>
   response.headers.get('x-amzn-waf-action') === 'challenge';
 
 /**

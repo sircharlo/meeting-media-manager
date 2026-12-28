@@ -1,0 +1,148 @@
+name: External API check
+
+# Once a week, asks the external APIs M³ depends on (the website's, GitHub's…)
+# for what M³ asks them, and compares the answers with what M³ reads. When one
+# has changed, it opens an issue with the external-api label, keeps it up to
+# date and closes it once it's fixed.
+#
+# - The checks: test/external-apis/checks.ts. They call M³'s own code, send
+#   about 70 requests, one at a time, and only ask for public things.
+# - What's done with the results: scripts/external-apis/report.mjs.
+#
+# Try it on your computer with `yarn test:external-apis`.
+
+on:
+  schedule:
+    - cron: '41 6 * * 2'
+  workflow_dispatch:
+  # Changes to the check itself: tries it, without touching the issue.
+  pull_request:
+    paths:
+      - '.github/workflows/external-apis.yml'
+      - 'scripts/external-apis/**'
+      - 'scripts/lib/github-issues.mjs'
+      - 'test/external-apis/**'
+
+concurrency:
+  group: external-apis-${{ github.event.pull_request.number || github.ref }}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Ask the external APIs
+    # Not on forks, nor for their pull requests.
+    if: >-
+      github.repository == 'sircharlo/meeting-media-manager' &&
+      (github.event_name != 'pull_request' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+      !startsWith(github.head_ref, 'mergify/merge-queue/')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          cache: 'yarn'
+
+      # The dependencies' install scripts aren't needed here.
+      - name: Install dependencies
+        env:
+          YARN_ENABLE_SCRIPTS: 'false'
+        run: yarn install --immutable --mode=skip-build
+
+      - name: Prepare Quasar
+        run: yarn quasar prepare
+
+      - name: Test the check itself
+        run: yarn vitest run --project quasar test/external-apis
+
+      - name: Ask the external APIs
+        id: ask
+        env:
+          EXTERNAL_APIS_REPORT: external-apis/report.json
+        run: yarn test:external-apis
+
+      - name: Sum up
+        if: always() && steps.ask.outcome != 'skipped'
+        env:
+          EXTERNAL_APIS_REPORT: external-apis/report.json
+        run: node scripts/external-apis/report.mjs summary
+
+      - name: Keep the results
+        if: always() && steps.ask.outcome != 'skipped'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: external-apis-report
+          path: external-apis/report.json
+          if-no-files-found: error
+          retention-days: 14
+
+  report:
+    name: Report
+    needs: check
+    # A failed check is what there is to report. Only the default branch's
+    # code decides about the issue.
+    if: >-
+      !cancelled() && needs.check.result != 'skipped' &&
+      github.event_name != 'pull_request' &&
+      github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      # Reads what the last run left.
+      actions: read
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+
+      # Without it, the check broke before it asked anything: this fails, and
+      # the issue stays as it is.
+      - name: Get the results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name external-apis-report --dir report
+
+      # Since when an API has been unreachable, and what the issue says. Kept
+      # as an artifact, as zoom-compat.yml does.
+      - name: Get what the last run left
+        env:
+          DEFAULT_BRANCH: master
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=external-apis-state&per_page=50" |
+            jq -r --arg branch "$DEFAULT_BRANCH" '[.artifacts[] | select(.expired == false and .workflow_run.head_branch == $branch and .workflow_run.repository_id == .workflow_run.head_repository_id)] | sort_by(.created_at) | last | .workflow_run.id // empty')
+          if [ -n "$run_id" ]; then
+            gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name external-apis-state --dir previous || echo "::warning::Couldn't get what run $run_id left."
+          fi
+
+      - name: Open, update or close the issue
+        env:
+          EXTERNAL_APIS_NEW_STATE: state.json
+          EXTERNAL_APIS_REPORT: report/report.json
+          EXTERNAL_APIS_STATE: previous/state.json
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/external-apis/report.mjs issue
+
+      - name: Leave it for the next run
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: external-apis-state
+          path: state.json
+          if-no-files-found: error
+          retention-days: 90
