@@ -143,7 +143,13 @@ struct Zoom {
   }
 
   var windows: [El] { app.elements(kAXWindowsAttribute) }
-  var meetingWindow: El? { windows.first { $0.identifier == mainWindowId } }
+  /// Before 7.1, it has no identifier: it's the one with people's pictures, or
+  /// with the button to leave.
+  var meetingWindow: El? {
+    let all = windows
+    return all.first { $0.identifier == mainWindowId }
+      ?? all.first { $0.identifier.isEmpty && $0.children.contains(where: isMeetingPart) }
+  }
   var isSharing: Bool { windows.contains { shareWindowTitles.contains($0.title) } }
 
   /// Zoom's version as M³ writes it: "7.3.0 (93366)" becomes "7.3.0.93366".
@@ -161,17 +167,23 @@ struct Zoom {
     return bar.descendants(maxDepth: 5) { $0.identifier == identifier }.first
   }
 
-  /// The window to pick what to share in: the one with tabs and lists that
-  /// isn't the meeting's. Its title is in Zoom's language.
+  /// The window to pick what to share in: besides the meeting's, the one with
+  /// two parts that scroll, what to share and how. Its title is in Zoom's
+  /// language, and it only has tabs since 7.2.
   var sharePicker: El? {
-    windows.first { window in
-      guard window.identifier.isEmpty, !shareWindowTitles.contains(window.title) else {
-        return false
-      }
-      let roles = Set(window.children.map(\.role))
-      return roles.contains(kAXTabGroupRole) && roles.contains(kAXScrollAreaRole)
+    let candidates = windows.filter {
+      $0.identifier.isEmpty && !shareWindowTitles.contains($0.title)
     }
+    let picker = candidates.first { window in
+      let areas = window.children.filter { $0.role == kAXScrollAreaRole }
+      return areas.count > 1 && areas.contains { !listsIn($0).isEmpty }
+    }
+    return picker == meetingWindow ? nil : picker
   }
+}
+
+func isMeetingPart(_ element: El) -> Bool {
+  element.identifier == "leave" || (element.role == kAXTabGroupRole && !element.name.isEmpty)
 }
 
 // MARK: - Putting back the app that was in front
@@ -547,11 +559,25 @@ func switchTitle(_ control: ZoomSwitch) throws -> [String: Any] {
 let audioButtonId = "audio"
 let audioWindowId = "audio_info_ta"
 
+/// Before 7.2, the window to join audio has no identifier: it's the small one
+/// whose buttons share a group with a checkbox, to join by itself next time.
+func isAudioWindow(_ window: El) -> Bool {
+  let parts = window.children
+  guard window.identifier.isEmpty, !parts.contains(where: { $0.role == kAXScrollAreaRole }) else {
+    return false
+  }
+  let groups = parts.filter { $0.role == kAXGroupRole }
+  guard groups.count == 1 else { return false }
+  let roles = groups[0].children.map(\.role)
+  return roles.contains(kAXCheckBoxRole) && roles.filter { $0 == kAXButtonRole }.count > 1
+}
+
 extension Zoom {
   /// The window that offers to join audio: its first button with a name
   /// joins, the next one tests the sound. Once joined, it has one to leave.
   var joinButton: El? {
-    let window = windows.first { $0.identifier == audioWindowId }
+    let all = windows
+    let window = all.first { $0.identifier == audioWindowId } ?? all.first(where: isAudioWindow)
     let buttons = window?.descendants(maxDepth: 4) {
       $0.role == kAXButtonRole && !$0.name.isEmpty
     }
@@ -715,6 +741,12 @@ let unmuteAllMenuId = "onUnmuteAll:"
 let muteAllWindowId = "ZPAlertManager.muteAllAlert"
 let allowUnmuteId = "ZMAllowParticipantsUnmuteID"
 
+/// Before 7.3, the window has no identifier, but its checkbox does.
+func isMuteAllWindow(_ window: El) -> Bool {
+  window.identifier == muteAllWindowId
+    || window.children.contains { $0.identifier == allowUnmuteId }
+}
+
 /// Only the host's menus have these.
 func requireHostItem(_ zoom: Zoom, _ menuId: String, _ missing: String) throws -> El {
   try zoom.requireMeeting()
@@ -725,7 +757,7 @@ func requireHostItem(_ zoom: Zoom, _ menuId: String, _ missing: String) throws -
 func muteAll(allowSelfUnmute: Bool) throws -> [String: Any] {
   let zoom = try Zoom.require()
   let item = try requireHostItem(zoom, muteAllMenuId, "mute-all-button-not-found")
-  let findDialog = { zoom.windows.first { $0.identifier == muteAllWindowId } }
+  let findDialog = { zoom.windows.first(where: isMuteAllWindow) }
   if findDialog() == nil { item.press() }
   guard waitUntil(5000, { findDialog() != nil }), let dialog = findDialog() else {
     try zoom.requireAnswer()

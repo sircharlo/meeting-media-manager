@@ -222,10 +222,13 @@ jobs:
         zoom-version: ${{ fromJSON(needs.version.outputs.versions) }}
     runs-on: windows-latest
     timeout-minutes: 90
-    # One run at a time in the test meeting.
+    # One run at a time in the test meeting, on either system.
+    # The others wait their turn: without queue, a job that starts waiting
+    # cancels the one that was.
     concurrency:
       group: zoom-test-meeting
       cancel-in-progress: false
+      queue: max
     # For the report, which only runs for a single version.
     outputs:
       fingerprint: ${{ steps.summary.outputs.fingerprint }}

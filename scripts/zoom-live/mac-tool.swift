@@ -81,8 +81,19 @@ func press(_ element: AXUIElement?, _ what: String) {
   AXUIElementPerformAction(element, kAXPressAction as CFString)
 }
 
+/// Zoom's meeting window has no identifier before 7.1: as M³'s helper does, it's
+/// told by people's pictures, or the button to leave.
+func isMeetingWindow(_ window: AXUIElement) -> Bool {
+  if text(window, kAXIdentifierAttribute) == "zm.meeting.window.main" { return true }
+  return children(window).contains { part in
+    text(part, kAXIdentifierAttribute) == "leave"
+      || (text(part, kAXRoleAttribute) == kAXTabGroupRole
+        && !text(part, kAXDescriptionAttribute).isEmpty)
+  }
+}
+
 func setMinimized(_ minimized: Bool) {
-  let main = windows().first { text($0, kAXIdentifierAttribute) == "zm.meeting.window.main" }
+  let main = windows().first(where: isMeetingWindow)
   guard let main else { fail("no meeting window") }
   AXUIElementSetAttributeValue(
     main, kAXMinimizedAttribute as CFString, minimized ? kCFBooleanTrue : kCFBooleanFalse)

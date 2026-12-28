@@ -191,9 +191,12 @@ jobs:
     runs-on: groundbox-macos-6vcpu
     timeout-minutes: 40
     # One run at a time in the test meeting, on either system.
+    # The others wait their turn: without queue, a job that starts waiting
+    # cancels the one that was.
     concurrency:
       group: zoom-test-meeting
       cancel-in-progress: false
+      queue: max
     outputs:
       fingerprint: ${{ steps.summary.outputs.fingerprint }}
       result: ${{ steps.summary.outputs.result }}
@@ -269,7 +272,9 @@ jobs:
               sudo sqlite3 "$home/Library/Application Support/com.apple.TCC/TCC.db" "insert or replace into access (service,client,client_type,auth_value,auth_reason,auth_version,indirect_object_identifier,flags) values ('$service','us.zoom.xos',0,2,4,1,'UNUSED',0)"
             done
           done
-          sudo killall tccd || true
+          # The service behind these permissions can lose its database when it's
+          # written to, and then refuses everything. It ignores a polite stop.
+          sudo killall -9 tccd || true
 
       - name: Set up Node
         id: node
@@ -294,7 +299,13 @@ jobs:
           node scripts/build-zoom-helper-mac.mjs
           mkdir -p build/zoom-live
           xcrun swiftc scripts/zoom-live/mac-tool.swift -o build/zoom-live/mac-tool
-          build/zoom-helper-mac/zoom-helper <<< '{"id":1,"type":"ping","echo":"hi"}' | tee /dev/stderr | grep -q '"echo":"hi"'
+          for attempt in 1 2 3; do
+            if build/zoom-helper-mac/zoom-helper <<< '{"id":1,"type":"ping","echo":"hi"}' | tee /dev/stderr | grep -q '"echo":"hi"'; then exit 0; fi
+            echo "The helper didn't answer (attempt $attempt): restarting macOS's permission service"
+            sudo killall -9 tccd || true
+            sleep 3
+          done
+          exit 1
 
       - name: Start Zoom
         id: start
