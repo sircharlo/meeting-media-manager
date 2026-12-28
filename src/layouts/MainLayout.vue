@@ -200,6 +200,10 @@ import {
 import { toggleMediaWindowVisibility } from 'src/helpers/mediaPlayback';
 import { triggerMediaWindowAutoHide } from 'src/helpers/mediaWindowAutoHide';
 import {
+  getMeetingFolderPlan,
+  moveMeetingFolders,
+} from 'src/helpers/meeting-folders';
+import {
   syncMemorialDate,
   updateMemorialDates,
 } from 'src/helpers/memorial-date';
@@ -2056,6 +2060,12 @@ watch(
     }
   },
 );
+
+// A meeting's folder in the shared folder follows its date, whatever moved it:
+// the schedule, a coming change to it or a circuit overseer's visit.
+watch(getMeetingFolderPlan, (newPlan, oldPlan) => {
+  void moveMeetingFolders(oldPlan, newPlan);
+});
 
 watch(
   () => [currentCongregation.value, currentSettings.value?.coWeek],

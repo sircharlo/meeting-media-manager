@@ -148,6 +148,10 @@ import {
   getExportedFilenamePlacement,
   getWatchedMediaSectionInfo,
 } from './media-sections';
+import {
+  applyPendingMeetingFolderMoves,
+  removeUnusedMovedMeetingFolders,
+} from './meeting-folders';
 
 const {
   basename,
@@ -209,6 +213,10 @@ export const ensureWatchedMeetingDayFolders = async () => {
     // mkdir against a path that was never a real directory to begin with.
     if (!(await isUsablePath(watchFolder))) return;
 
+    // First, so that a meeting whose date changed keeps its folder instead of
+    // getting a new one.
+    await applyPendingMeetingFolderMoves();
+
     const jwStore = useJwStore();
     const days = jwStore.lookupPeriod[currentCongregation] ?? [];
     const meetingDays = days.filter((day) => {
@@ -241,6 +249,7 @@ export const ensureWatchedMeetingDayFolders = async () => {
       const folderName = getDatedFolderName(folderDate, weekdays);
       await ensureDir(join(watchFolder, folderName)); // NOSONAR: sequential - avoid flooding the network drive
     }
+    await removeUnusedMovedMeetingFolders();
   } catch (error) {
     if (
       watchFolder &&

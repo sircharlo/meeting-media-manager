@@ -196,6 +196,10 @@ vi.mock('stores/jw', () => ({
   useJwStore: () => jwStore,
 }));
 
+vi.mock('../meeting-folders', () => ({
+  applyPendingMeetingFolderMoves: vi.fn(async () => undefined),
+  removeUnusedMovedMeetingFolders: vi.fn(async () => undefined),
+}));
 vi.mock('../media-sections', () => ({
   createMeetingSections: vi.fn(),
 }));

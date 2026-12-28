@@ -690,6 +690,7 @@
   "mediaRetrievalAndPlaybackDescription": "How media is fetched, filtered, played back, exported and stored",
   "medium": "Medium",
   "meeting-current-schedule-updated": "The current meeting schedule has been synchronized from the official website.",
+  "meeting-folder-both-dates-have-files": "The meeting of {oldDate} is on {newDate} now, but the shared folder has files for both dates. Move the files you still need to the folder for {newDate}.",
   "meeting-future-schedule-updated": "Future meeting schedule changes have been synchronized from the official website.",
   "meeting-media-manager": "Meeting Media Manager",
   "meeting-part": "Meeting part",
