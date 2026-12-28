@@ -29,6 +29,14 @@ Az M³ bármelyik rendszeren használni tudja a Zoom billentyűparancsát a mego
 2. Az M³ beállításaiban, az `app:integrations` alatt kapcsolja be a [`app:zoomEnable`](/settings-guide#enable-zoom) beállítást, és adja meg ugyanazt a billentyűparancsot.
 3. Játsszon le egy videót. Az első alkalommal a Zoom megkérdezi, mit osszon meg: válassza ki azt a képernyőt vagy ablakot, amelyen a média látható, és kapcsolja be a **Share sound** (hang megosztása) lehetőséget.
 
+Macen a macOS-nek is engedélyeznie kell, hogy az M³ más programokban billentyűket nyomjon le. Ha a Zoomban nem történik semmi, nyissa meg a **Rendszerbeállítások**, majd az **Adatvédelem és biztonság** részt:
+
+- **macOS 27.3 és újabb**: nyissa meg a(z) **System & App Protection Override** részt, kattintson a **+** gombra, adja hozzá a Meeting Media Manager alkalmazást, kattintson a **Choose Apps** gombra, és válassza ki a Zoomot.
+- **macOS 27.0–27.2**: nyissa meg a **Device Control and Data Access** részt, és kapcsolja be a Meeting Media Manager alkalmazást.
+- **macOS 26 és régebbi**: nyissa meg a **Kisegítő lehetőségek** részt, és kapcsolja be a Meeting Media Manager alkalmazást.
+
+Ezután lépjen ki az M³-ból, és nyissa meg újra.
+
 Az összejövetel alatt hagyja, hogy az M³ állítsa le a megosztást. Ha Ön állítja le a Zoomban, az M³ nem tud róla, és a következő elemnél az ellenkezője történik annak, amit várna.
 
 ## OBS Studio {#obs}
