@@ -280,9 +280,12 @@ jobs:
       - name: Install dependencies
         id: deps
         timeout-minutes: 8
+        # Their install scripts aren't needed here.
+        env:
+          YARN_ENABLE_SCRIPTS: 'false'
         run: |
           corepack enable
-          yarn install --immutable
+          yarn install --immutable --mode=skip-build
           yarn quasar prepare
 
       - name: Start M³'s Zoom helper

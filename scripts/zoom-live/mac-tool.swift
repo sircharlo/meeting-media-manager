@@ -68,6 +68,14 @@ func find(
   return nil
 }
 
+/// Whether one of an element's names starts with one of the texts.
+func isNamed(_ element: AXUIElement, _ texts: [String]) -> Bool {
+  let names = [kAXTitleAttribute, kAXDescriptionAttribute, kAXIdentifierAttribute].map {
+    text(element, $0)
+  }
+  return names.contains { name in texts.contains { name.hasPrefix($0) } }
+}
+
 func press(_ element: AXUIElement?, _ what: String) {
   guard let element else { fail("\(what) not found") }
   AXUIElementPerformAction(element, kAXPressAction as CFString)
@@ -135,9 +143,7 @@ case "press":
   let button = windows().lazy.compactMap { window in
     find(window) { element in
       guard roles.contains(text(element, kAXRoleAttribute)) else { return false }
-      return [kAXTitleAttribute, kAXDescriptionAttribute, kAXIdentifierAttribute].contains { name in
-        wanted.contains { text(element, name).hasPrefix($0) }
-      }
+      return isNamed(element, Array(wanted))
     }
   }.first
   press(button, wanted.joined(separator: " or "))

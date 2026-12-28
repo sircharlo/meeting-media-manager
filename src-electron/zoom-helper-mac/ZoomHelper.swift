@@ -224,16 +224,16 @@ func settleFrontApp() {
 
 let waitTimeoutMs = 10_000
 
+func listsIn(_ element: El) -> [El] { element.children.filter { $0.role == kAXListRole } }
+
 /// The picker's entries: the buttons in its lists.
 func pickerEntries(_ picker: El) -> [El] {
-  picker.children.filter { $0.role == kAXScrollAreaRole }.flatMap { area in
-    area.children.filter { $0.role == kAXListRole }.flatMap { list in
-      // Each section (screens, windows, files) is a list in the list, unlike
-      // the presenter layouts, whose choices are radio buttons.
-      list.children.filter { $0.role == kAXListRole }.flatMap { section in
-        section.descendants(maxDepth: 5) { $0.role == kAXButtonRole && $0.title.isEmpty }
-      }
-    }
+  let areas = picker.children.filter { $0.role == kAXScrollAreaRole }
+  // Each section (screens, windows, files) is a list in the list, unlike
+  // the presenter layouts, whose choices are radio buttons.
+  let sections = areas.flatMap(listsIn).flatMap(listsIn)
+  return sections.flatMap { section in
+    section.descendants(maxDepth: 5) { $0.role == kAXButtonRole && $0.title.isEmpty }
   }
 }
 
@@ -680,27 +680,32 @@ func leaveAudio() throws -> [String: Any] {
   }
   return try keepingFrontApp {
     try withControlsShown(zoom, { zoom.audioMenuButton != nil }) {
-      guard zoom.audioMenuButton != nil else {
-        throw ZoomActionError("audio-menu-not-found:no menu arrows")
-      }
-      if zoom.audioMenu == nil { zoom.audioMenuButton?.press() }
-      do { try chooseLeaveAudio(zoom) } catch {
-        zoom.type(53)
-        throw error
-      }
-      var after = title
-      let left = waitUntil(waitTimeoutMs) {
-        after = zoom.title(of: micSwitch) ?? title
-        return after != title && zoom.audioJoined(after) != true
-      }
-      guard left else {
-        zoom.type(53)
-        throw ZoomActionError("audio-not-left")
-      }
-      learnedTitles["joinAudio"] = after
-      return ["changed": true]
+      try leaveAudio(zoom, from: title)
     }
   }
+}
+
+/// Through the menu next to the microphone button.
+func leaveAudio(_ zoom: Zoom, from title: String) throws -> [String: Any] {
+  guard zoom.audioMenuButton != nil else {
+    throw ZoomActionError("audio-menu-not-found:no menu arrows")
+  }
+  if zoom.audioMenu == nil { zoom.audioMenuButton?.press() }
+  do { try chooseLeaveAudio(zoom) } catch {
+    zoom.type(53)
+    throw error
+  }
+  var after = title
+  let left = waitUntil(waitTimeoutMs) {
+    after = zoom.title(of: micSwitch) ?? title
+    return after != title && zoom.audioJoined(after) != true
+  }
+  guard left else {
+    zoom.type(53)
+    throw ZoomActionError("audio-not-left")
+  }
+  learnedTitles["joinAudio"] = after
+  return ["changed": true]
 }
 
 // MARK: - Muting everyone
@@ -1116,6 +1121,10 @@ func handEntryLabel(_ name: String) -> String? {
   return label?.isEmpty == false ? label : nil
 }
 
+func ownRowMarks(_ list: El) -> Set<String> {
+  Set(visibleRows(list).first { $0.isOwn }?.marks ?? [])
+}
+
 /// Raises and lowers the host's own hand, to see how Zoom marks it. While it's
 /// up, Zoom's own entry to lower it reads as other people's rows do.
 func learnHandRaised() throws -> [String: Any] {
@@ -1123,7 +1132,7 @@ func learnHandRaised() throws -> [String: Any] {
   return try keepingFrontApp {
     let list = try openParticipantsList(zoom)
     scroll(list, to: 0)
-    let ownMarks = { Set(visibleRows(list).first { $0.isOwn }?.marks ?? []) }
+    let ownMarks = { ownRowMarks(list) }
     guard waitUntil(2000, { visibleRows(list).contains(where: \.isOwn) }) else {
       throw ZoomActionError("participants-not-found")
     }

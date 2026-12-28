@@ -17,13 +17,16 @@ HELPER=build/zoom-helper-mac/zoom-helper
 say() { echo "[$(date +%T)] $*"; }
 tool() { "$TOOL" "$@" 2> /dev/null; }
 # One request to M³'s Zoom helper; prints its reply.
-ask() { "$HELPER" <<< "$1" 2> /dev/null | tail -n 1; }
+ask() {
+  local request=$1
+  "$HELPER" <<< "$request" 2> /dev/null | tail -n 1
+}
 
 wait_for() { # <seconds> <what> <command...>
   local end=$((SECONDS + $1)) what=$2
   shift 2
   until "$@"; do
-    if [ "$SECONDS" -ge "$end" ]; then
+    if [[ "$SECONDS" -ge "$end" ]]; then
       say "Gave up waiting for: $what"
       return 1
     fi
@@ -34,11 +37,11 @@ wait_for() { # <seconds> <what> <command...>
 
 in_meeting() {
   tool press Join || true
-  [ "$(ask '{"id":1,"type":"meeting"}' | jq -r '.meeting.found')" = true ]
+  [[ "$(ask '{"id":1,"type":"meeting"}' | jq -r '.meeting.found')" == true ]]
 }
 
 is_host() {
-  if [ "$(ask '{"id":1,"type":"diagnose"}' | jq -r '.diagnosis.hostControls')" = true ]; then
+  if [[ "$(ask '{"id":1,"type":"diagnose"}' | jq -r '.diagnosis.hostControls')" == true ]]; then
     return 0
   fi
   # At the bottom of the participants list, which diagnose opens. Someone an
@@ -50,7 +53,7 @@ is_host() {
     tool press Claim
     sleep 3
   fi
-  [ "$(ask '{"id":1,"type":"diagnose"}' | jq -r '.diagnosis.hostControls')" = true ]
+  [[ "$(ask '{"id":1,"type":"diagnose"}' | jq -r '.diagnosis.hostControls')" == true ]]
 }
 
 case "${1:-}" in
