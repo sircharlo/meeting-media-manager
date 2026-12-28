@@ -5,13 +5,14 @@ E nehenehe tā M³ e fa’a’ite i te media i te feiā i ni’a iā Zoom i te h
 ## Teihea te mea tā ’oe e hina’aro? {#which}
 
 - **Zoom ana’e, i ni’a iā Windows**: ’a fa’a’ohipa i te [Fa’atere Putuputura’a Zoom](#zoom-manager). E ’ōpere te reira i te hōho’a ’e te reo, ’e e ha’apa’o ’oia iā Zoom hou, i roto ’e i muri a’e i te putuputura’a.
-- **Zoom ana’e, i ni’a i te Mac ’aore rā Linux**: ’a fa’a’ohipa i te [pā’atā ’ōpere](#zoom-shortcut).
+- **Zoom alone, on a Mac**: use the [Zoom Meeting Manager](#zoom-manager) to share the media and take care of Zoom around the meeting, or the [sharing shortcut](#zoom-shortcut).
+- **Zoom alone, on Linux**: use the [sharing shortcut](#zoom-shortcut).
 - **Nā OBS Studio e hāpono i te video o te Piha iā Zoom**: [’a tū’ati iā M³ iā OBS Studio](#obs). E taui ’oia i te mau hōho’a ’āua nō ’oe, ’aita rā e hāpono i te reo.
 - **OBS Studio, ’aita rā te mau video e tere maita’i ’aore rā ’aita e reo i ni’a iā Zoom**: ’a fa’a’ohipa i nā mea e piti. [E fa’a’ite OBS Studio i te mau hōho’a, ’e e ’ōpere Zoom i te mau video](#both).
 
 ## Fa’atere Putuputura’a Zoom {#zoom-manager}
 
-I ni’a iā Windows, e nehenehe tā M³ e pata i te mau pitopito a Zoom nō ’oe: e ’iriti i te putuputura’a, e fa’atupu i te mīkoro ’e te mātini hōho’a, e tāpe’a i te reo o te ta’ata ato’a ’ia ha’amata te putuputura’a, e fa’ati’a ia rātou ’ia ’iriti i tō rātou reo i muri a’e, ’e e ’ōpere i te media. E mea ’āpī te reira, ’e tei roto noa i te tāmatara’a (beta).
+On Windows and macOS, M³ can work Zoom's buttons for you: open the meeting, turn on the microphone and the camera, mute everyone when the meeting starts, let them unmute afterwards, share the media, and tell you about raised hands. Arranging the windows is only on Windows. The first time Zoom shares sound on a Mac, it may ask for the Mac's administrator password, to install its audio device. E mea ’āpī te reira, ’e tei roto noa i te tāmatara’a (beta).
 
 1. ’A ’iriti i te putuputura’a a tō ’oe ’āmuira’a i roto iā Zoom, ’ei ta’ata fa’atere (host).
 2. I roto i te mau fa’anahora’a, i raro a’e i `app:integrations`, ’a fa’atupu i [`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable).
