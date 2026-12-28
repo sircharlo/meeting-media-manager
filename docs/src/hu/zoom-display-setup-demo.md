@@ -13,4 +13,4 @@ Ha egy összejövetelen valaki a Zoomon keresztül tart programrészt, az M³ az
 
 A bemutató semmit sem ment el, és semmit sem küld el sehová. Az **Újrakezdés** gombbal elölről kezdheti, és a hétvégi összejövetelt is kipróbálhatja. Ha meg szeretné mutatni valakinek ezt a bemutatót, küldje el neki ennek az oldalnak a linkjét.
 
-To learn more, see [When someone on Zoom has a part](/zoom-obs#remote-part) and [Help Set Up Zoom for Remote Participants](/settings-guide#zoom-display-setup-help).
+További részletekért lásd: [Ha valaki a Zoomról mutat be egy programrészt](/zoom-obs#remote-part) és [Segítség a Zoom beállításához a távoli résztvevők számára](/settings-guide#zoom-display-setup-help).

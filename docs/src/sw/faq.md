@@ -1,22 +1,22 @@
-# Frequently asked questions {#frequently-asked-questions}
+# Maswali yanayoulizwa mara kwa mara {#frequently-asked-questions}
 
-To learn how to do something, see the menu. If something isn't working, see [Fix a problem](/fix-a-problem).
+Ili kujifunza jinsi ya kufanya jambo fulani, angalia menyu. Ikiwa kitu fulani hakifanyi kazi, ona [Tatua tatizo](/fix-a-problem).
 
-## What is M³? {#what-is-this-app}
+## M³ ni nini? {#what-is-this-app}
 
-Meeting Media Manager, or M³, is a free app for Windows, macOS and Linux. It downloads the songs, pictures and videos of the congregation meetings of Jehovah's Witnesses, and shows them at the Kingdom Hall and on Zoom.
+Meeting Media Manager, au M³, ni programu ya bure kwa Windows, macOS na Linux. Hupakua nyimbo, picha na video za mikutano ya kutaniko ya Mashahidi wa Yehova, na kuzionyesha katika Jumba la Ufalme na kwenye Zoom.
 
-It's made by volunteers, in their spare time. Until May 2022, it was called JW Meeting Media Fetcher (JWMMF).
+Imetengenezwa na watu wa kujitolea, katika muda wao wa ziada. Hadi Mei 2022, iliitwa JW Meeting Media Fetcher (JWMMF).
 
-## Where does the media come from? {#external-dependencies}
+## Media hutoka wapi? {#external-dependencies}
 
-Directly from the official website of Jehovah's Witnesses, as in JW Library. No one else chooses or changes it.
+Moja kwa moja kutoka tovuti rasmi ya Mashahidi wa Yehova, kama ilivyo katika JW Library. Hakuna mtu mwingine anayeichagua au kuibadilisha.
 
-[Anyone can read M³'s code](https://github.com/sircharlo/meeting-media-manager) to verify this.
+[Mtu yeyote anaweza kusoma msimbo wa M³](https://github.com/sircharlo/meeting-media-manager) ili kuthibitisha hilo.
 
-## Does M³ respect the website's Terms of Use? {#terms-of-use}
+## Je, M³ inaheshimu Masharti ya Matumizi ya tovuti hiyo? {#terms-of-use}
 
-Ndiyo. The [Terms of Use](https://www.jw.org/finder?docid=1011511&prefer=content) of the official website of Jehovah's Witnesses allow this kind of app. Here's the part that applies (emphasis added):
+Ndiyo. [Masharti ya Matumizi](https://www.jw.org/finder?docid=1011511&prefer=content) ya tovuti rasmi ya Mashahidi wa Yehova yanaruhusu programu ya aina hii. Hii hapa sehemu inayohusika (msisitizo umeongezwa):
 
 > Hupaswi:
 >
@@ -24,33 +24,33 @@ Ndiyo. The [Terms of Use](https://www.jw.org/finder?docid=1011511&prefer=content
 
 ## Je, M³ inafanya kazi kwa lugha yangu? {#language-support}
 
-M³ downloads media in every language of the official website, sign languages included. If something isn't available in yours, it can use [a second language](/settings-guide#fallback-language).
+M³ hupakua media katika kila lugha ya tovuti rasmi, kutia ndani lugha za ishara. Ikiwa kitu fulani hakipatikani katika lugha yako, inaweza kutumia [lugha ya pili](/settings-guide#fallback-language).
 
-Its own buttons and menus are translated into many languages, by volunteers. You can use M³ in one language and show media in another.
+Vitufe na menyu zake zimetafsiriwa katika lugha nyingi, na watu wa kujitolea. Unaweza kutumia M³ katika lugha moja na kuonyesha media katika nyingine.
 
-## What does M³ know about me or my congregation? {#security-privacy}
+## M³ inajua nini kunihusu au kuhusu kutaniko langu? {#security-privacy}
 
-Mipangilio yako na media vinabaki kwenye kompyuta yako. M³ has no accounts and no ads. When something goes wrong, it sends its developers a report, and leaves out what could identify you or your congregation. The [privacy policy](/privacy) says exactly what.
+Mipangilio yako na media vinabaki kwenye kompyuta yako. M³ haina akaunti wala matangazo. Tatizo linapotokea, huwatumia wasanidi wake ripoti, na huacha nje kile kinachoweza kukutambulisha wewe au kutaniko lako. [Sera ya faragha](/privacy) inaeleza hasa ni nini.
 
-## How much disk space does it use? {#disk-space}
+## Inatumia nafasi kiasi gani ya diski? {#disk-space}
 
-Usually between 2 and 10 GB. It depends on the [resolution of the videos](/settings-guide#maximum-resolution), and on whether you download all the songbook videos in advance.
+Kwa kawaida kati ya GB 2 na 10. Inategemea [azimio la video](/settings-guide#maximum-resolution), na kama unapakua mapema video zote za kitabu cha nyimbo.
 
-M³ deletes what it no longer needs by itself, unless you turn off [`app:enableCacheAutoClear`](/settings-guide#enable-cache-auto-clear).
+M³ hufuta yenyewe kile ambacho haihitaji tena, isipokuwa uzime [`app:enableCacheAutoClear`](/settings-guide#enable-cache-auto-clear).
 
-## Does M³ update itself? {#update-frequency}
+## Je, M³ hujisasisha yenyewe? {#update-frequency}
 
-Yes, it looks for a new version each time it's opened. [More about updates](/download#update).
+Ndiyo, hutafuta toleo jipya kila inapofunguliwa. [Mengi zaidi kuhusu masasisho](/download#update).
 
-## Can I make a donation? {#can-i-make-a-donation-to-the-project}
+## Je, naweza kutoa mchango wa fedha? {#can-i-make-a-donation-to-the-project}
 
-Thank you, but no: donations aren't accepted, and never will be. "Mmepokea bure, toeni bure." (Matthew 10:8)
+Asante, lakini hapana: michango ya fedha haikubaliwi, na haitakubaliwa kamwe. "Mmepokea bure, toeni bure." (Mathayo 10:8)
 
-## Can I suggest an idea? {#how-can-i-request-a-new-feature-or-enhancement}
+## Je, naweza kupendekeza wazo? {#how-can-i-request-a-new-feature-or-enhancement}
 
-Please do. If you know what you'd like, [request a feature](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml). If you'd rather talk it over first, [start a discussion](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas).
+Tafadhali fanya hivyo. Ikiwa unajua ungependa nini, [omba kipengele](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml). Ikiwa ungependa kulizungumzia kwanza, [anzisha mazungumzo](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas).
 
-## How can I help? {#support-community}
+## Naweza kusaidiaje? {#support-community}
 
-- **With translations**: join [the project on Crowdin](https://crowdin.com/project/meeting-media-manager) and choose your language.
-- **With code**: read the [guide for contributors](https://github.com/sircharlo/meeting-media-manager/blob/master/CONTRIBUTING.md).
+- **Kwa tafsiri**: jiunge na [mradi wa Crowdin](https://crowdin.com/project/meeting-media-manager) na uchague lugha yako.
+- **Kwa msimbo**: soma [mwongozo wa wachangiaji](https://github.com/sircharlo/meeting-media-manager/blob/master/CONTRIBUTING.md).

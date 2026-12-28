@@ -1,6 +1,6 @@
 # Adatvédelmi szabályzat {#privacy-policy}
 
-Effective date: December 26, 2026
+Hatálybalépés napja: 2026. december 26.
 
 A Meeting Media Manager (M³) egy ingyenes, nyílt forráskódú alkalmazás, amelyet önkéntesek készítettek. Ez a szabályzat elmagyarázza, milyen adatokat kezel az M³, és hová kerülnek ezek. Az M³ minden verziójára vonatkozik: az erről a weboldalról letölthető telepítőkre és hordozható verzióra, valamint a Microsoft Store-ban és a Snap Store-ban elérhető verziókra.
 
@@ -62,17 +62,17 @@ Az M³ karbantartói ezeket az adatokat csak a problémák felderítésére és 
 Feladatai ellátásához az M³ az alábbi szerverekhez csatlakozik. Ahogy bármely weboldal, amelyet meglátogat, ezek a szerverek is láthatják a számítógépe IP-címét.
 
 - **Jehova Tanúi hivatalos weboldala** és letöltési szerverei, az összejöveteli média és a kiadványok, valamint a hozzájuk tartozó információk letöltéséhez. Arra, amit ez a weboldal megkap, a weboldal saját adatvédelmi szabályzata vonatkozik.
-- **GitHub**, where M³ is published, to check for and download updates of M³, to show what's new in it and its developers' announcements, and to find the date of the Memorial. A Microsoft Store-ból és a Snap Store-ból telepített verziók ehelyett a saját áruházukból kapják a frissítéseket.
+- **GitHub**, ahol az M³-at közzéteszik, az M³ frissítéseinek kereséséhez és letöltéséhez, az újdonságainak és a fejlesztői közleményeinek megjelenítéséhez, valamint az emlékünnep dátumának lekéréséhez. A Microsoft Store-ból és a Snap Store-ból telepített verziók ehelyett a saját áruházukból kapják a frissítéseket.
 - **jsDelivr**, a bizonyos nyelvekhez szükséges betűtípusok, valamint az M³ által a PDF-fájlok olvasásához használt összetevő letöltéséhez.
 - **Apple, Cloudflare, icanhazip.com és ipify.org**, annak ellenőrzéséhez, hogy a számítógépe csatlakozik-e az internethez.
 - **Cloudflare, vagy ha az nem érhető el, az Apple**, a pontos idő lekéréséhez arra az esetre, ha a számítógépe órája rosszul járna. Ezt az M³ beállításaiban kikapcsolhatja.
-- **ip-api.com**, only when a download fails, to find out which country your computer is in. This helps M³ tell an expected problem from an error.
+- **ip-api.com**, csak ha egy letöltés sikertelen, annak megállapításához, hogy melyik országban van a számítógépe. Ez segít az M³-nak megkülönböztetni egy várható problémát egy hibától.
 - **Sentry**, a fent leírt diagnosztikai adatok elküldéséhez.
 
 Ha használja őket, az M³ ezekkel is együttműködik a számítógépén vagy a helyi hálózatán:
 
 - **Zoom:** Az M³ vezérli a számítógépén lévő Zoom-alkalmazást. Saját maga semmit sem küld a Zoom szervereire.
-- **OBS Studio:** M³ connects to OBS Studio on your computer.
+- **OBS Studio:** Az M³ a számítógépén futó OBS Studióhoz csatlakozik.
 - **A távoli nézet:** Az M³ egy kis webszervert futtat a helyi hálózatán, hogy egy vele párosított táblagép vagy telefon megjeleníthesse az összejöveteli időzítőt, az összejövetel kezdetéig tartó visszaszámlálást, a Zoomban felemelt kezeket és – ha bekapcsolja – a médiaablakban látható képet vagy videót (csak azt a fájlt, csak a párosított eszközöknek, és csak amíg látható). A párosított eszközöket csak az Ön számítógépén tárolja az M³.
 
 Ha Jehova Tanúi hivatalos weboldalát az M³ weboldal-ablakában jeleníti meg, az ugyanúgy működik, mint egy webböngészőben.
