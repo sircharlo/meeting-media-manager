@@ -1,6 +1,7 @@
 import { Buffer } from 'buffer'; // NOSONAR: this is not nodejs Buffer, it's the browser one
 import { FULL_HD } from 'src/constants/media';
 import { errorCatcher } from 'src/helpers/error-catcher';
+import { withLockRetry } from 'src/helpers/fs-retry';
 import { getFilesystemErrorCode } from 'src/shared/filesystem-errors';
 import { getTempPath } from 'src/utils/fs';
 import { isHeic, isPdf, isSvg } from 'src/utils/media';
@@ -182,6 +183,28 @@ const describeFileForDiagnostics = async (filepath: string) => {
   }
 };
 
+/** Whether the file is there and holds exactly this data. */
+const fileHoldsData = async (filepath: string, data: Buffer) => {
+  try {
+    // The file arrives as a plain Uint8Array, which equals() refuses.
+    return data.equals(Buffer.from(await readFile(filepath)));
+  } catch {
+    // Missing or unreadable: writing it says what's wrong, if anything is.
+    return false;
+  }
+};
+
+/**
+ * Writes a converted picture beside its original. A meeting's pictures are
+ * converted again each time its media is loaded, so one that's already there
+ * is left alone: writing it again could only fail, on a file that's locked or
+ * read-only, and lose a picture that was fine (MMM-V2-3QN).
+ */
+const writeConvertedImage = async (filepath: string, data: Buffer) => {
+  if (await fileHoldsData(filepath, data)) return;
+  await withLockRetry(() => writeFile(filepath, data));
+};
+
 const convertSvgToJpg = async (filepath: string): Promise<string> => {
   try {
     if (!isSvg(filepath)) return filepath;
@@ -221,7 +244,7 @@ const convertSvgToJpg = async (filepath: string): Promise<string> => {
         const existingPath = parse(filepath);
         const newPath = `${existingPath.dir}/${existingPath.name}.png`;
         try {
-          await writeFile(
+          await writeConvertedImage(
             newPath,
             Buffer.from(outputImg.split(',')[1] ?? '', 'base64'),
           );

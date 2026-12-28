@@ -25,6 +25,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - 🐞 **Media Display**: Keep the media window **Windowed** when M³ restarts, or when a screen is connected or disconnected, if that's what was chosen, instead of making it full screen on the other screen.
 - 🐞 **Meeting Schedule**: When checking for schedule updates while a schedule change is already set, say so with its date, instead of asking to check the internet connection and the congregation name.
 - 🐞 **Zoom Meeting Manager**: Keep muting and unmuting your microphone in Zoom when a screen share ends at that very moment, instead of showing an error.
+- 🐞 **Media Fetching**: Keep showing a publication's picture when the file M³ made from it is locked for a moment by another program, such as an antivirus, or can't be written again.
 - 🐞 **Zoom Meeting Manager**: Guard against not recognizing the buttons on a participant's row when their hand is raised, on computers where Zoom presents the row's **More** button differently.
 
 ## v26.12.5
