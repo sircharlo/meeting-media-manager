@@ -13,4 +13,4 @@ Hou te hō’ē putuputura’a e rave ai te hō’ē ta’ata i te hō’ē tuha
 
 ’Aita e mea e vaiihohia i ’ō nei, ’e ’aita e mea e hāponohia i te hō’ē vāhi. Nā **’A ha’amata fa’ahou** e ha’amata fa’ahou i te mau mea ato’a, ’e e nehenehe ato’a e tāmata i te putuputura’a nō te hope’a hepetoma. Nō te fa’a’ite i teie hi’ora’a i te tahi ta’ata, ’a hāpono iāna i te tū’atira’a o teie ’api.
 
-To learn more, see [When someone on Zoom has a part](/zoom-obs#remote-part) and [Help Set Up Zoom for Remote Participants](/settings-guide#zoom-display-setup-help).
+Nō te ’ite hau atu, ’a hi’o i te [’Ia rave te hō’ē ta’ata i ni’a iā Zoom i te hō’ē tuha’a](/zoom-obs#remote-part) ’e i te [Tauturu nō te fa’anaho iā Zoom nō te feiā i putuputu mai nā te ātea mai](/settings-guide#zoom-display-setup-help).
