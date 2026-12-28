@@ -1,0 +1,292 @@
+name: Live Zoom tests on a Mac
+
+# Called by zoom-compat-macos.yml, once for GitHub's Macs and, for what they
+# couldn't run, once for Groundbox's.
+
+on:
+  workflow_call:
+    inputs:
+      attempt:
+        description: '1, or 2 for a second attempt'
+        type: string
+        default: '1'
+      runner:
+        description: 'Runner label (macos-latest or a Groundbox label)'
+        type: string
+        required: true
+      versions:
+        description: 'Zoom versions to test, as a JSON list'
+        type: string
+        required: true
+    secrets:
+      ZOOM_CI_ARTIFACT_KEY:
+        required: true
+      ZOOM_TEST_HOST_KEY:
+        required: true
+      ZOOM_TEST_MEETING_ID:
+        required: true
+      ZOOM_TEST_PASSCODE:
+        required: true
+    outputs:
+      fingerprint:
+        value: ${{ jobs.test.outputs.fingerprint }}
+      result:
+        value: ${{ jobs.test.outputs.result }}
+      summary:
+        value: ${{ jobs.test.outputs.summary }}
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Live Zoom tests on macOS (${{ matrix.zoom-version }})
+    strategy:
+      # One after the other, as they share the test meeting.
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        zoom-version: ${{ fromJSON(inputs.versions) }}
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 40
+    # One run at a time in the test meeting, on either system.
+    # The others wait their turn: without queue, a job that starts waiting
+    # cancels the one that was.
+    concurrency:
+      group: zoom-test-meeting
+      cancel-in-progress: false
+      queue: max
+    outputs:
+      fingerprint: ${{ steps.summary.outputs.fingerprint }}
+      result: ${{ steps.summary.outputs.result }}
+      summary: ${{ steps.summary.outputs.summary }}
+    env:
+      ZOOM_VERSION: ${{ matrix.zoom-version }}
+      # What the live tests need besides the secrets, in English: the names in
+      # Zoom's menu bar.
+      ZOOM_TEST_PARTICIPANTS: '1'
+      ZOOM_TEST_MIC_ON_TITLE: Mute audio
+      ZOOM_TEST_MIC_OFF_TITLE: Unmute audio
+      ZOOM_TEST_VIDEO_ON_TITLE: Stop video
+      ZOOM_TEST_VIDEO_OFF_TITLE: Start video
+      # The Macs have no camera, nor a way to add a virtual one unattended.
+      ZOOM_TEST_NO_CAMERA: '1'
+    steps:
+      # GitHub hides secrets in the log, but not the meeting ID as Zoom spaces
+      # it out.
+      - name: Hide the meeting ID as Zoom writes it
+        env:
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+        run: |
+          id=$(tr -cd '0-9' <<< "$ZOOM_TEST_MEETING_ID")
+          for sizes in '3 3 4' '3 4 4' '3 4 3' '3 3 5'; do
+            read -r a b c <<< "$sizes"
+            if [ $((a + b + c)) -ne "${#id}" ]; then continue; fi
+            for separator in ' ' '-' $'\u00a0'; do
+              echo "::add-mask::${id:0:a}$separator${id:a:b}$separator${id:a+b:c}"
+            done
+          done
+          mkdir -p "$RUNNER_TEMP/zoom-ci/private/reports"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Add a virtual microphone (BlackHole)
+        id: sound
+        timeout-minutes: 5
+        run: |
+          brew install --cask blackhole-2ch 2>&1 | tail -3
+          sudo killall coreaudiod || true
+          sleep 3
+          system_profiler SPAudioDataType | grep -q BlackHole
+
+      - name: Install Zoom ${{ matrix.zoom-version }}
+        id: install
+        timeout-minutes: 8
+        run: |
+          curl -fsSL --proto '=https' --proto-redir '=https' --retry 3 -o "$RUNNER_TEMP/zoom.pkg" "https://zoom.us/client/$ZOOM_VERSION/zoomusInstallerFull.pkg?archType=arm64"
+          signature=$(pkgutil --check-signature "$RUNNER_TEMP/zoom.pkg")
+          if ! grep -q 'Developer ID Installer: Zoom' <<< "$signature"; then
+            echo "::error::The Zoom installer is not signed by Zoom"
+            exit 1
+          fi
+          sudo installer -pkg "$RUNNER_TEMP/zoom.pkg" -target / | tail -1
+          # Zoom installs its sound driver the first time it shares sound, and
+          # waits for an administrator's password to.
+          driver=/Applications/zoom.us.app/Contents/PlugIns/ZoomAudioDevice.driver
+          if [ -d "$driver" ]; then
+            sudo cp -R "$driver" /Library/Audio/Plug-Ins/HAL/
+            sudo chown -R root:wheel /Library/Audio/Plug-Ins/HAL/ZoomAudioDevice.driver
+            sudo killall coreaudiod || true
+          fi
+          defaults read /Applications/zoom.us.app/Contents/Info.plist CFBundleShortVersionString
+
+      # What macOS would otherwise ask the user.
+      - name: Let Zoom use the microphone and record the screen
+        id: privacy
+        run: |
+          for service in kTCCServiceScreenCapture kTCCServiceAccessibility kTCCServiceMicrophone kTCCServiceCamera kTCCServiceAudioCapture; do
+            for home in '' "$HOME"; do
+              sudo sqlite3 "$home/Library/Application Support/com.apple.TCC/TCC.db" "insert or replace into access (service,client,client_type,auth_value,auth_reason,auth_version,indirect_object_identifier,flags) values ('$service','us.zoom.xos',0,2,4,1,'UNUSED',0)"
+            done
+          done
+          # The service behind these permissions can lose its database when it's
+          # written to, and then refuses everything. It ignores a polite stop.
+          sudo killall -9 tccd || true
+
+      - name: Set up Node
+        id: node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        id: deps
+        timeout-minutes: 8
+        # Their install scripts aren't needed here.
+        env:
+          YARN_ENABLE_SCRIPTS: 'false'
+        run: |
+          corepack enable
+          yarn install --immutable --mode=skip-build
+          yarn quasar prepare
+
+      - name: Start M³'s Zoom helper
+        id: helper
+        run: |
+          node scripts/build-zoom-helper-mac.mjs
+          mkdir -p build/zoom-live
+          xcrun swiftc scripts/zoom-live/mac-tool.swift -o build/zoom-live/mac-tool
+          for attempt in 1 2 3; do
+            if build/zoom-helper-mac/zoom-helper <<< '{"id":1,"type":"ping","echo":"hi"}' | tee /dev/stderr | grep -q '"echo":"hi"'; then exit 0; fi
+            echo "The helper didn't answer (attempt $attempt): restarting macOS's permission service"
+            sudo killall -9 tccd || true
+            sleep 3
+          done
+          exit 1
+
+      - name: Start Zoom
+        id: start
+        timeout-minutes: 3
+        run: scripts/zoom-ci/zoom-act-mac.sh start
+
+      - name: Join the test meeting as a guest
+        id: join
+        timeout-minutes: 4
+        env:
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+          ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
+          ZOOM_TEST_HOST_KEY: ${{ secrets.ZOOM_TEST_HOST_KEY }}
+        run: scripts/zoom-ci/zoom-act-mac.sh join
+
+      - name: Claim host with the host key
+        id: claim
+        timeout-minutes: 7
+        env:
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+          ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
+          ZOOM_TEST_HOST_KEY: ${{ secrets.ZOOM_TEST_HOST_KEY }}
+        run: scripts/zoom-ci/zoom-act-mac.sh claim
+
+      # Each suite writes what it found to $ZOOM_CI_REPORT, which the summary
+      # step reads. What it prints can name what Zoom shows: encrypted below.
+      - name: 'Live tests: sharing and edge cases'
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          ZOOM_CI_REPORT: ${{ runner.temp }}/zoom-ci/private/reports/mac.json
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+          ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
+        run: yarn vitest run --config test/zoom-live/vitest.config.mts test/zoom-live/zoom-mac.live.test.ts > "$RUNNER_TEMP/zoom-ci/private/mac.log" 2>&1
+
+      - name: 'Live tests: startup check'
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          ZOOM_CI_REPORT: ${{ runner.temp }}/zoom-ci/private/reports/startup.json
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+          ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
+        run: yarn vitest run --config test/zoom-live/vitest.config.mts test/zoom-live/zoom-startup.live.test.ts > "$RUNNER_TEMP/zoom-ci/private/startup.log" 2>&1
+
+      - name: 'Live tests: every action, with a test participant'
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          ZOOM_CI_REPORT: ${{ runner.temp }}/zoom-ci/private/reports/actions.json
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+          ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
+        run: yarn vitest run --config test/zoom-live/vitest.config.mts test/zoom-live/zoom.live.test.ts > "$RUNNER_TEMP/zoom-ci/private/actions.log" 2>&1
+
+      - name: 'Live tests: raised hands'
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          ZOOM_CI_REPORT: ${{ runner.temp }}/zoom-ci/private/reports/hand.json
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+          ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
+        run: yarn vitest run --config test/zoom-live/vitest.config.mts test/zoom-live/zoom-hand.live.test.ts > "$RUNNER_TEMP/zoom-ci/private/hand.log" 2>&1
+
+      - name: Look at Zoom at the end
+        if: always() && steps.helper.outcome == 'success'
+        continue-on-error: true
+        run: build/zoom-live/mac-tool tree > "$RUNNER_TEMP/zoom-ci/private/99-end.txt"
+
+      # Otherwise the next run finds this one still there, holding host.
+      - name: End the test meeting
+        if: always() && steps.join.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 2
+        run: scripts/zoom-ci/zoom-act-mac.sh leave
+
+      - name: Sum up
+        id: summary
+        if: always()
+        env:
+          ZOOM_CI_ATTEMPT: ${{ inputs.attempt }}
+          ZOOM_CI_PLATFORM: macos
+          ZOOM_CI_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          ZOOM_CI_SETUP: >-
+            {"devices":"${{ (steps.sound.outcome == 'success' && steps.privacy.outcome == 'success') && 'success' || 'failure' }}",
+            "install":"${{ steps.install.outcome }}",
+            "deps":"${{ (steps.node.outcome == 'success' && steps.deps.outcome == 'success') && 'success' || steps.deps.outcome }}",
+            "helper":"${{ steps.helper.outcome }}",
+            "start":"${{ steps.start.outcome }}",
+            "join":"${{ steps.join.outcome }}",
+            "claim":"${{ steps.claim.outcome }}"}
+          ZOOM_TEST_MEETING_ID: ${{ secrets.ZOOM_TEST_MEETING_ID }}
+          ZOOM_TEST_PASSCODE: ${{ secrets.ZOOM_TEST_PASSCODE }}
+          ZOOM_TEST_HOST_KEY: ${{ secrets.ZOOM_TEST_HOST_KEY }}
+        run: node scripts/zoom-ci/summarize.mjs
+
+      - name: Encrypt the logs and reports
+        if: always()
+        env:
+          ZOOM_CI_ARTIFACT_KEY: ${{ secrets.ZOOM_CI_ARTIFACT_KEY }}
+        run: |
+          private="$RUNNER_TEMP/zoom-ci/private"
+          # zoom-hand.live.test.ts's report.
+          if [ -d reports/zoom-live ]; then cp -R reports/zoom-live "$private/hand-reports"; fi
+          tar -czf - -C "$private" . | openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:ZOOM_CI_ARTIFACT_KEY -out "$RUNNER_TEMP/zoom-ci/zoom-compat-macos-private.tgz.enc"
+
+      - name: Upload them
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: zoom-compat-macos-private-${{ matrix.zoom-version }}
+          path: ${{ runner.temp }}/zoom-ci/zoom-compat-macos-private.tgz.enc
+          if-no-files-found: ignore
+          overwrite: true
+          retention-days: 14
+
+      - name: Fail when a check failed
+        if: always() && steps.summary.outputs.result != 'passed'
+        env:
+          RESULT: ${{ steps.summary.outputs.result }}
+        run: |
+          if [ "$RESULT" = turned-away ]; then
+            echo "::warning::Zoom's web client turned the test participants away, so the checks that need them couldn't run (everything else passed)."
+            exit 0
+          fi
+          echo "::error::The Zoom compatibility check didn't pass ($RESULT): see the job summary."
+          exit 1
