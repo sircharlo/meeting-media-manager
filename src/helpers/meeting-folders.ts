@@ -118,14 +118,14 @@ const getMoves = (
 
 const meetsOn = (settings: SettingsValues, date: string) => {
   const day = dateFromString(date);
-  const weekday = String((day.getDay() + 6) % 7);
+  const weekday = String((day.getDay() + 6) % 7) as SettingsValues['mwDay'];
   return (
     [
-      settings.mwDay,
-      settings.weDay,
       settings.meetingScheduleChangeMwDay,
       settings.meetingScheduleChangeWeDay,
-    ].some((meetingDay) => meetingDay === weekday) ||
+      settings.mwDay,
+      settings.weDay,
+    ].includes(weekday) ||
     (!!settings.coWeek && datesAreSame(settings.coWeek, day))
   );
 };
