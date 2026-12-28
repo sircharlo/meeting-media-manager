@@ -85,8 +85,7 @@ const parsePage = (html: string) => {
 const getText = (element: Element) =>
   (element.textContent ?? '').replaceAll(/\s+/g, ' ').trim();
 
-const getParagraph = (element: Element) =>
-  Number(element.getAttribute('data-pid'));
+const getParagraph = (element: HTMLElement) => Number(element.dataset.pid);
 
 interface PagePart {
   begin: number;
@@ -99,7 +98,7 @@ interface PagePart {
 const readPageParts = (html: string): PagePart[] => {
   const parts: PagePart[] = [];
   let current: null | PagePart = null;
-  for (const element of parsePage(html).querySelectorAll(
+  for (const element of parsePage(html).querySelectorAll<HTMLElement>(
     'h2[data-pid], h3[data-pid], p[data-pid]',
   )) {
     const paragraph = getParagraph(element);
