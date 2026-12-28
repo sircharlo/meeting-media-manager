@@ -1,22 +1,22 @@
-# Frequently asked questions {#frequently-asked-questions}
+# Masansan a maisalsaludsod {#frequently-asked-questions}
 
-To learn how to do something, see the menu. If something isn't working, see [Fix a problem](/fix-a-problem).
+Tapno masursurom no kasano ti mangaramid iti maysa a banag, kitaem ti menu. No adda saan nga agandar, kitaem ti [Solbaren ti problema](/fix-a-problem).
 
-## What is M³? {#what-is-this-app}
+## Ania ti M³? {#what-is-this-app}
 
-Meeting Media Manager, or M³, is a free app for Windows, macOS and Linux. It downloads the songs, pictures and videos of the congregation meetings of Jehovah's Witnesses, and shows them at the Kingdom Hall and on Zoom.
+Ti Meeting Media Manager, wenno M³, ket libre nga app para iti Windows, macOS, ken Linux. I-download-na dagiti kanta, ladawan, ken video dagiti gimong ti kongregasion dagiti Saksi ni Jehova, ken ipakitana dagitoy iti Kingdom Hall ken iti Zoom.
 
-It's made by volunteers, in their spare time. Until May 2022, it was called JW Meeting Media Fetcher (JWMMF).
+Inaramid dagiti boluntario dayta, iti nawaya nga orasda. Agingga idi Mayo 2022, JW Meeting Media Fetcher (JWMMF) ti naganna.
 
-## Where does the media come from? {#external-dependencies}
+## Sadino ti paggapuan ti media? {#external-dependencies}
 
-Directly from the official website of Jehovah's Witnesses, as in JW Library. No one else chooses or changes it.
+Direkta manipud iti opisial a website dagiti Saksi ni Jehova, kas iti JW Library. Awan ti sabali a mangpili wenno mangbaliw iti dayta.
 
-[Anyone can read M³'s code](https://github.com/sircharlo/meeting-media-manager) to verify this.
+[Mabalin a basaen ti asinoman ti code ti M³](https://github.com/sircharlo/meeting-media-manager) tapno mapaneknekanna daytoy.
 
-## Does M³ respect the website's Terms of Use? {#terms-of-use}
+## Tungpalen kadi ti M³ ti Pagannurotan iti Panagusar ti website? {#terms-of-use}
 
-Wen. The [Terms of Use](https://www.jw.org/finder?docid=1011511&prefer=content) of the official website of Jehovah's Witnesses allow this kind of app. Here's the part that applies (emphasis added):
+Wen. Ipalubos ti [Pagannurotan iti Panagusar](https://www.jw.org/finder?docid=1011511&prefer=content) ti opisial a website dagiti Saksi ni Jehova ti kastoy a kita ti app. Daytoy ti maipanggep a paset (kukuami ti panangipaganetget):
 
 > Saanmo a mabalin nga aramiden dagiti sumaganad:
 >
@@ -24,33 +24,33 @@ Wen. The [Terms of Use](https://www.jw.org/finder?docid=1011511&prefer=content) 
 
 ## Agandar kadi ti M³ iti lengguahek? {#language-support}
 
-M³ downloads media in every language of the official website, sign languages included. If something isn't available in yours, it can use [a second language](/settings-guide#fallback-language).
+I-download ti M³ ti media iti tunggal lengguahe ti opisial a website, agraman dagiti sign language. No adda awan iti lengguahem, mabalinna nga usaren ti [maikadua a lengguahe](/settings-guide#fallback-language).
 
-Its own buttons and menus are translated into many languages, by volunteers. You can use M³ in one language and show media in another.
+Dagiti bukodna a button ken menu ket impatarus dagiti boluntario iti adu a lengguahe. Mabalinmo nga usaren ti M³ iti maysa a lengguahe ken ipakita ti media iti sabali.
 
-## What does M³ know about me or my congregation? {#security-privacy}
+## Ania ti ammo ti M³ maipapan kaniak wenno iti kongregasionko? {#security-privacy}
 
-Agtalinaed iti kompiutermo dagiti setting ken media-mo. M³ has no accounts and no ads. When something goes wrong, it sends its developers a report, and leaves out what could identify you or your congregation. The [privacy policy](/privacy) says exactly what.
+Agtalinaed iti kompiutermo dagiti setting ken media-mo. Awan ti account ken anunsio ti M³. No adda problema, mangitulod dayta iti report kadagiti developer-na, ken saanna nga iraman dagiti mabalin a makailasin kenka wenno iti kongregasionmo. Ibaga ti [Pagannurotan iti Kinapribado](/privacy) no ania a talaga dagitoy.
 
-## How much disk space does it use? {#disk-space}
+## Kasano kadakkel nga espasio iti disk ti usarenna? {#disk-space}
 
-Usually between 2 and 10 GB. It depends on the [resolution of the videos](/settings-guide#maximum-resolution), and on whether you download all the songbook videos in advance.
+Kadawyan nga iti nagbaetan ti 2 ken 10 GB. Agdepende dayta iti [resolution dagiti video](/settings-guide#maximum-resolution), ken no nasapa nga i-download-mo amin a video ti pagkantaan.
 
-M³ deletes what it no longer needs by itself, unless you turn off [`app:enableCacheAutoClear`](/settings-guide#enable-cache-auto-clear).
+Ti M³ a mismo ti mangikkat kadagiti saannan a kasapulan, malaksid no i-off-mo ti [`app:enableCacheAutoClear`](/settings-guide#enable-cache-auto-clear).
 
-## Does M³ update itself? {#update-frequency}
+## Kusa kadi a mai-update ti M³? {#update-frequency}
 
-Yes, it looks for a new version each time it's opened. [More about updates](/download#update).
+Wen, agsapul dayta iti baro a bersion iti tunggal pannakaluktanna. [Ad-adu pay maipapan kadagiti update](/download#update).
 
-## Can I make a donation? {#can-i-make-a-donation-to-the-project}
+## Mabalinko kadi ti agdonar? {#can-i-make-a-donation-to-the-project}
 
-Thank you, but no: donations aren't accepted, and never will be. "Inawatyo nga awan bayadna, itedyo nga awan bayadna." (Matthew 10:8)
+Agyamankami, ngem saan: saan a maawat dagiti donasion, ken saan pulos nga awatenmi. "Inawatyo nga awan bayadna, itedyo nga awan bayadna." (Mateo 10:8)
 
-## Can I suggest an idea? {#how-can-i-request-a-new-feature-or-enhancement}
+## Mabalinko kadi ti agisingasing iti kapanunotan? {#how-can-i-request-a-new-feature-or-enhancement}
 
-Please do. If you know what you'd like, [request a feature](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml). If you'd rather talk it over first, [start a discussion](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas).
+Wen, maragsakankami nga agawat iti dayta. No ammom ti kayatmo, [agkiddawka iti feature](https://github.com/sircharlo/meeting-media-manager/issues/new?template=feature_request.yml). No kaykayatmo a pagsaritaan nga umuna, [mangirugika iti discussion](https://github.com/sircharlo/meeting-media-manager/discussions/new?category=ideas).
 
-## How can I help? {#support-community}
+## Kasano a makatulongak? {#support-community}
 
-- **With translations**: join [the project on Crowdin](https://crowdin.com/project/meeting-media-manager) and choose your language.
-- **With code**: read the [guide for contributors](https://github.com/sircharlo/meeting-media-manager/blob/master/CONTRIBUTING.md).
+- **Iti panagipatarus**: makikaduaka iti [proyekto iti Crowdin](https://crowdin.com/project/meeting-media-manager) ken piliem ti lengguahem.
+- **Iti code**: basaem ti [giya para kadagiti makipaset](https://github.com/sircharlo/meeting-media-manager/blob/master/CONTRIBUTING.md).
