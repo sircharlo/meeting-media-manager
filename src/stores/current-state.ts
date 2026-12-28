@@ -778,6 +778,8 @@ export const useCurrentStateStore = defineStore('current-state', {
   },
 });
 
-registerCachePathProvider(
-  () => useCurrentStateStore().currentSettings?.cacheFolder ?? undefined,
-);
+registerCachePathProvider(() => {
+  const settings = useCurrentStateStore().currentSettings;
+  if (!settings) return undefined;
+  return settings.cacheFolder || null; // NOSONAR: '' means not set
+});

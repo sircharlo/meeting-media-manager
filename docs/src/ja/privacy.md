@@ -1,6 +1,6 @@
 # プライバシーポリシー {#privacy-policy}
 
-Effective date: December 26, 2026
+施行日：2026年12月26日
 
 Meeting Media Manager（M³）は，ボランティアによって作られた無料のオープンソースアプリです。このポリシーは，M³がどのようなデータを扱い，そのデータがどこに行くのかを説明します。これはM³のすべてのバージョン（このウェブサイトのインストーラーとポータブル版，Microsoft StoreとSnap Storeのバージョン）に適用されます。
 
@@ -62,17 +62,17 @@ M³のメンテナーは，このデータを問題の調査と修正にのみ�
 M³はその機能を果たすために，以下のサーバーに接続します。どのウェブサイトを訪れるときもそうであるように，これらのサーバーはお使いのコンピューターのIPアドレスを見ることができます。
 
 - **エホバの証人の公式サイト**とそのダウンロードサーバー：集会のメディアや出版物，およびその情報をダウンロードするため。そのウェブサイトが受け取る情報には，そのウェブサイト自身のプライバシーポリシーが適用されます。
-- **GitHub**, where M³ is published, to check for and download updates of M³, to show what's new in it and its developers' announcements, and to find the date of the Memorial. Microsoft Store版とSnap Store版は，代わりにそれぞれのストアからアップデートを受け取ります。
+- **GitHub**（M³が公開されている場所）：M³のアップデートを確認，ダウンロードし，新機能や開発者からのお知らせを表示し，記念式の日付を調べるため。Microsoft Store版とSnap Store版は，代わりにそれぞれのストアからアップデートを受け取ります。
 - **jsDelivr**：一部の言語が必要とするフォントと，M³がPDFファイルを読むために使用するコンポーネントをダウンロードするため。
 - **Apple，Cloudflare，icanhazip.com，ipify.org**：お使いのコンピューターがインターネットに接続しているかを確認するため。
 - **Cloudflare（Cloudflareに接続できない場合はApple）**：お使いのコンピューターの時計が間違っている場合に，正しい時刻を取得するため。これはM³の設定でオフにできます。
-- **ip-api.com**, only when a download fails, to find out which country your computer is in. This helps M³ tell an expected problem from an error.
+- **ip-api.com**：ダウンロードに失敗したときにのみ，お使いのコンピューターがどの国にあるかを調べるため。これは，想定される問題とエラーをM³が区別するのに役立ちます。
 - **Sentry**：上記の診断データを送信するため。
 
 これらを使用している場合，M³はコンピューター上またはローカルネットワーク上で次のものとも連携します：
 
 - **Zoom**：M³はコンピューター上のZoomアプリを操作します。M³自体はZoomのサーバーに何も送信しません。
-- **OBS Studio:** M³ connects to OBS Studio on your computer.
+- **OBS Studio**：M³はお使いのコンピューター上のOBS Studioに接続します。
 - **リモートビュー**：M³はローカルネットワーク上で小さなウェブサーバーを実行するため，ペアリングしたタブレットやスマートフォンに，集会タイマー，集会までのカウントダウン，Zoomの挙手，さらにオンにした場合はメディアウィンドウが表示している画像や動画を表示できます（そのファイルのみ，ペアリングしたデバイスのみに，表示中のみ）。ペアリングしたデバイスはお使いのコンピューター上にのみ記憶されます。
 
 M³のウェブサイトウィンドウでエホバの証人の公式サイトを表示しているとき，それはウェブブラウザーで表示するときと同じように機能します。

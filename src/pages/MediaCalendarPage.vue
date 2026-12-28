@@ -333,6 +333,7 @@ import {
   isJwPlaylist,
   isJwpub,
   isPdf,
+  isPinyinSong,
   isRemoteFile,
   isVideo,
   readPositionReport,
@@ -927,7 +928,12 @@ const downloadMemorialStreamSource = async (
   if (existingPath && (await pathExists(existingPath))) return;
 
   const fallbackFilename = basename(mediaItem.streamUrl);
-  const targetFilename = basename(existingPath || fallbackFilename);
+  // Its streamUrl is the usual version of a song, even for one with pinyin
+  const targetFilename = basename(
+    existingPath && !isPinyinSong(existingPath)
+      ? existingPath
+      : fallbackFilename,
+  );
 
   await downloadFileIfNeeded({
     dir: datedAdditionalMediaDir,
@@ -1438,6 +1444,47 @@ const restoreAdditionalSongsForPinyin = async (
   }
 };
 
+const someFetchedMedia = (matches: (item: MediaItem) => boolean) =>
+  (lookupPeriod.value?.[currentCongregation.value] ?? []).some((day) =>
+    day.mediaSections?.some((section) =>
+      section.items?.some((item) => item.source === 'dynamic' && matches(item)),
+    ),
+  );
+
+// Whether the profile's media was fetched with the pinyin songs on
+const hasPinyinMedia = () =>
+  someFetchedMedia((item) => isPinyinSong(item.fileUrl));
+
+const hasMeetingSongs = () =>
+  someFetchedMedia((item) => item.tag?.type === 'song');
+
+// For a profile that can use pinyin songs: make the toggle show whether its
+// media has them. Without any songs yet, there's nothing to go by.
+const matchPinyinToggleToMedia = () => {
+  const madeWithPinyin = hasPinyinMedia();
+  if (madeWithPinyin || hasMeetingSongs()) {
+    currentState.pinyinActive = madeWithPinyin;
+  }
+};
+
+// Make the pinyin toggle show what the chosen profile's media was fetched
+// with. When the app starts, this page is there before a profile is chosen:
+// nothing is known about its settings or media until then.
+const syncPinyinState = () => {
+  const settings = currentSettings.value;
+  if (!settings) return;
+
+  if (!settings.enablePinyinSongs) {
+    currentState.pinyinActive = false;
+    // Turned off since the media was fetched: it has to be fetched again (see
+    // the pinyinActive watcher)
+    if (hasPinyinMedia()) return;
+  } else if (settings.pinyinSongFolder) {
+    matchPinyinToggleToMedia();
+  }
+  lastPinyinState = currentState.pinyinActive;
+};
+
 // Handle pinyin state change: save additional songs, reset all media, re-fetch, re-add songs
 const handlePinyinChange = async (newPinyinActive: boolean) => {
   const selectedDay = selectedDateObject.value ?? undefined;
@@ -1833,6 +1880,23 @@ const finishImportedMediaItems = (mediaItemsToAdd: MediaItem[]) => {
  */
 const reportImportFailure = (error: unknown, file: File | string) => {
   const filepath = getLocalPathFromFileObject(file);
+  // A damaged or half-copied archive (MMM-V2-3F9): only a good copy of the
+  // file helps, so say that.
+  if (filepath && isArchive(filepath) && isIncompleteZipError(error)) {
+    log(
+      `Could not import ${filepath}: the archive is damaged or incomplete`,
+      'mediaCalendar',
+      'warn',
+      error,
+    );
+    createTemporaryNotification({
+      caption: t('media-cannot-open-notice-caption', 1),
+      message: t('media-cannot-open-notice', { name: basename(filepath) }),
+      timeout: 15_000,
+      type: 'negative',
+    });
+    return;
+  }
   createTemporaryNotification({
     caption: filepath ? basename(filepath) : filepath,
     message: t('fileProcessError'),
@@ -1847,17 +1911,6 @@ const reportImportFailure = (error: unknown, file: File | string) => {
   ) {
     log(
       `Could not import ${filepath} from a cloud/network path`,
-      'mediaCalendar',
-      'warn',
-      error,
-    );
-    return;
-  }
-  // A damaged or half-copied archive (MMM-V2-3F9): only a good copy of the
-  // file helps.
-  if (filepath && isArchive(filepath) && isIncompleteZipError(error)) {
-    log(
-      `Could not import ${filepath}: the archive is damaged or incomplete`,
       'mediaCalendar',
       'warn',
       error,
@@ -3497,30 +3550,22 @@ onMounted(() => {
     selectedDate.value = formatDate(correctDate(), 'YYYY/MM/DD');
   }
 
-  // Restore pinyin state from persisted media (handles migration from non-persisted state)
+  // Restore pinyin state from persisted media (handles migration from
+  // non-persisted state, and a profile chosen while page was unmounted)
   if (
     currentSettings.value?.enablePinyinSongs &&
-    currentSettings.value?.pinyinSongFolder &&
-    !currentState.pinyinActive
+    currentSettings.value?.pinyinSongFolder
   ) {
-    const days = lookupPeriod.value?.[currentCongregation.value] ?? [];
-    const hasPinyinMedia = days.some((day) =>
-      day.mediaSections?.some((section) =>
-        section.items?.some(
-          (item) =>
-            item.source === 'dynamic' &&
-            item.fileUrl?.includes('sjjm_s-Pi_CHS'),
-        ),
-      ),
-    );
-    if (hasPinyinMedia) {
-      currentState.pinyinActive = true;
-    }
+    matchPinyinToggleToMedia();
   }
 
   // Detect pinyin state change (settings disabled or toggled while page was unmounted)
   let pinyinChanged = false;
-  if (!currentSettings.value?.enablePinyinSongs && currentState.pinyinActive) {
+  if (
+    currentSettings.value &&
+    !currentSettings.value.enablePinyinSongs &&
+    currentState.pinyinActive
+  ) {
     currentState.pinyinActive = false;
     pinyinChanged = true;
   } else if (
@@ -3572,6 +3617,8 @@ onMounted(() => {
     async (newVal, oldVal) => {
       if (oldVal === undefined) return;
       if (newVal === oldVal) return;
+      // Only shown right now (see syncPinyinState): the media is right already
+      if (newVal === lastPinyinState) return;
       lastPinyinState = newVal;
       await handlePinyinChange(newVal);
     },
@@ -3603,6 +3650,7 @@ watch(
   () => currentCongregation.value,
   (newCongregation, oldCongregation) => {
     if (!newCongregation || newCongregation === oldCongregation) return;
+    syncPinyinState();
     // Reset first, rather than leaving whatever day the previous
     // congregation had selected in place until goToNextDayWithMedia()
     // manages to recompute one - that recompute depends on this
