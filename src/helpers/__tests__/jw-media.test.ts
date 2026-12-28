@@ -1927,7 +1927,7 @@ describe('jw-media helpers', () => {
     expect(result.find((m) => m.pubMediaId === 'wcg')?.cbs).toBe(false);
   });
 
-  it('lists the pictures of a reference cited by two parts only once', async () => {
+  it('lists the pictures of a reference cited by two parts once, with where else they are cited', async () => {
     currentStateStore.currentSettings = {};
 
     const { isCoWeek, isMwMeetingDay, isWeMeetingDay } =
@@ -1994,6 +1994,11 @@ describe('jw-media helpers', () => {
     expect(group?.children?.map((child) => child.uniqueId)).toEqual([
       '20270108-file:///pubs/lmd_E/cnt_1.jpg',
       '20270108-file:///pubs/lmd_E/cnt_2.jpg',
+    ]);
+    // For the second part to list them too, once the parts are known.
+    expect(group?.children?.map((child) => child.citedAt)).toEqual([
+      [{ caption: 'lmd appendix A', paragraph: 23 }],
+      [{ caption: 'lmd appendix A', paragraph: 23 }],
     ]);
   });
 

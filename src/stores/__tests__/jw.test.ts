@@ -518,6 +518,33 @@ describe('JW Store', () => {
         expect(ids(day, 0)).toEqual(['a', 'b']);
       });
 
+      it('learns where else the media already there is cited, and keeps its repeats', () => {
+        const child = { title: 'c', type: 'media', uniqueId: 'c' } as MediaItem;
+        const repeat = { repeatOf: 'group', uniqueId: 'group@ayfm-2' };
+        const day = buildSections([
+          'ayfm',
+          [
+            { children: [{ ...child, hidden: true }], uniqueId: 'group' },
+            repeat,
+          ],
+        ]);
+        const citedAt = [{ caption: 'Lesson', paragraph: 23 }];
+
+        replaceMissingMediaByPubMediaId(day, {
+          ayfm: [
+            dynamic({
+              children: [{ ...child, citedAt, originalSection: 'ayfm' }],
+              uniqueId: 'group',
+            }),
+          ],
+        });
+
+        expect(ids(day, 0)).toEqual(['group', 'group@ayfm-2']);
+        expect(day.mediaSections[0]?.items?.[0]?.children).toEqual([
+          { ...child, citedAt, hidden: true },
+        ]);
+      });
+
       it('keeps one copy of an item without a pubMediaId that is already there', () => {
         const day = buildSections([
           'tgw',

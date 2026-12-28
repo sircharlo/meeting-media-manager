@@ -872,6 +872,8 @@
   "page-range": "Pages {first}-{last}",
   "paragraph": "Paragraph",
   "paragraph-media-item-explain": "This media item is referenced in paragraph {value}",
+  "paragraph-number": "Paragraph {value}",
+  "paragraph-numbers": "Paragraphs {value}",
   "paragraphs-media-item-explain": "This media item is referenced in paragraphs {value}",
   "part-duration-mismatch-warning": "This part’s duration doesn’t add up to the total time allotted for this section.",
   "part-skipped": "Skipped",

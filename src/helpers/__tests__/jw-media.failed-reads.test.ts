@@ -6,7 +6,9 @@ import { tmpdir } from 'node:os';
 import { setActivePinia } from 'pinia';
 import { defaultSettings } from 'src/constants/settings';
 import { updateLookupPeriod } from 'src/helpers/date';
+import { applyDayExtra } from 'src/helpers/day-extras';
 import { errorCatcher } from 'src/helpers/error-catcher';
+import { repeatMediaInParts } from 'src/helpers/part-repeats';
 import { addToDate, formatDate, getSpecificWeekday } from 'src/utils/date';
 import { useCongregationSettingsStore } from 'stores/congregation-settings';
 import { useCurrentStateStore } from 'stores/current-state';
@@ -18,6 +20,9 @@ const mocks = vi.hoisted(() => ({
   fetchPubMediaLinks: vi.fn(),
   root: { path: '' },
 }));
+
+vi.mock('src/helpers/day-extras', { spy: true });
+vi.mock('src/helpers/part-repeats', { spy: true });
 
 vi.mock('src/utils/api', async (importOriginal) => ({
   ...(await importOriginal<object>()),
@@ -163,6 +168,35 @@ beforeEach(async () => {
 
 afterEach(async () => {
   await rm(mocks.root.path, { force: true, recursive: true });
+});
+
+// Titles, headings, repeats, colors… A meeting can do without all of them, so
+// none may take its media away or show it as failed.
+describe('a meeting whose media is fetched', () => {
+  it('is complete even when an extra breaks its list and fails', async () => {
+    vi.mocked(repeatMediaInParts).mockImplementationOnce(
+      ({ mediaSections }) => {
+        mediaSections.splice(0);
+        throw new Error('Broken');
+      },
+    );
+    await fetchMedia();
+
+    expect(titles()).toEqual(['Picture 1', 'Picture 2', 'Picture 3']);
+    expect(meetingDay().status).toBe('complete');
+    expect(errorCatcher).toHaveBeenCalled();
+  });
+
+  it('is complete even when something fails without a guard', async () => {
+    vi.mocked(applyDayExtra).mockImplementationOnce(() => {
+      throw new Error('Broken');
+    });
+    await fetchMedia();
+
+    expect(titles()).toEqual(['Picture 1', 'Picture 2', 'Picture 3']);
+    expect(meetingDay().status).toBe('complete');
+    expect(errorCatcher).toHaveBeenCalled();
+  });
 });
 
 describe("a meeting whose publication can't be read", () => {

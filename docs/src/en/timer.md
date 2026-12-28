@@ -10,7 +10,7 @@ M³ can time each part, on a screen that the speaker sees or on a tablet at the 
 
 ## Time a meeting {#time}
 
-- **For the midweek meeting**, say how many parts each section has. M³ shares the minutes between them.
+- **For the midweek meeting**, M³ takes the parts from the week's workbook, with their titles and lengths. If it can't read them, it asks how many parts each section has, and shares the minutes between them.
 - **To change a part's length**, use its **+** and **−** buttons. A warning tells you when a section's parts don't add up.
 - **Start a part** when it begins. The next one is one click away.
 - **To always see the parts**, turn on [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). They then stay on the right of the window.

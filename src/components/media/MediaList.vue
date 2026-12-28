@@ -55,93 +55,120 @@
           v-for="(element, index) in sortableItems"
           :key="element.uniqueId"
         >
-          <!-- Render the steps of parts presented from Zoom -->
-          <MediaZoomStep
-            v-if="isZoomStep(element)"
-            :can-move-down="canMoveItem(index, 1)"
-            :can-move-up="canMoveItem(index, -1)"
-            :is-dragging="isDragging"
-            :step="element"
-            @move="(delta) => moveTopLevelItem(index, delta)"
-            @remove="removeZoomPair"
-          />
-          <!-- Render dividers -->
-          <MediaDivider
-            v-else-if="element.type === 'divider'"
-            :can-move-down="index < sortableItems.length - 1"
-            :can-move-up="index > 0"
-            :divider="element as any"
-            :is-dragging="isDragging"
-            @delete="handleDeleteDivider"
-            @move="(delta) => moveTopLevelItem(index, delta)"
-            @update:color="
-              (bgColor, textColor) =>
-                handleUpdateDividerColor(element.uniqueId, bgColor, textColor)
-            "
-            @update:title="
-              (title) => handleUpdateDividerTitle(element.uniqueId, title)
-            "
-          />
-          <!-- Render media groups -->
-          <MediaGroup
-            v-else-if="element.children"
-            :can-move-down="index < sortableItems.length - 1"
-            :can-move-up="index > 0"
-            :element="element"
-            :expanded="expandedGroups[element.uniqueId] ?? false"
-            :is-dragging="isDragging"
-            :media-filter-terms="mediaFilterTerms"
-            :selected="selectedMediaItems?.includes(element.uniqueId)"
-            :selected-media-items="selectedMediaItems"
-            @item-clicked="
-              (payload) =>
-                emit('item-clicked', {
-                  event: payload.event as MouseEvent,
-                  mediaItemId: payload.mediaItemId,
-                  sectionId: element.uniqueId,
+          <!--
+            One element per item: the drag and drop needs as many as there
+            are items. Its part's title is in the first one's.
+          -->
+          <div
+            :class="{
+              'media-part': isInPartBand(element),
+              'media-part--first': partPlaces[element.uniqueId]?.first,
+              'media-part--last': partPlaces[element.uniqueId]?.last,
+            }"
+            :style="getPartStyle(element)"
+          >
+            <MediaPartLabel
+              v-if="
+                isInPartBand(element) && partPlaces[element.uniqueId]?.first
+              "
+              class="media-part-heading"
+              :paragraphs="partPlaces[element.uniqueId]?.paragraphs"
+              :part="partPlaces[element.uniqueId]?.part"
+            />
+            <!-- Render the steps of parts presented from Zoom -->
+            <MediaZoomStep
+              v-if="isZoomStep(element)"
+              :can-move-down="canMoveItem(index, 1)"
+              :can-move-up="canMoveItem(index, -1)"
+              :is-dragging="isDragging"
+              :step="element"
+              @move="(delta) => moveTopLevelItem(index, delta)"
+              @remove="removeZoomPair"
+            />
+            <!-- Render dividers -->
+            <MediaDivider
+              v-else-if="element.type === 'divider'"
+              :can-move-down="index < sortableItems.length - 1"
+              :can-move-up="index > 0"
+              :divider="element as any"
+              :is-dragging="isDragging"
+              @delete="handleDeleteDivider"
+              @move="(delta) => moveTopLevelItem(index, delta)"
+              @update:color="
+                (bgColor, textColor) =>
+                  handleUpdateDividerColor(element.uniqueId, bgColor, textColor)
+              "
+              @update:title="
+                (title) => handleUpdateDividerTitle(element.uniqueId, title)
+              "
+            />
+            <!-- Render media groups -->
+            <MediaGroup
+              v-else-if="element.children"
+              :can-move-down="index < sortableItems.length - 1"
+              :can-move-up="index > 0"
+              :element="element"
+              :expanded="expandedGroups[element.uniqueId] ?? false"
+              :is-dragging="isDragging"
+              :media-filter-terms="mediaFilterTerms"
+              :part="
+                partPlaces[element.uniqueId]?.onlyGroup
+                  ? partPlaces[element.uniqueId]?.part
+                  : undefined
+              "
+              :selected="selectedMediaItems?.includes(element.uniqueId)"
+              :selected-media-items="selectedMediaItems"
+              @item-clicked="
+                (payload) =>
+                  emit('item-clicked', {
+                    event: payload.event as MouseEvent,
+                    mediaItemId: payload.mediaItemId,
+                    sectionId: element.uniqueId,
+                  })
+              "
+              @move="(delta) => moveTopLevelItem(index, delta)"
+              @update:child-hidden="
+                (hidden, childUniqueId) =>
+                  setChildHidden(element, childUniqueId, hidden)
+              "
+              @update:children-order="setChildrenOrder(element, $event)"
+              @update:expanded="setGroupExpanded(element.uniqueId, $event)"
+              @update:hidden="setHidden(element, $event)"
+            />
+            <!-- Render media items -->
+            <MediaItem
+              v-else
+              v-model:repeat="element.repeat"
+              :can-move-down="index < sortableItems.length - 1"
+              :can-move-up="index > 0"
+              :is-dragging="isDragging"
+              :media="element"
+              :media-filter-terms="mediaFilterTerms"
+              :paragraph-in-heading="!!partPlaces[element.uniqueId]?.paragraphs"
+              :selected="selectedMediaItems?.includes(element.uniqueId)"
+              :selected-media-items="selectedMediaItems"
+              @click="
+                (evt) =>
+                  emit('item-clicked', {
+                    event: evt as MouseEvent,
+                    mediaItemId: element.uniqueId,
+                    sectionId: props.mediaList.config?.uniqueId,
+                  })
+              "
+              @move="(delta) => moveTopLevelItem(index, delta)"
+              @update:custom-duration="
+                element.customDuration = JSON.parse($event) || undefined
+              "
+              @update:hidden="setHidden(element, $event)"
+              @update:relink="Object.assign(element, $event)"
+              @update:tag="element.tag = $event"
+              @update:title="
+                nextTick(() => {
+                  element.title = $event;
                 })
-            "
-            @move="(delta) => moveTopLevelItem(index, delta)"
-            @update:child-hidden="
-              (hidden, childUniqueId) =>
-                setChildHidden(element, childUniqueId, hidden)
-            "
-            @update:children-order="setChildrenOrder(element, $event)"
-            @update:expanded="expandedGroups[element.uniqueId] = $event"
-            @update:hidden="setHidden(element, $event)"
-          />
-          <!-- Render media items -->
-          <MediaItem
-            v-else
-            v-model:repeat="element.repeat"
-            :can-move-down="index < sortableItems.length - 1"
-            :can-move-up="index > 0"
-            :is-dragging="isDragging"
-            :media="element"
-            :media-filter-terms="mediaFilterTerms"
-            :selected="selectedMediaItems?.includes(element.uniqueId)"
-            :selected-media-items="selectedMediaItems"
-            @click="
-              (evt) =>
-                emit('item-clicked', {
-                  event: evt as MouseEvent,
-                  mediaItemId: element.uniqueId,
-                  sectionId: props.mediaList.config?.uniqueId,
-                })
-            "
-            @move="(delta) => moveTopLevelItem(index, delta)"
-            @update:custom-duration="
-              element.customDuration = JSON.parse($event) || undefined
-            "
-            @update:hidden="setHidden(element, $event)"
-            @update:relink="Object.assign(element, $event)"
-            @update:tag="element.tag = $event"
-            @update:title="
-              nextTick(() => {
-                element.title = $event;
-              })
-            "
-          />
+              "
+            />
+          </div>
         </template>
       </div>
     </q-slide-transition>
@@ -163,9 +190,11 @@ import type {
 
 import DialogAddDivider from 'components/dialog/DialogAddDivider.vue';
 import { storeToRefs } from 'pinia';
+import { useQuasar } from 'quasar';
 import { useMediaDragAndDrop } from 'src/composables/useMediaDragAndDrop';
 import { useMediaSection } from 'src/composables/useMediaSection';
 import {
+  getSectionAccentColor,
   getTextColor,
   saveWatchedMediaLayout,
 } from 'src/helpers/media-sections';
@@ -173,6 +202,12 @@ import {
   MEDIA_LIST_RESTORED_EVENT,
   trackMediaListChange,
 } from 'src/helpers/media-undo';
+import {
+  getDayPartCounts,
+  getMediaPartPlaces,
+  getPartSection,
+  type MediaPartPlace,
+} from 'src/helpers/meeting-program';
 import { createTemporaryNotification } from 'src/helpers/notifications';
 import {
   fitZoomStepSortOrders,
@@ -191,10 +226,12 @@ import MediaDivider from './MediaDivider.vue';
 import MediaGroup from './MediaGroup.vue';
 import MediaItem from './MediaItem.vue';
 import MediaItemSkeleton from './MediaItemSkeleton.vue';
+import MediaPartLabel from './MediaPartLabel.vue';
 import MediaSectionHeader from './MediaSectionHeader.vue';
 import MediaZoomStep from './MediaZoomStep.vue';
 
 const { t } = useI18n();
+const $q = useQuasar();
 
 const props = defineProps<{
   mediaFilterTerms?: string[];
@@ -243,6 +280,7 @@ const {
   isSongButton,
   moveSection,
   sectionData,
+  setGroupExpanded,
   someItemsAreHidden,
   updateSectionColor,
   updateSectionLabel,
@@ -261,6 +299,20 @@ const { dragDropContainer, isDragging, sortableItems } = useMediaDragAndDrop(
   sectionData.value?.items || [],
   { getSelectedIds: () => props.selectedMediaItems },
 );
+
+// The items' places among those of their meeting part or paragraph. Left alone during a
+// drag, whose moves would make titles come and go under the pointer.
+const partPlaces = ref<Record<string, MediaPartPlace>>({});
+
+function getPartStyle(item: MediaItemType) {
+  const place = partPlaces.value[item.uniqueId];
+  if (!place) return undefined;
+  return {
+    '--part-color': place.part
+      ? getSectionAccentColor(getPartSection(place.part.part))
+      : 'var(--wt-color)',
+  };
+}
 
 /**
  * Handles saving the order of watched media items to the filesystem.
@@ -288,6 +340,11 @@ function handleWatchedMediaPersistence() {
       },
     });
   }
+}
+
+function isInPartBand(item: MediaItemType) {
+  const place = partPlaces.value[item.uniqueId];
+  return !!place && !place.onlyGroup;
 }
 
 /**
@@ -325,7 +382,7 @@ function checkZoomStepOrder() {
       part: formatZoomPartName(
         t,
         first.zoomStep,
-        selectedDateObject.value?.timerPartCounts,
+        getDayPartCounts(selectedDateObject.value),
       ),
     }),
     type: 'info',
@@ -353,6 +410,29 @@ function queueWatchedMediaPersistence() {
     watchedMediaPersistenceQueued = false;
     handleWatchedMediaPersistence();
   });
+}
+
+// Without them, the list is shown as usual, with no headings.
+function readPartPlaces() {
+  const sectionId = props.mediaList.config?.uniqueId;
+  try {
+    return getMediaPartPlaces(
+      selectedDateObject.value,
+      sortableItems.value ?? [],
+      sectionId,
+    );
+  } catch (error) {
+    errorCatcher(error, {
+      contexts: {
+        fn: {
+          name: 'readPartPlaces',
+          program: selectedDateObject.value?.program,
+          sectionId,
+        },
+      },
+    });
+    return {};
+  }
 }
 
 // Removing a step removes its part's other step too.
@@ -423,6 +503,11 @@ useEventListener(globalThis, MEDIA_LIST_RESTORED_EVENT, () => {
 const sectionStyles = computed(() => ({
   '--bg-color': props.mediaList.config?.bgColor || 'rgb(148, 94, 181)', // NOSONAR: '' means not set
   '--text-color': getTextColor(props.mediaList),
+  '--wt-color': getSectionAccentColor(
+    'wt',
+    selectedDateObject.value,
+    $q.dark.isActive,
+  ),
 }));
 
 const hasMediaFilterTerms = computed(
@@ -503,6 +588,14 @@ watch(
     queueWatchedMediaPersistence();
   },
   { flush: 'post' },
+);
+
+watch(
+  () => (isDragging.value ? null : readPartPlaces()),
+  (places) => {
+    if (places) partPlaces.value = places;
+  },
+  { immediate: true },
 );
 </script>
 

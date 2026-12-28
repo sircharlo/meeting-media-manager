@@ -9,9 +9,15 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 ### ✨ New Features
 
 - ✨ **Zoom Meeting Manager**: Open the meeting, share media, switch the microphone and camera, mute everyone and act on raised hands in Zoom on macOS too, in whichever language Zoom is, with the setup assistant's help. Window layout stays on Windows only. _(beta)_
+- ✨ **Meeting Timer**: Take the midweek meeting's parts from the week's workbook, with their titles, their number and their lengths, instead of asking how many parts each section has. Lengths and numbers of parts changed by hand are kept.
+- ✨ **Media List**: Group the midweek meeting's media under the title and length of the workbook part it goes with. A part whose media all comes from one publication has its title in that group's header, and media that several parts use is listed under each of them.
+- ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts.
+- ✨ **Media List**: Give the Watchtower Study the color of the week's article, as in the magazine.
 
 ### 🛠️ Improvements and Tweaks
 
+- 🛠️ **Media List**: Show the title of the week's study article in bold, in a color that stays readable in the light and dark themes.
+- 🛠️ **Media List**: Keep each group of media open or closed as it was left, for each day, until M³ is closed, and open a group when one of its items starts playing.
 - 🛠️ **Remote View**: Show **Show raised hands from Zoom** and **Always show raised hands as a list** greyed out until the Zoom Meeting Manager's raised-hand helper is on, with a link to the setting to turn on first, instead of hiding them, so the remote view's raised hands can be found from its own settings.
 - 🛠️ **Feature Suggestions**: Call the Zoom Meeting Manager's setting by its name, **Raised-hand helper**, in the "Did you know?" suggestion about raised hands on the remote view.
 - 🛠️ **Documentation Website**: Give the documentation M³'s own look, with its colors, font and icons, a home page that starts from what you need to do, a menu that lists every page, and pictures of the app in the reader's language and theme.
@@ -26,6 +32,8 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 
 ### 🐞 Bug Fixes
 
+- 🐞 **Media Fetching**: Guard against a meeting being shown as failed when its media was fetched but something added to it afterwards, such as a title, wasn't.
+- 🐞 **Media List**: Show every paragraph number of a picture used for several paragraphs of the study, such as "5, 8, 12", instead of only the last one or none.
 - 🐞 **Media Display**: Show the Chinese publication titles in **Exclude videos from these publications during the Congregation Bible Study** as plain text, instead of with the HTML code of their pinyin, and find them when their title is typed.
 - 🐞 **Media Fetching**: Keep showing a publication's picture when the file M³ made from it is locked for a moment by another program, such as an antivirus, or can't be written again.
 - 🐞 **Media Display**: Keep the media window in the list of windows Zoom can share on macOS when it's full screen.

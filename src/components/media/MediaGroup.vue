@@ -62,9 +62,7 @@
           .join(',')
       "
       v-model="isExpanded"
-      :disable="
-        element.children.map((m) => m.fileUrl).includes(mediaPlaying.url)
-      "
+      :disable="isChildPlaying"
       :header-class="[
         // The whole header is the drag handle, like a media item's row: the
         // drag icon below is only a hint, shown per the showMediaDragHandle
@@ -85,6 +83,7 @@
             { 'has-drag-handle': currentSettings?.showMediaDragHandle },
           ]"
         >
+          <MediaPartLabel v-if="part" :part="part" />
           <div class="group-header-title">
             <!-- eslint-disable-next-line vue/no-v-html -->
             <span v-html="sanitize(element.extractCaption || '')"></span>
@@ -190,7 +189,7 @@
 </template>
 
 <script setup lang="ts">
-import type { MediaItem as MediaItemType } from 'src/types';
+import type { MediaItem as MediaItemType, MeetingProgramPart } from 'src/types';
 
 import { useEventListener } from '@vueuse/core';
 import DOMPurify from 'dompurify';
@@ -204,6 +203,7 @@ import { useI18n } from 'vue-i18n';
 
 import MediaItem from './MediaItem.vue';
 import MediaMoveMenuItem from './MediaMoveMenuItem.vue';
+import MediaPartLabel from './MediaPartLabel.vue';
 
 const { sanitize } = DOMPurify;
 
@@ -217,6 +217,8 @@ const props = defineProps<{
   expanded: boolean;
   isDragging?: boolean;
   mediaFilterTerms?: string[];
+  /** The meeting part the group is all the media of, to name in its header. */
+  part?: MeetingProgramPart;
   selected?: boolean;
   selectedMediaItems?: string[];
 }>();
@@ -276,6 +278,17 @@ const isExpanded = computed({
   },
 });
 
+// The header can't be used while one of the group's items is playing (see the
+// template): open the group then, or the item couldn't be seen or controlled
+// if it was started from elsewhere.
+const isChildPlaying = computed(
+  () =>
+    !!mediaPlaying.value.url &&
+    !!props.element.children?.some(
+      (child) => child.uniqueId === mediaPlaying.value.uniqueId,
+    ),
+);
+
 // A drag zone fully independent of the outer section list (own dragHandle
 // selector, own unique group name - see useMediaDragAndDrop's options doc)
 // so dragging a child only ever reorders within this group.
@@ -305,6 +318,14 @@ watch(
     emit('update:children-order', sortableChildren.value);
   },
   { flush: 'post' },
+);
+
+watch(
+  isChildPlaying,
+  (playing) => {
+    if (playing && !props.expanded) emit('update:expanded', true);
+  },
+  { immediate: true },
 );
 
 watch(contextMenu, (open) => {

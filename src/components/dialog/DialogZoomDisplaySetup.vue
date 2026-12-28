@@ -88,7 +88,7 @@
         </p>
         <ZoomPartPicker
           v-model="parts"
-          :counts="today?.timerPartCounts"
+          :counts="getDayPartCounts(today)"
           dark
           :options="partOptions"
         />
@@ -456,6 +456,7 @@ import { isCoWeek } from 'src/helpers/date';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { wasSetUpThisSession } from 'src/helpers/feature-nudges';
 import { MEDIA_LIST_RESTORED_EVENT } from 'src/helpers/media-undo';
+import { getDayPartCounts } from 'src/helpers/meeting-program';
 import { ZOOM_MEDIA_SHARE_STOPPED_EVENT } from 'src/helpers/zoom';
 import {
   askZoomDisplaySetup,
@@ -705,7 +706,7 @@ const parts = ref<ZoomPartChoice[]>([]);
 const partOptions = computed(() =>
   meeting.value
     ? getZoomPartOptions(meeting.value, {
-        counts: today.value?.timerPartCounts,
+        counts: getDayPartCounts(today.value),
         coWeek: isCoWeek(today.value?.date ?? correctDate()),
       })
     : [],
@@ -744,7 +745,7 @@ const pickedMedia = ref<string[]>([]);
 const mediaQuestion = computed(() => mediaQuestions.value[questionIndex.value]);
 
 const nameOf = (choice: Pick<ZoomPartChoice, 'part' | 'partName'>) =>
-  formatZoomPartName(t, choice, today.value?.timerPartCounts);
+  formatZoomPartName(t, choice, getDayPartCounts(today.value));
 
 // The names of the parts with steps in today's media list, in its order,
 // for the closing screen: added now or earlier, they replace its tour.

@@ -413,6 +413,7 @@ function addOrDeduplicateByUniqueId(
   item: MediaItem,
 ) {
   const fileUrlIndex = items.findIndex((t) => t.uniqueId === item.uniqueId);
+  updateCitations(items[fileUrlIndex], item);
   if (fileUrlIndex === -1) {
     // Add to the correct section if no match found
     restoreKeptMediaNotes(day, item);
@@ -588,6 +589,17 @@ async function scanStylesheets(
   return found;
 }
 
+/** Where else the media is cited, for its repeats in the other parts. */
+function updateCitations(existing: MediaItem | undefined, item: MediaItem) {
+  if (!existing) return;
+  if (item.citedAt) existing.citedAt = item.citedAt;
+  else delete existing.citedAt;
+  for (const child of existing.children ?? []) {
+    const fetched = item.children?.find((c) => c.uniqueId === child.uniqueId);
+    if (fetched) updateCitations(child, fetched);
+  }
+}
+
 /**
  * Updates the item at `index` with the fetched item that matched it by
  * pubMediaId, when it's still a placeholder or its content has changed. The
@@ -603,6 +615,7 @@ function updateMatchedDynamicItem(
 ) {
   const existing = items[index];
   if (!existing) return;
+  updateCitations(existing, item);
 
   // Replace unconditionally if it's still a placeholder (fileUrl is the
   // same as pubMediaId) and has no children.

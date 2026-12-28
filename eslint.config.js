@@ -167,6 +167,22 @@ export default defineConfigWithVueTs([
   },
 
   {
+    files: ['src/**/*.ts', 'src/**/*.vue'],
+    ignores: ['**/__tests__/**'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          message:
+            "Only a problem with the meeting's own media may fail a day: use updateFetchedMeetingDayStatus (src/helpers/jw-media.ts). Anything else goes through applyDayExtra (src/helpers/day-extras.ts) or catches its own errors.",
+          selector:
+            'AssignmentExpression[left.property.name="status"] Literal[value="error"]',
+        },
+      ],
+    },
+  },
+
+  {
     files: ['src-electron/**/*.ts'],
     rules: {
       'no-restricted-syntax': [
