@@ -140,7 +140,8 @@ beforeEach(async () => {
 
 afterEach(async () => {
   vi.clearAllMocks();
-  await rm(mocks.root.path, { force: true, recursive: true });
+  // Retried: the fetch can still be writing a file in there.
+  await rm(mocks.root.path, { force: true, maxRetries: 10, recursive: true });
 });
 
 describe('getCitedPublicationDb', () => {
