@@ -208,6 +208,10 @@ describe('canShowZoomParts', () => {
     expect(canShowZoomParts(day)).toBe(true);
     settings.zoomEnable = false;
     expect(canShowZoomParts(day)).toBe(false);
+    settings.zoomEnable = true;
+    // Parts are never from Zoom here: only a day with one picked has buttons.
+    settings.zoomDisplaySetupHelp = false;
+    expect(canShowZoomParts(day)).toBe(false);
     day.zoomParts = [FIRST];
     expect(canShowZoomParts(day)).toBe(true);
     settings.enableMediaDisplayButton = false;

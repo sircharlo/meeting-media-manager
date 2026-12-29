@@ -303,7 +303,30 @@ namespace M3.ZoomHelper
             return FindAll(root, condition);
         }
 
+        const int ReadAttempts = 5;
+        const int ReadRetryMs = 60;
+
+        /// <summary>What matches below an element. While Zoom draws a panel,
+        /// what's found can fail to be read for a moment (COMException
+        /// 0x80040201, as the participants list opens): the whole is read
+        /// again then, or the action would fail over it.</summary>
         static List<El> FindAll(El root, IUIAutomationCondition condition)
+        {
+            for (int attempt = 1; ; attempt++)
+            {
+                try
+                {
+                    return ReadAll(root, condition);
+                }
+                catch (COMException)
+                {
+                    if (attempt == ReadAttempts) throw;
+                    Thread.Sleep(ReadRetryMs);
+                }
+            }
+        }
+
+        static List<El> ReadAll(El root, IUIAutomationCondition condition)
         {
             var result = new List<El>();
             IUIAutomationElementArray found;
@@ -1962,26 +1985,6 @@ namespace M3.ZoomHelper
             return RequireMeetingWindow();
         }
 
-        /// <summary>Where the raised hands are read: as for the other
-        /// participants actions (see RequireParticipantsWindow), except while
-        /// sharing hides the meeting window, list included. The list is read
-        /// in its own window then, opened from the share toolbar when it isn't
-        /// (Zoom closes it when a share starts or stops), never by bringing
-        /// the meeting window back over what's shared.</summary>
-        static El HandsWindow()
-        {
-            if (FindMeetingWindow() != null || !IsSharing()) return RequireParticipantsWindow();
-            ShareParticipants();
-            El list = null;
-            WaitUntil(() =>
-            {
-                list = PoppedOutPanel();
-                return list != null;
-            }, 2000);
-            if (list == null) throw new ZoomActionError("participants-panel-not-opened");
-            return list;
-        }
-
         /// <summary>The participants panel's heading ("Participants (3)"): the
         /// text with a count in brackets that isn't part of a list (waiting
         /// room section headers are), or the title of the panel's own window
@@ -3294,12 +3297,18 @@ namespace M3.ZoomHelper
 
         /// <summary>Who in the meeting has their hand raised, going by the words
         /// learned with LearnHandRaised. Reads the list only: with the
-        /// participants panel open it moves neither mouse nor focus.</summary>
+        /// participants panel open it moves neither mouse nor focus. M3 asks
+        /// every second, so Zoom's window and its participants panel stay as
+        /// the user put them: when that hides the list, the reply says so
+        /// instead ("handsUnseen", see HandsListRows).</summary>
         public static Dictionary<string, object> RaisedHands(string phrase)
         {
             if (string.IsNullOrEmpty(phrase)) throw new ZoomActionError("hand-phrase-not-learned");
+            string unseen;
+            var rows = HandsListRows(out unseen);
+            if (unseen != null) return new Dictionary<string, object> { { "handsUnseen", unseen } };
             var names = new List<object>();
-            foreach (var row in RowsOf(HandsListRows(), phrase))
+            foreach (var row in RowsOf(rows, phrase))
                 if (row.Section == "meeting" && !names.Contains(row.Name)) names.Add(row.Name);
             return new Dictionary<string, object> { { "raisedHands", names } };
         }
@@ -3341,34 +3350,125 @@ namespace M3.ZoomHelper
             }
         }
 
+        // Whether the list was read since the meeting opened, and whether Zoom
+        // was sharing then: a list gone since, with neither started nor
+        // stopped, was closed by the user (see MayOpenHandsList).
+        static bool handsListSeen;
+        static bool handsListSeenSharing;
+        static DateTime handsListShareChanged = DateTime.MinValue;
+        static bool handsListClosed;
+        static DateTime? handsListGoneSince;
+        // Longer than the list is away as a share starts or stops, before
+        // Zoom's windows tell that it did.
+        const int HandsListClosedMs = 3000;
+        // The list can still be read where it was as a share starts or stops:
+        // gone this soon after, Zoom closed it.
+        const int HandsListShareSettleMs = 10000;
+
+        static void HandsListSeen(bool sharing)
+        {
+            if (handsListSeen && handsListSeenSharing != sharing) handsListShareChanged = DateTime.UtcNow;
+            handsListSeen = true;
+            handsListSeenSharing = sharing;
+            handsListClosed = false;
+            handsListGoneSince = null;
+        }
+
+        static void ForgetHandsList()
+        {
+            handsList = null;
+            handsListSeen = false;
+            handsListClosed = false;
+            handsListGoneSince = null;
+        }
+
+        /// <summary>Whether M3 may open the participants list to read raised
+        /// hands: the first time in a meeting, and once a share started or
+        /// stopped, as Zoom itself closes the list then. Never once the user
+        /// closed it, until it's open again.</summary>
+        static bool MayOpenHandsList(bool sharing)
+        {
+            if (handsListClosed) return false;
+            if (!handsListSeen || handsListSeenSharing != sharing) return true;
+            if ((DateTime.UtcNow - handsListShareChanged).TotalMilliseconds < HandsListShareSettleMs) return true;
+            if (handsListGoneSince == null) handsListGoneSince = DateTime.UtcNow;
+            handsListClosed = (DateTime.UtcNow - handsListGoneSince.Value).TotalMilliseconds >= HandsListClosedMs;
+            return false;
+        }
+
         /// <summary>The participants list's rows: from the list read last
         /// time while it's still in the same window and still there (you're
         /// in the meeting yourself, so it's never empty), else found again,
-        /// opening the panel, or the list's own window while sharing, as
-        /// needed (see HandsWindow).</summary>
-        static List<El> HandsListRows()
+        /// opened first if M3 may (see MayOpenHandsList). While sharing hides
+        /// the meeting window, that's in a window of its own (see
+        /// ShareParticipants), never by bringing the meeting window back over
+        /// what's shared.
+        /// Otherwise `unseen` says why there's no list to read: "minimized"
+        /// (Zoom's window is minimized, or in its mini view, which has no
+        /// list) or "panel-closed".</summary>
+        static List<El> HandsListRows(out string unseen)
         {
+            unseen = null;
             var host = HandsHost();
-            if (handsList != null && host != IntPtr.Zero && host == handsListHost && OnScreen(handsList))
+            if (handsList != null && host != IntPtr.Zero && host == handsListHost && (OnScreen(handsList) || Native.IsIconic(host)))
             {
                 var rows = Uia.Descendants(handsList, Uia.ListItemType);
-                if (rows.Count > 0) return rows;
+                if (rows.Count > 0)
+                {
+                    HandsListSeen(handsListSeenSharing);
+                    return rows;
+                }
             }
             handsList = null;
-            var window = HandsWindow();
-            // M3 reads hands every second, while the user works in other
-            // windows: it opens the panel only by a button it knows, never by
-            // typing Zoom's Alt+U into whatever is in front. An open panel is
-            // read as it is, its title learned (to find it in "More" by,
-            // should the user open it by hand): its buttons' names were
-            // learned when it was opened.
-            if (!ParticipantsPanelOpen(window)) OpenParticipantsPanel(window, false);
-            else LearnPanelTitle(window);
+            var window = PoppedOutPanel() ?? FindMeetingWindow();
+            if (window == null && InMiniView())
+            {
+                unseen = "minimized";
+                return null;
+            }
+            var sharing = IsSharing();
+            if (window == null && !sharing)
+            {
+                ForgetHandsList();
+                throw new ZoomActionError("meeting-not-found");
+            }
+            // An open panel is read as it is, its title learned (to find it in
+            // "More" by, should the user open it by hand): its buttons' names
+            // were learned when it was opened.
+            if (window != null && ParticipantsPanelOpen(window)) LearnPanelTitle(window);
+            else if (window != null && Native.IsIconic(HandleOf(window))) unseen = "minimized";
+            else if (!MayOpenHandsList(sharing)) unseen = "panel-closed";
+            else window = RestoringInput(() => OpenHandsList(window));
+            if (unseen != null) return null;
             var list = ParticipantsList(window);
             if (list == null) return new List<El>();
+            HandsListSeen(sharing);
             handsList = list;
             handsListHost = HandsHost();
             return Uia.Descendants(list, Uia.ListItemType);
+        }
+
+        /// <summary>Opens the participants list: in the meeting window, or in
+        /// its own while sharing hides that one (`window` null). M3 does this
+        /// while the user works in other windows, so only by a button it
+        /// knows, never by typing Zoom's Alt+U into whatever is in front.
+        /// Returns the window the list is in.</summary>
+        static El OpenHandsList(El window)
+        {
+            if (window != null)
+            {
+                OpenParticipantsPanel(window, false);
+                return window;
+            }
+            ShareParticipants();
+            El list = null;
+            WaitUntil(() =>
+            {
+                list = PoppedOutPanel();
+                return list != null;
+            }, 2000);
+            if (list == null) throw new ZoomActionError("participants-panel-not-opened");
+            return list;
         }
 
         /// <summary>Mutes (on = false) or unmutes (on = true) one participant
@@ -5354,19 +5454,21 @@ namespace M3.ZoomHelper
         /// <summary>Runs a command, then gives the focus back to the window
         /// that had it: Zoom brings itself forward when its controls are
         /// pressed. The mouse is put back too, should a last resort have moved
-        /// it (only then: the user may have moved it meanwhile).</summary>
+        /// it (only then: the user may have moved it meanwhile). Not for what
+        /// only reads Zoom, nor for raised hands, read every second, except
+        /// when that opens the list (see HandsListRows).</summary>
         public static Dictionary<string, object> Handle(Dictionary<string, object> request)
         {
             Known.Load(request);
             var type = GetString(request, "type");
-            var reply = type == "ping" || type == "window-layout" || type == "snapshot" || (type == "meeting" && !GetBool(request, "reveal")) || (type == "participants" && GetBool(request, "peek"))
+            var reply = type == "ping" || type == "window-layout" || type == "snapshot" || type == "raised-hands" || (type == "meeting" && !GetBool(request, "reveal")) || (type == "participants" && GetBool(request, "peek"))
                 ? Run(type, request)
-                : RunRestoringInput(type, request);
+                : RestoringInput(() => Run(type, request));
             if (Known.Learned.Count > 0) reply["learned"] = new Dictionary<string, object>(Known.Learned);
             return reply;
         }
 
-        static Dictionary<string, object> RunRestoringInput(string type, Dictionary<string, object> request)
+        static T RestoringInput<T>(Func<T> action)
         {
             Native.Point cursor;
             var hasCursor = Native.GetCursorPos(out cursor);
@@ -5374,7 +5476,7 @@ namespace M3.ZoomHelper
             cursorMoved = false;
             try
             {
-                return Run(type, request);
+                return action();
             }
             finally
             {

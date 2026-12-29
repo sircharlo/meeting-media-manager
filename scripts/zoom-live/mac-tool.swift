@@ -7,6 +7,8 @@
 //       Stands in for M³'s media window, with a changing colour so that a share
 //       is visibly live. With --count, that many decoys, numbered.
 //   mac-tool minimize | restore     Zoom's meeting window
+//   mac-tool minimized              Whether it's minimized
+//   mac-tool participants           Opens or closes Zoom's participants list
 //   mac-tool front                  The app in front: its process ID
 //   mac-tool cursor                 Where the mouse is
 //   mac-tool press <text>...        Presses the first of Zoom's buttons whose
@@ -144,6 +146,16 @@ switch command {
 case "window": showWindows()
 case "minimize": setMinimized(true)
 case "restore": setMinimized(false)
+case "minimized":
+  let main = windows().first(where: isMeetingWindow)
+  guard let main else { fail("no meeting window") }
+  print((attribute(main, kAXMinimizedAttribute) as? NSNumber)?.boolValue ?? false)
+case "participants":
+  guard let bar = attribute(zoom(), kAXMenuBarAttribute) else { fail("no menu bar") }
+  let item = find(bar as! AXUIElement) {
+    text($0, kAXIdentifierAttribute) == "onManageParticipants:"
+  }
+  press(item, "the menu item for Zoom's participants")
 case "front": print(NSWorkspace.shared.frontmostApplication?.processIdentifier ?? 0)
 case "cursor":
   let position = CGEvent(source: nil)?.location ?? .zero

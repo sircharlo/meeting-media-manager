@@ -27,6 +27,9 @@ export const getFrontApp = () => Number(run('front'));
 export const getCursor = () => run('cursor');
 export const minimizeZoom = () => run('minimize');
 export const restoreZoom = () => run('restore');
+export const isZoomMinimized = () => run('minimized') === 'true';
+/** Opens or closes Zoom's participants list. */
+export const toggleZoomParticipants = () => run('participants');
 
 /** The stand-in media window, or with a title, decoys to crowd the picker. */
 export const openMacWindow = (options?: {

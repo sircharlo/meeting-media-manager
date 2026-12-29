@@ -1,3 +1,5 @@
+import type { ZoomHandsUnseen } from 'src/types';
+
 import { defineStore } from 'pinia';
 
 // The hand alert on the timer display (not persisted): a large hand shown
@@ -9,6 +11,8 @@ interface Store {
   manual: boolean;
   /** Participants Zoom reports with a raised hand, in the order they raised them. */
   raisedHands: string[];
+  /** Why M³ can't see raised hands in Zoom just now, if it can't. */
+  unseen: null | ZoomHandsUnseen;
 }
 
 export const useHandAlertStore = defineStore('hand-alert', {
@@ -16,6 +20,7 @@ export const useHandAlertStore = defineStore('hand-alert', {
     clear() {
       this.manual = false;
       this.raisedHands = [];
+      this.unseen = null;
     },
     setRaisedHands(names: string[]) {
       const unique = [...new Set(names)];
@@ -41,5 +46,6 @@ export const useHandAlertStore = defineStore('hand-alert', {
   state: (): Store => ({
     manual: false,
     raisedHands: [],
+    unseen: null,
   }),
 });

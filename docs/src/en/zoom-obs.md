@@ -77,7 +77,7 @@ If you play a picture or video of the part, the TV shows it, then goes back to Z
 
 [Try it in your browser](/zoom-display-setup-demo) to see how it goes.
 
-Every part has this button once Zoom is set up in M³, even without media, so you can also use it for a part you didn't choose. To choose the parts for any day, choose `app:extra-media`, then `app:zoom-parts`.
+Every part has this button once Zoom is set up in M³, even without media, so you can also use it for a part you didn't choose. If nobody presents parts from Zoom in your congregation, turn off `app:zoomDisplaySetupHelp`: the buttons then only appear on days when you've chosen parts. To choose the parts for any day, choose `app:extra-media`, then `app:zoom-parts`.
 
 If a speaker turns out to be on Zoom at the last minute and Zoom's window isn't on the TV yet, choose `app:extra-media`, then `app:zoom-display-setup-run-again`.
 
@@ -86,3 +86,5 @@ This works best with two Zoom windows. In Zoom's settings, set **Meeting window 
 ## Raised hands {#raised-hands}
 
 With the Zoom Meeting Manager, M³ can tell you who raises their hand, let you unmute them with one click, then mute them and lower their hand. Turn on [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert). The names can also show on the [timer and the tablet](/timer) at the platform.
+
+M³ reads the hands in Zoom's participants list, so keep Zoom's window and that list open. The window can stay behind M³. If you minimize Zoom or close the list, M³ leaves them that way and tells you that it can't see raised hands.

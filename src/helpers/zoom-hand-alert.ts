@@ -1,3 +1,5 @@
+import type { ZoomHandsUnseen } from 'src/types';
+
 import { i18n } from 'boot/i18n';
 import useTimer from 'src/composables/useTimer';
 import { ZOOM_HELPER_PLATFORMS } from 'src/constants/zoom';
@@ -38,10 +40,21 @@ export const HAND_NO_MEETING_INTERVAL_MS = 30_000;
  * the hands raised meanwhile are still up.
  */
 export const HAND_UNREADABLE_GRACE_MS = 20_000;
+/**
+ * How often to look again while the user has Zoom minimized or its list
+ * closed: looking for the list is slower than reading it.
+ */
+export const HAND_UNSEEN_INTERVAL_MS = 3000;
+/** How long that lasts before the operator is told (a share starting looks the same for a moment). */
+export const HAND_UNSEEN_NOTICE_MS = 5000;
 
 let pollTimer: ReturnType<typeof setTimeout> | undefined;
 let pollInProgress = false;
 let unreadableSince: null | number = null;
+let unseenSince: null | number = null;
+// Told once per meeting: the Zoom popup keeps saying it.
+let unseenNoticeShown = false;
+let dismissUnseenNotice: (() => void) | undefined;
 let stopDisplaySync: (() => void) | undefined;
 
 export const isZoomHandAlertEnabled = () => {
@@ -194,6 +207,47 @@ export const handleRaisedHands = (names: string[]) => {
   for (const name of newNames) notifyHandRaised(name);
 };
 
+export const HANDS_UNSEEN_MESSAGES: Record<ZoomHandsUnseen, string> = {
+  minimized: 'zoom-hands-unseen-minimized',
+  'panel-closed': 'zoom-hands-unseen-panel-closed',
+};
+
+/** The list can be read again, or there's no meeting to read it in. */
+const clearHandsUnseen = () => {
+  unseenSince = null;
+  useHandAlertStore().unseen = null;
+  dismissUnseenNotice?.();
+  dismissUnseenNotice = undefined;
+};
+
+/**
+ * Zoom is minimized, or its participants list closed: M³ leaves them so, and
+ * tells the operator that it can't see raised hands meanwhile.
+ */
+const handleHandsUnseen = (reason: ZoomHandsUnseen) => {
+  unseenSince ??= Date.now();
+  const unseenFor = Date.now() - unseenSince;
+  if (unseenFor < HAND_UNSEEN_NOTICE_MS) return;
+  const store = useHandAlertStore();
+  if (store.unseen !== reason) {
+    log(`Raised hands can't be read in Zoom: ${reason}`, 'zoom', 'info');
+    store.unseen = reason;
+  }
+  // Those known when it went out of sight may still be up.
+  if (unseenFor >= HAND_UNREADABLE_GRACE_MS) handleRaisedHands([]);
+  if (unseenNoticeShown) return;
+  unseenNoticeShown = true;
+  dismissUnseenNotice =
+    createTemporaryNotification({
+      caption: t(HANDS_UNSEEN_MESSAGES[reason]),
+      group: 'zoom-hands-unseen',
+      icon: 'mmm-groups',
+      message: t('zoom-hands-unseen'),
+      timeout: 15_000,
+      type: 'info',
+    }) ?? undefined;
+};
+
 const schedulePoll = (delayMs: number) => {
   clearTimeout(pollTimer);
   pollTimer = setTimeout(() => {
@@ -213,6 +267,12 @@ const pollRaisedHands = async () => {
   pollInProgress = true;
   try {
     const hands = await getZoomRaisedHands();
+    if (hands === 'minimized' || hands === 'panel-closed') {
+      unreadableSince = null;
+      handleHandsUnseen(hands);
+      schedulePoll(HAND_UNSEEN_INTERVAL_MS);
+      return;
+    }
     if (hands === 'unreadable') {
       unreadableSince ??= Date.now();
       if (Date.now() - unreadableSince < HAND_UNREADABLE_GRACE_MS) {
@@ -223,11 +283,14 @@ const pollRaisedHands = async () => {
     }
     if (typeof hands === 'string') {
       // No meeting, or the list stayed unreadable: nothing is raised.
+      clearHandsUnseen();
+      if (hands === 'no-meeting') unseenNoticeShown = false;
       handleRaisedHands([]);
       schedulePoll(HAND_NO_MEETING_INTERVAL_MS);
       return;
     }
     unreadableSince = null;
+    clearHandsUnseen();
     handleRaisedHands(hands);
     schedulePoll(HAND_POLL_INTERVAL_MS);
   } catch (error) {
@@ -252,6 +315,7 @@ export const stopZoomHandAlertWatcher = () => {
   for (const name of pendingHandNotifications.keys()) {
     dismissHandNotification(name);
   }
+  clearHandsUnseen();
   useHandAlertStore().setRaisedHands([]);
   log('Stopped watching Zoom for raised hands', 'zoom', 'info');
 };
@@ -288,6 +352,9 @@ export const __testables = {
     pollTimer = undefined;
     pollInProgress = false;
     unreadableSince = null;
+    unseenSince = null;
+    unseenNoticeShown = false;
+    dismissUnseenNotice = undefined;
     pendingHandNotifications.clear();
     stopDisplaySync?.();
     stopDisplaySync = undefined;

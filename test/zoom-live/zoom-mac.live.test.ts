@@ -14,9 +14,11 @@ import {
 import {
   getCursor,
   getFrontApp,
+  isZoomMinimized,
   minimizeZoom,
   openMacWindow,
   restoreZoom,
+  toggleZoomParticipants,
 } from './mac';
 import {
   canRunLive,
@@ -174,6 +176,48 @@ describe.skipIf(!canRunLive || !onMac)('Zoom helper on macOS, live', () => {
     } finally {
       restoreZoom();
     }
+  });
+
+  // M³ reads raised hands every second (issue #11992).
+  it('leaves Zoom minimized and its participants list closed when reading raised hands', async () => {
+    const readHands = () =>
+      helper.request({ phrase: 'M3 no such mark', type: 'raised-hands' });
+    const keepReading = async (times: number) => {
+      let last = await readHands();
+      for (let i = 1; i < times; i++) {
+        await sleep(1000); // NOSONAR: sequential - reads as time passes
+        last = await readHands(); // NOSONAR: sequential - reads as time passes
+      }
+      return last;
+    };
+
+    expect(await readHands()).toMatchObject({ ok: true, raisedHands: [] });
+    minimizeZoom();
+    try {
+      await sleep(1500);
+      const minimized = await keepReading(3);
+      print(
+        `    Minimized: ${minimized.handsUnseen ?? 'the list is still read'}`,
+      );
+      expect(minimized.ok).toBe(true);
+      expect(isZoomMinimized()).toBe(true);
+    } finally {
+      restoreZoom();
+    }
+    await sleep(1500);
+    expect(await readHands()).toMatchObject({ ok: true, raisedHands: [] });
+
+    // A share that just stopped may still have taken the list away.
+    await sleep(10_000);
+    toggleZoomParticipants();
+    await sleep(1000);
+    expect(await keepReading(6)).toMatchObject({
+      handsUnseen: 'panel-closed',
+      ok: true,
+    });
+
+    expect((await helper.request({ type: 'participants' })).ok).toBe(true);
+    expect(await readHands()).toMatchObject({ ok: true, raisedHands: [] });
   });
 
   it('leaves and rejoins computer audio, and says when there is nothing to do', async () => {

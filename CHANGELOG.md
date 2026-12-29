@@ -10,9 +10,12 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 
 - 🛠️ **Documentation Website**: Show, step by step, how to have M³ prepare a meeting's media as video files, pictures included, and play them directly from Zoom when everyone is on Zoom.
 - 🛠️ **Zoom Integration**: Keep **Back** to the left of the main button in the Zoom display setup, as in M³'s other setup steps.
+- 🛠️ **Parts From Zoom**: Show the **Show Zoom on TV** buttons only on days with parts chosen to be presented from Zoom when **Help set up Zoom for remote participants** is off, so congregations that don't use them can't click one by mistake.
 
 ### 🐞 Bug Fixes
 
+- 🐞 **Zoom Meeting Manager**: Keep Zoom's window minimized, and its participants list closed, once the operator put them that way, instead of opening them again to look for raised hands. M³ says so when it can't see raised hands.
+- 🐞 **Zoom Meeting Manager**: Guard against an action on Zoom's participants, such as muting everyone, failing when Zoom is still opening their list.
 - 🐞 **Media Export**: Keep the pictures exported as MP4 within 1920 × 1080 pixels, the most Zoom takes when it shares a video file, whatever their shape. Those already exported at a larger size are made again.
 - 🐞 **Public Talk Media**: Say when the chosen S-34 file is damaged and has to be copied or downloaded again, instead of loading without end, and keep the S-34 already in use until the new one could be read.
 

@@ -65,6 +65,7 @@ struct El: Equatable {
     return description.isEmpty ? title : description
   }
   var isChecked: Bool { (attribute(kAXValueAttribute) as? NSNumber)?.boolValue ?? false }
+  var isMinimized: Bool { (attribute(kAXMinimizedAttribute) as? NSNumber)?.boolValue ?? false }
   var isEnabled: Bool { (attribute(kAXEnabledAttribute) as? NSNumber)?.boolValue ?? true }
 
   @discardableResult
@@ -993,17 +994,67 @@ func participants(peek: Bool) throws -> [String: Any] {
   return ["participants": rows.map(describe)]
 }
 
+/// Whether the list was read for raised hands since the meeting opened, and
+/// whether Zoom was sharing then: a list gone since, with neither started nor
+/// stopped, was closed by the user.
+struct HandsList {
+  var seen = false
+  var sharing = false
+  var shareChanged = Date.distantPast
+  var closed = false
+  var goneSince: Date?
+
+  mutating func read(sharing now: Bool) {
+    if seen && sharing != now { shareChanged = Date() }
+    seen = true
+    sharing = now
+    closed = false
+    goneSince = nil
+  }
+}
+
+var handsList = HandsList()
+/// Longer than the list is away as a share starts or stops.
+let handsListClosedSeconds = 3.0
+/// The list can still be read where it was as a share starts or stops: gone
+/// this soon after, Zoom closed it.
+let handsListShareSettleSeconds = 10.0
+
+/// Why raised hands can't be read while the list isn't open, or nil when M³ may
+/// open it: the first time in a meeting, and once a share started or stopped,
+/// as the list moves to another window then. Zoom's window and its list stay as
+/// the user put them.
+func handsUnseen(_ zoom: Zoom) -> String? {
+  if zoom.participantsList != nil { return nil }
+  let sharing = zoom.isSharing
+  if !sharing, let window = zoom.meetingWindow, window.isMinimized { return "minimized" }
+  if !handsList.closed {
+    if !handsList.seen || handsList.sharing != sharing { return nil }
+    if Date().timeIntervalSince(handsList.shareChanged) < handsListShareSettleSeconds { return nil }
+    let goneSince = handsList.goneSince ?? Date()
+    handsList.goneSince = goneSince
+    handsList.closed = Date().timeIntervalSince(goneSince) >= handsListClosedSeconds
+  }
+  return "panel-closed"
+}
+
 /// Whose hands are up. Read every second: only what the list shows, back at
 /// its top, where Zoom puts raised hands.
 func raisedHands(_ phrase: String) throws -> [String: Any] {
   guard !phrase.isEmpty else { throw ZoomActionError("hand-phrase-not-learned") }
   let zoom = try Zoom.require()
+  do { try zoom.requireMeeting() } catch {
+    handsList = HandsList()
+    throw error
+  }
+  if let reason = handsUnseen(zoom) { return ["handsUnseen": reason] }
   let rows = try readRows(zoom) { list in
     let shown = visibleRows(list)
     if shown.isEmpty || shown.contains(where: \.isOwn) { return shown }
     scroll(list, to: 0)
     return visibleRows(list)
   }
+  handsList.read(sharing: zoom.isSharing)
   learnLowerHand(rows)
   if knownTitles["participantMute"] == nil { learnMuteLabel(zoom) }
   var names: [String] = []

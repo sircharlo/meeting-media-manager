@@ -33,6 +33,7 @@ import {
   titles,
   waitUntilHostAlone,
 } from './support';
+import { isMinimized, minimizeWindow, restoreWindow } from './windows';
 
 // What the raised-hand side of the Zoom Meeting Manager does, against the real
 // Zoom app: learning how Zoom marks a raised hand (in the user's Zoom
@@ -429,6 +430,37 @@ describe.skipIf(!canRunLive)('Zoom Meeting Manager, raised hands', () => {
       (found) => ({ found: found.done, hands: found.value }),
     );
     verdicts.detected = detection.value?.done ?? null;
+
+    // The operator may keep Zoom minimized: hands M³ says it can read then
+    // must be those up now, not when Zoom was minimized.
+    if (!onMac && meeting.value?.meeting?.handle) {
+      const zoomWindow = meeting.value.meeting.handle;
+      await testParticipants.act('lower-hand');
+      const down = await waitFor(
+        () => getZoomRaisedHands(),
+        (hands) => Array.isArray(hands) && !hands.includes(name),
+        15_000,
+      );
+      verdicts.loweredBeforeMinimizing = down.done;
+      minimizeWindow(zoomWindow);
+      await sleep(1000);
+      await testParticipants.act('raise-hand');
+      const whileMinimized = await report.probe(
+        'hand.detect.minimized',
+        'M³ sees a hand raised while Zoom is minimized, or says that it cannot',
+        async () =>
+          waitFor(
+            () => getZoomRaisedHands(),
+            (hands) => hands === 'minimized' || hands.includes(name),
+            RAISED_HAND_TIMEOUT_MS,
+          ),
+        (found) => ({ found: found.done, hands: found.value }),
+      );
+      verdicts.detectedMinimized = whileMinimized.value?.done ?? null;
+      verdicts.stayedMinimized = isMinimized(zoomWindow);
+      restoreWindow(zoomWindow);
+      await sleep(1000);
+    }
 
     // Zoom's own wording for that row, and every control it offers: the
     // strings to compare with a report from another Zoom language.
