@@ -10,6 +10,8 @@ M³ poate afișa conținutul media pentru cei care asistă pe Zoom în același 
 - **OBS Studio trimite imaginea din sală către Zoom**: [conectează M³ la OBS Studio](#obs). M³ schimbă scenele pentru tine, dar nu transmite sunetul.
 - **OBS Studio, dar videoclipurile se văd sacadat sau nu au sunet pe Zoom**: folosește-le pe amândouă. [OBS Studio afișează imaginile, iar Zoom partajează videoclipurile](#both).
 
+Dacă nu este nimeni la Sala Regatului, poate că nu ai nevoie de nimic din toate acestea: vezi [Când toți sunt pe Zoom](/everyone-on-zoom).
+
 ## Managerul întrunirilor Zoom {#zoom-manager}
 
 Pe Windows și macOS, M³ poate folosi butoanele din Zoom în locul tău: deschide întrunirea, pornește microfonul și camera, dezactivează microfoanele tuturor când începe întrunirea, le permite apoi să și le activeze, partajează conținutul media și te anunță când cineva ridică mâna. Aranjarea ferestrelor este posibilă doar pe Windows. Prima dată când Zoom partajează sunetul pe un Mac, poate cere parola de administrator a Mac-ului, ca să-și instaleze dispozitivul audio. Este o funcție nouă, încă în versiune beta.
