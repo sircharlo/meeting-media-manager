@@ -10,8 +10,8 @@ Za celoten seznam sprememb med različicami si oglej našo datoteko CHANGELOG.md
 
 - ✨ **Upravitelj Zoom shoda**: Tudi v sistemu macOS odpri shod, deli multimedijsko vsebino, vklopi ali izklopi mikrofon in kamero, utišaj vse in se odzovi na dvignjene roke v Zoomu, ne glede na jezik Zooma, s pomočjo nastavitvenega pomočnika. Postavitev oken ostaja samo v sistemu Windows. _(beta)_
 - ✨ **Časovnik shodov**: Točke shoda med tednom se prevzamejo iz delovnega zvezka za ta teden, skupaj z njihovimi naslovi, številom in trajanjem, zato ni treba navesti, koliko točk vsebuje posamezen razdelek. Ročno spremenjena trajanja in števila točk se ohranijo.
-- ✨ **Seznam multimedijske vsebine**: Multimedijska vsebina shoda med tednom je razvrščena pod naslov in trajanje točke iz delovnega zvezka, h kateri spada. Če je vsa multimedijska vsebina točke iz ene same publikacije, je naslov točke v glavi te skupine, vsebina, ki jo uporablja več točk, pa je navedena pod vsako od njih.
-- ✨ **Seznam multimedijske vsebine**: Slike za Preučevanje Stražnega stolpa so razvrščene pod odstavke, h katerim spadajo, tako kot točke shoda med tednom.
+- ✨ **Seznam multimedijske vsebine**: Multimedijska vsebina shoda med tednom je razvrščena pod naslov in trajanje točke iz delovnega zvezka, h kateri spada. Each part, the Congregation Bible Study included, has its section's color, and media that several parts use is listed under each of them.
+- ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts. Pictures that go with no paragraph, such as those of a box, are under **Boxes and other media**.
 - ✨ **Seznam multimedijske vsebine**: Preučevanje Stražnega stolpa dobi barvo članka za ta teden, tako kot v reviji.
 
 ## v26.12.5

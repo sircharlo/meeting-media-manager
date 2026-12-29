@@ -10,8 +10,8 @@ Die vollständige Liste der Änderungen zwischen den Versionen finden Sie in uns
 
 - ✨ **Zoom Meeting Manager**: Auch unter macOS das Meeting öffnen, Medien teilen, Mikrofon und Kamera ein- und ausschalten, alle stummschalten und auf erhobene Hände in Zoom reagieren, egal in welcher Sprache Zoom ist, mithilfe des Einrichtungsassistenten. Die Fensteranordnung gibt es weiterhin nur unter Windows. _(Beta)_
 - ✨ **Zusammenkunfts-Timer**: Die Programmpunkte der Zusammenkunft unter der Woche werden aus dem Arbeitsheft der Woche übernommen, mit Titeln, Anzahl und Dauer, statt zu fragen, wie viele Programmpunkte jeder Abschnitt hat. Von Hand geänderte Zeiten und Anzahlen von Programmpunkten bleiben erhalten.
-- ✨ **Medienliste**: Die Medien der Zusammenkunft unter der Woche werden unter dem Titel und der Dauer des Programmpunkts aus dem Arbeitsheft gruppiert, zu dem sie gehören. Stammen alle Medien eines Programmpunkts aus einer einzigen Publikation, steht sein Titel in der Kopfzeile dieser Gruppe, und Medien, die zu mehreren Programmpunkten gehören, werden unter jedem davon aufgeführt.
-- ✨ **Medienliste**: Die Bilder des Wachtturm-Studiums werden unter den Absätzen gruppiert, zu denen sie gehören, wie die Programmpunkte der Zusammenkunft unter der Woche.
+- ✨ **Medienliste**: Die Medien der Zusammenkunft unter der Woche werden unter dem Titel und der Dauer des Programmpunkts aus dem Arbeitsheft gruppiert, zu dem sie gehören. Each part, the Congregation Bible Study included, has its section's color, and media that several parts use is listed under each of them.
+- ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts. Pictures that go with no paragraph, such as those of a box, are under **Boxes and other media**.
 - ✨ **Medienliste**: Das Wachtturm-Studium erhält die Farbe des Artikels der Woche, wie in der Zeitschrift.
 
 ## v26.12.5

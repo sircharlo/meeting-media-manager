@@ -10,8 +10,8 @@ Pentru lista completă a modificărilor dintre versiuni, vezi fișierul nostru C
 
 - ✨ **Managerul întrunirilor Zoom**: deschide întrunirea, partajează conținut media, pornește sau oprește microfonul și camera, dezactivează microfoanele tuturor și răspunde la mâinile ridicate din Zoom și pe macOS, indiferent de limba în care este Zoom, cu ajutorul asistentului de configurare. Aranjamentul ferestrelor rămâne disponibil doar pe Windows. _(beta)_
 - ✨ **Cronometrul întrunirii**: părțile întrunirii din timpul săptămânii sunt luate din caietul pentru întrunire al săptămânii, cu titlurile, numărul și duratele lor, în loc să se întrebe câte părți are fiecare secțiune. Duratele și numărul părților modificate manual se păstrează.
-- ✨ **Lista elementelor media**: elementele media ale întrunirii din timpul săptămânii sunt grupate sub titlul și durata părții din caiet căreia îi corespund. Dacă toate elementele media ale unei părți provin dintr-o singură publicație, titlul părții apare în antetul acelui grup, iar elementele folosite în mai multe părți apar la fiecare dintre ele.
-- ✨ **Lista elementelor media**: imaginile de la Studiul Turnului de veghe sunt grupate sub paragrafele cărora le corespund, la fel ca părțile întrunirii din timpul săptămânii.
+- ✨ **Lista elementelor media**: elementele media ale întrunirii din timpul săptămânii sunt grupate sub titlul și durata părții din caiet căreia îi corespund. Each part, the Congregation Bible Study included, has its section's color, and media that several parts use is listed under each of them.
+- ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts. Pictures that go with no paragraph, such as those of a box, are under **Boxes and other media**.
 - ✨ **Lista elementelor media**: Studiul Turnului de veghe are culoarea articolului săptămânii, ca în revistă.
 
 ## v26.12.5
