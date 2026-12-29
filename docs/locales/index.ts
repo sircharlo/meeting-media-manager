@@ -10,76 +10,76 @@ export const enabled: LanguageValue[] = baseEnabled.filter((l) => l !== 'en');
 
 // ! This file will be updated by the update-langs script.
 
-// 100.0% translated as of 2026-12-28
+// 100.0% translated as of 2026-12-29
 import en from './en.json' with { type: 'json' };
 
-// 99.8% translated as of 2026-12-28
+// 99.7% translated as of 2026-12-29
 import cmnHans from './cmn-hans.json' with { type: 'json' };
 
-// 99.6% translated as of 2026-12-28
-import ja from './ja.json' with { type: 'json' };
-
-// 99.6% translated as of 2026-12-28
-import ko from './ko.json' with { type: 'json' };
-
-// 99.6% translated as of 2026-12-28
+// 99.6% translated as of 2026-12-29
 import ru from './ru.json' with { type: 'json' };
 
-// 99.6% translated as of 2026-12-28
+// 99.6% translated as of 2026-12-29
 import uk from './uk.json' with { type: 'json' };
 
-// 99.5% translated as of 2026-12-28
+// 99.5% translated as of 2026-12-29
+import ja from './ja.json' with { type: 'json' };
+
+// 99.5% translated as of 2026-12-29
+import ko from './ko.json' with { type: 'json' };
+
+// 99.4% translated as of 2026-12-29
 import hu from './hu.json' with { type: 'json' };
 
-// 99.4% translated as of 2026-12-28
+// 99.3% translated as of 2026-12-29
 import et from './et.json' with { type: 'json' };
 
-// 99.4% translated as of 2026-12-28
+// 99.3% translated as of 2026-12-29
 import sl from './sl.json' with { type: 'json' };
 
-// 99.4% translated as of 2026-12-28
+// 99.3% translated as of 2026-12-29
 import sw from './sw.json' with { type: 'json' };
 
-// 99.2% translated as of 2026-12-28
+// 99.1% translated as of 2026-12-29
 import fr from './fr.json' with { type: 'json' };
 
-// 99.2% translated as of 2026-12-28
-import ptPt from './pt-pt.json' with { type: 'json' };
-
-// 99.2% translated as of 2026-12-28
-import ty from './ty.json' with { type: 'json' };
-
-// 99.1% translated as of 2026-12-28
-import it from './it.json' with { type: 'json' };
-
-// 99.1% translated as of 2026-12-28
+// 99.1% translated as of 2026-12-29
 import nl from './nl.json' with { type: 'json' };
 
-// 99.1% translated as of 2026-12-28
+// 99.1% translated as of 2026-12-29
 import pt from './pt.json' with { type: 'json' };
 
-// 98.9% translated as of 2026-12-28
-import es from './es.json' with { type: 'json' };
+// 99.1% translated as of 2026-12-29
+import ptPt from './pt-pt.json' with { type: 'json' };
 
-// 98.9% translated as of 2026-12-28
+// 99.1% translated as of 2026-12-29
+import ty from './ty.json' with { type: 'json' };
+
+// 99.0% translated as of 2026-12-29
+import it from './it.json' with { type: 'json' };
+
+// 98.9% translated as of 2026-12-29
 import ro from './ro.json' with { type: 'json' };
 
-// 98.7% translated as of 2026-12-28
+// 98.8% translated as of 2026-12-29
+import es from './es.json' with { type: 'json' };
+
+// 98.6% translated as of 2026-12-29
 import de from './de.json' with { type: 'json' };
 
-// 98.0% translated as of 2026-12-28
+// 97.9% translated as of 2026-12-29
 import ilo from './ilo.json' with { type: 'json' };
 
-// 97.6% translated as of 2026-12-28
+// 97.5% translated as of 2026-12-29
 import tl from './tl.json' with { type: 'json' };
 
-// 1.2% translated as of 2026-12-28
+// 1.2% translated as of 2026-12-29
 // import bzs from './bzs.json' with { type: 'json' };
 
-// 0.9% translated as of 2026-12-28
+// 0.9% translated as of 2026-12-29
 // import cmnHant from './cmn-hant.json' with { type: 'json' };
 
-// 0.9% translated as of 2026-12-28
+// 0.9% translated as of 2026-12-29
 // import zh from './zh.json' with { type: 'json' };
 
 const messages: Partial<Record<LanguageValue, Partial<typeof en>>> = {
