@@ -10,8 +10,8 @@ Per l'elenco completo delle modifiche tra le versioni, consulta il file CHANGELO
 
 - ✨ **Zoom Meeting Manager**: apri l'adunanza, condividi i media, attiva o disattiva il microfono e la videocamera, silenzia tutti e gestisci le mani alzate in Zoom anche su macOS, in qualunque lingua sia Zoom, con l'aiuto dell'assistente di configurazione. La disposizione delle finestre resta solo su Windows. _(beta)_
 - ✨ **Timer dell'adunanza**: le parti dell'adunanza infrasettimanale vengono prese dalla guida della settimana, con i loro titoli, il loro numero e le loro durate, invece di chiedere quante parti ha ogni sezione. Le durate e i numeri di parti modificati a mano vengono mantenuti.
-- ✨ **Elenco dei media**: i media dell'adunanza infrasettimanale sono raggruppati sotto il titolo e la durata della parte della guida a cui si riferiscono. Se tutti i media di una parte vengono da una sola pubblicazione, il suo titolo è nell'intestazione di quel gruppo, e i media usati in più parti compaiono sotto ognuna di esse.
-- ✨ **Elenco dei media**: le immagini dello Studio Torre di Guardia sono raggruppate sotto i paragrafi a cui si riferiscono, come le parti dell'adunanza infrasettimanale.
+- ✨ **Elenco dei media**: i media dell'adunanza infrasettimanale sono raggruppati sotto il titolo e la durata della parte della guida a cui si riferiscono. Each part, the Congregation Bible Study included, has its section's color, and media that several parts use is listed under each of them.
+- ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts. Pictures that go with no paragraph, such as those of a box, are under **Boxes and other media**.
 - ✨ **Elenco dei media**: lo Studio Torre di Guardia prende il colore dell'articolo della settimana, come nella rivista.
 
 ## v26.12.5
