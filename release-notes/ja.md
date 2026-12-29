@@ -13,8 +13,8 @@
 - ✨ **メディアリスト**：週日の集会のメディアは，対応する集会ワークブックのパートのタイトルと長さの下にまとめられます。会衆の聖書研究を含め，どのパートにもそのセクションの色が付きます。複数のパートで使うメディアは，それぞれのパートの下に表示されます。
 - ✨ **メディアリスト**：「ものみの塔」研究の画像は，週日の集会のパートと同じように，対応する段落の下にまとめられます。囲みの画像など，どの段落にも対応しない画像は，**囲みとその他のメディア** の下にまとめられます。
 - ✨ **メディアリスト**：「ものみの塔」研究は，雑誌と同じように，その週の記事の色で表示されます。
-- ✨ **Parts From Zoom**: Show a part presented from Zoom on the TV with one button beside its title in the media list, **Show Zoom on TV**, then bring the media display back with the same button. It replaces the **Hide media display** and **Show media display** steps. Once Zoom is set up in M³, every part has the button, even without media, and the public talk and the Watchtower Study have it beside their section's title.
-- ✨ **Parts From Zoom**: While the TV shows Zoom, show an orange bar at the bottom of the window with the part, how long it has been on, and a button to bring the media display back.
+- ✨ **Zoomからのパート**：Zoomから発表されるパートを，メディアリストのタイトルの横にある1つのボタン **テレビにZoomを表示** でテレビに表示し，同じボタンでメディア画面に戻せます。このボタンは，**メディア画面を非表示** と **メディア画面を表示** のステップに代わるものです。 M³でZoomを設定すると，メディアのないパートも含め，どのパートにもこのボタンが付きます。公開講演と「ものみの塔」研究では，セクションのタイトルの横にあります。
+- ✨ **Zoomからのパート**：テレビにZoomが表示されている間，ウィンドウの下部のオレンジ色のバーに，パートの名前と経過時間，メディア画面に戻すボタンが表示されます。
 
 ## v26.12.5
 

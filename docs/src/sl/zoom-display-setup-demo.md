@@ -1,6 +1,6 @@
 # Preizkusi nastavitev Zooma {#try-the-zoom-setup}
 
-Before a meeting where someone will present a part from Zoom, M³ helps get the Zoom window ready on the TV, and gives each part a button in the media list to switch the TV between the media display and Zoom. Spodaj je prava nastavitev iz M³ z vzorčnim shodom za danes, prikazana tako, kot se odpre pred shodom. Klikaj po njej tako kot v M³: televizor pod računalnikom prikazuje, kar bi videli v dvorani.
+Pred shodom, na katerem bo kdo točko predstavil prek Zooma, ti M³ pomaga pripraviti okno Zooma na televizorju, vsaki točki pa na seznamu multimedijske vsebine doda gumb, s katerim televizor preklapljaš med multimedijskim zaslonom in Zoomom. Spodaj je prava nastavitev iz M³ z vzorčnim shodom za danes, prikazana tako, kot se odpre pred shodom. Klikaj po njej tako kot v M³: televizor pod računalnikom prikazuje, kar bi videli v dvorani.
 
 <ZoomSetupDemo />
 
@@ -8,8 +8,8 @@ Before a meeting where someone will present a part from Zoom, M³ helps get the 
 
 1. Odgovori **Da**, nato pa izberi točke, ki bodo predstavljene prek Zooma, na primer učenčevo nalogo.
 2. Klikni **Skrij multimedijski zaslon**: televizor zdaj prikazuje Zoom. V dvorani v tem trenutku preveriš, ali okno Zooma zapolnjuje cel zaslon televizorja.
-3. Finish the setup, then look at the media list: the parts you picked have a **Show Zoom on TV** button that stands out beside their title. Click it as you would when the part starts, and watch the TV.
-4. An orange bar now says that Zoom is on the TV. Play one of the part's pictures or videos: Zoom comes back when it stops. Then click **Show media display**, as when the part is over.
+3. Dokončaj nastavitev in si nato oglej seznam multimedijske vsebine: točke, ki si jih izbral, imajo poleg naslova poudarjen gumb **Prikaži Zoom na televizorju**. Klikni ga tako kot ob začetku točke in opazuj televizor.
+4. Oranžna vrstica zdaj sporoča, da je na televizorju prikazan Zoom. Predvajaj eno od slik ali enega od videoposnetkov te točke: ko se predvajanje konča, se znova prikaže Zoom. Nato klikni **Prikaži multimedijski zaslon**, tako kot ob koncu točke.
 
 Tu se nič ne shrani in nič se nikamor ne pošlje. Z gumbom **Začni znova** začneš od začetka, preizkusiš pa lahko tudi javni shod. Če želiš to predstavitev pokazati komu drugemu, mu pošlji povezavo do te strani.
 

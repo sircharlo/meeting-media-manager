@@ -67,17 +67,17 @@ Mai te peu ē e piti taime rātou e fa’aro’o ai i te reira, ’aore rā ma t
 Tē vai ra te ha’amāramarama a Zoom i ni’a i te ’āfata teata, i muri mai i te fa’a’itera’a media. ’Ia hunahia te fa’a’itera’a media, e ’itehia mai te reira.
 
 1. Hou te putuputura’a, e ui M³ ē e rave ānei te hō’ē ta’ata i te hō’ē tuha’a nā roto iā Zoom. ’A pāhono ’ē, ’e ’a mā’iti i te mau tuha’a.
-2. M³ puts Zoom's window full screen on the TV.
-3. When the part starts, click `app:zoom-on-tv-show` beside its title in the media list. For the public talk or the Watchtower Study, the button is beside the section's title. The TV shows Zoom, and an orange bar at the bottom of M³'s window says so.
-4. When it's over, click `app:show-media-display`, beside the title or in the bar.
+2. E tu’u M³ i te ha’amāramarama a Zoom i ni’a i te paruai ta’ato’a o te ’āfata teata.
+3. ’Ia ha’amata te tuha’a, ’a pata i ni’a i `app:zoom-on-tv-show` i pīha’i iho i tōna upo’o parau i roto i te tāpura media. Nō te ’ōrerora’a parau huira’atira ’aore rā te Ha’api’ira’a o Te Pare Tia’ira’a, tei pīha’i iho te pitopito i te upo’o parau o te tuha’a rahi. E fa’a’ite te ’āfata teata iā Zoom, ’e e fa’a’ite te hō’ē reni ’ū ’ānani i raro i te ha’amāramarama a M³ i te reira.
+4. ’Ia oti, ’a pata i ni’a i `app:show-media-display`, i pīha’i iho i te upo’o parau ’aore rā i roto i te reni.
 
-If you play a picture or video of the part, the TV shows it, then goes back to Zoom. If you play a song, or media of another part, the part from Zoom is over.
+’Ia ha’uti ’oe i te hō’ē hōho’a ’aore rā video o te tuha’a, e fa’a’ite te ’āfata teata i te reira, ’e i muri iho e ho’i ’oia iā Zoom. ’Ia ha’uti ’oe i te hō’ē hīmene, ’aore rā te media o te tahi atu tuha’a, ’ua oti te tuha’a nā roto iā Zoom.
 
 [’A tāmata i roto i tā ’oe porotarama itenati](/zoom-display-setup-demo) nō te ’ite i te huru e tupu ai.
 
-Every part has this button once Zoom is set up in M³, even without media, so you can also use it for a part you didn't choose. To choose the parts for any day, choose `app:extra-media`, then `app:zoom-parts`.
+’Ia oti Zoom i te fa’anahohia i roto iā M³, tei ni’a teie pitopito i te mau tuha’a ato’a, noa atu ’aita e media, nō reira e nehenehe ato’a tā ’oe e fa’a’ohipa i te reira nō te hō’ē tuha’a tā ’oe i ’ore i mā’iti. Nō te mā’iti i te mau tuha’a nō te hō’ē noa atu mahana, ’a mā’iti i `app:extra-media`, i muri iho `app:zoom-parts`.
 
-If a speaker turns out to be on Zoom at the last minute and Zoom's window isn't on the TV yet, choose `app:extra-media`, then `app:zoom-display-setup-run-again`.
+Mai te peu ē i te taime hope’a ra, tei ni’a te hō’ē ’ōrero iā Zoom ’e ’aita ā te ha’amāramarama a Zoom i ni’a i te ’āfata teata i teie nei, ’a mā’iti i `app:extra-media`, i muri iho `app:zoom-display-setup-run-again`.
 
 E mea maita’i a’e teie ’ia piti ha’amāramarama a Zoom. I roto i te mau fa’anahora’a a Zoom, ’a fa’anaho i te **Meeting window view** i ni’a i te **Dual window**.
 
