@@ -10,8 +10,8 @@
 
 - ✨ **Zoom 회의 관리자**: 이제 macOS에서도 Zoom의 언어와 관계없이 설정 도우미의 도움을 받아 회의를 열고, 미디어를 공유하고, 마이크와 카메라를 켜거나 끄고, 모두 음소거하고, Zoom에서 손을 든 참여자에게 응답할 수 있습니다. 창 배치는 계속 Windows에서만 사용할 수 있습니다. _(베타)_
 - ✨ **집회 타이머**: 각 섹션에 파트가 몇 개인지 묻는 대신 평일 집회의 파트를 그 주의 집회 교재에서 제목, 개수, 길이와 함께 가져옵니다. 직접 변경한 파트의 길이와 개수는 그대로 유지됩니다.
-- ✨ **미디어 목록**: 평일 집회의 미디어가 해당하는 집회 교재 파트의 제목과 길이 아래에 묶여 표시됩니다. Each part, the Congregation Bible Study included, has its section's color, and media that several parts use is listed under each of them.
-- ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts. Pictures that go with no paragraph, such as those of a box, are under **Boxes and other media**.
+- ✨ **미디어 목록**: 평일 집회의 미디어가 해당하는 집회 교재 파트의 제목과 길이 아래에 묶여 표시됩니다. 회중 성서 연구를 포함한 모든 파트가 해당 섹션의 색으로 표시되고, 여러 파트에서 사용하는 미디어는 각 파트 아래에 표시됩니다.
+- ✨ **미디어 목록**: 「파수대」 연구의 그림이 평일 집회의 파트처럼 해당하는 항 아래에 묶여 표시됩니다. 네모에 있는 그림처럼 어느 항에도 해당하지 않는 그림은 **네모와 기타 미디어** 아래에 표시됩니다.
 - ✨ **미디어 목록**: 「파수대」 연구가 잡지에서처럼 그 주 기사의 색으로 표시됩니다.
 
 ## v26.12.5
