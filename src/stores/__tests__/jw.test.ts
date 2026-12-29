@@ -371,7 +371,7 @@ describe('JW Store', () => {
       expect(stored?.sortOrderOriginal).toBe(3);
     });
 
-    it('replaces an already-resolved item when JW.org content (duration) has genuinely changed, preserving hidden/sortOrderOriginal', () => {
+    it('replaces an already-resolved item when JW.org content (duration) has genuinely changed, preserving hidden', () => {
       const day = buildDay({
         duration: 120,
         fileUrl: 'file:///cache/existing.mp4',
@@ -383,6 +383,7 @@ describe('JW Store', () => {
         duration: 180,
         fileUrl: 'file:///cache/corrected.mp4',
         pubMediaId: 'pub-media-1',
+        sortOrderOriginal: 4,
         source: 'dynamic',
         title: 'Original title',
         type: 'media',
@@ -396,7 +397,25 @@ describe('JW Store', () => {
       expect(stored?.fileUrl).toBe('file:///cache/corrected.mp4');
       // User customizations survive the content swap.
       expect(stored?.hidden).toBe(true);
-      expect(stored?.sortOrderOriginal).toBe(3);
+      expect(stored?.sortOrderOriginal).toBe(4);
+    });
+
+    it("corrects an item's paragraph saved by an earlier version, and nothing else", () => {
+      const day = buildDay({
+        duration: 0,
+        fileUrl: 'file:///cache/existing.jpg',
+        hidden: true,
+        pubMediaId: 'pub-media-1',
+        sortOrderOriginal: 4,
+      });
+      const [saved] = day.mediaSections[0]?.items ?? [];
+      const fetched = { ...saved, hidden: false, sortOrderOriginal: 5 };
+
+      replaceMissingMediaByPubMediaId(day, { tgw: [fetched as MediaItem] });
+
+      expect(day.mediaSections[0]?.items).toEqual([
+        { ...saved, hidden: true, sortOrderOriginal: 5 },
+      ]);
     });
 
     it('replaces an already-resolved item when the title (e.g. a caption correction) has changed', () => {
