@@ -77,7 +77,7 @@ No i-play-mo ti ladawan wenno video ti paset, ipakita dayta ti TV, sa agsubli it
 
 [Padasem iti browser-mo](/zoom-display-setup-demo) tapno makitam ti panagandarna.
 
-No naka-set up ti Zoom iti M³, adda daytoy a button ti tunggal paset, uray awan ti media, isu a mabalinmo met nga usaren para iti paset a saanmo a pinili. Tapno mapilim dagiti paset iti aniaman nga aldaw, piliem ti `app:extra-media`, sa ti `app:zoom-parts`.
+No naka-set up ti Zoom iti M³, adda daytoy a button ti tunggal paset, uray awan ti media, isu a mabalinmo met nga usaren para iti paset a saanmo a pinili. If nobody presents parts from Zoom in your congregation, turn off `app:zoomDisplaySetupHelp`: the buttons then only appear on days when you've chosen parts. Tapno mapilim dagiti paset iti aniaman nga aldaw, piliem ti `app:extra-media`, sa ti `app:zoom-parts`.
 
 No iti maudi a kanito laeng a maammuam nga adda iti Zoom ti ispiker ken awan pay iti TV ti window ti Zoom, piliem ti `app:extra-media`, sa ti `app:zoom-display-setup-run-again`.
 
@@ -86,3 +86,5 @@ Nasaysayaat ti panagandar daytoy no dua ti window ti Zoom. Kadagiti setting ti Z
 ## Dagiti nakangato nga ima {#raised-hands}
 
 Babaen ti Zoom Meeting Manager, maibaga ti M³ kenka no siasino ti nangingato iti imana, mabalinmo nga i-unmute isuna babaen ti maysa a click, sa i-mute manen ken ibaba ti imana. I-on-mo ti [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert). Mabalin met nga agparang dagiti nagan iti [timer ken tablet](/timer) iti plataporma.
+
+M³ reads the hands in Zoom's participants list, so keep Zoom's window and that list open. The window can stay behind M³. If you minimize Zoom or close the list, M³ leaves them that way and tells you that it can't see raised hands.
