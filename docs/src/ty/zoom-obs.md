@@ -77,7 +77,7 @@ Tē vai ra te ha’amāramarama a Zoom i ni’a i te ’āfata teata, i muri mai
 
 [’A tāmata i roto i tā ’oe porotarama itenati](/zoom-display-setup-demo) nō te ’ite i te huru e tupu ai.
 
-’Ia oti Zoom i te fa’anahohia i roto iā M³, tei ni’a teie pitopito i te mau tuha’a ato’a, noa atu ’aita e media, nō reira e nehenehe ato’a tā ’oe e fa’a’ohipa i te reira nō te hō’ē tuha’a tā ’oe i ’ore i mā’iti. Nō te mā’iti i te mau tuha’a nō te hō’ē noa atu mahana, ’a mā’iti i `app:extra-media`, i muri iho `app:zoom-parts`.
+’Ia oti Zoom i te fa’anahohia i roto iā M³, tei ni’a teie pitopito i te mau tuha’a ato’a, noa atu ’aita e media, nō reira e nehenehe ato’a tā ’oe e fa’a’ohipa i te reira nō te hō’ē tuha’a tā ’oe i ’ore i mā’iti. If nobody presents parts from Zoom in your congregation, turn off `app:zoomDisplaySetupHelp`: the buttons then only appear on days when you've chosen parts. Nō te mā’iti i te mau tuha’a nō te hō’ē noa atu mahana, ’a mā’iti i `app:extra-media`, i muri iho `app:zoom-parts`.
 
 Mai te peu ē i te taime hope’a ra, tei ni’a te hō’ē ’ōrero iā Zoom ’e ’aita ā te ha’amāramarama a Zoom i ni’a i te ’āfata teata i teie nei, ’a mā’iti i `app:extra-media`, i muri iho `app:zoom-display-setup-run-again`.
 
@@ -86,3 +86,5 @@ E mea maita’i a’e teie ’ia piti ha’amāramarama a Zoom. I roto i te mau 
 ## Te mau rima i fa’ateiteihia {#raised-hands}
 
 Nā roto i te Fa’atere Putuputura’a Zoom, e nehenehe tā M³ e fa’a’ite iā ’oe ’o vai tei fa’ateitei i tōna rima, e nehenehe tā ’oe e ’iriti i tōna reo nā roto i te hō’ē noa patara’a, i muri iho e tāpe’a i tōna reo ’e e tu’u i tōna rima i raro. ’A fa’atupu i te fa’anahora’a [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert). E nehenehe ato’a te mau i’oa e fa’a’itehia i ni’a i te [fa’atere-hora ’e te tablet](/timer) i ni’a i te tahua.
+
+M³ reads the hands in Zoom's participants list, so keep Zoom's window and that list open. The window can stay behind M³. If you minimize Zoom or close the list, M³ leaves them that way and tells you that it can't see raised hands.
