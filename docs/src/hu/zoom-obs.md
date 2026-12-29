@@ -10,6 +10,8 @@ Az M³ a tévével egy időben azoknak is meg tudja mutatni a médiát, akik a Z
 - **Az OBS Studio küldi a terem videóját a Zoomba**: [csatlakoztassa az M³-at az OBS Studióhoz](#obs). Az M³ ilyenkor vált a jelenetek között Ön helyett, de a hangot nem továbbítja.
 - **OBS Studio, de a videók akadoznak, vagy nincs hangjuk a Zoomon**: használja mindkettőt. [Az OBS Studio mutatja a képeket, a Zoom pedig megosztja a videókat](#both).
 
+Ha senki sincs a Királyság-teremben, lehet, hogy ezek egyikére sincs szüksége: lásd [Amikor mindenki Zoomon van](/everyone-on-zoom).
+
 ## Zoom-értekezletkezelő {#zoom-manager}
 
 Windowson és macOS-en az M³ kezelni tudja Ön helyett a Zoom gombjait: megnyitja az értekezletet, bekapcsolja a mikrofont és a kamerát, az összejövetel kezdetén mindenkit elnémít, utána engedélyezi a némítás feloldását, megosztja a médiát, és jelzi a felemelt kezeket. Az ablakok elrendezése csak Windowson lehetséges. Amikor a Zoom először oszt meg hangot egy Macen, kérheti a Mac rendszergazdai jelszavát, hogy telepítse a hangeszközét. Ez a funkció új, és még béta állapotban van.

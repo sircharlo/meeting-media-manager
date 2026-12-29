@@ -72,3 +72,5 @@ Dropbox, OneDrive, iCloud Drive, Google Drive에 있는 폴더를 사용하면 �
 ## 미디어를 폴더에 저장하기 {#export}
 
 USB 드라이브 등에 각 집회의 미디어 사본을 만들어 두려면 [`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export)를 켜십시오. M³가 날짜마다 폴더를 하나씩 만들고 최신 상태로 유지합니다.
+
+집회 전체가 Zoom으로 열릴 때 [모든 것을 Zoom에서 재생](/everyone-on-zoom)할 수 있도록, M³는 그 폴더의 사진을 동영상으로 변환할 수도 있습니다.

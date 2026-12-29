@@ -72,3 +72,5 @@ Escolha `app:media-prepare` no menu da imagem. Dê zoom com a roda do mouse e ar
 ## Salvar a mídia em uma pasta {#export}
 
 Para ter uma cópia da mídia de cada reunião, por exemplo em um pen drive, ative a opção [`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export). O M³ mantém a pasta atualizada, com uma subpasta para cada dia.
+
+O M³ também pode transformar ali as imagens em vídeos, para [reproduzir tudo pelo Zoom](/everyone-on-zoom) quando toda a reunião é pelo Zoom.

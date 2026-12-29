@@ -72,3 +72,5 @@ Escolha `app:media-prepare` no menu da imagem. Aproxime com a roda do rato e arr
 ## Guardar a multimédia numa pasta {#export}
 
 Para ter uma cópia da multimédia de cada reunião, por exemplo numa pen USB, ative a opção [`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export). O M³ mantém a pasta atualizada, com uma subpasta por dia.
+
+O M³ também pode transformar aí as imagens em vídeos, para [reproduzir tudo a partir do Zoom](/everyone-on-zoom) quando toda a reunião é no Zoom.

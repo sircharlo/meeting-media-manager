@@ -10,6 +10,8 @@ E nehenehe tā M³ e fa’a’ite i te media i te feiā i ni’a iā Zoom i te h
 - **Nā OBS Studio e hāpono i te video o te Piha iā Zoom**: [’a tū’ati iā M³ iā OBS Studio](#obs). E taui ’oia i te mau hōho’a ’āua nō ’oe, ’aita rā e hāpono i te reo.
 - **OBS Studio, ’aita rā te mau video e tere maita’i ’aore rā ’aita e reo i ni’a iā Zoom**: ’a fa’a’ohipa i nā mea e piti. [E fa’a’ite OBS Studio i te mau hōho’a, ’e e ’ōpere Zoom i te mau video](#both).
 
+Mai te mea ē ’aita hō’ē ta’ata i te Piha a te Basileia, ’aita paha ’oe e hina’aro i te hō’ē o teie mau mea: ’a hi’o [’Ia vai te ta’ata pauroa i ni’a iā Zoom](/everyone-on-zoom).
+
 ## Fa’atere Putuputura’a Zoom {#zoom-manager}
 
 I ni’a iā Windows ’e macOS, e nehenehe tā M³ e pata i te mau pitopito a Zoom nō ’oe: e ’iriti i te putuputura’a, e fa’atupu i te mīkoro ’e te mātini hōho’a, e tāpe’a i te reo o te ta’ata ato’a ’ia ha’amata te putuputura’a, e fa’ati’a ia rātou ’ia ’iriti i tō rātou reo i muri a’e, e ’ōpere i te media, ’e e fa’a’ite ia ’oe i te mau rima i fa’ateiteihia. I ni’a ana’e iā Windows e nehenehe ai e fa’anaho i te mau ha’amāramarama. I te taime mātāmua e ’ōpere ai Zoom i te reo i ni’a i te hō’ē Mac, e ani paha ’oia i te parau huna a te ti’a fa’aterehau o te Mac, nō te tāmau i tāna mātini reo. E mea ’āpī te reira, ’e tei roto noa i te tāmatara’a (beta).
