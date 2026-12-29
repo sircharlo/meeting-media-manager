@@ -10,8 +10,8 @@ Nō te tā’āto’ara’a o te mau fa’ahopura’a i rotopū i te mau version
 
 - ✨ **Fa’atere Putuputura’a Zoom**: ’A ’iriti i te putuputura’a, ’a ’ōpere i te media, ’a fa’atupu ’aore rā ’a tūpohe i te mīkoro ’e te mātini hōho’a, ’a tāpe’a i te reo o te ta’ata ato’a ’e ’a pāhono i te mau rima i fa’ateiteihia i roto iā Zoom i ni’a ato’a iā macOS, noa atu te reo o Zoom, ma te tauturu a te tauturu fa’anahora’a. Tei ni’a noa iā Windows te tu’ura’a ha’amāramarama. _(beta)_
 - ✨ **Fa’atere-hora nō te putuputura’a**: E ravehia te mau tuha’a o te putuputura’a Orara’a ’e tāvinira’a Kerisetiano i roto i te puta ’ohipa o te hepetoma, ’e tō rātou upo’o parau, te rahira’a ’e te maoro, ’eiaha rā e ui e hia tuha’a i roto i te tuha’a rahi tāta’itahi. E tāpe’ahia te maoro ’e te rahira’a o te mau tuha’a tei tauihia e te rima.
-- ✨ **Tāpura media**: E fa’aputuhia te mau media o te putuputura’a Orara’a ’e tāvinira’a Kerisetiano i raro a’e i te upo’o parau ’e te maoro o te tuha’a o te puta ’ohipa e tū’ati ra. Mai te mea nō roto mai te mau media ato’a o te hō’ē tuha’a i te hō’ē noa iho puta, tei ni’a te upo’o parau o te tuha’a i taua pupu ra, ’e e fa’a’itehia te mau media e fa’a’ohipahia e rave rahi tuha’a i raro a’e i te tuha’a tāta’itahi.
-- ✨ **Tāpura media**: E fa’aputuhia te mau hōho’a o te Ha’api’ira’a o Te Pare Tia’ira’a i raro a’e i te mau paratarafa e tū’ati ra, mai te mau tuha’a o te putuputura’a Orara’a ’e tāvinira’a Kerisetiano.
+- ✨ **Tāpura media**: E fa’aputuhia te mau media o te putuputura’a Orara’a ’e tāvinira’a Kerisetiano i raro a’e i te upo’o parau ’e te maoro o te tuha’a o te puta ’ohipa e tū’ati ra. Each part, the Congregation Bible Study included, has its section's color, and media that several parts use is listed under each of them.
+- ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts. Pictures that go with no paragraph, such as those of a box, are under **Boxes and other media**.
 - ✨ **Tāpura media**: E fa’a’ohipa te Ha’api’ira’a o Te Pare Tia’ira’a i te ’ū o te tumu parau o te hepetoma, mai roto i te ve’a.
 
 ## v26.12.5
