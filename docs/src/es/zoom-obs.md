@@ -77,7 +77,7 @@ Si reproduces una imagen o un video de la parte, el televisor lo muestra y luego
 
 [Pruébalo en tu navegador](/zoom-display-setup-demo) para ver cómo funciona.
 
-Una vez configurado Zoom en M³, todas las partes tienen este botón, aunque no tengan archivos multimedia, así que también puedes usarlo para una parte que no hayas elegido. If nobody presents parts from Zoom in your congregation, turn off `app:zoomDisplaySetupHelp`: the buttons then only appear on days when you've chosen parts. Para elegir las partes de cualquier día, elige `app:extra-media` y luego `app:zoom-parts`.
+Una vez configurado Zoom en M³, todas las partes tienen este botón, aunque no tengan archivos multimedia, así que también puedes usarlo para una parte que no hayas elegido. Si en tu congregación nadie presenta partes desde Zoom, desactiva `app:zoomDisplaySetupHelp`: así los botones solo aparecen los días en que hayas elegido partes. Para elegir las partes de cualquier día, elige `app:extra-media` y luego `app:zoom-parts`.
 
 Si a última hora resulta que un discursante participará por Zoom y la ventana de Zoom aún no está en el televisor, elige `app:extra-media` y luego `app:zoom-display-setup-run-again`.
 
@@ -87,4 +87,4 @@ Funciona mejor con dos ventanas de Zoom. En la configuración de Zoom, pon **Mee
 
 Con el Administrador de reuniones de Zoom, M³ puede decirte quién levanta la mano, dejar que le actives el micrófono con un clic y, después, silenciarlo y bajarle la mano. Activa la opción [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert). Los nombres también se pueden mostrar en el [cronómetro y la tableta](/timer) de la plataforma.
 
-M³ reads the hands in Zoom's participants list, so keep Zoom's window and that list open. The window can stay behind M³. If you minimize Zoom or close the list, M³ leaves them that way and tells you that it can't see raised hands.
+M³ lee las manos levantadas en la lista de participantes de Zoom, así que mantén abiertas la ventana de Zoom y esa lista. La ventana puede quedarse detrás de M³. Si minimizas Zoom o cierras la lista, M³ las deja así y te avisa de que no puede ver las manos levantadas.
