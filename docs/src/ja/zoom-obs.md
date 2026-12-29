@@ -67,17 +67,17 @@ M³をOBS Studioに接続し，Zoomでの共有も設定した上で，[`app:obs
 Zoomのウィンドウは，テレビでメディア画面の後ろに待機しています。メディア画面を非表示にすると，Zoomが見えます。
 
 1. 集会の前に，Zoomからパートを扱う人がいるかどうかをM³が尋ねます。「はい」と答えて，そのパートを選びます。
-2. M³ puts Zoom's window full screen on the TV.
-3. When the part starts, click `app:zoom-on-tv-show` beside its title in the media list. For the public talk or the Watchtower Study, the button is beside the section's title. The TV shows Zoom, and an orange bar at the bottom of M³'s window says so.
-4. When it's over, click `app:show-media-display`, beside the title or in the bar.
+2. M³はZoomのウィンドウをテレビに全画面で表示します。
+3. パートが始まったら，メディアリストでタイトルの横にある`app:zoom-on-tv-show`をクリックします。公開講演と「ものみの塔」研究では，ボタンはセクションのタイトルの横にあります。テレビにZoomが表示され，M³のウィンドウの下部にあるオレンジ色のバーにもそのことが示されます。
+4. 終わったら，タイトルの横かバーにある`app:show-media-display`をクリックします。
 
-If you play a picture or video of the part, the TV shows it, then goes back to Zoom. If you play a song, or media of another part, the part from Zoom is over.
+そのパートの画像や動画を再生すると，テレビに表示され，その後Zoomに戻ります。歌や別のパートのメディアを再生すると，Zoomからのパートは終わったことになります。
 
 [ブラウザーで試して](/zoom-display-setup-demo)，流れを確認できます。
 
-Every part has this button once Zoom is set up in M³, even without media, so you can also use it for a part you didn't choose. To choose the parts for any day, choose `app:extra-media`, then `app:zoom-parts`.
+M³でZoomを設定すると，メディアのないパートも含め，どのパートにもこのボタンが付くので，選ばなかったパートにも使えます。任意の日のパートを選ぶには，`app:extra-media`，`app:zoom-parts`の順に選びます。
 
-If a speaker turns out to be on Zoom at the last minute and Zoom's window isn't on the TV yet, choose `app:extra-media`, then `app:zoom-display-setup-run-again`.
+話し手がZoomから参加することが直前に分かり，Zoomのウィンドウがまだテレビに表示されていない場合は，`app:extra-media`，`app:zoom-display-setup-run-again`の順に選びます。
 
 これは，Zoomのウィンドウが2つあると一番うまくいきます。Zoomの設定で，**Meeting window view**を**Dual window**にします。
 

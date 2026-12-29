@@ -13,8 +13,8 @@
 - ✨ **미디어 목록**: 평일 집회의 미디어가 해당하는 집회 교재 파트의 제목과 길이 아래에 묶여 표시됩니다. 회중 성서 연구를 포함한 모든 파트가 해당 섹션의 색으로 표시되고, 여러 파트에서 사용하는 미디어는 각 파트 아래에 표시됩니다.
 - ✨ **미디어 목록**: 「파수대」 연구의 그림이 평일 집회의 파트처럼 해당하는 항 아래에 묶여 표시됩니다. 네모에 있는 그림처럼 어느 항에도 해당하지 않는 그림은 **네모와 기타 미디어** 아래에 표시됩니다.
 - ✨ **미디어 목록**: 「파수대」 연구가 잡지에서처럼 그 주 기사의 색으로 표시됩니다.
-- ✨ **Parts From Zoom**: Show a part presented from Zoom on the TV with one button beside its title in the media list, **Show Zoom on TV**, then bring the media display back with the same button. It replaces the **Hide media display** and **Show media display** steps. Once Zoom is set up in M³, every part has the button, even without media, and the public talk and the Watchtower Study have it beside their section's title.
-- ✨ **Parts From Zoom**: While the TV shows Zoom, show an orange bar at the bottom of the window with the part, how long it has been on, and a button to bring the media display back.
+- ✨ **Zoom으로 발표하는 파트**: 미디어 목록의 제목 옆에 있는 버튼 하나(**TV에 Zoom 표시**)로 Zoom으로 발표하는 파트를 TV에 표시하고, 같은 버튼으로 미디어 화면을 다시 표시할 수 있습니다. 이 버튼은 **미디어 화면 숨기기** 단계와 **미디어 화면 표시** 단계를 대신합니다. M³에서 Zoom을 설정하면 미디어가 없는 파트를 포함한 모든 파트에 이 버튼이 있으며, 공개 강연과 「파수대」 연구의 경우 섹션 제목 옆에 있습니다.
+- ✨ **Zoom으로 발표하는 파트**: TV에 Zoom이 표시되는 동안 창 아래쪽의 주황색 막대에 파트 이름과 경과 시간, 미디어 화면을 다시 표시하는 버튼이 나타납니다.
 
 ## v26.12.5
 

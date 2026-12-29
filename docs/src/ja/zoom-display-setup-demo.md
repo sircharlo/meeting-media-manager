@@ -1,6 +1,6 @@
 # Zoom設定を試す {#try-the-zoom-setup}
 
-Before a meeting where someone will present a part from Zoom, M³ helps get the Zoom window ready on the TV, and gives each part a button in the media list to switch the TV between the media display and Zoom. 下にあるのは，今日のサンプルの集会を使った，集会前に開くときと同じM³の設定画面です。M³と同じようにクリックして進めると，コンピューターの下のテレビに，会場の人たちに見える画面が表示されます。
+Zoomからパートを発表する人がいる集会の前に，M³はテレビでZoomのウィンドウを準備するのを手伝い，テレビの表示をメディア画面とZoomの間で切り替えるボタンをメディアリストの各パートに付けます。下にあるのは，今日のサンプルの集会を使った，集会前に開くときと同じM³の設定画面です。M³と同じようにクリックして進めると，コンピューターの下のテレビに，会場の人たちに見える画面が表示されます。
 
 <ZoomSetupDemo />
 
@@ -8,8 +8,8 @@ Before a meeting where someone will present a part from Zoom, M³ helps get the 
 
 1. **はい**と答えてから，生徒のパートなど，Zoomから発表されるパートを選んでください。
 2. **メディア画面を非表示**をクリックすると，テレビにZoomが表示されます。会場では，このときにZoomのウィンドウがテレビの画面全体に表示されているかを確認します。
-3. Finish the setup, then look at the media list: the parts you picked have a **Show Zoom on TV** button that stands out beside their title. Click it as you would when the part starts, and watch the TV.
-4. An orange bar now says that Zoom is on the TV. Play one of the part's pictures or videos: Zoom comes back when it stops. Then click **Show media display**, as when the part is over.
+3. 設定を終えてからメディアリストを見ると，選んだパートのタイトルの横に，目立つ**テレビにZoomを表示**ボタンがあります。パートが始まるときと同じようにクリックして，テレビを見てください。
+4. オレンジ色のバーに，テレビにZoomが表示されていることが示されます。そのパートの画像か動画を再生してみてください。終わるとZoomに戻ります。次に，パートが終わったときと同じように**メディア画面を表示**をクリックします。
 
 ここでは何も保存されず，どこにも送信されません。**最初からやり直す**をクリックすると始めに戻り，週末の集会も試せます。このデモを誰かに見せるには，このページのリンクを送ってください。
 

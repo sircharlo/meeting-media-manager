@@ -67,17 +67,17 @@ Als M³ met OBS Studio verbonden is en ook is ingesteld om via Zoom te delen, ze
 Het Zoom-venster staat klaar op de tv, achter het mediavenster. Als je het mediavenster verbergt, zie je het.
 
 1. Vóór de vergadering vraagt M³ of iemand een onderdeel via Zoom heeft. Antwoord ja en kies de onderdelen.
-2. M³ puts Zoom's window full screen on the TV.
-3. When the part starts, click `app:zoom-on-tv-show` beside its title in the media list. For the public talk or the Watchtower Study, the button is beside the section's title. The TV shows Zoom, and an orange bar at the bottom of M³'s window says so.
-4. When it's over, click `app:show-media-display`, beside the title or in the bar.
+2. M³ zet het Zoom-venster schermvullend op de tv.
+3. Klik als het onderdeel begint op `app:zoom-on-tv-show` naast de titel in de medialijst. Bij de openbare lezing en de Wachttoren-studie staat de knop naast de titel van de sectie. De tv toont Zoom, en een oranje balk onder in het venster van M³ geeft dat aan.
+4. Klik als het voorbij is op `app:show-media-display`, naast de titel of in de balk.
 
-If you play a picture or video of the part, the TV shows it, then goes back to Zoom. If you play a song, or media of another part, the part from Zoom is over.
+Als je een afbeelding of video van het onderdeel afspeelt, toont de tv die en daarna weer Zoom. Als je een lied of media van een ander onderdeel afspeelt, is het onderdeel via Zoom voorbij.
 
 [Probeer het in je browser](/zoom-display-setup-demo) om te zien hoe het gaat.
 
-Every part has this button once Zoom is set up in M³, even without media, so you can also use it for a part you didn't choose. To choose the parts for any day, choose `app:extra-media`, then `app:zoom-parts`.
+Zodra Zoom in M³ is ingesteld, heeft elk onderdeel deze knop, ook zonder media, dus je kunt hem ook gebruiken voor een onderdeel dat je niet hebt gekozen. Om de onderdelen voor een willekeurige dag te kiezen, kies je `app:extra-media` en daarna `app:zoom-parts`.
 
-If a speaker turns out to be on Zoom at the last minute and Zoom's window isn't on the TV yet, choose `app:extra-media`, then `app:zoom-display-setup-run-again`.
+Blijkt een spreker op het laatste moment via Zoom mee te doen en staat het Zoom-venster nog niet op de tv, kies dan `app:extra-media` en daarna `app:zoom-display-setup-run-again`.
 
 Dit werkt het best met twee Zoom-vensters. Zet daarvoor in de instellingen van Zoom **Meeting window view** op **Dual window**.
 

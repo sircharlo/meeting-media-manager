@@ -67,17 +67,17 @@ M³ може показувати медіа тим, хто присутній �
 Вікно Zoom чекає на телевізорі, позаду вікна медіа. Якщо приховати вікно медіа, його стане видно.
 
 1. Перед зібранням M³ запитає, чи виступатиме хтось через Zoom. Дайте відповідь «так» і виберіть частини.
-2. M³ puts Zoom's window full screen on the TV.
-3. When the part starts, click `app:zoom-on-tv-show` beside its title in the media list. For the public talk or the Watchtower Study, the button is beside the section's title. The TV shows Zoom, and an orange bar at the bottom of M³'s window says so.
-4. When it's over, click `app:show-media-display`, beside the title or in the bar.
+2. M³ розгорне вікно Zoom на весь екран телевізора.
+3. Коли частина починається, натисніть у списку медіа `app:zoom-on-tv-show` поруч з її назвою. У публічної промови та вивчення «Вартової башти» кнопка розташована поруч з назвою розділу. На телевізорі показується Zoom, і про це повідомляє помаранчева панель внизу вікна M³.
+4. Коли вона закінчиться, натисніть `app:show-media-display` поруч з назвою або на панелі.
 
-If you play a picture or video of the part, the TV shows it, then goes back to Zoom. If you play a song, or media of another part, the part from Zoom is over.
+Якщо увімкнути ілюстрацію або відео цієї частини, телевізор покаже їх, а потім повернеться до Zoom. Якщо увімкнути пісню або медіафайл іншої частини, частина через Zoom вважається завершеною.
 
 [Спробуйте в браузері](/zoom-display-setup-demo), щоб побачити, як це відбувається.
 
-Every part has this button once Zoom is set up in M³, even without media, so you can also use it for a part you didn't choose. To choose the parts for any day, choose `app:extra-media`, then `app:zoom-parts`.
+Коли Zoom налаштовано в M³, ця кнопка є в кожної частини, навіть без медіа, тож її можна використати й для частини, якої ви не вибирали. Щоб вибрати частини для будь-якого дня, виберіть `app:extra-media`, а потім `app:zoom-parts`.
 
-If a speaker turns out to be on Zoom at the last minute and Zoom's window isn't on the TV yet, choose `app:extra-media`, then `app:zoom-display-setup-run-again`.
+Якщо в останню хвилину з’ясується, що промовець буде в Zoom, а вікна Zoom на телевізорі ще немає, виберіть `app:extra-media`, а потім `app:zoom-display-setup-run-again`.
 
 Найкраще це працює з двома вікнами Zoom. У налаштуваннях Zoom виберіть для параметра **Meeting window view** значення **Dual window**.
 

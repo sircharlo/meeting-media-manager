@@ -13,8 +13,8 @@ Täielik nimekiri versioonide vahelistest muudatustest on esitatud failis CHANGE
 - ✨ **Meedialoend**: Nädalasisese koosoleku meedia on rühmitatud selle töövihiku osa pealkirja ja kestuse alla, mille juurde see kuulub. Igal osal, ka koguduse piibliuurimisel, on oma jaotise värv, ja mitme osa juurde kuuluv meedia on näha neist igaühe all.
 - ✨ **Meedialoend**: Vahitorni-uurimise pildid on rühmitatud nende lõikude alla, mille juurde need kuuluvad, nagu nädalasisese koosoleku osadki. Pildid, mis ei kuulu ühegi lõigu juurde, näiteks kasti pildid, on pealkirja **Kastid ja muu meedia** all.
 - ✨ **Meedialoend**: Vahitorni-uurimine on nädala artikli värvi, nagu ajakirjas.
-- ✨ **Parts From Zoom**: Show a part presented from Zoom on the TV with one button beside its title in the media list, **Show Zoom on TV**, then bring the media display back with the same button. It replaces the **Hide media display** and **Show media display** steps. Once Zoom is set up in M³, every part has the button, even without media, and the public talk and the Watchtower Study have it beside their section's title.
-- ✨ **Parts From Zoom**: While the TV shows Zoom, show an orange bar at the bottom of the window with the part, how long it has been on, and a button to bring the media display back.
+- ✨ **Osad Zoomist**: Zoomi kaudu esitatavat osa saab teleris näidata ühe nupuga, mis on meedialoendis selle pealkirja kõrval, **Näita Zoomi teleris**, ja sama nupp toob meediaakna tagasi. See asendab sammud **Peida meediaaken** ja **Näita meediaakent**. Kui Zoom on M³-s seadistatud, on see nupp igal osal, ka ilma meediata; avaliku kõne ja Vahitorni-uurimise puhul on see jaotise pealkirja kõrval.
+- ✨ **Osad Zoomist**: Kui teler näitab Zoomi, on akna allservas oranž riba, millel on osa nimi, selle kestus seni ja nupp, mis toob meediaakna tagasi.
 
 ## v26.12.5
 
