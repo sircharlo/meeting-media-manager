@@ -72,3 +72,5 @@ Choisissez `app:media-prepare` dans le menu de l'image. Agrandissez-la avec la m
 ## Enregistrer les médias dans un dossier {#export}
 
 Pour avoir une copie des médias de chaque réunion, sur une clé USB par exemple, activez l'option [`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export). M³ tient ce dossier à jour, avec un dossier par jour.
+
+M³ peut aussi y transformer les images en vidéos, pour [tout lire depuis Zoom](/everyone-on-zoom) quand toute la réunion se tient sur Zoom.
