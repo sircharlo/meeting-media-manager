@@ -8,6 +8,7 @@ import { defineAsyncComponent, defineComponent, h } from 'vue';
 import AppPicture from './components/AppPicture.vue';
 import DownloadPicker from './components/DownloadPicker.vue';
 import HomePage from './components/HomePage.vue';
+import ZoomFilesGuide from './components/ZoomFilesGuide.vue';
 import { useMovedSections } from './moved-sections.ts';
 import './style.css';
 
@@ -15,6 +16,7 @@ export default {
   enhanceApp({ app }) {
     app.component('AppPicture', AppPicture);
     app.component('DownloadPicker', DownloadPicker);
+    app.component('ZoomFilesGuide', ZoomFilesGuide);
     // The interactive demos (docs/demos), for the pages that show one: loaded
     // with those pages only.
     app.component(
