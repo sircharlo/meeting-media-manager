@@ -67,13 +67,17 @@ Ko je M³ povezan z OBS Studiem in nastavljen za deljenje multimedijske vsebine 
 Zoomovo okno je na televizorju pripravljeno za prikaz, vendar ga prekriva multimedijski zaslon. Prikaže se, ko skriješ multimedijski zaslon.
 
 1. Pred shodom te M³ vpraša, ali bo kdo imel točko prek Zooma. Odgovori z da in izberi ustrezne točke.
-2. M³ prikaže Zoomovo okno na televizorju v celozaslonskem načinu in na seznam doda dva koraka za vsako točko.
-3. Ko se točka začne, na seznamu klikni `app:hide-media-display`. Televizor prikazuje Zoom.
-4. Ko se točka konča, klikni `app:show-media-display`.
+2. M³ puts Zoom's window full screen on the TV.
+3. When the part starts, click `app:zoom-on-tv-show` beside its title in the media list. For the public talk or the Watchtower Study, the button is beside the section's title. The TV shows Zoom, and an orange bar at the bottom of M³'s window says so.
+4. When it's over, click `app:show-media-display`, beside the title or in the bar.
+
+If you play a picture or video of the part, the TV shows it, then goes back to Zoom. If you play a song, or media of another part, the part from Zoom is over.
 
 [Preizkusi delovanje v svojem brskalniku](/zoom-display-setup-demo), da vidiš, kako to poteka.
 
-Če se tik pred shodom izkaže, da bo govornik sodeloval prek Zooma, izberi `app:extra-media` in nato `app:zoom-display-setup-run-again`.
+Every part has this button once Zoom is set up in M³, even without media, so you can also use it for a part you didn't choose. To choose the parts for any day, choose `app:extra-media`, then `app:zoom-parts`.
+
+If a speaker turns out to be on Zoom at the last minute and Zoom's window isn't on the TV yet, choose `app:extra-media`, then `app:zoom-display-setup-run-again`.
 
 Ta funkcija najbolje deluje z dvema Zoomovima oknoma. V nastavitvah Zooma nastavi **Meeting window view** na **Dual window**.
 
