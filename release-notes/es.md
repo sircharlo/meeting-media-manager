@@ -10,8 +10,8 @@ Para ver la lista completa de cambios entre versiones, consulta nuestro archivo 
 
 - ✨ **Administrador de reuniones de Zoom**: Abre la reunión, comparte archivos multimedia, activa o desactiva el micrófono y la cámara, silencia a todos y atiende las manos levantadas en Zoom también en macOS, sin importar el idioma de Zoom, con la ayuda del asistente de configuración. La disposición de ventanas sigue estando solo en Windows. _(beta)_
 - ✨ **Cronómetro de la reunión**: Las partes de la reunión de entre semana se toman de la guía de actividades de la semana, con sus títulos, su número y sus duraciones, en vez de preguntar cuántas partes tiene cada sección. Se conservan las duraciones y los números de partes que se hayan cambiado a mano.
-- ✨ **Lista de archivos multimedia**: Los archivos multimedia de la reunión de entre semana se agrupan bajo el título y la duración de la parte de la guía de actividades a la que corresponden. Each part, the Congregation Bible Study included, has its section's color, and media that several parts use is listed under each of them.
-- ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts. Pictures that go with no paragraph, such as those of a box, are under **Boxes and other media**.
+- ✨ **Lista de archivos multimedia**: Los archivos multimedia de la reunión de entre semana se agrupan bajo el título y la duración de la parte de la guía de actividades a la que corresponden. Cada parte, incluido el Estudio bíblico de la congregación, tiene el color de su sección, y los archivos multimedia que se usan en varias partes aparecen en cada una de ellas.
+- ✨ **Lista de archivos multimedia**: Las imágenes del Estudio de La Atalaya se agrupan bajo los párrafos a los que corresponden, igual que las partes de la reunión de entre semana. Las imágenes que no corresponden a ningún párrafo, como las de un recuadro, aparecen en **Recuadros y otros archivos multimedia**.
 - ✨ **Lista de archivos multimedia**: El Estudio de La Atalaya toma el color del artículo de la semana, como en la revista.
 
 ## v26.12.5
