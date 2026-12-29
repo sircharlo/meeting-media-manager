@@ -10,8 +10,8 @@
 
 - ✨ **Zoomミーティングマネージャー**：macOSでも，Zoomがどの言語でも，セットアップアシスタントの助けを借りて，ミーティングを開く，メディアを共有する，マイクとカメラを切り替える，全員をミュートする，Zoomの挙手に対応するといった操作ができます。ウィンドウレイアウトは引き続きWindowsのみです。_（ベータ版）_
 - ✨ **集会タイマー**：各セクションにパートがいくつあるかを尋ねる代わりに，週日の集会のパートをその週の集会ワークブックから，タイトル，数，長さと一緒に読み込みます。手動で変更したパートの長さと数はそのまま保たれます。
-- ✨ **メディアリスト**：週日の集会のメディアは，対応する集会ワークブックのパートのタイトルと長さの下にまとめられます。 Each part, the Congregation Bible Study included, has its section's color, and media that several parts use is listed under each of them.
-- ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts. Pictures that go with no paragraph, such as those of a box, are under **Boxes and other media**.
+- ✨ **メディアリスト**：週日の集会のメディアは，対応する集会ワークブックのパートのタイトルと長さの下にまとめられます。会衆の聖書研究を含め，どのパートにもそのセクションの色が付きます。複数のパートで使うメディアは，それぞれのパートの下に表示されます。
+- ✨ **メディアリスト**：「ものみの塔」研究の画像は，週日の集会のパートと同じように，対応する段落の下にまとめられます。囲みの画像など，どの段落にも対応しない画像は，**囲みとその他のメディア** の下にまとめられます。
 - ✨ **メディアリスト**：「ものみの塔」研究は，雑誌と同じように，その週の記事の色で表示されます。
 
 ## v26.12.5

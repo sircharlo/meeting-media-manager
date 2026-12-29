@@ -10,8 +10,8 @@ Pour la liste complète des changements entre les versions, consultez notre fich
 
 - ✨ **Gestionnaire de réunions Zoom** : Ouvrez la réunion, partagez les médias, activez ou désactivez le microphone et la caméra, coupez le son de tout le monde et réagissez aux mains levées dans Zoom, désormais sous macOS aussi, quelle que soit la langue de Zoom, avec l'aide de l'assistant de configuration. La disposition des fenêtres reste réservée à Windows. _(bêta)_
 - ✨ **Minuteur de réunion** : Les parties de la réunion de semaine viennent du cahier de la semaine, avec leurs titres, leur nombre et leurs durées, au lieu de demander combien de parties compte chaque section. Les durées et les nombres de parties modifiés à la main sont conservés.
-- ✨ **Liste des médias** : Les médias de la réunion de semaine sont regroupés sous le titre et la durée de la partie du cahier à laquelle ils correspondent. Each part, the Congregation Bible Study included, has its section's color, and media that several parts use is listed under each of them.
-- ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts. Pictures that go with no paragraph, such as those of a box, are under **Boxes and other media**.
+- ✨ **Liste des médias** : Les médias de la réunion de semaine sont regroupés sous le titre et la durée de la partie du cahier à laquelle ils correspondent. Chaque partie, y compris l'Étude biblique de l'assemblée, a la couleur de sa section, et les médias utilisés par plusieurs parties sont affichés sous chacune d'elles.
+- ✨ **Liste des médias** : Les images de l'Étude de La Tour de Garde sont regroupées sous les paragraphes auxquels elles correspondent, comme les parties de la réunion de semaine. Les images qui ne correspondent à aucun paragraphe, comme celles d'un encadré, se trouvent sous **Encadrés et autres médias**.
 - ✨ **Liste des médias** : L'Étude de La Tour de Garde prend la couleur de l'article de la semaine, comme dans la revue.
 
 ## v26.12.5
