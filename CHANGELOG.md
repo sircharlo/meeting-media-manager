@@ -36,6 +36,8 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 
 ### 🐞 Bug Fixes
 
+- 🐞 **Meeting Timer**: Keep the timer window in **Full screen** when M³ restarts, or when a screen is disconnected and connected again, if that's what was chosen, instead of going back to **Windowed**.
+- 🐞 **Meeting Timer**: Show how far each part was over or under its time to the second in the meeting timing report, as the timer does, instead of rounding to the minute and calling a part that was up to 29 seconds over **On time**.
 - 🐞 **Parts From Zoom**: Guard against the media display hiding again after the next song or the next part's media, when it wasn't shown again at the end of a part presented from Zoom.
 - 🐞 **Media Fetching**: Guard against a meeting being shown as failed when its media was fetched but something added to it afterwards, such as a title, wasn't.
 - 🐞 **Media List**: Show every paragraph number of a picture used for several paragraphs of the study, such as "5, 8, 12", instead of only the last one or none.

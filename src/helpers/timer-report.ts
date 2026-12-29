@@ -8,6 +8,7 @@ import type {
 import { i18n } from 'boot/i18n';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { createTemporaryNotification } from 'src/helpers/notifications';
+import { formatTime } from 'src/utils/time';
 import { getTimerReportStatus } from 'src/utils/timer-report';
 
 const t = (key: string, named?: Record<string, unknown>) =>
@@ -53,7 +54,7 @@ export const getReportStatusText = (
   if (status.kind === 'on-time') return t('on-time');
 
   const label = status.kind === 'overtime' ? t('overtime') : t('undertime');
-  return `${label} ${status.amountMinutes} min.`;
+  return `${label} ${formatTime(status.amountSeconds)}`;
 };
 
 export const buildTimerReportRows = (

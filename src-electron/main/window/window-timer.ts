@@ -192,12 +192,16 @@ export const moveTimerWindow = async (
 
   try {
     const timerWindow = timerWindowInfo.timerWindow;
-    if (!timerWindow?.isVisible()) {
-      log(
-        '[moveTimerWindow] Timer window not available or not visible',
-        'timer',
-        'log',
-      );
+    if (!timerWindow || timerWindow.isDestroyed()) {
+      log('[moveTimerWindow] Timer window not available', 'timer', 'log');
+      return;
+    }
+    // Still opening: moved as soon as it's shown.
+    if (!timerWindow.isVisible()) {
+      log('[moveTimerWindow] Waiting for the timer window', 'timer', 'log');
+      timerWindow.once('show', () => {
+        void moveTimerWindow(displayNr, fullscreen);
+      });
       return;
     }
 
@@ -251,6 +255,16 @@ export const moveTimerWindow = async (
       targetFullscreen: finalTarget.fullscreen,
       targetScreen: targetScreen.bounds,
     });
+
+    // Leaving full screen to enter it again on the same screen would flash.
+    if (
+      finalTarget.fullscreen &&
+      timerWindow.isFullScreen() &&
+      getWindowScreen(timerWindow) === finalTarget.displayNr
+    ) {
+      log('[moveTimerWindow] Already full screen there', 'timer', 'log');
+      return;
+    }
 
     await setTimerWindowPosition(finalTarget.displayNr, finalTarget.fullscreen);
 
@@ -376,6 +390,19 @@ const getAutomaticTimerTarget = (
   });
   logPreferredTimerScreenUse(screens, options);
 
+  // Full screen takes a screen of its own, besides M³'s and the media window's.
+  if (screens.length <= 2) {
+    log(
+      '[moveTimerWindow] Two or fewer screens available, setting fullscreen timer window to windowed',
+      'timer',
+      'log',
+    );
+    return {
+      displayNr: Math.max(options.mainWindowScreen, 0),
+      fullscreen: false,
+    };
+  }
+
   if (currentDisplayNr === options.mainWindowScreen) {
     log(
       '[moveTimerWindow] Timer window is on main window screen, moving to alternative',
@@ -396,15 +423,6 @@ const getAutomaticTimerTarget = (
     'timer',
     'log',
   );
-
-  if (screens.length === 1) {
-    log(
-      '[moveTimerWindow] Only one screen available, setting fullscreen timer window to windowed',
-      'timer',
-      'log',
-    );
-    return { displayNr: 0, fullscreen: false };
-  }
 
   log(
     '[moveTimerWindow] Multiple screens available, keeping current position',

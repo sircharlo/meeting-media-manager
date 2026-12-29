@@ -94,7 +94,9 @@ export const isPresentationScreen = (display: Display, screens: Display[]) => {
   if (screens.length < 2 || display.mainWindow) return false;
   const app = useAppSettingsStore();
   if (display.mediaWindow && !app.screenPreferences.preferWindowed) return true;
+  // The timer is only in full screen with a screen of its own, a third one.
   return (
+    screens.length > 2 &&
     !!display.timerWindow &&
     !app.timerPreferences.preferWindowed &&
     !!useCurrentStateStore().currentSettings?.enableTimerDisplay
