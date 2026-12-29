@@ -67,13 +67,17 @@ Mai te peu ē e piti taime rātou e fa’aro’o ai i te reira, ’aore rā ma t
 Tē vai ra te ha’amāramarama a Zoom i ni’a i te ’āfata teata, i muri mai i te fa’a’itera’a media. ’Ia hunahia te fa’a’itera’a media, e ’itehia mai te reira.
 
 1. Hou te putuputura’a, e ui M³ ē e rave ānei te hō’ē ta’ata i te hō’ē tuha’a nā roto iā Zoom. ’A pāhono ’ē, ’e ’a mā’iti i te mau tuha’a.
-2. E tu’u M³ i te ha’amāramarama a Zoom i ni’a i te paruai ta’ato’a o te ’āfata teata, ’e e ’āmui ’oia e piti ta’ahira’a nō te tuha’a tāta’itahi i roto i te tāpura.
-3. ’Ia ha’amata te tuha’a, ’a pata i ni’a i `app:hide-media-display` i roto i te tāpura. E fa’a’ite te ’āfata teata iā Zoom.
-4. ’Ia oti, ’a pata i ni’a i `app:show-media-display`.
+2. M³ puts Zoom's window full screen on the TV.
+3. When the part starts, click `app:zoom-on-tv-show` beside its title in the media list. For the public talk or the Watchtower Study, the button is beside the section's title. The TV shows Zoom, and an orange bar at the bottom of M³'s window says so.
+4. When it's over, click `app:show-media-display`, beside the title or in the bar.
+
+If you play a picture or video of the part, the TV shows it, then goes back to Zoom. If you play a song, or media of another part, the part from Zoom is over.
 
 [’A tāmata i roto i tā ’oe porotarama itenati](/zoom-display-setup-demo) nō te ’ite i te huru e tupu ai.
 
-Mai te peu ē i te taime hope’a ra, tei ni’a te hō’ē ’ōrero iā Zoom, ’a mā’iti i `app:extra-media`, i muri iho `app:zoom-display-setup-run-again`.
+Every part has this button once Zoom is set up in M³, even without media, so you can also use it for a part you didn't choose. To choose the parts for any day, choose `app:extra-media`, then `app:zoom-parts`.
+
+If a speaker turns out to be on Zoom at the last minute and Zoom's window isn't on the TV yet, choose `app:extra-media`, then `app:zoom-display-setup-run-again`.
 
 E mea maita’i a’e teie ’ia piti ha’amāramarama a Zoom. I roto i te mau fa’anahora’a a Zoom, ’a fa’anaho i te **Meeting window view** i ni’a i te **Dual window**.
 

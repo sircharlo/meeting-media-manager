@@ -13,6 +13,8 @@ Voor de volledige lijst van wijzigingen tussen versies, zie ons CHANGELOG.md bes
 - ✨ **Medialijst**: De media van de doordeweekse vergadering staan gegroepeerd onder de titel en de tijd van het onderdeel uit het werkboek waar ze bij horen. Elk onderdeel, ook de Gemeentebijbelstudie, heeft de kleur van zijn sectie, en media die bij meerdere onderdelen horen, staan onder elk daarvan.
 - ✨ **Medialijst**: De afbeeldingen van de Wachttoren-studie staan gegroepeerd onder de paragrafen waar ze bij horen, net als de onderdelen van de doordeweekse vergadering. Afbeeldingen die bij geen enkele paragraaf horen, zoals die van een kader, staan onder **Kaders en andere media**.
 - ✨ **Medialijst**: De Wachttoren-studie krijgt de kleur van het artikel van de week, net als in het tijdschrift.
+- ✨ **Parts From Zoom**: Show a part presented from Zoom on the TV with one button beside its title in the media list, **Show Zoom on TV**, then bring the media display back with the same button. It replaces the **Hide media display** and **Show media display** steps. Once Zoom is set up in M³, every part has the button, even without media, and the public talk and the Watchtower Study have it beside their section's title.
+- ✨ **Parts From Zoom**: While the TV shows Zoom, show an orange bar at the bottom of the window with the part, how long it has been on, and a button to bring the media display back.
 
 ## v26.12.5
 

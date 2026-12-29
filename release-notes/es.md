@@ -13,6 +13,8 @@ Para ver la lista completa de cambios entre versiones, consulta nuestro archivo 
 - ✨ **Lista de archivos multimedia**: Los archivos multimedia de la reunión de entre semana se agrupan bajo el título y la duración de la parte de la guía de actividades a la que corresponden. Cada parte, incluido el Estudio bíblico de la congregación, tiene el color de su sección, y los archivos multimedia que se usan en varias partes aparecen en cada una de ellas.
 - ✨ **Lista de archivos multimedia**: Las imágenes del Estudio de La Atalaya se agrupan bajo los párrafos a los que corresponden, igual que las partes de la reunión de entre semana. Las imágenes que no corresponden a ningún párrafo, como las de un recuadro, aparecen en **Recuadros y otros archivos multimedia**.
 - ✨ **Lista de archivos multimedia**: El Estudio de La Atalaya toma el color del artículo de la semana, como en la revista.
+- ✨ **Parts From Zoom**: Show a part presented from Zoom on the TV with one button beside its title in the media list, **Show Zoom on TV**, then bring the media display back with the same button. It replaces the **Hide media display** and **Show media display** steps. Once Zoom is set up in M³, every part has the button, even without media, and the public talk and the Watchtower Study have it beside their section's title.
+- ✨ **Parts From Zoom**: While the TV shows Zoom, show an orange bar at the bottom of the window with the part, how long it has been on, and a button to bring the media display back.
 
 ## v26.12.5
 

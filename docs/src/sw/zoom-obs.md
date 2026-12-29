@@ -67,13 +67,17 @@ M³ ikiwa imeunganishwa na OBS Studio na imewekwa ishiriki katika Zoom, washa [`
 Dirisha la Zoom husubiri kwenye TV, nyuma ya skrini ya media. Ukificha skrini ya media, dirisha hilo huonekana.
 
 1. Kabla ya mkutano, M³ huuliza kama kuna mtu atakayetoa sehemu kutoka Zoom. Jibu ndiyo, na uchague sehemu.
-2. M³ huweka dirisha la Zoom likiwa skrini nzima kwenye TV, na huongeza hatua mbili kwa kila sehemu kwenye orodha.
-3. Sehemu inapoanza, bofya `app:hide-media-display` kwenye orodha. TV inaonyesha Zoom.
-4. Inapoisha, bofya `app:show-media-display`.
+2. M³ puts Zoom's window full screen on the TV.
+3. When the part starts, click `app:zoom-on-tv-show` beside its title in the media list. For the public talk or the Watchtower Study, the button is beside the section's title. The TV shows Zoom, and an orange bar at the bottom of M³'s window says so.
+4. When it's over, click `app:show-media-display`, beside the title or in the bar.
+
+If you play a picture or video of the part, the TV shows it, then goes back to Zoom. If you play a song, or media of another part, the part from Zoom is over.
 
 [Ijaribu kwenye kivinjari chako](/zoom-display-setup-demo) ili uone inavyokuwa.
 
-Ikiwa dakika ya mwisho inajulikana kwamba mzungumzaji atakuwa kwenye Zoom, chagua `app:extra-media`, kisha `app:zoom-display-setup-run-again`.
+Every part has this button once Zoom is set up in M³, even without media, so you can also use it for a part you didn't choose. To choose the parts for any day, choose `app:extra-media`, then `app:zoom-parts`.
+
+If a speaker turns out to be on Zoom at the last minute and Zoom's window isn't on the TV yet, choose `app:extra-media`, then `app:zoom-display-setup-run-again`.
 
 Hii hufanya kazi vizuri zaidi kukiwa na madirisha mawili ya Zoom. Kwenye mipangilio ya Zoom, weka **Meeting window view** kuwa **Dual window**.
 

@@ -13,6 +13,8 @@
 - ✨ **Список медиа**: Медиафайлы встречи в будние дни сгруппированы под названием и длительностью той части рабочей тетради, к которой они относятся. Каждая часть, в том числе изучение Библии в собрании, выделена цветом своего раздела, а медиафайлы, которые используются в нескольких частях, показаны в каждой из них.
 - ✨ **Список медиа**: Иллюстрации к изучению «Сторожевой башни» сгруппированы по абзацам, к которым они относятся, так же как части встречи в будние дни. Иллюстрации, которые не относятся ни к одному абзацу, например из рамки, находятся под заголовком **Рамки и другие медиа**.
 - ✨ **Список медиа**: Изучение «Сторожевой башни» выделено цветом статьи этой недели, как в журнале.
+- ✨ **Parts From Zoom**: Show a part presented from Zoom on the TV with one button beside its title in the media list, **Show Zoom on TV**, then bring the media display back with the same button. It replaces the **Hide media display** and **Show media display** steps. Once Zoom is set up in M³, every part has the button, even without media, and the public talk and the Watchtower Study have it beside their section's title.
+- ✨ **Parts From Zoom**: While the TV shows Zoom, show an orange bar at the bottom of the window with the part, how long it has been on, and a button to bring the media display back.
 
 ## v26.12.5
 

@@ -13,6 +13,8 @@ Za celoten seznam sprememb med različicami si oglej našo datoteko CHANGELOG.md
 - ✨ **Seznam multimedijske vsebine**: Multimedijska vsebina za shod med tednom je zdaj razvrščena glede na točke iz delovnega zvezka, pri čemer sta prikazana naslov in trajanje posamezne točke. Vsaka točka, tudi Občinsko preučevanje Biblije, ima barvo svojega razdelka, vsebina, ki jo uporablja več točk, pa je navedena pod vsako od njih.
 - ✨ **Seznam multimedijske vsebine**: Slike za Preučevanje Stražnega stolpa so razvrščene pod odstavke, h katerim spadajo, tako kot točke shoda med tednom. Slike, ki ne spadajo k nobenemu odstavku, na primer slike iz okvirja, so pod naslovom **Okvirji in druga multimedijska vsebina**.
 - ✨ **Seznam multimedijske vsebine**: Razdelek za Preučevanje Stražnega stolpa je zdaj obarvan enako kot članek za tekoči teden v reviji.
+- ✨ **Parts From Zoom**: Show a part presented from Zoom on the TV with one button beside its title in the media list, **Show Zoom on TV**, then bring the media display back with the same button. It replaces the **Hide media display** and **Show media display** steps. Once Zoom is set up in M³, every part has the button, even without media, and the public talk and the Watchtower Study have it beside their section's title.
+- ✨ **Parts From Zoom**: While the TV shows Zoom, show an orange bar at the bottom of the window with the part, how long it has been on, and a button to bring the media display back.
 
 ## v26.12.5
 

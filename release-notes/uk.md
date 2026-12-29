@@ -13,6 +13,8 @@
 - ✨ **Список медіа**: Медіафайли зібрання серед тижня згруповано під назвою і тривалістю тієї частини посібника, до якої вони належать. Кожна частина, зокрема вивчення Біблії у зборі, має колір свого розділу, а медіафайли, які використовуються в кількох частинах, показано в кожній з них.
 - ✨ **Список медіа**: Ілюстрації до вивчення «Вартової башти» згруповано за абзацами, до яких вони належать, так само як частини зібрання серед тижня. Ілюстрації, які не належать до жодного абзацу, наприклад з рамки, розміщено під заголовком **Рамки та інші медіа**.
 - ✨ **Список медіа**: Вивчення «Вартової башти» має колір статті цього тижня, як у журналі.
+- ✨ **Parts From Zoom**: Show a part presented from Zoom on the TV with one button beside its title in the media list, **Show Zoom on TV**, then bring the media display back with the same button. It replaces the **Hide media display** and **Show media display** steps. Once Zoom is set up in M³, every part has the button, even without media, and the public talk and the Watchtower Study have it beside their section's title.
+- ✨ **Parts From Zoom**: While the TV shows Zoom, show an orange bar at the bottom of the window with the part, how long it has been on, and a button to bring the media display back.
 
 ## v26.12.5
 
