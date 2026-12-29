@@ -97,10 +97,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@borewit/text-codec@npm:^0.2.3":
-  version: 0.2.3
-  resolution: "@borewit/text-codec@npm:0.2.3"
-  checksum: 10c0/535ead5e89ca7c4493e243ba63c8504587502c23417e4effc034a16e6092009b05de6333f4f3a47f795563663cbef7ed34564f08555fb288bc04e6fb27a25e34
+"@borewit/text-codec@npm:^1.0.0":
+  version: 1.0.0
+  resolution: "@borewit/text-codec@npm:1.0.0"
+  checksum: 10c0/ecf12d204d1888e2f2bbd134eb491e2d89cfe5fba8b683143422d4ee60a3d834d1549e1543a3ac0eebdddb3414c624754d79476a0346d836e2fbe519f32649d6
   languageName: node
   linkType: hard
 
@@ -8135,7 +8135,7 @@ __metadata:
     mime: "npm:^4.1.2"
     mousetrap: "npm:^1.6.5"
     msw: "npm:^3.0.13"
-    music-metadata: "npm:^13.7.0"
+    music-metadata: "npm:^13.9.0"
     obs-websocket-js: "npm:^5.0.9"
     p-queue: "npm:^10.0.0"
     pdf-parse: "npm:^2.4.5"
@@ -8544,17 +8544,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"music-metadata@npm:^13.7.0":
-  version: 13.7.0
-  resolution: "music-metadata@npm:13.7.0"
+"music-metadata@npm:^13.9.0":
+  version: 13.9.0
+  resolution: "music-metadata@npm:13.9.0"
   dependencies:
-    "@borewit/text-codec": "npm:^0.2.3"
+    "@borewit/text-codec": "npm:^1.0.0"
     "@tokenizer/token": "npm:^1.0.0"
     media-typer: "npm:^2.0.0"
     strtok3: "npm:^10.10.1"
-    token-types: "npm:^6.2.1"
+    token-types: "npm:^6.2.2"
     win-guid: "npm:^0.2.1"
-  checksum: 10c0/79cec31e97ee4854eda25a5f6b41aa966ecd8a2702b3cde3d033dce1bfb5f86f6ab2a63ee560168f222646a09e1b078cdc499114bc5313559eeb4b8cd16a1de7
+  checksum: 10c0/081d83c1d61e060dcd52662da5bbcece46b8a37aefc2371cc20bf3e0bde9fed12ae9d5d40f4ff6b1379e88b761fe0ffd752ee2ac78814d2e70e0c23c3a9c7f82
   languageName: node
   linkType: hard
 
@@ -11191,14 +11191,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"token-types@npm:^6.2.1":
-  version: 6.2.1
-  resolution: "token-types@npm:6.2.1"
+"token-types@npm:^6.2.2":
+  version: 6.2.2
+  resolution: "token-types@npm:6.2.2"
   dependencies:
-    "@borewit/text-codec": "npm:^0.2.3"
+    "@borewit/text-codec": "npm:^1.0.0"
     "@tokenizer/token": "npm:^1.0.0"
     ieee754: "npm:^1.2.1"
-  checksum: 10c0/a23c68c4553e9122a8efb93e2755155df57e68acf6b4d78e7bad1d367220df5f3a50e7eb1cb601f3b8f844cb451a1ee15332309727e888d61f22c9da8cabcc99
+  checksum: 10c0/c18c1b229cc46a42b9a9c1d98efca4225c10f933c0e40d06f2b80e7a25975116d2a95c52d2e27af62327b42574021ba299fc56eb43423cc009470e53860c6144
   languageName: node
   linkType: hard
 
