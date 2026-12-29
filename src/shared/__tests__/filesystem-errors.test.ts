@@ -10,6 +10,8 @@ describe('isIncompleteZipError', () => {
   it.each([
     "Error invoking remote method 'unzip': Error: End of central directory record signature not found. Either not a zip file, or file is truncated.",
     'Invalid zip: not a zip file',
+    "Error invoking remote method 'unzip': Error: invalid local file header signature: 0x0",
+    'invalid central directory file header signature: 0x0',
   ])('is true for a zip that is not whole (%s)', (message) => {
     expect(isIncompleteZipError(new Error(message))).toBe(true);
   });
