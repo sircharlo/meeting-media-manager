@@ -318,11 +318,6 @@ export const getPartSection = (
 export interface MediaPartPlace {
   first: boolean;
   last: boolean;
-  /**
-   * The part has only this group of media here: its title goes in the group's
-   * own header, rather than over a box in a box.
-   */
-  onlyGroup: boolean;
   /** The paragraphs of the study article: 6, "11-12", "5, 8, 12". */
   paragraphs?: string;
   part?: MeetingProgramPart;
@@ -407,12 +402,10 @@ export const getMediaPartPlaces = (
   );
   const places: Record<string, MediaPartPlace> = {};
   for (const { band, items: runItems } of runs) {
-    const onlyGroup = runItems.length === 1 && !!runItems[0]?.children;
     runItems.forEach((item, index) => {
       places[item.uniqueId] = {
         first: index === 0,
         last: index === runItems.length - 1,
-        onlyGroup,
         paragraphs: band.paragraphs,
         part: band.part,
       };

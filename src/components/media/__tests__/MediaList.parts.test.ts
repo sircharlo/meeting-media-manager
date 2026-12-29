@@ -113,13 +113,12 @@ describe('MediaList meeting parts', () => {
     day().program = PROGRAM;
     await nextTick();
 
-    expect(headings(wrapper)).toHaveLength(1);
-    expect(headings(wrapper)[0]).toContain('7. A Talk');
-    expect(wrapper.findAll('.media-part')).toHaveLength(3);
-    // The study is all in one group, which has the title itself.
-    expect(
-      wrapper.findAllComponents(MediaGroup).map((g) => g.props('part')?.title),
-    ).toEqual([undefined, '8. A Study']);
+    // The study too, though all its media is in one group.
+    expect(headings(wrapper)).toEqual([
+      expect.stringMatching(/^7\. A Talk.*15 min\.$/),
+      expect.stringMatching(/^8\. A Study.*30 min\.$/),
+    ]);
+    expect(wrapper.findAll('.media-part')).toHaveLength(4);
   });
 
   it("shows the study's paragraphs as headings, following a changed tag", async () => {
