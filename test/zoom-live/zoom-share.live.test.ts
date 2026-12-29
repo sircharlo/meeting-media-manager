@@ -2,7 +2,15 @@ import type { ChildProcess } from 'node:child_process';
 import type { ZoomScreenRect } from 'src/types';
 
 import { MEDIA_WINDOW_TITLE } from 'src/constants/zoom';
-import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  describe,
+  expect,
+  it,
+  vi,
+} from 'vitest';
 
 import {
   canRunLive,
@@ -131,11 +139,15 @@ describe.skipIf(!canRunLive)('Zoom helper, live share', () => {
     // Whatever the previous test left behind, and no share before the first.
     await stopShare();
     fakeMediaWindow = openFakeMediaWindow();
-    await sleep(2000);
-    expect(
-      findWindowByTitle('Media Player - M'),
-      'the stand-in media window',
-    ).not.toBe(0);
+    // PowerShell can take several seconds to open it on a busy runner.
+    await vi.waitFor(
+      () =>
+        expect(
+          findWindowByTitle('Media Player - M'),
+          'the stand-in media window',
+        ).not.toBe(0),
+      { interval: 250, timeout: 20_000 },
+    );
   });
 
   // A test that fails while sharing would otherwise leave the share on, and
