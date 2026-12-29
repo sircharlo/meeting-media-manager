@@ -881,11 +881,10 @@ const findUnplayableTracks = async (
     return { picture: [extension.toUpperCase()] };
   }
 
-  const { trackInfo } = (await parseMediaFile(filepath, { skipCovers: true }))
-    .format;
+  const { tracks } = await parseMediaFile(filepath, { skipCovers: true });
   const found: { picture?: string[]; sound?: string[] } = {};
 
-  const audioCodecs = trackInfo
+  const audioCodecs = tracks
     .filter((track) => track.audio)
     .map((track) => track.codecName ?? 'unknown');
   if (
@@ -895,7 +894,7 @@ const findUnplayableTracks = async (
     found.sound = audioCodecs;
   }
 
-  const videoCodecs = trackInfo
+  const videoCodecs = tracks
     .filter((track) => track.video)
     .map((track) => track.codecName ?? 'unknown');
   if (videoCodecs.length && (await checkPicture(filepath)) === 'missing') {
