@@ -10,6 +10,8 @@ M³ can show the media to those who attend on Zoom at the same time as on the TV
 - **OBS Studio sends the hall's video to Zoom**: [connect M³ to OBS Studio](#obs). It changes scenes for you, but doesn't carry the sound.
 - **OBS Studio, but the videos aren't smooth or have no sound on Zoom**: use both. [OBS Studio shows the pictures and Zoom shares the videos](#both).
 
+If nobody is at the Kingdom Hall, you may not need any of these: see [When everyone is on Zoom](/everyone-on-zoom).
+
 ## Zoom Meeting Manager {#zoom-manager}
 
 On Windows and macOS, M³ can work Zoom's buttons for you: open the meeting, turn on the microphone and the camera, mute everyone when the meeting starts, let them unmute afterwards, share the media, and tell you about raised hands. Arranging the windows is only on Windows. The first time Zoom shares sound on a Mac, it may ask for the Mac's administrator password, to install its audio device. It's new and still in beta.

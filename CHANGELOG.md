@@ -4,6 +4,12 @@
 
 For translations of the most important changes, see the [`./release-notes/`](./release-notes/) directory.
 
+## UPCOMING VERSION
+
+### 🛠️ Improvements and Tweaks
+
+- 🛠️ **Documentation Website**: Show, step by step, how to have M³ prepare a meeting's media as video files, pictures included, and play them directly from Zoom when everyone is on Zoom.
+
 ## v26.12.6
 
 ### ✨ New Features

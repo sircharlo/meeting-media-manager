@@ -72,3 +72,5 @@ Choose `app:media-prepare` in the picture's menu. Zoom with the mouse wheel, the
 ## Save the media to a folder {#export}
 
 To have a copy of each meeting's media, on a USB drive for example, turn on [`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export). M³ keeps the folder up to date, with one folder per day.
+
+M³ can also turn the pictures into videos there, to [play everything from Zoom](/everyone-on-zoom) when the whole meeting is on Zoom.

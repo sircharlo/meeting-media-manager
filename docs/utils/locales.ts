@@ -252,6 +252,7 @@ export const mapThemeConfig = (
     {
       items: [
         pageItem(locale, 'zoom-obs'),
+        pageItem(locale, 'everyone-on-zoom'),
         pageItem(locale, 'zoom-display-setup-demo'),
         pageItem(locale, 'timer'),
       ],
