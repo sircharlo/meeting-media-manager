@@ -37,6 +37,8 @@ const ACTION_BLOCK = 0;
 const ACTION_ALLOW = 1;
 const PROTOCOL_TCP = 6;
 const PROTOCOL_ANY = 256;
+// NET_FW_PROFILE2_ALL: every network type.
+const PROFILES_ALL = 0x7fffffff;
 // What Windows answers when its permission question is turned down.
 const ERROR_CANCELLED = 1223;
 
@@ -204,7 +206,14 @@ $rules = foreach ($rule in $fw.Rules) {
  * (Windows saves those when its question is dismissed; turned off rather
  * than deleted, so they can be turned back on), and allows TCP connections
  * to M³ on the port, on every network type. Replaces its own rule of an
- * earlier port. Writes `ok`, or what went wrong, to the result file.
+ * earlier port.
+ *
+ * On some computers PowerShell's firewall commands refuse the rule ("The
+ * parameter is incorrect", MMM-V2-3QT): it's then done all over again with the
+ * COM interface that the check reads with.
+ *
+ * Writes `ok`, or what went wrong, to the result file: each step that failed,
+ * with its message and codes. After `ok`, what made it use the COM interface.
  * @param program M³'s executable.
  * @param port The remote view's port.
  * @param resultPath Where to write the outcome.
@@ -218,19 +227,50 @@ export const getFirewallAllowScript = (
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $resultPath = ${quote(resultPath)}
+$program = [Environment]::ExpandEnvironmentVariables(${quote(program)})
+$name = ${quote(RULE_NAME)}
+function Test-Program($path) { $path -and [Environment]::ExpandEnvironmentVariables($path) -eq $program }
+function Get-Problem($e) { '{0}: {1} (0x{2:X8}, {3})' -f $step, $e.Exception.Message, $e.Exception.HResult, $e.FullyQualifiedErrorId }
+$result = 'ok'
 try {
-  $program = ${quote(program)}
-  $programLower = [Environment]::ExpandEnvironmentVariables($program).ToLowerInvariant()
-  Get-NetFirewallRule -DisplayName ${quote(RULE_NAME)} -ErrorAction SilentlyContinue | Remove-NetFirewallRule
-  New-NetFirewallRule -DisplayName ${quote(RULE_NAME)} -Direction Inbound -Action Allow -Protocol TCP -LocalPort ${port} -Program $program -Profile Any | Out-Null
-  Get-NetFirewallApplicationFilter -All |
-    Where-Object { $_.Program -and [Environment]::ExpandEnvironmentVariables($_.Program).ToLowerInvariant() -eq $programLower } |
-    Get-NetFirewallRule |
-    Where-Object { $_.Direction -eq 'Inbound' -and $_.Action -eq 'Block' -and $_.Enabled -eq 'True' } |
-    Disable-NetFirewallRule
-  Set-Content -LiteralPath $resultPath -Value 'ok' -Encoding UTF8
+  try {
+    $step = 'remove the old rule'
+    Get-NetFirewallRule -DisplayName $name -ErrorAction SilentlyContinue | Remove-NetFirewallRule
+    $step = 'add the rule'
+    New-NetFirewallRule -DisplayName $name -Direction Inbound -Action Allow -Protocol TCP -LocalPort ${port} -Program $program -Profile Any | Out-Null
+    $step = 'turn off the blocking rules'
+    Get-NetFirewallApplicationFilter -All |
+      Where-Object { Test-Program $_.Program } |
+      Get-NetFirewallRule |
+      Where-Object { $_.Direction -eq 'Inbound' -and $_.Action -eq 'Block' -and $_.Enabled -eq 'True' } |
+      Disable-NetFirewallRule
+  } catch {
+    $result = Get-Problem $_
+    $step = 'COM: read the rules'
+    $fw = New-Object -ComObject HNetCfg.FwPolicy2
+    $rules = @($fw.Rules)
+    $step = 'COM: remove the old rule'
+    $rules | Where-Object { $_.Name -eq $name } | ForEach-Object { $fw.Rules.Remove($name) }
+    $step = 'COM: add the rule'
+    $rule = New-Object -ComObject HNetCfg.FWRule
+    $rule.Name = $name
+    $rule.ApplicationName = $program
+    $rule.Protocol = ${PROTOCOL_TCP}
+    $rule.LocalPorts = '${port}'
+    $rule.Direction = 1
+    $rule.Action = ${ACTION_ALLOW}
+    $rule.Profiles = ${PROFILES_ALL}
+    $rule.Enabled = $true
+    $fw.Rules.Add($rule)
+    $step = 'COM: turn off the blocking rules'
+    $rules |
+      Where-Object { $_.Direction -eq 1 -and $_.Action -eq ${ACTION_BLOCK} -and $_.Enabled -and (Test-Program $_.ApplicationName) } |
+      ForEach-Object { $_.Enabled = $false }
+    $result = "ok $result"
+  }
+  Set-Content -LiteralPath $resultPath -Value $result -Encoding UTF8
 } catch {
-  Set-Content -LiteralPath $resultPath -Value $_.Exception.Message -Encoding UTF8
+  Set-Content -LiteralPath $resultPath -Value "$result; $(Get-Problem $_)" -Encoding UTF8
   exit 1
 }
 `;
@@ -403,10 +443,19 @@ export const allowTimerRemoteThroughFirewall = async (
         status: await getTimerRemoteFirewallStatus(port),
       };
     }
-    // What the elevated script wrote: `ok`, or what went wrong.
+    // What the elevated script wrote: `ok`, perhaps with what failed before it
+    // worked, or what went wrong.
     const detail = (await readFile(resultPath, 'utf8').catch(() => '')).trim();
-    if (code !== 0 || detail !== 'ok') {
+    if (code !== 0 || !/^ok\b/.test(detail)) {
       throw new Error(detail || stderr || `exit code ${code}`);
+    }
+    if (detail !== 'ok') {
+      log(
+        '[timerRemote] Firewall changed the second way',
+        'timer',
+        'warn',
+        detail.slice('ok'.length).trim(),
+      );
     }
   } catch (error) {
     captureElectronError(error, {

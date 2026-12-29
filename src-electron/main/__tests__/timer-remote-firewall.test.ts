@@ -6,6 +6,7 @@ const {
   captureElectronErrorMock,
   constants,
   execFileMock,
+  logMock,
   readFileMock,
   urls,
 } = vi.hoisted(() => ({
@@ -15,6 +16,7 @@ const {
     PLATFORM: 'win32',
   },
   execFileMock: vi.fn(),
+  logMock: vi.fn(),
   readFileMock: vi.fn(),
   // The computer's addresses, which change with its networks.
   urls: { value: ['http://192.168.1.2:8787/'] },
@@ -34,7 +36,7 @@ vi.mock('src-electron/main/timer-remote', () => ({
 vi.mock('src-electron/main/utils', () => ({
   captureElectronError: captureElectronErrorMock,
 }));
-vi.mock('src/shared/vanilla', () => ({ log: vi.fn() }));
+vi.mock('src/shared/vanilla', () => ({ log: logMock }));
 
 const {
   allowTimerRemoteThroughFirewall,
@@ -299,18 +301,43 @@ describe('getFirewallAllowScript', () => {
     );
 
     expect(script).toContain(
-      String.raw`$program = 'C:\Program Files\M3''s\Meeting Media Manager.exe'`,
+      String.raw`ExpandEnvironmentVariables('C:\Program Files\M3''s\Meeting Media Manager.exe')`,
     );
     expect(script).toContain('-LocalPort 8787 -Program $program -Profile Any');
     // Only its own rule of an earlier port is deleted; the rules blocking M³
     // are turned off, so they can be turned back on.
     expect(script.match(/Remove-NetFirewallRule/g)).toHaveLength(1);
     expect(script).toContain(
-      "Get-NetFirewallRule -DisplayName 'Meeting Media Manager timer remote' -ErrorAction SilentlyContinue | Remove-NetFirewallRule",
+      'Get-NetFirewallRule -DisplayName $name -ErrorAction SilentlyContinue | Remove-NetFirewallRule',
     );
     expect(script).toMatch(
       /\.Action -eq 'Block'[^\n]*\}\s*\|\s*Disable-NetFirewallRule/,
     );
+  });
+
+  it("does it with the COM interface when PowerShell's commands fail", () => {
+    const script = getFirewallAllowScript('M3.exe', PORT, 'result.txt');
+    const fallback = script.slice(script.indexOf('} catch {'));
+
+    expect(fallback).toContain('New-Object -ComObject HNetCfg.FWRule');
+    expect(fallback).toContain("$rule.LocalPorts = '8787'");
+    expect(fallback).toContain('$rule.Profiles = 2147483647');
+    expect(fallback).toContain('$_.Enabled = $false');
+  });
+
+  // Twice in base64, as an elevated script inside another one.
+  it('stays under the longest command line Windows takes', () => {
+    const script = getElevationScript(
+      getFirewallAllowScript(
+        String.raw`C:\${'long folder name\\'.repeat(12)}M3.exe`,
+        PORT,
+        String.raw`C:\${'long folder name\\'.repeat(12)}result.txt`,
+      ),
+    );
+
+    expect(
+      Buffer.from(script, 'utf16le').toString('base64').length,
+    ).toBeLessThan(32_000);
   });
 });
 
@@ -400,6 +427,25 @@ describe('allowTimerRemoteThroughFirewall', () => {
       status: { state: 'allowed' },
     });
     expect(captureElectronErrorMock).not.toHaveBeenCalled();
+  });
+
+  it('counts it as done the second way, and logs what failed first', async () => {
+    readFileMock.mockResolvedValue(
+      '\uFEFFok add the rule: The parameter is incorrect. (0x80070057, x)\r\n',
+    );
+    answer({ checks: [snapshot(PUBLIC, [programRule(1, ALL)])] });
+
+    await expect(allowTimerRemoteThroughFirewall(PORT)).resolves.toEqual({
+      outcome: 'allowed',
+      status: { state: 'allowed' },
+    });
+    expect(captureElectronErrorMock).not.toHaveBeenCalled();
+    expect(logMock).toHaveBeenCalledWith(
+      '[timerRemote] Firewall changed the second way',
+      'timer',
+      'warn',
+      'add the rule: The parameter is incorrect. (0x80070057, x)',
+    );
   });
 
   it('says so when it still blocked afterwards', async () => {
