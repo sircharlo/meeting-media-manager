@@ -77,7 +77,7 @@ Ukicheza picha au video ya sehemu hiyo, TV huionyesha, kisha hurudi kwenye Zoom.
 
 [Ijaribu kwenye kivinjari chako](/zoom-display-setup-demo) ili uone inavyokuwa.
 
-Zoom ikiisha kusanidiwa katika M³, kila sehemu huwa na kitufe hiki, hata isipokuwa na media, kwa hiyo unaweza pia kukitumia kwa sehemu ambayo hukuchagua. Ili kuchagua sehemu za siku yoyote, chagua `app:extra-media`, kisha `app:zoom-parts`.
+Zoom ikiisha kusanidiwa katika M³, kila sehemu huwa na kitufe hiki, hata isipokuwa na media, kwa hiyo unaweza pia kukitumia kwa sehemu ambayo hukuchagua. If nobody presents parts from Zoom in your congregation, turn off `app:zoomDisplaySetupHelp`: the buttons then only appear on days when you've chosen parts. Ili kuchagua sehemu za siku yoyote, chagua `app:extra-media`, kisha `app:zoom-parts`.
 
 Ikiwa dakika ya mwisho inajulikana kwamba mzungumzaji atakuwa kwenye Zoom na dirisha la Zoom bado haliko kwenye TV, chagua `app:extra-media`, kisha `app:zoom-display-setup-run-again`.
 
@@ -86,3 +86,5 @@ Hii hufanya kazi vizuri zaidi kukiwa na madirisha mawili ya Zoom. Kwenye mipangi
 ## Mikono iliyoinuliwa {#raised-hands}
 
 Kwa kutumia Kidhibiti cha Mikutano cha Zoom, M³ inaweza kukuambia ni nani anayeinua mkono, kukuwezesha kumwondolea ukimya kwa mbofyo mmoja, kisha kumnyamazisha na kushusha mkono wake. Washa [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert). Majina yanaweza pia kuonekana kwenye [kipima muda na kompyuta kibao](/timer) jukwaani.
+
+M³ reads the hands in Zoom's participants list, so keep Zoom's window and that list open. The window can stay behind M³. If you minimize Zoom or close the list, M³ leaves them that way and tells you that it can't see raised hands.
