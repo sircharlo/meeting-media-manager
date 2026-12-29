@@ -5,6 +5,7 @@
       'items-center',
       {
         'custom-text-color': isCustom,
+        'section-header--on-tv zoom-on-tv': isZoomOnTv,
       },
     ]"
   >
@@ -61,6 +62,45 @@
 
     <q-item-section side>
       <div class="row items-center q-gutter-sm">
+        <!-- The section is one part, such as the public talk -->
+        <ZoomPartButton
+          v-if="zoomPart && selectedDateObject"
+          :day="selectedDateObject"
+          :next="zoomPart.part === nextZoomPart"
+          :part="zoomPart"
+        />
+        <!-- The parts to show from Zoom that the list doesn't name -->
+        <q-btn
+          v-if="otherZoomParts?.length && selectedDateObject"
+          :aria-label="t('zoom-on-tv-choose')"
+          class="btn-tonal"
+          flat
+          icon="mmm-video-meeting"
+          round
+          size="sm"
+          @click.stop
+        >
+          <q-tooltip v-if="!zoomMenuOpen" :delay="500">
+            {{ t('zoom-on-tv-choose') }}
+          </q-tooltip>
+          <q-menu v-model="zoomMenuOpen">
+            <q-list role="menu" style="min-width: 220px">
+              <q-item-label header>{{ t('zoom-on-tv-choose') }}</q-item-label>
+              <q-item
+                v-for="part in otherZoomParts"
+                :key="part.part"
+                v-close-popup
+                clickable
+                role="menuitem"
+                @click="showZoomPart(selectedDateObject, part)"
+              >
+                <q-item-section>
+                  {{ formatZoomPartName(t, part, selectedDateObject) }}
+                </q-item-section>
+              </q-item>
+            </q-list>
+          </q-menu>
+        </q-btn>
         <!-- Three-dots menu for other controls -->
         <template v-if="isCustom && !selectedDayMeetingType">
           <q-btn
@@ -249,11 +289,15 @@ import { useQuasar } from 'quasar';
 import { useMediaSection } from 'src/composables/useMediaSection';
 import { useMediaSectionRepeat } from 'src/composables/useMediaSectionRepeat';
 import { getJwIconFromKeyword } from 'src/helpers/fonts';
+import { showZoomPart } from 'src/helpers/zoom-on-tv';
+import { formatZoomPartName, type ZoomPartEntry } from 'src/helpers/zoom-parts';
 import { log } from 'src/shared/vanilla';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useDemoModeStore } from 'stores/demo-mode';
 import { computed, nextTick, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+
+import ZoomPartButton from './ZoomPartButton.vue';
 
 const props = defineProps<{
   collapsed?: boolean;
@@ -263,8 +307,15 @@ const props = defineProps<{
   isLast: boolean;
   isRenaming: boolean;
   isSongButton: boolean;
+  /** The section is one part, and the TV shows it from Zoom. */
+  isZoomOnTv?: boolean;
   mediaList: MediaSectionWithConfig;
+  /** Today's next part presented from Zoom. */
+  nextZoomPart?: string;
+  otherZoomParts?: ZoomPartEntry[];
   shouldUpdateRepeatOnStop?: boolean;
+  /** The part that is the whole section. */
+  zoomPart?: ZoomPartEntry;
 }>();
 
 const emit = defineEmits<{
@@ -282,7 +333,8 @@ const emit = defineEmits<{
 const $q = useQuasar();
 const { t } = useI18n();
 const currentState = useCurrentStateStore();
-const { currentSettings, selectedDayMeetingType } = storeToRefs(currentState);
+const { currentSettings, selectedDateObject, selectedDayMeetingType } =
+  storeToRefs(currentState);
 
 // The jw-icons glyph font can't load in demo mode (no network), so the
 // section header would show an empty square — render a bundled placeholder
@@ -302,6 +354,7 @@ const renameInput = ref<HTMLInputElement>();
 const hexValue = ref(props.mediaList.config?.bgColor || '#ffffff'); // NOSONAR: '' means not set
 const showColorPicker = ref(false);
 const moreOptionsMenuActive = ref(false);
+const zoomMenuOpen = ref(false);
 
 // Computed properties
 const buttonLabel = computed(() => {
@@ -453,6 +506,17 @@ defineExpose({
 .add-media-shortcut {
   max-width: 100%;
   border-radius: 4px;
+}
+
+// The list's header, as the bar about Zoom looks: over the section's color.
+.section-header--on-tv {
+  border-radius: 8px;
+  color: #fff !important; /* NOSONAR: over the section's text color class */
+  margin-inline-end: 8px;
+
+  .btn-tonal {
+    color: #fff !important; /* NOSONAR: as above */
+  }
 }
 
 // Overrides the global .section-title (src/css/app.scss) just for this

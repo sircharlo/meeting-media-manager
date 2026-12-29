@@ -1,5 +1,5 @@
 <template>
-  <!-- A part, or a media item, to pick in the Zoom display setup. -->
+  <!-- A part to pick as presented from Zoom. -->
   <button
     :aria-pressed="on"
     :class="[
@@ -13,7 +13,6 @@
     <span class="zoom-part-toggle__box">
       <q-icon v-if="on" name="mmm-check" size="14px" />
     </span>
-    <slot name="before" />
     <span class="zoom-part-toggle__name"><slot /></span>
     <span v-if="$slots.side" class="zoom-part-toggle__side">
       <slot name="side" />

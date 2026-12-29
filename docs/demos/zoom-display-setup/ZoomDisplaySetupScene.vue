@@ -1,6 +1,7 @@
 <template>
   <!-- Today's media list, as the media calendar shows it, and the setup
-       over it: both the app's own components. -->
+       over it, with the bar that says when Zoom is on the TV: all the app's
+       own components. -->
   <div class="demo-media-list q-pa-md">
     <MediaList
       v-for="section in sections"
@@ -9,12 +10,16 @@
       :open-import-menu="ignore"
     />
   </div>
+  <div class="demo-zoom-bar"><ZoomOnTvBar /></div>
   <DialogZoomDisplaySetup />
+  <ZoomDisplaySetupTour />
 </template>
 
 <script setup lang="ts">
 import DialogZoomDisplaySetup from 'components/dialog/DialogZoomDisplaySetup.vue';
 import MediaList from 'components/media/MediaList.vue';
+import ZoomDisplaySetupTour from 'components/ui/ZoomDisplaySetupTour.vue';
+import ZoomOnTvBar from 'components/ui/ZoomOnTvBar.vue';
 import {
   askZoomDisplaySetup,
   runZoomDisplaySetupAgain,
@@ -41,12 +46,12 @@ const sections = computed(
 // Adding media isn't part of the demo.
 const ignore = () => undefined;
 
-// Its tour points at the media display button, which isn't in the demo: it
-// ends at once, and the setup's closing screen follows.
+// Without a part picked, its tour points at the media display button, which
+// isn't in the demo: it ends at once, and the closing screen follows.
 watch(
   () => setup.tourStep,
   (step) => {
-    if (step !== null) setup.endTour();
+    if (step !== null && !setup.tourPart) setup.endTour();
   },
 );
 
@@ -63,5 +68,15 @@ onMounted(() => {
 .demo-media-list {
   margin: 0 auto;
   max-width: 1100px;
+  // Clear of the bar below.
+  padding-bottom: 90px;
+}
+
+.demo-zoom-bar {
+  bottom: 8px;
+  left: 0;
+  position: fixed;
+  right: 0;
+  z-index: 4000;
 }
 </style>

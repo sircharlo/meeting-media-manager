@@ -17,9 +17,15 @@ interface Store {
   /** The meeting the setup is open for; null while it's closed. */
   meeting: null | ZoomDisplaySetupMeeting;
   /**
-   * The tour's step (see ZOOM_DISPLAY_TOUR_STEPS): 0 points at the action
-   * island's media display button, the next ones at the Hide (or Show)
-   * button in its menu. Null while the tour isn't running.
+   * The part whose button in the media list the tour points at. Without one
+   * (no part was picked), it points at the media display's own buttons.
+   */
+  tourPart: null | string;
+  /**
+   * The tour's step (see ZoomDisplaySetupTour): with a part, its button to
+   * show Zoom, then the media display again. Without one, 0 points at the
+   * action island's media display button, the next ones at the Hide (or
+   * Show) button in its menu. Null while the tour isn't running.
    */
   tourStep: null | number;
 }
@@ -36,7 +42,8 @@ export const useZoomDisplaySetupStore = defineStore('zoom-display-setup', {
       this.again = again;
       this.meeting = meeting;
     },
-    startTour() {
+    startTour(part: null | string = null) {
+      this.tourPart = part;
       this.tourStep = 0;
     },
   },
@@ -46,6 +53,7 @@ export const useZoomDisplaySetupStore = defineStore('zoom-display-setup', {
   state: (): Store => ({
     again: false,
     meeting: null,
+    tourPart: null,
     tourStep: null,
   }),
 });

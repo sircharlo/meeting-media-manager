@@ -17,11 +17,12 @@
         class="wizard-spotlight-arrow"
         :style="{
           left: rect.left + rect.width / 2 - ARROW_WIDTH / 2 + 'px',
-          top: rect.top - PADDING - ARROW_GAP - ARROW_HEIGHT + 'px',
+          top: arrowTop + 'px',
         }"
       >
         <svg
           aria-hidden="true"
+          :class="{ 'wizard-spotlight-arrow__up': isBelow }"
           fill="none"
           focusable="false"
           :height="ARROW_HEIGHT"
@@ -56,6 +57,8 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 // mockup, so the instruction always matches what's really on screen right
 // now regardless of window size or nav-drawer state.
 const props = defineProps<{
+  /** Brings the element into view first, when it's in a list that scrolls. */
+  scroll?: boolean;
   selector: string;
 }>();
 
@@ -69,6 +72,7 @@ const ARROW_GAP = 14;
 
 const rect = ref<DOMRect | null>(null);
 let rafId: null | number = null;
+let scrolledTo: Element | null = null;
 
 // getBoundingClientRect() always returns a brand-new object, so writing it
 // into the ref unconditionally every frame would mark it "changed" (and
@@ -88,6 +92,10 @@ const rectsDiffer = (a: DOMRect | null, b: DOMRect | null) =>
 
 const track = () => {
   const el = document.querySelector<HTMLElement>(props.selector);
+  if (props.scroll && el && el !== scrolledTo) {
+    scrolledTo = el;
+    el.scrollIntoView({ block: 'center' });
+  }
   const nextRect = el ? el.getBoundingClientRect() : null;
   if (rectsDiffer(rect.value, nextRect)) {
     rect.value = nextRect;
@@ -104,8 +112,34 @@ onBeforeUnmount(() => {
 // Exposed so callers (e.g. QuickStartGuide) can anchor their own UI just
 // above the arrow's tip instead of at an arbitrary fixed position, without
 // duplicating the padding/gap/height math used to place the arrow itself.
-const arrowTop = computed(() =>
-  rect.value ? rect.value.top - PADDING - ARROW_GAP - ARROW_HEIGHT : null,
+const ARROW_SPACE = PADDING + ARROW_GAP + ARROW_HEIGHT;
+
+// An element near the top of the window is pointed at from below: there's no
+// room for the arrow and a card above it.
+const CARD_SPACE = 220;
+const isBelow = computed(
+  () =>
+    !!rect.value &&
+    rect.value.top < ARROW_SPACE + CARD_SPACE &&
+    window.innerHeight - rect.value.bottom > rect.value.top,
+);
+
+const arrowTop = computed(() => {
+  if (!rect.value) return null;
+  return isBelow.value
+    ? rect.value.bottom + PADDING + ARROW_GAP
+    : rect.value.top - ARROW_SPACE;
+});
+
+/** Below the arrow, for a card under it; null when it's above the element. */
+const arrowBottom = computed(() =>
+  isBelow.value && arrowTop.value !== null
+    ? arrowTop.value + ARROW_HEIGHT
+    : null,
+);
+
+const targetCenter = computed(() =>
+  rect.value ? rect.value.left + rect.value.width / 2 : null,
 );
 
 // How far past the ring's own radius the blur takes to fade in to full
@@ -136,7 +170,7 @@ const backdropStyle = computed(() => {
   return { maskImage, WebkitMaskImage: maskImage };
 });
 
-defineExpose({ arrowTop });
+defineExpose({ arrowBottom, arrowTop, targetCenter });
 
 watch(
   () => props.selector,
@@ -208,6 +242,10 @@ watch(
       0 0 0 2px rgba(255, 255, 255, 0.9),
       0 0 0 0 color-mix(in srgb, var(--q-warning) 0%, transparent);
   }
+}
+
+.wizard-spotlight-arrow__up {
+  transform: rotate(180deg);
 }
 
 .wizard-spotlight-arrow {

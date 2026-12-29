@@ -1,12 +1,19 @@
-import type { DateInfo, MediaItem, SettingsValues } from 'src/types';
+import type {
+  BuiltInMeetingPart,
+  DateInfo,
+  MediaItem,
+  SettingsValues,
+} from 'src/types';
 
 import { seedDemoData } from 'src/helpers/demo-mode';
 import { createMeetingSections } from 'src/helpers/media-sections';
+import { formatZoomPartName } from 'src/helpers/zoom-parts';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useJwStore } from 'stores/jw';
 
 import type { DemoMeeting } from '../_harness/protocol';
 
+import { i18n } from '../_harness/i18n';
 import { type DocsKey, docsText } from '../_harness/messages';
 import { demoThumbnail, type ThumbnailScene } from '../_harness/thumbnails';
 
@@ -14,8 +21,7 @@ import { demoThumbnail, type ThumbnailScene } from '../_harness/thumbnails';
 // congregation, meeting today, a little later than now (so the setup, which
 // makes way for a meeting that has started, never closes by itself), with a
 // realistic program of generic media whose titles Crowdin translates (see
-// docs/locales). The week's part counts are set, as in the meeting timer, so
-// the parts get their numbers from the printed program.
+// docs/locales), under the midweek meeting's parts.
 
 interface SampleMedia {
   /** For the Congregation Bible Study's media. */
@@ -23,6 +29,8 @@ interface SampleMedia {
   /** A video's length, in seconds; none for a picture. */
   duration?: number;
   hue: number;
+  /** The midweek part it goes with. */
+  part?: BuiltInMeetingPart;
   scene: ThumbnailScene;
   /** A song's number: its title is "Song {number}". */
   song?: number;
@@ -42,25 +50,65 @@ const PROGRAMS: Record<DemoMeeting, Record<string, SampleMedia[]>> = {
       {
         duration: 151,
         hue: 200,
+        part: 'ayfm-1',
         scene: 'talk',
         title: 'demoVideoConversation',
       },
-      { duration: 185, hue: 30, scene: 'house', title: 'demoVideoFollowingUp' },
-      { hue: 260, scene: 'book', title: 'demoPictureBibleStudy' },
+      {
+        duration: 185,
+        hue: 30,
+        part: 'ayfm-2',
+        scene: 'house',
+        title: 'demoVideoFollowingUp',
+      },
+      {
+        hue: 260,
+        part: 'ayfm-3',
+        scene: 'book',
+        title: 'demoPictureBibleStudy',
+      },
     ],
     lac: [
       song(101, 340),
-      { duration: 252, hue: 150, scene: 'family', title: 'demoVideoHelping' },
-      { cbs: true, hue: 40, scene: 'book', title: 'demoPictureScrolls' },
-      { cbs: true, hue: 90, scene: 'hills', title: 'demoPictureHills' },
+      {
+        duration: 252,
+        hue: 150,
+        part: 'lac-1',
+        scene: 'family',
+        title: 'demoVideoHelping',
+      },
+      {
+        cbs: true,
+        hue: 40,
+        part: 'cbs',
+        scene: 'book',
+        title: 'demoPictureScrolls',
+      },
+      {
+        cbs: true,
+        hue: 90,
+        part: 'cbs',
+        scene: 'hills',
+        title: 'demoPictureHills',
+      },
       song(150, 280, 172),
     ],
     // The Treasures talk's two pictures (the Spiritual Gems and the Bible
     // reading have none, as often).
     tgw: [
       song(37, 220),
-      { hue: 25, scene: 'city', title: 'demoPictureCityGate' },
-      { hue: 110, scene: 'hills', title: 'demoPictureHills' },
+      {
+        hue: 25,
+        part: 'treasures',
+        scene: 'city',
+        title: 'demoPictureCityGate',
+      },
+      {
+        hue: 110,
+        part: 'treasures',
+        scene: 'hills',
+        title: 'demoPictureHills',
+      },
     ],
   },
   we: {
@@ -78,8 +126,39 @@ const PROGRAMS: Record<DemoMeeting, Record<string, SampleMedia[]>> = {
   },
 };
 
-/** The week's number of student and Living as Christians parts. */
+/** The week's midweek parts, and their lengths. */
+const MIDWEEK_PARTS: [BuiltInMeetingPart, number][] = [
+  ['treasures', 10],
+  ['gems', 10],
+  ['bible-reading', 4],
+  ['ayfm-1', 3],
+  ['ayfm-2', 4],
+  ['ayfm-3', 5],
+  ['lac-1', 8],
+  ['lac-2', 7],
+  ['cbs', 30],
+];
 const PART_COUNTS = { ayfm: 3, lac: 2 };
+
+/**
+ * The program, as M³ reads it from the workbook: one paragraph per part, by
+ * its place, with the parts' usual names as titles.
+ */
+const getMidweekProgram = (): DateInfo['program'] => ({
+  lang: 'E',
+  meeting: 'mw',
+  parts: MIDWEEK_PARTS.map(([part, minutes], index) => ({
+    begin: index + 1,
+    end: index + 1,
+    minutes,
+    part,
+    title: formatZoomPartName(
+      i18n.global.t,
+      { part },
+      { timerPartCounts: PART_COUNTS },
+    ),
+  })),
+});
 
 let lastId = 0;
 const nextId = () => `demo-${++lastId}`;
@@ -108,6 +187,10 @@ const toMediaItem = (media: SampleMedia): MediaItem => {
     fileUrl: sampleFileUrl(id, isImage ? thumbnail : undefined),
     isImage,
     isVideo: !isImage,
+    sortOrderOriginal: media.part
+      ? MIDWEEK_PARTS.findIndex(([part]) => part === media.part) + 1
+      : undefined,
+    source: 'dynamic',
     tag: media.song ? { type: 'song', value: media.song } : undefined,
     thumbnailUrl: isImage ? undefined : thumbnail,
     title,
@@ -149,8 +232,8 @@ export const seedSampleMeeting = (meeting: DemoMeeting) => {
   const today: DateInfo = {
     date: new Date(),
     mediaSections: [],
+    program: meeting === 'mw' ? getMidweekProgram() : undefined,
     status: 'complete',
-    timerPartCounts: { ...PART_COUNTS },
   };
   // The day is looked up there to tell its meeting (see seedDemoData).
   useJwStore().lookupPeriod[congregation] = [today];

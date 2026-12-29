@@ -7,15 +7,26 @@ import { defaultSettings } from 'src/constants/settings';
 import { useCongregationSettingsStore } from 'stores/congregation-settings';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useJwStore } from 'stores/jw';
+import { useZoomOnTvStore } from 'stores/zoom-on-tv';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
 
 import MediaGroup from '../MediaGroup.vue';
 import MediaItemRow from '../MediaItem.vue';
 import MediaList from '../MediaList.vue';
+import MediaSectionHeader from '../MediaSectionHeader.vue';
+
+const meetingDay = vi.hoisted(() => ({ midweek: true }));
+
+vi.mock('src/helpers/date', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  isCoWeek: () => false,
+  isMwMeetingDay: () => meetingDay.midweek,
+  isWeMeetingDay: () => !meetingDay.midweek,
+}));
 
 installQuasarPlugin();
-installPinia();
+installPinia({ stubActions: false });
 
 const CONG_ID = 'cong-1';
 
@@ -188,5 +199,111 @@ describe('MediaList meeting parts', () => {
     wrapper.unmount();
 
     expect(expanded(mountList())).toEqual([true, false]);
+  });
+});
+
+describe('MediaList parts shown from Zoom', () => {
+  const rows = (wrapper: ReturnType<typeof mountList>) =>
+    wrapper.findAll('.media-part-heading--alone').map((row) => row.text());
+  const zoomButton = (wrapper: ReturnType<typeof mountList>, part: string) =>
+    wrapper.get(`button[aria-label$=": ${part}"]`);
+  const settings = () => {
+    const values = useCongregationSettingsStore().congregations[CONG_ID];
+    if (!values) throw new Error('No settings');
+    return values;
+  };
+
+  beforeEach(() => {
+    meetingDay.midweek = true;
+    useZoomOnTvStore().reset();
+    useCurrentStateStore().mediaWindowVisible = true;
+    settings().enableMediaDisplayButton = true;
+    settings().zoomEnable = true;
+    day().program = {
+      ...PROGRAM,
+      parts: [
+        { begin: 1, end: 9, minutes: 5, part: 'lac-1', title: '6. No Media' },
+        { begin: 10, end: 12, minutes: 10, part: 'lac-2', title: '7. A Talk' },
+        { begin: 13, end: 15, minutes: 30, part: 'cbs', title: '8. A Study' },
+      ],
+    } as DateInfo['program'];
+  });
+
+  it('lists every part, one element per item still, each with its button', () => {
+    const wrapper = mountList();
+    expect(rows(wrapper)).toEqual([expect.stringContaining('6. No Media')]);
+    expect(wrapper.findAll('.zoom-part-button')).toHaveLength(3);
+    const { children } = wrapper.get('.sortable-media').element;
+    expect(children).toHaveLength(4);
+    // Before the media of the part after it.
+    expect(children[0]?.textContent).toMatch(/6\. No Media.*7\. A Talk/);
+  });
+
+  it('leaves the list as it was without Zoom', () => {
+    settings().zoomEnable = false;
+    const wrapper = mountList();
+    expect(rows(wrapper)).toEqual([]);
+    expect(wrapper.findAll('.zoom-part-button')).toHaveLength(0);
+    expect(headings(wrapper)).toHaveLength(2);
+  });
+
+  it("shows Zoom on the TV, then the media display again, from a part's title", async () => {
+    const wrapper = mountList();
+    await zoomButton(wrapper, '7. A Talk').trigger('click');
+
+    expect(useCurrentStateStore().mediaWindowVisible).toBe(false);
+    expect(useZoomOnTvStore().live?.part).toBe('lac-2');
+    expect(wrapper.get('.media-part-heading.zoom-on-tv').text()).toContain(
+      '7. A Talk',
+    );
+    // The band's other items are marked with it.
+    expect(wrapper.findAll('.media-part--on-tv')).toHaveLength(3);
+
+    const button = zoomButton(wrapper, '7. A Talk');
+    expect(button.text()).toContain('Show media display');
+    await button.trigger('click');
+    expect(useCurrentStateStore().mediaWindowVisible).toBe(true);
+    expect(wrapper.find('.zoom-on-tv').exists()).toBe(false);
+    expect(wrapper.text()).toContain('Done at');
+  });
+
+  it("without the workbook, lists the parts picked and leaves the others to the header's menu", async () => {
+    delete day().program;
+    const wrapper = mountList();
+    const header = wrapper.getComponent(MediaSectionHeader);
+    expect(rows(wrapper)).toEqual([]);
+    expect(header.props('otherZoomParts')?.map(({ part }) => part)).toContain(
+      'lac-1',
+    );
+
+    day().zoomParts = [{ part: 'lac-1', section: 'lac' }];
+    await nextTick();
+    expect(rows(wrapper)).toHaveLength(1);
+    expect(
+      header.props('otherZoomParts')?.map(({ part }) => part),
+    ).not.toContain('lac-1');
+  });
+
+  it('gives the header the button of a part that is its whole section', async () => {
+    meetingDay.midweek = false;
+    const [section] = day().mediaSections;
+    if (!section) throw new Error('No section');
+    section.config.uniqueId = 'pt';
+    const wrapper = mountList();
+    const header = wrapper.getComponent(MediaSectionHeader);
+    expect(header.props('zoomPart')?.part).toBe('public-talk');
+    expect(rows(wrapper)).toEqual([]);
+
+    useZoomOnTvStore().start(day(), { part: 'public-talk', section: 'pt' });
+    await nextTick();
+    expect(wrapper.classes()).toContain('media-section--on-tv');
+    expect(header.props('isZoomOnTv')).toBe(true);
+  });
+
+  it('lists the media without buttons when the parts cannot be read', () => {
+    day().zoomParts = 'broken' as unknown as DateInfo['zoomParts'];
+    const wrapper = mountList();
+    expect(wrapper.findAll('.zoom-part-button')).toHaveLength(0);
+    expect(headings(wrapper)).toHaveLength(2);
   });
 });

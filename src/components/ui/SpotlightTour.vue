@@ -1,6 +1,10 @@
 <template>
   <template v-if="currentStep">
-    <WizardSpotlight ref="spotlightRef" :selector="currentStep.selector" />
+    <WizardSpotlight
+      ref="spotlightRef"
+      :scroll="currentStep.scroll"
+      :selector="currentStep.selector"
+    />
     <Teleport to="body">
       <q-card class="spotlight-tour-card" :style="cardStyle">
         <q-card-section>
@@ -44,13 +48,15 @@ import { computed, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 // A short tour of real, currently-rendered elements (see WizardSpotlight):
-// one step at a time, each with a card above the spotlight's arrow, and
+// one step at a time, each with a card at the end of the spotlight's arrow, and
 // Next / Skip tour / Close. The quick-start tour and the Zoom display
 // setup's tour are built on it. While it shows, it holds the screen (see
 // the attention store): what opens on its own waits for it.
 
 interface TourStep {
   body: string[];
+  /** Whether it's in a list that scrolls: it's brought into view then. */
+  scroll?: boolean;
   /** The element pointed at. */
   selector: string;
   title: string;
@@ -88,11 +94,28 @@ const spotlightRef =
 const CARD_TO_ARROW_GAP = 12;
 const FALLBACK_TOP = 24;
 
-const cardStyle = computed(() => {
-  const arrowTop = spotlightRef.value?.arrowTop;
-  if (arrowTop == null) return { top: FALLBACK_TOP + 'px' };
+// In the middle of the window, or as near to it as stays by the arrow.
+const CARD_WIDTH = 420;
+const WINDOW_MARGIN = 16;
+const cardLeft = computed(() => {
+  const middle = window.innerWidth / 2;
+  const target = spotlightRef.value?.targetCenter ?? middle;
+  const reach = CARD_WIDTH / 2 - 40;
+  const wanted = Math.min(Math.max(middle, target - reach), target + reach);
+  const edge = Math.min(CARD_WIDTH / 2 + WINDOW_MARGIN, middle);
+  return Math.min(Math.max(wanted, edge), window.innerWidth - edge) + 'px';
+});
 
-  return { bottom: `calc(100vh - ${arrowTop - CARD_TO_ARROW_GAP}px)` };
+const cardStyle = computed(() => {
+  const left = cardLeft.value;
+  const arrowBottom = spotlightRef.value?.arrowBottom;
+  if (arrowBottom != null) {
+    return { left, top: arrowBottom + CARD_TO_ARROW_GAP + 'px' };
+  }
+  const arrowTop = spotlightRef.value?.arrowTop;
+  if (arrowTop == null) return { left, top: FALLBACK_TOP + 'px' };
+
+  return { bottom: `calc(100vh - ${arrowTop - CARD_TO_ARROW_GAP}px)`, left };
 });
 
 const finish = () => {
@@ -109,11 +132,10 @@ const advance = () => {
 </script>
 
 <style scoped>
-/* top/bottom is set inline via :style (see cardStyle) so the card tracks
+/* left and top/bottom are set inline via :style (see cardStyle) so the card tracks
    the arrow's actual position instead of sitting at a fixed spot - see the
    comment above cardStyle for why. */
 .spotlight-tour-card {
-  left: 50%;
   max-width: 420px;
   position: fixed;
   transform: translateX(-50%);

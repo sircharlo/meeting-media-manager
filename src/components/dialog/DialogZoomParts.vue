@@ -1,24 +1,24 @@
 <template>
   <!-- The parts of the selected day's meeting presented from Zoom, any day
-       (the Zoom display setup asks on the day itself): each part ticked has
-       its two steps in the media list (see zoom-part-steps.ts). -->
+       (the Zoom display setup asks on the day itself): the button of each
+       part ticked stands out in the media list (see zoom-parts.ts). -->
   <BaseDialog v-model="dialogValue" :dialog-id="dialogId" persistent>
-    <q-card class="round-card zoom-part-steps-dialog">
+    <q-card class="round-card zoom-parts-dialog">
       <q-card-section
         class="row items-center no-wrap text-bigger text-semibold text-primary"
       >
         <div class="icon-chip q-mr-sm">
           <q-icon name="mmm-video-meeting" size="xs" />
         </div>
-        {{ t('zoom-part-steps') }}
+        {{ t('zoom-parts') }}
       </q-card-section>
 
       <q-card-section class="q-pt-none">
-        <p class="q-mb-none">{{ t('zoom-part-steps-dialog-explain') }}</p>
+        <p class="q-mb-none">{{ t('zoom-parts-dialog-explain') }}</p>
         <ZoomPartPicker
           v-if="meeting"
           v-model="parts"
-          :counts="getDayPartCounts(selectedDateObject)"
+          :day="selectedDateObject ?? undefined"
           :options="partOptions"
         />
       </q-card-section>
@@ -32,19 +32,18 @@
 </template>
 
 <script setup lang="ts">
+import type { ZoomPartChoice } from 'src/types';
+
 import { whenever } from '@vueuse/core';
 import BaseDialog from 'components/dialog/BaseDialog.vue';
 import ZoomPartPicker from 'components/dialog/ZoomPartPicker.vue';
 import { storeToRefs } from 'pinia';
-import { isCoWeek, isMwMeetingDay, isWeMeetingDay } from 'src/helpers/date';
-import { MEDIA_LIST_RESTORED_EVENT } from 'src/helpers/media-undo';
-import { getDayPartCounts } from 'src/helpers/meeting-program';
+import { isCoWeek } from 'src/helpers/date';
 import {
+  getDayMeeting,
   getInitialZoomParts,
   getZoomPartOptions,
-  syncZoomPartSteps,
-  type ZoomPartChoice,
-} from 'src/helpers/zoom-part-steps';
+} from 'src/helpers/zoom-parts';
 import { log } from 'src/shared/vanilla';
 import { useCurrentStateStore } from 'stores/current-state';
 import { computed, ref } from 'vue';
@@ -66,50 +65,37 @@ const dialogValue = computed({
 });
 
 /** The selected day's meeting, if it's a meeting day. */
-const meeting = computed((): 'mw' | 'we' | null => {
-  const date = selectedDateObject.value?.date;
-  if (!date) return null;
-  if (isMwMeetingDay(date)) return 'mw';
-  if (isWeMeetingDay(date)) return 'we';
-  return null;
-});
+const meeting = computed(() => getDayMeeting(selectedDateObject.value));
 
 const partOptions = computed(() =>
   meeting.value
     ? getZoomPartOptions(meeting.value, {
-        counts: getDayPartCounts(selectedDateObject.value),
         coWeek: isCoWeek(selectedDateObject.value?.date),
+        day: selectedDateObject.value ?? undefined,
       })
     : [],
 );
 
 const parts = ref<ZoomPartChoice[]>([]);
 
-// Parts unticked lose their steps; those ticked get theirs, at the end of
-// their section (or around its media, for the parts with a section of their
-// own and the study).
 const save = () => {
   const day = selectedDateObject.value;
   if (day) {
-    const { added, removed } = syncZoomPartSteps(
-      day.mediaSections,
-      parts.value,
-    );
-    log('Zoom part steps changed', 'mediaList', 'log', { added, removed });
-    if (added.length || removed.length) {
-      globalThis.dispatchEvent(new CustomEvent(MEDIA_LIST_RESTORED_EVENT));
-    }
+    day.zoomParts = parts.value;
+    log('Zoom parts changed', 'mediaList', 'log', {
+      parts: parts.value.map(({ part }) => part),
+    });
   }
   dialogValue.value = false;
 };
 
-// Each time it opens, it starts from the day's steps.
+// Each time it opens, it starts from the day's parts.
 whenever(
   () => props.modelValue,
   () => {
     parts.value = meeting.value
       ? getInitialZoomParts(
-          selectedDateObject.value?.mediaSections,
+          selectedDateObject.value ?? undefined,
           meeting.value,
           partOptions.value,
         )
@@ -120,7 +106,7 @@ whenever(
 </script>
 
 <style lang="scss" scoped>
-.zoom-part-steps-dialog {
+.zoom-parts-dialog {
   max-width: 980px;
   width: 92vw;
 }

@@ -3,7 +3,10 @@
     :class="[
       'media-section',
       mediaList.config?.uniqueId,
-      { custom: isCustomSection },
+      {
+        custom: isCustomSection,
+        'media-section--on-tv': isOnTv(zoomParts.section),
+      },
     ]"
     :style="sectionStyles"
   >
@@ -18,7 +21,11 @@
       :is-last="isLast"
       :is-renaming="isRenaming"
       :is-song-button="isSongButton"
+      :is-zoom-on-tv="isOnTv(zoomParts.section)"
       :media-list="mediaList"
+      :next-zoom-part="nextZoomPart"
+      :other-zoom-parts="zoomParts.unlisted"
+      :zoom-part="zoomParts.section"
       @add-divider="handleAddDivider"
       @add-song="addSong"
       @delete="deleteSection"
@@ -57,115 +64,141 @@
         >
           <!--
             One element per item: the drag and drop needs as many as there
-            are items. Its part's title is in the first one's.
+            are items. Its part's title is in the first one's, and so are
+            the titles of the parts without media that come before it.
           -->
-          <div
-            :class="{
-              'media-part': !!partPlaces[element.uniqueId],
-              'media-part--first': partPlaces[element.uniqueId]?.first,
-              'media-part--last': partPlaces[element.uniqueId]?.last,
-            }"
-            :style="getPartStyle(element)"
-          >
-            <MediaPartLabel
-              v-if="partPlaces[element.uniqueId]?.first"
-              class="media-part-heading"
-              :other="partPlaces[element.uniqueId]?.other"
-              :paragraphs="partPlaces[element.uniqueId]?.paragraphs"
-              :part="partPlaces[element.uniqueId]?.part"
-            />
-            <!-- Render the steps of parts presented from Zoom -->
-            <MediaZoomStep
-              v-if="isZoomStep(element)"
-              :can-move-down="canMoveItem(index, 1)"
-              :can-move-up="canMoveItem(index, -1)"
-              :is-dragging="isDragging"
-              :step="element"
-              @move="(delta) => moveTopLevelItem(index, delta)"
-              @remove="removeZoomPair"
-            />
-            <!-- Render dividers -->
-            <MediaDivider
-              v-else-if="element.type === 'divider'"
-              :can-move-down="index < sortableItems.length - 1"
-              :can-move-up="index > 0"
-              :divider="element as any"
-              :is-dragging="isDragging"
-              @delete="handleDeleteDivider"
-              @move="(delta) => moveTopLevelItem(index, delta)"
-              @update:color="
-                (bgColor, textColor) =>
-                  handleUpdateDividerColor(element.uniqueId, bgColor, textColor)
-              "
-              @update:title="
-                (title) => handleUpdateDividerTitle(element.uniqueId, title)
-              "
-            />
-            <!-- Render media groups -->
-            <MediaGroup
-              v-else-if="element.children"
-              :can-move-down="index < sortableItems.length - 1"
-              :can-move-up="index > 0"
-              :element="element"
-              :expanded="expandedGroups[element.uniqueId] ?? false"
-              :is-dragging="isDragging"
-              :media-filter-terms="mediaFilterTerms"
-              :selected="selectedMediaItems?.includes(element.uniqueId)"
-              :selected-media-items="selectedMediaItems"
-              @item-clicked="
-                (payload) =>
-                  emit('item-clicked', {
-                    event: payload.event as MouseEvent,
-                    mediaItemId: payload.mediaItemId,
-                    sectionId: element.uniqueId,
+          <div>
+            <template v-if="!hasMediaFilterTerms">
+              <MediaPartLabel
+                v-for="part in zoomRows.before[element.uniqueId]"
+                :key="part.part"
+                class="media-part-heading media-part-heading--alone"
+                :is-next-zoom-part="part.part === nextZoomPart"
+                :style="getZoomRowStyle(part)"
+                :zoom-part="part"
+              />
+            </template>
+            <div
+              :class="{
+                'media-part': !!partPlaces[element.uniqueId],
+                'media-part--first': partPlaces[element.uniqueId]?.first,
+                'media-part--last': partPlaces[element.uniqueId]?.last,
+                'media-part--on-tv': isPlaceOnTv(partPlaces[element.uniqueId]),
+              }"
+              :style="getPartStyle(element)"
+            >
+              <MediaPartLabel
+                v-if="partPlaces[element.uniqueId]?.first"
+                class="media-part-heading"
+                :is-next-zoom-part="
+                  !!nextZoomPart &&
+                  zoomParts.byItem[element.uniqueId]?.part === nextZoomPart
+                "
+                :other="partPlaces[element.uniqueId]?.other"
+                :paragraphs="partPlaces[element.uniqueId]?.paragraphs"
+                :part="partPlaces[element.uniqueId]?.part"
+                :zoom-part="zoomParts.byItem[element.uniqueId]"
+              />
+              <!-- Render dividers -->
+              <MediaDivider
+                v-if="element.type === 'divider'"
+                :can-move-down="index < sortableItems.length - 1"
+                :can-move-up="index > 0"
+                :divider="element as any"
+                :is-dragging="isDragging"
+                @delete="handleDeleteDivider"
+                @move="(delta) => moveTopLevelItem(index, delta)"
+                @update:color="
+                  (bgColor, textColor) =>
+                    handleUpdateDividerColor(
+                      element.uniqueId,
+                      bgColor,
+                      textColor,
+                    )
+                "
+                @update:title="
+                  (title) => handleUpdateDividerTitle(element.uniqueId, title)
+                "
+              />
+              <!-- Render media groups -->
+              <MediaGroup
+                v-else-if="element.children"
+                :can-move-down="index < sortableItems.length - 1"
+                :can-move-up="index > 0"
+                :element="element"
+                :expanded="expandedGroups[element.uniqueId] ?? false"
+                :is-dragging="isDragging"
+                :media-filter-terms="mediaFilterTerms"
+                :selected="selectedMediaItems?.includes(element.uniqueId)"
+                :selected-media-items="selectedMediaItems"
+                @item-clicked="
+                  (payload) =>
+                    emit('item-clicked', {
+                      event: payload.event as MouseEvent,
+                      mediaItemId: payload.mediaItemId,
+                      sectionId: element.uniqueId,
+                    })
+                "
+                @move="(delta) => moveTopLevelItem(index, delta)"
+                @update:child-hidden="
+                  (hidden, childUniqueId) =>
+                    setChildHidden(element, childUniqueId, hidden)
+                "
+                @update:children-order="setChildrenOrder(element, $event)"
+                @update:expanded="setGroupExpanded(element.uniqueId, $event)"
+                @update:hidden="setHidden(element, $event)"
+              />
+              <!-- Render media items -->
+              <MediaItem
+                v-else
+                v-model:repeat="element.repeat"
+                :can-move-down="index < sortableItems.length - 1"
+                :can-move-up="index > 0"
+                :is-dragging="isDragging"
+                :media="element"
+                :media-filter-terms="mediaFilterTerms"
+                :paragraph-in-heading="
+                  !!partPlaces[element.uniqueId]?.paragraphs
+                "
+                :selected="selectedMediaItems?.includes(element.uniqueId)"
+                :selected-media-items="selectedMediaItems"
+                @click="
+                  (evt) =>
+                    emit('item-clicked', {
+                      event: evt as MouseEvent,
+                      mediaItemId: element.uniqueId,
+                      sectionId: props.mediaList.config?.uniqueId,
+                    })
+                "
+                @move="(delta) => moveTopLevelItem(index, delta)"
+                @update:custom-duration="
+                  element.customDuration = JSON.parse($event) || undefined
+                "
+                @update:hidden="setHidden(element, $event)"
+                @update:relink="Object.assign(element, $event)"
+                @update:tag="element.tag = $event"
+                @update:title="
+                  nextTick(() => {
+                    element.title = $event;
                   })
-              "
-              @move="(delta) => moveTopLevelItem(index, delta)"
-              @update:child-hidden="
-                (hidden, childUniqueId) =>
-                  setChildHidden(element, childUniqueId, hidden)
-              "
-              @update:children-order="setChildrenOrder(element, $event)"
-              @update:expanded="setGroupExpanded(element.uniqueId, $event)"
-              @update:hidden="setHidden(element, $event)"
-            />
-            <!-- Render media items -->
-            <MediaItem
-              v-else
-              v-model:repeat="element.repeat"
-              :can-move-down="index < sortableItems.length - 1"
-              :can-move-up="index > 0"
-              :is-dragging="isDragging"
-              :media="element"
-              :media-filter-terms="mediaFilterTerms"
-              :paragraph-in-heading="!!partPlaces[element.uniqueId]?.paragraphs"
-              :selected="selectedMediaItems?.includes(element.uniqueId)"
-              :selected-media-items="selectedMediaItems"
-              @click="
-                (evt) =>
-                  emit('item-clicked', {
-                    event: evt as MouseEvent,
-                    mediaItemId: element.uniqueId,
-                    sectionId: props.mediaList.config?.uniqueId,
-                  })
-              "
-              @move="(delta) => moveTopLevelItem(index, delta)"
-              @update:custom-duration="
-                element.customDuration = JSON.parse($event) || undefined
-              "
-              @update:hidden="setHidden(element, $event)"
-              @update:relink="Object.assign(element, $event)"
-              @update:tag="element.tag = $event"
-              @update:title="
-                nextTick(() => {
-                  element.title = $event;
-                })
-              "
-            />
+                "
+              />
+            </div>
           </div>
         </template>
       </div>
     </q-slide-transition>
+    <!-- The parts without media after all the others -->
+    <template v-if="!hasMediaFilterTerms">
+      <MediaPartLabel
+        v-for="part in zoomRows.end"
+        :key="part.part"
+        class="media-part-heading media-part-heading--alone"
+        :is-next-zoom-part="part.part === nextZoomPart"
+        :style="getZoomRowStyle(part)"
+        :zoom-part="part"
+      />
+    </template>
 
     <!-- Add Divider Dialog -->
     <DialogAddDivider
@@ -197,23 +230,21 @@ import {
   trackMediaListChange,
 } from 'src/helpers/media-undo';
 import {
-  getDayPartCounts,
   getMediaPartPlaces,
   getPartSection,
   type MediaPartPlace,
 } from 'src/helpers/meeting-program';
-import { createTemporaryNotification } from 'src/helpers/notifications';
+import { canShowZoomParts, getNextZoomPart } from 'src/helpers/zoom-on-tv';
 import {
-  fitZoomStepSortOrders,
-  formatZoomPartName,
-  isZoomStep,
-  keepZoomStepsInOrder,
-  queueZoomStepOrderCheck,
-  removeZoomPartPair,
-} from 'src/helpers/zoom-part-steps';
+  getDayZoomParts,
+  hasWorkbookParts,
+  placeZoomPartRows,
+  type ZoomPartEntry,
+  type ZoomPartRows,
+} from 'src/helpers/zoom-parts';
 import { useCurrentStateStore } from 'stores/current-state';
+import { useZoomOnTvStore } from 'stores/zoom-on-tv';
 import { computed, nextTick, ref, watch } from 'vue';
-import { useI18n } from 'vue-i18n';
 
 import EmptyState from './EmptyState.vue';
 import MediaDivider from './MediaDivider.vue';
@@ -222,9 +253,7 @@ import MediaItem from './MediaItem.vue';
 import MediaItemSkeleton from './MediaItemSkeleton.vue';
 import MediaPartLabel from './MediaPartLabel.vue';
 import MediaSectionHeader from './MediaSectionHeader.vue';
-import MediaZoomStep from './MediaZoomStep.vue';
 
-const { t } = useI18n();
 const $q = useQuasar();
 
 const props = defineProps<{
@@ -298,6 +327,23 @@ const { dragDropContainer, isDragging, sortableItems } = useMediaDragAndDrop(
 // drag, whose moves would make titles come and go under the pointer.
 const partPlaces = ref<Record<string, MediaPartPlace>>({});
 
+interface SectionZoomParts {
+  /** Those whose title is above their media, by the item that has it. */
+  byItem: Record<string, ZoomPartEntry>;
+  /** All, in program order. */
+  entries: ZoomPartEntry[];
+  /** Those listed without media. */
+  rows: ZoomPartEntry[];
+  /** The one that is the whole section: its button is in the header. */
+  section?: ZoomPartEntry;
+  /** Those left to the header's menu, without the workbook. */
+  unlisted: ZoomPartEntry[];
+}
+
+// ---------------------------------------------------------------------------
+// The section's parts that can be shown from Zoom
+// ---------------------------------------------------------------------------
+
 function getPartStyle(item: MediaItemType) {
   const place = partPlaces.value[item.uniqueId];
   if (!place) return undefined;
@@ -307,6 +353,112 @@ function getPartStyle(item: MediaItemType) {
       : 'var(--wt-color)',
   };
 }
+
+const zoomOnTv = useZoomOnTvStore();
+
+const isOnTv = (part: undefined | ZoomPartEntry) =>
+  !!part &&
+  !!selectedDateObject.value &&
+  zoomOnTv.isLive(selectedDateObject.value, part.part);
+
+const isPlaceOnTv = (place: MediaPartPlace | undefined) =>
+  !!place?.part &&
+  !!selectedDateObject.value &&
+  zoomOnTv.isLive(selectedDateObject.value, place.part.part);
+
+const getZoomRowStyle = (part: ZoomPartEntry) => ({
+  '--part-color': getSectionAccentColor(
+    part.section,
+    selectedDateObject.value,
+    $q.dark.isActive,
+  ),
+});
+
+const readZoomParts = (): SectionZoomParts => {
+  const day = selectedDateObject.value;
+  const parts: SectionZoomParts = {
+    byItem: {},
+    entries: [],
+    rows: [],
+    unlisted: [],
+  };
+  if (!canShowZoomParts(day)) return parts;
+  parts.entries = getDayZoomParts(day).filter(
+    ({ section }) => section === props.mediaList.config?.uniqueId,
+  );
+  parts.section = parts.entries.find(({ wholeSection }) => wholeSection);
+
+  const titled = new Set<string>();
+  for (const { uniqueId } of sortableItems.value ?? []) {
+    const place = partPlaces.value[uniqueId];
+    const entry = parts.entries.find(({ part }) => part === place?.part?.part);
+    // Once, for a part whose media is in several places.
+    if (!place?.first || !entry || titled.has(entry.part)) continue;
+    titled.add(entry.part);
+    parts.byItem[uniqueId] = entry;
+  }
+
+  const listsAll = hasWorkbookParts(day);
+  for (const entry of parts.entries) {
+    if (entry.wholeSection || titled.has(entry.part)) continue;
+    const listed =
+      listsAll ||
+      entry.picked ||
+      isOnTv(entry) ||
+      !!zoomOnTv.getDoneAt(day, entry.part);
+    (listed ? parts.rows : parts.unlisted).push(entry);
+  }
+  return parts;
+};
+
+// Without them, the list is shown as usual, with no buttons.
+const zoomParts = computed<SectionZoomParts>(() => {
+  try {
+    return readZoomParts();
+  } catch (error) {
+    errorCatcher(error, {
+      contexts: {
+        fn: {
+          name: 'readZoomParts',
+          sectionId: props.mediaList.config?.uniqueId,
+        },
+      },
+    });
+    return { byItem: {}, entries: [], rows: [], unlisted: [] };
+  }
+});
+
+const nextZoomPart = computed(() => {
+  const day = selectedDateObject.value;
+  if (!zoomParts.value.entries.length || !day) return undefined;
+  return getNextZoomPart(day)?.part;
+});
+
+// Left alone during a drag too, like the items' places.
+const zoomRows = ref<ZoomPartRows>({ before: {}, end: [] });
+
+const readZoomRows = (): ZoomPartRows => {
+  const { entries, rows } = zoomParts.value;
+  if (!rows.length) return { before: {}, end: [] };
+  try {
+    return placeZoomPartRows(
+      selectedDateObject.value,
+      sortableItems.value ?? [],
+      entries,
+      rows,
+    );
+  } catch (error) {
+    errorCatcher(error, {
+      contexts: {
+        fn: {
+          name: 'readZoomRows',
+          sectionId: props.mediaList.config?.uniqueId,
+        },
+      },
+    });
+    return { before: {}, end: rows };
+  }
+};
 
 /**
  * Handles saving the order of watched media items to the filesystem.
@@ -346,43 +498,11 @@ let watchedMediaPersistenceQueued = false;
 // tabindex/keyboard handler and no fallback anywhere. Reassigning
 // sortableItems (rather than mutating in place) is what the existing watch
 // below picks up to persist the new order, the same as a real drag does.
-// Moving an item one place, from the keyboard: not past the list's ends, and
-// never a part's Zoom step past its other step (its show step stays after
-// its hide step).
-function canMoveItem(index: number, delta: number) {
-  const items = sortableItems.value ?? [];
-  const targetIndex = index + delta;
-  if (targetIndex < 0 || targetIndex >= items.length) return false;
-  const item = items[index];
-  const other = items[targetIndex];
-  if (!isZoomStep(item) || !isZoomStep(other)) return true;
-  return item.zoomStep.pairId !== other.zoomStep.pairId;
-}
-
-// A part's show step dropped before its hide step goes back right after it,
-// once the whole drag is in the store: the lists take the store's items again.
-function checkZoomStepOrder() {
-  const moved = keepZoomStepsInOrder(selectedDateObject.value?.mediaSections);
-  const [first] = moved;
-  if (!first) return;
-  globalThis.dispatchEvent(new CustomEvent(MEDIA_LIST_RESTORED_EVENT));
-  createTemporaryNotification({
-    message: t('zoom-step-kept-after-hide', {
-      part: formatZoomPartName(
-        t,
-        first.zoomStep,
-        getDayPartCounts(selectedDateObject.value),
-      ),
-    }),
-    type: 'info',
-  });
-}
-
 function moveTopLevelItem(index: number, delta: number) {
   if (!sortableItems.value) return;
 
   const targetIndex = index + delta;
-  if (!canMoveItem(index, delta)) return;
+  if (targetIndex < 0 || targetIndex >= sortableItems.value.length) return;
 
   const items = [...sortableItems.value];
   const [moved] = items.splice(index, 1);
@@ -424,13 +544,6 @@ function readPartPlaces() {
   }
 }
 
-// Removing a step removes its part's other step too.
-function removeZoomPair(pairId: string) {
-  trackMediaListChange('delete', () => {
-    removeZoomPartPair(selectedDateObject.value?.mediaSections, pairId);
-  });
-}
-
 function setChildHidden(
   group: MediaItemType,
   childUniqueId: string,
@@ -468,9 +581,7 @@ function updateStoreMediaOrder(items: MediaItemType[]) {
   // update: they're recorded together, as one change to undo.
   trackMediaListChange('move', () => {
     section.items = items;
-    fitZoomStepSortOrders(items);
   });
-  queueZoomStepOrderCheck(checkZoomStepOrder);
 }
 
 // Listen for sort order reset events
@@ -583,6 +694,14 @@ watch(
   () => (isDragging.value ? null : readPartPlaces()),
   (places) => {
     if (places) partPlaces.value = places;
+  },
+  { immediate: true },
+);
+
+watch(
+  () => (isDragging.value ? null : readZoomRows()),
+  (rows) => {
+    if (rows) zoomRows.value = rows;
   },
   { immediate: true },
 );

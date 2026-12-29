@@ -336,16 +336,12 @@ const isHiddenFromList = (item: MediaItem) =>
 
 /**
  * What the user put between two items of a part is shown with the part: their
- * own media and the Zoom steps, but not a song or a divider.
+ * own media, but not a song or a divider.
  */
-const canBeInsidePart = (item: MediaItem) => {
-  if (item.zoomStep) return true;
-  return (
-    item.type !== 'divider' &&
-    item.tag?.type !== 'song' &&
-    item.source !== 'dynamic'
-  );
-};
+const canBeInsidePart = (item: MediaItem) =>
+  item.type !== 'divider' &&
+  item.tag?.type !== 'song' &&
+  item.source !== 'dynamic';
 
 const getPartBand = (
   day: DateInfo | null | undefined,

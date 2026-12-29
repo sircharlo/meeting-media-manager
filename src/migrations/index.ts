@@ -17,6 +17,7 @@ import { refreshDynamicMedia } from './refresh-dynamic-media';
 import { refreshDynamicMediaSignLanguage } from './refresh-dynamic-media-sign-language';
 import { resetYeartextPreview2026 } from './reset-yeartext-preview-2026';
 import { timerRemoteToRemoteView } from './timer-remote-to-remote-view';
+import { zoomStepsToParts } from './zoom-steps-to-parts';
 
 // In the migration registry, the version is the one that was live when the migration was added
 export const MIGRATION_REGISTRY: Record<string, MigrationFunction> = {
@@ -38,6 +39,7 @@ export const MIGRATION_REGISTRY: Record<string, MigrationFunction> = {
   '26.7.9 refreshDynamicMediaSignLanguage': refreshDynamicMediaSignLanguage,
   '26.11.6 timerRemoteToRemoteView': timerRemoteToRemoteView,
   '26.12.3 clearUnusableZoomMeetingIds': clearUnusableZoomMeetingIds,
+  '26.12.5 zoomStepsToParts': zoomStepsToParts,
   addBaseUrlToAllCongregations,
   firstRun,
   [GRAPHICS_MODE_MIGRATION]: graphicsModeFromHardwareAcceleration,

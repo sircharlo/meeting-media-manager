@@ -7,6 +7,7 @@
       <MediaListScene :options="options" />
     </q-page-container>
     <q-footer class="q-pb-sm bg-transparent" style="left: 50% !important">
+      <ZoomOnTvBar />
       <ActionIsland />
     </q-footer>
   </q-layout>
@@ -14,6 +15,7 @@
 
 <script setup lang="ts">
 import ActionIsland from 'components/ui/ActionIsland.vue';
+import ZoomOnTvBar from 'components/ui/ZoomOnTvBar.vue';
 
 import type { DemoOptions } from '../_harness/protocol';
 

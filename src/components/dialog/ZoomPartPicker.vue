@@ -65,7 +65,7 @@
           :on="isPicked(option.part)"
           @toggle="pick([option], !isPicked(option.part))"
         >
-          {{ formatZoomPartName(t, option, counts) }}
+          {{ formatZoomPartName(t, option, day) }}
           <template v-if="getDetail(option)" #side>
             {{ getDetail(option) }}
           </template>
@@ -123,7 +123,7 @@
         modelValue.length
           ? t(
               'zoom-parts-summary',
-              { count: modelValue.length, steps: modelValue.length * 2 },
+              { count: modelValue.length },
               modelValue.length,
             )
           : t('zoom-parts-none')
@@ -133,7 +133,7 @@
 </template>
 
 <script setup lang="ts">
-import type { MediaSectionIdentifier, TimerPartCounts } from 'src/types';
+import type { MediaSectionIdentifier, ZoomPartChoice } from 'src/types';
 
 import ZoomPartToggle from 'components/dialog/ZoomPartToggle.vue';
 import {
@@ -141,9 +141,9 @@ import {
   formatZoomPartName,
   newZoomCustomPartId,
   sortZoomPartChoices,
-  type ZoomPartChoice,
+  type ZoomPartDay,
   type ZoomPartOption,
-} from 'src/helpers/zoom-part-steps';
+} from 'src/helpers/zoom-parts';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
@@ -153,10 +153,10 @@ type PickerOption = Pick<
 >;
 
 const props = defineProps<{
-  /** The day's part counts, if set in the timer: they number some parts. */
-  counts?: TimerPartCounts;
   /** On the Zoom display setup's dark background, whatever the theme. */
   dark?: boolean;
+  /** The day, whose workbook gives the parts' titles. */
+  day?: ZoomPartDay;
   modelValue: ZoomPartChoice[];
   options: ZoomPartOption[];
 }>();

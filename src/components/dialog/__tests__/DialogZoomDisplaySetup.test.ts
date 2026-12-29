@@ -1,5 +1,5 @@
 import type * as ZoomDisplaySetup from 'src/helpers/zoom-display-setup';
-import type { DateInfo, MediaItem, SettingsValues } from 'src/types';
+import type { DateInfo, SettingsValues } from 'src/types';
 
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils';
 import { installQuasarPlugin } from 'app/test/vitest/helpers/install-quasar-plugin';
@@ -7,7 +7,6 @@ import { installPinia } from 'app/test/vitest/mocks/pinia';
 import { defaultSettings } from 'src/constants/settings';
 import { ZOOM_MEDIA_SHARE_STOPPED_EVENT } from 'src/helpers/zoom';
 import { __testables } from 'src/helpers/zoom-display-setup';
-import { isZoomStep } from 'src/helpers/zoom-part-steps';
 import { SCREEN_PRIORITY, useAttentionStore } from 'stores/attention';
 import { useCongregationSettingsStore } from 'stores/congregation-settings';
 import { useCurrentStateStore } from 'stores/current-state';
@@ -45,6 +44,7 @@ vi.mock('src/helpers/date', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   getMeetingStartToday: () => meeting.start,
   isMwMeetingDay: () => meeting.midweek,
+  isWeMeetingDay: () => !meeting.midweek,
 }));
 
 vi.mock('src/helpers/notifications', () => ({
@@ -726,29 +726,14 @@ describe('DialogZoomDisplaySetup: the parts presented from Zoom', () => {
   const PARTS_WE = 'What will be presented from Zoom?';
   const TV_CHECK = "Let's check the TV";
 
-  const media = (uniqueId: string, extra: Partial<MediaItem> = {}) => ({
-    sortOrderOriginal: 1,
-    title: `Video ${uniqueId}`,
-    type: 'media' as const,
-    uniqueId,
-    ...extra,
-  });
-  const song = (uniqueId: string) =>
-    media(uniqueId, { tag: { type: 'song', value: '1' } });
+  const today = () => {
+    const day = useJwStore().lookupPeriod[CONGREGATION_ID]?.[0];
+    if (!day) throw new Error('No day');
+    return day;
+  };
+  const picked = () => today().zoomParts?.map(({ part }) => part);
 
-  /** A section of today's list, steps written as `hide:<part>`. */
-  const layout = (sectionId: string) =>
-    useJwStore()
-      .lookupPeriod[CONGREGATION_ID]?.[0]?.mediaSections.find(
-        (section) => section.config.uniqueId === sectionId,
-      )
-      ?.items?.map((item) =>
-        isZoomStep(item)
-          ? `${item.zoomStep.action}:${item.zoomStep.part}`
-          : item.uniqueId,
-      ) ?? [];
-
-  // A part or a media item to pick, by its name.
+  // A part to pick, by its name.
   const pick = async (name: string) => {
     const toggle = Array.from(
       document.querySelectorAll<HTMLButtonElement>('button.zoom-part-toggle'),
@@ -768,26 +753,7 @@ describe('DialogZoomDisplaySetup: the parts presented from Zoom', () => {
       [CONGREGATION_ID]: [
         {
           date: new Date(MEETING_START),
-          mediaSections: [
-            {
-              config: { uniqueId: 'tgw' },
-              items: [song('opening'), media('talk'), media('gem')],
-            },
-            {
-              config: { uniqueId: 'ayfm' },
-              items: [media('student-1'), media('student-2')],
-            },
-            { config: { uniqueId: 'pt' }, items: [] },
-            {
-              config: { uniqueId: 'lac' },
-              items: [
-                song('middle'),
-                media('local'),
-                media('study', { cbs: true }),
-                song('closing'),
-              ],
-            },
-          ],
+          mediaSections: [],
           status: 'complete',
         } as DateInfo,
       ],
@@ -798,80 +764,39 @@ describe('DialogZoomDisplaySetup: the parts presented from Zoom', () => {
     useJwStore().lookupPeriod = {};
   });
 
-  it('asks which media go with a student part, and puts its steps around them', async () => {
+  it('keeps the parts picked for today, then goes on to the TV', async () => {
     await askQuestion();
     await click('Yes');
     expect(text()).toContain(PARTS_MW);
     expect(text()).toContain('Pick at least one part');
 
     await pick('5. Student part');
-    expect(text()).toContain('1 part picked · M³ will add 2 steps');
-    await click('Continue');
-    expect(text()).toContain('5. Student partWhich media go with this part?');
-
-    await pick('Video student-2');
-    await click('Continue');
-    expect(text()).toContain(TV_CHECK);
-    expect(layout('ayfm')).toEqual([
-      'student-1',
-      'hide:ayfm-2',
-      'student-2',
-      'show:ayfm-2',
-    ]);
-  });
-
-  it("doesn't offer media an earlier part took, and ends a part without media in its section", async () => {
-    await askQuestion();
-    await click('Yes');
     await pick('1. Treasures Talk');
-    await pick('2. Gems');
+    expect(text()).toContain('2 parts picked');
     await click('Continue');
-    expect(text()).toContain('1. Treasures TalkWhich media go with this part?');
-    await pick('Video talk');
-    await click('Continue');
-
-    expect(text()).toContain('2. GemsWhich media go with this part?');
-    expect(text()).toContain('Goes with 1. Treasures Talk');
-    const taken = await pick('Video talk');
-    expect(taken.disabled).toBe(true);
-    await click('None of these');
 
     expect(text()).toContain(TV_CHECK);
-    expect(layout('tgw')).toEqual([
-      'opening',
-      'hide:treasures',
-      'talk',
-      'show:treasures',
-      'gem',
-      'hide:gems',
-      'show:gems',
-    ]);
+    expect(picked()).toEqual(['treasures', 'ayfm-2']);
   });
 
-  it("doesn't ask about the only Living as Christians part, nor the study", async () => {
-    const today = useJwStore().lookupPeriod[CONGREGATION_ID]?.[0];
-    if (!today) throw new Error('No day');
-    today.timerPartCounts = { ayfm: 2, lac: 1 };
+  it("lists the workbook's parts by their titles", async () => {
+    today().program = {
+      lang: 'E',
+      meeting: 'mw',
+      parts: [
+        { begin: 1, end: 1, minutes: 3, part: 'ayfm-1', title: '4. First' },
+        { begin: 2, end: 2, minutes: 5, part: 'ayfm-2', title: '5. Second' },
+      ],
+    };
     await askQuestion();
     await click('Yes');
-    await pick('6. Living as Christians');
-    await pick('7. Congregation Bible Study');
+    await pick('5. Second');
     await click('Continue');
 
-    expect(text()).toContain(TV_CHECK);
-    expect(layout('lac')).toEqual([
-      'middle',
-      'hide:lac-1',
-      'local',
-      'show:lac-1',
-      'hide:cbs',
-      'study',
-      'show:cbs',
-      'closing',
-    ]);
+    expect(picked()).toEqual(['ayfm-2']);
   });
 
-  it('starts with the public talk on the weekend, and lists the steps added at the end', async () => {
+  it('starts with the public talk on the weekend, and names the parts at the end', async () => {
     meeting.midweek = false;
     await askQuestion();
     await click('Yes');
@@ -879,24 +804,23 @@ describe('DialogZoomDisplaySetup: the parts presented from Zoom', () => {
     expect(text()).toContain('1 part picked');
 
     await click('Continue');
-    expect(layout('pt')).toEqual(['hide:public-talk', 'show:public-talk']);
+    expect(picked()).toEqual(['public-talk']);
 
     await click('Hide the media display');
     await click('Yes');
     expect(text()).toContain("When it's time for one of these parts");
     expect(text()).toContain('Public talk');
 
-    // The steps are the reminder: no tour of the media display buttons.
-    const labels = Array.from(document.querySelectorAll('button'), (button) =>
-      button.textContent?.trim(),
-    );
-    expect(labels).not.toContain('Show me');
-    await click('Close');
+    // The tour is on the first part's button, in today's list.
+    useCurrentStateStore().selectedDate = '2026/01/01';
+    await click('Show me');
     expect(store().meeting).toBeNull();
-    expect(store().tourActive).toBe(false);
+    expect(store().tourStep).toBe(0);
+    expect(store().tourPart).toBe('public-talk');
+    expect(useCurrentStateStore().selectedDate).toBe('2026/10/15');
   });
 
-  it('skips the tour after "Skip for now" when the list has part steps', async () => {
+  it('shows the part\'s button after "Skip for now" too', async () => {
     meeting.midweek = false;
     await askQuestion();
     await click('Yes');
@@ -906,8 +830,9 @@ describe('DialogZoomDisplaySetup: the parts presented from Zoom', () => {
 
     await click('Skip for now');
 
-    expect(store().meeting).toBeNull();
-    expect(store().tourActive).toBe(false);
+    expect(store().tourPart).toBe('public-talk');
+    await endTour();
+    await wait(1000);
     expect(text()).toContain('Remember to make the Zoom window full screen');
   });
 
@@ -922,37 +847,12 @@ describe('DialogZoomDisplaySetup: the parts presented from Zoom', () => {
     );
   });
 
-  it('names an extract as plain text, with its first thumbnail', async () => {
-    const today = useJwStore().lookupPeriod[CONGREGATION_ID]?.[0];
-    const ayfm = today?.mediaSections.find((s) => s.config.uniqueId === 'ayfm');
-    if (!ayfm) throw new Error('No ayfm section');
-    ayfm.items = [
-      media('extract', {
-        children: [media('page', { thumbnailUrl: 'file:///page.jpg' })],
-        extractCaption:
-          '<span class="eloc">p. 66</span> <span class="etitle">The end</span>',
-        title: '',
-      }),
-      media('student-2'),
-    ];
-    await askQuestion();
-    await click('Yes');
-    await pick('4. Student part');
-    await click('Continue');
-
-    const extract = await pick('p. 66 The end');
-    expect(extract.querySelector('img')?.getAttribute('src')).toBe(
-      'file:///page.jpg',
-    );
-    expect(text()).not.toContain('<span');
-  });
-
   it('adds nothing on "Skip this", and comes back to the parts from the TV check', async () => {
     await askQuestion();
     await click('Yes');
     await click('Skip this');
     expect(text()).toContain(TV_CHECK);
-    expect(layout('tgw')).toEqual(['opening', 'talk', 'gem']);
+    expect(picked()).toBeUndefined();
 
     await click('Back');
     expect(text()).toContain(PARTS_MW);
