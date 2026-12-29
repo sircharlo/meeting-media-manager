@@ -72,3 +72,5 @@ Elige `app:media-prepare` en el menú de la imagen. Amplíala con la rueda del r
 ## Guardar los archivos multimedia en una carpeta {#export}
 
 Para tener una copia de los archivos multimedia de cada reunión, por ejemplo, en una memoria USB, activa la opción [`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export). M³ mantiene la carpeta al día, con una carpeta por cada día.
+
+M³ también puede convertir allí las imágenes en videos, para [reproducirlo todo desde Zoom](/everyone-on-zoom) cuando toda la reunión es por Zoom.
