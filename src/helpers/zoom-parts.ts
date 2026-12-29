@@ -366,8 +366,12 @@ export const placeZoomPartRows = (
     const rank = order.indexOf(row.part);
     const next = ranks.findIndex((itemRank) => itemRank >= rank);
     const item = items[next === -1 ? end : next];
-    if (item) (placed.before[item.uniqueId] ??= []).push(row);
-    else placed.end.push(row);
+    if (item) {
+      placed.before[item.uniqueId] ??= [];
+      placed.before[item.uniqueId]?.push(row);
+    } else {
+      placed.end.push(row);
+    }
   }
   return placed;
 };

@@ -11,7 +11,7 @@
       size="24px"
     />
     <div class="zoom-on-tv-bar__text">
-      <div class="text-weight-bold" role="status">{{ title }}</div>
+      <output class="block text-weight-bold">{{ title }}</output>
       <div class="ellipsis text-caption">{{ detail }}</div>
     </div>
     <q-btn

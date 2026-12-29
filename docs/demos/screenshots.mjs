@@ -26,7 +26,7 @@ const TIMEOUT = 15_000;
 const PICTURE_WIDTH = 1350;
 const VIEWPORT = { height: 600, width: 900 };
 // For a long menu or a dialog, whole in every language.
-const LARGE_VIEWPORT = { height: 700, width: 1050 };
+const LARGE_VIEWPORT = { height: 760, width: 1140 };
 
 /** Opens the menu of the list's first picture. */
 const openItemMenu = async (page) => {
