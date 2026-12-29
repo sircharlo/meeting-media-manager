@@ -15,6 +15,7 @@ import { moveCacheToMachineWide } from './move-cache-to-machine-wide';
 import { newMediaSections } from './new-media-sections';
 import { refreshDynamicMedia } from './refresh-dynamic-media';
 import { refreshDynamicMediaSignLanguage } from './refresh-dynamic-media-sign-language';
+import { remakeExportedPictures } from './remake-exported-pictures';
 import { resetYeartextPreview2026 } from './reset-yeartext-preview-2026';
 import { timerRemoteToRemoteView } from './timer-remote-to-remote-view';
 import { zoomStepsToParts } from './zoom-steps-to-parts';
@@ -40,6 +41,7 @@ export const MIGRATION_REGISTRY: Record<string, MigrationFunction> = {
   '26.11.6 timerRemoteToRemoteView': timerRemoteToRemoteView,
   '26.12.3 clearUnusableZoomMeetingIds': clearUnusableZoomMeetingIds,
   '26.12.5 zoomStepsToParts': zoomStepsToParts,
+  '26.12.6 remakeExportedPictures': remakeExportedPictures,
   addBaseUrlToAllCongregations,
   firstRun,
   [GRAPHICS_MODE_MIGRATION]: graphicsModeFromHardwareAcceleration,

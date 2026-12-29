@@ -20,6 +20,12 @@ interface Store {
   correctClock: boolean;
   displayCameraId: null | string;
   /**
+   * Pictures exported as videos before this time (in ms) are made again: they
+   * could be larger than Zoom takes. Set by the remakeExportedPictures
+   * migration.
+   */
+  exportedPicturesValidSince: number;
+  /**
    * How M³ uses the GPU on this computer. Machine-wide, not per profile: the
    * main process applies it before any window exists.
    */
@@ -103,6 +109,7 @@ export const useAppSettingsStore = defineStore('app-settings', {
   state: (): Store => ({
     correctClock: true,
     displayCameraId: null,
+    exportedPicturesValidSince: 0,
     graphicsMode: 'full',
     graphicsModeMigrationNotice: false,
     graphicsModeUserChosen: false,

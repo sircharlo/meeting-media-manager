@@ -1,11 +1,12 @@
 import type { DateInfo, MediaItem } from 'src/types';
 
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, rm, utimes, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { createPinia, setActivePinia } from 'pinia';
 import { defaultSettings } from 'src/constants/settings';
 import { formatDate } from 'src/utils/date';
 import { registerCachePathProvider } from 'src/utils/fs';
+import { useAppSettingsStore } from 'stores/app-settings';
 import { useCongregationSettingsStore } from 'stores/congregation-settings';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useJwStore } from 'stores/jw';
@@ -25,11 +26,13 @@ import {
 // the fs functions once at import time. They call through unless a test
 // overrides them.
 const {
+  convertSpy,
   copySpy,
   createTemporaryNotificationMock,
   ensureDirSpy,
   errorCatcherMock,
 } = vi.hoisted(() => ({
+  convertSpy: vi.spyOn(globalThis.electronApi, 'createVideoFromNonVideo'),
   copySpy: vi.spyOn(globalThis.electronApi.fs, 'copy'),
   createTemporaryNotificationMock: vi.fn(),
   ensureDirSpy: vi.spyOn(globalThis.electronApi.fs, 'ensureDir'),
@@ -183,6 +186,51 @@ describe('export-media conversion failure notification', () => {
 
     expect(createTemporaryNotificationMock).not.toHaveBeenCalled();
   });
+});
+
+// Pictures used to be exported larger than Zoom takes.
+describe('export-media pictures exported earlier', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia());
+  });
+
+  afterEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it.each([
+    { made: 'before', minutes: 1, times: 1 },
+    { made: 'after', minutes: -1, times: 0 },
+  ])(
+    'converts a picture exported $made the fix $times time(s)',
+    async ({ minutes, times }) => {
+      convertSpy.mockRejectedValueOnce(new Error('not needed'));
+      const folder = join(exportRoot, `pictures-${times}`);
+      const picture = join(folder, 'picture.jpg');
+      const day = join(folder, 'out', '2026-08-24');
+      const exported = join(day, '01 test-section - 01 Test Item.mp4');
+      await mkdir(day, { recursive: true });
+      await writeFile(picture, 'x');
+      await utimes(picture, new Date(0), new Date(0));
+      await writeFile(exported, 'x');
+
+      const targetDate = new Date('2026-08-24T00:00:00');
+      setupCongregationDay(targetDate, { fileUrl: `file:///${picture}` });
+      useAppSettingsStore().exportedPicturesValidSince =
+        Date.now() + minutes * 60_000;
+      useCongregationSettingsStore().congregations[CONGREGATION_ID] = {
+        ...defaultSettings,
+        convertFilesToMp4: true,
+        enableMediaAutoExport: true,
+        mediaAutoExportFolder: join(folder, 'out'),
+      };
+
+      await addDayToExportQueue(targetDate);
+      await waitForExportToSettle('2026-08-24');
+
+      expect(convertSpy).toHaveBeenCalledTimes(times);
+    },
+  );
 });
 
 // MMM-V2-3KX: a cloud sync client briefly holding an already-exported file

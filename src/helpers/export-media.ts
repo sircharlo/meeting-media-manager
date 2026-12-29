@@ -18,8 +18,9 @@ import { log, sanitizeFilename } from 'src/shared/vanilla';
 import { datesAreSame, formatDate, getSpecificWeekday } from 'src/utils/date';
 import { getTempPath, trimFilepathAsNeeded } from 'src/utils/fs';
 import { pad } from 'src/utils/general';
-import { isJwPlaylist, isVideo } from 'src/utils/media';
+import { isImage, isJwPlaylist, isVideo } from 'src/utils/media';
 import { createQueue } from 'src/utils/queue';
+import { useAppSettingsStore } from 'stores/app-settings';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useJwStore } from 'stores/jw';
 
@@ -506,7 +507,13 @@ const canSkipFile = async (
     currentStateStore.currentSettings?.convertFilesToMp4;
 
   if (shouldConvert) {
-    return destStats.mtimeMs > sourceStats.mtimeMs && destStats.size > 0;
+    // A picture's video made before then may be too large for Zoom.
+    const tooOld =
+      isImage(sourceFilePath) &&
+      destStats.mtimeMs < useAppSettingsStore().exportedPicturesValidSince;
+    return (
+      !tooOld && destStats.mtimeMs > sourceStats.mtimeMs && destStats.size > 0
+    );
   }
 
   return sourceStats.size === destStats.size;
