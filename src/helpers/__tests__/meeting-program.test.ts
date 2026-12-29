@@ -306,9 +306,9 @@ describe('getMediaPartPlaces', () => {
       'wt',
     );
     expect(
-      Object.entries(places).map(([id, { first, last, paragraphs }]) => [
+      Object.entries(places).map(([id, { first, last, other, paragraphs }]) => [
         id,
-        paragraphs,
+        other ? 'other' : paragraphs,
         first,
         last,
       ]),
@@ -317,7 +317,14 @@ describe('getMediaPartPlaces', () => {
       ['video', '6', false, false],
       ['b', '6', false, true],
       ['c', '9, 11-12', true, true],
+      ['box', 'other', true, true],
     ]);
+  });
+
+  it("gives the study's media no heading when it has no paragraphs at all", () => {
+    expect(
+      getMediaPartPlaces(createDay(), [item('a', 11), item('b', 19)], 'wt'),
+    ).toEqual({});
   });
 
   it('gives none without a program or its titles', () => {

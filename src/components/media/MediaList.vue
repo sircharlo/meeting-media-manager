@@ -70,6 +70,7 @@
             <MediaPartLabel
               v-if="partPlaces[element.uniqueId]?.first"
               class="media-part-heading"
+              :other="partPlaces[element.uniqueId]?.other"
               :paragraphs="partPlaces[element.uniqueId]?.paragraphs"
               :part="partPlaces[element.uniqueId]?.part"
             />

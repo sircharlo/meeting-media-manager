@@ -129,21 +129,35 @@ describe('MediaList meeting parts', () => {
       { ...item('song', 1), tag: { type: 'song', value: 16 } },
       { ...item('a', 2), tag: { type: 'paragraph', value: 6 } },
       { ...item('b', 3), tag: { type: 'paragraph', value: '9, 11' } },
+      { ...item('closing', 34), tag: { type: 'song', value: 154 } },
+      item('box-1', 79),
+      item('box-2', 80),
     ];
     const wrapper = mountList();
 
-    expect(headings(wrapper)).toEqual(['Paragraph 6', 'Paragraphs 9, 11']);
+    expect(headings(wrapper)).toEqual([
+      'Paragraph 6',
+      'Paragraphs 9, 11',
+      'Boxes and other media',
+    ]);
     const rows = wrapper.findAllComponents(MediaItemRow);
     // The row leaves out the number that its heading gives.
     expect(rows.map((row) => row.props('paragraphInHeading'))).toEqual([
       false,
       true,
       true,
+      false,
+      false,
+      false,
     ]);
 
     rows[1]?.vm.$emit('update:tag', { type: 'paragraph', value: 7 });
     await nextTick();
-    expect(headings(wrapper)).toEqual(['Paragraph 7', 'Paragraphs 9, 11']);
+    expect(headings(wrapper)).toEqual([
+      'Paragraph 7',
+      'Paragraphs 9, 11',
+      'Boxes and other media',
+    ]);
   });
 
   it("lists the media without headings when the program can't be used", () => {

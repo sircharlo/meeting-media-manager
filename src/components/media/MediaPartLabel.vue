@@ -1,7 +1,8 @@
 <template>
   <!--
     What some media goes with: a workbook part ("4. Following Up", "4 min."),
-    or paragraphs of the study article ("Paragraph 6").
+    paragraphs of the study article ("Paragraph 6"), or neither ("Boxes and
+    other media").
   -->
   <div class="media-part-label row no-wrap items-baseline">
     <div class="col text-weight-bold">{{ title }}</div>
@@ -22,6 +23,7 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 const props = defineProps<{
+  other?: boolean;
   paragraphs?: string;
   part?: MeetingProgramPart;
 }>();
@@ -31,6 +33,7 @@ const { selectedDateObject } = storeToRefs(useCurrentStateStore());
 
 const title = computed(() => {
   if (props.part) return props.part.title;
+  if (props.other) return t('boxes-and-other-media');
   const value = props.paragraphs ?? '';
   if (value === String(FOOTNOTE_TARGET_PARAGRAPH)) return t('footnote');
   return /^\d+$/.test(value)
