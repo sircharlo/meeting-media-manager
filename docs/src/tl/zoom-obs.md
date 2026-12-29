@@ -67,17 +67,17 @@ Kapag nakakonekta na ang M³ sa OBS Studio at naka-set up nang mag-share sa Zoom
 Naghihintay sa TV ang window ng Zoom, sa likod ng media display. Kapag itinago ang media display, makikita ito.
 
 1. Bago ang pulong, itatanong ng M³ kung may gaganap ng bahagi mula sa Zoom. Sumagot ng oo, at piliin ang mga bahagi.
-2. M³ puts Zoom's window full screen on the TV.
-3. When the part starts, click `app:zoom-on-tv-show` beside its title in the media list. For the public talk or the Watchtower Study, the button is beside the section's title. The TV shows Zoom, and an orange bar at the bottom of M³'s window says so.
-4. When it's over, click `app:show-media-display`, beside the title or in the bar.
+2. Gagawing full-screen ng M³ sa TV ang window ng Zoom.
+3. Kapag nagsimula ang bahagi, i-click ang `app:zoom-on-tv-show` sa tabi ng pamagat nito sa listahan ng media. Para sa pahayag pangmadla o sa Pag-aaral sa Bantayan, nasa tabi ng pamagat ng seksiyon ang button. Ipinapakita ng TV ang Zoom, at sinasabi iyon ng isang orange na bar sa ibaba ng window ng M³.
+4. Kapag tapos na ito, i-click ang `app:show-media-display`, sa tabi ng pamagat o sa bar.
 
-If you play a picture or video of the part, the TV shows it, then goes back to Zoom. If you play a song, or media of another part, the part from Zoom is over.
+Kapag nag-play ka ng larawan o video ng bahagi, ipapakita ito ng TV, at saka babalik sa Zoom. Kapag nag-play ka ng awit, o ng media ng ibang bahagi, tapos na ang bahagi mula sa Zoom.
 
 [Subukan ito sa browser mo](/zoom-display-setup-demo) para makita kung paano ito gumagana.
 
-Every part has this button once Zoom is set up in M³, even without media, so you can also use it for a part you didn't choose. To choose the parts for any day, choose `app:extra-media`, then `app:zoom-parts`.
+Kapag naka-set up na ang Zoom sa M³, may ganitong button ang bawat bahagi, kahit walang media, kaya magagamit mo rin ito para sa bahaging hindi mo pinili. Para piliin ang mga bahagi sa alinmang araw, piliin ang `app:extra-media`, saka ang `app:zoom-parts`.
 
-If a speaker turns out to be on Zoom at the last minute and Zoom's window isn't on the TV yet, choose `app:extra-media`, then `app:zoom-display-setup-run-again`.
+Kung sa huling sandali ay malaman mong nasa Zoom ang tagapagsalita at wala pa sa TV ang window ng Zoom, piliin ang `app:extra-media`, saka ang `app:zoom-display-setup-run-again`.
 
 Pinakamahusay itong gumagana kapag dalawa ang window ng Zoom. Sa mga setting ng Zoom, i-set ang **Meeting window view** sa **Dual window**.
 
