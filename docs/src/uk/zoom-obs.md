@@ -77,7 +77,7 @@ M³ може показувати медіа тим, хто присутній �
 
 [Спробуйте в браузері](/zoom-display-setup-demo), щоб побачити, як це відбувається.
 
-Коли Zoom налаштовано в M³, ця кнопка є в кожної частини, навіть без медіа, тож її можна використати й для частини, якої ви не вибирали. If nobody presents parts from Zoom in your congregation, turn off `app:zoomDisplaySetupHelp`: the buttons then only appear on days when you've chosen parts. Щоб вибрати частини для будь-якого дня, виберіть `app:extra-media`, а потім `app:zoom-parts`.
+Коли Zoom налаштовано в M³, ця кнопка є в кожної частини, навіть без медіа, тож її можна використати й для частини, якої ви не вибирали. Якщо у вашому зборі ніхто не виступає з частинами через Zoom, вимкніть `app:zoomDisplaySetupHelp`: тоді кнопки з’являтимуться лише в ті дні, для яких ви вибрали частини. Щоб вибрати частини для будь-якого дня, виберіть `app:extra-media`, а потім `app:zoom-parts`.
 
 Якщо в останню хвилину з’ясується, що промовець буде в Zoom, а вікна Zoom на телевізорі ще немає, виберіть `app:extra-media`, а потім `app:zoom-display-setup-run-again`.
 
@@ -87,4 +87,4 @@ M³ може показувати медіа тим, хто присутній �
 
 З Менеджером конференцій Zoom M³ може повідомляти, хто підняв руку. Одним натисканням ви ввімкнете цьому учаснику звук, а потім вимкнете його й опустите руку. Увімкніть параметр [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert). Імена можуть показуватися й [на таймері та планшеті](/timer) у промовця.
 
-M³ reads the hands in Zoom's participants list, so keep Zoom's window and that list open. The window can stay behind M³. If you minimize Zoom or close the list, M³ leaves them that way and tells you that it can't see raised hands.
+M³ бачить підняті руки в списку учасників Zoom, тому тримайте вікно Zoom і цей список відкритими. Вікно може залишатися позаду M³. Якщо ви згорнете Zoom або закриєте список, M³ залишить усе як є й повідомить, що не бачить піднятих рук.
