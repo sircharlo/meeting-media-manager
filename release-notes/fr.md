@@ -13,6 +13,8 @@ Pour la liste complète des changements entre les versions, consultez notre fich
 - ✨ **Liste des médias** : Les médias de la réunion de semaine sont regroupés sous le titre et la durée de la partie du cahier à laquelle ils correspondent. Chaque partie, y compris l'Étude biblique de l'assemblée, a la couleur de sa section, et les médias utilisés par plusieurs parties sont affichés sous chacune d'elles.
 - ✨ **Liste des médias** : Les images de l'Étude de La Tour de Garde sont regroupées sous les paragraphes auxquels elles correspondent, comme les parties de la réunion de semaine. Les images qui ne correspondent à aucun paragraphe, comme celles d'un encadré, se trouvent sous **Encadrés et autres médias**.
 - ✨ **Liste des médias** : L'Étude de La Tour de Garde prend la couleur de l'article de la semaine, comme dans la revue.
+- ✨ **Parts From Zoom**: Show a part presented from Zoom on the TV with one button beside its title in the media list, **Show Zoom on TV**, then bring the media display back with the same button. It replaces the **Hide media display** and **Show media display** steps. Once Zoom is set up in M³, every part has the button, even without media, and the public talk and the Watchtower Study have it beside their section's title.
+- ✨ **Parts From Zoom**: While the TV shows Zoom, show an orange bar at the bottom of the window with the part, how long it has been on, and a button to bring the media display back.
 
 ## v26.12.5
 

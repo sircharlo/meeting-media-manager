@@ -13,6 +13,8 @@ Pentru lista completă a modificărilor dintre versiuni, vezi fișierul nostru C
 - ✨ **Lista elementelor media**: elementele media ale întrunirii din timpul săptămânii sunt grupate sub titlul și durata părții din caiet căreia îi corespund. Fiecare parte, inclusiv Studiul Bibliei în congregație, are culoarea secțiunii ei, iar elementele folosite în mai multe părți apar la fiecare dintre ele.
 - ✨ **Lista elementelor media**: imaginile de la Studiul Turnului de veghe sunt grupate sub paragrafele cărora le corespund, la fel ca părțile întrunirii din timpul săptămânii. Imaginile care nu corespund niciunui paragraf, cum ar fi cele dintr-un chenar, apar sub **Chenare și alte elemente media**.
 - ✨ **Lista elementelor media**: Studiul Turnului de veghe are culoarea articolului săptămânii, ca în revistă.
+- ✨ **Parts From Zoom**: Show a part presented from Zoom on the TV with one button beside its title in the media list, **Show Zoom on TV**, then bring the media display back with the same button. It replaces the **Hide media display** and **Show media display** steps. Once Zoom is set up in M³, every part has the button, even without media, and the public talk and the Watchtower Study have it beside their section's title.
+- ✨ **Parts From Zoom**: While the TV shows Zoom, show an orange bar at the bottom of the window with the part, how long it has been on, and a button to bring the media display back.
 
 ## v26.12.5
 

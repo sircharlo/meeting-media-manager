@@ -13,6 +13,8 @@ Para makita ang buong listahan ng mga pagbabago sa pagitan ng mga bersiyon, ting
 - ✨ **Listahan ng Media**: Nakagrupo ang media ng pulong sa gitnang sanlinggo sa ilalim ng pamagat at haba ng bahagi sa workbook kung saan ito kabilang. Ang bawat bahagi, pati na ang Pag-aaral ng Kongregasyon sa Bibliya, ay may kulay ng seksiyon nito, at ang media na ginagamit sa ilang bahagi ay nakalista sa ilalim ng bawat isa sa mga ito.
 - ✨ **Listahan ng Media**: Nakagrupo ang mga larawan ng Pag-aaral sa Bantayan sa ilalim ng mga parapo kung saan kabilang ang mga ito, gaya ng mga bahagi ng pulong sa gitnang sanlinggo. Ang mga larawang hindi kabilang sa anumang parapo, gaya ng nasa isang kahon, ay nasa ilalim ng **Mga kahon at iba pang media**.
 - ✨ **Listahan ng Media**: Ginagamit ng Pag-aaral sa Bantayan ang kulay ng artikulo para sa linggong iyon, gaya ng nasa magasin.
+- ✨ **Parts From Zoom**: Show a part presented from Zoom on the TV with one button beside its title in the media list, **Show Zoom on TV**, then bring the media display back with the same button. It replaces the **Hide media display** and **Show media display** steps. Once Zoom is set up in M³, every part has the button, even without media, and the public talk and the Watchtower Study have it beside their section's title.
+- ✨ **Parts From Zoom**: While the TV shows Zoom, show an orange bar at the bottom of the window with the part, how long it has been on, and a button to bring the media display back.
 
 ## v26.12.5
 
