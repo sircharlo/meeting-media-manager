@@ -163,17 +163,17 @@
         </p>
         <div class="zoom-display-setup__actions">
           <q-btn
+            :label="t('back')"
+            no-caps
+            outline
+            @click="step = 'dual-window'"
+          />
+          <q-btn
             color="primary"
             :label="t('continue')"
             no-caps
             unelevated
             @click="step = 'explain'"
-          />
-          <q-btn
-            :label="t('back')"
-            no-caps
-            outline
-            @click="step = 'dual-window'"
           />
         </div>
       </template>
@@ -197,18 +197,18 @@
         </p>
         <div class="zoom-display-setup__actions">
           <q-btn
+            :label="t('back')"
+            no-caps
+            outline
+            @click="step = today ? 'parts' : 'ask'"
+          />
+          <q-btn
             color="primary"
             icon="mmm-media-display-inactive"
             :label="t('zoom-display-setup-hide-media')"
             no-caps
             unelevated
             @click="reveal"
-          />
-          <q-btn
-            :label="t('back')"
-            no-caps
-            outline
-            @click="step = today ? 'parts' : 'ask'"
           />
         </div>
       </template>

@@ -166,6 +166,13 @@ const click = async (label: string) => {
   await wait(1000); // lets the dialog finish its transitions
 };
 
+/** The labels of the step's own buttons, from left to right. */
+const stepButtons = () =>
+  Array.from(
+    document.querySelectorAll('.zoom-display-setup__actions button .block'),
+    (el) => el.textContent?.trim(),
+  );
+
 /** Mounts the dialog and waits for its question. */
 const askQuestion = async (options: MountOptions = {}) => {
   await mountSetup(options);
@@ -417,6 +424,7 @@ describe('DialogZoomDisplaySetup: the answers', () => {
   it('goes back to the question from the explanation', async () => {
     await askQuestion();
     await click('Yes');
+    expect(stepButtons()).toEqual(['Back', 'Hide the media display']);
     await click('Back');
     expect(text()).toContain(
       "Will any of today's parts be presented by someone on Zoom?",
@@ -638,6 +646,7 @@ describe("DialogZoomDisplaySetup: Zoom's Dual window", () => {
     await askQuestion();
     await click('Yes');
     await click("We won't use Dual window for now");
+    expect(stepButtons()).toEqual(['Back', 'Continue']);
 
     await click('Back');
 
