@@ -13,6 +13,8 @@ Nō te tā’āto’ara’a o te mau fa’ahopura’a i rotopū i te mau version
 - ✨ **Tāpura media**: E fa’aputuhia te mau media o te putuputura’a Orara’a ’e tāvinira’a Kerisetiano i raro a’e i te upo’o parau ’e te maoro o te tuha’a o te puta ’ohipa e tū’ati ra. Tei ni’a i te mau tuha’a ato’a, te Ha’api’ira’a Bibilia a te amuira’a ato’a, te ’ū o tō rātou tuha’a rahi, ’e e fa’a’itehia te mau media e fa’a’ohipahia e rave rahi tuha’a i raro a’e i te tuha’a tāta’itahi.
 - ✨ **Tāpura media**: E fa’aputuhia te mau hōho’a o te Ha’api’ira’a o Te Pare Tia’ira’a i raro a’e i te mau paratarafa e tū’ati ra, mai te mau tuha’a o te putuputura’a Orara’a ’e tāvinira’a Kerisetiano. Te mau hōho’a ’aita e tū’ati ra i te hō’ē paratarafa, mai te mau hōho’a o te hō’ē tumu parau tarenihia, tei raro a’e ïa i te upo’o parau **Te mau tumu parau tarenihia ’e te tahi atu mau media**.
 - ✨ **Tāpura media**: E fa’a’ohipa te Ha’api’ira’a o Te Pare Tia’ira’a i te ’ū o te tumu parau o te hepetoma, mai roto i te ve’a.
+- ✨ **Parts From Zoom**: Show a part presented from Zoom on the TV with one button beside its title in the media list, **Show Zoom on TV**, then bring the media display back with the same button. It replaces the **Hide media display** and **Show media display** steps. Once Zoom is set up in M³, every part has the button, even without media, and the public talk and the Watchtower Study have it beside their section's title.
+- ✨ **Parts From Zoom**: While the TV shows Zoom, show an orange bar at the bottom of the window with the part, how long it has been on, and a button to bring the media display back.
 
 ## v26.12.5
 

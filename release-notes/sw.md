@@ -13,6 +13,8 @@ Kwa orodha kamili ya mabadiliko kati ya matoleo, angalia faili letu la CHANGELOG
 - ✨ **Orodha ya Media**: Media za mkutano wa katikati ya juma hupangwa chini ya kichwa na muda wa sehemu ya daftari la mkutano inayohusika. Kila sehemu, kutia ndani Funzo la Biblia la Kutaniko, huwa na rangi ya sehemu kuu yake, na media zinazotumiwa na sehemu kadhaa huorodheshwa chini ya kila moja.
 - ✨ **Orodha ya Media**: Picha za Funzo la Mnara wa Mlinzi hupangwa chini ya aya zinazohusika, kama sehemu za mkutano wa katikati ya juma. Picha ambazo hazihusiani na aya yoyote, kama vile za sanduku, huwa chini ya **Masanduku na media nyingine**.
 - ✨ **Orodha ya Media**: Funzo la Mnara wa Mlinzi hutumia rangi ya makala ya juma hilo, kama ilivyo katika gazeti.
+- ✨ **Parts From Zoom**: Show a part presented from Zoom on the TV with one button beside its title in the media list, **Show Zoom on TV**, then bring the media display back with the same button. It replaces the **Hide media display** and **Show media display** steps. Once Zoom is set up in M³, every part has the button, even without media, and the public talk and the Watchtower Study have it beside their section's title.
+- ✨ **Parts From Zoom**: While the TV shows Zoom, show an orange bar at the bottom of the window with the part, how long it has been on, and a button to bring the media display back.
 
 ## v26.12.5
 

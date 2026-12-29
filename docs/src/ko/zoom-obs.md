@@ -67,13 +67,17 @@ M³를 OBS Studio에 연결하고 Zoom 공유도 설정한 다음, [`app:obsSpli
 Zoom 창은 TV에서 미디어 화면 뒤에 대기하고 있습니다. 미디어 화면을 숨기면 Zoom 창이 보입니다.
 
 1. 집회 전에 M³가 Zoom에서 파트를 다룰 사람이 있는지 묻습니다. ‘예’라고 답하고 해당 파트를 선택하십시오.
-2. M³가 Zoom 창을 TV에 전체 화면으로 띄우고, 파트마다 두 단계를 목록에 추가합니다.
-3. 파트가 시작되면 목록에서 `app:hide-media-display`를 클릭하십시오. TV에 Zoom이 표시됩니다.
-4. 파트가 끝나면 `app:show-media-display`를 클릭하십시오.
+2. M³ puts Zoom's window full screen on the TV.
+3. When the part starts, click `app:zoom-on-tv-show` beside its title in the media list. For the public talk or the Watchtower Study, the button is beside the section's title. The TV shows Zoom, and an orange bar at the bottom of M³'s window says so.
+4. When it's over, click `app:show-media-display`, beside the title or in the bar.
+
+If you play a picture or video of the part, the TV shows it, then goes back to Zoom. If you play a song, or media of another part, the part from Zoom is over.
 
 어떻게 진행되는지 [브라우저에서 시험해 보십시오](/zoom-display-setup-demo).
 
-연사가 Zoom으로 참석한다는 것을 막판에 알게 되면 `app:extra-media`, `app:zoom-display-setup-run-again`를 차례로 선택하십시오.
+Every part has this button once Zoom is set up in M³, even without media, so you can also use it for a part you didn't choose. To choose the parts for any day, choose `app:extra-media`, then `app:zoom-parts`.
+
+If a speaker turns out to be on Zoom at the last minute and Zoom's window isn't on the TV yet, choose `app:extra-media`, then `app:zoom-display-setup-run-again`.
 
 이 기능은 Zoom 창이 두 개일 때 가장 잘 작동합니다. Zoom 설정에서 **Meeting window view**를 **Dual window**로 설정하십시오.
 

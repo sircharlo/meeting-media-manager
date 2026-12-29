@@ -13,6 +13,8 @@ Die vollständige Liste der Änderungen zwischen den Versionen finden Sie in uns
 - ✨ **Medienliste**: Die Medien der Zusammenkunft unter der Woche werden unter dem Titel und der Dauer des Programmpunkts aus dem Arbeitsheft gruppiert, zu dem sie gehören. Jeder Programmpunkt, auch das Versammlungsbibelstudium, hat die Farbe seines Abschnitts, und Medien, die zu mehreren Programmpunkten gehören, werden unter jedem davon aufgeführt.
 - ✨ **Medienliste**: Die Bilder des Wachtturm-Studiums werden unter den Absätzen gruppiert, zu denen sie gehören, wie die Programmpunkte der Zusammenkunft unter der Woche. Bilder, die zu keinem Absatz gehören, zum Beispiel die eines Kastens, stehen unter **Kästen und andere Medien**.
 - ✨ **Medienliste**: Das Wachtturm-Studium erhält die Farbe des Artikels der Woche, wie in der Zeitschrift.
+- ✨ **Parts From Zoom**: Show a part presented from Zoom on the TV with one button beside its title in the media list, **Show Zoom on TV**, then bring the media display back with the same button. It replaces the **Hide media display** and **Show media display** steps. Once Zoom is set up in M³, every part has the button, even without media, and the public talk and the Watchtower Study have it beside their section's title.
+- ✨ **Parts From Zoom**: While the TV shows Zoom, show an orange bar at the bottom of the window with the part, how long it has been on, and a button to bring the media display back.
 
 ## v26.12.5
 

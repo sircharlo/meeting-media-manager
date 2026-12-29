@@ -13,6 +13,8 @@
 - ✨ **媒体列表**：周中聚会的媒体会归在聚会手册中相应节目的标题和时长之下。每个节目（包括会众研经班）都会显示所属部分的颜色；多个节目都用到的媒体会列在每个节目之下。
 - ✨ **媒体列表**：《守望台》研究班的图片会归在相应的段落之下，就像周中聚会的节目一样。不属于任何段落的图片（例如附栏里的图片）会归在**附栏和其他媒体**之下。
 - ✨ **媒体列表**：《守望台》研究班会采用当周课文的颜色，跟杂志一样。
+- ✨ **Parts From Zoom**: Show a part presented from Zoom on the TV with one button beside its title in the media list, **Show Zoom on TV**, then bring the media display back with the same button. It replaces the **Hide media display** and **Show media display** steps. Once Zoom is set up in M³, every part has the button, even without media, and the public talk and the Watchtower Study have it beside their section's title.
+- ✨ **Parts From Zoom**: While the TV shows Zoom, show an orange bar at the bottom of the window with the part, how long it has been on, and a button to bring the media display back.
 
 ## v26.12.5
 

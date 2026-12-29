@@ -67,13 +67,17 @@ No nakakonektar ti M³ iti OBS Studio ken naka-set up a mang-share iti Zoom, i-o
 Adda ti window ti Zoom iti TV, iti likudan ti iskrin ti media. No mailemmeng ti iskrin ti media, makita dayta.
 
 1. Sakbay ti gimong, damagen ti M³ no adda agaramid iti paset babaen ti Zoom. Sungbatam ti wen, ken piliem dagiti paset.
-2. Ikabil ti M³ a full screen ti window ti Zoom iti TV, ken mangnayon iti dua nga addang iti listaan para iti tunggal paset.
-3. No mangrugin ti paset, i-click-mo ti `app:hide-media-display` iti listaan. Ipakita ti TV ti Zoom.
-4. No nalpasen, i-click-mo ti `app:show-media-display`.
+2. M³ puts Zoom's window full screen on the TV.
+3. When the part starts, click `app:zoom-on-tv-show` beside its title in the media list. For the public talk or the Watchtower Study, the button is beside the section's title. The TV shows Zoom, and an orange bar at the bottom of M³'s window says so.
+4. When it's over, click `app:show-media-display`, beside the title or in the bar.
+
+If you play a picture or video of the part, the TV shows it, then goes back to Zoom. If you play a song, or media of another part, the part from Zoom is over.
 
 [Padasem iti browser-mo](/zoom-display-setup-demo) tapno makitam ti panagandarna.
 
-No iti maudi a kanito laeng a maammuam nga adda iti Zoom ti ispiker, piliem ti `app:extra-media`, sa ti `app:zoom-display-setup-run-again`.
+Every part has this button once Zoom is set up in M³, even without media, so you can also use it for a part you didn't choose. To choose the parts for any day, choose `app:extra-media`, then `app:zoom-parts`.
+
+If a speaker turns out to be on Zoom at the last minute and Zoom's window isn't on the TV yet, choose `app:extra-media`, then `app:zoom-display-setup-run-again`.
 
 Nasaysayaat ti panagandar daytoy no dua ti window ti Zoom. Kadagiti setting ti Zoom, i-set-mo ti **Meeting window view** iti **Dual window**.
 
