@@ -47,6 +47,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - 🐞 **Zoom Meeting Manager**: Keep muting, unmuting and lowering the hands of participants on computers where Zoom adds a **Profile** button to their row in its participants list.
 - 🐞 **Pinyin Songs**: Keep the pinyin toggle on when M³ is closed with it on and started again, instead of showing it as off while the pinyin songs are still in use. Keep it in step with each profile's media when switching profiles.
 - 🐞 **Remote View**: Guard against Windows refusing to let other devices open the remote view through its firewall, on some computers, by asking it a second way.
+- 🐞 **Privacy**: Keep the congregation's name, the computer's user name and the names of the user's files out of M³'s log, debug packages, error reports and performance information in two places they could still appear: the address used to look up the congregation's schedule, and the IDs of media items.
 
 ## v26.12.5
 

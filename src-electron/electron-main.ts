@@ -1,6 +1,10 @@
 import type { GraphicsMode, GraphicsStatus } from 'src/types/settings';
 
-import { captureException, init as initSentry } from '@sentry/electron/main';
+import {
+  captureException,
+  init as initSentry,
+  withStaticSpan,
+} from '@sentry/electron/main';
 import { bugs, homepage, name, repository, version } from 'app/package.json';
 import {
   app,
@@ -77,7 +81,7 @@ import {
 import 'src-electron/main/ipc';
 import 'src-electron/main/security';
 import { GRAPHICS_MODES } from 'src/constants/graphics';
-import { anonymizeBreadcrumbs } from 'src/shared/anonymize';
+import { anonymizeBreadcrumbs, anonymizeSpan } from 'src/shared/anonymize';
 import { log, scrubUserPathsDeep } from 'src/shared/vanilla';
 import { join } from 'upath';
 
@@ -188,6 +192,8 @@ if (SENTRY_DSN) {
       });
       return scrubbedEvent;
     },
+    // Timings (requests, startup) never go through beforeSend.
+    beforeSendSpan: withStaticSpan((span) => anonymizeSpan(span)),
     // @sentry/electron v8 replaced sendDefaultPii with dataCollection, whose
     // defaults now have Sentry record the user's IP address on events,
     // sessions and native crash reports, and the requests' cookies and

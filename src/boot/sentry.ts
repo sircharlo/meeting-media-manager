@@ -5,7 +5,7 @@ import {
   vueIntegration,
 } from '@sentry/vue';
 import { errorCatcher } from 'src/helpers/error-catcher';
-import { anonymizeBreadcrumbs } from 'src/shared/anonymize';
+import { anonymizeBreadcrumbs, anonymizeSpan } from 'src/shared/anonymize';
 import { log, scrubUserPathsDeep } from 'src/shared/vanilla';
 
 import { defineBoot } from '#q-app';
@@ -54,6 +54,8 @@ export default defineBoot(({ app, router }) => {
         });
         return scrubbedEvent;
       },
+      // Timings (requests, pages) never go through beforeSend.
+      beforeSendSpan: (span) => anonymizeSpan(span),
       // The SDK's defaults have Sentry record the user's IP address, and
       // the requests' cookies and bodies: none of these, like the main
       // process (src-electron/electron-main.ts). See the privacy policy

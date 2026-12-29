@@ -68,6 +68,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock('@sentry/electron/main', () => ({
   captureException: mocks.captureException,
   init: vi.fn(),
+  withStaticSpan: vi.fn((callback: unknown) => callback),
 }));
 
 vi.mock('electron', () => ({
@@ -155,6 +156,7 @@ vi.mock('src-electron/main/ipc', () => ({}));
 vi.mock('src-electron/main/security', () => ({}));
 vi.mock('src/shared/anonymize', () => ({
   anonymizeBreadcrumbs: vi.fn((event: unknown) => event),
+  anonymizeSpan: vi.fn((span: unknown) => span),
 }));
 vi.mock('src/shared/vanilla', () => ({
   log: mocks.log,

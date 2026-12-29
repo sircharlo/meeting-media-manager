@@ -116,6 +116,46 @@ export const scrubUserPaths = (value: string): string =>
     value,
   );
 
+// A media item's ID made from its file's address (sanitizeId in
+// src/utils/general.ts): "20261229-file:___Users_jane_Talks_a_20b.mp4".
+// Every separator is an underscore there, so nothing tells where the user's
+// name ends or which part is a file's name. An ID already shortened has "…"
+// after its underscores, and doesn't match.
+const MEDIA_FILE_ID = /(file:_{2,})(?!_)([\w\-:.]+)/g;
+// M³'s own publications folder in such an ID.
+const PUBLICATIONS_FOLDER_IN_ID = /_Meeting_20Media_20Manager_Publications_/i;
+// What the official website's folders and files are named, as in
+// src/shared/anonymize.ts: "sjjm_E_0_sjjm_E_119_r720P.mp4".
+const PUBLICATION_IN_ID =
+  /^[a-z][a-z\d]{0,15}_[A-Z][A-Z\d-]{0,7}(?:_[A-Za-z\d]{1,10}){0,12}(?:\.[a-z\d]{2,5})?$/;
+
+const shortenMediaFileId = (start: string, path: string) => {
+  const publication = path.split(PUBLICATIONS_FOLDER_IN_ID).at(1);
+  if (publication && PUBLICATION_IN_ID.test(publication)) {
+    return `${start}…_${publication}`;
+  }
+  const extension = /\.[A-Za-z\d]{1,5}$/.exec(path)?.[0] ?? '';
+  return `${start}…${extension}`;
+};
+
+// What M³ asks the official website to find a congregation and its schedule.
+const CONGREGATION_QUERY =
+  /((?:^|[?&])(?:congregationName|meetingLocationEventGuid)=)[^&#\s"'<>]+/gi;
+
+/**
+ * Hides what identifies the user or the congregation inside a media item's ID
+ * (the folders and name of its file, unless it's a publication's) and in the
+ * address of a congregation search.
+ * @param value The string to scrub.
+ * @returns The string, with "file:___Users_jane_a.mp4" as "file:___….mp4".
+ */
+export const scrubIdsAndQueries = (value: string): string =>
+  value
+    .replaceAll(MEDIA_FILE_ID, (_id, start: string, path: string) =>
+      shortenMediaFileId(start, path),
+    )
+    .replaceAll(CONGREGATION_QUERY, '$1<redacted>');
+
 // SEC-8 (full-audit-2026-09-04.md): no current call site attaches
 // obsPassword (or a full SettingsValues object) to a Sentry error context,
 // so this isn't a confirmed leak today - but nothing previously caught one
@@ -127,20 +167,29 @@ const SENSITIVE_KEY_PATTERN = /api[-_]?key|password|secret|token/i;
 // What the user writes for themselves only: the notes on media items
 // (MediaItem.note), which can quote a talk or name a person. By exact name,
 // unlike the pattern above: `footnote` and `excludeFootnotes` aren't notes.
-const PRIVATE_TEXT_KEYS = new Set(['note']);
+// Also what identifies the congregation in a request's parameters.
+const PRIVATE_TEXT_KEYS = new Set([
+  'congregationName',
+  'meetingLocationEventGuid',
+  'note',
+]);
 const REDACTED_VALUE = '<redacted>';
 
 /**
  * Whether a key's value is a secret or the user's own text, which no report
  * or debug package may carry.
  * @param key An object key.
- * @returns True for a password, secret, token or API key, or a note.
+ * @returns True for a password, secret, token or API key, a note, or
+ * what identifies the congregation.
  */
 export const isRedactedKey = (key: string) =>
   SENSITIVE_KEY_PATTERN.test(key) || PRIVATE_TEXT_KEYS.has(key);
 
+const scrubText = (value: string) => scrubUserPaths(scrubIdsAndQueries(value));
+
 /**
- * Recursively applies {@link scrubUserPaths} to every string value (and
+ * Recursively applies {@link scrubUserPaths} and
+ * {@link scrubIdsAndQueries} to every string value (and
  * object key) in an object/array tree, e.g. a Sentry event (exception messages, stack frame
  * paths, breadcrumbs, extra/context data, etc). Any object key matching
  * {@link SENSITIVE_KEY_PATTERN} (e.g. `obsPassword`), or a media item's
@@ -150,7 +199,7 @@ export const isRedactedKey = (key: string) =>
  * secret-bearing fields and notes redacted
  */
 export const scrubUserPathsDeep = <T>(value: T): T => {
-  if (typeof value === 'string') return scrubUserPaths(value) as T;
+  if (typeof value === 'string') return scrubText(value) as T;
   if (Array.isArray(value)) {
     return value.map((item: unknown) => scrubUserPathsDeep(item)) as T;
   }
@@ -160,7 +209,7 @@ export const scrubUserPathsDeep = <T>(value: T): T => {
         // Keys can be paths too, e.g. current-state's downloadProgress map
         // is keyed by url + save directory, which leaked home-directory
         // usernames in the Pinia state attached to events.
-        scrubUserPaths(key),
+        scrubText(key),
         isRedactedKey(key) ? REDACTED_VALUE : scrubUserPathsDeep(val),
       ]),
     ) as T;
