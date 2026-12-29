@@ -28,34 +28,46 @@
         </template>
       </p>
 
-      <!-- M³'s settings: they can be tried. -->
-      <div v-if="step === 'settings'" class="guide__mock guide__settings">
-        <label
-          v-for="setting in SWITCHES"
-          :key="setting"
-          class="guide__setting"
-        >
+      <!-- M³'s settings, as they must be: all on, with a folder. -->
+      <ul v-if="step === 'settings'" class="guide__mock guide__settings">
+        <li v-for="setting in SWITCHES" :key="setting" class="guide__setting">
           <span>{{ labels[setting] }}</span>
-          <input v-model="switches[setting]" role="switch" type="checkbox" />
-        </label>
-        <div class="guide__setting">
+          <span aria-hidden="true" class="guide__switch" />
+        </li>
+        <li class="guide__setting guide__setting--folder">
           <span>{{ labels.mediaAutoExportFolder }}</span>
-          <AppIcon :svg="folderIcon" />
-        </div>
-      </div>
+          <span class="guide__path">
+            <AppIcon :svg="folderIcon" />
+            <span>{{ EXAMPLE_FOLDER }}</span>
+          </span>
+        </li>
+      </ul>
 
-      <div v-else-if="step === 'files'" class="guide__mock">
-        <div class="guide__folder">
-          <AppIcon :svg="folderIcon" />
-          {{ folderName }}
-        </div>
-        <ul class="guide__files">
-          <li v-for="file in files" :key="file">
-            <AppIcon :svg="movieIcon" />
-            <span>{{ file }}</span>
-          </li>
-        </ul>
-      </div>
+      <!-- The folder chosen before, then the day's, then its files. -->
+      <ul v-else-if="step === 'files'" class="guide__mock guide__tree">
+        <li>
+          <span class="guide__entry">
+            <AppIcon :svg="folderIcon" />
+            <span>{{ EXAMPLE_FOLDER }}</span>
+          </span>
+          <ul>
+            <li>
+              <span class="guide__entry guide__entry--day">
+                <AppIcon :svg="folderIcon" />
+                <span>{{ EXAMPLE_DAY }}</span>
+              </span>
+              <ul>
+                <li v-for="file in files" :key="file">
+                  <span class="guide__entry">
+                    <AppIcon :svg="movieIcon" />
+                    <span>{{ file }}</span>
+                  </span>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
 
       <!-- Zoom's sharing window. -->
       <div
@@ -98,13 +110,6 @@
 
       <div class="guide__actions">
         <button
-          class="guide__button"
-          type="button"
-          @click="goTo(isLast ? 0 : stepIndex + 1)"
-        >
-          {{ nextLabel }}
-        </button>
-        <button
           v-if="stepIndex"
           class="guide__button guide__button--second"
           type="button"
@@ -112,13 +117,20 @@
         >
           {{ text.backButtonTitle }}
         </button>
+        <button
+          class="guide__button"
+          type="button"
+          @click="goTo(isLast ? 0 : stepIndex + 1)"
+        >
+          {{ nextLabel }}
+        </button>
       </div>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, reactive, ref, useTemplateRef } from 'vue';
+import { computed, nextTick, ref, useTemplateRef } from 'vue';
 
 import doneIcon from '../../../../build/icons/check.svg?raw';
 import folderIcon from '../../../../build/icons/folder-open.svg?raw';
@@ -140,6 +152,10 @@ const SWITCHES = [
   'enableMediaAutoExport',
   'convertFilesToMp4',
 ] as const;
+/** An example of the folder to choose, which the next step shows again. */
+const EXAMPLE_FOLDER = String.raw`C:\M3 Zoom`;
+/** A day's folder in it, named as M³ does (export-media.ts). */
+const EXAMPLE_DAY = '2027-01-06';
 
 const { lang, text } = useDocsText();
 const labels = computed(() => appLabels[lang.value] ?? appLabels.en);
@@ -147,11 +163,6 @@ const labels = computed(() => appLabels[lang.value] ?? appLabels.en);
 const stepIndex = ref(0);
 const step = computed(() => STEPS[stepIndex.value]);
 const isLast = computed(() => stepIndex.value === STEPS.length - 1);
-const switches = reactive({
-  convertFilesToMp4: false,
-  enableMediaAutoExport: false,
-  enableMediaDisplayButton: true,
-});
 const playing = ref(true);
 const title = useTemplateRef<HTMLElement>('title');
 
@@ -220,8 +231,7 @@ const content = computed(() => {
   }[step.value];
 });
 
-/** A day's folder and files, named as M³ does (export-media.ts). */
-const folderName = '2027-01-06';
+/** The day's files, named as M³ does (export-media.ts). */
 const files = computed(() =>
   [
     text.value.demoSong.replace('{number}', '37'),
@@ -324,6 +334,12 @@ const goTo = async (index: number) => {
   width: 100%;
 }
 
+.guide .guide__settings {
+  list-style: none;
+  margin: 0;
+  padding: 8px 16px;
+}
+
 .guide__setting {
   align-items: center;
   display: flex;
@@ -332,65 +348,112 @@ const goTo = async (index: number) => {
   min-height: 40px;
 }
 
+.guide .guide__setting {
+  margin: 0;
+}
+
 .guide__setting + .guide__setting {
   border-top: 1px solid rgb(255 255 255 / 10%);
 }
 
-.guide__setting input {
-  appearance: none;
-  background: rgb(255 255 255 / 30%);
+.guide__setting--folder {
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 8px 0;
+}
+
+.guide__switch {
+  background: var(--m3-primary);
   border-radius: 10px;
-  cursor: pointer;
   flex: none;
   height: 20px;
   position: relative;
-  transition: background-color 0.2s;
   width: 36px;
 }
 
-.guide__setting input::after {
+.guide__switch::after {
   background: #fff;
   border-radius: 50%;
   content: '';
   height: 14px;
-  inset-inline-start: 3px;
+  inset-inline-end: 3px;
   position: absolute;
   top: 3px;
-  transition: inset-inline-start 0.2s;
   width: 14px;
 }
 
-.guide__setting input:checked {
-  background: var(--m3-primary);
-}
-
-.guide__setting input:checked::after {
-  inset-inline-start: 19px;
-}
-
-.guide__folder {
+.guide__path {
   align-items: center;
+  background: rgb(255 255 255 / 10%);
+  border-radius: 6px;
   display: flex;
-  font-weight: 600;
   gap: 8px;
+  padding: 4px 10px;
 }
 
-.guide .guide__files {
+.guide .guide__tree,
+.guide .guide__tree ul {
   list-style: none;
-  margin: 8px 0 0;
+  margin: 0;
+}
+
+.guide .guide__tree ul {
   padding: 0;
 }
 
-.guide .guide__files li {
-  align-items: center;
+.guide .guide__tree li {
+  margin: 0;
+}
+
+/* Each level is set in under its folder, with a line to every entry. */
+.guide .guide__tree ul > li {
+  margin-inline-start: 8px;
+  padding-inline-start: 18px;
+  position: relative;
+}
+
+.guide__tree ul > li::before,
+.guide__tree ul > li::after {
+  border: 0 solid rgb(255 255 255 / 30%);
+  content: '';
+  inset-inline-start: 0;
+  position: absolute;
+  top: 0;
+}
+
+.guide__tree ul > li::before {
+  border-block-end-width: 1px;
+  height: 16px;
+  width: 12px;
+}
+
+.guide__tree ul > li::after {
+  border-inline-start-width: 1px;
+  height: 100%;
+}
+
+.guide__tree ul > li:last-child::after {
+  height: 16px;
+}
+
+.guide__entry {
   display: flex;
   gap: 8px;
-  margin: 0;
+  line-height: 22px;
   padding: 5px 0;
 }
 
-.guide__files span {
+.guide__entry .app-icon {
+  flex: none;
+  margin-top: 2px;
+}
+
+.guide__entry span {
   overflow-wrap: anywhere;
+}
+
+.guide__entry--day {
+  font-weight: 600;
 }
 
 .guide__zoom {
@@ -541,8 +604,7 @@ const goTo = async (index: number) => {
   background: rgb(255 255 255 / 10%);
 }
 
-.guide button:focus-visible,
-.guide input:focus-visible {
+.guide button:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 2px;
 }
