@@ -362,13 +362,20 @@ export const keepZoomSecondWindowOnTv = async (why: ZoomSecondWindowCheck) => {
 
 /**
  * Ends the setup: the media display shows again, then (with `tour`) the
- * short tour of how to switch the TV to Zoom and back.
+ * short tour of how to switch the TV to Zoom and back, with the button of
+ * `part` if there's one.
  */
-export const finishZoomDisplaySetup = ({ tour }: { tour: boolean }) => {
+export const finishZoomDisplaySetup = ({
+  part,
+  tour,
+}: {
+  part?: string;
+  tour: boolean;
+}) => {
   restoreMediaAfterZoomDisplaySetup();
   const store = useZoomDisplaySetupStore();
   store.close();
-  if (tour) store.startTour();
+  if (tour) store.startTour(part);
 };
 
 /** "Don't ask again": turns the question off, for this congregation. */

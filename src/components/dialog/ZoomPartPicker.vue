@@ -123,7 +123,7 @@
         modelValue.length
           ? t(
               'zoom-parts-summary',
-              { count: modelValue.length, steps: modelValue.length * 2 },
+              { count: modelValue.length },
               modelValue.length,
             )
           : t('zoom-parts-none')
@@ -133,7 +133,7 @@
 </template>
 
 <script setup lang="ts">
-import type { MediaSectionIdentifier } from 'src/types';
+import type { MediaSectionIdentifier, ZoomPartChoice } from 'src/types';
 
 import ZoomPartToggle from 'components/dialog/ZoomPartToggle.vue';
 import {
@@ -141,10 +141,9 @@ import {
   formatZoomPartName,
   newZoomCustomPartId,
   sortZoomPartChoices,
-  type ZoomPartChoice,
   type ZoomPartDay,
   type ZoomPartOption,
-} from 'src/helpers/zoom-part-steps';
+} from 'src/helpers/zoom-parts';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 

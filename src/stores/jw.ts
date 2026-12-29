@@ -28,7 +28,6 @@ import {
   findMediaSection,
   getOrCreateMediaSection,
 } from 'src/helpers/media-sections';
-import { keepZoomStepsInOrder } from 'src/helpers/zoom-part-steps';
 import {
   extractCssUrls,
   findIconUrlInCss,
@@ -395,7 +394,6 @@ export function replaceMissingMediaByPubMediaId(
       });
     }
   });
-  keepZoomStepsInOrder(targetDay.mediaSections);
 
   removeRepeatedDynamicMedia(targetDay);
 }

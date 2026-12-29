@@ -2,13 +2,24 @@
   <!--
     What some media goes with: a workbook part ("4. Following Up", "4 min."),
     paragraphs of the study article ("Paragraph 6"), or neither ("Boxes and
-    other media").
+    other media"). A part also has its button to show it from Zoom, and is
+    listed without media then.
   -->
-  <div class="media-part-label row no-wrap items-baseline">
+  <div
+    class="media-part-label row no-wrap items-center"
+    :class="{ 'zoom-on-tv': live }"
+  >
     <div class="col text-weight-bold">{{ title }}</div>
-    <div v-if="part" class="q-ml-sm text-caption text-no-wrap">
+    <div v-if="minutes" class="q-ml-sm text-caption text-no-wrap">
       {{ t('minutes-short', { minutes }) }}
     </div>
+    <ZoomPartButton
+      v-if="zoomPart && selectedDateObject"
+      class="q-ml-sm"
+      :day="selectedDateObject"
+      :next="isNextZoomPart"
+      :part="zoomPart"
+    />
   </div>
 </template>
 
@@ -18,21 +29,43 @@ import type { MeetingProgramPart } from 'src/types';
 import { storeToRefs } from 'pinia';
 import { FOOTNOTE_TARGET_PARAGRAPH } from 'src/constants/jw';
 import { getProgramPart } from 'src/helpers/meeting-program';
+import { formatZoomPartName, type ZoomPartEntry } from 'src/helpers/zoom-parts';
 import { useCurrentStateStore } from 'stores/current-state';
+import { useZoomOnTvStore } from 'stores/zoom-on-tv';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
+import ZoomPartButton from './ZoomPartButton.vue';
+
 const props = defineProps<{
+  isNextZoomPart?: boolean;
   other?: boolean;
   paragraphs?: string;
   part?: MeetingProgramPart;
+  /** The part, when it can be shown from Zoom. */
+  zoomPart?: ZoomPartEntry;
 }>();
 
 const { t } = useI18n();
 const { selectedDateObject } = storeToRefs(useCurrentStateStore());
+const zoomOnTv = useZoomOnTvStore();
+
+const live = computed(
+  () =>
+    !!props.zoomPart &&
+    !!selectedDateObject.value &&
+    zoomOnTv.isLive(selectedDateObject.value, props.zoomPart.part),
+);
 
 const title = computed(() => {
   if (props.part) return props.part.title;
+  if (props.zoomPart) {
+    return formatZoomPartName(
+      t,
+      props.zoomPart,
+      selectedDateObject.value ?? undefined,
+    );
+  }
   if (props.other) return t('boxes-and-other-media');
   const value = props.paragraphs ?? '';
   if (value === String(FOOTNOTE_TARGET_PARAGRAPH)) return t('footnote');
@@ -44,7 +77,7 @@ const title = computed(() => {
 // The length set in the meeting timer, if the user changed it there: not that
 // of other parts, when they gave the section another number of them.
 const minutes = computed(() => {
-  if (!props.part) return undefined;
+  if (!props.part) return props.zoomPart?.minutes;
   const day = selectedDateObject.value;
   const { minutes: planned, part } = props.part;
   if (!getProgramPart(day, part)) return planned;

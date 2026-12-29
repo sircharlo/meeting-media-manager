@@ -1516,6 +1516,7 @@ import {
   stopZoomSharingAfterMedia,
   triggerZoomScreenShare,
 } from 'src/helpers/zoom';
+import { updateZoomPartForMedia } from 'src/helpers/zoom-on-tv';
 import {
   isExpectedNetworkPathAccessError,
   isInaccessiblePathError,
@@ -2515,9 +2516,10 @@ const setMediaPlaying = async (
     currentSettings.value?.zoomMeetingManagerEnable &&
     currentSettings.value?.zoomMeetingManagerAutomateMediaSharing;
 
+  const zoomPartIsOver = updateZoomPartForMedia(media.uniqueId);
   if (!mediaPlaying.value.url) {
     // Start one-shot workflows when media starts playing and no media was playing before
-    triggerMediaWindowAutoHide(true);
+    triggerMediaWindowAutoHide(true, zoomPartIsOver);
     if (!splittingMedia && !shouldStartZoomManagerSharing) {
       triggerZoomScreenShare(true);
     }
@@ -2578,8 +2580,9 @@ const playSlideshowVideo = async () => {
   const pair = slideshowVideoPair.value;
   if (!pair) return;
 
+  const zoomPartIsOver = updateZoomPartForMedia(pair.videoMedia.uniqueId);
   if (!mediaPlaying.value.url) {
-    triggerMediaWindowAutoHide(true);
+    triggerMediaWindowAutoHide(true, zoomPartIsOver);
     if (!isMediaSplitBetweenObsAndZoom(currentSettings.value)) {
       triggerZoomScreenShare(true);
     }

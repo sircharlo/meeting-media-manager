@@ -41,7 +41,7 @@ const addText = (found: Set<string>, value: unknown) => {
 
 /**
  * What the user wrote anywhere in the state: notes, labels (custom
- * sections, checklists), the titles of their own media and of dividers.
+ * sections, checklists), the names of their own parts on Zoom, the titles of their own media and of dividers.
  */
 const collectUserText = (value: unknown, found: Set<string>) => {
   if (Array.isArray(value)) {
@@ -51,6 +51,7 @@ const collectUserText = (value: unknown, found: Set<string>) => {
   if (!isRecord(value)) return;
   addText(found, value.label);
   addText(found, value.note);
+  addText(found, value.partName);
   if (
     value.type === 'divider' ||
     USER_MEDIA_SOURCES.has(String(value.source))

@@ -276,14 +276,14 @@
               </q-item-label>
             </q-item-section>
           </q-item>
-          <q-item v-close-popup clickable @click="showZoomPartSteps = true">
+          <q-item v-close-popup clickable @click="showZoomParts = true">
             <q-item-section avatar>
               <q-icon color="primary" name="mmm-video-meeting" />
             </q-item-section>
             <q-item-section>
-              <q-item-label>{{ t('zoom-part-steps') }}</q-item-label>
+              <q-item-label>{{ t('zoom-parts') }}</q-item-label>
               <q-item-label caption>
-                {{ t('zoom-part-steps-explain') }}
+                {{ t('zoom-parts-menu-explain') }}
               </q-item-label>
             </q-item-section>
           </q-item>
@@ -450,9 +450,9 @@
     :section="section"
     @import="(data) => handleImport('jw-playlist', data)"
   />
-  <DialogZoomPartSteps
-    v-model="showZoomPartSteps"
-    dialog-id="header-calendar-zoom-part-steps"
+  <DialogZoomParts
+    v-model="showZoomParts"
+    dialog-id="header-calendar-zoom-parts"
   />
 </template>
 <script setup lang="ts">
@@ -483,7 +483,7 @@ import DialogRemoteVideo from 'components/dialog/DialogRemoteVideo.vue';
 import DialogSectionPicker from 'components/dialog/DialogSectionPicker.vue';
 import DialogSongPicker from 'components/dialog/DialogSongPicker.vue';
 import DialogStudyBible from 'components/dialog/DialogStudyBible.vue';
-import DialogZoomPartSteps from 'components/dialog/DialogZoomPartSteps.vue';
+import DialogZoomParts from 'components/dialog/DialogZoomParts.vue';
 import WeekCalendar from 'components/header/WeekCalendar.vue';
 import { storeToRefs } from 'pinia';
 import { useLocale } from 'src/composables/useLocale';
@@ -576,7 +576,7 @@ const showPublicationMedia = ref(false);
 const showSongPicker = ref(false);
 const showPublicTalkMediaPicker = ref(false);
 const showJwPlaylist = ref(false);
-const showZoomPartSteps = ref(false);
+const showZoomParts = ref(false);
 
 // Today, with its meeting: the Zoom display setup can be gone through again
 // (read as the menu opens).

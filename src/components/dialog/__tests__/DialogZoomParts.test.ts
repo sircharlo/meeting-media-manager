@@ -1,16 +1,15 @@
 import type * as DateHelpers from 'src/helpers/date';
-import type { DateInfo, MediaItem } from 'src/types';
+import type { DateInfo } from 'src/types';
 
 import { mount } from '@vue/test-utils';
 import { installQuasarPlugin } from 'app/test/vitest/helpers/install-quasar-plugin';
 import { installPinia } from 'app/test/vitest/mocks/pinia';
-import { isZoomStep } from 'src/helpers/zoom-part-steps';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useJwStore } from 'stores/jw';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
 
-import DialogZoomPartSteps from '../DialogZoomPartSteps.vue';
+import DialogZoomParts from '../DialogZoomParts.vue';
 
 // The selected day is a weekend meeting day.
 vi.mock('src/helpers/date', async (importOriginal) => ({
@@ -25,28 +24,7 @@ installPinia();
 
 const CONG_ID = 'cong-1';
 
-const media = (uniqueId: string, extra: Partial<MediaItem> = {}) => ({
-  sortOrderOriginal: 1,
-  title: uniqueId,
-  type: 'media' as const,
-  uniqueId,
-  ...extra,
-});
-
-const song = (uniqueId: string) =>
-  media(uniqueId, { tag: { type: 'song', value: '1' } });
-
-/** A section's items, steps written as `hide:<part>` / `show:<part>`. */
-const layout = (sectionId: string) =>
-  (
-    useCurrentStateStore().selectedDateObject?.mediaSections.find(
-      (section) => section.config.uniqueId === sectionId,
-    )?.items ?? []
-  ).map((item) =>
-    isZoomStep(item)
-      ? `${item.zoomStep.action}:${item.zoomStep.part}`
-      : item.uniqueId,
-  );
+const picked = () => useCurrentStateStore().selectedDateObject?.zoomParts;
 
 let opened: undefined | { unmount: () => void };
 
@@ -54,9 +32,9 @@ let opened: undefined | { unmount: () => void };
 const open = async () => {
   opened?.unmount();
   document.body.innerHTML = '';
-  opened = mount(DialogZoomPartSteps, {
+  opened = mount(DialogZoomParts, {
     attachTo: document.body,
-    props: { dialogId: 'test-zoom-part-steps', modelValue: true },
+    props: { dialogId: 'test-zoom-parts', modelValue: true },
   });
   await nextTick();
   await nextTick();
@@ -82,16 +60,7 @@ beforeEach(() => {
     [CONG_ID]: [
       {
         date: new Date(2026, 11, 27),
-        mediaSections: [
-          {
-            config: { uniqueId: 'pt' },
-            items: [song('opening'), media('talk')],
-          },
-          {
-            config: { uniqueId: 'wt' },
-            items: [song('wt-song'), media('study'), song('closing')],
-          },
-        ],
+        mediaSections: [],
         status: 'complete',
       } as DateInfo,
     ],
@@ -105,36 +74,29 @@ afterEach(() => {
   document.body.innerHTML = '';
 });
 
-describe('DialogZoomPartSteps', () => {
-  it("starts with the public talk on the weekend, and puts its steps around the talk's media", async () => {
+describe('DialogZoomParts', () => {
+  it('starts with the public talk on the weekend, and keeps it on Save', async () => {
     await open();
 
-    expect(document.body.textContent).toContain(
-      '1 part picked · M³ will add 2 steps',
-    );
+    expect(document.body.textContent).toContain('1 part picked');
+    expect(picked()).toBeUndefined();
     await click('Save');
 
-    expect(layout('pt')).toEqual([
-      'opening',
-      'hide:public-talk',
-      'talk',
-      'show:public-talk',
-    ]);
-    expect(layout('wt')).toEqual(['wt-song', 'study', 'closing']);
+    expect(picked()).toEqual([{ part: 'public-talk', section: 'pt' }]);
   });
 
-  it('removes the steps of a part unticked, and leaves the list alone on Cancel', async () => {
+  it('forgets a part unticked, but not on Cancel', async () => {
     await open();
     await click('Save');
 
     await open();
     await click('Clear');
     await click('Cancel');
-    expect(layout('pt')).toContain('hide:public-talk');
+    expect(picked()).toHaveLength(1);
 
     await open();
     await click('Clear');
     await click('Save');
-    expect(layout('pt')).toEqual(['opening', 'talk']);
+    expect(picked()).toEqual([]);
   });
 });

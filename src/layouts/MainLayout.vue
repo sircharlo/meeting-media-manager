@@ -51,6 +51,7 @@
         'left: calc(50% + ' + (miniState ? '28' : '150') + 'px) !important'
       "
     >
+      <ZoomOnTvBar />
       <ActionIsland />
     </q-footer>
 
@@ -138,6 +139,7 @@ import AnnouncementBanner from 'components/ui/AnnouncementBanner.vue';
 import NavDrawer from 'components/ui/NavDrawer.vue';
 import PageView from 'components/ui/PageView.vue';
 import ZoomDisplaySetupTour from 'components/ui/ZoomDisplaySetupTour.vue';
+import ZoomOnTvBar from 'components/ui/ZoomOnTvBar.vue';
 import { storeToRefs } from 'pinia';
 import { useMeta, useQuasar } from 'quasar';
 import { useClockCorrection } from 'src/composables/useClockCorrection';
@@ -239,7 +241,6 @@ import {
   scheduleNextZoomStep,
   scheduleZoomAutomations,
 } from 'src/helpers/zoom-meeting-day';
-import { keepZoomStepsInOrder } from 'src/helpers/zoom-part-steps';
 import {
   runZoomStartupCheck,
   watchZoomChanges,
@@ -803,7 +804,6 @@ function sortMediaItems(sections: MediaSectionWithConfig[]) {
       return aOrder - bOrder || SORTER.compare(a.title, b.title);
     });
   }
-  keepZoomStepsInOrder(sections);
 }
 
 const updateWatchFolderRef = async ({

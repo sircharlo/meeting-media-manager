@@ -205,6 +205,40 @@ body.body--dark .feature-nudge__content {
   }
 }
 
+// What the TV shows Zoom for now, instead of the media display: the part's
+// header (or its section's), and the bar above the action island.
+.zoom-on-tv,
+.media-part-heading.zoom-on-tv,
+.body--dark .media-part-heading.zoom-on-tv {
+  background: $notice-warning;
+  color: #fff;
+}
+
+// Around a section that is the live part, such as the public talk.
+body .q-list.media-section.media-section--on-tv {
+  box-shadow: 0 0 0 3px $notice-warning;
+}
+
+// A part listed without media: its header only.
+.media-part-heading--alone {
+  border-radius: 8px;
+  margin: 8px;
+}
+
+// Around the live part's media, one band of several items.
+.media-part--on-tv {
+  box-shadow:
+    -3px 0 0 $notice-warning,
+    3px 0 0 $notice-warning;
+
+  &.media-part--last {
+    box-shadow:
+      -3px 0 0 $notice-warning,
+      3px 0 0 $notice-warning,
+      0 3px 0 $notice-warning;
+  }
+}
+
 span.eloc {
   font-weight: 300;
 }
@@ -855,6 +889,17 @@ a {
 #actionIsland,
 .action-island-container {
   z-index: 4000;
+}
+
+// What's behind stays within reach beside the buttons, below the wider bar
+// that says Zoom is on the TV.
+.action-island-container {
+  pointer-events: none;
+
+  .action-island,
+  .zoom-on-tv-bar {
+    pointer-events: auto;
+  }
 }
 
 .action-popup {

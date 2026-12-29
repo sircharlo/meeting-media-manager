@@ -1,10 +1,14 @@
 import { flushPromises, mount } from '@vue/test-utils';
 import { installQuasarPlugin } from 'app/test/vitest/helpers/install-quasar-plugin';
 import { installPinia } from 'app/test/vitest/mocks/pinia';
+import { showZoomPart } from 'src/helpers/zoom-on-tv';
 import en from 'src/i18n/en.json';
+import { formatDate } from 'src/utils/date';
 import { useAttentionStore } from 'stores/attention';
 import { useCurrentStateStore } from 'stores/current-state';
+import { useJwStore } from 'stores/jw';
 import { useZoomDisplaySetupStore } from 'stores/zoom-display-setup';
+import { useZoomOnTvStore } from 'stores/zoom-on-tv';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import DialogDisplayPopup from '../../dialog/DialogDisplayPopup.vue';
@@ -106,6 +110,40 @@ describe('ZoomDisplaySetupTour', () => {
     wrapper.unmount();
   });
 
+  it("points at a picked part's button, and leaves the part still to come", async () => {
+    const wrapper = mount(ZoomDisplaySetupTour, { attachTo: document.body });
+    const currentState = useCurrentStateStore();
+    const day = {
+      date: new Date(),
+      mediaSections: [],
+      status: 'complete' as const,
+      zoomParts: [{ part: 'ayfm-1', section: 'ayfm' }],
+    };
+    currentState.currentCongregation = 'cong-1';
+    currentState.selectedDate = formatDate(day.date, 'YYYY/MM/DD');
+    useJwStore().lookupPeriod = { 'cong-1': [day] };
+    const selector = () =>
+      wrapper.findComponent(WizardSpotlight).props('selector');
+
+    store().startTour('ayfm-1');
+    await flushPromises();
+    expect(selector()).toBe("[data-zoom-part='ayfm-1']");
+    expect(text()).toContain('When it\'s time for "4. Student part"');
+
+    // Clicking it does what it does, and moves on.
+    showZoomPart(day, { part: 'ayfm-1', section: 'ayfm' });
+    await flushPromises();
+    expect(store().tourStep).toBe(1);
+    expect(selector()).toBe("[data-zoom-part='ayfm-1']");
+    expect(text()).toContain(en['zoom-part-tour-end-title']);
+
+    await click('Close');
+    expect(currentState.mediaWindowVisible).toBe(true);
+    expect(useZoomOnTvStore().live).toBeNull();
+    expect(useZoomOnTvStore().getDoneAt(day, 'ayfm-1')).toBeUndefined();
+    wrapper.unmount();
+  });
+
   // So that nothing opens on its own over it (see the attention store).
   it('holds the screen while it shows', async () => {
     const wrapper = mount(ZoomDisplaySetupTour, { attachTo: document.body });
@@ -189,6 +227,16 @@ describe('ActionIsland during the tour', () => {
 
     expect(store().tourStep).toBe(1);
     expect(displayMenuOpen(wrapper)).toBe(true);
+    wrapper.unmount();
+  });
+
+  it("leaves the menu closed when the tour is on a part's button", async () => {
+    const wrapper = mountIsland();
+    store().startTour('ayfm-1');
+    store().tourStep = 1;
+    await flushPromises();
+    expect(displayMenuOpen(wrapper)).toBe(false);
+    store().endTour();
     wrapper.unmount();
   });
 

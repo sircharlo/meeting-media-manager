@@ -13,13 +13,16 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - ✨ **Media List**: Group the midweek meeting's media under the title and length of the workbook part it goes with. Each part, the Congregation Bible Study included, has its section's color, and media that several parts use is listed under each of them.
 - ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts. Pictures that go with no paragraph, such as those of a box, are under **Boxes and other media**.
 - ✨ **Media List**: Give the Watchtower Study the color of the week's article, as in the magazine.
+- ✨ **Parts From Zoom**: Show a part presented from Zoom on the TV with one button beside its title in the media list, **Show Zoom on TV**, then bring the media display back with the same button. It replaces the **Hide media display** and **Show media display** steps. Once Zoom is set up in M³, every part has the button, even without media, and the public talk and the Watchtower Study have it beside their section's title.
+- ✨ **Parts From Zoom**: While the TV shows Zoom, show an orange bar at the bottom of the window with the part, how long it has been on, and a button to bring the media display back.
 
 ### 🛠️ Improvements and Tweaks
 
+- 🛠️ **Parts From Zoom**: Pick the parts presented from Zoom by their titles and lengths in the week's workbook, without having to say which media go with each. Parts already picked are kept.
+- 🛠️ **Parts From Zoom**: Point at the first picked part's own button in the media list when **Show me** is chosen at the end of the Zoom display setup, then bring everything back as it was after the practice.
 - 🛠️ **Media List**: Show the title of the week's study article in bold, in a color that stays readable in the light and dark themes.
 - 🛠️ **Media List**: Keep each group of media open or closed as it was left, for each day, until M³ is closed, and open a group when one of its items starts playing.
 - 🛠️ **Remote View**: Show **Show raised hands from Zoom** and **Always show raised hands as a list** greyed out until the Zoom Meeting Manager's raised-hand helper is on, with a link to the setting to turn on first, instead of hiding them, so the remote view's raised hands can be found from its own settings.
-- 🛠️ **Zoom Part Steps**: List the parts presented from Zoom by their titles and lengths in the week's workbook, and put each part's steps around its own media, instead of asking which media go with it. M³ still asks when the workbook can't be read, or about media added by hand.
 - 🛠️ **Feature Suggestions**: Call the Zoom Meeting Manager's setting by its name, **Raised-hand helper**, in the "Did you know?" suggestion about raised hands on the remote view.
 - 🛠️ **Documentation Website**: Give the documentation M³'s own look, with its colors, font and icons, a home page that starts from what you need to do, a menu that lists every page, and pictures of the app in the reader's language and theme.
 - 🛠️ **Documentation Website**: Suggest the right download for the visitor's computer first, list the Microsoft Store and Snap Store versions with the others, and say how to install and update M³ and what it needs.
@@ -33,6 +36,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 
 ### 🐞 Bug Fixes
 
+- 🐞 **Parts From Zoom**: Guard against the media display hiding again after the next song or the next part's media, when it wasn't shown again at the end of a part presented from Zoom.
 - 🐞 **Media Fetching**: Guard against a meeting being shown as failed when its media was fetched but something added to it afterwards, such as a title, wasn't.
 - 🐞 **Media List**: Show every paragraph number of a picture used for several paragraphs of the study, such as "5, 8, 12", instead of only the last one or none.
 - 🐞 **Media Display**: Show the Chinese publication titles in **Exclude videos from these publications during the Congregation Bible Study** as plain text, instead of with the HTML code of their pinyin, and find them when their title is typed.

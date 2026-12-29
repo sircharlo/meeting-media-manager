@@ -114,10 +114,12 @@ Object.keys(popups).forEach((popup) => {
 
 // The Zoom display setup's tour points at the Hide button in the media
 // display's menu (see ZoomDisplaySetupTour): the menu opens for those
-// steps, and closes once the tour is over.
+// steps, and closes once the tour is over. Not with a part, whose button is
+// in the media list.
 watch(
   () => zoomDisplaySetup.tourStep,
   (step, previous) => {
+    if (zoomDisplaySetup.tourPart) return;
     if (step !== null && step > 0) {
       displayPopup.value = true;
     } else if (step === null && previous !== null && previous > 0) {
@@ -128,6 +130,7 @@ watch(
 
 // Opening the menu by hand on the tour's first step moves the tour on.
 whenever(displayPopup, () => {
+  if (zoomDisplaySetup.tourPart) return;
   if (zoomDisplaySetup.tourStep === 0) zoomDisplaySetup.tourStep = 1;
 });
 </script>
