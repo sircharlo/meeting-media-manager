@@ -9,7 +9,7 @@
 3. 检查计算机的互联网连接。
 4. 在设置中，检查[`app:lang`](/settings-guide#meeting-language)和聚会日期。如果经常没有你的语言的媒体，请选择[`app:langFallback`](/settings-guide#fallback-language)。
 
-以后几周的媒体可能还没有发布。 M³ 每次打开时都会重新查找。
+以后几周的媒体可能还没有发布。M³ 每次打开时都会重新查找。
 
 **如果列表中没有某个应有的项目**，它可能被隐藏了：请依次选择`app:extra-media`和`app:show-hidden-media`。分区监督探访期间，有些项目会被特意省去。公众演讲的媒体[需要你自己添加](/add-media#public-talk)。
 
@@ -30,7 +30,7 @@
 
 ## Zoom 参与者看不到媒体 {#zoom-picture}
 
-- **使用 Zoom 会议管理器**：点击窗口底部的 Zoom 会议管理器按钮，然后点击`app:zoom-check-test-again`。 M³ 会说明哪里有问题。
+- **使用 Zoom 会议管理器**：点击窗口底部的 Zoom 会议管理器按钮，然后点击`app:zoom-check-test-again`。M³ 会说明哪里有问题。
 - **使用共享快捷键**：在 Zoom 中停止共享，在 M³ 中停止媒体，然后重新播放。两边的快捷键必须相同，而且 Zoom 中必须开启**全局快捷键**。在 Mac 上，[macOS 也必须允许 M³ 按下按键](/zoom-obs#zoom-shortcut)。
 - **使用 OBS Studio**：检查 Zoom 的摄像头是否为 **OBS Virtual Camera**，以及它是否已在 OBS Studio 中启动。
 
@@ -80,7 +80,7 @@
 
 只有获准更改 M³ 设置的人才应该这样做。
 
-1. 输入三次错误的 PIN 码，然后选择`app:settings-pin-forgot`。 M³ 会显示这台计算机上的一个文件夹。让那个窗口保持打开。
+1. 输入三次错误的 PIN 码，然后选择`app:settings-pin-forgot`。M³ 会显示这台计算机上的一个文件夹。让那个窗口保持打开。
 2. 前往该文件夹，打开文件 `M3 settings PIN reset code.txt`。
 3. 在 M³ 中输入文件里的代码。
 
