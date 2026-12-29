@@ -1,15 +1,15 @@
 # ’A tāmata i te fa’anahora’a iā Zoom {#try-the-zoom-setup}
 
-Hou te hō’ē putuputura’a e rave ai te hō’ē ta’ata i te hō’ē tuha’a nā roto iā Zoom, e tauturu M³ ’ia fa’aineinehia te ha’amāramarama a Zoom i ni’a i te ’āfata teata, ’e e fa’ahou mai ’oia i te mau ta’ahira’a i roto i te tāpura media nō te fa’a’ite i ni’a i te ’āfata teata i te fa’a’itera’a media ’aore rā iā Zoom. Tei raro nei te fa’anahora’a iho a M³, ’e te hō’ē putuputura’a ’ei hi’ora’a nō teie mahana, mai tōna huru ’ia matara ’oia hou te putuputura’a. ’A pata i te mau pitopito mai tā ’oe e rave i roto iā M³: e fa’a’ite te ’āfata teata i raro a’e i te rorouira i te mea tā te feiā i roto i te Piha a te Basileia e ’ite.
+Before a meeting where someone will present a part from Zoom, M³ helps get the Zoom window ready on the TV, and gives each part a button in the media list to switch the TV between the media display and Zoom. Tei raro nei te fa’anahora’a iho a M³, ’e te hō’ē putuputura’a ’ei hi’ora’a nō teie mahana, mai tōna huru ’ia matara ’oia hou te putuputura’a. ’A pata i te mau pitopito mai tā ’oe e rave i roto iā M³: e fa’a’ite te ’āfata teata i raro a’e i te rorouira i te mea tā te feiā i roto i te Piha a te Basileia e ’ite.
 
 <ZoomSetupDemo />
 
 ## Te mau mea e tāmata {#what-to-try}
 
 1. ’A pāhono **’Ē**, ’e i muri iho ’a mā’iti i te mau tuha’a e ravehia nā roto iā Zoom, mai te hō’ē tuha’a a te pīahi.
-2. ’Ia ani M³ e aha te mau media nō te hō’ē tuha’a, ’a mā’iti i taua mau media ra, ’aore rā ’a mā’iti i **’Aita e hō’ē o teie**.
-3. ’A pata i ni’a i **’A huna i te fa’a’itera’a media**: i teie nei, tē fa’a’ite ra te ’āfata teata iā Zoom. I roto i te Piha a te Basileia, ’o teie te taime e ha’apāpū ai ’oe ē tē fa’a’ī ra te ha’amāramarama a Zoom i te paruai ta’ato’a o te ’āfata teata.
-4. ’A fa’aoti i te fa’anahora’a, ’e i muri iho ’a hi’o i te tāpura media: tē vai ra te hō’ē ta’ahira’a **’A huna i te fa’a’itera’a media** ’e te hō’ē ta’ahira’a **’A fa’a’ite i te fa’a’itera’a media** nō te tuha’a tāta’itahi tā ’oe i mā’iti. ’A pata i te reira mai tā ’oe e rave i te roara’a o te putuputura’a, ’e ’a hi’o i te ’āfata teata.
+2. ’A pata i ni’a i **’A huna i te fa’a’itera’a media**: i teie nei, tē fa’a’ite ra te ’āfata teata iā Zoom. I roto i te Piha a te Basileia, ’o teie te taime e ha’apāpū ai ’oe ē tē fa’a’ī ra te ha’amāramarama a Zoom i te paruai ta’ato’a o te ’āfata teata.
+3. Finish the setup, then look at the media list: the parts you picked have a **Show Zoom on TV** button that stands out beside their title. Click it as you would when the part starts, and watch the TV.
+4. An orange bar now says that Zoom is on the TV. Play one of the part's pictures or videos: Zoom comes back when it stops. Then click **Show media display**, as when the part is over.
 
 ’Aita e mea e vaiihohia i ’ō nei, ’e ’aita e mea e hāponohia i te hō’ē vāhi. Nā **’A ha’amata fa’ahou** e ha’amata fa’ahou i te mau mea ato’a, ’e e nehenehe ato’a e tāmata i te putuputura’a nō te hope’a hepetoma. Nō te fa’a’ite i teie hi’ora’a i te tahi ta’ata, ’a hāpono iāna i te tū’atira’a o teie ’api.
 

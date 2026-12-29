@@ -13,6 +13,8 @@ Para a lista completa de alterações entre versões, consulte o ficheiro CHANGE
 - ✨ **Lista de Multimédia**: Os itens multimédia da reunião de semana são agrupados sob o título e a duração da parte do manual de atividades a que pertencem. Cada parte, incluindo o Estudo bíblico de congregação, tem a cor da sua secção, e os itens multimédia que são usados em várias partes aparecem em cada uma delas.
 - ✨ **Lista de Multimédia**: As imagens do Estudo de A Sentinela são agrupadas sob os parágrafos a que pertencem, tal como as partes da reunião de semana. As imagens que não pertencem a nenhum parágrafo, como as de um quadro, ficam em **Quadros e outros itens multimédia**.
 - ✨ **Lista de Multimédia**: O Estudo de A Sentinela usa a cor do artigo da semana, tal como na revista.
+- ✨ **Parts From Zoom**: Show a part presented from Zoom on the TV with one button beside its title in the media list, **Show Zoom on TV**, then bring the media display back with the same button. It replaces the **Hide media display** and **Show media display** steps. Once Zoom is set up in M³, every part has the button, even without media, and the public talk and the Watchtower Study have it beside their section's title.
+- ✨ **Parts From Zoom**: While the TV shows Zoom, show an orange bar at the bottom of the window with the part, how long it has been on, and a button to bring the media display back.
 
 ## v26.12.5
 
