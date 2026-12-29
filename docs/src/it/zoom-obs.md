@@ -67,17 +67,17 @@ Con M³ collegato a OBS Studio e configurato per condividere in Zoom, attiva l'o
 La finestra di Zoom aspetta sulla TV, dietro la finestra multimediale. Basta nascondere la finestra multimediale per vederla.
 
 1. Prima dell'adunanza, M³ chiede se qualcuno presenterà una parte da Zoom. Rispondi di sì e scegli le parti.
-2. M³ puts Zoom's window full screen on the TV.
-3. When the part starts, click `app:zoom-on-tv-show` beside its title in the media list. For the public talk or the Watchtower Study, the button is beside the section's title. The TV shows Zoom, and an orange bar at the bottom of M³'s window says so.
-4. When it's over, click `app:show-media-display`, beside the title or in the bar.
+2. M³ mette la finestra di Zoom a schermo intero sulla TV.
+3. Quando la parte inizia, fai clic su `app:zoom-on-tv-show` accanto al suo titolo nell'elenco dei media. Per il discorso pubblico o lo Studio Torre di Guardia, il pulsante è accanto al titolo della sezione. La TV mostra Zoom, e una barra arancione in fondo alla finestra di M³ lo indica.
+4. Quando è finita, fai clic su `app:show-media-display`, accanto al titolo o nella barra.
 
-If you play a picture or video of the part, the TV shows it, then goes back to Zoom. If you play a song, or media of another part, the part from Zoom is over.
+Se riproduci un'immagine o un video della parte, la TV lo mostra e poi torna a Zoom. Se riproduci un cantico o un contenuto multimediale di un'altra parte, la parte da Zoom si considera finita.
 
 [Provalo nel tuo browser](/zoom-display-setup-demo) per vedere come funziona.
 
-Every part has this button once Zoom is set up in M³, even without media, so you can also use it for a part you didn't choose. To choose the parts for any day, choose `app:extra-media`, then `app:zoom-parts`.
+Una volta configurato Zoom in M³, ogni parte ha questo pulsante, anche senza media, quindi puoi usarlo anche per una parte che non hai scelto. Per scegliere le parti di un giorno qualsiasi, scegli `app:extra-media`, poi `app:zoom-parts`.
 
-If a speaker turns out to be on Zoom at the last minute and Zoom's window isn't on the TV yet, choose `app:extra-media`, then `app:zoom-display-setup-run-again`.
+Se all'ultimo minuto si scopre che un oratore sarà su Zoom e la finestra di Zoom non è ancora sulla TV, scegli `app:extra-media`, poi `app:zoom-display-setup-run-again`.
 
 Funziona meglio con due finestre di Zoom. Nelle impostazioni di Zoom, imposta **Meeting window view** su **Dual window**.
 

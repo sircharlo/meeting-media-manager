@@ -67,17 +67,17 @@ Zoom 更新或更改语言后，M³ 可能会请你再次按照助手的指示�
 Zoom 的窗口在电视上，位于媒体窗口后面。隐藏媒体窗口，就能看到它。
 
 1. 聚会前，M³ 会询问是否有人要通过 Zoom 担任节目。回答“是”，然后选择相应的节目。
-2. M³ puts Zoom's window full screen on the TV.
-3. When the part starts, click `app:zoom-on-tv-show` beside its title in the media list. For the public talk or the Watchtower Study, the button is beside the section's title. The TV shows Zoom, and an orange bar at the bottom of M³'s window says so.
-4. When it's over, click `app:show-media-display`, beside the title or in the bar.
+2. M³ 会在电视上全屏显示 Zoom 的窗口。
+3. 节目开始时，点击媒体列表中节目标题旁的`app:zoom-on-tv-show`。公众演讲和《守望台》研究班的按钮在所属部分的标题旁。电视上会显示 Zoom，M³ 窗口底部的橙色栏也会说明这一点。
+4. 节目结束后，点击标题旁或橙色栏中的`app:show-media-display`。
 
-If you play a picture or video of the part, the TV shows it, then goes back to Zoom. If you play a song, or media of another part, the part from Zoom is over.
+如果播放这个节目的图片或视频，电视会先显示它，然后恢复显示 Zoom。如果播放歌曲或其他节目的媒体，通过 Zoom 负责的节目就算结束。
 
 [在浏览器中试一试](/zoom-display-setup-demo)，看看过程是怎样的。
 
-Every part has this button once Zoom is set up in M³, even without media, so you can also use it for a part you didn't choose. To choose the parts for any day, choose `app:extra-media`, then `app:zoom-parts`.
+在 M³ 中设置好 Zoom 后，每个节目都有这个按钮，没有媒体的节目也不例外，所以你没有选择的节目也可以使用它。要为任何一天选择节目，请依次选择`app:extra-media`和`app:zoom-parts`。
 
-If a speaker turns out to be on Zoom at the last minute and Zoom's window isn't on the TV yet, choose `app:extra-media`, then `app:zoom-display-setup-run-again`.
+如果临时才知道讲者要通过 Zoom 参加，而 Zoom 的窗口还没有显示在电视上，请依次选择`app:extra-media`和`app:zoom-display-setup-run-again`。
 
 Zoom 有两个窗口时，效果最好。在 Zoom 的设置中，将 **Meeting window view** 设为 **Dual window**。
 

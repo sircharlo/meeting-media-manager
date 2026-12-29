@@ -67,17 +67,17 @@ Kui M³ on OBS Studioga ühendatud ja seadistatud Zoomis jagama, lülita sisse [
 Zoomi aken ootab teleris meediaakna taga. Kui meediaaken peita, tuleb see nähtavale.
 
 1. Enne koosolekut küsib M³, kas keegi esineb Zoomi kaudu. Vasta jah ja vali osad.
-2. M³ puts Zoom's window full screen on the TV.
-3. When the part starts, click `app:zoom-on-tv-show` beside its title in the media list. For the public talk or the Watchtower Study, the button is beside the section's title. The TV shows Zoom, and an orange bar at the bottom of M³'s window says so.
-4. When it's over, click `app:show-media-display`, beside the title or in the bar.
+2. M³ paneb Zoomi akna teleris täisekraanile.
+3. Kui osa algab, klõpsa meedialoendis selle pealkirja kõrval `app:zoom-on-tv-show`. Avaliku kõne ja Vahitorni-uurimise puhul on nupp jaotise pealkirja kõrval. Teler näitab Zoomi ja M³ akna allservas olev oranž riba annab sellest märku.
+4. Kui osa on läbi, klõpsa pealkirja kõrval või ribal `app:show-media-display`.
 
-If you play a picture or video of the part, the TV shows it, then goes back to Zoom. If you play a song, or media of another part, the part from Zoom is over.
+Kui esitad osa pildi või video, näitab teler seda ja läheb siis tagasi Zoomile. Kui esitad laulu või mõne muu osa meediat, on Zoomi kaudu esitatav osa läbi.
 
 [Proovi seda oma brauseris](/zoom-display-setup-demo), et näha, kuidas see käib.
 
-Every part has this button once Zoom is set up in M³, even without media, so you can also use it for a part you didn't choose. To choose the parts for any day, choose `app:extra-media`, then `app:zoom-parts`.
+Kui Zoom on M³-s seadistatud, on see nupp igal osal, ka ilma meediata, nii et saad seda kasutada ka osa puhul, mida sa ei valinud. Mis tahes päeva osade valimiseks vali `app:extra-media` ja siis `app:zoom-parts`.
 
-If a speaker turns out to be on Zoom at the last minute and Zoom's window isn't on the TV yet, choose `app:extra-media`, then `app:zoom-display-setup-run-again`.
+Kui viimasel hetkel selgub, et kõneleja on hoopis Zoomis, ja Zoomi aken pole veel teleris, vali `app:extra-media` ja siis `app:zoom-display-setup-run-again`.
 
 Kõige paremini töötab see kahe Zoomi aknaga. Määra Zoomi seadetes **Meeting window view** väärtuseks **Dual window**.
 

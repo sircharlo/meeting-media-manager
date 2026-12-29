@@ -1,6 +1,6 @@
 # Zoom 준비 과정 체험하기 {#try-the-zoom-setup}
 
-Before a meeting where someone will present a part from Zoom, M³ helps get the Zoom window ready on the TV, and gives each part a button in the media list to switch the TV between the media display and Zoom. 아래는 오늘 열리는 예시 집회가 들어 있는 M³의 실제 준비 과정으로, 집회 전에 열리는 모습 그대로입니다. M³에서 하듯이 클릭하며 진행하면, 컴퓨터 아래에 있는 TV에 왕국회관에서 보게 될 화면이 표시됩니다.
+누군가 Zoom으로 파트를 발표하는 집회 전에, M³는 TV에 Zoom 창을 준비하도록 돕고 TV를 미디어 화면과 Zoom 사이에서 전환하는 버튼을 미디어 목록의 각 파트에 제공합니다. 아래는 오늘 열리는 예시 집회가 들어 있는 M³의 실제 준비 과정으로, 집회 전에 열리는 모습 그대로입니다. M³에서 하듯이 클릭하며 진행하면, 컴퓨터 아래에 있는 TV에 왕국회관에서 보게 될 화면이 표시됩니다.
 
 <ZoomSetupDemo />
 
@@ -8,8 +8,8 @@ Before a meeting where someone will present a part from Zoom, M³ helps get the 
 
 1. **예**라고 답한 다음, 학생 과제 등 Zoom으로 발표하는 파트를 선택하십시오.
 2. **미디어 화면 숨기기**를 클릭하면 TV에 Zoom이 표시됩니다. 왕국회관에서는 이때 Zoom 창이 TV 화면을 가득 채우는지 확인합니다.
-3. Finish the setup, then look at the media list: the parts you picked have a **Show Zoom on TV** button that stands out beside their title. Click it as you would when the part starts, and watch the TV.
-4. An orange bar now says that Zoom is on the TV. Play one of the part's pictures or videos: Zoom comes back when it stops. Then click **Show media display**, as when the part is over.
+3. 준비 과정을 마친 다음 미디어 목록을 보면, 선택한 파트의 제목 옆에 눈에 띄는 **TV에 Zoom 표시** 버튼이 있습니다. 파트가 시작될 때 하듯이 이 버튼을 클릭하고 TV를 지켜보십시오.
+4. 이제 주황색 막대에 TV에 Zoom이 표시되고 있다고 나옵니다. 그 파트의 그림이나 동영상을 하나 재생해 보십시오. 끝나면 Zoom으로 돌아갑니다. 그런 다음 파트가 끝났을 때처럼 **미디어 화면 표시** 버튼을 클릭하십시오.
 
 여기서는 아무것도 저장되지 않으며 어디로도 전송되지 않습니다. **처음으로**를 클릭하면 데모를 처음부터 다시 시작할 수 있으며, 공개 집회도 체험해 볼 수 있습니다. 이 데모를 다른 사람에게 보여 주려면 이 페이지의 링크를 보내십시오.
 

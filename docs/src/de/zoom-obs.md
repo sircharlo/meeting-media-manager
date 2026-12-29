@@ -67,17 +67,17 @@ Wenn M³ mit OBS Studio verbunden und das Teilen in Zoom eingerichtet ist, schal
 Das Zoom-Fenster wartet auf dem Bildschirm im Saal hinter der Medienanzeige. Wenn Sie die Medienanzeige ausblenden, wird es sichtbar.
 
 1. Vor der Zusammenkunft fragt M³, ob jemand per Zoom einen Programmpunkt hat. Antworten Sie mit Ja und wählen Sie die Programmpunkte aus.
-2. M³ puts Zoom's window full screen on the TV.
-3. When the part starts, click `app:zoom-on-tv-show` beside its title in the media list. For the public talk or the Watchtower Study, the button is beside the section's title. The TV shows Zoom, and an orange bar at the bottom of M³'s window says so.
-4. When it's over, click `app:show-media-display`, beside the title or in the bar.
+2. M³ zeigt das Zoom-Fenster im Vollbild auf dem Bildschirm im Saal an.
+3. Wenn der Programmpunkt beginnt, klicken Sie in der Medienliste neben seinem Titel auf `app:zoom-on-tv-show`. Beim öffentlichen Vortrag und beim Wachtturm-Studium befindet sich die Schaltfläche neben dem Titel des Abschnitts. Der Bildschirm im Saal zeigt Zoom, und eine orangefarbene Leiste unten im Fenster von M³ weist darauf hin.
+4. Wenn er vorbei ist, klicken Sie neben dem Titel oder in der Leiste auf `app:show-media-display`.
 
-If you play a picture or video of the part, the TV shows it, then goes back to Zoom. If you play a song, or media of another part, the part from Zoom is over.
+Wenn Sie ein Bild oder Video des Programmpunkts wiedergeben, zeigt es der Bildschirm im Saal und danach wieder Zoom. Wenn Sie ein Lied oder Medien eines anderen Programmpunkts wiedergeben, ist der Programmpunkt per Zoom vorbei.
 
 [Probieren Sie es in Ihrem Browser aus](/zoom-display-setup-demo), um zu sehen, wie es abläuft.
 
-Every part has this button once Zoom is set up in M³, even without media, so you can also use it for a part you didn't choose. To choose the parts for any day, choose `app:extra-media`, then `app:zoom-parts`.
+Sobald Zoom in M³ eingerichtet ist, hat jeder Programmpunkt diese Schaltfläche, auch ohne Medien. Sie können sie also auch für einen Programmpunkt verwenden, den Sie nicht ausgewählt haben. Um die Programmpunkte für einen beliebigen Tag auszuwählen, wählen Sie `app:extra-media` und dann `app:zoom-parts`.
 
-If a speaker turns out to be on Zoom at the last minute and Zoom's window isn't on the TV yet, choose `app:extra-media`, then `app:zoom-display-setup-run-again`.
+Wenn sich in letzter Minute herausstellt, dass ein Redner per Zoom dabei ist, und das Zoom-Fenster noch nicht auf dem Bildschirm im Saal ist, wählen Sie `app:extra-media` und dann `app:zoom-display-setup-run-again`.
 
 Das funktioniert am besten mit zwei Zoom-Fenstern. Stellen Sie dazu in den Zoom-Einstellungen **Meeting window view** auf **Dual window**.
 

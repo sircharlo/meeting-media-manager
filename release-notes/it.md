@@ -13,8 +13,8 @@ Per l'elenco completo delle modifiche tra le versioni, consulta il file CHANGELO
 - ✨ **Elenco dei media**: i media dell'adunanza infrasettimanale sono raggruppati sotto il titolo e la durata della parte della guida a cui si riferiscono. Ogni parte, compreso lo Studio biblico di congregazione, ha il colore della sua sezione, e i media usati in più parti compaiono sotto ognuna di esse.
 - ✨ **Elenco dei media**: le immagini dello Studio Torre di Guardia sono raggruppate sotto i paragrafi a cui si riferiscono, come le parti dell'adunanza infrasettimanale. Le immagini che non si riferiscono a nessun paragrafo, come quelle di un riquadro, sono sotto **Riquadri e altri media**.
 - ✨ **Elenco dei media**: lo Studio Torre di Guardia prende il colore dell'articolo della settimana, come nella rivista.
-- ✨ **Parts From Zoom**: Show a part presented from Zoom on the TV with one button beside its title in the media list, **Show Zoom on TV**, then bring the media display back with the same button. It replaces the **Hide media display** and **Show media display** steps. Once Zoom is set up in M³, every part has the button, even without media, and the public talk and the Watchtower Study have it beside their section's title.
-- ✨ **Parts From Zoom**: While the TV shows Zoom, show an orange bar at the bottom of the window with the part, how long it has been on, and a button to bring the media display back.
+- ✨ **Parti da Zoom**: una parte presentata da Zoom si mostra sulla TV con un solo pulsante accanto al suo titolo nell'elenco dei media, **Mostra Zoom sulla TV**, e con lo stesso pulsante si torna alla finestra multimediale. Sostituisce i passaggi **Nascondi finestra multimediale** e **Mostra finestra multimediale**. Una volta configurato Zoom in M³, ogni parte ha il pulsante, anche senza media; per il discorso pubblico e lo Studio Torre di Guardia si trova accanto al titolo della sezione.
+- ✨ **Parti da Zoom**: mentre la TV mostra Zoom, una barra arancione in fondo alla finestra indica la parte e da quanto tempo è in corso, con un pulsante per tornare alla finestra multimediale.
 
 ## v26.12.5
 

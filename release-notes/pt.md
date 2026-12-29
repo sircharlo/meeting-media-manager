@@ -13,8 +13,8 @@ Para obter a lista completa das mudanças entre versões, consulte nosso arquivo
 - ✨ **Lista de mídias**: As mídias da reunião do meio de semana são agrupadas sob o título e a duração da parte da apostila a que pertencem. Cada parte, incluindo o Estudo bíblico de congregação, tem a cor da sua seção, e as mídias usadas em várias partes aparecem em cada uma delas.
 - ✨ **Lista de mídias**: As imagens do Estudo de A Sentinela são agrupadas sob os parágrafos a que pertencem, como as partes da reunião do meio de semana. As imagens que não pertencem a nenhum parágrafo, como as de um quadro, ficam em **Quadros e outras mídias**.
 - ✨ **Lista de mídias**: O Estudo de A Sentinela usa a cor do artigo da semana, como na revista.
-- ✨ **Parts From Zoom**: Show a part presented from Zoom on the TV with one button beside its title in the media list, **Show Zoom on TV**, then bring the media display back with the same button. It replaces the **Hide media display** and **Show media display** steps. Once Zoom is set up in M³, every part has the button, even without media, and the public talk and the Watchtower Study have it beside their section's title.
-- ✨ **Parts From Zoom**: While the TV shows Zoom, show an orange bar at the bottom of the window with the part, how long it has been on, and a button to bring the media display back.
+- ✨ **Partes pelo Zoom**: Uma parte apresentada pelo Zoom aparece na TV com um só botão ao lado do título dela na lista de mídias, **Mostrar Zoom na TV**, e o mesmo botão traz a janela de mídia de volta. Ele substitui as etapas **Ocultar janela de mídia** e **Mostrar janela de mídia**. Depois que o Zoom é configurado no M³, todas as partes têm o botão, mesmo sem mídias; no discurso público e no Estudo de A Sentinela, ele fica ao lado do título da seção.
+- ✨ **Partes pelo Zoom**: Enquanto a TV mostra o Zoom, uma barra laranja na parte de baixo da janela indica a parte e há quanto tempo ela está na TV, com um botão para trazer a janela de mídia de volta.
 
 ## v26.12.5
 
