@@ -1,6 +1,6 @@
 # Zoom設定を試す {#try-the-zoom-setup}
 
-Before a meeting where someone will present a part from Zoom, M³ helps get the Zoom window ready on the TV, and gives each part a button in the media list to switch the TV between the media display and Zoom. 下にあるのは，今日のサンプルの集会を使った，集会前に開くときと同じM³の設定画面です。 M³と同じようにクリックして進めると，コンピューターの下のテレビに，会場の人たちに見える画面が表示されます。
+Before a meeting where someone will present a part from Zoom, M³ helps get the Zoom window ready on the TV, and gives each part a button in the media list to switch the TV between the media display and Zoom. 下にあるのは，今日のサンプルの集会を使った，集会前に開くときと同じM³の設定画面です。M³と同じようにクリックして進めると，コンピューターの下のテレビに，会場の人たちに見える画面が表示されます。
 
 <ZoomSetupDemo />
 
