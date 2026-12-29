@@ -77,7 +77,7 @@ Se você reproduzir uma imagem ou um vídeo da parte, a TV mostra essa mídia e 
 
 [Experimente no navegador](/zoom-display-setup-demo) para ver como funciona.
 
-Depois que o Zoom é configurado no M³, todas as partes têm esse botão, mesmo sem mídias. Assim, você também pode usá-lo para uma parte que não escolheu. Para escolher as partes de qualquer dia, escolha `app:extra-media` e depois `app:zoom-parts`.
+Depois que o Zoom é configurado no M³, todas as partes têm esse botão, mesmo sem mídias. Assim, você também pode usá-lo para uma parte que não escolheu. Se ninguém apresenta partes pelo Zoom na sua congregação, desative `app:zoomDisplaySetupHelp`: assim, os botões só aparecem nos dias em que você escolheu partes. Para escolher as partes de qualquer dia, escolha `app:extra-media` e depois `app:zoom-parts`.
 
 Se você descobrir na última hora que um orador vai participar pelo Zoom e a janela do Zoom ainda não estiver na TV, escolha `app:extra-media` e depois `app:zoom-display-setup-run-again`.
 
@@ -86,3 +86,5 @@ Isso funciona melhor com duas janelas do Zoom. Nas configurações do Zoom, defi
 ## Mãos levantadas {#raised-hands}
 
 Com o Gerenciador de Reuniões do Zoom, o M³ pode avisar quem levantou a mão, permitir que você ative o áudio da pessoa com um clique e, depois, desativar o áudio e abaixar a mão dela. Ative a opção [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert). Os nomes também podem aparecer no [temporizador e no tablet](/timer) do palco.
+
+O M³ lê as mãos levantadas na lista de participantes do Zoom, por isso mantenha a janela do Zoom e essa lista abertas. A janela pode ficar atrás do M³. Se você minimizar o Zoom ou fechar a lista, o M³ os deixa assim e avisa que não consegue ver as mãos levantadas.

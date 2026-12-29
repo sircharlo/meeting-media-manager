@@ -77,7 +77,7 @@ Dacă redai o imagine sau un videoclip al părții, televizorul îl afișează, 
 
 [Încearcă în browser](/zoom-display-setup-demo) ca să vezi cum funcționează.
 
-După ce Zoom este configurat în M³, fiecare parte are acest buton, chiar și fără elemente media, așa că îl poți folosi și pentru o parte pe care nu ai ales-o. Ca să alegi părțile pentru orice zi, alege `app:extra-media`, apoi `app:zoom-parts`.
+După ce Zoom este configurat în M³, fiecare parte are acest buton, chiar și fără elemente media, așa că îl poți folosi și pentru o parte pe care nu ai ales-o. Dacă în congregația ta nimeni nu prezintă părți de pe Zoom, dezactivează `app:zoomDisplaySetupHelp`: butoanele apar atunci doar în zilele pentru care ai ales părți. Ca să alegi părțile pentru orice zi, alege `app:extra-media`, apoi `app:zoom-parts`.
 
 Dacă afli în ultimul moment că un vorbitor va fi pe Zoom și fereastra Zoom nu este încă pe televizor, alege `app:extra-media`, apoi `app:zoom-display-setup-run-again`.
 
@@ -86,3 +86,5 @@ Funcționează cel mai bine cu două ferestre Zoom. În setările Zoom, setează
 ## Mâini ridicate {#raised-hands}
 
 Cu Managerul întrunirilor Zoom, M³ îți poate spune cine ridică mâna, te lasă să îi activezi microfonul cu un clic, apoi îi dezactivează microfonul și îi coboară mâna. Activează opțiunea [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert). Numele pot apărea și pe [cronometrul și pe tableta](/timer) de pe podium.
+
+M³ citește mâinile ridicate din lista participanților din Zoom, așa că ține deschise fereastra Zoom și această listă. Fereastra poate rămâne în spatele M³. Dacă minimizezi Zoom sau închizi lista, M³ le lasă așa și te anunță că nu poate vedea mâinile ridicate.

@@ -77,7 +77,7 @@ Wenn Sie ein Bild oder Video des Programmpunkts wiedergeben, zeigt es der Bildsc
 
 [Probieren Sie es in Ihrem Browser aus](/zoom-display-setup-demo), um zu sehen, wie es abläuft.
 
-Sobald Zoom in M³ eingerichtet ist, hat jeder Programmpunkt diese Schaltfläche, auch ohne Medien. Sie können sie also auch für einen Programmpunkt verwenden, den Sie nicht ausgewählt haben. Um die Programmpunkte für einen beliebigen Tag auszuwählen, wählen Sie `app:extra-media` und dann `app:zoom-parts`.
+Sobald Zoom in M³ eingerichtet ist, hat jeder Programmpunkt diese Schaltfläche, auch ohne Medien. Sie können sie also auch für einen Programmpunkt verwenden, den Sie nicht ausgewählt haben. Wenn in Ihrer Versammlung niemand Programmpunkte per Zoom übernimmt, schalten Sie `app:zoomDisplaySetupHelp` aus: Die Schaltflächen erscheinen dann nur an Tagen, für die Sie Programmpunkte ausgewählt haben. Um die Programmpunkte für einen beliebigen Tag auszuwählen, wählen Sie `app:extra-media` und dann `app:zoom-parts`.
 
 Wenn sich in letzter Minute herausstellt, dass ein Redner per Zoom dabei ist, und das Zoom-Fenster noch nicht auf dem Bildschirm im Saal ist, wählen Sie `app:extra-media` und dann `app:zoom-display-setup-run-again`.
 
@@ -86,3 +86,5 @@ Das funktioniert am besten mit zwei Zoom-Fenstern. Stellen Sie dazu in den Zoom-
 ## Erhobene Hände {#raised-hands}
 
 Mit dem Zoom Meeting Manager kann M³ Ihnen sagen, wer die Hand hebt. Mit einem Klick heben Sie die Stummschaltung auf, und danach können Sie die Person wieder stummschalten und ihre Hand senken. Schalten Sie [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert) ein. Die Namen können auch auf dem [Timer und dem Tablet](/timer) auf der Bühne erscheinen.
+
+M³ liest die erhobenen Hände aus der Teilnehmerliste von Zoom. Lassen Sie deshalb das Zoom-Fenster und diese Liste geöffnet. Das Fenster kann hinter M³ bleiben. Wenn Sie Zoom minimieren oder die Liste schließen, lässt M³ das so und weist Sie darauf hin, dass es erhobene Hände nicht sehen kann.
