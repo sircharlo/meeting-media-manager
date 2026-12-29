@@ -77,7 +77,7 @@ Kui esitad osa pildi või video, näitab teler seda ja läheb siis tagasi Zoomil
 
 [Proovi seda oma brauseris](/zoom-display-setup-demo), et näha, kuidas see käib.
 
-Kui Zoom on M³-s seadistatud, on see nupp igal osal, ka ilma meediata, nii et saad seda kasutada ka osa puhul, mida sa ei valinud. If nobody presents parts from Zoom in your congregation, turn off `app:zoomDisplaySetupHelp`: the buttons then only appear on days when you've chosen parts. Mis tahes päeva osade valimiseks vali `app:extra-media` ja siis `app:zoom-parts`.
+Kui Zoom on M³-s seadistatud, on see nupp igal osal, ka ilma meediata, nii et saad seda kasutada ka osa puhul, mida sa ei valinud. Kui sinu koguduses ei esita keegi osi Zoomi kaudu, lülita `app:zoomDisplaySetupHelp` välja: siis kuvatakse nupud ainult neil päevadel, milleks oled osi valinud. Mis tahes päeva osade valimiseks vali `app:extra-media` ja siis `app:zoom-parts`.
 
 Kui viimasel hetkel selgub, et kõneleja on hoopis Zoomis, ja Zoomi aken pole veel teleris, vali `app:extra-media` ja siis `app:zoom-display-setup-run-again`.
 
@@ -87,4 +87,4 @@ Kõige paremini töötab see kahe Zoomi aknaga. Määra Zoomi seadetes **Meeting
 
 Zoomi koosolekuhalduri abil saab M³ sulle öelda, kes käe tõstab, lasta sul ühe klõpsuga tema heli sisse lülitada ning ta seejärel vaigistada ja tema käe langetada. Lülita sisse [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert). Nimesid saab näidata ka laval, [taimeris ja tahvelarvutis](/timer).
 
-M³ reads the hands in Zoom's participants list, so keep Zoom's window and that list open. The window can stay behind M³. If you minimize Zoom or close the list, M³ leaves them that way and tells you that it can't see raised hands.
+M³ loeb tõstetud käsi Zoomi osalejate loendist, seega hoia Zoomi aken ja see loend avatuna. Aken võib jääda M³ taha. Kui minimeerid Zoomi või suled loendi, jätab M³ need nii ja annab sulle teada, et ei näe tõstetud käsi.
