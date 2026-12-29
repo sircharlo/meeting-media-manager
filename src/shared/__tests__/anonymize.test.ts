@@ -1,5 +1,6 @@
 import {
   anonymizeDeep,
+  anonymizeSpan,
   anonymizeText,
   compileKnownValues,
   redactPrivateKeys,
@@ -189,8 +190,67 @@ describe('anonymizeText', () => {
     );
   });
 
+  it("doesn't take M³'s version for an email address", () => {
+    expect(anonymizeText('meeting-media-manager@26.12.6-beta.4')).toBe(
+      'meeting-media-manager@26.12.6-beta.4',
+    );
+  });
+
+  it("hides a media ID's file, even with a known value inside it", () => {
+    expect(
+      anonymizeText(
+        'clicked: 20261229-file:___Users_ann_Talks_-Smith-_20outline.mp4',
+        compileKnownValues(['Smith']),
+      ),
+    ).toBe('clicked: 20261229-file:___….mp4');
+  });
+
+  it('gives the same text when a line is anonymized twice', () => {
+    const once = anonymizeText(
+      'clicked: 20261229-file:___Users_ann_a.mp4 https://hub.jw.org/api?congregationName=Smithtown%2C+NY',
+    );
+    expect(once).not.toMatch(/ann|Smithtown/);
+    expect(anonymizeText(once)).toBe(once);
+  });
+
   it('scrubs the user name in home folders', () => {
     expect(anonymizeText('/home/ann/.config/x')).toBe('/home/<user>/.config/…');
+  });
+});
+
+describe('anonymizeSpan', () => {
+  it("hides the congregation and the user's own website in a request's timing", () => {
+    const span = anonymizeSpan({
+      attributes: {
+        'sentry.release': 'meeting-media-manager@26.12.6',
+        'server.address': 'media.example.org',
+        'url.full': 'https://media.example.org/api?a=1',
+        'url.query': '?congregationName=Smithtown',
+      },
+      name: 'GET https://media.example.org/api',
+      start_timestamp: 1.5,
+    });
+    expect(span).toEqual({
+      attributes: {
+        'sentry.release': 'meeting-media-manager@26.12.6',
+        'server.address': '[host]',
+        'url.full': 'https://[host]/…',
+        'url.query': '?congregationName=<redacted>',
+      },
+      name: 'GET https://[host]/…',
+      start_timestamp: 1.5,
+    });
+  });
+
+  it('keeps the hosts M³ is known to use', () => {
+    const span = {
+      data: {
+        'http.query': '?langwritten=E',
+        'server.address': 'api.github.com',
+      },
+      description: 'GET https://api.github.com/repos',
+    };
+    expect(anonymizeSpan(span)).toEqual(span);
   });
 });
 

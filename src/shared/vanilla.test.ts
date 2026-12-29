@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { scrubUserPaths, scrubUserPathsDeep } from './vanilla';
+import {
+  scrubIdsAndQueries,
+  scrubUserPaths,
+  scrubUserPathsDeep,
+} from './vanilla';
 
 describe('scrubUserPaths', () => {
   it('redacts the username in Windows home-directory paths', () => {
@@ -131,7 +135,7 @@ describe('scrubUserPathsDeep', () => {
         contexts: {
           settings: {
             apiKey: 'sk-abc123',
-            congregationName: 'Kingdom Hall',
+            lang: 'E',
             obsPassword: 'hunter2',
             userToken: 'xyz',
           },
@@ -141,7 +145,7 @@ describe('scrubUserPathsDeep', () => {
       contexts: {
         settings: {
           apiKey: '<redacted>',
-          congregationName: 'Kingdom Hall',
+          lang: 'E',
           obsPassword: '<redacted>',
           userToken: '<redacted>',
         },
@@ -152,7 +156,7 @@ describe('scrubUserPathsDeep', () => {
   it('leaves genuinely unrelated keys untouched (only redacts a password/secret/token/apiKey substring match)', () => {
     expect(
       scrubUserPathsDeep({
-        congregationName: 'Kingdom Hall',
+        lang: 'E',
         // Over-matches "password" as a substring - an accepted trade-off:
         // a false positive here just redacts a non-sensitive value, while
         // the alternative (an exact field-name list) is what let a real
@@ -160,7 +164,7 @@ describe('scrubUserPathsDeep', () => {
         password_hint: 'wrong on purpose',
       }),
     ).toEqual({
-      congregationName: 'Kingdom Hall',
+      lang: 'E',
       password_hint: '<redacted>',
     });
   });
@@ -225,6 +229,81 @@ describe('scrubUserPathsDeep', () => {
       downloadProgress: {
         'https://cdn.example.org/a.mp4C:/Users/<user>/OneDrive/Documents/M3/Publications/a_0':
           { complete: true },
+      },
+    });
+  });
+});
+
+describe('scrubIdsAndQueries', () => {
+  const macFolder =
+    '20261229-file:___Users_jane_Library_Application_20Support_Meeting_20Media_20Manager_';
+
+  it("hides the folders and name of a user's file in a media ID", () => {
+    expect(
+      scrubIdsAndQueries(
+        'Media item clicked: 20261229-file:___Users_jane_doe_Talks_Smith_20outline.mp4',
+      ),
+    ).toBe('Media item clicked: 20261229-file:___….mp4');
+    expect(
+      scrubIdsAndQueries(
+        '["20261229-0-30-file:___C:_Users_jane_Talks_a.pdf","BaseDialog"]',
+      ),
+    ).toBe('["20261229-0-30-file:___….pdf","BaseDialog"]');
+    expect(scrubIdsAndQueries('20261229-file:__server_share_Smith')).toBe(
+      '20261229-file:__…',
+    );
+  });
+
+  it("keeps a publication's file name in a media ID", () => {
+    expect(
+      scrubIdsAndQueries(
+        `${macFolder}Publications_sjjm_E_0_sjjm_E_119_r720P.mp4`,
+      ),
+    ).toBe('20261229-file:___…_sjjm_E_0_sjjm_E_119_r720P.mp4');
+    // Another file in that folder isn't a publication's.
+    expect(
+      scrubIdsAndQueries(`${macFolder}Publications_Smith_20outline.mp4`),
+    ).toBe('20261229-file:___….mp4');
+    expect(
+      scrubIdsAndQueries(`${macFolder}Additional_20Media_sjjm_E_1.mp4`),
+    ).toBe('20261229-file:___….mp4');
+  });
+
+  it('leaves an ID it already shortened, and a file address, as they are', () => {
+    const shortened = '20261229-file:___….mp4';
+    expect(scrubIdsAndQueries(shortened)).toBe(shortened);
+    expect(scrubIdsAndQueries('file:///tmp/a.mp4')).toBe('file:///tmp/a.mp4');
+  });
+
+  it("hides the congregation in a search's address", () => {
+    expect(
+      scrubIdsAndQueries(
+        '{"url":"https://hub.example.org/api?first=20&congregationName=Smithtown%2C+NY&x=1"}',
+      ),
+    ).toBe(
+      '{"url":"https://hub.example.org/api?first=20&congregationName=<redacted>&x=1"}',
+    );
+    expect(scrubIdsAndQueries('?meetingLocationEventGuid=0a1b-2c3d')).toBe(
+      '?meetingLocationEventGuid=<redacted>',
+    );
+  });
+
+  it('applies to everything in an event', () => {
+    expect(
+      scrubUserPathsDeep({
+        contexts: {
+          fn: {
+            params: { congregationName: 'Smithtown', first: '20' },
+            uniqueId: '20261229-file:___home_jane_a.mp4',
+          },
+        },
+      }),
+    ).toEqual({
+      contexts: {
+        fn: {
+          params: { congregationName: '<redacted>', first: '20' },
+          uniqueId: '20261229-file:___….mp4',
+        },
       },
     });
   });

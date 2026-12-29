@@ -1,4 +1,8 @@
-import { isRedactedKey, scrubUserPaths } from 'src/shared/vanilla';
+import {
+  isRedactedKey,
+  scrubIdsAndQueries,
+  scrubUserPaths,
+} from 'src/shared/vanilla';
 
 /*
  * Anonymizes the free text M³ keeps in its session log and sends in a
@@ -8,7 +12,9 @@ import { isRedactedKey, scrubUserPaths } from 'src/shared/vanilla';
  * - a path keeps its drive or top folder, M³'s own folders, the official
  *   website's file names and a file's type; other folder and file names go;
  * - a web address keeps its host only when it's one M³ is known to use (the
- *   official website, GitHub...), and loses secrets in its query;
+ *   official website, GitHub...), and loses secrets in its query, and the
+ *   congregation it asks about;
+ * - a media item's ID loses the folders and name of its file, as a path does;
  * - email addresses and network addresses go;
  * - any value the caller knows to be private (a congregation's name, a
  *   folder, the computer's name...) goes wherever it appears.
@@ -398,7 +404,9 @@ export const reduceUrls = (text: string): string => {
 
 // --- Addresses --------------------------------------------------------------
 
-const EMAIL = /[\w.+-]{1,64}@[\w-]{1,63}(?:\.[\w-]{1,63}){1,8}/g;
+// A domain ends with letters: "meeting-media-manager@26.12.6" is a version.
+const EMAIL =
+  /[\w.+-]{1,64}@[\w-]{1,63}(?:\.[\w-]{1,63}){0,7}\.[A-Za-z][\w-]{1,62}/g;
 const IPV4 = /\b(?:\d{1,3}\.){3}\d{1,3}\b/g;
 // IPv6 and hardware (MAC) addresses: 5+ groups of hex digits.
 const IPV6_OR_MAC = /\b(?:[\dA-Fa-f]{1,4}[:-]){4,7}[\dA-Fa-f]{1,4}\b/g;
@@ -486,7 +494,12 @@ const replaceKnownValues = (text: string, patterns: RegExp[]) =>
 export const anonymizeText = (text: string, knownValues: RegExp[] = []) =>
   reduceAddresses(
     reduceUrls(
-      reducePaths(scrubUserPaths(replaceKnownValues(text, knownValues))),
+      reducePaths(
+        // IDs first: a known value hidden inside one would cut it in two.
+        scrubUserPaths(
+          replaceKnownValues(scrubIdsAndQueries(text), knownValues),
+        ),
+      ),
     ),
   );
 
@@ -566,6 +579,49 @@ export const anonymizeBreadcrumbs = <T extends { breadcrumbs?: Breadcrumb[] }>(
       ...(crumb.data && { data: anonymizeDeep(crumb.data) }),
     })),
   };
+};
+
+// A span's attributes that hold a host alone, without "https://".
+const HOST_ATTRIBUTES = [
+  'http.host',
+  'net.peer.name',
+  'server.address',
+  'url.domain',
+];
+
+const hideUnknownHosts = (attributes: Record<string, unknown>) => {
+  const result = { ...attributes };
+  for (const name of HOST_ATTRIBUTES) {
+    const host = result[name];
+    if (typeof host !== 'string') continue;
+    if (!isKnownHost(host.replace(/:\d+$/, '').toLowerCase())) {
+      result[name] = '[host]';
+    }
+  }
+  return result;
+};
+
+/**
+ * Anonymizes one of the timings sent to Sentry (a page opening, a request).
+ * They're sent apart from errors, without going through beforeSend, and a
+ * request's address can name the congregation or the user's own website.
+ * @param span A span about to be sent, in either of the SDK's formats.
+ * @returns The span, anonymized.
+ */
+export const anonymizeSpan = <
+  T extends {
+    attributes?: Record<string, unknown>;
+    data?: Record<string, unknown>;
+  },
+>(
+  span: T,
+): T => {
+  const { attributes, data } = span;
+  return anonymizeDeep({
+    ...span,
+    ...(attributes && { attributes: hideUnknownHosts(attributes) }),
+    ...(data && { data: hideUnknownHosts(data) }),
+  });
 };
 
 /**
