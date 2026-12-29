@@ -47,6 +47,11 @@ export interface ZoomCommandResult {
    * and Zoom shows that button instead of its React button.
    */
   handButtonTitle?: null | string;
+  /**
+   * `raised-hands`: why there's no participants list to read, left as the
+   * user put it.
+   */
+  handsUnseen?: ZoomHandsUnseen;
   /** `test-mute-all-entry`: whether the entry picked asked to confirm muting everyone. */
   isMuteAll?: boolean;
   /** `window-layout`: where Zoom's meeting windows are. */
@@ -207,6 +212,12 @@ export interface ZoomFailureSnapshot {
   zoomAnswerMs?: 'no window' | null | number;
   zoomVersion?: null | string;
 }
+
+/**
+ * Why raised hands can't be read: Zoom's window is minimized (or in its mini
+ * view), or the user closed its participants list.
+ */
+export type ZoomHandsUnseen = 'minimized' | 'panel-closed';
 
 export interface ZoomHelperStartResult {
   /**

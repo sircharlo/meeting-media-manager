@@ -201,15 +201,30 @@
         </template>
       </NoticeBanner>
       <template v-else>
+        <!-- Not "no hands": M³ can't tell while Zoom hides its list -->
+        <NoticeBanner
+          v-if="unseen"
+          class="action-popup__banner"
+          dense
+          icon="mmm-info"
+          type="info"
+        >
+          <div class="text-caption text-weight-medium">
+            {{ t('zoom-hands-unseen') }}
+          </div>
+          <div class="text-caption">
+            {{ t(HANDS_UNSEEN_MESSAGES[unseen]) }}
+          </div>
+        </NoticeBanner>
         <div
-          v-if="raisedHands.length === 0"
+          v-else-if="raisedHands.length === 0"
           class="q-px-md q-pb-sm text-caption text-dark-grey"
         >
           {{ t('zoom-no-raised-hands') }}
         </div>
         <!-- Full width (lists in menus are 300px otherwise), with the
              buttons under the name so that long names and labels fit -->
-        <q-list v-else class="full-width" dense>
+        <q-list v-if="raisedHands.length > 0" class="full-width" dense>
           <q-item v-for="name in raisedHands" :key="name" class="q-px-md">
             <q-item-section avatar top>
               <q-icon color="notice-warning" name="mmm-groups" />
@@ -464,6 +479,7 @@ import {
   getZoomDisplaySetupToRunAgain,
   runZoomDisplaySetupAgain,
 } from 'src/helpers/zoom-display-setup';
+import { HANDS_UNSEEN_MESSAGES } from 'src/helpers/zoom-hand-alert';
 import { arrangeZoomWindows } from 'src/helpers/zoom-layout';
 import { runZoomStartupCheck } from 'src/helpers/zoom-startup-check';
 import {
@@ -535,7 +551,7 @@ const pausedBannerType = computed((): NoticeType =>
 );
 
 const handAlert = useHandAlertStore();
-const { raisedHands } = storeToRefs(handAlert);
+const { raisedHands, unseen } = storeToRefs(handAlert);
 const busyParticipant = ref<null | string>(null);
 
 const unmute = async (name: string) => {

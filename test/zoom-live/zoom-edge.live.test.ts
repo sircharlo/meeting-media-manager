@@ -26,9 +26,11 @@ import {
   isMinimized,
   minimizeWindow,
   moveWindow,
+  pressMinimize,
   restoreWindow,
   setCursor,
   toggleZoomAlwaysShowControls,
+  toggleZoomParticipants,
   watchCursor,
 } from './windows';
 
@@ -288,6 +290,65 @@ describe.skipIf(!canRunLive)('Zoom helper, live edge cases', () => {
       ok: true,
     });
     restoreWindow(meetingHandle);
+  });
+
+  // M³ reads raised hands every second (issue #11992).
+  it('leaves Zoom minimized and its participants list closed when reading raised hands', async () => {
+    const readHands = () =>
+      helper.request({ phrase: 'M3 no such mark', type: 'raised-hands' });
+    /** Reads as M³ does, for a while. */
+    const keepReading = async (times: number) => {
+      let last = await readHands();
+      for (let i = 1; i < times; i++) {
+        await sleep(1000); // NOSONAR: sequential - reads as time passes
+        last = await readHands(); // NOSONAR: sequential - reads as time passes
+      }
+      return last;
+    };
+    const outOfSight = async () => {
+      const { layout } = await helper.request({ type: 'window-layout' });
+      return !!layout && (layout.miniView || !!layout.meeting?.minimized);
+    };
+
+    expect((await helper.request({ type: 'participants' })).ok).toBe(true);
+    expect(await readHands()).toMatchObject({ ok: true, raisedHands: [] });
+
+    minimizeWindow(meetingHandle);
+    await sleep(1000);
+    const minimized = await keepReading(3);
+    print(
+      `    Minimized: ${minimized.handsUnseen ?? 'the list is still read'}`,
+    );
+    expect(minimized.ok).toBe(true);
+    expect(isMinimized(meetingHandle)).toBe(true);
+    restoreWindow(meetingHandle);
+    await sleep(1000);
+
+    pressMinimize(meetingHandle);
+    await sleep(2000);
+    const pressed = await keepReading(3);
+    print(
+      `    Minimize button: ${pressed.handsUnseen ?? 'the list is still read'}`,
+    );
+    expect(pressed.ok).toBe(true);
+    expect(await outOfSight()).toBe(true);
+    expect((await meeting(true)).found).toBe(true);
+    restoreWindow(meetingHandle);
+    await sleep(1000);
+    expect(await readHands()).toMatchObject({ ok: true, raisedHands: [] });
+
+    toggleZoomParticipants(meetingHandle);
+    await sleep(1000);
+    expect(await keepReading(6)).toMatchObject({
+      handsUnseen: 'panel-closed',
+      ok: true,
+    });
+    const peeked = await helper.request({ peek: true, type: 'participants' });
+    expect(peeked.participants).toBeUndefined();
+
+    // Opened again, by the user or for another of M³'s actions: read again.
+    expect((await helper.request({ type: 'participants' })).ok).toBe(true);
+    expect(await readHands()).toMatchObject({ ok: true, raisedHands: [] });
   });
 
   it('reports nothing to do when Zoom is already in the requested state', async () => {

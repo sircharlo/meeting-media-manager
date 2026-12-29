@@ -134,6 +134,23 @@ export const minimizeWindow = (handle: number) => {
   run(`[void][M3Win]::ShowWindow([IntPtr]${handle}, 6)`);
 };
 
+/**
+ * Minimizes a window as its own button does: Zoom may then show its mini view
+ * instead, hiding the window.
+ */
+export const pressMinimize = (handle: number) => {
+  run(
+    `Add-Type -TypeDefinition 'using System; using System.Runtime.InteropServices; public static class M3Post { [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h, uint m, IntPtr w, IntPtr l); }'; [void][M3Post]::PostMessage([IntPtr]${handle}, 0x0112, [IntPtr]0xF020, [IntPtr]::Zero)`,
+  );
+};
+
+/** Types Zoom's Alt+U into its meeting window: opens or closes its participants list. */
+export const toggleZoomParticipants = (meetingHandle: number) => {
+  run(
+    `[M3Win]::BringToFront([IntPtr]${meetingHandle}); Start-Sleep -Milliseconds 300; if ([M3Win]::GetForegroundWindow() -ne [IntPtr]${meetingHandle}) { throw 'Zoom is not in front' }; [M3Win]::keybd_event(0x12, 0, 0, [UIntPtr]::Zero); [M3Win]::keybd_event(0x55, 0, 0, [UIntPtr]::Zero); [M3Win]::keybd_event(0x55, 0, 2, [UIntPtr]::Zero); [M3Win]::keybd_event(0x12, 0, 2, [UIntPtr]::Zero)`,
+  );
+};
+
 export const isMinimized = (handle: number) =>
   run(`[M3Win]::IsIconic([IntPtr]${handle})`) === 'True';
 

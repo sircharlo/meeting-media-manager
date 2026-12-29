@@ -31,15 +31,20 @@ export const isZoomSetUp = () => {
 
 /**
  * Whether a day's parts have a button to show them from Zoom: on a meeting
- * day, once Zoom is set up in M³ or a part of the day was picked, and with the
- * media display on.
+ * day with the media display on, once a part of the day was picked, or on
+ * every day with Zoom set up in M³ and "Help set up Zoom for remote
+ * participants" on. A congregation that never has parts from Zoom turns that
+ * off, and has no buttons to click by mistake.
  */
 export const canShowZoomParts = (
   day: DateInfo | null | undefined,
-): day is DateInfo =>
-  !!useCurrentStateStore().currentSettings?.enableMediaDisplayButton &&
-  (isZoomSetUp() || !!day?.zoomParts?.length) &&
-  !!getDayMeeting(day);
+): day is DateInfo => {
+  const settings = useCurrentStateStore().currentSettings;
+  if (!settings?.enableMediaDisplayButton || !getDayMeeting(day)) return false;
+  return (
+    !!day?.zoomParts?.length || (settings.zoomDisplaySetupHelp && isZoomSetUp())
+  );
+};
 
 /** The day of the part on the TV, if it's still there. */
 export const getLiveZoomDay = (): DateInfo | undefined => {

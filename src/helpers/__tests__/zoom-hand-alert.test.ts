@@ -1,3 +1,5 @@
+import type { ZoomHandsUnseen } from 'src/types';
+
 import { createPinia, setActivePinia } from 'pinia';
 import { defaultSettings } from 'src/constants/settings';
 import { useCongregationSettingsStore } from 'stores/congregation-settings';
@@ -10,6 +12,8 @@ import {
   HAND_NO_MEETING_INTERVAL_MS,
   HAND_POLL_INTERVAL_MS,
   HAND_UNREADABLE_GRACE_MS,
+  HAND_UNSEEN_INTERVAL_MS,
+  HAND_UNSEEN_NOTICE_MS,
   handleRaisedHands,
   isZoomHandAlertEnabled,
   startZoomHandAlertWatcher,
@@ -25,7 +29,9 @@ const {
 } = vi.hoisted(() => ({
   createTemporaryNotification: vi.fn(),
   getZoomRaisedHands:
-    vi.fn<() => Promise<'no-meeting' | 'unreadable' | string[]>>(),
+    vi.fn<
+      () => Promise<'no-meeting' | 'unreadable' | string[] | ZoomHandsUnseen>
+    >(),
   muteZoomParticipantAndLowerHand: vi.fn(async () => ({ ok: false })),
   unmuteZoomParticipant: vi.fn(async () => ({ ok: false })),
   updateTimerWindow: vi.fn(),
@@ -244,5 +250,71 @@ describe('the watcher', () => {
     expect(useHandAlertStore().raisedHands).toEqual([]);
     await vi.advanceTimersByTimeAsync(HAND_POLL_INTERVAL_MS * 3);
     expect(getZoomRaisedHands).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('hands M³ cannot see', () => {
+  const unseenNotices = () =>
+    createTemporaryNotification.mock.calls.filter(
+      ([props]) => props.group === 'zoom-hands-unseen',
+    );
+
+  it.each(['minimized', 'panel-closed'] as const)(
+    'says so once a meeting when Zoom leaves no list to read (%s)',
+    async (reason) => {
+      enableHandAlert();
+      const store = useHandAlertStore();
+      getZoomRaisedHands.mockResolvedValueOnce(['Ann']);
+      getZoomRaisedHands.mockResolvedValue(reason);
+      startZoomHandAlertWatcher();
+
+      // A share starting looks the same for a moment: nothing yet.
+      await vi.advanceTimersByTimeAsync(HAND_POLL_INTERVAL_MS);
+      expect(store.unseen).toBeNull();
+      expect(unseenNotices()).toHaveLength(0);
+
+      await vi.advanceTimersByTimeAsync(
+        HAND_UNSEEN_NOTICE_MS + HAND_UNSEEN_INTERVAL_MS,
+      );
+      expect(store.unseen).toBe(reason);
+      // Ann's hand may well still be up.
+      expect(store.raisedHands).toEqual(['Ann']);
+
+      await vi.advanceTimersByTimeAsync(
+        HAND_UNREADABLE_GRACE_MS + HAND_UNSEEN_INTERVAL_MS,
+      );
+      expect(store.raisedHands).toEqual([]);
+      expect(unseenNotices()).toHaveLength(1);
+      expect(unseenNotices()[0]?.[0]).toMatchObject({
+        caption: `zoom-hands-unseen-${reason}`,
+        message: 'zoom-hands-unseen',
+      });
+    },
+  );
+
+  it('takes the notice down as soon as the list can be read again', async () => {
+    const dismiss = vi.fn();
+    createTemporaryNotification.mockReturnValue(dismiss);
+    enableHandAlert();
+    const store = useHandAlertStore();
+    getZoomRaisedHands.mockResolvedValue('minimized');
+    startZoomHandAlertWatcher();
+    await vi.advanceTimersByTimeAsync(
+      HAND_UNSEEN_NOTICE_MS + HAND_UNSEEN_INTERVAL_MS,
+    );
+    expect(store.unseen).toBe('minimized');
+
+    getZoomRaisedHands.mockResolvedValue([]);
+    await vi.advanceTimersByTimeAsync(HAND_UNSEEN_INTERVAL_MS);
+    expect(store.unseen).toBeNull();
+    expect(dismiss).toHaveBeenCalledOnce();
+
+    // Minimized again in the same meeting: the popup says it, no new notice.
+    getZoomRaisedHands.mockResolvedValue('minimized');
+    await vi.advanceTimersByTimeAsync(
+      HAND_UNSEEN_NOTICE_MS + 2 * HAND_UNSEEN_INTERVAL_MS,
+    );
+    expect(store.unseen).toBe('minimized');
+    expect(unseenNotices()).toHaveLength(1);
   });
 });

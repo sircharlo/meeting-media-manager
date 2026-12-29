@@ -6,6 +6,7 @@ import type {
   ZoomCommandType,
   ZoomDiagnosis,
   ZoomFailureSnapshot,
+  ZoomHandsUnseen,
   ZoomKnownTitles,
   ZoomLayoutTargets,
   ZoomMeetingState,
@@ -849,17 +850,19 @@ export const isZoomReactButtonMissing = (result: ZoomCommandResult) =>
   result.error === 'react-button-not-found';
 
 /**
- * Who in the meeting has their hand raised, or null if Zoom's participants
- * list couldn't be read (no meeting, or the phrase isn't learned yet).
+ * Who in the meeting has their hand raised, or why that can't be told: no
+ * meeting, Zoom minimized or its participants list closed by the user (M³
+ * leaves both as they are), or a list that couldn't be read just now.
  */
 export const getZoomRaisedHands = async (): Promise<
-  'no-meeting' | 'unreadable' | string[]
+  'no-meeting' | 'unreadable' | string[] | ZoomHandsUnseen
 > => {
   const result = await runCommand({
     phrase: getSettings()?.zoomHandRaisedPhrase ?? null,
     type: 'raised-hands',
   });
   if (result.ok && result.raisedHands) return result.raisedHands;
+  if (result.ok && result.handsUnseen) return result.handsUnseen;
   // Not a meeting, or a list that can't be read just now (while a share
   // hides it, until its own window is open; the helper busy or restarting).
   return result.error === 'meeting-not-found' ? 'no-meeting' : 'unreadable';
