@@ -1151,6 +1151,7 @@ export const getMetadataFromMediaPath = async (
     native: {},
     nativeTyped: {},
     quality: { warnings: [] },
+    tracks: [],
   };
   try {
     return await readMediaMetadata(mediaPath, defaultMetadata);
