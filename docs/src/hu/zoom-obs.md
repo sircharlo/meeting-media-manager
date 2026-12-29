@@ -77,7 +77,7 @@ Ha lejátssza a programrész egy képét vagy videóját, az látható a tévén
 
 [Próbálja ki a böngészőjében](/zoom-display-setup-demo), hogy lássa, hogyan zajlik.
 
-Ha a Zoom be van állítva az M³-ban, minden programrésznél ott van ez a gomb, médiaelemek nélkül is, így olyan programrésznél is használhatja, amelyet nem választott ki. Ha bármelyik nap programrészeit ki szeretné választani, válassza a `app:extra-media`, majd a `app:zoom-parts` lehetőséget.
+Ha a Zoom be van állítva az M³-ban, minden programrésznél ott van ez a gomb, médiaelemek nélkül is, így olyan programrésznél is használhatja, amelyet nem választott ki. If nobody presents parts from Zoom in your congregation, turn off `app:zoomDisplaySetupHelp`: the buttons then only appear on days when you've chosen parts. Ha bármelyik nap programrészeit ki szeretné választani, válassza a `app:extra-media`, majd a `app:zoom-parts` lehetőséget.
 
 Ha az utolsó pillanatban derül ki, hogy egy előadó a Zoomon lesz, és a Zoom ablaka még nincs a tévén, válassza a `app:extra-media`, majd a `app:zoom-display-setup-run-again` lehetőséget.
 
@@ -86,3 +86,5 @@ Ez két Zoom-ablakkal működik a legjobban. A Zoom beállításaiban állítsa 
 ## Felemelt kezek {#raised-hands}
 
 A Zoom-értekezletkezelővel az M³ jelezni tudja, ki emeli fel a kezét, Ön pedig egy kattintással feloldhatja a némítását, majd újra elnémíthatja, és leengedheti a kezét. Kapcsolja be a [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert) beállítást. A nevek a színpadon lévő [időzítőn és táblagépen](/timer) is megjelenhetnek.
+
+M³ reads the hands in Zoom's participants list, so keep Zoom's window and that list open. The window can stay behind M³. If you minimize Zoom or close the list, M³ leaves them that way and tells you that it can't see raised hands.
