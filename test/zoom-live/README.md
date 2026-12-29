@@ -148,9 +148,10 @@ If Zoom's web client turns the test participant away on both runners, the
 run fails without an issue: everything else passed, and the next day's run
 tries again.
 
-A pull request that changes the check, these tests or M³'s Zoom code (the
-helper, `src/helpers/zoom*.ts` and the like) runs it too, but never opens
-issues. It tests more than the latest Zoom: the newest release of each of
+A pull request that changes the check, these tests or the Zoom code they load
+(the helper, `src/helpers/zoom.ts` and the few others in the workflow's `paths`)
+runs it too, but never opens issues. A helper the tests start to use goes in
+that list. It tests more than the latest Zoom: the newest release of each of
 the latest four minor versions (`ZOOM_MINOR_VERSIONS` in the workflow), such
 as 7.3.0, 7.2.5, 7.1.8 and 7.0.5, one after the other, as congregations don't
 all update Zoom at once. Zoom only says which version is the latest: the
