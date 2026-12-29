@@ -77,7 +77,7 @@ Kapag nag-play ka ng larawan o video ng bahagi, ipapakita ito ng TV, at saka bab
 
 [Subukan ito sa browser mo](/zoom-display-setup-demo) para makita kung paano ito gumagana.
 
-Kapag naka-set up na ang Zoom sa M³, may ganitong button ang bawat bahagi, kahit walang media, kaya magagamit mo rin ito para sa bahaging hindi mo pinili. Para piliin ang mga bahagi sa alinmang araw, piliin ang `app:extra-media`, saka ang `app:zoom-parts`.
+Kapag naka-set up na ang Zoom sa M³, may ganitong button ang bawat bahagi, kahit walang media, kaya magagamit mo rin ito para sa bahaging hindi mo pinili. If nobody presents parts from Zoom in your congregation, turn off `app:zoomDisplaySetupHelp`: the buttons then only appear on days when you've chosen parts. Para piliin ang mga bahagi sa alinmang araw, piliin ang `app:extra-media`, saka ang `app:zoom-parts`.
 
 Kung sa huling sandali ay malaman mong nasa Zoom ang tagapagsalita at wala pa sa TV ang window ng Zoom, piliin ang `app:extra-media`, saka ang `app:zoom-display-setup-run-again`.
 
@@ -86,3 +86,5 @@ Pinakamahusay itong gumagana kapag dalawa ang window ng Zoom. Sa mga setting ng 
 ## Mga nakataas na kamay {#raised-hands}
 
 Gamit ang Zoom Meeting Manager, masasabi sa iyo ng M³ kung sino ang nagtaas ng kamay, puwede mo siyang i-unmute sa isang click, at pagkatapos ay i-mute at ibaba ang kamay niya. I-on ang [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert). Puwede ring lumabas ang mga pangalan sa [timer at sa tablet](/timer) sa stage.
+
+M³ reads the hands in Zoom's participants list, so keep Zoom's window and that list open. The window can stay behind M³. If you minimize Zoom or close the list, M³ leaves them that way and tells you that it can't see raised hands.
