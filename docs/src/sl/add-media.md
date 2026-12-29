@@ -72,3 +72,5 @@ V meniju slike izberi `app:media-prepare`. S koleščkom miške povečaj sliko, 
 ## Shranjevanje multimedijske vsebine v mapo {#export}
 
 Če želiš imeti kopijo multimedijske vsebine za vsak shod, na primer na ključku USB, vklopi [`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export). M³ skrbi, da je vsebina mape posodobljena, in za vsak dan ustvari svojo mapo.
+
+M³ lahko tam tudi slike pretvori v videoposnetke, da lahko [vse predvajaš iz Zooma](/everyone-on-zoom), ko ves shod poteka na Zoomu.
