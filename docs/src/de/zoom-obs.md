@@ -77,7 +77,7 @@ Wenn Sie ein Bild oder Video des Programmpunkts wiedergeben, zeigt es der Bildsc
 
 [Probieren Sie es in Ihrem Browser aus](/zoom-display-setup-demo), um zu sehen, wie es abläuft.
 
-Sobald Zoom in M³ eingerichtet ist, hat jeder Programmpunkt diese Schaltfläche, auch ohne Medien. Sie können sie also auch für einen Programmpunkt verwenden, den Sie nicht ausgewählt haben. Um die Programmpunkte für einen beliebigen Tag auszuwählen, wählen Sie `app:extra-media` und dann `app:zoom-parts`.
+Sobald Zoom in M³ eingerichtet ist, hat jeder Programmpunkt diese Schaltfläche, auch ohne Medien. Sie können sie also auch für einen Programmpunkt verwenden, den Sie nicht ausgewählt haben. If nobody presents parts from Zoom in your congregation, turn off `app:zoomDisplaySetupHelp`: the buttons then only appear on days when you've chosen parts. Um die Programmpunkte für einen beliebigen Tag auszuwählen, wählen Sie `app:extra-media` und dann `app:zoom-parts`.
 
 Wenn sich in letzter Minute herausstellt, dass ein Redner per Zoom dabei ist, und das Zoom-Fenster noch nicht auf dem Bildschirm im Saal ist, wählen Sie `app:extra-media` und dann `app:zoom-display-setup-run-again`.
 
@@ -86,3 +86,5 @@ Das funktioniert am besten mit zwei Zoom-Fenstern. Stellen Sie dazu in den Zoom-
 ## Erhobene Hände {#raised-hands}
 
 Mit dem Zoom Meeting Manager kann M³ Ihnen sagen, wer die Hand hebt. Mit einem Klick heben Sie die Stummschaltung auf, und danach können Sie die Person wieder stummschalten und ihre Hand senken. Schalten Sie [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert) ein. Die Namen können auch auf dem [Timer und dem Tablet](/timer) auf der Bühne erscheinen.
+
+M³ reads the hands in Zoom's participants list, so keep Zoom's window and that list open. The window can stay behind M³. If you minimize Zoom or close the list, M³ leaves them that way and tells you that it can't see raised hands.
