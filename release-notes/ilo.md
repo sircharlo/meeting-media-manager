@@ -10,8 +10,8 @@ Para iti kompleto a listaan dagiti nabaliwan iti nagbaetan dagiti bersion, kitae
 
 - ✨ **Zoom Meeting Manager**: Luktam ti gimong, i-share-mo ti media, i-on wenno i-off-mo ti mikropono ken kamera, i-mute-mo ti amin, ken sungbatam dagiti nakangato nga ima iti Zoom uray iti macOS, aniaman ti lengguahe ti Zoom, babaen ti tulong ti setup assistant. Iti Windows latta laeng ti layout dagiti window. _(beta)_
 - ✨ **Timer ti Gimong**: Maala dagiti paset ti gimong iti tengnga ti lawas manipud iti workbook iti gimong para iti dayta a lawas, agraman dagiti paulo, bilang, ken kabayagda, imbes a saludsoden no mano ti paset ti tunggal seksion. Agtalinaed ti kabayag ken bilang dagiti paset a manual a nabaliwan.
-- ✨ **Listaan ti Media**: Nagrupo dagiti media ti gimong iti tengnga ti lawas iti sidong ti paulo ken kabayag ti paset ti workbook a pakainaiganda. Each part, the Congregation Bible Study included, has its section's color, and media that several parts use is listed under each of them.
-- ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts. Pictures that go with no paragraph, such as those of a box, are under **Boxes and other media**.
+- ✨ **Listaan ti Media**: Nagrupo dagiti media ti gimong iti tengnga ti lawas iti sidong ti paulo ken kabayag ti paset ti workbook a pakainaiganda. Ti tunggal paset, agraman ti Panagadal ti Kongregasion iti Biblia, ket addaan iti kolor ti seksionna, ket dagiti media nga us-usaren ti sumagmamano a paset ket nailista iti sidong ti tunggal maysa kadagitoy.
+- ✨ **Listaan ti Media**: Nagrupo dagiti ladawan ti Panagadal iti Pagwanawanan iti sidong dagiti parapo a pakainaiganda, kas kadagiti paset ti gimong iti tengnga ti lawas. Dagiti ladawan a saan a nainaig iti aniaman a parapo, kas kadagiti adda iti kahon, ket adda iti sidong ti paulo a **Dagiti kahon ken dadduma pay a media**.
 - ✨ **Listaan ti Media**: Usaren ti Panagadal iti Pagwanawanan ti kolor ti artikulo para iti dayta a lawas, kas iti magasin.
 
 ## v26.12.5
