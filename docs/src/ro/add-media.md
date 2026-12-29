@@ -72,3 +72,5 @@ Alege `app:media-prepare` în meniul imaginii. Mărește cu rotița mouse-ului, 
 ## Salvează conținutul media într-un dosar {#export}
 
 Ca să ai o copie a conținutului media de la fiecare întrunire, de exemplu pe un stick USB, activează opțiunea [`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export). M³ ține dosarul la zi, cu câte un subdosar pentru fiecare zi.
+
+Acolo, M³ poate și să transforme imaginile în videoclipuri, ca să [redai totul din Zoom](/everyone-on-zoom) când întreaga întrunire este pe Zoom.

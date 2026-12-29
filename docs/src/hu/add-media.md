@@ -72,3 +72,5 @@ Válassza a kép menüjében az `app:media-prepare` lehetőséget. Nagyítson az
 ## A média mentése mappába {#export}
 
 Ha szeretné, hogy minden összejövetel médiájáról legyen másolata, például egy USB-meghajtón, kapcsolja be az [`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export) beállítást. Az M³ naprakészen tartja a mappát, minden naphoz külön almappával.
+
+Az M³ ott a képeket is videóvá tudja alakítani, hogy [mindent a Zoomból játsszon le](/everyone-on-zoom), amikor az egész összejövetel Zoomon van.

@@ -10,6 +10,8 @@ M³ peut montrer les médias à ceux qui assistent à la réunion sur Zoom en m�
 - **OBS Studio envoie la vidéo de la salle à Zoom** : [connectez M³ à OBS Studio](#obs). Il change de scène pour vous, mais ne transmet pas le son.
 - **OBS Studio, mais les vidéos sont saccadées ou sans son sur Zoom** : utilisez les deux. [OBS Studio montre les images et Zoom partage les vidéos](#both).
 
+Si personne n'est à la salle du Royaume, vous n'avez peut-être besoin de rien de tout cela : voir [Quand tout le monde est sur Zoom](/everyone-on-zoom).
+
 ## Gestionnaire de réunions Zoom {#zoom-manager}
 
 Sous Windows et macOS, M³ peut actionner les boutons de Zoom pour vous : ouvrir la réunion, activer le microphone et la caméra, couper le son de tout le monde quand la réunion commence, permettre à chacun de le réactiver ensuite, partager les médias et vous signaler les mains levées. La disposition des fenêtres n'est possible que sous Windows. La première fois que Zoom partage le son sur un Mac, il peut demander le mot de passe administrateur du Mac, pour installer son périphérique audio. Cette fonction est récente et encore en version bêta.

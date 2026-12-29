@@ -72,3 +72,5 @@ Piliem ti `app:media-prepare` iti menu ti ladawan. Ag-zoom-ka babaen ti wheel ti
 ## Idulin ti media iti folder {#export}
 
 Tapno maaddaanka iti kopia ti media ti tunggal gimong, kas pagarigan iti USB drive, i-on-mo ti [`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export). Kanayon nga i-update ti M³ ti folder, nga addaan iti maysa a folder iti tunggal aldaw.
+
+Mabalin met a pagbalinen ti M³ a video dagiti ladawan sadiay, tapno [mai-play ti amin manipud iti Zoom](/everyone-on-zoom) no adda iti Zoom ti intero a gimong.

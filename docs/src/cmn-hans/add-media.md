@@ -72,3 +72,5 @@ M³ 无法知道会发表哪一篇演讲，所以需要你自己添加它的媒�
 ## 把媒体保存到文件夹 {#export}
 
 如果想为每次聚会的媒体保存一份副本，例如存到 U 盘，请开启[`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export)。M³ 会让其中的内容保持最新，每天一个子文件夹。
+
+M³ 还可以在那里把图片转换成视频，这样当整个聚会都在 Zoom 上举行时，就能[从 Zoom 播放所有内容](/everyone-on-zoom)。

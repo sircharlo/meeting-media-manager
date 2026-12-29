@@ -72,3 +72,5 @@ Dropbox，OneDrive，iCloud Drive，Google Driveのフォルダーを使うと�
 ## メディアをフォルダーに保存する {#export}
 
 USBメモリーなどに各集会のメディアのコピーを残しておくには，[`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export)をオンにします。M³は1日ごとに1つのフォルダーを作り，いつも最新の状態に保ちます。
+
+集会全体がZoomで開かれるときに[すべてをZoomから再生](/everyone-on-zoom)できるよう，M³はそこで画像を動画に変換することもできます。

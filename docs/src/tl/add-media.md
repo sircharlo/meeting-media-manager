@@ -72,3 +72,5 @@ Piliin ang `app:media-prepare` sa menu ng larawan. Mag-zoom gamit ang mouse whee
 ## I-save ang media sa isang folder {#export}
 
 Para magkaroon ng kopya ng media ng bawat pulong, halimbawa sa USB drive, i-on ang [`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export). Pinananatiling updated ng M³ ang folder, na may isang folder para sa bawat araw.
+
+Kaya rin ng M³ na gawing video ang mga larawan doon, para [ma-play ang lahat mula sa Zoom](/everyone-on-zoom) kapag nasa Zoom ang buong pulong.

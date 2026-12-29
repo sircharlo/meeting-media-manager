@@ -72,3 +72,5 @@ Kies `app:media-prepare` in het menu van de afbeelding. Zoom in met het muiswiel
 ## De media in een map opslaan {#export}
 
 Wil je een kopie van de media van elke vergadering hebben, bijvoorbeeld op een USB-stick, zet dan [`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export) aan. M³ houdt de map bij, met een map per dag.
+
+M³ kan daar ook de afbeeldingen omzetten in video's, om [alles vanuit Zoom af te spelen](/everyone-on-zoom) als de hele vergadering op Zoom is.

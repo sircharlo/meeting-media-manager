@@ -72,3 +72,5 @@ Chagua `app:media-prepare` kwenye menyu ya picha. Kuza kwa gurudumu la kipanya, 
 ## Hifadhi media kwenye folda {#export}
 
 Ili uwe na nakala ya media ya kila mkutano, kwa mfano kwenye USB, washa [`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export). M³ husasisha folda hiyo kila wakati, ikiwa na folda moja kwa kila siku.
+
+M³ inaweza pia kubadilisha picha ziwe video humo, ili [ucheze kila kitu kutoka Zoom](/everyone-on-zoom) mkutano wote unapokuwa kwenye Zoom.

@@ -10,6 +10,8 @@ Mabalin nga ipakita ti M³ ti media kadagiti tumabtabuno iti Zoom a kagiddan ti 
 - **Ti OBS Studio ti mangitultulod iti video ti Kingdom Hall iti Zoom**: [ikonektam ti M³ iti OBS Studio](#obs). Sukatanna dagiti scene para kenka, ngem saanna nga itulod ti uni.
 - **OBS Studio, ngem saan a nasayaat ti panagandar dagiti video wenno awan ti unida iti Zoom**: usarem dagiti dua. [Ipakita ti OBS Studio dagiti ladawan ket i-share ti Zoom dagiti video](#both).
 
+No awan ti tao iti Kingdom Hall, mabalin a dimo kasapulan ti aniaman kadagitoy: kitaem ti [No adda iti Zoom ti amin](/everyone-on-zoom).
+
 ## Zoom Meeting Manager {#zoom-manager}
 
 Iti Windows ken macOS, mabalin a ti M³ ti mangpindot kadagiti button ti Zoom para kenka: luktanna ti gimong, i-on-na ti mikropono ken kamera, i-mute-na ti amin no mangrugi ti gimong, palubosanna ida nga ag-unmute kalpasanna, i-share-na ti media, ken ibagana kenka no adda mangitag-ay iti imana. Iti Windows laeng a mabalin nga urnosen dagiti window. Iti umuna a panag-share ti Zoom iti uni iti Mac, mabalin a dawatenna ti administrator password ti Mac, tapno ma-install ti audio device-na. Baro daytoy ken beta pay laeng.

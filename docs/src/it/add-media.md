@@ -72,3 +72,5 @@ Scegli `app:media-prepare` nel menu dell'immagine. Ingrandiscila con la rotellin
 ## Salvare i media in una cartella {#export}
 
 Per avere una copia dei media di ogni adunanza, per esempio su una chiavetta USB, attiva l'opzione [`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export). M³ tiene aggiornata la cartella, con una cartella per ogni giorno.
+
+Lì M³ può anche trasformare le immagini in video, per [riprodurre tutto da Zoom](/everyone-on-zoom) quando l'intera adunanza è su Zoom.

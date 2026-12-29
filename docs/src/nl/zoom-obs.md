@@ -10,6 +10,8 @@ M³ kan de media tegelijk op de tv tonen en aan degenen die de vergadering via Z
 - **OBS Studio stuurt het beeld van de zaal naar Zoom**: [verbind M³ met OBS Studio](#obs). M³ wisselt dan van scène voor je, maar geeft het geluid niet door.
 - **OBS Studio, maar de video's haperen of hebben geen geluid op Zoom**: gebruik beide. [OBS Studio toont de afbeeldingen en Zoom deelt de video's](#both).
 
+Als er niemand in de Koninkrijkszaal is, heb je dit misschien allemaal niet nodig: zie [Als iedereen op Zoom is](/everyone-on-zoom).
+
 ## Zoom-vergaderbeheerder {#zoom-manager}
 
 Op Windows en macOS kan M³ de knoppen van Zoom voor je bedienen: de vergadering openen, de microfoon en de camera aanzetten, iedereen dempen als de vergadering begint, deelnemers daarna toestaan hun dempen op te heffen, de media delen en je opgestoken handen melden. De vensters schikken kan alleen op Windows. De eerste keer dat Zoom geluid deelt op een Mac, vraagt het misschien om het beheerderswachtwoord van de Mac, om zijn audioapparaat te installeren. Deze functie is nieuw en nog in bèta.

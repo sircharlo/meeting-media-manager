@@ -72,3 +72,5 @@ Wählen Sie im Menü des Bildes `app:media-prepare`. Zoomen Sie mit dem Mausrad 
 ## Die Medien in einem Ordner speichern {#export}
 
 Um eine Kopie der Medien jeder Zusammenkunft zu haben, zum Beispiel auf einem USB-Stick, schalten Sie [`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export) ein. M³ hält den Ordner aktuell, mit einem Unterordner für jeden Tag.
+
+M³ kann dort auch die Bilder in Videos umwandeln, damit Sie [alles in Zoom abspielen](/everyone-on-zoom) können, wenn die ganze Zusammenkunft über Zoom stattfindet.

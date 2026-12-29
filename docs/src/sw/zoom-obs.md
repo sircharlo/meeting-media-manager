@@ -10,6 +10,8 @@ M³ inaweza kuwaonyesha media wale wanaohudhuria kupitia Zoom wakati uleule inap
 - **OBS Studio hutuma video ya jumba kwenye Zoom**: [unganisha M³ na OBS Studio](#obs). Hukubadilishia scene, lakini haipitishi sauti.
 - **OBS Studio, lakini video zinakwama-kwama au hazina sauti kwenye Zoom**: tumia zote mbili. [OBS Studio huonyesha picha na Zoom hushiriki video](#both).
 
+Ikiwa hakuna mtu kwenye Jumba la Ufalme, huenda usihitaji lolote kati ya haya: ona [Wakati kila mtu yuko kwenye Zoom](/everyone-on-zoom).
+
 ## Kidhibiti cha Mikutano cha Zoom {#zoom-manager}
 
 Kwenye Windows na macOS, M³ inaweza kukubonyezea vitufe vya Zoom: kufungua mkutano, kuwasha maikrofoni na kamera, kunyamazisha kila mtu mkutano unapoanza, kuwaruhusu waondoe ukimya baadaye, kushiriki media, na kukujulisha kuhusu mikono iliyoinuliwa. Kupanga madirisha kunawezekana kwenye Windows tu. Mara ya kwanza Zoom inaposhiriki sauti kwenye Mac, inaweza kuomba nenosiri la msimamizi wa Mac hiyo, ili kusakinisha kifaa chake cha sauti. Ni kipya na bado kiko katika beta.

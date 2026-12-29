@@ -10,6 +10,8 @@ M³ lahko multimedijsko vsebino hkrati prikazuje na televizorju in udeležencem,
 - **OBS Studio pošilja videoposnetek iz kraljestvene dvorane v Zoom**: [poveži M³ z OBS Studiem](#obs). Ta namesto tebe preklaplja med prizori, vendar ne prenaša zvoka.
 - **Uporabljate OBS Studio, vendar se videoposnetki v Zoomu ne predvajajo tekoče ali so brez zvoka**: uporabi oba programa. [OBS Studio prikazuje slike, Zoom pa deli videoposnetke](#both).
 
+Če v kraljestveni dvorani ni nikogar, morda ničesar od tega ne potrebuješ: glej [Ko so vsi na Zoomu](/everyone-on-zoom).
+
 ## Upravitelj Zoom shodov {#zoom-manager}
 
 V sistemih Windows in macOS lahko M³ namesto tebe upravlja gumbe v Zoomu: odpre shod, vklopi mikrofon in kamero, ob začetku shoda utiša vse udeležence, jim pozneje dovoli, da si znova vklopijo mikrofon, deli multimedijsko vsebino in te obvešča o dvignjenih rokah. Samodejno razporejanje oken je na voljo samo v sistemu Windows. Ko Zoom na Macu prvič deli zvok, bo morda zahteval skrbniško geslo za namestitev zvočne naprave. To je nova funkcija, ki je še v beta različici.

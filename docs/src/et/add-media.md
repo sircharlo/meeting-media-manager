@@ -72,3 +72,5 @@ Vali pildi menüüst `app:media-prepare`. Suurenda hiirerattaga ja lohista siis 
 ## Salvesta meedia kausta {#export}
 
 Kui tahad iga koosoleku meediast koopiat, näiteks USB-mälupulgale, lülita sisse [`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export). M³ hoiab kausta ajakohasena ja iga päeva jaoks on seal eraldi kaust.
+
+M³ saab seal ka pildid videoteks teha, et [kõik Zoomist esitada](/everyone-on-zoom), kui kogu koosolek on Zoomis.
