@@ -185,9 +185,13 @@ Mac app, with an issue label of its own (`zoom-compat-macos`). What differs:
 - The microphone's and the camera's names are those in Zoom's menu bar
   ("Mute audio"), not its toolbar's.
 - Its older versions come from Homebrew's history of the Zoom cask.
+- It runs on GitHub's Macs, and on Groundbox's only for the versions those
+  couldn't run: when no Mac picks the job up within 15 minutes, its runner dies,
+  or Zoom can't be set up on it. Tests that ran and failed aren't run again
+  there. The tests themselves are in `.github/workflows/zoom-live-macos.yml`.
 - A pull request only runs it when it changes the Mac helper or the check, as
-  minutes on the Mac runners are few: run it by hand, with "all minors", for a
-  change to what both systems share.
+  Mac runners are few: run it by hand, with "all minors", for a change to what
+  both systems share.
 - `scripts/zoom-live/mac-tool.swift` is its stand-in media window and its hands
   (`mac.ts`), and `scripts/zoom-ci/zoom-act-mac.sh` starts Zoom, joins and
   claims host.
