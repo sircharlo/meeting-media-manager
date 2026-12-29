@@ -72,3 +72,5 @@ Nō te ha’uti fa’ahou i te video tā’āto’a, ’a pata i ni’a i `app:r
 ## Vaiiho i te media i roto i te hō’ē pu’e ’ite {#export}
 
 Nō te fāna’o i te hō’ē putu’ite nō te media o te putuputura’a tāta’itahi, i ni’a i te hō’ē USB ’ei hi’ora’a, ’a fa’atupu i te fa’anahora’a [`app:enableMediaAutoExport`](/settings-guide#enable-media-auto-export). E fa’a’āpī noa M³ i te pu’e ’ite, hō’ē pu’e ’ite nō te mahana tāta’itahi.
+
+E nehenehe ato’a iā M³ e fa’ariro i te mau hōho’a ’ei video i reira, nō te [ha’uti i te mau mea ato’a nā roto iā Zoom](/everyone-on-zoom) ’ia vai te putuputura’a tā’āto’a i ni’a iā Zoom.
