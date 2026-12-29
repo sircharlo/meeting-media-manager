@@ -113,13 +113,12 @@ describe('MediaList meeting parts', () => {
     day().program = PROGRAM;
     await nextTick();
 
-    expect(headings(wrapper)).toHaveLength(1);
-    expect(headings(wrapper)[0]).toContain('7. A Talk');
-    expect(wrapper.findAll('.media-part')).toHaveLength(3);
-    // The study is all in one group, which has the title itself.
-    expect(
-      wrapper.findAllComponents(MediaGroup).map((g) => g.props('part')?.title),
-    ).toEqual([undefined, '8. A Study']);
+    // The study too, though all its media is in one group.
+    expect(headings(wrapper)).toEqual([
+      expect.stringMatching(/^7\. A Talk.*15 min\.$/),
+      expect.stringMatching(/^8\. A Study.*30 min\.$/),
+    ]);
+    expect(wrapper.findAll('.media-part')).toHaveLength(4);
   });
 
   it("shows the study's paragraphs as headings, following a changed tag", async () => {
@@ -130,21 +129,35 @@ describe('MediaList meeting parts', () => {
       { ...item('song', 1), tag: { type: 'song', value: 16 } },
       { ...item('a', 2), tag: { type: 'paragraph', value: 6 } },
       { ...item('b', 3), tag: { type: 'paragraph', value: '9, 11' } },
+      { ...item('closing', 34), tag: { type: 'song', value: 154 } },
+      item('box-1', 79),
+      item('box-2', 80),
     ];
     const wrapper = mountList();
 
-    expect(headings(wrapper)).toEqual(['Paragraph 6', 'Paragraphs 9, 11']);
+    expect(headings(wrapper)).toEqual([
+      'Paragraph 6',
+      'Paragraphs 9, 11',
+      'Boxes and other media',
+    ]);
     const rows = wrapper.findAllComponents(MediaItemRow);
     // The row leaves out the number that its heading gives.
     expect(rows.map((row) => row.props('paragraphInHeading'))).toEqual([
       false,
       true,
       true,
+      false,
+      false,
+      false,
     ]);
 
     rows[1]?.vm.$emit('update:tag', { type: 'paragraph', value: 7 });
     await nextTick();
-    expect(headings(wrapper)).toEqual(['Paragraph 7', 'Paragraphs 9, 11']);
+    expect(headings(wrapper)).toEqual([
+      'Paragraph 7',
+      'Paragraphs 9, 11',
+      'Boxes and other media',
+    ]);
   });
 
   it("lists the media without headings when the program can't be used", () => {

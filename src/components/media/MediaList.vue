@@ -61,17 +61,16 @@
           -->
           <div
             :class="{
-              'media-part': isInPartBand(element),
+              'media-part': !!partPlaces[element.uniqueId],
               'media-part--first': partPlaces[element.uniqueId]?.first,
               'media-part--last': partPlaces[element.uniqueId]?.last,
             }"
             :style="getPartStyle(element)"
           >
             <MediaPartLabel
-              v-if="
-                isInPartBand(element) && partPlaces[element.uniqueId]?.first
-              "
+              v-if="partPlaces[element.uniqueId]?.first"
               class="media-part-heading"
+              :other="partPlaces[element.uniqueId]?.other"
               :paragraphs="partPlaces[element.uniqueId]?.paragraphs"
               :part="partPlaces[element.uniqueId]?.part"
             />
@@ -111,11 +110,6 @@
               :expanded="expandedGroups[element.uniqueId] ?? false"
               :is-dragging="isDragging"
               :media-filter-terms="mediaFilterTerms"
-              :part="
-                partPlaces[element.uniqueId]?.onlyGroup
-                  ? partPlaces[element.uniqueId]?.part
-                  : undefined
-              "
               :selected="selectedMediaItems?.includes(element.uniqueId)"
               :selected-media-items="selectedMediaItems"
               @item-clicked="
@@ -340,11 +334,6 @@ function handleWatchedMediaPersistence() {
       },
     });
   }
-}
-
-function isInPartBand(item: MediaItemType) {
-  const place = partPlaces.value[item.uniqueId];
-  return !!place && !place.onlyGroup;
 }
 
 /**

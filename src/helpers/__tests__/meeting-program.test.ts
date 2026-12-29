@@ -228,11 +228,11 @@ describe('getMediaPartPlaces', () => {
     media(pid, { uniqueId: id, ...changes });
   const own = (id: string, changes: Partial<MediaItem> = {}) =>
     item(id, 0, { source: 'additional', ...changes });
-  /** "id:part", with [ and ] where a band starts and ends, G for a group. */
+  /** "id:part", with [ and ] where a band starts and ends. */
   const describePlaces = (items: MediaItem[], day = createDay()) =>
     Object.entries(getMediaPartPlaces(day, items)).map(
-      ([id, { first, last, onlyGroup, part }]) =>
-        `${first ? '[' : ''}${id}:${part?.part}${last ? ']' : ''}${onlyGroup ? 'G' : ''}`,
+      ([id, { first, last, part }]) =>
+        `${first ? '[' : ''}${id}:${part?.part}${last ? ']' : ''}`,
     );
 
   it('puts the neighbors of a part together', () => {
@@ -246,14 +246,14 @@ describe('getMediaPartPlaces', () => {
     ).toEqual(['[a:treasures', 'b:treasures]', '[c:lac-1]']);
   });
 
-  it("names a part's only group in its own header", () => {
+  it('gives a part with only a group its own band', () => {
     expect(
       describePlaces([
         item('g', 13, { children: [item('x', 0)] }),
         item('h', 15, { children: [item('y', 0)] }),
         item('i', 15),
       ]),
-    ).toEqual(['[g:ayfm-1]G', '[h:ayfm-2', 'i:ayfm-2]']);
+    ).toEqual(['[g:ayfm-1]', '[h:ayfm-2', 'i:ayfm-2]']);
   });
 
   it("keeps the user's media between two items of a part, not after them", () => {
@@ -306,9 +306,9 @@ describe('getMediaPartPlaces', () => {
       'wt',
     );
     expect(
-      Object.entries(places).map(([id, { first, last, paragraphs }]) => [
+      Object.entries(places).map(([id, { first, last, other, paragraphs }]) => [
         id,
-        paragraphs,
+        other ? 'other' : paragraphs,
         first,
         last,
       ]),
@@ -317,7 +317,14 @@ describe('getMediaPartPlaces', () => {
       ['video', '6', false, false],
       ['b', '6', false, true],
       ['c', '9, 11-12', true, true],
+      ['box', 'other', true, true],
     ]);
+  });
+
+  it("gives the study's media no heading when it has no paragraphs at all", () => {
+    expect(
+      getMediaPartPlaces(createDay(), [item('a', 11), item('b', 19)], 'wt'),
+    ).toEqual({});
   });
 
   it('gives none without a program or its titles', () => {

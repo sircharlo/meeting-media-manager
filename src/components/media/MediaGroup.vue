@@ -83,7 +83,6 @@
             { 'has-drag-handle': currentSettings?.showMediaDragHandle },
           ]"
         >
-          <MediaPartLabel v-if="part" :part="part" />
           <div class="group-header-title">
             <!-- eslint-disable-next-line vue/no-v-html -->
             <span v-html="sanitize(element.extractCaption || '')"></span>
@@ -189,7 +188,7 @@
 </template>
 
 <script setup lang="ts">
-import type { MediaItem as MediaItemType, MeetingProgramPart } from 'src/types';
+import type { MediaItem as MediaItemType } from 'src/types';
 
 import { useEventListener } from '@vueuse/core';
 import DOMPurify from 'dompurify';
@@ -203,7 +202,6 @@ import { useI18n } from 'vue-i18n';
 
 import MediaItem from './MediaItem.vue';
 import MediaMoveMenuItem from './MediaMoveMenuItem.vue';
-import MediaPartLabel from './MediaPartLabel.vue';
 
 const { sanitize } = DOMPurify;
 
@@ -217,8 +215,6 @@ const props = defineProps<{
   expanded: boolean;
   isDragging?: boolean;
   mediaFilterTerms?: string[];
-  /** The meeting part the group is all the media of, to name in its header. */
-  part?: MeetingProgramPart;
   selected?: boolean;
   selectedMediaItems?: string[];
 }>();

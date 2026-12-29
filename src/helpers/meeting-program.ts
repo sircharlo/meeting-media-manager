@@ -318,18 +318,17 @@ export const getPartSection = (
 export interface MediaPartPlace {
   first: boolean;
   last: boolean;
-  /**
-   * The part has only this group of media here: its title goes in the group's
-   * own header, rather than over a box in a box.
-   */
-  onlyGroup: boolean;
+  /** Media of the study article that goes with no paragraph, such as a box's. */
+  other?: boolean;
   /** The paragraphs of the study article: 6, "11-12", "5, 8, 12". */
   paragraphs?: string;
   part?: MeetingProgramPart;
 }
 
 /** What a band of neighbors has in common, and the key that tells it. */
-type MediaBand = Pick<MediaPartPlace, 'paragraphs' | 'part'> & { key: string };
+type MediaBand = Pick<MediaPartPlace, 'other' | 'paragraphs' | 'part'> & {
+  key: string;
+};
 
 const isHiddenFromList = (item: MediaItem) =>
   !!item.hidden ||
@@ -360,6 +359,23 @@ const getParagraphBand = (item: MediaItem): MediaBand | undefined => {
   if (item.tag?.type !== 'paragraph' || !item.tag.value) return undefined;
   const paragraphs = String(item.tag.value);
   return { key: paragraphs, paragraphs };
+};
+
+/**
+ * The study article's media, by paragraph. What goes with none, such as a
+ * box's pictures, has a band of its own, when the article's other media does
+ * have paragraphs: otherwise they couldn't be read, and it says nothing.
+ */
+const getStudyBand = (items: MediaItem[]) => {
+  const hasParagraphs = items.some((item) => getParagraphBand(item));
+  return (item: MediaItem): MediaBand | undefined => {
+    const band = getParagraphBand(item);
+    if (band || !hasParagraphs) return band;
+    if (item.source !== 'dynamic' || item.tag?.type === 'song') {
+      return undefined;
+    }
+    return { key: 'other', other: true };
+  };
 };
 
 /** The bands of neighbors in a list, in its order. */
@@ -401,18 +417,20 @@ export const getMediaPartPlaces = (
   items: MediaItem[],
   sectionId?: MediaSectionIdentifier,
 ): Record<string, MediaPartPlace> => {
+  const shownItems = items.filter((item) => !isHiddenFromList(item));
   const runs = getMediaBands(
-    items.filter((item) => !isHiddenFromList(item)),
-    sectionId === 'wt' ? getParagraphBand : (item) => getPartBand(day, item),
+    shownItems,
+    sectionId === 'wt'
+      ? getStudyBand(shownItems)
+      : (item) => getPartBand(day, item),
   );
   const places: Record<string, MediaPartPlace> = {};
   for (const { band, items: runItems } of runs) {
-    const onlyGroup = runItems.length === 1 && !!runItems[0]?.children;
     runItems.forEach((item, index) => {
       places[item.uniqueId] = {
         first: index === 0,
         last: index === runItems.length - 1,
-        onlyGroup,
+        other: band.other,
         paragraphs: band.paragraphs,
         part: band.part,
       };
