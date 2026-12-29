@@ -14,6 +14,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 ### 🐞 Bug Fixes
 
 - 🐞 **Media Export**: Keep the pictures exported as MP4 within 1920 × 1080 pixels, the most Zoom takes when it shares a video file, whatever their shape. Those already exported at a larger size are made again.
+- 🐞 **Public Talk Media**: Say when the chosen S-34 file is damaged and has to be copied or downloaded again, instead of loading without end, and keep the S-34 already in use until the new one could be read.
 
 ## v26.12.6
 

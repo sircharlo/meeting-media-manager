@@ -110,7 +110,12 @@ import BaseDialog from 'components/dialog/BaseDialog.vue';
 import LiquidSpinner from 'components/ui/LiquidSpinner.vue';
 import { storeToRefs } from 'pinia';
 import { errorCatcher } from 'src/helpers/error-catcher';
-import { stageUserJwpubForRead, unzipJwpub } from 'src/helpers/jw-media';
+import {
+  replaceUnzippedJwpub,
+  stageUserJwpubForRead,
+} from 'src/helpers/jw-media';
+import { createTemporaryNotification } from 'src/helpers/notifications';
+import { isIncompleteZipError } from 'src/shared/filesystem-errors';
 import { getPublicationsPath } from 'src/utils/fs';
 import { findDb } from 'src/utils/sqlite';
 import { useCurrentStateStore } from 'stores/current-state';
@@ -177,21 +182,45 @@ const populatePublicTalks = async () => {
   if (PublicationInfos[0]) s34Info.value = PublicationInfos[0];
 };
 
+/**
+ * Tells the user the file couldn't be used. Only a good copy of a damaged one
+ * helps (MMM-V2-3QW), so say that.
+ */
+const notifyS34NotRead = (error: unknown, filepath: string) => {
+  const name = basename(filepath);
+  const damaged = isIncompleteZipError(error);
+  createTemporaryNotification({
+    caption: damaged ? t('media-cannot-open-notice-caption', 1) : name,
+    message: damaged
+      ? t('media-cannot-open-notice', { name })
+      : t('fileProcessError'),
+    timeout: 15_000,
+    type: 'negative',
+  });
+};
+
 const browse = async () => {
   const s34FileSelection = await openFileDialog(true, 'jwpub');
   if (!s34FileSelection?.filePaths.length) return;
-  s34File.value = s34FileSelection.filePaths[0];
+  const chosenFile = s34FileSelection.filePaths[0];
+  s34File.value = chosenFile;
   if (!s34Dir.value) {
     await setS34Info();
   }
-  if (s34Dir.value && s34File.value) {
+  if (s34Dir.value && chosenFile) {
     try {
       await ensureDir(s34Dir.value);
-      const stagedS34File = await stageUserJwpubForRead(s34File.value);
-      if (!stagedS34File) return;
-      await unzipJwpub(stagedS34File, s34Dir.value, true);
+      const stagedS34File = await stageUserJwpubForRead(chosenFile);
+      if (!stagedS34File) {
+        // Already told the user why; don't leave the picker loading.
+        s34File.value = undefined;
+        return;
+      }
+      await replaceUnzippedJwpub(stagedS34File, s34Dir.value);
       void populatePublicTalks();
     } catch (error) {
+      notifyS34NotRead(error, chosenFile);
+      s34File.value = undefined;
       errorCatcher(error, {
         contexts: {
           fn: {

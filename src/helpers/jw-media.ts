@@ -1719,6 +1719,30 @@ export const unzipJwpub = async (
 };
 
 /**
+ * Unpacks a JWPUB the user picked over the one already in `outputPath`, which
+ * stays as it was if the new one can't be unpacked (MMM-V2-3QW).
+ * @param stagedJwpubPath M³'s copy of the file, from stageUserJwpubForRead. Its
+ * folder is removed afterwards.
+ * @param outputPath The folder to replace.
+ */
+export const replaceUnzippedJwpub = async (
+  stagedJwpubPath: string,
+  outputPath: string,
+) => {
+  const stagingDir = dirname(stagedJwpubPath);
+  const trialPath = join(stagingDir, 'trial');
+  try {
+    await unzipJwpub(stagedJwpubPath, trialPath);
+    // Unpacked again rather than moved: Windows refuses to move a folder
+    // while an antivirus is still reading one of its files.
+    await remove(trialPath).catch(() => undefined);
+    await unzipJwpub(stagedJwpubPath, outputPath, true);
+  } finally {
+    await remove(stagingDir).catch(() => undefined);
+  }
+};
+
+/**
  * Takes the items of a file about to be replaced off the date's media list:
  * the one imported under its name, and any other that plays it (an item
  * converted to play on this computer keeps its original file's id).
