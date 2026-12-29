@@ -10,8 +10,8 @@ A verziók közötti változások teljes listáját megtalálja a GitHubon talá
 
 - ✨ **Zoom-értekezletkezelő**: Nyissa meg az értekezletet, ossza meg a médiát, kapcsolja a mikrofont és a kamerát, némítson el mindenkit, és kezelje a felemelt kezeket a Zoomban macOS-en is, bármilyen nyelvű a Zoom, a beállítási segéd segítségével. Az ablakelrendezés továbbra is csak Windowson érhető el. _(béta)_
 - ✨ **Összejöveteli időzítő**: A hét közbeni összejövetel programrészei a heti munkafüzetből származnak, a címükkel, a számukkal és a hosszukkal együtt, így nem kell megadni, hány programrész van az egyes szakaszokban. A programrészek kézzel módosított hossza és száma megmarad.
-- ✨ **Médialista**: A hét közbeni összejövetel médiaelemei annak a munkafüzetbeli programrésznek a címe és hossza alatt vannak csoportosítva, amelyikhez tartoznak. Each part, the Congregation Bible Study included, has its section's color, and media that several parts use is listed under each of them.
-- ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts. Pictures that go with no paragraph, such as those of a box, are under **Boxes and other media**.
+- ✨ **Médialista**: A hét közbeni összejövetel médiaelemei annak a munkafüzetbeli programrésznek a címe és hossza alatt vannak csoportosítva, amelyikhez tartoznak. Minden programrész, a gyülekezeti bibliatanulmányozás is, a saját szakaszának a színét kapja, a több programrészhez is használt médiaelemek pedig mindegyik alatt szerepelnek.
+- ✨ **Médialista**: Az Őrtorony-tanulmányozás képei azok alatt a bekezdések alatt vannak csoportosítva, amelyekhez tartoznak, ahogyan a hét közbeni összejövetel programrészei is. Azok a képek, amelyek egyik bekezdéshez sem tartoznak, például egy kiemelt rész képei, a **Kiemelt részek és egyéb média** alatt találhatók.
 - ✨ **Médialista**: Az Őrtorony-tanulmányozás a heti cikk színét kapja, ahogyan a folyóiratban.
 
 ## v26.12.5

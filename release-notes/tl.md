@@ -10,8 +10,8 @@ Para makita ang buong listahan ng mga pagbabago sa pagitan ng mga bersiyon, ting
 
 - ✨ **Zoom Meeting Manager**: Buksan ang meeting, i-share ang media, i-on o i-off ang mikropono at camera, i-mute ang lahat, at tugunan ang mga nakataas na kamay sa Zoom sa macOS din, anuman ang wika ng Zoom, sa tulong ng setup assistant. Sa Windows pa rin lang available ang layout ng window. _(beta)_
 - ✨ **Timer ng Pulong**: Kinukuha ang mga bahagi ng pulong sa gitnang sanlinggo mula sa workbook para sa linggong iyon, kasama ang mga pamagat, bilang, at haba ng mga ito, sa halip na itanong kung ilan ang bahagi sa bawat seksiyon. Pinananatili ang haba at bilang ng mga bahagi na manu-manong binago.
-- ✨ **Listahan ng Media**: Nakagrupo ang media ng pulong sa gitnang sanlinggo sa ilalim ng pamagat at haba ng bahagi sa workbook kung saan ito kabilang. Each part, the Congregation Bible Study included, has its section's color, and media that several parts use is listed under each of them.
-- ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts. Pictures that go with no paragraph, such as those of a box, are under **Boxes and other media**.
+- ✨ **Listahan ng Media**: Nakagrupo ang media ng pulong sa gitnang sanlinggo sa ilalim ng pamagat at haba ng bahagi sa workbook kung saan ito kabilang. Ang bawat bahagi, pati na ang Pag-aaral ng Kongregasyon sa Bibliya, ay may kulay ng seksiyon nito, at ang media na ginagamit sa ilang bahagi ay nakalista sa ilalim ng bawat isa sa mga ito.
+- ✨ **Listahan ng Media**: Nakagrupo ang mga larawan ng Pag-aaral sa Bantayan sa ilalim ng mga parapo kung saan kabilang ang mga ito, gaya ng mga bahagi ng pulong sa gitnang sanlinggo. Ang mga larawang hindi kabilang sa anumang parapo, gaya ng nasa isang kahon, ay nasa ilalim ng **Mga kahon at iba pang media**.
 - ✨ **Listahan ng Media**: Ginagamit ng Pag-aaral sa Bantayan ang kulay ng artikulo para sa linggong iyon, gaya ng nasa magasin.
 
 ## v26.12.5
