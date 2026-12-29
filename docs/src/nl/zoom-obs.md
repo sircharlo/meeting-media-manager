@@ -77,7 +77,7 @@ Als je een afbeelding of video van het onderdeel afspeelt, toont de tv die en da
 
 [Probeer het in je browser](/zoom-display-setup-demo) om te zien hoe het gaat.
 
-Zodra Zoom in M³ is ingesteld, heeft elk onderdeel deze knop, ook zonder media, dus je kunt hem ook gebruiken voor een onderdeel dat je niet hebt gekozen. Om de onderdelen voor een willekeurige dag te kiezen, kies je `app:extra-media` en daarna `app:zoom-parts`.
+Zodra Zoom in M³ is ingesteld, heeft elk onderdeel deze knop, ook zonder media, dus je kunt hem ook gebruiken voor een onderdeel dat je niet hebt gekozen. If nobody presents parts from Zoom in your congregation, turn off `app:zoomDisplaySetupHelp`: the buttons then only appear on days when you've chosen parts. Om de onderdelen voor een willekeurige dag te kiezen, kies je `app:extra-media` en daarna `app:zoom-parts`.
 
 Blijkt een spreker op het laatste moment via Zoom mee te doen en staat het Zoom-venster nog niet op de tv, kies dan `app:extra-media` en daarna `app:zoom-display-setup-run-again`.
 
@@ -86,3 +86,5 @@ Dit werkt het best met twee Zoom-vensters. Zet daarvoor in de instellingen van Z
 ## Opgestoken handen {#raised-hands}
 
 Met de Zoom-vergaderbeheerder kan M³ je laten weten wie zijn hand opsteekt. Je kunt het dempen dan met één klik opheffen, en de persoon daarna weer dempen en zijn hand laten zakken. Zet [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert) aan. De namen kunnen ook verschijnen op de [timer en de tablet](/timer) op het podium.
+
+M³ reads the hands in Zoom's participants list, so keep Zoom's window and that list open. The window can stay behind M³. If you minimize Zoom or close the list, M³ leaves them that way and tells you that it can't see raised hands.
