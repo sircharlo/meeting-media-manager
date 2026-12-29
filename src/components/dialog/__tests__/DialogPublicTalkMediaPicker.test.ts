@@ -54,6 +54,10 @@ const isLoading = () => !!document.querySelector('.col-grow.text-caption');
 
 describe('DialogPublicTalkMediaPicker', () => {
   beforeEach(() => {
+    // The real one would make the folder on this computer.
+    vi.spyOn(globalThis.electronApi.fs, 'ensureDir').mockResolvedValue(
+      undefined,
+    );
     stage.mockResolvedValue('/tmp/import/S-34.jwpub');
   });
 
