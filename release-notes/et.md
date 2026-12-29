@@ -10,8 +10,8 @@ Täielik nimekiri versioonide vahelistest muudatustest on esitatud failis CHANGE
 
 - ✨ **Zoomi koosolekuhaldur**: Ava koosolek, jaga meediat, lülita mikrofoni ja kaamerat, vaigista kõik ja reageeri tõstetud kätele Zoomis ka macOS-is, ükskõik mis keeles Zoom on, seadistusabilise abiga. Akende paigutus jääb ainult Windowsi. _(beeta)_
 - ✨ **Koosoleku taimer**: Nädalasisese koosoleku osad võetakse nädala töövihikust koos nende pealkirjade, arvu ja kestustega, selle asemel et küsida, mitu osa igas jaotises on. Käsitsi muudetud kestused ja osade arv jäävad alles.
-- ✨ **Meedialoend**: Nädalasisese koosoleku meedia on rühmitatud selle töövihiku osa pealkirja ja kestuse alla, mille juurde see kuulub. Each part, the Congregation Bible Study included, has its section's color, and media that several parts use is listed under each of them.
-- ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts. Pictures that go with no paragraph, such as those of a box, are under **Boxes and other media**.
+- ✨ **Meedialoend**: Nädalasisese koosoleku meedia on rühmitatud selle töövihiku osa pealkirja ja kestuse alla, mille juurde see kuulub. Igal osal, ka koguduse piibliuurimisel, on oma jaotise värv, ja mitme osa juurde kuuluv meedia on näha neist igaühe all.
+- ✨ **Meedialoend**: Vahitorni-uurimise pildid on rühmitatud nende lõikude alla, mille juurde need kuuluvad, nagu nädalasisese koosoleku osadki. Pildid, mis ei kuulu ühegi lõigu juurde, näiteks kasti pildid, on pealkirja **Kastid ja muu meedia** all.
 - ✨ **Meedialoend**: Vahitorni-uurimine on nädala artikli värvi, nagu ajakirjas.
 
 ## v26.12.5
