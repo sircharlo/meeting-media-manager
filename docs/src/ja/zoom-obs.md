@@ -77,7 +77,7 @@ Zoomのウィンドウは，テレビでメディア画面の後ろに待機し�
 
 [ブラウザーで試して](/zoom-display-setup-demo)，流れを確認できます。
 
-M³でZoomを設定すると，メディアのないパートも含め，どのパートにもこのボタンが付くので，選ばなかったパートにも使えます。 If nobody presents parts from Zoom in your congregation, turn off `app:zoomDisplaySetupHelp`: the buttons then only appear on days when you've chosen parts. 任意の日のパートを選ぶには，`app:extra-media`，`app:zoom-parts`の順に選びます。
+M³でZoomを設定すると，メディアのないパートも含め，どのパートにもこのボタンが付くので，選ばなかったパートにも使えます。会衆でZoomからパートを発表する人がいない場合は，`app:zoomDisplaySetupHelp`をオフにします。そうすると，ボタンはパートを選んだ日にだけ表示されます。任意の日のパートを選ぶには，`app:extra-media`，`app:zoom-parts`の順に選びます。
 
 話し手がZoomから参加することが直前に分かり，Zoomのウィンドウがまだテレビに表示されていない場合は，`app:extra-media`，`app:zoom-display-setup-run-again`の順に選びます。
 
@@ -87,4 +87,4 @@ M³でZoomを設定すると，メディアのないパートも含め，どの�
 
 Zoomミーティングマネージャーを使うと，M³は誰が挙手しているかを知らせます。ワンクリックでその人のミュートを解除し，後でまたミュートして手を下ろすことができます。 [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert)をオンにします。名前は，演壇の[タイマーやタブレット](/timer)にも表示できます。
 
-M³ reads the hands in Zoom's participants list, so keep Zoom's window and that list open. The window can stay behind M³. If you minimize Zoom or close the list, M³ leaves them that way and tells you that it can't see raised hands.
+M³はZoomの参加者リストで挙手を確認するので，Zoomのウィンドウと参加者リストを開いたままにしてください。ウィンドウはM³の背後にあっても問題ありません。 Zoomを最小化したりリストを閉じたりした場合，M³はそのままの状態にし，挙手を確認できないことを知らせます。
