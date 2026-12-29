@@ -466,6 +466,7 @@ import type {
   MediaItemsMediatorFile,
   MediaItemsMediatorItem,
   MediaLink,
+  MediaPlace,
   MediaSectionIdentifier,
   MultimediaItem,
   PublicationFetcher,
@@ -505,6 +506,7 @@ import {
   getPubMediaLinks,
 } from 'src/helpers/jw-media';
 import { trackMediaListChange } from 'src/helpers/media-undo';
+import { addMediaInPlace } from 'src/helpers/media-place';
 import { findVersionsOfVideo } from 'src/helpers/media-versions';
 import { withPendingSectionImport } from 'src/helpers/pending-section-imports';
 import { getSpecialWeek } from 'src/helpers/special-weeks';
@@ -797,13 +799,18 @@ useEventListener<CustomEvent<{ section: MediaSectionIdentifier | undefined }>>(
 useEventListener<
   CustomEvent<{
     jwPlaylistPath: string;
+    place?: MediaPlace;
     section: MediaSectionIdentifier | undefined;
   }>
 >(
   globalThis,
   'openJwPlaylistPicker',
   (e) => {
-    openJwPlaylistPicker(e.detail?.section, e.detail?.jwPlaylistPath);
+    openJwPlaylistPicker(
+      e.detail?.section,
+      e.detail?.jwPlaylistPath,
+      e.detail?.place,
+    );
   },
   { passive: true },
 );
@@ -982,6 +989,10 @@ const resetDayOrder = () => {
     }
   });
 
+  // The user's own media goes back to the end of the part it was added to.
+  const getOriginalOrder = (item: MediaItem) =>
+    (item.partParagraph ?? item.sortOrderOriginal)?.toString() ?? '0';
+
   // Then sort each section by sortOrderOriginal
   const sectionsToSort = [
     'tgw',
@@ -998,10 +1009,7 @@ const resetDayOrder = () => {
     if (!sectionMedia?.items?.length) return;
     // Sort by sortOrderOriginal
     sectionMedia.items.sort((a, b) =>
-      SORTER.compare(
-        a?.sortOrderOriginal?.toString() ?? '0',
-        b?.sortOrderOriginal?.toString() ?? '0',
-      ),
+      SORTER.compare(getOriginalOrder(a), getOriginalOrder(b)),
     );
   });
 
@@ -1042,12 +1050,13 @@ const openCustomSectionEdit = () => {
 
 const handleSectionSelected = async (
   selectedSection: MediaSectionIdentifier,
+  place?: MediaPlace,
 ) => {
   section.value = selectedSection;
   showSectionPicker.value = false;
 
   if (pendingImport.value) {
-    await processPendingImport(selectedSection);
+    await processPendingImport(selectedSection, place);
     pendingImport.value = null;
   }
 };
@@ -1078,10 +1087,16 @@ const openPublicationMedia = () => {
   showPublicationMedia.value = true;
 };
 
+// Where in its section a playlist's media goes, when the user chose it before
+// M³ opened the playlist.
+let playlistPlace: MediaPlace | undefined;
+
 const openJwPlaylistPicker = (
   newSection?: MediaSectionIdentifier,
   playlistPath?: string,
+  place?: MediaPlace,
 ) => {
+  playlistPlace = place;
   if (newSection) section.value = newSection;
   jwPlaylistPath.value = playlistPath ?? '';
   showJwPlaylist.value = true;
@@ -1101,27 +1116,25 @@ const handleImport = async (
   data: PendingImport['data'],
 ) => {
   pendingImport.value = { data, type } as PendingImport;
+  const date = selectedDateObject.value?.date;
+  const isNormalWeMeeting = isWeMeetingDay(date) && !isCoWeek(date);
   if (
     !section.value &&
     (selectedDateObject.value?.mediaSections?.length ?? 0) > 1 &&
-    (!isWeMeetingDay(selectedDateObject.value?.date) ||
-      isCoWeek(selectedDateObject.value?.date))
+    // The public talk's media can only be for the public talk.
+    !(isNormalWeMeeting && type === 'pt-media')
   ) {
     showSectionPicker.value = true;
   } else {
     let targetSection = section.value;
-    if (
-      !targetSection &&
-      selectedDateObject.value &&
-      isWeMeetingDay(selectedDateObject.value.date) &&
-      !isCoWeek(selectedDateObject.value.date)
-    ) {
-      targetSection = 'pt';
-    }
+    if (!targetSection && isNormalWeMeeting) targetSection = 'pt';
     targetSection ??=
       selectedDateObject.value?.mediaSections?.[0]?.config.uniqueId ??
       'imported-media';
-    await processPendingImport(targetSection);
+    await processPendingImport(
+      targetSection,
+      type === 'jw-playlist' ? playlistPlace : undefined,
+    );
     pendingImport.value = null;
   }
 };
@@ -1140,7 +1153,10 @@ const getPendingImportCount = (importItem: PendingImport): number => {
   }
 };
 
-const processPendingImport = async (targetSection: MediaSectionIdentifier) => {
+const processPendingImport = async (
+  targetSection: MediaSectionIdentifier,
+  place?: MediaPlace,
+) => {
   if (!pendingImport.value) return;
   const importItem = pendingImport.value;
 
@@ -1153,7 +1169,12 @@ const processPendingImport = async (targetSection: MediaSectionIdentifier) => {
     getPendingImportCount(importItem),
     async () => {
       try {
-        await importPendingMediaItem(importItem, targetSection);
+        await addMediaInPlace(
+          selectedDateObject.value,
+          targetSection,
+          place,
+          () => importPendingMediaItem(importItem, targetSection),
+        );
       } catch (error) {
         errorCatcher(error);
       }

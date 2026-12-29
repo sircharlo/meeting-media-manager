@@ -7,18 +7,75 @@
         <div class="icon-chip q-mr-sm">
           <q-icon name="mmm-additional-media" size="xs" />
         </div>
-        {{ t('choose-section-for-files') }}
+        {{ title }}
       </q-card-section>
-      <q-card-section class="q-pa-sm">
+      <q-card-section class="q-pa-sm section-picker-list">
         <div class="row">
           <div
             v-for="section in availableSections"
             :key="section.config?.uniqueId"
             class="col-12 q-mt-sm"
           >
+            <div
+              v-if="hasPlaces(section)"
+              :aria-label="getSectionLabel(section)"
+              role="group"
+              :style="{ '--part-color': getAccentColor(section) }"
+            >
+              <div class="media-part-label text-weight-bold q-px-sm q-pb-xs">
+                {{ getSectionLabel(section) }}
+              </div>
+              <q-btn
+                v-for="row in getRows(section)"
+                :key="row.key"
+                align="left"
+                class="place-btn full-width q-mb-xs"
+                :class="{ 'text-italic': row.edge }"
+                :data-autofocus="row.key === preselectedKey || undefined"
+                flat
+                no-caps
+                @click="selectSection(section.config.uniqueId, row.place)"
+              >
+                <span class="col text-left">{{ row.label }}</span>
+                <span class="q-ml-md text-caption text-no-wrap">
+                  {{ row.caption }}
+                </span>
+              </q-btn>
+              <form
+                v-if="section.config.uniqueId === 'wt'"
+                class="place-btn row items-center no-wrap q-px-md q-py-xs"
+                @submit.prevent="selectParagraph"
+              >
+                <label class="col" for="section-picker-paragraph">
+                  {{ t('another-paragraph') }}
+                </label>
+                <q-input
+                  v-model.number="paragraph"
+                  class="paragraph-input"
+                  dense
+                  for="section-picker-paragraph"
+                  max="99"
+                  min="1"
+                  outlined
+                  type="number"
+                />
+                <q-btn
+                  class="q-ml-sm"
+                  color="primary"
+                  :disable="!isParagraph"
+                  flat
+                  :label="t('add')"
+                  type="submit"
+                />
+              </form>
+            </div>
             <q-btn
+              v-else
               class="section-btn"
               :class="`bg-${section.config?.uniqueId} full-width`"
+              :data-autofocus="
+                section.config.uniqueId === preselectedKey || undefined
+              "
               flat
               :icon="
                 section.config?.jwIconKeyword
@@ -49,19 +106,30 @@
 </template>
 
 <script setup lang="ts">
-import type { MediaSectionIdentifier, MediaSectionWithConfig } from 'src/types';
+import type {
+  MediaPlace,
+  MediaSectionIdentifier,
+  MediaSectionWithConfig,
+} from 'src/types';
 
 import BaseDialog from 'components/dialog/BaseDialog.vue';
+import { useEventListener } from '@vueuse/core';
 import { storeToRefs } from 'pinia';
+import { useQuasar } from 'quasar';
 import { getMeetingSections } from 'src/constants/media';
 import { isCoWeek, isMeetingDay, isWeMeetingDay } from 'src/helpers/date';
 import { getJwIconFromKeyword } from 'src/helpers/fonts';
-import { getTextColor } from 'src/helpers/media-sections';
+import { getMediaPlaceChoices, getTitledParts } from 'src/helpers/media-place';
+import {
+  getSectionAccentColor,
+  getTextColor,
+} from 'src/helpers/media-sections';
 import { useCurrentStateStore } from 'stores/current-state';
-import { computed } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
+const $q = useQuasar();
 
 const props = defineProps<{
   dialogId: string;
@@ -70,7 +138,7 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  'section-selected': [section: MediaSectionIdentifier];
+  'section-selected': [section: MediaSectionIdentifier, place?: MediaPlace];
   'update:modelValue': [value: boolean];
 }>();
 
@@ -142,16 +210,149 @@ const getSectionLabel = (section: MediaSectionWithConfig) => {
   return config.label || t(config.uniqueId || ''); // NOSONAR: '' means not set
 };
 
-const selectSection = (section: MediaSectionIdentifier) => {
-  emit('section-selected', section);
+// ---------------------------------------------------------------------------
+// The parts of the midweek meeting, or the paragraphs of the study
+// ---------------------------------------------------------------------------
+
+interface PlaceRow {
+  caption: string;
+  /** Before or after all the others. */
+  edge?: boolean;
+  key: string;
+  label: string;
+  place: MediaPlace;
+}
+
+const getPlaces = (section: MediaSectionWithConfig) =>
+  getMediaPlaceChoices(selectedDateObject.value, section.config.uniqueId);
+
+// The study always has paragraphs, even if none of its media goes with one.
+const hasPlaces = (section: MediaSectionWithConfig) =>
+  section.config.uniqueId === 'wt' || getPlaces(section).length > 0;
+
+const getParagraphsLabel = (paragraphs: string) =>
+  /^\d+$/.test(paragraphs)
+    ? t('paragraph-number', { value: paragraphs })
+    : t('paragraph-numbers', { value: paragraphs });
+
+const getRows = (section: MediaSectionWithConfig): PlaceRow[] => {
+  const { uniqueId } = section.config;
+  const isStudy = uniqueId === 'wt';
+  const rows = getPlaces(section).map(
+    ({ count, paragraphs, place, title: partTitle }): PlaceRow => ({
+      caption: t('media-items-count', { count }, count),
+      key: `${uniqueId}-${paragraphs ?? partTitle}`,
+      label: paragraphs ? getParagraphsLabel(paragraphs) : (partTitle ?? ''),
+      place,
+    }),
+  );
+  return [
+    {
+      caption: t(isStudy ? 'before-all-paragraphs' : 'before-all-parts'),
+      edge: true,
+      key: `${uniqueId}-start`,
+      label: t('at-the-beginning'),
+      place: { at: 'start' },
+    },
+    ...rows,
+    {
+      caption: t(isStudy ? 'after-all-paragraphs' : 'after-all-parts'),
+      edge: true,
+      key: `${uniqueId}-end`,
+      label: t('at-the-end'),
+      place: { at: 'end' },
+    },
+  ];
+};
+
+const getAccentColor = (section: MediaSectionWithConfig) =>
+  getSectionAccentColor(
+    section.config.uniqueId,
+    selectedDateObject.value,
+    $q.dark.isActive,
+  );
+
+const titledParts = computed(() => getTitledParts(selectedDateObject.value));
+
+const title = computed(() => {
+  if (isWeMeetingDay(selectedDateObject.value?.date)) {
+    return t('where-does-it-go');
+  }
+  const hasParts = availableSections.value.some(
+    (section) => getPlaces(section).length > 0,
+  );
+  return t(hasParts ? 'which-part-is-it-for' : 'choose-section-for-files');
+});
+
+// What Enter chooses: the public talk, or else the first part.
+const preselectedKey = computed(() => {
+  if (isWeMeetingDay(selectedDateObject.value?.date)) return 'pt';
+  const first = availableSections.value
+    .flatMap(getRows)
+    .find(({ edge }) => !edge);
+  return first?.key;
+});
+
+const selectSection = (section: MediaSectionIdentifier, place?: MediaPlace) => {
+  emit('section-selected', section, place);
   dialogValue.value = false;
 };
+
+const paragraph = ref<null | number | string>(null);
+const isParagraph = computed(
+  () =>
+    typeof paragraph.value === 'number' &&
+    Number.isInteger(paragraph.value) &&
+    paragraph.value > 0 &&
+    paragraph.value < 100,
+);
+
+const selectParagraph = () => {
+  if (!isParagraph.value) return;
+  selectSection('wt', { paragraphs: String(paragraph.value) });
+};
+
+// A part's number in the program chooses it.
+useEventListener(globalThis, 'keydown', (event: KeyboardEvent) => {
+  if (!dialogValue.value || event.target instanceof HTMLInputElement) return;
+  if (event.ctrlKey || event.altKey || event.metaKey) return;
+  if (!/^[1-9]$/.test(event.key)) return;
+  const part =
+    selectedDateObject.value?.program?.parts?.[Number(event.key) - 1];
+  const section = availableSections.value.find((available) =>
+    getPlaces(available).some(
+      ({ place }) => 'part' in place && place.part.part === part?.part,
+    ),
+  );
+  if (!part || !section || !titledParts.value.includes(part)) return;
+  event.preventDefault();
+  selectSection(section.config.uniqueId, { part });
+});
+
+watch(dialogValue, (isOpen) => {
+  if (isOpen) paragraph.value = null;
+});
 </script>
 
 <style lang="scss" scoped>
 .section-picker-card {
   margin: 16px;
-  max-width: 400px;
+  max-width: 520px;
+  width: 100%;
+}
+
+.section-picker-list {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.place-btn {
+  background: color-mix(in srgb, var(--part-color) 9%, transparent);
+  border-radius: 8px;
+}
+
+.paragraph-input {
+  width: 80px;
 }
 
 .section-btn {
