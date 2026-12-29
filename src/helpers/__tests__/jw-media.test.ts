@@ -358,6 +358,79 @@ describe('jw-media helpers', () => {
     );
   });
 
+  // MMM-V2-3QW: a damaged S-34 used to take the good one's place, leaving none.
+  describe('replacing an unpacked jwpub', () => {
+    const staged = '/tmp/import/S-34.jwpub';
+    const damaged = new Error(
+      "Error invoking remote method 'unzip': Error: invalid local file header signature: 0x0",
+    );
+
+    const mockUnpacking = async () => {
+      vi.mocked(globalThis.electronApi.dirname).mockImplementation((path) =>
+        path.slice(0, path.lastIndexOf('/')),
+      );
+      // The database is there once the folder's contents were unpacked.
+      const { findDb } = await import('src/utils/sqlite');
+      vi.mocked(findDb).mockImplementation(async (folder) =>
+        unzipMock.mock.calls.some(([path]) => path === `${folder}/contents`)
+          ? `${folder}/pub.db`
+          : undefined,
+      );
+      getZipEntriesMock.mockImplementation(async (path: string) =>
+        path === staged ? { contents: 100 } : { 'pub.db': 50 },
+      );
+      statMock.mockRejectedValue(
+        Object.assign(new Error('missing'), { code: 'ENOENT' }),
+      );
+    };
+
+    afterEach(async () => {
+      const { findDb } = await import('src/utils/sqlite');
+      vi.mocked(findDb).mockImplementation(async () => undefined);
+      getZipEntriesMock.mockReset();
+      unzipMock.mockReset();
+    });
+
+    it('leaves the current one alone when the new one is damaged', async () => {
+      await mockUnpacking();
+      unzipMock.mockImplementation(async (path: string) => {
+        if (path.endsWith('/contents')) throw damaged;
+      });
+      const { replaceUnzippedJwpub } = await import('../jw-media');
+
+      await expect(replaceUnzippedJwpub(staged, '/pubs/S-34')).rejects.toBe(
+        damaged,
+      );
+
+      expect(removeMock).not.toHaveBeenCalledWith('/pubs/S-34');
+      expect(removeMock).toHaveBeenLastCalledWith('/tmp/import');
+    });
+
+    it('replaces it once the new one could be unpacked', async () => {
+      await mockUnpacking();
+      unzipMock.mockResolvedValue([]);
+      const { replaceUnzippedJwpub } = await import('../jw-media');
+
+      await replaceUnzippedJwpub(staged, '/pubs/S-34');
+
+      const lastTrial = unzipMock.mock.calls.findLastIndex(
+        ([, output]) => output === '/tmp/import/trial',
+      );
+      const removed = removeMock.mock.calls.findIndex(
+        ([path]) => path === '/pubs/S-34',
+      );
+      expect(removed).toBeGreaterThan(-1);
+      expect(removeMock.mock.invocationCallOrder[removed]).toBeGreaterThan(
+        unzipMock.mock.invocationCallOrder[lastTrial] ?? Infinity,
+      );
+      expect(unzipMock).toHaveBeenLastCalledWith(
+        '/pubs/S-34/contents',
+        '/pubs/S-34',
+      );
+      expect(removeMock).toHaveBeenLastCalledWith('/tmp/import');
+    });
+  });
+
   // What each failure while extracting a jwpub leaves behind: a corrupt
   // jwpub (or its contents) is deleted so it's downloaded again, while a
   // file that's merely unreachable right now (a cloud placeholder, a

@@ -11,6 +11,10 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - 🛠️ **Documentation Website**: Show, step by step, how to have M³ prepare a meeting's media as video files, pictures included, and play them directly from Zoom when everyone is on Zoom.
 - 🛠️ **Zoom Integration**: Keep **Back** to the left of the main button in the Zoom display setup, as in M³'s other setup steps.
 
+### 🐞 Bug Fixes
+
+- 🐞 **Public Talk Media**: Say when the chosen S-34 file is damaged and has to be copied or downloaded again, instead of loading without end, and keep the S-34 already in use until the new one could be read.
+
 ## v26.12.6
 
 ### ✨ New Features

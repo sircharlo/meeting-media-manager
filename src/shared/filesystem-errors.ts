@@ -137,12 +137,16 @@ export const isInaccessiblePathError = (error: unknown) =>
 
 /**
  * Whether an error means a zip isn't whole, or isn't a zip at all: damaged,
- * or still being written or synced. Read from the message, the only part
- * that crosses from the main process.
+ * or still being written or synced. A damaged one can still list its files:
+ * only opening the one in the damaged part fails, on its header's signature
+ * (MMM-V2-3QW). Read from the message, the only part that crosses from the
+ * main process.
  */
 export const isIncompleteZipError = (error: unknown) => {
   const message = error instanceof Error ? error.message : String(error);
-  return /end of central directory|truncated|not a zip file/i.test(message);
+  return /end of central directory|truncated|not a zip file|invalid (?:central directory|local) file header signature/i.test(
+    message,
+  );
 };
 
 // A full disk, or a used-up disk quota.
