@@ -1,4 +1,9 @@
-import type { MediaItem, MediaSectionWithConfig } from 'src/types';
+import type {
+  DateInfo,
+  MediaItem,
+  MediaSectionWithConfig,
+  MeetingProgramPart,
+} from 'src/types';
 
 import {
   countZoomPartsInSection,
@@ -46,6 +51,39 @@ const section = (
   items: MediaItem[],
 ): MediaSectionWithConfig => ({ config: { uniqueId }, items });
 
+/** A day whose workbook was read: each part has 10 paragraphs, in order. */
+const workbookDay = (): DateInfo => {
+  const parts: [MeetingProgramPart['part'], string, number][] = [
+    ['treasures', '1. A Talk', 10],
+    ['gems', '2. Digging', 10],
+    ['bible-reading', '3. Reading', 4],
+    ['ayfm-1', '4. Starting a Conversation', 3],
+    ['ayfm-2', '5. Following Up', 5],
+    ['lac-1', '6. Local Needs', 15],
+    ['cbs', '7. Bible Study', 30],
+  ];
+  return {
+    date: new Date(2026, 0, 7),
+    mediaSections: [],
+    program: {
+      lang: 'E',
+      meeting: 'mw',
+      parts: parts.map(([part, title, minutes], index) => ({
+        begin: index * 10 + 1,
+        end: index * 10 + 10,
+        minutes,
+        part,
+        title,
+      })),
+    },
+    status: 'complete',
+  };
+};
+
+/** Media the workbook gives for its part number `n`. */
+const partMedia = (uniqueId: string, n: number) =>
+  media(uniqueId, (n - 1) * 10 + 5, { source: 'dynamic' });
+
 /** The section's items, steps written as `hide:<part>` / `show:<part>`. */
 const layout = (s: MediaSectionWithConfig | undefined) =>
   (s?.items ?? []).map((item) =>
@@ -58,9 +96,107 @@ afterEach(() => {
   zoomStepRuns.clear();
 });
 
+describe("the workbook's parts", () => {
+  const t = (key: string) => key;
+
+  it('gives the parts, their lengths and their titles', () => {
+    const day = workbookDay();
+    const options = getZoomPartOptions('mw', { day });
+    expect(options.map(({ minutes, part }) => [part, minutes])).toEqual([
+      ['treasures', 10],
+      ['gems', 10],
+      ['bible-reading', 4],
+      ['ayfm-1', 3],
+      ['ayfm-2', 5],
+      ['lac-1', 15],
+      ['cbs', 30],
+    ]);
+    expect(formatZoomPartName(t, { part: 'ayfm-1' }, day)).toBe(
+      '4. Starting a Conversation',
+    );
+  });
+
+  it('keeps the usual names without a title, or with another number of parts', () => {
+    const untitled = workbookDay();
+    untitled.program?.parts?.forEach((part) => (part.title = ''));
+    expect(formatZoomPartName(t, { part: 'treasures' }, untitled)).toBe(
+      'zoom-part-numbered',
+    );
+
+    const changed = workbookDay();
+    changed.timerPartCounts = { ayfm: 3, lac: 1 };
+    expect(formatZoomPartName(t, { part: 'ayfm-1' }, changed)).toBe(
+      'zoom-part-numbered',
+    );
+    expect(
+      getZoomPartOptions('mw', { day: changed }).find(
+        ({ part }) => part === 'ayfm-1',
+      )?.minutes,
+    ).toBeUndefined();
+  });
+
+  it("puts a part's steps around its media, or before the parts that follow", () => {
+    const sections = [
+      section('tgw', [
+        song('opening', 0),
+        partMedia('talk', 1),
+        partMedia('reading', 3),
+      ]),
+    ];
+    syncZoomPartSteps(
+      sections,
+      [
+        { part: 'treasures', section: 'tgw' },
+        { part: 'bible-reading', section: 'tgw' },
+      ],
+      workbookDay(),
+    );
+    // The gems have no media, and the reading has its steps already.
+    syncZoomPartSteps(
+      sections,
+      [
+        { part: 'treasures', section: 'tgw' },
+        { part: 'gems', section: 'tgw' },
+        { part: 'bible-reading', section: 'tgw' },
+      ],
+      workbookDay(),
+    );
+    expect(layout(sections[0])).toEqual([
+      'opening',
+      'hide:treasures',
+      'talk',
+      'show:treasures',
+      'hide:gems',
+      'show:gems',
+      'hide:bible-reading',
+      'reading',
+      'show:bible-reading',
+    ]);
+  });
+
+  it("leaves a part's media out when the user said none goes with it", () => {
+    const sections = [
+      section('ayfm', [partMedia('first', 4), partMedia('second', 5)]),
+    ];
+    syncZoomPartSteps(
+      sections,
+      [{ mediaIds: [], part: 'ayfm-1', section: 'ayfm' }],
+      workbookDay(),
+    );
+    expect(layout(sections[0])).toEqual([
+      'first',
+      'hide:ayfm-1',
+      'show:ayfm-1',
+      'second',
+    ]);
+  });
+});
+
 describe('getZoomPartOptions', () => {
   it('lists the midweek parts, with no length for parts that vary', () => {
-    const options = getZoomPartOptions('mw', { counts: { ayfm: 4, lac: 1 } });
+    const options = getZoomPartOptions('mw', {
+      day: { timerPartCounts: { ayfm: 4, lac: 1 } },
+    });
     expect(options.map((o) => o.part)).toEqual([
       'treasures',
       'gems',
@@ -90,7 +226,10 @@ describe('getZoomPartOptions', () => {
 
   it("puts the circuit overseer's talks in his section in his week", () => {
     expect(
-      getZoomPartOptions('mw', { counts: { ayfm: 3, lac: 2 }, coWeek: true })
+      getZoomPartOptions('mw', {
+        coWeek: true,
+        day: { timerPartCounts: { ayfm: 3, lac: 2 } },
+      })
         .map((o) => `${o.part}@${o.section}`)
         .slice(-1),
     ).toEqual(['co-service-talk@circuit-overseer']);
@@ -219,7 +358,9 @@ describe('getZoomPartLook', () => {
 
 describe('sortZoomPartChoices', () => {
   it("puts the parts picked in program order, the user's own after their section's", () => {
-    const options = getZoomPartOptions('mw', { counts: { ayfm: 3, lac: 2 } });
+    const options = getZoomPartOptions('mw', {
+      day: { timerPartCounts: { ayfm: 3, lac: 2 } },
+    });
     const custom = {
       part: newZoomCustomPartId(),
       partName: 'Interview',
@@ -245,7 +386,9 @@ describe('sortZoomPartChoices', () => {
 });
 
 describe('countZoomPartsInSection', () => {
-  const options = getZoomPartOptions('mw', { counts: { ayfm: 3, lac: 1 } });
+  const options = getZoomPartOptions('mw', {
+    day: { timerPartCounts: { ayfm: 3, lac: 1 } },
+  });
 
   it("counts a section's parts, not the study nor a part that may not be there", () => {
     expect(countZoomPartsInSection('tgw', options, [])).toBe(3);

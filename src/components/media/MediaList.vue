@@ -197,7 +197,6 @@ import {
   trackMediaListChange,
 } from 'src/helpers/media-undo';
 import {
-  getDayPartCounts,
   getMediaPartPlaces,
   getPartSection,
   type MediaPartPlace,
@@ -371,7 +370,7 @@ function checkZoomStepOrder() {
       part: formatZoomPartName(
         t,
         first.zoomStep,
-        getDayPartCounts(selectedDateObject.value),
+        selectedDateObject.value ?? undefined,
       ),
     }),
     type: 'info',

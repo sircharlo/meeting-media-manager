@@ -88,8 +88,8 @@
         </p>
         <ZoomPartPicker
           v-model="parts"
-          :counts="getDayPartCounts(today)"
           dark
+          :day="today"
           :options="partOptions"
         />
         <div class="zoom-display-setup__actions">
@@ -456,7 +456,6 @@ import { isCoWeek } from 'src/helpers/date';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { wasSetUpThisSession } from 'src/helpers/feature-nudges';
 import { MEDIA_LIST_RESTORED_EVENT } from 'src/helpers/media-undo';
-import { getDayPartCounts } from 'src/helpers/meeting-program';
 import { ZOOM_MEDIA_SHARE_STOPPED_EVENT } from 'src/helpers/zoom';
 import {
   askZoomDisplaySetup,
@@ -478,6 +477,7 @@ import {
   countZoomPartsInSection,
   formatZoomPartName,
   getInitialZoomParts,
+  getWorkbookPartMedia,
   getZoomPartCandidates,
   getZoomPartMediaRange,
   getZoomPartOptions,
@@ -706,8 +706,8 @@ const parts = ref<ZoomPartChoice[]>([]);
 const partOptions = computed(() =>
   meeting.value
     ? getZoomPartOptions(meeting.value, {
-        counts: getDayPartCounts(today.value),
         coWeek: isCoWeek(today.value?.date ?? correctDate()),
+        day: today.value,
       })
     : [],
 );
@@ -745,7 +745,7 @@ const pickedMedia = ref<string[]>([]);
 const mediaQuestion = computed(() => mediaQuestions.value[questionIndex.value]);
 
 const nameOf = (choice: Pick<ZoomPartChoice, 'part' | 'partName'>) =>
-  formatZoomPartName(t, choice, getDayPartCounts(today.value));
+  formatZoomPartName(t, choice, today.value);
 
 // The names of the parts with steps in today's media list, in its order,
 // for the closing screen: added now or earlier, they replace its tour.
@@ -797,7 +797,9 @@ const takenMedia = computed(() => {
 /**
  * The question about a newly picked part's media, if it needs one: not
  * when its section has no media for it, nor when it's the section's only
- * part (its media are then its own, without asking).
+ * part (its media are then its own, without asking), nor when the workbook
+ * says what part each media goes with. The user's own media is still asked
+ * about, with the part's media from the workbook already picked.
  */
 const getMediaQuestion = (choice: ZoomPartChoice): MediaQuestion | null => {
   const section = today.value?.mediaSections.find(
@@ -817,7 +819,19 @@ const getMediaQuestion = (choice: ZoomPartChoice): MediaQuestion | null => {
     );
     return null;
   }
-  return { candidates, choice, name: nameOf(choice), section };
+  const question = { candidates, choice, name: nameOf(choice), section };
+  const known = getWorkbookPartMedia(candidates, choice.part, today.value);
+  if (!known) return question;
+  if (!known.unknown.length) return null;
+  mediaAnswers.set(
+    choice.part,
+    known.own.map((item) => item.uniqueId),
+  );
+  const offered = new Set([...known.own, ...known.unknown]);
+  return {
+    ...question,
+    candidates: candidates.filter((item) => offered.has(item)),
+  };
 };
 
 const showQuestion = (index: number) => {
@@ -838,9 +852,13 @@ const applyParts = () => {
   if (day) {
     const choices = parts.value.map((choice) => {
       const mediaIds = mediaAnswers.get(choice.part);
-      return mediaIds?.length ? { ...choice, mediaIds } : choice;
+      return mediaIds ? { ...choice, mediaIds } : choice;
     });
-    const { added, removed } = syncZoomPartSteps(day.mediaSections, choices);
+    const { added, removed } = syncZoomPartSteps(
+      day.mediaSections,
+      choices,
+      day,
+    );
     log('Zoom display setup: part steps', 'zoom', 'info', { added, removed });
     if (added.length || removed.length) {
       globalThis.dispatchEvent(new CustomEvent(MEDIA_LIST_RESTORED_EVENT));

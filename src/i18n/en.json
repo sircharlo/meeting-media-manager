@@ -1599,7 +1599,7 @@
   "zoom-part-media-title": "Which media go with this part?",
   "zoom-part-numbered": "{number}. {name}",
   "zoom-part-steps": "Zoom part steps",
-  "zoom-part-steps-dialog-explain": "Pick the parts presented from Zoom: each gets a \"@:{'hide-media-display'}\" and a \"@:{'show-media-display'}\" step in this day's media list. Unticking a part removes its steps; a part ticked gets its steps at the end of its section, ready to be dragged where you need them.",
+  "zoom-part-steps-dialog-explain": "Pick the parts presented from Zoom: each gets a \"@:{'hide-media-display'}\" and a \"@:{'show-media-display'}\" step in this day's media list. Unticking a part removes its steps; a part ticked gets its steps around its media when M³ knows which media go with it, or else at the end of its section. Drag them where you need them.",
   "zoom-part-steps-explain": "Add \"@:{'hide-media-display'}\" and \"@:{'show-media-display'}\" steps for the parts presented from Zoom",
   "zoom-part-student": "Student part",
   "zoom-participants-asked-to-unmute": "Asked participants to unmute",

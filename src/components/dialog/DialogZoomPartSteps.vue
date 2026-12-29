@@ -18,7 +18,7 @@
         <ZoomPartPicker
           v-if="meeting"
           v-model="parts"
-          :counts="getDayPartCounts(selectedDateObject)"
+          :day="selectedDateObject ?? undefined"
           :options="partOptions"
         />
       </q-card-section>
@@ -38,7 +38,6 @@ import ZoomPartPicker from 'components/dialog/ZoomPartPicker.vue';
 import { storeToRefs } from 'pinia';
 import { isCoWeek, isMwMeetingDay, isWeMeetingDay } from 'src/helpers/date';
 import { MEDIA_LIST_RESTORED_EVENT } from 'src/helpers/media-undo';
-import { getDayPartCounts } from 'src/helpers/meeting-program';
 import {
   getInitialZoomParts,
   getZoomPartOptions,
@@ -77,23 +76,23 @@ const meeting = computed((): 'mw' | 'we' | null => {
 const partOptions = computed(() =>
   meeting.value
     ? getZoomPartOptions(meeting.value, {
-        counts: getDayPartCounts(selectedDateObject.value),
         coWeek: isCoWeek(selectedDateObject.value?.date),
+        day: selectedDateObject.value ?? undefined,
       })
     : [],
 );
 
 const parts = ref<ZoomPartChoice[]>([]);
 
-// Parts unticked lose their steps; those ticked get theirs, at the end of
-// their section (or around its media, for the parts with a section of their
-// own and the study).
+// Parts unticked lose their steps; those ticked get theirs, around their
+// media when M³ knows which they are, or else at the end of their section.
 const save = () => {
   const day = selectedDateObject.value;
   if (day) {
     const { added, removed } = syncZoomPartSteps(
       day.mediaSections,
       parts.value,
+      day,
     );
     log('Zoom part steps changed', 'mediaList', 'log', { added, removed });
     if (added.length || removed.length) {

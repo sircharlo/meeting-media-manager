@@ -135,7 +135,7 @@ const { selectedDateObject } = storeToRefs(currentState);
 
 const isHide = computed(() => props.step.zoomStep.action === 'hide');
 
-// The day's part counts, if set in the timer: they number some parts.
+// The day's part counts, if known: they number some parts.
 const counts = computed(() => getDayPartCounts(selectedDateObject.value));
 
 const actionLabel = computed(() =>
@@ -143,7 +143,11 @@ const actionLabel = computed(() =>
 );
 
 const partLabel = computed(() =>
-  formatZoomPartName(t, props.step.zoomStep, counts.value),
+  formatZoomPartName(
+    t,
+    props.step.zoomStep,
+    selectedDateObject.value ?? undefined,
+  ),
 );
 
 const look = computed(() =>

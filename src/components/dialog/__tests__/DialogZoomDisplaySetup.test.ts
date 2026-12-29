@@ -848,6 +848,66 @@ describe('DialogZoomDisplaySetup: the parts presented from Zoom', () => {
     ]);
   });
 
+  describe('with the workbook read', () => {
+    // Its two student parts, each with its own media.
+    const readWorkbook = (ownMedia: MediaItem[] = []) => {
+      const today = useJwStore().lookupPeriod[CONGREGATION_ID]?.[0];
+      const ayfm = today?.mediaSections.find(
+        (section) => section.config.uniqueId === 'ayfm',
+      );
+      if (!today || !ayfm) throw new Error('No day');
+      ayfm.items = [
+        media('student-1', { sortOrderOriginal: 1, source: 'dynamic' }),
+        media('student-2', { sortOrderOriginal: 2, source: 'dynamic' }),
+        ...ownMedia,
+      ];
+      today.program = {
+        lang: 'E',
+        meeting: 'mw',
+        parts: [
+          { begin: 1, end: 1, minutes: 3, part: 'ayfm-1', title: '4. First' },
+          { begin: 2, end: 2, minutes: 5, part: 'ayfm-2', title: '5. Second' },
+        ],
+      };
+    };
+
+    it("lists the parts by their titles, and doesn't ask which media go with them", async () => {
+      readWorkbook();
+      await askQuestion();
+      await click('Yes');
+      await pick('5. Second');
+      await click('Continue');
+
+      expect(text()).toContain(TV_CHECK);
+      expect(layout('ayfm')).toEqual([
+        'student-1',
+        'hide:ayfm-2',
+        'student-2',
+        'show:ayfm-2',
+      ]);
+    });
+
+    it("still asks about the user's own media, the part's already picked", async () => {
+      readWorkbook([media('mine', { sortOrderOriginal: 3 })]);
+      await askQuestion();
+      await click('Yes');
+      await pick('5. Second');
+      await click('Continue');
+
+      expect(text()).toContain('5. SecondWhich media go with this part?');
+      expect(text()).not.toContain('Video student-1');
+      await pick('Video mine');
+      await click('Continue');
+      expect(layout('ayfm')).toEqual([
+        'student-1',
+        'hide:ayfm-2',
+        'student-2',
+        'mine',
+        'show:ayfm-2',
+      ]);
+    });
+  });
+
   it("doesn't ask about the only Living as Christians part, nor the study", async () => {
     const today = useJwStore().lookupPeriod[CONGREGATION_ID]?.[0];
     if (!today) throw new Error('No day');

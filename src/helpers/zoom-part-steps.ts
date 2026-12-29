@@ -1,7 +1,9 @@
 import type {
+  DateInfo,
   MediaItem,
   MediaSectionIdentifier,
   MediaSectionWithConfig,
+  MeetingPart,
   TimerPartCounts,
   ZoomPartStep,
 } from 'src/types';
@@ -11,6 +13,11 @@ import {
   MAX_AYFM_PARTS,
   MAX_LAC_PARTS,
 } from 'src/helpers/meeting-parts';
+import {
+  getDayPartCounts,
+  getMediaProgramPart,
+  getProgramPart,
+} from 'src/helpers/meeting-program';
 import { nextTick, reactive } from 'vue';
 
 // The steps of the meeting parts presented from Zoom. For each part the user
@@ -26,7 +33,7 @@ import { nextTick, reactive } from 'vue';
 export interface ZoomPartChoice {
   /**
    * The media the user said goes with the part: its steps go around them.
-   * Otherwise, see placeZoomPartPair.
+   * Empty when they said none does. Without an answer, see getPairPlace.
    */
   mediaIds?: string[];
   part: string;
@@ -35,11 +42,14 @@ export interface ZoomPartChoice {
   section: MediaSectionIdentifier;
 }
 
+/** What M³ knows of a day's parts: its workbook and the timer's counts. */
+export type ZoomPartDay = Pick<DateInfo, 'program' | 'timerPartCounts'>;
+
 /** A part the user can pick, as the Zoom display setup lists it. */
 export interface ZoomPartOption {
   /** Not in the day's program for sure (its number of parts isn't known). */
   maybe?: boolean;
-  /** Its length, for the parts whose length never changes. */
+  /** Its length: the workbook's, or the one it always has. */
   minutes?: number;
   part: string;
   /** The media section its steps go in. */
@@ -71,16 +81,20 @@ const isSongItem = (item: MediaItem) => item.tag?.type === 'song';
 // The parts
 // ---------------------------------------------------------------------------
 
+/** What the workbook says of a part, if it was read and has it. */
+const getWorkbookPart = (day: undefined | ZoomPartDay, part: string) =>
+  getProgramPart(day, part as MeetingPart);
+
 /**
  * The parts of a meeting that can be presented from Zoom, in program order.
  * @param meeting The midweek or the weekend meeting.
  * @param options.coWeek Whether it's the circuit overseer's week.
- * @param options.counts The day's number of Apply Yourself and Living as
- * Christians parts, when known.
+ * @param options.day The day: its workbook gives the number of parts and
+ * their lengths, when it was read.
  */
 export const getZoomPartOptions = (
   meeting: 'mw' | 'we',
-  { counts, coWeek = false }: { counts?: TimerPartCounts; coWeek?: boolean },
+  { coWeek = false, day }: { coWeek?: boolean; day?: ZoomPartDay },
 ): ZoomPartOption[] => {
   if (meeting === 'we') {
     const options: ZoomPartOption[] = [
@@ -97,6 +111,7 @@ export const getZoomPartOptions = (
     return options;
   }
 
+  const counts = getDayPartCounts(day);
   const ayfmCount = Math.min(
     counts?.ayfm ?? defaultPartCounts.ayfm,
     MAX_AYFM_PARTS,
@@ -111,7 +126,7 @@ export const getZoomPartOptions = (
     { minutes: 4, part: 'bible-reading', section: 'tgw', student: true },
   ];
   // The lengths of the Apply Yourself and Living as Christians parts change
-  // from week to week: none is shown for them.
+  // from week to week: only the workbook gives them (below).
   for (let i = 1; i <= ayfmCount; i++) {
     options.push({ part: `ayfm-${i}`, section: 'ayfm', student: true });
   }
@@ -132,7 +147,10 @@ export const getZoomPartOptions = (
       ? { minutes: 30, part: 'co-service-talk', section: 'circuit-overseer' }
       : { minutes: 30, part: 'cbs', section: 'lac' },
   );
-  return options;
+  return options.map((option) => {
+    const minutes = getWorkbookPart(day, option.part)?.minutes;
+    return minutes ? { ...option, minutes } : option;
+  });
 };
 
 // The Treasures parts' numbers in the midweek program.
@@ -265,16 +283,22 @@ export const getZoomPartLook = (
 };
 
 /**
- * A part's name, as M³ shows it: with its number in the program, if it has
- * one (see getZoomPartNumber).
+ * A part's name, as M³ shows it: its title in the workbook, or else its usual
+ * name, with its number in the program, if it has one (see getZoomPartNumber).
  */
 export const formatZoomPartName = (
   t: (key: string, values: Record<string, unknown>) => string,
   step: { part: string; partName?: string },
-  counts?: TimerPartCounts,
+  day?: ZoomPartDay,
 ) => {
-  const label = getZoomPartLabel(step.part, step.partName, counts);
+  const label = getZoomPartLabel(
+    step.part,
+    step.partName,
+    getDayPartCounts(day),
+  );
   if (label.name) return label.name;
+  const title = getWorkbookPart(day, step.part)?.title;
+  if (title) return title;
   const name = t(label.key, label.values ?? {});
   if (!label.number) return name;
   return t('zoom-part-numbered', { name, number: label.number });
@@ -597,6 +621,24 @@ export const getZoomPartCandidates = (
     .filter((item) => item.type !== 'divider' && !item.cbs);
 };
 
+/**
+ * Sorts out a part's candidates by the workbook, which says what part each of
+ * its media goes with: the part's own, and those it doesn't know (the user's).
+ * @returns Nothing when the workbook doesn't say anything of the part.
+ */
+export const getWorkbookPartMedia = (
+  candidates: MediaItem[],
+  part: string,
+  day: DateInfo | undefined,
+) => {
+  if (!getWorkbookPart(day, part)) return undefined;
+  const partOf = (item: MediaItem) => getMediaProgramPart(day, item)?.part;
+  return {
+    own: candidates.filter((item) => partOf(item) === part),
+    unknown: candidates.filter((item) => !partOf(item)),
+  };
+};
+
 /** [first, last] indexes of these items in the section, if any is in it. */
 const findRange = (items: MediaItem[], targets: MediaItem[]) => {
   const indexes = targets
@@ -623,13 +665,37 @@ export const getZoomPartMediaRange = (items: MediaItem[], ids: string[]) => {
 };
 
 /**
+ * Where the parts after this one start in its section, as the workbook orders
+ * them: at the first of their media or steps, if any is there.
+ */
+const getNextPartsStart = (
+  items: MediaItem[],
+  part: string,
+  day: DateInfo | undefined,
+) => {
+  if (!getWorkbookPart(day, part)) return -1;
+  const order = (day?.program?.parts ?? []).map((p): string => p.part);
+  const rank = order.indexOf(part);
+  return items.findIndex((item) => {
+    const itemPart =
+      item.zoomStep?.part ?? getMediaProgramPart(day, item)?.part;
+    return !!itemPart && order.indexOf(itemPart) > rank;
+  });
+};
+
+/**
  * Where a part's hide and show steps go in its section, before inserting
  * them: around the media the user picked; for a part with a section of its
  * own, around all its media, after its opening song; for the Congregation
- * Bible Study, around its media; otherwise at the end of the section's
- * media, before its closing songs.
+ * Bible Study, around its media; for a part the workbook gives, around its
+ * media, or before the parts that follow it; otherwise at the end of the
+ * section's media, before its closing songs.
  */
-const getPairPlace = (items: MediaItem[], choice: ZoomPartChoice) => {
+const getPairPlace = (
+  items: MediaItem[],
+  choice: ZoomPartChoice,
+  day: DateInfo | undefined,
+) => {
   const { end, start } = getContentBounds(items);
   const picked = items.filter((item) =>
     choice.mediaIds?.includes(item.uniqueId),
@@ -646,7 +712,14 @@ const getPairPlace = (items: MediaItem[], choice: ZoomPartChoice) => {
     if (studyRange) return { hide: studyRange[0], show: studyRange[1] + 1 };
     return { hide: end, show: end };
   }
-  const before = Math.min(end, getStudyStart(items));
+  const own = choice.mediaIds
+    ? undefined
+    : getWorkbookPartMedia(items, choice.part, day)?.own;
+  const ownRange = findRange(items, own ?? []);
+  if (ownRange) return { hide: ownRange[0], show: ownRange[1] + 1 };
+  const nextParts = getNextPartsStart(items, choice.part, day);
+  const before =
+    nextParts === -1 ? Math.min(end, getStudyStart(items)) : nextParts;
   return { hide: before, show: before };
 };
 
@@ -654,10 +727,11 @@ const getPairPlace = (items: MediaItem[], choice: ZoomPartChoice) => {
 export const placeZoomPartPair = (
   section: MediaSectionWithConfig,
   choice: ZoomPartChoice,
+  day?: DateInfo,
 ) => {
   const items = [...(section.items ?? [])];
   const [hide, show] = createZoomPartPair(choice);
-  const place = getPairPlace(items, choice);
+  const place = getPairPlace(items, choice, day);
   items.splice(place.show, 0, show);
   items.splice(place.hide, 0, hide);
   fitZoomStepSortOrders(items);
@@ -669,11 +743,15 @@ export const placeZoomPartPair = (
  * Makes a day's steps those of the parts chosen: the parts no longer chosen
  * lose theirs, the new ones get theirs (in program order), and the others
  * keep theirs where they are.
+ * @param sections The day's media sections.
+ * @param choices The parts chosen.
+ * @param day The day, for its workbook.
  * @returns The parts whose steps were added and removed.
  */
 export const syncZoomPartSteps = (
   sections: MediaSectionWithConfig[] | undefined,
   choices: ZoomPartChoice[],
+  day?: DateInfo,
 ) => {
   const chosen = new Set(choices.map((choice) => choice.part));
   const existing = getZoomStepParts(sections);
@@ -690,7 +768,7 @@ export const syncZoomPartSteps = (
       (s) => s.config?.uniqueId === choice.section,
     );
     if (!section) continue;
-    placeZoomPartPair(section, choice);
+    placeZoomPartPair(section, choice, day);
     added.push(choice.part);
   }
   return { added, removed };
