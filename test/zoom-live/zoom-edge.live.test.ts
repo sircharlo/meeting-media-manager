@@ -347,7 +347,9 @@ describe.skipIf(!canRunLive)('Zoom helper, live edge cases', () => {
     expect(peeked.participants).toBeUndefined();
 
     // Opened again, by the user or for another of M³'s actions: read again.
-    expect((await helper.request({ type: 'participants' })).ok).toBe(true);
+    const reopened = await helper.request({ type: 'participants' });
+    expect(reopened.error).toBeUndefined();
+    expect(reopened.ok).toBe(true);
     expect(await readHands()).toMatchObject({ ok: true, raisedHands: [] });
   });
 

@@ -303,7 +303,30 @@ namespace M3.ZoomHelper
             return FindAll(root, condition);
         }
 
+        const int ReadAttempts = 5;
+        const int ReadRetryMs = 60;
+
+        /// <summary>What matches below an element. While Zoom draws a panel,
+        /// what's found can fail to be read for a moment (COMException
+        /// 0x80040201, as the participants list opens): the whole is read
+        /// again then, or the action would fail over it.</summary>
         static List<El> FindAll(El root, IUIAutomationCondition condition)
+        {
+            for (int attempt = 1; ; attempt++)
+            {
+                try
+                {
+                    return ReadAll(root, condition);
+                }
+                catch (COMException)
+                {
+                    if (attempt == ReadAttempts) throw;
+                    Thread.Sleep(ReadRetryMs);
+                }
+            }
+        }
+
+        static List<El> ReadAll(El root, IUIAutomationCondition condition)
         {
             var result = new List<El>();
             IUIAutomationElementArray found;
