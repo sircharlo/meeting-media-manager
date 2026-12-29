@@ -10,6 +10,8 @@ M³ saab näidata meediat neile, kes on koosolekul Zoomi kaudu, samal ajal kui s
 - **OBS Studio saadab saali video Zoomi**: [ühenda M³ OBS Studioga](#obs). See vahetab stseene sinu eest, kuid ei edasta heli.
 - **OBS Studio, kuid videod on Zoomis hakitud või ilma helita**: kasuta mõlemat. [OBS Studio näitab pilte ja Zoom jagab videoid](#both).
 
+Kui kuningriigisaalis pole kedagi, ei pruugi sul seda kõike vaja minna: vaata [Kui kõik on Zoomis](/everyone-on-zoom).
+
 ## Zoomi koosolekuhaldur {#zoom-manager}
 
 Windowsis ja macOS-is saab M³ Zoomi nuppe sinu eest vajutada: avada koosoleku, lülitada sisse mikrofoni ja kaamera, vaigistada koosoleku alguses kõik, lubada neil hiljem heli sisse lülitada, jagada meediat ja teatada sulle tõstetud kätest. Aknaid saab paigutada ainult Windowsis. Kui Zoom jagab Macis esimest korda heli, võib see oma heliseadme paigaldamiseks küsida Maci administraatori parooli. See on uus ja veel beetaversioonis.
