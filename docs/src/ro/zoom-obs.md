@@ -67,13 +67,17 @@ Când M³ este conectat la OBS Studio și configurat să partajeze în Zoom, act
 Fereastra Zoom așteaptă pe televizor, în spatele ecranului media. Când ascunzi ecranul media, ea devine vizibilă.
 
 1. Înainte de întrunire, M³ te întreabă dacă cineva va prezenta de pe Zoom. Răspunde cu da și alege părțile.
-2. M³ pune fereastra Zoom pe tot ecranul televizorului și adaugă în listă doi pași pentru fiecare parte.
-3. Când începe partea, fă clic pe `app:hide-media-display` în listă. Televizorul afișează Zoom.
-4. Când se termină, fă clic pe `app:show-media-display`.
+2. M³ puts Zoom's window full screen on the TV.
+3. When the part starts, click `app:zoom-on-tv-show` beside its title in the media list. For the public talk or the Watchtower Study, the button is beside the section's title. The TV shows Zoom, and an orange bar at the bottom of M³'s window says so.
+4. When it's over, click `app:show-media-display`, beside the title or in the bar.
+
+If you play a picture or video of the part, the TV shows it, then goes back to Zoom. If you play a song, or media of another part, the part from Zoom is over.
 
 [Încearcă în browser](/zoom-display-setup-demo) ca să vezi cum funcționează.
 
-Dacă afli în ultimul moment că un vorbitor va fi pe Zoom, alege `app:extra-media`, apoi `app:zoom-display-setup-run-again`.
+Every part has this button once Zoom is set up in M³, even without media, so you can also use it for a part you didn't choose. To choose the parts for any day, choose `app:extra-media`, then `app:zoom-parts`.
+
+If a speaker turns out to be on Zoom at the last minute and Zoom's window isn't on the TV yet, choose `app:extra-media`, then `app:zoom-display-setup-run-again`.
 
 Funcționează cel mai bine cu două ferestre Zoom. În setările Zoom, setează **Meeting window view** la **Dual window**.
 

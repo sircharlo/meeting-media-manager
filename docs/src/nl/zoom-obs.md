@@ -67,13 +67,17 @@ Als M³ met OBS Studio verbonden is en ook is ingesteld om via Zoom te delen, ze
 Het Zoom-venster staat klaar op de tv, achter het mediavenster. Als je het mediavenster verbergt, zie je het.
 
 1. Vóór de vergadering vraagt M³ of iemand een onderdeel via Zoom heeft. Antwoord ja en kies de onderdelen.
-2. M³ zet het Zoom-venster schermvullend op de tv en voegt voor elk van die onderdelen twee stappen toe aan de lijst.
-3. Klik als het onderdeel begint op `app:hide-media-display` in de lijst. De tv toont Zoom.
-4. Klik als het voorbij is op `app:show-media-display`.
+2. M³ puts Zoom's window full screen on the TV.
+3. When the part starts, click `app:zoom-on-tv-show` beside its title in the media list. For the public talk or the Watchtower Study, the button is beside the section's title. The TV shows Zoom, and an orange bar at the bottom of M³'s window says so.
+4. When it's over, click `app:show-media-display`, beside the title or in the bar.
+
+If you play a picture or video of the part, the TV shows it, then goes back to Zoom. If you play a song, or media of another part, the part from Zoom is over.
 
 [Probeer het in je browser](/zoom-display-setup-demo) om te zien hoe het gaat.
 
-Blijkt een spreker op het laatste moment via Zoom mee te doen, kies dan `app:extra-media` en daarna `app:zoom-display-setup-run-again`.
+Every part has this button once Zoom is set up in M³, even without media, so you can also use it for a part you didn't choose. To choose the parts for any day, choose `app:extra-media`, then `app:zoom-parts`.
+
+If a speaker turns out to be on Zoom at the last minute and Zoom's window isn't on the TV yet, choose `app:extra-media`, then `app:zoom-display-setup-run-again`.
 
 Dit werkt het best met twee Zoom-vensters. Zet daarvoor in de instellingen van Zoom **Meeting window view** op **Dual window**.
 

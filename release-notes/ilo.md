@@ -13,6 +13,8 @@ Para iti kompleto a listaan dagiti nabaliwan iti nagbaetan dagiti bersion, kitae
 - ✨ **Listaan ti Media**: Nagrupo dagiti media ti gimong iti tengnga ti lawas iti sidong ti paulo ken kabayag ti paset ti workbook a pakainaiganda. Ti tunggal paset, agraman ti Panagadal ti Kongregasion iti Biblia, ket addaan iti kolor ti seksionna, ket dagiti media nga us-usaren ti sumagmamano a paset ket nailista iti sidong ti tunggal maysa kadagitoy.
 - ✨ **Listaan ti Media**: Nagrupo dagiti ladawan ti Panagadal iti Pagwanawanan iti sidong dagiti parapo a pakainaiganda, kas kadagiti paset ti gimong iti tengnga ti lawas. Dagiti ladawan a saan a nainaig iti aniaman a parapo, kas kadagiti adda iti kahon, ket adda iti sidong ti paulo a **Dagiti kahon ken dadduma pay a media**.
 - ✨ **Listaan ti Media**: Usaren ti Panagadal iti Pagwanawanan ti kolor ti artikulo para iti dayta a lawas, kas iti magasin.
+- ✨ **Parts From Zoom**: Show a part presented from Zoom on the TV with one button beside its title in the media list, **Show Zoom on TV**, then bring the media display back with the same button. It replaces the **Hide media display** and **Show media display** steps. Once Zoom is set up in M³, every part has the button, even without media, and the public talk and the Watchtower Study have it beside their section's title.
+- ✨ **Parts From Zoom**: While the TV shows Zoom, show an orange bar at the bottom of the window with the part, how long it has been on, and a button to bring the media display back.
 
 ## v26.12.5
 
