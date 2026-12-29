@@ -10,8 +10,8 @@ Para obter a lista completa das mudanças entre versões, consulte nosso arquivo
 
 - ✨ **Gerenciador de Reuniões do Zoom**: Abra a reunião, compartilhe mídia, ligue e desligue o microfone e a câmera, desative o áudio de todos e responda às mãos levantadas no Zoom também no macOS, em qualquer idioma que o Zoom esteja, com a ajuda do assistente de configuração. O layout das janelas continua disponível só no Windows. _(beta)_
 - ✨ **Temporizador da reunião**: As partes da reunião do meio de semana vêm da apostila da semana, com seus títulos, sua quantidade e suas durações, em vez de perguntar quantas partes cada seção tem. As durações e as quantidades de partes mudadas à mão são mantidas.
-- ✨ **Lista de mídias**: As mídias da reunião do meio de semana são agrupadas sob o título e a duração da parte da apostila a que pertencem. Each part, the Congregation Bible Study included, has its section's color, and media that several parts use is listed under each of them.
-- ✨ **Media List**: Group the Watchtower Study's pictures under the paragraphs they go with, like the midweek meeting's parts. Pictures that go with no paragraph, such as those of a box, are under **Boxes and other media**.
+- ✨ **Lista de mídias**: As mídias da reunião do meio de semana são agrupadas sob o título e a duração da parte da apostila a que pertencem. Cada parte, incluindo o Estudo bíblico de congregação, tem a cor da sua seção, e as mídias usadas em várias partes aparecem em cada uma delas.
+- ✨ **Lista de mídias**: As imagens do Estudo de A Sentinela são agrupadas sob os parágrafos a que pertencem, como as partes da reunião do meio de semana. As imagens que não pertencem a nenhum parágrafo, como as de um quadro, ficam em **Quadros e outras mídias**.
 - ✨ **Lista de mídias**: O Estudo de A Sentinela usa a cor do artigo da semana, como na revista.
 
 ## v26.12.5
