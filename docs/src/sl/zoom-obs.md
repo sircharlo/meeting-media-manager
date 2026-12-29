@@ -5,14 +5,14 @@ M³ lahko multimedijsko vsebino hkrati prikazuje na televizorju in udeležencem,
 ## Katero možnost potrebujete? {#which}
 
 - **Samo Zoom v sistemu Windows**: uporabi [Upravitelja Zoom shodov](#zoom-manager). Ta deli sliko in zvok ter poskrbi za upravljanje Zooma pred shodom, med njim in po njem.
-- **Samo Zoom v sistemu Mac**: uporabi [Upravitelja Zoom shodov](#zoom-manager) za deljenje multimedijske vsebine in upravljanje Zooma pred shodom, med njim in po njem ali pa [bližnjico za deljenje zaslona](#zoom-shortcut).
-- **Samo Zoom v sistemu Linux**: uporabi [bližnjico za deljenje zaslona](#zoom-shortcut).
+- **Samo Zoom na Macu**: Uporabi [Upravitelja Zoom shodov](#zoom-manager) za deljenje multimedijske vsebine in upravljanje Zooma med shodom ali pa uporabi [bližnjico za deljenje zaslona](#zoom-shortcut).
+- **Samo Zoom v Linuxu**: uporabi [bližnjico za deljenje zaslona](#zoom-shortcut).
 - **OBS Studio pošilja videoposnetek iz kraljestvene dvorane v Zoom**: [poveži M³ z OBS Studiem](#obs). Ta namesto tebe preklaplja med prizori, vendar ne prenaša zvoka.
 - **Uporabljate OBS Studio, vendar se videoposnetki v Zoomu ne predvajajo tekoče ali so brez zvoka**: uporabi oba programa. [OBS Studio prikazuje slike, Zoom pa deli videoposnetke](#both).
 
 ## Upravitelj Zoom shodov {#zoom-manager}
 
-V sistemih Windows in macOS lahko M³ namesto tebe upravlja gumbe v Zoomu: začne shod, vklopi mikrofon in kamero, ob začetku shoda utiša vse udeležence, jim po shodu znova dovoli vklop mikrofonov, deli multimedijsko vsebino in te opozori na dvignjene roke. Razporejanje oken je na voljo samo v sistemu Windows. Ko Zoom v računalniku Mac prvič deli zvok, lahko zahteva skrbniško geslo tega računalnika, da namesti svojo zvočno napravo. To je nova funkcija, ki je še v beta različici.
+V sistemih Windows in macOS lahko M³ namesto tebe upravlja gumbe v Zoomu: odpre shod, vklopi mikrofon in kamero, ob začetku shoda utiša vse udeležence, jim pozneje dovoli, da si znova vklopijo mikrofon, deli multimedijsko vsebino in te obvešča o dvignjenih rokah. Samodejno razporejanje oken je na voljo samo v sistemu Windows. Ko Zoom na Macu prvič deli zvok, bo morda zahteval skrbniško geslo za namestitev zvočne naprave. To je nova funkcija, ki je še v beta različici.
 
 1. Odpri Zoom shod svoje občine in se prijavi kot gostitelj.
 2. V nastavitvah pod `app:integrations` vklopi [`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable).
