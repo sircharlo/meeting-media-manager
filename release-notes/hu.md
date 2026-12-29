@@ -13,6 +13,8 @@ A verziók közötti változások teljes listáját megtalálja a GitHubon talá
 - ✨ **Médialista**: A hét közbeni összejövetel médiaelemei annak a munkafüzetbeli programrésznek a címe és hossza alatt vannak csoportosítva, amelyikhez tartoznak. Minden programrész, a gyülekezeti bibliatanulmányozás is, a saját szakaszának a színét kapja, a több programrészhez is használt médiaelemek pedig mindegyik alatt szerepelnek.
 - ✨ **Médialista**: Az Őrtorony-tanulmányozás képei azok alatt a bekezdések alatt vannak csoportosítva, amelyekhez tartoznak, ahogyan a hét közbeni összejövetel programrészei is. Azok a képek, amelyek egyik bekezdéshez sem tartoznak, például egy kiemelt rész képei, a **Kiemelt részek és egyéb média** alatt találhatók.
 - ✨ **Médialista**: Az Őrtorony-tanulmányozás a heti cikk színét kapja, ahogyan a folyóiratban.
+- ✨ **Parts From Zoom**: Show a part presented from Zoom on the TV with one button beside its title in the media list, **Show Zoom on TV**, then bring the media display back with the same button. It replaces the **Hide media display** and **Show media display** steps. Once Zoom is set up in M³, every part has the button, even without media, and the public talk and the Watchtower Study have it beside their section's title.
+- ✨ **Parts From Zoom**: While the TV shows Zoom, show an orange bar at the bottom of the window with the part, how long it has been on, and a button to bring the media display back.
 
 ## v26.12.5
 
