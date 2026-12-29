@@ -77,7 +77,7 @@ Zoom 的窗口在电视上，位于媒体窗口后面。隐藏媒体窗口，就
 
 [在浏览器中试一试](/zoom-display-setup-demo)，看看过程是怎样的。
 
-在 M³ 中设置好 Zoom 后，每个节目都有这个按钮，没有媒体的节目也不例外，所以你没有选择的节目也可以使用它。要为任何一天选择节目，请依次选择`app:extra-media`和`app:zoom-parts`。
+在 M³ 中设置好 Zoom 后，每个节目都有这个按钮，没有媒体的节目也不例外，所以你没有选择的节目也可以使用它。如果你的会众没有人通过 Zoom 负责节目，请关闭`app:zoomDisplaySetupHelp`，这样只有在你选择了节目的日子才会显示这些按钮。要为任何一天选择节目，请依次选择`app:extra-media`和`app:zoom-parts`。
 
 如果临时才知道讲者要通过 Zoom 参加，而 Zoom 的窗口还没有显示在电视上，请依次选择`app:extra-media`和`app:zoom-display-setup-run-again`。
 
@@ -86,3 +86,5 @@ Zoom 有两个窗口时，效果最好。在 Zoom 的设置中，将 **Meeting w
 ## 举手 {#raised-hands}
 
 使用 Zoom 会议管理器时，M³ 可以告诉你谁举了手，让你只需点击一下就能为他们解除静音，之后再将他们静音并放下他们的手。开启[`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert)。名字也可以显示在讲台上的[计时器和平板电脑](/timer)上。
+
+M³ 从 Zoom 的参与者列表中查看谁举了手，所以请让 Zoom 窗口和这个列表保持打开。窗口可以留在 M³ 后面。如果你最小化 Zoom 或关闭列表，M³ 会保持原样，并告诉你它看不到举手。

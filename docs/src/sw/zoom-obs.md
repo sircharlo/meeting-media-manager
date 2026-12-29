@@ -77,7 +77,7 @@ Ukicheza picha au video ya sehemu hiyo, TV huionyesha, kisha hurudi kwenye Zoom.
 
 [Ijaribu kwenye kivinjari chako](/zoom-display-setup-demo) ili uone inavyokuwa.
 
-Zoom ikiisha kusanidiwa katika M³, kila sehemu huwa na kitufe hiki, hata isipokuwa na media, kwa hiyo unaweza pia kukitumia kwa sehemu ambayo hukuchagua. Ili kuchagua sehemu za siku yoyote, chagua `app:extra-media`, kisha `app:zoom-parts`.
+Zoom ikiisha kusanidiwa katika M³, kila sehemu huwa na kitufe hiki, hata isipokuwa na media, kwa hiyo unaweza pia kukitumia kwa sehemu ambayo hukuchagua. Ikiwa hakuna mtu anayewasilisha sehemu kutoka Zoom katika kutaniko lenu, zima `app:zoomDisplaySetupHelp`: basi vitufe huonekana siku tu ambazo umechagua sehemu. Ili kuchagua sehemu za siku yoyote, chagua `app:extra-media`, kisha `app:zoom-parts`.
 
 Ikiwa dakika ya mwisho inajulikana kwamba mzungumzaji atakuwa kwenye Zoom na dirisha la Zoom bado haliko kwenye TV, chagua `app:extra-media`, kisha `app:zoom-display-setup-run-again`.
 
@@ -86,3 +86,5 @@ Hii hufanya kazi vizuri zaidi kukiwa na madirisha mawili ya Zoom. Kwenye mipangi
 ## Mikono iliyoinuliwa {#raised-hands}
 
 Kwa kutumia Kidhibiti cha Mikutano cha Zoom, M³ inaweza kukuambia ni nani anayeinua mkono, kukuwezesha kumwondolea ukimya kwa mbofyo mmoja, kisha kumnyamazisha na kushusha mkono wake. Washa [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert). Majina yanaweza pia kuonekana kwenye [kipima muda na kompyuta kibao](/timer) jukwaani.
+
+M³ husoma mikono iliyoinuliwa kwenye orodha ya washiriki ya Zoom, kwa hiyo acha dirisha la Zoom na orodha hiyo vikiwa wazi. Dirisha linaweza kubaki nyuma ya M³. Ukipunguza dirisha la Zoom au ukifunga orodha, M³ huviacha hivyo na kukuambia kwamba haiwezi kuona mikono iliyoinuliwa.
