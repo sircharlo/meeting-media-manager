@@ -48,7 +48,11 @@ on:
         description: Leave empty (a second attempt sets it)
         type: string
         default: ''
-  # The check itself, and the M³ code its tests drive.
+  # The check itself, and the M³ code its tests drive: of src/helpers/zoom*.ts,
+  # only what the tests load. The others (the parts presented from Zoom, the
+  # Zoom display setup, the checklist...) can't change a result here, and a run
+  # takes the one test meeting for every version. A helper the tests start to
+  # use goes in this list. The files of the Mac check, and the README, are out.
   pull_request:
     paths:
       - .github/workflows/zoom-compat.yml
@@ -57,9 +61,18 @@ on:
       - src-electron/main/zoom-helper-process.ts
       - src-electron/zoom-helper/**
       - src/constants/zoom.ts
-      - src/helpers/zoom*.ts
+      - src/helpers/zoom.ts
+      - src/helpers/zoom-check-prompt.ts
+      - src/helpers/zoom-self-test.ts
+      - src/helpers/zoom-startup-check.ts
+      - src/helpers/zoom-support.ts
       - src/stores/zoom-state.ts
       - test/zoom-live/**
+      - '!scripts/zoom-ci/zoom-act-mac.sh'
+      - '!scripts/zoom-live/mac-tool.swift'
+      - '!test/zoom-live/README.md'
+      - '!test/zoom-live/mac.ts'
+      - '!test/zoom-live/zoom-mac.live.test.ts'
 
 # A new push to a pull request replaces its run; other runs never cancel each
 # other (the test job queues for the meeting instead).
