@@ -67,13 +67,17 @@ Une fois M³ connecté à OBS Studio et configuré pour partager dans Zoom, acti
 La fenêtre de Zoom attend sur le téléviseur, derrière la fenêtre multimédia. Il suffit de masquer la fenêtre multimédia pour la voir.
 
 1. Avant la réunion, M³ demande si quelqu'un présentera une partie depuis Zoom. Répondez oui, et choisissez les parties.
-2. M³ met la fenêtre de Zoom en plein écran sur le téléviseur, et ajoute à la liste deux étapes pour chaque partie.
-3. Quand la partie commence, cliquez sur `app:hide-media-display` dans la liste. Le téléviseur affiche Zoom.
-4. Quand elle est terminée, cliquez sur `app:show-media-display`.
+2. M³ puts Zoom's window full screen on the TV.
+3. When the part starts, click `app:zoom-on-tv-show` beside its title in the media list. For the public talk or the Watchtower Study, the button is beside the section's title. The TV shows Zoom, and an orange bar at the bottom of M³'s window says so.
+4. When it's over, click `app:show-media-display`, beside the title or in the bar.
+
+If you play a picture or video of the part, the TV shows it, then goes back to Zoom. If you play a song, or media of another part, the part from Zoom is over.
 
 [Essayez dans votre navigateur](/zoom-display-setup-demo) pour voir comment cela se passe.
 
-Si vous apprenez à la dernière minute qu'un orateur sera sur Zoom, choisissez `app:extra-media`, puis `app:zoom-display-setup-run-again`.
+Every part has this button once Zoom is set up in M³, even without media, so you can also use it for a part you didn't choose. To choose the parts for any day, choose `app:extra-media`, then `app:zoom-parts`.
+
+If a speaker turns out to be on Zoom at the last minute and Zoom's window isn't on the TV yet, choose `app:extra-media`, then `app:zoom-display-setup-run-again`.
 
 Cela fonctionne mieux avec deux fenêtres Zoom. Dans les paramètres de Zoom, réglez **Vue de la fenêtre de réunion** sur **Double fenêtre**.
 
