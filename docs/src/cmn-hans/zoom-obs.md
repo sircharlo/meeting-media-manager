@@ -10,15 +10,17 @@ M³ 在电视上显示媒体的同时，也可以让通过 Zoom 参加聚会的�
 - **由 OBS Studio 把聚会所的画面发送到 Zoom**：[将 M³ 连接到 OBS Studio](#obs)。它会为你切换场景，但不会传送声音。
 - **使用 OBS Studio，但视频在 Zoom 上不流畅或没有声音**：两者一起使用。[由 OBS Studio 显示图片，由 Zoom 共享视频](#both)。
 
+如果王国聚会所里没有人，你可能完全不需要这些：请参阅[所有人都在 Zoom 上时](/everyone-on-zoom)。
+
 ## Zoom 会议管理器 {#zoom-manager}
 
-在 Windows 和 macOS 上，M³ 可以为你操作 Zoom 的按钮：打开会议，开启麦克风和摄像头，聚会开始时将所有人静音，聚会后允许他们解除静音，共享媒体，以及在有人举手时通知你。只有在 Windows 上才能排列窗口。Zoom 第一次在 Mac 上共享声音时，可能会要求输入这台 Mac 的管理员密码，以安装它的音频设备。这是新功能，仍处于测试阶段。
+在 Windows 和 macOS 上，M³ 可以为你操作 Zoom 的按钮：打开会议，开启麦克风和摄像头，聚会开始时将所有人静音，聚会后允许他们解除静音，共享媒体，以及在有人举手时通知你。只有在 Windows 上才能排列窗口。 Zoom 第一次在 Mac 上共享声音时，可能会要求输入这台 Mac 的管理员密码，以安装它的音频设备。这是新功能，仍处于测试阶段。
 
 1. 在 Zoom 中，以主持人身份打开会众的会议。
 2. 在设置的`app:integrations`下，开启[`app:zoomMeetingManagerEnable`](/settings-guide#zoom-meeting-manager-enable)。
 3. 按照助手的指示操作。它会和你一起测试所有功能，然后询问要让 M³ 做什么。
 
-每次聚会前，M³ 可以检查一切是否仍然正常运作。如果有什么不正常，它会告诉你是什么，并把 Zoom 交给你操作。M³ 操作 Zoom 的按钮时，请不要碰鼠标：只需要几秒钟。
+每次聚会前，M³ 可以检查一切是否仍然正常运作。如果有什么不正常，它会告诉你是什么，并把 Zoom 交给你操作。 M³ 操作 Zoom 的按钮时，请不要碰鼠标：只需要几秒钟。
 
 Zoom 更新或更改语言后，M³ 可能会请你再次按照助手的指示操作。
 
@@ -54,7 +56,7 @@ Zoom 更新或更改语言后，M³ 可能会请你再次按照助手的指示�
 - **由 Zoom 共享媒体时**，只要 Zoom 的共享窗口中已开启**共享声音**，声音也会一起共享。
 - **由 OBS Studio 显示媒体时**，Zoom 收到的是没有声音的画面，就像来自普通摄像头一样。声音必须通过 Zoom 的麦克风传入：通常由聚会所的调音台把声音送到那里。
 
-如果 Zoom 参与者听到的音乐效果很差、断断续续，那是因为 Zoom 把音乐当成了噪音。在 Zoom 设置的**音频**下，选择 **Original sound for musicians**（适合音乐家的原始声音）。Zoom 会记住这个选择。
+如果 Zoom 参与者听到的音乐效果很差、断断续续，那是因为 Zoom 把音乐当成了噪音。在 Zoom 设置的**音频**下，选择 **Original sound for musicians**（适合音乐家的原始声音）。 Zoom 会记住这个选择。
 
 如果他们听到两遍声音或有回声，请开启[`app:zoomMeetingManagerMuteHostMicDuringMedia`](/settings-guide#zoom-meeting-manager-mute-host-mic-during-media)，或在播放视频时在 Zoom 中将聚会所的麦克风静音。
 
