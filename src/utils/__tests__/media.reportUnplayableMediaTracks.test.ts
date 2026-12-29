@@ -16,10 +16,10 @@ const SECRET_FILE = 'C:/media/private-family-video';
 describe('reportUnplayableMediaTracks', () => {
   let videos: HTMLVideoElement[];
 
-  const stubTracks = (trackInfo: unknown[]) => {
+  const stubTracks = (tracks: unknown[]) => {
     vi.stubGlobal('electronApi', {
       ...electronApi,
-      parseMediaFile: vi.fn(async () => ({ format: { trackInfo } })),
+      parseMediaFile: vi.fn(async () => ({ tracks })),
       pathToFileURL: (path: string) => path,
     } as unknown as ElectronApi);
   };
@@ -240,10 +240,10 @@ describe('reportUnplayableMediaTracks', () => {
 });
 
 describe('findPlaybackProblem', () => {
-  const stubTracks = (trackInfo: unknown[]) => {
+  const stubTracks = (tracks: unknown[]) => {
     vi.stubGlobal('electronApi', {
       ...electronApi,
-      parseMediaFile: vi.fn(async () => ({ format: { trackInfo } })),
+      parseMediaFile: vi.fn(async () => ({ tracks })),
       pathToFileURL: (path: string) => path,
     } as unknown as ElectronApi);
   };

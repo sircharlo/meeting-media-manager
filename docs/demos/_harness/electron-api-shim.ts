@@ -195,6 +195,7 @@ const otherAnswers = {
       native: {},
       nativeTyped: {},
       quality: { warnings: [] },
+      tracks: [],
     }),
 } satisfies Partial<ElectronApi>;
 

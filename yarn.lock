@@ -97,10 +97,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@borewit/text-codec@npm:^0.2.3":
-  version: 0.2.3
-  resolution: "@borewit/text-codec@npm:0.2.3"
-  checksum: 10c0/535ead5e89ca7c4493e243ba63c8504587502c23417e4effc034a16e6092009b05de6333f4f3a47f795563663cbef7ed34564f08555fb288bc04e6fb27a25e34
+"@borewit/text-codec@npm:^1.0.0":
+  version: 1.0.0
+  resolution: "@borewit/text-codec@npm:1.0.0"
+  checksum: 10c0/ecf12d204d1888e2f2bbd134eb491e2d89cfe5fba8b683143422d4ee60a3d834d1549e1543a3ac0eebdddb3414c624754d79476a0346d836e2fbe519f32649d6
   languageName: node
   linkType: hard
 
@@ -592,17 +592,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fontsource-variable/noto-sans@npm:^5.3.1":
-  version: 5.3.1
-  resolution: "@fontsource-variable/noto-sans@npm:5.3.1"
-  checksum: 10c0/570445289f66d9b6afa8b15cb76b811d98e939d85a65d66a646f52aeb210d414aefdb6b453437243727913b6c4eab456eef0c79043ec50d39832e8e6c0f0e39c
+"@fontsource-variable/noto-sans@npm:^6.0.0":
+  version: 6.0.1
+  resolution: "@fontsource-variable/noto-sans@npm:6.0.1"
+  checksum: 10c0/592fcb3db8c3ed442db6b256d3e4b3ca0cce9ba4c5dfd89b8d7eb093b9ac65c4433847476e657dd70994a92889da10cba7a0ef36a15aa9f530cfab9e21ad7a4b
   languageName: node
   linkType: hard
 
-"@fontsource-variable/noto-serif@npm:^5.3.1":
-  version: 5.3.1
-  resolution: "@fontsource-variable/noto-serif@npm:5.3.1"
-  checksum: 10c0/a5fdea5f73b18fb603f29bd45f2485a66f44abf3abef33e50623096a70417a948f1b939dd2340546cfe2a5d42b360ddb8614df92cd57d08bbb69f8ac89afda0b
+"@fontsource-variable/noto-serif@npm:^6.0.0":
+  version: 6.0.1
+  resolution: "@fontsource-variable/noto-serif@npm:6.0.1"
+  checksum: 10c0/48c70eba57b9d3a86e765f0522bee7cbf54b364605513af32d8bc712bc22f16e4b1af29b81333a2b11cd08aab1c639911cb205e11be65db2705bb459c389b21c
   languageName: node
   linkType: hard
 
@@ -8078,8 +8078,8 @@ __metadata:
     "@electron/rebuild": "npm:^4.2.1"
     "@eslint/config-helpers": "npm:^0.7.0"
     "@eslint/js": "npm:^10.0.1"
-    "@fontsource-variable/noto-sans": "npm:^5.3.1"
-    "@fontsource-variable/noto-serif": "npm:^5.3.1"
+    "@fontsource-variable/noto-sans": "npm:^6.0.0"
+    "@fontsource-variable/noto-serif": "npm:^6.0.0"
     "@formkit/drag-and-drop": "npm:^0.9.0"
     "@intlify/message-compiler": "npm:11.6.0"
     "@intlify/unplugin-vue-i18n": "npm:^11.2.10"
@@ -8135,7 +8135,7 @@ __metadata:
     mime: "npm:^4.1.2"
     mousetrap: "npm:^1.6.5"
     msw: "npm:^3.0.13"
-    music-metadata: "npm:^13.7.0"
+    music-metadata: "npm:^13.9.0"
     obs-websocket-js: "npm:^5.0.9"
     p-queue: "npm:^10.0.0"
     pdf-parse: "npm:^2.4.5"
@@ -8544,17 +8544,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"music-metadata@npm:^13.7.0":
-  version: 13.7.0
-  resolution: "music-metadata@npm:13.7.0"
+"music-metadata@npm:^13.9.0":
+  version: 13.10.0
+  resolution: "music-metadata@npm:13.10.0"
   dependencies:
-    "@borewit/text-codec": "npm:^0.2.3"
+    "@borewit/text-codec": "npm:^1.0.0"
     "@tokenizer/token": "npm:^1.0.0"
     media-typer: "npm:^2.0.0"
-    strtok3: "npm:^10.10.1"
-    token-types: "npm:^6.2.1"
+    strtok3: "npm:^10.11.0"
+    token-types: "npm:^6.2.2"
     win-guid: "npm:^0.2.1"
-  checksum: 10c0/79cec31e97ee4854eda25a5f6b41aa966ecd8a2702b3cde3d033dce1bfb5f86f6ab2a63ee560168f222646a09e1b078cdc499114bc5313559eeb4b8cd16a1de7
+  checksum: 10c0/0d178bc8d2d669f2a8e8ab1cccd94e57580bf9d1ddf261a5ab57479db6cf854ceaf06761beadc07b0b9570ce8e0d05702de0fc2d7626d035d699cb25c4de4dff
   languageName: node
   linkType: hard
 
@@ -10903,12 +10903,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"strtok3@npm:^10.10.1":
-  version: 10.10.1
-  resolution: "strtok3@npm:10.10.1"
+"strtok3@npm:^10.11.0":
+  version: 10.11.0
+  resolution: "strtok3@npm:10.11.0"
   dependencies:
     "@tokenizer/token": "npm:^1.0.0"
-  checksum: 10c0/241d61c47e7506ddb41c45628bb122613e6c80bf1ceb2c24b4667d95c685bf7d798924bf96c4500e35647955a40864d1ceac74cf191c3100bc9d192034053aee
+  checksum: 10c0/749d25512ae1172cfd9e4b3d0ae5b83d067c64c06056f1e2fca54e35025debc9db69c54691397b47e0a538a623f6a1a1bfc15d5a6d1dbcb2730737bf861030a0
   languageName: node
   linkType: hard
 
@@ -11191,14 +11191,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"token-types@npm:^6.2.1":
-  version: 6.2.1
-  resolution: "token-types@npm:6.2.1"
+"token-types@npm:^6.2.2":
+  version: 6.2.2
+  resolution: "token-types@npm:6.2.2"
   dependencies:
-    "@borewit/text-codec": "npm:^0.2.3"
+    "@borewit/text-codec": "npm:^1.0.0"
     "@tokenizer/token": "npm:^1.0.0"
     ieee754: "npm:^1.2.1"
-  checksum: 10c0/a23c68c4553e9122a8efb93e2755155df57e68acf6b4d78e7bad1d367220df5f3a50e7eb1cb601f3b8f844cb451a1ee15332309727e888d61f22c9da8cabcc99
+  checksum: 10c0/c18c1b229cc46a42b9a9c1d98efca4225c10f933c0e40d06f2b80e7a25975116d2a95c52d2e27af62327b42574021ba299fc56eb43423cc009470e53860c6144
   languageName: node
   linkType: hard
 
