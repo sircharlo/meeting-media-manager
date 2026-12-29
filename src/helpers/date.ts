@@ -5,6 +5,7 @@ import { WEEKS_TO_FETCH } from 'src/constants/date';
 import { getDevMeetingOn } from 'src/helpers/dev-state';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { keepMediaItemNotes } from 'src/helpers/media-item-notes';
+import { keepMediaOrder } from 'src/helpers/media-order';
 import { log } from 'src/shared/vanilla';
 import { correctDate } from 'src/utils/correct-time';
 import {
@@ -414,6 +415,7 @@ function resetDay(day: DateInfo) {
     day.status = null;
 
     if (day.mediaSections) {
+      keepMediaOrder(day);
       day.mediaSections.forEach((s) => {
         // The refetched items get their notes back (restoreKeptMediaNotes).
         keepMediaItemNotes(

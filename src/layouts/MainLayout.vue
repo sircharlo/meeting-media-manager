@@ -148,7 +148,6 @@ import {
   refreshGraphicsStatus,
 } from 'src/composables/useGraphicsStatus';
 import useTimer from 'src/composables/useTimer';
-import { SORTER } from 'src/constants/general';
 import {
   GRAPHICS_MODE_LABEL_KEYS,
   GRAPHICS_MODE_MIGRATION,
@@ -196,6 +195,7 @@ import {
   keepMediaItemNotes,
   restoreKeptMediaNotes,
 } from 'src/helpers/media-item-notes';
+import { insertMediaInOrder } from 'src/helpers/media-order';
 import {
   getOrCreateMediaSection,
   removeWatchedMediaSectionInfo,
@@ -704,7 +704,7 @@ async function handleAddWatchFolderEvent(
       // The note of the file's item taken off the list before, if any (see
       // removeWatchedItems).
       restoreKeptMediaNotes(dayObj, itemWithSavedPlacement);
-      targetSection.items.push(itemWithSavedPlacement);
+      insertMediaInOrder(targetSection.items, itemWithSavedPlacement);
       continue;
     }
 
@@ -714,11 +714,8 @@ async function handleAddWatchFolderEvent(
     }
 
     existingSection.items?.splice(existingItemIndex, 1);
-    targetSection.items.push(itemWithSavedPlacement);
+    insertMediaInOrder(targetSection.items, itemWithSavedPlacement);
   }
-
-  // Sort sections once after adding
-  sortMediaItems(dayObj.mediaSections);
 }
 
 /**
@@ -791,19 +788,6 @@ function removeWatchedItems(
   }
   keepMediaItemNotes(dayObj, removed);
   return removed;
-}
-
-function sortMediaItems(sections: MediaSectionWithConfig[]) {
-  for (const section of sections) {
-    if (!section.items) continue;
-    section.items.sort((a, b) => {
-      const aOrder =
-        typeof a.sortOrderOriginal === 'number' ? a.sortOrderOriginal : 0;
-      const bOrder =
-        typeof b.sortOrderOriginal === 'number' ? b.sortOrderOriginal : 0;
-      return aOrder - bOrder || SORTER.compare(a.title, b.title);
-    });
-  }
 }
 
 const updateWatchFolderRef = async ({

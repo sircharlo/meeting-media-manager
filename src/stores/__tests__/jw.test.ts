@@ -696,13 +696,12 @@ describe('JW Store', () => {
         expect(ids(day, 0)).toEqual(['a']);
       });
 
-      it('sorts every section by its original sort order afterwards', () => {
+      it('puts new media in its place in the order of the program', () => {
         const day = buildSections([
           'tgw',
           [
-            { sortOrderOriginal: 3, uniqueId: 'c' },
-            { uniqueId: 'none' },
             { sortOrderOriginal: 1, uniqueId: 'a' },
+            { sortOrderOriginal: 3, uniqueId: 'c' },
           ],
         ]);
 
@@ -710,7 +709,104 @@ describe('JW Store', () => {
           tgw: [dynamic({ sortOrderOriginal: 2, uniqueId: 'b' })],
         });
 
-        expect(ids(day, 0)).toEqual(['none', 'a', 'b', 'c']);
+        expect(ids(day, 0)).toEqual(['a', 'b', 'c']);
+      });
+
+      it("follows the program when it changed, around the user's own media", () => {
+        const day = buildSections([
+          'tgw',
+          [
+            { sortOrderOriginal: 1, uniqueId: 'a' },
+            {
+              sortOrderOriginal: 'tgw-0',
+              source: 'additional',
+              uniqueId: 'own',
+            },
+            { sortOrderOriginal: 2, uniqueId: 'b' },
+          ],
+        ]);
+
+        replaceMissingMediaByPubMediaId(day, {
+          tgw: [
+            dynamic({ sortOrderOriginal: 5, uniqueId: 'a' }),
+            dynamic({ sortOrderOriginal: 4, uniqueId: 'b' }),
+          ],
+        });
+
+        expect(ids(day, 0)).toEqual(['b', 'own', 'a']);
+      });
+
+      it('keeps the order the user gave the media, adding only what is new', () => {
+        const day = buildSections([
+          'tgw',
+          [
+            { sortOrderOriginal: 3, uniqueId: 'c' },
+            {
+              sortOrderOriginal: 'tgw-0',
+              source: 'additional',
+              uniqueId: 'own',
+            },
+            { sortOrderOriginal: 1, uniqueId: 'a' },
+          ],
+        ]);
+        const fetched = ['a', 'b', 'c'].map((uniqueId, index) =>
+          dynamic({ sortOrderOriginal: index + 1, uniqueId }),
+        );
+
+        replaceMissingMediaByPubMediaId(day, { tgw: fetched });
+        expect(ids(day, 0)).toEqual(['c', 'own', 'a', 'b']);
+
+        replaceMissingMediaByPubMediaId(day, { tgw: fetched });
+        expect(ids(day, 0)).toEqual(['c', 'own', 'a', 'b']);
+      });
+
+      it('keeps the place of a placeholder replaced by its downloaded item', () => {
+        const day = buildSections([
+          'tgw',
+          [
+            {
+              fileUrl: 'pm-b',
+              pubMediaId: 'pm-b',
+              sortOrderOriginal: 2,
+              uniqueId: 'b',
+            },
+            {
+              fileUrl: 'pm-a',
+              pubMediaId: 'pm-a',
+              sortOrderOriginal: 1,
+              uniqueId: 'a',
+            },
+          ],
+        ]);
+
+        replaceMissingMediaByPubMediaId(day, {
+          tgw: ['a', 'b'].map((id, index) =>
+            dynamic({
+              fileUrl: `file:///${id}.mp4`,
+              pubMediaId: `pm-${id}`,
+              sortOrderOriginal: index + 1,
+              uniqueId: id,
+            }),
+          ),
+        });
+
+        expect(
+          day.mediaSections[0]?.items?.map((item) => item.fileUrl),
+        ).toEqual(['file:///b.mp4', 'file:///a.mp4']);
+      });
+
+      it('leaves an item in the section the user moved it to', () => {
+        const day = buildSections(
+          ['tgw', []],
+          ['lac', [{ originalSection: 'tgw', uniqueId: 'a' }]],
+        );
+
+        replaceMissingMediaByPubMediaId(day, {
+          tgw: [dynamic({ originalSection: 'tgw', uniqueId: 'a' })],
+        });
+
+        expect(ids(day, 0)).toEqual([]);
+        expect(ids(day, 1)).toEqual(['a']);
       });
     });
 

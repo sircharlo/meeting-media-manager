@@ -25,6 +25,13 @@ import {
   withNoteOf,
 } from 'src/helpers/media-item-notes';
 import {
+  findSectionMovedTo,
+  getKeptMediaOrder,
+  insertMediaInOrder,
+  isInFetchedOrder,
+  sortFetchedMedia,
+} from 'src/helpers/media-order';
+import {
   findMediaSection,
   getOrCreateMediaSection,
 } from 'src/helpers/media-sections';
@@ -56,6 +63,7 @@ import {
 } from 'src/utils/website-data';
 import { type Songbook, useCurrentStateStore } from 'stores/current-state';
 import { isDemoModeActive } from 'stores/demo-mode';
+import { toRaw } from 'vue';
 
 const oldDate = new Date(0);
 
@@ -274,6 +282,13 @@ export function replaceMissingMediaByPubMediaId(
 
   // Iterate through all new media items from all sections
   if (!newMediaItems) return;
+
+  // What's listed now stays in its place: only what isn't is given one below.
+  const listedBefore = new Set(
+    targetDay.mediaSections?.flatMap(({ items }) => (items ?? []).map(toRaw)),
+  );
+  const movedSections = findMovedSections(targetDay);
+
   for (const sectionId in newMediaItems) {
     const sectionItems = newMediaItems[sectionId];
     if (!sectionItems || !targetDay.mediaSections) continue;
@@ -306,10 +321,9 @@ export function replaceMissingMediaByPubMediaId(
       const targetSectionId = item.children?.length
         ? (item.children[0]?.originalSection ?? 'tgw')
         : (item.originalSection ?? 'tgw'); // Default to 'tgw' if no section assigned
-      const targetSection = findMediaSection(
-        targetDay.mediaSections,
-        targetSectionId,
-      );
+      const targetSection =
+        findSectionMovedTo(targetDay, item, targetSectionId) ??
+        findMediaSection(targetDay.mediaSections, targetSectionId);
 
       if (!targetSection?.items) {
         log(
@@ -343,7 +357,12 @@ export function replaceMissingMediaByPubMediaId(
         restoreKeptMediaNotes(targetDay, item);
         targetSection.items.push(item);
       } else {
+        const existing = toRaw(targetSection.items[index]);
         updateMatchedDynamicItem(targetSection.items, index, item);
+        const updated = toRaw(targetSection.items[index]);
+        if (existing && updated && listedBefore.has(existing)) {
+          listedBefore.add(updated);
+        }
       }
     });
   }
@@ -382,21 +401,49 @@ export function replaceMissingMediaByPubMediaId(
     });
   }
 
-  // Sort all sections by sortOrderOriginal to maintain paragraph order
-  Object.values(targetDay.mediaSections).forEach((section) => {
-    if (section?.items) {
-      section.items.sort((a, b) => {
-        const aOrder =
-          typeof a.sortOrderOriginal === 'number' ? a.sortOrderOriginal : 0;
-        const bOrder =
-          typeof b.sortOrderOriginal === 'number' ? b.sortOrderOriginal : 0;
-        return aOrder - bOrder;
-      });
-    }
-  });
+  placeNewMedia(targetDay, listedBefore, movedSections);
 
   removeRepeatedDynamicMedia(targetDay);
 }
+
+/** The sections whose fetched media the user put in another order. */
+const findMovedSections = (day: DateInfo) =>
+  new Set(
+    day.mediaSections
+      ?.filter(
+        ({ config, items }) =>
+          getKeptMediaOrder(day, config.uniqueId)?.moved ||
+          !isInFetchedOrder(items ?? []),
+      )
+      .map(({ config }) => config.uniqueId),
+  );
+
+/**
+ * Gives a place to the media a fetch added, without moving what was listed.
+ * @param day The day
+ * @param listedBefore The items listed before the fetch, as raw objects
+ * @param movedSections The sections the user put in another order
+ */
+const placeNewMedia = (
+  day: DateInfo,
+  listedBefore: Set<MediaItem>,
+  movedSections: Set<MediaSectionIdentifier>,
+) => {
+  for (const section of day.mediaSections) {
+    if (!section.items) continue;
+    const { uniqueId } = section.config;
+    const items = section.items.filter((item) => listedBefore.has(toRaw(item)));
+    const kept = getKeptMediaOrder(day, uniqueId);
+    for (const item of section.items) {
+      if (!listedBefore.has(toRaw(item))) insertMediaInOrder(items, item, kept);
+    }
+    // Unless the user moved some, the meeting's media follows its program,
+    // which can have changed.
+    section.items = movedSections.has(uniqueId)
+      ? items
+      : sortFetchedMedia(items);
+  }
+};
 
 /**
  * Adds a fetched item without a pubMediaId to `items` when no item has its
