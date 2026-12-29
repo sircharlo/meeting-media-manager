@@ -436,11 +436,12 @@ describe.skipIf(!canRunLive)('Zoom Meeting Manager, raised hands', () => {
     if (!onMac && meeting.value?.meeting?.handle) {
       const zoomWindow = meeting.value.meeting.handle;
       await testParticipants.act('lower-hand');
-      await waitFor(
+      const down = await waitFor(
         () => getZoomRaisedHands(),
         (hands) => Array.isArray(hands) && !hands.includes(name),
         15_000,
       );
+      verdicts.loweredBeforeMinimizing = down.done;
       minimizeWindow(zoomWindow);
       await sleep(1000);
       await testParticipants.act('raise-hand');
