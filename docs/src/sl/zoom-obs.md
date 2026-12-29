@@ -77,7 +77,7 @@ Zoomovo okno je na televizorju pripravljeno za prikaz, vendar ga prekriva multim
 
 [Preizkusi delovanje v svojem brskalniku](/zoom-display-setup-demo), da vidiš, kako to poteka.
 
-Ko je Zoom nastavljen v M³, ima ta gumb vsaka točka, tudi brez multimedijske vsebine, zato ga lahko uporabiš tudi za točko, ki je nisi izbral. Če želiš izbrati točke za kateri koli dan, izberi `app:extra-media` in nato `app:zoom-parts`.
+Ko je Zoom nastavljen v M³, ima ta gumb vsaka točka, tudi brez multimedijske vsebine, zato ga lahko uporabiš tudi za točko, ki je nisi izbral. If nobody presents parts from Zoom in your congregation, turn off `app:zoomDisplaySetupHelp`: the buttons then only appear on days when you've chosen parts. Če želiš izbrati točke za kateri koli dan, izberi `app:extra-media` in nato `app:zoom-parts`.
 
 Če se tik pred shodom izkaže, da bo govornik sodeloval prek Zooma, Zoomovega okna pa še ni na televizorju, izberi `app:extra-media` in nato `app:zoom-display-setup-run-again`.
 
@@ -86,3 +86,5 @@ Ta funkcija najbolje deluje z dvema Zoomovima oknoma. V nastavitvah Zooma nastav
 ## Dvignjene roke {#raised-hands}
 
 Z Upraviteljem Zoom shodov te lahko M³ obvesti, kdo je dvignil roko, ti omogoči, da udeležencu z enim klikom vklopiš mikrofon, nato pa ga znova utišaš in spustiš njegovo roko. Vklopi možnost [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert). Imena udeležencev se lahko prikažejo tudi na [časovniku in tablici](/timer) na odru.
+
+M³ reads the hands in Zoom's participants list, so keep Zoom's window and that list open. The window can stay behind M³. If you minimize Zoom or close the list, M³ leaves them that way and tells you that it can't see raised hands.
