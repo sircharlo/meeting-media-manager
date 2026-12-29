@@ -592,10 +592,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fontsource-variable/noto-sans@npm:^5.3.1":
-  version: 5.3.1
-  resolution: "@fontsource-variable/noto-sans@npm:5.3.1"
-  checksum: 10c0/570445289f66d9b6afa8b15cb76b811d98e939d85a65d66a646f52aeb210d414aefdb6b453437243727913b6c4eab456eef0c79043ec50d39832e8e6c0f0e39c
+"@fontsource-variable/noto-sans@npm:^6.0.0":
+  version: 6.0.0
+  resolution: "@fontsource-variable/noto-sans@npm:6.0.0"
+  checksum: 10c0/9f2c2f54a3f4d9a36bea8675a555a73a7a6725a08d0881017ada2576f8a8543960c893c0d2d8f8ba2138e2599622122de3ec867284463793d5a405e9c18c6be3
   languageName: node
   linkType: hard
 
@@ -8078,7 +8078,7 @@ __metadata:
     "@electron/rebuild": "npm:^4.2.1"
     "@eslint/config-helpers": "npm:^0.7.0"
     "@eslint/js": "npm:^10.0.1"
-    "@fontsource-variable/noto-sans": "npm:^5.3.1"
+    "@fontsource-variable/noto-sans": "npm:^6.0.0"
     "@fontsource-variable/noto-serif": "npm:^5.3.1"
     "@formkit/drag-and-drop": "npm:^0.9.0"
     "@intlify/message-compiler": "npm:11.6.0"
