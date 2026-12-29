@@ -77,7 +77,7 @@ Zoom 창은 TV에서 미디어 화면 뒤에 대기하고 있습니다. 미디�
 
 어떻게 진행되는지 [브라우저에서 시험해 보십시오](/zoom-display-setup-demo).
 
-M³에서 Zoom을 설정하면 미디어가 없는 파트를 포함한 모든 파트에 이 버튼이 있으므로, 선택하지 않은 파트에도 사용할 수 있습니다. 원하는 날짜의 파트를 선택하려면 `app:extra-media`, `app:zoom-parts`을 차례로 선택하십시오.
+M³에서 Zoom을 설정하면 미디어가 없는 파트를 포함한 모든 파트에 이 버튼이 있으므로, 선택하지 않은 파트에도 사용할 수 있습니다. 회중에서 Zoom으로 파트를 발표하는 사람이 없다면 `app:zoomDisplaySetupHelp` 설정을 끄십시오. 그러면 파트를 선택한 날에만 버튼이 표시됩니다. 원하는 날짜의 파트를 선택하려면 `app:extra-media`, `app:zoom-parts`을 차례로 선택하십시오.
 
 연사가 Zoom으로 참석한다는 것을 막판에 알게 되었는데 Zoom 창이 아직 TV에 없다면 `app:extra-media`, `app:zoom-display-setup-run-again`를 차례로 선택하십시오.
 
@@ -86,3 +86,5 @@ M³에서 Zoom을 설정하면 미디어가 없는 파트를 포함한 모든 �
 ## 손 들기 {#raised-hands}
 
 Zoom 회의 관리자를 사용하면 M³가 누가 손을 들었는지 알려 주고, 클릭 한 번으로 그 사람의 음소거를 해제한 다음 나중에 다시 음소거하고 손을 내릴 수 있게 해 줍니다. [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert)를 켜십시오. 연단에 있는 [타이머와 태블릿](/timer)에도 이름을 표시할 수 있습니다.
+
+M³는 Zoom의 참여자 목록에서 손을 든 참여자를 확인하므로 Zoom 창과 참여자 목록을 열어 두십시오. 창은 M³ 뒤에 있어도 됩니다. Zoom을 최소화하거나 목록을 닫으면 M³는 그대로 두고, 손을 든 참여자를 확인할 수 없다고 알려 줍니다.

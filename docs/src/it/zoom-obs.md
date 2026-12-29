@@ -77,7 +77,7 @@ Se riproduci un'immagine o un video della parte, la TV lo mostra e poi torna a Z
 
 [Provalo nel tuo browser](/zoom-display-setup-demo) per vedere come funziona.
 
-Una volta configurato Zoom in M³, ogni parte ha questo pulsante, anche senza media, quindi puoi usarlo anche per una parte che non hai scelto. Per scegliere le parti di un giorno qualsiasi, scegli `app:extra-media`, poi `app:zoom-parts`.
+Una volta configurato Zoom in M³, ogni parte ha questo pulsante, anche senza media, quindi puoi usarlo anche per una parte che non hai scelto. Se nella tua congregazione nessuno presenta parti da Zoom, disattiva `app:zoomDisplaySetupHelp`: i pulsanti compariranno solo nei giorni in cui hai scelto delle parti. Per scegliere le parti di un giorno qualsiasi, scegli `app:extra-media`, poi `app:zoom-parts`.
 
 Se all'ultimo minuto si scopre che un oratore sarà su Zoom e la finestra di Zoom non è ancora sulla TV, scegli `app:extra-media`, poi `app:zoom-display-setup-run-again`.
 
@@ -86,3 +86,5 @@ Funziona meglio con due finestre di Zoom. Nelle impostazioni di Zoom, imposta **
 ## Mani alzate {#raised-hands}
 
 Con Zoom Meeting Manager, M³ può dirti chi alza la mano, permetterti di attivargli il microfono con un clic, poi silenziarlo e abbassargli la mano. Attiva l'opzione [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert). I nomi possono comparire anche sul [timer e sul tablet](/timer) sul palco.
+
+M³ legge le mani alzate nell'elenco dei partecipanti di Zoom, quindi tieni aperti la finestra di Zoom e quell'elenco. La finestra può restare dietro M³. Se riduci Zoom a icona o chiudi l'elenco, M³ li lascia così e ti avvisa che non riesce a vedere le mani alzate.

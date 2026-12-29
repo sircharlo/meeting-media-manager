@@ -77,7 +77,7 @@ No i-play-mo ti ladawan wenno video ti paset, ipakita dayta ti TV, sa agsubli it
 
 [Padasem iti browser-mo](/zoom-display-setup-demo) tapno makitam ti panagandarna.
 
-No naka-set up ti Zoom iti M³, adda daytoy a button ti tunggal paset, uray awan ti media, isu a mabalinmo met nga usaren para iti paset a saanmo a pinili. Tapno mapilim dagiti paset iti aniaman nga aldaw, piliem ti `app:extra-media`, sa ti `app:zoom-parts`.
+No naka-set up ti Zoom iti M³, adda daytoy a button ti tunggal paset, uray awan ti media, isu a mabalinmo met nga usaren para iti paset a saanmo a pinili. No awan ti agar-aramid iti paset babaen ti Zoom iti kongregasionyo, i-off-mo ti `app:zoomDisplaySetupHelp`: agparang laengen dagiti button kadagiti aldaw a nangpiliam kadagiti paset. Tapno mapilim dagiti paset iti aniaman nga aldaw, piliem ti `app:extra-media`, sa ti `app:zoom-parts`.
 
 No iti maudi a kanito laeng a maammuam nga adda iti Zoom ti ispiker ken awan pay iti TV ti window ti Zoom, piliem ti `app:extra-media`, sa ti `app:zoom-display-setup-run-again`.
 
@@ -86,3 +86,5 @@ Nasaysayaat ti panagandar daytoy no dua ti window ti Zoom. Kadagiti setting ti Z
 ## Dagiti nakangato nga ima {#raised-hands}
 
 Babaen ti Zoom Meeting Manager, maibaga ti M³ kenka no siasino ti nangingato iti imana, mabalinmo nga i-unmute isuna babaen ti maysa a click, sa i-mute manen ken ibaba ti imana. I-on-mo ti [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert). Mabalin met nga agparang dagiti nagan iti [timer ken tablet](/timer) iti plataporma.
+
+Basaen ti M³ dagiti nakangato nga ima iti listaan dagiti participant iti Zoom, isu a pagtalinaedem a nakalukat ti window ti Zoom ken dayta a listaan. Mabalin nga agtalinaed ti window iti likudan ti M³. No i-minimize-mo ti Zoom wenno iserram ti listaan, baybay-an ida ti M³ a kasta ken ibagana kenka a saanna a makita dagiti nakangato nga ima.

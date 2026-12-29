@@ -77,7 +77,7 @@ Si vous lancez une image ou une vidéo de la partie, le téléviseur l'affiche, 
 
 [Essayez dans votre navigateur](/zoom-display-setup-demo) pour voir comment cela se passe.
 
-Une fois Zoom configuré dans M³, chaque partie a ce bouton, même sans médias : vous pouvez donc aussi l'utiliser pour une partie que vous n'avez pas choisie. Pour choisir les parties de n'importe quel jour, choisissez `app:extra-media`, puis `app:zoom-parts`.
+Une fois Zoom configuré dans M³, chaque partie a ce bouton, même sans médias : vous pouvez donc aussi l'utiliser pour une partie que vous n'avez pas choisie. Si personne ne présente de parties depuis Zoom dans votre assemblée, désactivez `app:zoomDisplaySetupHelp` : les boutons n'apparaissent alors que les jours où vous avez choisi des parties. Pour choisir les parties de n'importe quel jour, choisissez `app:extra-media`, puis `app:zoom-parts`.
 
 Si vous apprenez à la dernière minute qu'un orateur sera sur Zoom et que la fenêtre de Zoom n'est pas encore sur le téléviseur, choisissez `app:extra-media`, puis `app:zoom-display-setup-run-again`.
 
@@ -86,3 +86,5 @@ Cela fonctionne mieux avec deux fenêtres Zoom. Dans les paramètres de Zoom, r�
 ## Mains levées {#raised-hands}
 
 Avec le Gestionnaire de réunions Zoom, M³ peut vous dire qui lève la main, vous permettre d'activer son microphone en un clic, puis le couper et baisser sa main. Activez l'option [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert). Les noms peuvent aussi s'afficher sur [le minuteur et la tablette](/timer), sur l'estrade.
+
+M³ lit les mains levées dans la liste des participants de Zoom : gardez donc la fenêtre de Zoom et cette liste ouvertes. La fenêtre peut rester derrière M³. Si vous réduisez Zoom ou fermez la liste, M³ n'y touche pas et vous signale qu'il ne voit pas les mains levées.
