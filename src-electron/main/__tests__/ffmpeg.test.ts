@@ -11,6 +11,7 @@ import {
 import {
   cleanupFfmpegConversions,
   createVideoFromNonVideo,
+  fitFullHd,
   getBundledFfmpegPath,
   type RunnableFfmpegCommand,
   wasStoppedAtQuit,
@@ -197,6 +198,41 @@ describe('ffmpeg.createVideoFromNonVideo', () => {
       expect(imageSize.getImageDimensions).not.toHaveBeenCalled();
     },
   );
+
+  // Zoom refuses to share a video file any larger. The limits used to be the
+  // wrong way round: a tall picture only had its width limited.
+  it.each([
+    { expected: [1678, 1080], from: [1920, 1236], shape: 'a spread' },
+    { expected: [842, 1080], from: [1684, 2160], shape: 'a tall page' },
+    { expected: [1920, 460], from: [2400, 576], shape: 'a wide timeline' },
+    { expected: [1080, 1080], from: [3000, 3000], shape: 'a square' },
+    { expected: [1920, 1080], from: [3840, 2160], shape: 'a 16:9 picture' },
+    { expected: [1200, 676], from: [1200, 676], shape: 'a small picture' },
+    { expected: [900, 774], from: [901, 775], shape: 'odd sizes' },
+  ])('fits $shape in Full HD', ({ expected, from }) => {
+    const [width = 0, height = 0] = from;
+    expect(fitFullHd({ height, width })).toEqual({
+      height: expected[1],
+      width: expected[0],
+    });
+  });
+
+  it("gives ffmpeg the picture's size once fitted", async () => {
+    const { pathExists } = await import('fs-extra/esm');
+    (pathExists as unknown as Mock).mockResolvedValue(false);
+    ffmpegOnMap = {};
+
+    const conversion = createVideoFromNonVideo(
+      '/tmp/spread.jpg',
+      '/bin/ffmpeg',
+      TEMP,
+    );
+    await waitUntil(() => !!ffmpegOnMap['end']);
+    ffmpegOnMap['end']?.();
+    await conversion;
+
+    expect(ffmpegChain.size).toHaveBeenLastCalledWith('1440x1080');
+  });
 
   it('converts image to mp4 - missing dimensions throws', async () => {
     const { pathExists } = await import('fs-extra/esm');

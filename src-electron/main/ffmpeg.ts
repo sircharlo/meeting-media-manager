@@ -11,6 +11,9 @@ import { basename, extname, join } from 'upath';
 
 const conversionQueue = new Map<string, Promise<string>>();
 
+/** Goes up when files have to be converted again. */
+const CONVERSION_VERSION = 2;
+
 /**
  * The minimal shape this module needs from a fluent-ffmpeg command.
  * Deliberately not the full (heavily overloaded) `FfmpegCommand` type, since
@@ -201,23 +204,13 @@ const convertImageToVideo = async (
 
   const { height, orientation, width } = await getImageDimensions(originalFile);
 
-  const adjustedDimensions = getAdjustedDimensions(width, height, orientation);
-  const convertedDimensions = resize(
-    adjustedDimensions.width,
-    adjustedDimensions.height,
-    getMaxWidth(adjustedDimensions),
-    getMaxHeight(adjustedDimensions),
-  );
-
-  if (!convertedDimensions) {
-    throw new Error('Could not determine dimensions of image.');
-  }
+  const size = fitFullHd(getAdjustedDimensions(width, height, orientation));
 
   const command = ffmpeg(originalFile)
     .inputOptions('-loop 1')
     .inputFormat('image2')
     .videoCodec('libx264')
-    .size(`${convertedDimensions.width}x${convertedDimensions.height}`)
+    .size(`${size.width}x${size.height}`)
     .loop(5)
     .outputOptions('-pix_fmt', 'yuv420p')
     .outputOptions('-r', '30');
@@ -242,30 +235,25 @@ const getAdjustedDimensions = (
     : { height, width };
 };
 
-const getMaxWidth = (dimensions: {
+/** An even number of pixels, as the video's 4:2:0 colors need. */
+const toEven = (pixels: number) => Math.max(2, Math.floor(pixels / 2) * 2);
+
+/**
+ * The size of an image's video: scaled down (never up) to fit Full HD both
+ * ways, the most Zoom takes when it shares a video file.
+ */
+export const fitFullHd = ({
+  height,
+  width,
+}: {
   height: number;
   width: number;
-}): number | undefined => {
-  const aspectRatio = FULL_HD.height / FULL_HD.width;
-  const imageAspectRatio = dimensions.height / dimensions.width;
-
-  if (aspectRatio <= imageAspectRatio) {
-    return Math.min(FULL_HD.width, dimensions.width);
-  }
-  return undefined;
-};
-
-const getMaxHeight = (dimensions: {
-  height: number;
-  width: number;
-}): number | undefined => {
-  const aspectRatio = FULL_HD.height / FULL_HD.width;
-  const imageAspectRatio = dimensions.height / dimensions.width;
-
-  if (aspectRatio > imageAspectRatio) {
-    return Math.min(FULL_HD.height, dimensions.height);
-  }
-  return undefined;
+}) => {
+  const scale = Math.min(1, FULL_HD.width / width, FULL_HD.height / height);
+  return {
+    height: toEven(Math.round(height * scale)),
+    width: toEven(Math.round(width * scale)),
+  };
 };
 
 /**
@@ -290,10 +278,12 @@ export const createVideoFromNonVideo = async (
     await assertAppTempFolder(outputDir);
     await assertValidFfmpegPath(ffmpegPath);
 
+    // The hash also changes with how files are converted, so that one made by
+    // an earlier version (pictures could be larger than Full HD) isn't reused.
     const convertedFilePath = join(
       outputDir,
       `${basename(originalFile, extname(originalFile))}-${createHash('sha1')
-        .update(originalFile)
+        .update(`${CONVERSION_VERSION}:${originalFile}`)
         .digest('hex')
         .slice(0, 8)}.mp4`,
     );
@@ -325,33 +315,4 @@ export const createVideoFromNonVideo = async (
   } finally {
     conversionQueue.delete(originalFile);
   }
-};
-
-const resize = (
-  x: number,
-  y: number,
-  xMax?: number,
-  yMax?: number,
-): { height: number; width: number } => {
-  // Set default values for xMax and yMax if they are undefined
-  const maxX = xMax ?? Infinity; // Use Infinity if no max value is provided
-  const maxY = yMax ?? Infinity;
-
-  if (maxX === Infinity && maxY === Infinity) {
-    throw new Error('No maximum values given.');
-  }
-
-  if (maxX !== Infinity && (maxY === Infinity || x / y > maxX / maxY)) {
-    // Width constrained or aspect ratio favors width.
-    return {
-      height: Math.round((maxX * y) / x),
-      width: maxX,
-    };
-  }
-
-  // Height constrained or aspect ratio favors height.
-  return {
-    height: maxY,
-    width: Math.round((maxY * x) / y),
-  };
 };

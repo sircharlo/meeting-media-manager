@@ -11,6 +11,10 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - 🛠️ **Documentation Website**: Show, step by step, how to have M³ prepare a meeting's media as video files, pictures included, and play them directly from Zoom when everyone is on Zoom.
 - 🛠️ **Zoom Integration**: Keep **Back** to the left of the main button in the Zoom display setup, as in M³'s other setup steps.
 
+### 🐞 Bug Fixes
+
+- 🐞 **Media Export**: Keep the pictures exported as MP4 within 1920 × 1080 pixels, the most Zoom takes when it shares a video file, whatever their shape. Those already exported at a larger size are made again.
+
 ## v26.12.6
 
 ### ✨ New Features
