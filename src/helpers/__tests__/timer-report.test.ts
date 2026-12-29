@@ -66,7 +66,7 @@ describe('buildTimerReportRows', () => {
       actualDuration: '32:00',
       label: 'Public Talk',
       plannedMinutes: 30,
-      statusText: 'overtime 2 min.',
+      statusText: 'overtime 02:00',
     });
     expect(rows[1]).toMatchObject({ actualDuration: '60:00', startTime: '' });
     expect(rows[2]).toMatchObject({ actualDuration: '', plannedMinutes: 0 });

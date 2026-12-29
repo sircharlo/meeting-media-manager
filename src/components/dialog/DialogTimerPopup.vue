@@ -599,6 +599,28 @@ const setTimerFullscreenMode = () => {
   moveTimerWindow(preferredScreenNumber, true);
 };
 
+/**
+ * Puts the timer window back in full screen, when that's what was chosen: as
+ * it opens, or once enough screens are connected again. M³ shows it in a
+ * window while there are too few, without forgetting the choice.
+ */
+const applyFullscreenPreference = () => {
+  if (
+    !canUseFullscreenTimer.value ||
+    !timerWindowVisible.value ||
+    timerPreferences.value.preferWindowed
+  ) {
+    return;
+  }
+  const chosen = timerPreferences.value.preferredScreenNumber ?? -1;
+  const chosenScreen = screenList.value[chosen];
+  const target =
+    chosenScreen && !chosenScreen.mainWindow
+      ? chosen
+      : getPreferredFullscreenTimerScreen();
+  if (target >= 0) moveTimerWindow(target, true);
+};
+
 const setTimerWindowedMode = () => {
   timerPreferences.value.preferWindowed = true;
   moveTimerWindow(timerPreferences.value.preferredScreenNumber, false);
@@ -609,8 +631,7 @@ const setTimerWindowedMode = () => {
 const statusText = computed(() => {
   const visibility = timerWindowVisible.value ? t('projecting') : t('inactive');
   const windowed =
-    (screenList.value?.length ?? 0) < 2 ||
-    timerPreferences.value.preferWindowed;
+    !canUseFullscreenTimer.value || timerPreferences.value.preferWindowed;
   const placement = windowed ? t('windowed') : t('external-screen');
   return [visibility, placement].join(' · ');
 });
@@ -640,15 +661,7 @@ whenever(
   },
 );
 
-watch(
-  screenList,
-  (screens) => {
-    if ((screens?.length ?? 0) <= 2 && !timerPreferences.value.preferWindowed) {
-      setTimerWindowedMode();
-    }
-  },
-  { immediate: true },
-);
+watch(canUseFullscreenTimer, applyFullscreenPreference);
 
 // Watch for timer settings changes and broadcast to timer window
 watchImmediate(
@@ -694,6 +707,7 @@ watch(timerWindowVisible, (visible) => {
   if (visible) {
     // Initialize timer with current settings
     updateTimerWindow();
+    applyFullscreenPreference();
   }
 });
 </script>

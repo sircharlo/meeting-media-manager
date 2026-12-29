@@ -238,4 +238,50 @@ describe('DialogTimerPopup', () => {
     confirm?.vm.$emit('confirm');
     expect(resetAllPartTimingsMock).toHaveBeenCalledOnce();
   });
+
+  describe('with full screen chosen (issue #11969)', () => {
+    const preferences = { preferredScreenNumber: 2, preferWindowed: false };
+
+    beforeEach(() => {
+      useAppSettingsStore().timerPreferences = { ...preferences };
+    });
+
+    it.each([1, 2, 3])(
+      'keeps the choice when M³ starts with %i screen(s)',
+      async (screens) => {
+        await mountPopup({ screens });
+        expect(useAppSettingsStore().timerPreferences).toEqual(preferences);
+      },
+    );
+
+    it('opens the timer window in full screen on the chosen screen', async () => {
+      await mountPopup({ screens: 3 });
+      expect(moveTimerWindowMock).not.toHaveBeenCalled();
+
+      useCurrentStateStore().timerWindowVisible = true;
+      await flushPromises();
+
+      expect(moveTimerWindowMock).toHaveBeenCalledExactlyOnceWith(2, true);
+    });
+
+    it('goes back to full screen once the third screen is connected again', async () => {
+      useCurrentStateStore().timerWindowVisible = true;
+      await mountPopup({ screens: 2 });
+      expect(moveTimerWindowMock).not.toHaveBeenCalled();
+      expect(statusLine()).toContain('Windowed');
+
+      getAllScreensMock.mockResolvedValue(makeScreens(3));
+      globalThis.dispatchEvent(new CustomEvent('screen-trigger-update'));
+      await flushPromises();
+
+      expect(moveTimerWindowMock).toHaveBeenCalledExactlyOnceWith(2, true);
+    });
+
+    it('leaves the timer in a window when that was chosen', async () => {
+      useAppSettingsStore().timerPreferences.preferWindowed = true;
+      useCurrentStateStore().timerWindowVisible = true;
+      await mountPopup({ screens: 3 });
+      expect(moveTimerWindowMock).not.toHaveBeenCalled();
+    });
+  });
 });

@@ -1,7 +1,8 @@
 import type { MeetingPartTimings } from 'src/types';
 
 export interface TimerReportStatus {
-  amountMinutes: number;
+  /** How far from the planned length, to the second. */
+  amountSeconds: number;
   kind: TimerReportStatusKind;
 }
 
@@ -28,17 +29,19 @@ export const getTimerReportStatus = (
 ): TimerReportStatus => {
   const actualSeconds = getActualDurationSeconds(timings);
   if (actualSeconds === null || !plannedMinutes) {
-    return { amountMinutes: 0, kind: 'missing' };
+    return { amountSeconds: 0, kind: 'missing' };
   }
 
-  const diffMinutes = Math.round(actualSeconds / 60 - plannedMinutes);
-  if (diffMinutes > 0) {
-    return { amountMinutes: diffMinutes, kind: 'overtime' };
+  // Not rounded to minutes: the timer turns red as soon as a part is over its
+  // time, and the report says the same.
+  const diffSeconds = actualSeconds - Math.round(plannedMinutes * 60);
+  if (diffSeconds > 0) {
+    return { amountSeconds: diffSeconds, kind: 'overtime' };
   }
 
-  if (diffMinutes < 0) {
-    return { amountMinutes: Math.abs(diffMinutes), kind: 'undertime' };
+  if (diffSeconds < 0) {
+    return { amountSeconds: -diffSeconds, kind: 'undertime' };
   }
 
-  return { amountMinutes: 0, kind: 'on-time' };
+  return { amountSeconds: 0, kind: 'on-time' };
 };
