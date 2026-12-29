@@ -287,15 +287,7 @@ export function replaceMissingMediaByPubMediaId(
   const listedBefore = new Set(
     targetDay.mediaSections?.flatMap(({ items }) => (items ?? []).map(toRaw)),
   );
-  const movedSections = new Set(
-    targetDay.mediaSections
-      ?.filter(
-        ({ config, items }) =>
-          getKeptMediaOrder(targetDay, config.uniqueId)?.moved ||
-          !isInFetchedOrder(items ?? []),
-      )
-      .map(({ config }) => config.uniqueId),
-  );
+  const movedSections = findMovedSections(targetDay);
 
   for (const sectionId in newMediaItems) {
     const sectionItems = newMediaItems[sectionId];
@@ -409,11 +401,39 @@ export function replaceMissingMediaByPubMediaId(
     });
   }
 
-  for (const section of targetDay.mediaSections) {
+  placeNewMedia(targetDay, listedBefore, movedSections);
+
+  removeRepeatedDynamicMedia(targetDay);
+}
+
+/** The sections whose fetched media the user put in another order. */
+const findMovedSections = (day: DateInfo) =>
+  new Set(
+    day.mediaSections
+      ?.filter(
+        ({ config, items }) =>
+          getKeptMediaOrder(day, config.uniqueId)?.moved ||
+          !isInFetchedOrder(items ?? []),
+      )
+      .map(({ config }) => config.uniqueId),
+  );
+
+/**
+ * Gives a place to the media a fetch added, without moving what was listed.
+ * @param day The day
+ * @param listedBefore The items listed before the fetch, as raw objects
+ * @param movedSections The sections the user put in another order
+ */
+const placeNewMedia = (
+  day: DateInfo,
+  listedBefore: Set<MediaItem>,
+  movedSections: Set<MediaSectionIdentifier>,
+) => {
+  for (const section of day.mediaSections) {
     if (!section.items) continue;
     const { uniqueId } = section.config;
     const items = section.items.filter((item) => listedBefore.has(toRaw(item)));
-    const kept = getKeptMediaOrder(targetDay, uniqueId);
+    const kept = getKeptMediaOrder(day, uniqueId);
     for (const item of section.items) {
       if (!listedBefore.has(toRaw(item))) insertMediaInOrder(items, item, kept);
     }
@@ -423,9 +443,7 @@ export function replaceMissingMediaByPubMediaId(
       ? items
       : sortFetchedMedia(items);
   }
-
-  removeRepeatedDynamicMedia(targetDay);
-}
+};
 
 /**
  * Adds a fetched item without a pubMediaId to `items` when no item has its
