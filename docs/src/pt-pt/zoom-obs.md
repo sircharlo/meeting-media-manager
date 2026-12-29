@@ -77,7 +77,7 @@ Se reproduzir uma imagem ou um vídeo da parte, a televisão mostra-o e depois v
 
 [Experimente no navegador](/zoom-display-setup-demo) para ver como funciona.
 
-Depois de configurar o Zoom no M³, todas as partes têm este botão, mesmo sem multimédia, por isso também o pode usar para uma parte que não escolheu. If nobody presents parts from Zoom in your congregation, turn off `app:zoomDisplaySetupHelp`: the buttons then only appear on days when you've chosen parts. Para escolher as partes de qualquer dia, escolha `app:extra-media` e depois `app:zoom-parts`.
+Depois de configurar o Zoom no M³, todas as partes têm este botão, mesmo sem multimédia, por isso também o pode usar para uma parte que não escolheu. Se ninguém apresenta partes a partir do Zoom na sua congregação, desative `app:zoomDisplaySetupHelp`: assim, os botões só aparecem nos dias em que escolheu partes. Para escolher as partes de qualquer dia, escolha `app:extra-media` e depois `app:zoom-parts`.
 
 Se souber à última hora que um orador vai estar no Zoom e a janela do Zoom ainda não estiver na televisão, escolha `app:extra-media` e depois `app:zoom-display-setup-run-again`.
 
@@ -87,4 +87,4 @@ Isto funciona melhor com duas janelas do Zoom. Nas definições do Zoom, defina 
 
 Com o Gestor de Reuniões do Zoom, o M³ pode indicar-lhe quem levanta a mão, permitir que ligue o som dessa pessoa com um clique e, depois, silenciá-la e baixar-lhe a mão. Ative a opção [`app:zoomMeetingManagerHandAlert`](/settings-guide#zoom-meeting-manager-hand-alert). Os nomes também podem aparecer no [temporizador e no tablet](/timer) do palco.
 
-M³ reads the hands in Zoom's participants list, so keep Zoom's window and that list open. The window can stay behind M³. If you minimize Zoom or close the list, M³ leaves them that way and tells you that it can't see raised hands.
+O M³ lê as mãos levantadas na lista de participantes do Zoom, por isso mantenha a janela do Zoom e essa lista abertas. A janela pode ficar atrás do M³. Se minimizar o Zoom ou fechar a lista, o M³ deixa-os assim e avisa-o de que não consegue ver as mãos levantadas.
