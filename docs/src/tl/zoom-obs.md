@@ -10,6 +10,8 @@ Kayang ipakita ng M³ ang media sa mga dumadalo sa Zoom kasabay ng pagpapakita n
 - **OBS Studio ang nagpapadala ng video ng Kingdom Hall sa Zoom**: [ikonekta ang M³ sa OBS Studio](#obs). Ito ang magpapalit ng mga scene para sa iyo, pero hindi nito ipinapadala ang tunog.
 - **OBS Studio, pero putol-putol o walang tunog ang mga video sa Zoom**: gamitin ang dalawa. [OBS Studio ang nagpapakita ng mga larawan at Zoom ang nagse-share ng mga video](#both).
 
+Kung walang tao sa Kingdom Hall, baka hindi mo kailangan ang alinman dito: tingnan ang [Kapag nasa Zoom ang lahat](/everyone-on-zoom).
+
 ## Zoom Meeting Manager {#zoom-manager}
 
 Sa Windows at macOS, kaya ng M³ na pindutin ang mga button ng Zoom para sa iyo: buksan ang meeting, i-on ang mikropono at camera, i-mute ang lahat kapag nagsimula ang pulong, payagan silang mag-unmute pagkatapos, i-share ang media, at sabihin sa iyo kapag may nagtaas ng kamay. Sa Windows lang puwedeng ayusin ang mga window. Sa unang pagse-share ng Zoom ng tunog sa Mac, baka hingin nito ang administrator password ng Mac para ma-install ang audio device nito. Bago ito at beta pa.
