@@ -1,11 +1,7 @@
-import type {
-  DateInfo,
-  MediaItem,
-  MediaSectionWithConfig,
-  MeetingProgramPart,
-} from 'src/types';
+import type { DateInfo, MediaItem, MeetingProgramPart } from 'src/types';
 
 import { isCoWeek } from 'src/helpers/date';
+import { getKeptMediaOrder, insertMediaInOrder } from 'src/helpers/media-order';
 import { getOrCreateMediaSection } from 'src/helpers/media-sections';
 import { getPartSection } from 'src/helpers/meeting-program';
 
@@ -147,14 +143,6 @@ const mergeRepeats = (current: MediaItem[], needed: MediaItem[]) => {
   return [...kept, ...left.values()];
 };
 
-const insertInOrder = (section: MediaSectionWithConfig, repeat: MediaItem) => {
-  section.items ??= [];
-  const after = section.items.findLastIndex(
-    (item) => item.source === 'dynamic' && getOrder(item) <= getOrder(repeat),
-  );
-  section.items.splice(after + 1, 0, repeat);
-};
-
 /**
  * Lists under each part of the midweek meeting all the media it cites, even
  * what an earlier part cites too. To call again whenever the day's media or
@@ -162,7 +150,7 @@ const insertInOrder = (section: MediaSectionWithConfig, repeat: MediaItem) => {
  * their place and what the user changed on them.
  */
 export const repeatMediaInParts = (
-  day: Pick<DateInfo, 'date' | 'mediaSections' | 'program'>,
+  day: Pick<DateInfo, 'date' | 'keptMediaOrder' | 'mediaSections' | 'program'>,
 ) => {
   const sections = day.mediaSections ?? [];
   const parts = (day.program?.parts ?? []).filter(
@@ -198,21 +186,13 @@ export const repeatMediaInParts = (
     });
   }
   for (const repeat of topLevel.values()) {
-    insertInOrder(
-      getOrCreateMediaSection(sections, repeat.originalSection ?? 'tgw'),
+    const sectionId = repeat.originalSection ?? 'tgw';
+    const section = getOrCreateMediaSection(sections, sectionId);
+    section.items ??= [];
+    insertMediaInOrder(
+      section.items,
       repeat,
+      getKeptMediaOrder(day, sectionId),
     );
   }
 };
-
-/** Whether the user hasn't moved any of the day's fetched media. */
-export const isInFetchedOrder = (day: DateInfo) =>
-  (day.mediaSections ?? []).every((section) => {
-    const items = (section.items ?? []).filter(
-      (item) => item.source === 'dynamic',
-    );
-    return items.every(
-      (item, index) =>
-        index === 0 || getOrder(items[index - 1] ?? item) <= getOrder(item),
-    );
-  });

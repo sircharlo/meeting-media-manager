@@ -2010,8 +2010,14 @@ const onMediaPickerDismiss = () => {
   showFileImport.value = false;
 };
 
+// A section chosen before belongs to an earlier add, unless the import dialog
+// it opened is still there.
+const forgetEarlierSection = () => {
+  if (!showFileImport.value) sectionToAddTo.value = undefined;
+};
+
 const dropActive = (event: DragEvent) => {
-  sectionToAddTo.value = undefined;
+  forgetEarlierSection();
   if (['all', 'copyLink'].includes(event?.dataTransfer?.effectAllowed ?? '')) {
     event.preventDefault();
 
@@ -2025,12 +2031,8 @@ const dropActive = (event: DragEvent) => {
 const handleDrop = (event: DragEvent) => {
   event.preventDefault();
   event.stopPropagation();
-
-  // Clean slate for every drop - dropActive() already resets this on
-  // dragover, but that's a separate event that isn't guaranteed to have
-  // fired first in every case, and a stale section from an earlier,
-  // unrelated add shouldn't silently apply to this one.
-  sectionToAddTo.value = undefined;
+  // Not every drop comes after a drag event that did it.
+  forgetEarlierSection();
 
   try {
     if (event.dataTransfer?.files?.length) {
@@ -2056,6 +2058,7 @@ const handleDrop = (event: DragEvent) => {
 
       // Show section picker if...
       if (
+        !sectionToAddTo.value && // ... the dialog wasn't opened from a section's own add button AND
         (selectedDateObject.value?.mediaSections?.length ?? 0) > 1 && // ... more than one section exists AND
         (!isWeMeetingDay(selectedDateObject.value?.date) || // ... EITHER this is not a WE meeting
           isCoWeek(selectedDateObject.value?.date)) // ... OR this is a CO week

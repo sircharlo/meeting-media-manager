@@ -25,6 +25,11 @@ export interface DateInfo {
    * src/helpers/media-item-notes.ts).
    */
   keptMediaNotes?: KeptMediaNote[];
+  /**
+   * The order its sections had before M³ took the meeting media off the list
+   * to fetch it again, until it's back (see src/helpers/media-order.ts).
+   */
+  keptMediaOrder?: KeptMediaOrder[];
   mediaSections: MediaSectionWithConfig[];
   /** What the meeting's publication says of its program, once read. */
   program?: MeetingProgram;
@@ -51,6 +56,15 @@ export interface KeptMediaNote {
   /** The item's pubMediaId, or its uniqueId when it has none. */
   mediaId: string;
   note: string;
+}
+
+/** The order of a section's media, kept while M³ fetches some of it again. */
+export interface KeptMediaOrder {
+  /** What tells its items from each other once fetched again, in order. */
+  ids: string[];
+  /** Whether the user moved some of the fetched media. */
+  moved: boolean;
+  section: MediaSectionIdentifier;
 }
 
 export interface MediaSectionWithConfig {

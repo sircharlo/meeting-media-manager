@@ -178,6 +178,9 @@
             @update:hidden="
               emit('update:child-hidden', $event, childElement.uniqueId)
             "
+            @update:relink="
+              emit('update:relink', $event, childElement.uniqueId)
+            "
             @update:tag="emit('update:tag', $event, childElement.uniqueId)"
             @update:title="emit('update:title', $event, childElement.uniqueId)"
           />
@@ -234,7 +237,8 @@ const emit = defineEmits<{
   'update:custom-duration': [value: string, uniqueId: string];
   'update:expanded': [value: boolean];
   'update:hidden': [value: boolean];
-  'update:tag': [value: unknown, uniqueId: string];
+  'update:relink': [value: Partial<MediaItemType>, uniqueId: string];
+  'update:tag': [value: MediaItemType['tag'], uniqueId: string];
   'update:title': [value: string, uniqueId: string];
 }>();
 

@@ -1,3 +1,4 @@
+import type { DateInfo } from 'src/types';
 import type { Component } from 'vue';
 import type * as VueRouter from 'vue-router';
 
@@ -5,9 +6,11 @@ import { flushPromises, shallowMount } from '@vue/test-utils';
 import { installQuasarPlugin } from 'app/test/vitest/helpers/install-quasar-plugin';
 import { installPinia } from 'app/test/vitest/mocks/pinia';
 import DialogFileImport from 'components/dialog/DialogFileImport.vue';
+import DialogSectionPicker from 'components/dialog/DialogSectionPicker.vue';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { createTemporaryNotification } from 'src/helpers/notifications';
 import { useCurrentStateStore } from 'stores/current-state';
+import { useJwStore } from 'stores/jw';
 import {
   afterEach,
   beforeAll,
@@ -62,6 +65,26 @@ const importFile = async (file: string) => {
     new CustomEvent('localFiles-browsed', { detail: { files: [file] } }),
   );
 };
+
+const openDialog = async (section?: string) => {
+  globalThis.dispatchEvent(
+    new CustomEvent('openFileImportDialog', { detail: { section } }),
+  );
+  await flushPromises();
+};
+
+/** Drops a file on the import dialog. */
+const drop = async () => {
+  wrapper?.findComponent(DialogFileImport).vm.$emit('drop', {
+    dataTransfer: { files: ['/downloads/notes.unsupported'] },
+    preventDefault: vi.fn(),
+    stopPropagation: vi.fn(),
+  });
+  await flushPromises();
+};
+
+const isSectionPickerOpen = () =>
+  wrapper?.findComponent(DialogSectionPicker).props('modelValue');
 
 const expectImportDialogClosed = () =>
   vi.waitFor(() =>
@@ -125,5 +148,56 @@ describe('MediaCalendarPage - importing a damaged zip', () => {
         contexts: { fn: expect.objectContaining({ name: 'addToFiles' }) },
       }),
     );
+  });
+});
+
+describe('MediaCalendarPage - dropping a file on the import dialog', () => {
+  beforeEach(() => {
+    const currentState = useCurrentStateStore();
+    currentState.currentCongregation = 'cong-1';
+    currentState.selectedDate = '2026/11/18';
+    useJwStore().lookupPeriod = {
+      'cong-1': [
+        {
+          date: new Date(2026, 10, 18),
+          mediaSections: [
+            { config: { uniqueId: 'tgw' }, items: [] },
+            { config: { uniqueId: 'lac' }, items: [] },
+          ],
+          status: 'complete',
+        } as DateInfo,
+      ],
+    };
+    wrapper = shallowMount(MediaCalendarPage, {
+      global: { stubs: { QPage: { template: '<div><slot /></div>' } } },
+    });
+  });
+
+  it("keeps the section whose add button opened it, and doesn't ask for one", async () => {
+    await openDialog('lac');
+    await drop();
+
+    expect(isSectionPickerOpen()).toBe(false);
+    expect(wrapper?.findComponent(DialogFileImport).props('section')).toBe(
+      'lac',
+    );
+  });
+
+  it('asks for the section when it was opened without one', async () => {
+    await openDialog();
+    await drop();
+
+    expect(isSectionPickerOpen()).toBe(true);
+  });
+
+  it('forgets the section of an earlier add once the dialog is closed', async () => {
+    await openDialog('lac');
+    wrapper
+      ?.findComponent(DialogFileImport)
+      .vm.$emit('update:modelValue', false);
+    await flushPromises();
+    await drop();
+
+    expect(isSectionPickerOpen()).toBe(true);
   });
 });

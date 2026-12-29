@@ -145,8 +145,26 @@
                     setChildHidden(element, childUniqueId, hidden)
                 "
                 @update:children-order="setChildrenOrder(element, $event)"
+                @update:custom-duration="
+                  (duration, childUniqueId) =>
+                    updateChild(element, childUniqueId, {
+                      customDuration: JSON.parse(duration) || undefined,
+                    })
+                "
                 @update:expanded="setGroupExpanded(element.uniqueId, $event)"
                 @update:hidden="setHidden(element, $event)"
+                @update:relink="
+                  (changes, childUniqueId) =>
+                    updateChild(element, childUniqueId, changes)
+                "
+                @update:tag="
+                  (tag, childUniqueId) =>
+                    updateChild(element, childUniqueId, { tag })
+                "
+                @update:title="
+                  (title, childUniqueId) =>
+                    updateChild(element, childUniqueId, { title })
+                "
               />
               <!-- Render media items -->
               <MediaItem
@@ -565,6 +583,15 @@ function setHidden(item: MediaItemType, hidden: boolean | undefined) {
   trackMediaListChange('hide', () => {
     item.hidden = !!hidden;
   });
+}
+
+function updateChild(
+  group: MediaItemType,
+  childUniqueId: string,
+  changes: Partial<MediaItemType>,
+) {
+  const child = group.children?.find((c) => c.uniqueId === childUniqueId);
+  if (child) Object.assign(child, changes);
 }
 
 function updateStoreMediaOrder(items: MediaItemType[]) {

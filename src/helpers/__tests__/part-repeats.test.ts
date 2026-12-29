@@ -19,7 +19,7 @@ vi.mock('src/helpers/media-sections', () => ({
   },
 }));
 
-import { isInFetchedOrder, repeatMediaInParts } from '../part-repeats';
+import { repeatMediaInParts } from '../part-repeats';
 
 const PARTS = (
   [
@@ -182,17 +182,5 @@ describe('repeatMediaInParts', () => {
     delete day.program;
     repeatMediaInParts(day);
     expect(ids(day)[1]).toEqual(['group-Lesson(a,b)']);
-  });
-});
-
-describe('isInFetchedOrder', () => {
-  it('tells when the user moved media', () => {
-    const own = media('own', 0, { source: 'additional' });
-    expect(
-      isInFetchedOrder(createDay([media('a', 1), own, media('b', 2)])),
-    ).toBe(true);
-    expect(isInFetchedOrder(createDay([media('b', 2), media('a', 1)]))).toBe(
-      false,
-    );
   });
 });

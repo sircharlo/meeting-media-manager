@@ -162,7 +162,7 @@ import {
   parseArticleColor,
   parseMidweekParts,
 } from './meeting-program';
-import { isInFetchedOrder, repeatMediaInParts } from './part-repeats';
+import { repeatMediaInParts } from './part-repeats';
 
 const {
   basename,
@@ -2461,6 +2461,8 @@ const processQueuedMeetingDay = async (day: DateInfo) => {
   // The meeting's media is listed, and its status is known. Only extras from
   // here, each through applyDayExtra: none of them can fail the day.
   repeatDayMediaInParts(day);
+  // All of it is back in its place: what comes later has its own.
+  if (!fetchResult.error && !fetchResult.incomplete) delete day.keptMediaOrder;
   applyDayExtra(day, 'applyFetchedSectionTitles', (dayForExtras) =>
     applyFetchedSectionTitles(dayForExtras, fetchResult.sectionTitles),
   );
@@ -2765,8 +2767,6 @@ const updateMeetingProgram = async (day: DateInfo) => {
  */
 const updateSharedMedia = async (day: DateInfo) => {
   if (!day.program?.parts?.some(({ title }) => title)) return;
-  // Fetching puts the media back in its original order.
-  if (!isInFetchedOrder(day)) return;
   const { getMeetingType } = useCurrentStateStore();
   const result = await fetchMeetingMediaForDay(
     day.date,

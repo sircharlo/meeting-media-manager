@@ -4,6 +4,14 @@
 
 For translations of the most important changes, see the [`./release-notes/`](./release-notes/) directory.
 
+## UPCOMING VERSION
+
+### 🐞 Bug Fixes
+
+- 🐞 **Media List**: Keep the order you gave a meeting's media when M³ checks for it again, when you refresh it, or when a file is added to the watched folder. What's new goes where it belongs among the rest.
+- 🐞 **Media List**: Keep the section whose **+** button you used when you drop a file in the window it opens, instead of asking for the section again.
+- 🐞 **Media List**: Keep the title, tag, start and end times, or other version of the file you choose for an item inside a group.
+
 ## v26.12.7
 
 ### 🛠️ Improvements and Tweaks
