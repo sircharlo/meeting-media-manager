@@ -8,11 +8,11 @@ Za celoten seznam sprememb med različicami si oglej našo datoteko CHANGELOG.md
 
 ### ✨ Nove funkcije
 
-- ✨ **Upravitelj Zoom shoda**: Tudi v sistemu macOS odpri shod, deli multimedijsko vsebino, vklopi ali izklopi mikrofon in kamero, utišaj vse in se odzovi na dvignjene roke v Zoomu, ne glede na jezik Zooma, s pomočjo nastavitvenega pomočnika. Postavitev oken ostaja samo v sistemu Windows. _(beta)_
-- ✨ **Časovnik shodov**: Točke shoda med tednom se prevzamejo iz delovnega zvezka za ta teden, skupaj z njihovimi naslovi, številom in trajanjem, zato ni treba navesti, koliko točk vsebuje posamezen razdelek. Ročno spremenjena trajanja in števila točk se ohranijo.
-- ✨ **Seznam multimedijske vsebine**: Multimedijska vsebina shoda med tednom je razvrščena pod naslov in trajanje točke iz delovnega zvezka, h kateri spada. Vsaka točka, tudi Občinsko preučevanje Biblije, ima barvo svojega razdelka, vsebina, ki jo uporablja več točk, pa je navedena pod vsako od njih.
+- ✨ **Upravitelj Zoom shodov**: Zdaj lahko tudi v sistemu macOS s pomočjo čarovnika za nastavitev odpreš shod, deliš multimedijsko vsebino, vklapljaš in izklapljaš mikrofon ter kamero, utišaš vse udeležence in upravljaš dvignjene roke v Zoomu ne glede na jezik Zoomovega vmesnika. Samodejno razporejanje oken je še vedno na voljo samo v sistemu Windows. _(beta)_
+- ✨ **Časovnik shodov**: Točke shoda med tednom se zdaj samodejno pridobijo iz delovnega zvezka za tekoči teden, skupaj z njihovimi naslovi, številom in trajanjem. Tako ni več treba ročno določati števila točk v posameznem razdelku. Ročno spremenjeno trajanje in število točk se ohranita.
+- ✨ **Seznam multimedijske vsebine**: Multimedijska vsebina za shod med tednom je zdaj razvrščena glede na točke iz delovnega zvezka, pri čemer sta prikazana naslov in trajanje posamezne točke. Vsaka točka, tudi Občinsko preučevanje Biblije, ima barvo svojega razdelka, vsebina, ki jo uporablja več točk, pa je navedena pod vsako od njih.
 - ✨ **Seznam multimedijske vsebine**: Slike za Preučevanje Stražnega stolpa so razvrščene pod odstavke, h katerim spadajo, tako kot točke shoda med tednom. Slike, ki ne spadajo k nobenemu odstavku, na primer slike iz okvirja, so pod naslovom **Okvirji in druga multimedijska vsebina**.
-- ✨ **Seznam multimedijske vsebine**: Preučevanje Stražnega stolpa dobi barvo članka za ta teden, tako kot v reviji.
+- ✨ **Seznam multimedijske vsebine**: Razdelek za Preučevanje Stražnega stolpa je zdaj obarvan enako kot članek za tekoči teden v reviji.
 
 ## v26.12.5
 
