@@ -67,17 +67,17 @@ Ha az M³ csatlakozik az OBS Studióhoz, és a Zoomban való megosztás is be va
 A Zoom ablaka a tévén, a médiamegjelenítés mögött várakozik. Ha elrejti a médiamegjelenítést, láthatóvá válik.
 
 1. Az összejövetel előtt az M³ megkérdezi, hogy lesz-e valaki, aki a Zoomról mutat be programrészt. Válaszoljon igennel, és válassza ki a programrészeket.
-2. M³ puts Zoom's window full screen on the TV.
-3. When the part starts, click `app:zoom-on-tv-show` beside its title in the media list. For the public talk or the Watchtower Study, the button is beside the section's title. The TV shows Zoom, and an orange bar at the bottom of M³'s window says so.
-4. When it's over, click `app:show-media-display`, beside the title or in the bar.
+2. Az M³ teljes képernyőre teszi a Zoom ablakát a tévén.
+3. Amikor a programrész elkezdődik, kattintson a médialistában a címe mellett a `app:zoom-on-tv-show` gombra. A nyilvános előadásnál és az Őrtorony-tanulmányozásnál a gomb a szakasz címe mellett van. A tévén a Zoom látható, és ezt az M³ ablakának alján egy narancssárga sáv jelzi.
+4. Amikor véget ért, kattintson a `app:show-media-display` gombra a cím mellett vagy a sávban.
 
-If you play a picture or video of the part, the TV shows it, then goes back to Zoom. If you play a song, or media of another part, the part from Zoom is over.
+Ha lejátssza a programrész egy képét vagy videóját, az látható a tévén, utána pedig ismét a Zoom. Ha egy éneket vagy egy másik programrész médiaelemét játssza le, a Zoomon keresztül tartott programrész véget ért.
 
 [Próbálja ki a böngészőjében](/zoom-display-setup-demo), hogy lássa, hogyan zajlik.
 
-Every part has this button once Zoom is set up in M³, even without media, so you can also use it for a part you didn't choose. To choose the parts for any day, choose `app:extra-media`, then `app:zoom-parts`.
+Ha a Zoom be van állítva az M³-ban, minden programrésznél ott van ez a gomb, médiaelemek nélkül is, így olyan programrésznél is használhatja, amelyet nem választott ki. Ha bármelyik nap programrészeit ki szeretné választani, válassza a `app:extra-media`, majd a `app:zoom-parts` lehetőséget.
 
-If a speaker turns out to be on Zoom at the last minute and Zoom's window isn't on the TV yet, choose `app:extra-media`, then `app:zoom-display-setup-run-again`.
+Ha az utolsó pillanatban derül ki, hogy egy előadó a Zoomon lesz, és a Zoom ablaka még nincs a tévén, válassza a `app:extra-media`, majd a `app:zoom-display-setup-run-again` lehetőséget.
 
 Ez két Zoom-ablakkal működik a legjobban. A Zoom beállításaiban állítsa a **Meeting window view** beállítást **Dual window** értékre.
 
