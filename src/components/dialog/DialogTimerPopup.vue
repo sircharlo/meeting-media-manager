@@ -7,7 +7,7 @@
     :title="t('timer')"
   >
     <!-- The controls stay put while the parts below scroll. -->
-    <template #banners>
+    <template v-if="!optionsOnly" #banners>
       <div class="q-px-md q-pt-sm q-pb-sm">
         <TimerQuickControls class="q-mb-sm" />
 
@@ -34,44 +34,48 @@
       <q-separator class="bg-accent-200" />
     </template>
 
-    <p class="card-section-title text-dark-grey q-px-md q-pt-sm">
-      {{ t('meeting-part') }}
-    </p>
-    <div class="row q-px-md q-pb-sm">
-      <TimerPartsList dialog-id="timer-popup" />
-    </div>
+    <template v-if="!optionsOnly">
+      <p class="card-section-title text-dark-grey q-px-md q-pt-sm">
+        {{ t('meeting-part') }}
+      </p>
+      <div class="row q-px-md q-pb-sm">
+        <TimerPartsList dialog-id="timer-popup" />
+      </div>
 
-    <q-separator class="bg-accent-200 q-my-sm" />
-    <div class="q-px-md q-pt-sm q-pb-sm">
-      <q-btn
-        class="full-width q-mb-sm"
-        color="primary"
-        icon="mmm-export"
-        :label="t('export-pdf-report')"
-        :loading="exportingReport"
-        no-caps
-        outline
-        @click="exportReport"
-      >
-        <template #loading>
-          <LiquidSpinner />
-        </template>
-      </q-btn>
-      <q-btn
-        class="full-width"
-        color="negative"
-        :disable="!hasAnyPartTimings || timerRunning"
-        flat
-        icon="mmm-reset"
-        :label="t('reset-all-timings')"
-        no-caps
-        @click="resetAllConfirmOpen = true"
-      />
-    </div>
+      <q-separator class="bg-accent-200 q-my-sm" />
+      <div class="q-px-md q-pt-sm q-pb-sm">
+        <q-btn
+          class="full-width q-mb-sm"
+          color="primary"
+          icon="mmm-export"
+          :label="t('export-pdf-report')"
+          :loading="exportingReport"
+          no-caps
+          outline
+          @click="exportReport"
+        >
+          <template #loading>
+            <LiquidSpinner />
+          </template>
+        </q-btn>
+        <q-btn
+          class="full-width"
+          color="negative"
+          :disable="!hasAnyPartTimings || timerRunning"
+          flat
+          icon="mmm-reset"
+          :label="t('reset-all-timings')"
+          no-caps
+          @click="resetAllConfirmOpen = true"
+        />
+      </div>
 
-    <q-separator class="bg-accent-200 q-my-sm" />
+      <q-separator class="bg-accent-200 q-my-sm" />
+    </template>
+
     <!-- What's set up once, out of the way of running the meeting. -->
     <q-expansion-item
+      :default-opened="optionsOnly"
       dense
       dense-toggle
       header-class="card-section-title text-dark-grey"
@@ -487,6 +491,8 @@ const handAlert = useHandAlertStore();
 
 defineProps<{
   dialogId?: string;
+  /** Leaves out what the timer panel shows itself: controls and parts. */
+  optionsOnly?: boolean;
 }>();
 
 const open = defineModel<boolean>({ required: true });

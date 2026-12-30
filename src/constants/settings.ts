@@ -493,20 +493,22 @@ export const settingsDefinitions: SettingsItems = {
     subgroup: 'timerDisplay',
     type: 'toggle',
   },
+  timerDockedPanel: {
+    depends: 'enableTimerDisplay',
+    group: 'meetingTimer',
+    subgroup: 'timerDisplay',
+    type: 'toggle',
+  },
   timerShowOnActionIsland: {
     depends: 'enableTimerDisplay',
+    dependsOnValue: { timerDockedPanel: false },
     group: 'meetingTimer',
     subgroup: 'timerDisplay',
     type: 'toggle',
   },
   timerIslandHoverControls: {
     depends: 'enableTimerDisplay',
-    group: 'meetingTimer',
-    subgroup: 'timerDisplay',
-    type: 'toggle',
-  },
-  timerDockedPanel: {
-    depends: 'enableTimerDisplay',
+    dependsOnValue: { timerDockedPanel: false },
     group: 'meetingTimer',
     subgroup: 'timerDisplay',
     type: 'toggle',

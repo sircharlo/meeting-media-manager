@@ -13,7 +13,7 @@ M³ can time each part, on a screen that the speaker sees or on a tablet at the 
 - **For the midweek meeting**, M³ takes the parts from the week's workbook, with their titles and lengths. If it can't read them, it asks how many parts each section has, and shares the minutes between them.
 - **To change a part's length**, use its **+** and **−** buttons. A warning tells you when a section's parts don't add up.
 - **Start a part** when it begins. The next one is one click away.
-- **To always see the parts**, turn on [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). They then stay on the right of the window.
+- **To always see the parts**, turn on [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). They then stay on the right of the window, in place of the timer button. Drag the panel's edge to change its width.
 - **For a special program**, choose `app:add-custom-part`.
 
 M³ keeps each day's times. You can save them as a PDF report from the same place.

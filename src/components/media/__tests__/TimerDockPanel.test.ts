@@ -1,9 +1,11 @@
 import { mount } from '@vue/test-utils';
 import { installQuasarPlugin } from 'app/test/vitest/helpers/install-quasar-plugin';
 import { installPinia } from 'app/test/vitest/mocks/pinia';
+import DialogTimerPopup from 'components/dialog/DialogTimerPopup.vue';
 import { defaultSettings } from 'src/constants/settings';
 import { useCongregationSettingsStore } from 'stores/congregation-settings';
 import { useCurrentStateStore } from 'stores/current-state';
+import { useHandAlertStore } from 'stores/hand-alert';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import TimerDockPanel from '../TimerDockPanel.vue';
@@ -49,6 +51,7 @@ const mountPanel = (props = {}) =>
     global: {
       stubs: {
         ConfirmDialog: true,
+        DialogTimerPopup: true,
         // A drawer needs a layout around it; the panel's content is what's
         // under test.
         QDrawer: { template: '<div class="q-drawer-stub"><slot /></div>' },
@@ -90,6 +93,23 @@ describe('TimerDockPanel', () => {
       wrapper.unmount();
     },
   );
+
+  it("has the hand alert, and the popup's other options", async () => {
+    const wrapper = mountPanel();
+    const handAlert = useHandAlertStore();
+    await wrapper
+      .find('button[aria-label="Hand alert on the timer display"]')
+      .trigger('click');
+    expect(handAlert.toggleManual).toHaveBeenCalledOnce();
+    const options = wrapper.findComponent(DialogTimerPopup);
+    expect(options.props()).toMatchObject({
+      modelValue: false,
+      optionsOnly: true,
+    });
+    await wrapper.find('button[aria-label="More options"]').trigger('click');
+    expect(options.props('modelValue')).toBe(true);
+    wrapper.unmount();
+  });
 
   it('keeps resetting all timings beside it', () => {
     const wrapper = mountPanel();

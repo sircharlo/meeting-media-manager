@@ -77,9 +77,11 @@ const makeScreens = (count: number): Display[] =>
 let wrapper: undefined | VueWrapper;
 
 const mountPopup = async ({
+  optionsOnly = false,
   screens = 1,
   settings = {},
 }: {
+  optionsOnly?: boolean;
   screens?: number;
   settings?: Partial<typeof defaultSettings>;
 } = {}) => {
@@ -98,7 +100,7 @@ const mountPopup = async ({
         TimerQuickControls: true,
       },
     },
-    props: { dialogId: 'timer-popup', modelValue: false },
+    props: { dialogId: 'timer-popup', modelValue: false, optionsOnly },
   });
   await wrapper.setProps({ modelValue: true });
   await flushPromises();
@@ -169,6 +171,19 @@ describe('DialogTimerPopup', () => {
     expect(statusLine()).toContain('Projecting · Windowed');
     findButton('Hide timer display').click();
     expect(handleTimerWindowVisibilityMock).toHaveBeenLastCalledWith(false);
+  });
+
+  it('leaves out what the timer panel shows itself', async () => {
+    await mountPopup({ optionsOnly: true });
+
+    expect(wrapper?.findComponent({ name: 'TimerPartsList' }).exists()).toBe(
+      false,
+    );
+    expect(document.body.textContent).not.toContain('Export PDF report');
+    // Its options are open already.
+    expect(findButton('Add a custom part')).toBeTruthy();
+    expect(findButton('Show timer display')).toBeTruthy();
+    expectSeparatorsBetweenSectionsOnly();
   });
 
   it('keeps separators between sections when the window type is hidden', async () => {

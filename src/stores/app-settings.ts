@@ -6,6 +6,7 @@ import type {
 } from 'src/types';
 
 import { defineStore } from 'pinia';
+import { DEFAULT_TIMER_PANEL_WIDTH } from 'src/constants/timer-panel';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { MIGRATION_REGISTRY } from 'src/migrations';
 import { DEFAULT_ZOOM_LAYOUT } from 'src/shared/zoom-layout';
@@ -45,6 +46,8 @@ interface Store {
    * (see helpers/snap-connections).
    */
   snapConnectReminderDismissed: Partial<Record<SnapInterface, boolean>>;
+  /** The width chosen for the timer's panel in the main window, in pixels. */
+  timerPanelWidth: number;
   timerPreferences: ScreenPreferences;
   yeartextPreviewDismissed: Record<number, boolean>;
   /** How the Zoom Meeting Manager arranges M³ and Zoom on this computer's screens. */
@@ -116,6 +119,7 @@ export const useAppSettingsStore = defineStore('app-settings', {
     migrations: [],
     screenPreferences: { preferredScreenNumber: 0, preferWindowed: false },
     snapConnectReminderDismissed: {},
+    timerPanelWidth: DEFAULT_TIMER_PANEL_WIDTH,
     timerPreferences: { preferredScreenNumber: 0, preferWindowed: true },
     yeartextPreviewDismissed: {},
     zoomLayout: { ...DEFAULT_ZOOM_LAYOUT },

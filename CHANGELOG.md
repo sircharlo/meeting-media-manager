@@ -15,6 +15,8 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - 🛠️ **Media List**: Drag media onto the title of a part or paragraph to move it there, even when it has no media. Media dropped among a part's media goes with that part.
 - 🛠️ **Interface**: Keep text and icons easy to read in both the light and dark themes: the midweek sections' titles, blue text and buttons, fields and their icons, the timer's buttons, the selected group in the Settings, and the number of items in a group.
 - 🛠️ **Meeting Timer**: Give the sections in the timer's list of parts the same colors as in the media list, in both the light and dark themes.
+- 🛠️ **Meeting Timer**: Drag the edge of the timer panel in the main window to change its width, which M³ remembers. Double-click the edge to go back to the usual width.
+- 🛠️ **Meeting Timer**: Leave the timer button out of the action island while the timer panel is shown in the main window. The panel has a button for the hand alert, and one for the number of parts, the study's end time, the custom parts and the timer display's screen.
 - 🛠️ **Meeting Timer**: Show only the icons of the timer panel's buttons when their labels don't fit, with their names on hover.
 
 ### 🐞 Bug Fixes

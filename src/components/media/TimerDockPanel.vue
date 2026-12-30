@@ -9,8 +9,9 @@
     no-swipe-open
     overlay-behavior="never"
     side="right"
-    :width="TIMER_PANEL_WIDTH"
+    :width="panelWidth"
   >
+    <TimerPanelResizer />
     <div class="timer-dock__inner column no-wrap">
       <div class="timer-dock__header q-px-md q-pt-md q-pb-sm">
         <div class="row items-center no-wrap">
@@ -18,6 +19,22 @@
           <div class="col text-subtitle1 text-weight-medium ellipsis">
             {{ t('timer') }}
           </div>
+          <q-btn
+            :aria-label="t('hand-alert')"
+            :aria-pressed="handAlert.manual"
+            :color="handAlert.active ? 'warning' : 'primary'"
+            dense
+            :flat="!handAlert.manual"
+            icon="mmm-groups"
+            round
+            unelevated
+            @click="handAlert.toggleManual()"
+          >
+            <q-tooltip :delay="500" max-width="300px">
+              <div class="text-weight-medium">{{ t('hand-alert') }}</div>
+              {{ t('hand-alert-explain') }}
+            </q-tooltip>
+          </q-btn>
           <q-btn
             :aria-label="
               timerWindowVisible
@@ -65,14 +82,16 @@
       </q-scroll-area>
 
       <q-separator class="bg-accent-200" />
-      <div class="row items-center justify-between q-px-sm q-py-xs">
+      <div class="row items-center justify-between no-wrap q-px-sm q-py-xs">
         <q-btn
+          class="col-shrink timer-dock__add"
           color="primary"
           dense
           flat
           icon="mmm-plus"
           :label="t('add-custom-part')"
           no-caps
+          no-wrap
           size="sm"
           @click="addCustomTimerPart"
         />
@@ -108,6 +127,25 @@
           >
             <q-tooltip :delay="500">{{ t('reset-all-timings') }}</q-tooltip>
           </q-btn>
+          <q-btn
+            :aria-label="t('more-options')"
+            color="primary"
+            dense
+            flat
+            icon="mmm-tune"
+            round
+            size="sm"
+            @click="optionsOpen = !optionsOpen"
+          >
+            <q-tooltip v-if="!optionsOpen" :delay="500">
+              {{ t('more-options') }}
+            </q-tooltip>
+            <DialogTimerPopup
+              v-model="optionsOpen"
+              dialog-id="timer-dock-options"
+              options-only
+            />
+          </q-btn>
         </div>
       </div>
     </div>
@@ -129,15 +167,18 @@
 
 <script setup lang="ts">
 import ConfirmDialog from 'components/dialog/ConfirmDialog.vue';
+import DialogTimerPopup from 'components/dialog/DialogTimerPopup.vue';
+import TimerPanelResizer from 'components/media/TimerPanelResizer.vue';
 import TimerPartsList from 'components/media/TimerPartsList.vue';
 import TimerQuickControls from 'components/media/TimerQuickControls.vue';
 import LiquidSpinner from 'components/ui/LiquidSpinner.vue';
 import { storeToRefs } from 'pinia';
 import useTimer from 'src/composables/useTimer';
 import { useTimerAheadBehindText } from 'src/composables/useTimerAheadBehindText';
+import { useTimerPanel } from 'src/composables/useTimerPanel';
 import { useTimerReportExport } from 'src/composables/useTimerReportExport';
-import { TIMER_PANEL_WIDTH } from 'src/constants/timer-panel';
 import { useCurrentStateStore } from 'stores/current-state';
+import { useHandAlertStore } from 'stores/hand-alert';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
@@ -162,6 +203,12 @@ const {
 const aheadBehindText = useTimerAheadBehindText();
 
 const { exportingReport, exportReport } = useTimerReportExport();
+
+const { panelWidth } = useTimerPanel();
+
+const handAlert = useHandAlertStore();
+
+const optionsOpen = ref(false);
 
 const resetAllConfirmOpen = ref(false);
 
@@ -188,7 +235,22 @@ const formattedSelectedDate = computed(() => {
   height: 100%;
 }
 
+.timer-dock__add {
+  min-width: 0;
+  overflow: hidden;
+}
+
 .timer-dock__list {
+  container: timer-dock-list / inline-size;
+  /* Its rows have a high z-index (see .q-item in app.scss), which would put
+     them over the panel's edge. */
+  isolation: isolate;
   min-height: 0;
+}
+
+/* As wide as the panel: a scroll area's content otherwise grows with its
+   widest row, with the buttons of every row out of view. */
+.timer-dock__list :deep(.q-scrollarea__content) {
+  width: 100%;
 }
 </style>

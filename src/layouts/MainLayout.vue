@@ -8,9 +8,7 @@
 
     <!-- Meeting timer, docked at the side (a setting) -->
     <TimerDockPanel
-      v-if="
-        currentSettings?.enableTimerDisplay && currentSettings?.timerDockedPanel
-      "
+      v-if="isTimerDocked"
       :full-height="isIslandClearOfTimerPanel"
     />
 
@@ -113,7 +111,6 @@ import {
   useEventListener,
   useIntervalFn,
   useThrottleFn,
-  useWindowSize,
   watchDebounced,
   watchImmediate,
   whenever,
@@ -150,12 +147,12 @@ import {
   refreshGraphicsStatus,
 } from 'src/composables/useGraphicsStatus';
 import useTimer from 'src/composables/useTimer';
+import { useTimerPanel } from 'src/composables/useTimerPanel';
 import {
   GRAPHICS_MODE_LABEL_KEYS,
   GRAPHICS_MODE_MIGRATION,
   GRAPHICS_SETTINGS_ROUTE,
 } from 'src/constants/graphics';
-import { TIMER_PANEL_WIDTH } from 'src/constants/timer-panel';
 import { ZOOM_HELPER_PLATFORMS } from 'src/constants/zoom';
 import {
   cleanCache,
@@ -283,7 +280,7 @@ const islandContainer = useTemplateRef('islandContainer');
 const { width: islandWidth } = useElementSize(
   () => islandContainer.value?.$el as HTMLElement | undefined,
 );
-const { width: windowWidth } = useWindowSize();
+const { isTimerDocked, panelWidth, windowWidth } = useTimerPanel();
 const islandOffset = computed(() => (miniState.value ? 28 : 150));
 const isIslandClearOfTimerPanel = computed(
   () =>
@@ -291,7 +288,7 @@ const isIslandClearOfTimerPanel = computed(
       islandOffset.value +
       islandWidth.value / 2 +
       ISLAND_MARGIN <=
-    windowWidth.value - TIMER_PANEL_WIDTH,
+    windowWidth.value - panelWidth.value,
 );
 
 // Pause flag for yeartext watcher during preview
