@@ -401,6 +401,7 @@ const readZoomParts = (): SectionZoomParts => {
     rows: [],
     unlisted: [],
   };
+  if (!day) return parts;
   const canShow = canShowZoomParts(day);
   const titledParts = new Set<string>(
     getTitledParts(day).map(({ part }) => part),
