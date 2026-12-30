@@ -13,7 +13,7 @@ O M³ pode cronometrar cada parte, num ecrã que o orador vê ou num tablet na t
 - **Na reunião de semana**, o M³ usa as partes do manual de atividades da semana, com os respetivos títulos e durações. Se não as conseguir ler, pergunta quantas partes tem cada secção e divide os minutos entre elas.
 - **Para alterar a duração de uma parte**, use os botões **+** e **−** dessa parte. Um aviso indica-lhe quando a soma das partes de uma secção não corresponde ao tempo previsto.
 - **Inicie cada parte** quando ela começar. A seguinte fica à distância de um clique.
-- **Para ver sempre as partes**, ative a opção [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). Assim, ficam sempre no lado direito da janela.
+- **Para ver sempre as partes**, ative a opção [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). They then stay on the right of the window, in place of the timer button. Drag the panel's edge to change its width.
 - **Para um programa especial**, escolha `app:add-custom-part`.
 
 O M³ guarda os tempos de cada dia. Pode guardá-los como relatório em PDF no mesmo local.
