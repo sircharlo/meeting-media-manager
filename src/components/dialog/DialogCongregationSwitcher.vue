@@ -68,7 +68,9 @@
               <div class="col">
                 <div
                   class="text-subtitle1 row"
-                  :class="{ 'text-primary': currentCongregation === id }"
+                  :class="{
+                    'text-primary-emphasis': currentCongregation === id,
+                  }"
                 >
                   {{ prefs.congregationName || t('noName') }}
                 </div>
