@@ -68,7 +68,9 @@
               type="button"
               @click="selectGroup(groupId)"
             >
-              <span class="icon-chip settings-rail-item__icon text-primary">
+              <span
+                class="icon-chip settings-rail-item__icon text-primary-emphasis"
+              >
                 <q-icon :name="group.icon" size="17px" />
               </span>
               <span class="settings-rail-item__label">{{ t(group.name) }}</span>
@@ -99,7 +101,9 @@
             v-if="!filterActive && activeGroupData"
             class="settings-detail-header"
           >
-            <span class="icon-chip settings-detail-header__icon text-primary">
+            <span
+              class="icon-chip settings-detail-header__icon text-primary-emphasis"
+            >
               <q-icon :name="activeGroupData.icon" size="22px" />
             </span>
             <div>
@@ -116,7 +120,7 @@
             <template v-for="[groupId, group] in groupsToRender" :key="groupId">
               <div v-if="filterActive" class="settings-detail-group-header">
                 <span
-                  class="icon-chip settings-detail-group-header__icon text-primary"
+                  class="icon-chip settings-detail-group-header__icon text-primary-emphasis"
                 >
                   <q-icon :name="group.icon" size="15px" />
                 </span>
@@ -1508,6 +1512,8 @@ body.body--dark .settings-rail-item:hover {
 
 body.body--dark .settings-rail-item--active {
   background: rgb(60, 67, 90);
+  /* Readable on it, like .text-primary-emphasis in app.scss. */
+  color: color-mix(in srgb, var(--q-primary) 55%, white);
 }
 
 .settings-rail-item--active::before {
