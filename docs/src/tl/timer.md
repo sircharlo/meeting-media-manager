@@ -13,7 +13,7 @@ Kayang orasan ng M³ ang bawat bahagi, sa isang screen na nakikita ng tagapagsal
 - **Para sa pulong sa gitnang sanlinggo**, kinukuha ng M³ ang mga bahagi mula sa workbook para sa linggong iyon, kasama ang mga pamagat at haba ng mga ito. Kung hindi mabasa ang mga ito, itatanong ng M³ kung ilan ang bahagi sa bawat seksiyon at hahatiin ang mga minuto sa mga ito.
 - **Para baguhin ang haba ng isang bahagi**, gamitin ang mga button nito na **+** at **−**. May lalabas na babala kapag hindi tugma ang kabuuang oras ng mga bahagi ng isang seksiyon.
 - **Simulan ang timer ng isang bahagi** kapag nagsimula na ito. Isang click lang ang susunod.
-- **Para laging makita ang mga bahagi**, i-on ang [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). They then stay on the right of the window, in place of the timer button. Drag the panel's edge to change its width.
+- **Para laging makita ang mga bahagi**, i-on ang [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). Mananatili na ang mga ito sa kanan ng window, kapalit ng button ng timer. I-drag ang gilid ng panel para baguhin ang lapad nito.
 - **Para sa isang espesyal na programa**, piliin ang `app:add-custom-part`.
 
 Itinatabi ng M³ ang mga oras sa bawat araw. Puwede mong i-save ang mga ito bilang ulat na PDF mula sa lugar ding iyon.
