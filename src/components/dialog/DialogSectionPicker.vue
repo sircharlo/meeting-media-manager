@@ -68,13 +68,30 @@
                 </q-btn>
               </template>
             </fieldset>
+            <!-- A section that isn't divided, among others that are -->
+            <q-btn
+              v-else-if="hasDividedSections"
+              align="left"
+              class="place-btn full-width q-mb-xs"
+              :data-autofocus="
+                section.config.uniqueId === preselectedKey || undefined
+              "
+              flat
+              no-caps
+              :style="{ '--part-color': getAccentColor(section) }"
+              @click="selectSection(section.config.uniqueId)"
+            >
+              <span class="col media-part-label text-left text-weight-bold">
+                {{ getSectionLabel(section) }}
+              </span>
+              <span class="q-ml-md text-caption text-no-wrap">
+                {{ getCountLabel(countOwnMedia(section)) }}
+              </span>
+            </q-btn>
             <q-btn
               v-else
               class="section-btn"
               :class="`bg-${section.config?.uniqueId} full-width`"
-              :data-autofocus="
-                section.config.uniqueId === preselectedKey || undefined
-              "
               flat
               :icon="
                 section.config?.jwIconKeyword
@@ -229,6 +246,17 @@ const getPlaces = (section: MediaSectionWithConfig) =>
 const hasPlaces = (section: MediaSectionWithConfig) =>
   section.config.uniqueId === 'wt' || getPlaces(section).length > 0;
 
+const hasDividedSections = computed(() =>
+  availableSections.value.some(hasPlaces),
+);
+
+const getCountLabel = (count: number) =>
+  t('media-items-count', { count }, count);
+
+const countOwnMedia = ({ items }: MediaSectionWithConfig) =>
+  (items ?? []).filter((item) => !item.hidden && item.tag?.type !== 'song')
+    .length;
+
 const getParagraphsLabel = (paragraphs: string) =>
   /^\d+$/.test(paragraphs)
     ? t('paragraph-number', { value: paragraphs })
@@ -239,7 +267,7 @@ const getRows = (section: MediaSectionWithConfig): PlaceRow[] => {
   const isStudy = uniqueId === 'wt';
   const rows = getPlaces(section).map(
     ({ count, paragraphs, place, title: partTitle }): PlaceRow => ({
-      caption: t('media-items-count', { count }, count),
+      caption: getCountLabel(count),
       key: `${uniqueId}-${paragraphs ?? partTitle}`,
       label: paragraphs ? getParagraphsLabel(paragraphs) : (partTitle ?? ''),
       place,
@@ -361,8 +389,7 @@ watch(dialogValue, (isOpen) => {
 }
 
 // What Enter chooses. A shadow: Quasar removes its buttons' outlines.
-.place-btn:focus,
-.section-btn:focus {
+.place-btn:focus {
   box-shadow:
     inset 0 0 0 2px white,
     0 0 0 3px var(--q-primary);
