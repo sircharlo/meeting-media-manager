@@ -32,6 +32,10 @@ $info: #31ccec;
 $whiteTransparent: rgba(255, 255, 255, 0.25);
 
 $primary: rgb(48, 117, 242);
+// The blue as text or as an icon, readable at 4.5:1 or more on what each theme
+// puts behind it. Use it through var(--primary-text).
+$primary-text: color-mix(in srgb, $primary 82%, black);
+$primary-text-dark: color-mix(in srgb, $primary 55%, white);
 $secondary: rgb(33, 33, 33);
 $negative: rgb(221, 68, 68);
 $warning: rgb(233, 144, 61);
@@ -63,7 +67,9 @@ $accent-100-transparent: rgba(237, 243, 255, 0.5);
 $accent-200: rgb(218, 229, 251);
 $accent-300: rgb(170, 188, 227);
 $accent-400: rgb(130, 153, 199);
-$accent-100-dark: rgb(100, 110, 120);
+// Fields and headings in the dark theme: dark enough for a field's icons and
+// grey text to be readable on it.
+$accent-100-dark: rgb(56, 63, 71);
 $accent-100-dark-transparent: rgba(100, 110, 120, 0.5);
 $accent-200-dark: rgb(60, 67, 90);
 $accent-300-dark: rgb(40, 47, 70);

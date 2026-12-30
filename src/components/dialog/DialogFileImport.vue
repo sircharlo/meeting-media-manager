@@ -504,7 +504,7 @@ watch(
 
 .file-import-zone__count {
   align-items: baseline;
-  color: $primary;
+  color: var(--primary-text);
   display: flex;
   font-size: 38px;
   gap: 6px;
@@ -516,7 +516,7 @@ watch(
 }
 
 .file-import-zone__count--done {
-  color: $positive-strong;
+  color: var(--notice-positive-strong);
 }
 
 .file-import-zone__total {
@@ -529,9 +529,5 @@ body.body--dark .file-import-zone {
   --liquid-back: rgba(75, 132, 237, 0.18);
   --liquid-front: rgba(75, 132, 237, 0.34);
   --liquid-bubble: rgba(255, 255, 255, 0.3);
-
-  .file-import-zone__count:not(.file-import-zone__count--done) {
-    color: color-mix(in srgb, var(--q-primary) 55%, white);
-  }
 }
 </style>

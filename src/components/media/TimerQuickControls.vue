@@ -26,7 +26,7 @@
       <q-btn
         v-if="!timerRunning"
         :aria-label="t('start')"
-        color="positive"
+        color="notice-positive"
         :disable="!canStart"
         icon="mmm-play"
         :label="dense ? undefined : t('start')"
@@ -40,7 +40,7 @@
       <template v-else>
         <q-btn
           :aria-label="timerPaused ? t('resume') : t('pause')"
-          :color="timerPaused ? 'positive' : 'warning'"
+          :color="timerPaused ? 'notice-positive' : 'notice-warning'"
           :icon="timerPaused ? 'mmm-play' : 'mmm-pause'"
           :label="dense ? undefined : timerPaused ? t('resume') : t('pause')"
           no-caps
@@ -54,7 +54,7 @@
         </q-btn>
         <q-btn
           :aria-label="t('stop')"
-          color="negative"
+          color="notice-negative"
           icon="mmm-stop"
           :label="dense ? undefined : t('stop')"
           no-caps

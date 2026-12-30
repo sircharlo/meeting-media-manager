@@ -463,7 +463,7 @@ const resetBibleBook = (closeBook = false, closeDialog = false) => {
 
 const VERSE_CLASSES: Record<VerseSelectionState, string> = {
   chosen: 'bg-primary text-white',
-  'in-range': 'bg-primary-semi-transparent text-white',
+  'in-range': 'bg-primary-semi-transparent',
   none: 'bg-primary-light',
 };
 

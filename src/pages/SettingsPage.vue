@@ -1503,7 +1503,7 @@ body.body--dark .settings-rail-item:hover {
 
 .settings-rail-item--active {
   background: rgb(218, 229, 251);
-  color: var(--q-primary);
+  color: var(--primary-text);
 }
 
 body.body--dark .settings-rail-item--active {
@@ -1540,7 +1540,7 @@ body.body--dark .settings-rail-item--active {
   align-items: center;
   background: none;
   border: none;
-  color: var(--q-primary);
+  color: var(--primary-text);
   cursor: pointer;
   display: none;
   font-weight: 700;

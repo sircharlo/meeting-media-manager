@@ -473,7 +473,7 @@ const secondaryEmptyStateMessage = computed(() => {
 // which reads fine on a plain light page, so this background is only needed
 // in dark mode.
 body.body--dark .no-media-illustration-frame {
-  background: $accent-100-dark;
+  background: rgb(100, 110, 120);
   padding: 1em 1.5em;
 }
 

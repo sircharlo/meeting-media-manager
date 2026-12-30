@@ -805,7 +805,7 @@ $congregation-switcher-z-notify: $congregation-switcher-z-confirm + 1; // a noti
   background: none;
   border: 1.5px dashed var(--q-primary);
   border-radius: 0.75em;
-  color: var(--q-primary);
+  color: var(--primary-text);
   display: flex;
   font-weight: 600;
   justify-content: center;

@@ -30,7 +30,7 @@
             'quick-actions-checklist__item full-width q-mb-sm',
             { 'btn-tonal': !isItemChecked(item.id) },
           ]"
-          :color="isItemChecked(item.id) ? 'positive' : 'primary'"
+          :color="isItemChecked(item.id) ? 'notice-positive' : 'primary'"
           :flat="!isItemChecked(item.id)"
           no-caps
           :text-color="isItemChecked(item.id) ? 'white' : undefined"
@@ -208,7 +208,7 @@ const getItemLabel = (item: MeetingChecklistItem) =>
 
 .quick-actions-section-title {
   align-items: center;
-  color: var(--q-primary);
+  color: var(--primary-text);
   display: flex;
   font-size: 0.85rem;
   font-weight: 700;
@@ -222,7 +222,7 @@ const getItemLabel = (item: MeetingChecklistItem) =>
 }
 
 .quick-actions-checklist__heading {
-  color: var(--q-primary);
+  color: var(--primary-text);
   font-size: 0.9rem;
   font-weight: 700;
   padding-bottom: 0.25rem;

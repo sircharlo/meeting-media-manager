@@ -255,7 +255,7 @@ const recordingEnabled = computed(
 }
 
 .meeting-quick-actions-panel__eyebrow {
-  color: var(--q-positive);
+  color: var(--notice-positive-strong);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -269,7 +269,7 @@ const recordingEnabled = computed(
 }
 
 .meeting-quick-actions-panel__countdown {
-  color: var(--q-positive);
+  color: var(--notice-positive-strong);
   text-align: center;
 }
 
@@ -292,7 +292,7 @@ const recordingEnabled = computed(
 }
 
 .quick-actions-after-prayer-title {
-  color: var(--q-primary);
+  color: var(--primary-text);
   font-size: 0.9rem;
   font-weight: 700;
   padding-bottom: 0.25rem;

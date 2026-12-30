@@ -6,6 +6,10 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 
 ## UPCOMING VERSION
 
+### 🛠️ Improvements and Tweaks
+
+- 🛠️ **Interface**: Keep text and icons easy to read in both the light and dark themes: the midweek sections' titles, blue text and buttons, fields and their icons, the timer's buttons, and the number of items in a group.
+
 ### 🐞 Bug Fixes
 
 - 🐞 **Media List**: Keep the order you gave a meeting's media when M³ checks for it again, when you refresh it, or when a file is added to the watched folder. What's new goes where it belongs among the rest.

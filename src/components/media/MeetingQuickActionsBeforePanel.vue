@@ -337,7 +337,7 @@ const onMusicClick = () => {
 }
 
 .meeting-quick-actions-panel__eyebrow {
-  color: var(--q-primary);
+  color: var(--primary-text);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -351,7 +351,7 @@ const onMusicClick = () => {
 }
 
 .meeting-quick-actions-panel__countdown {
-  color: var(--q-primary);
+  color: var(--primary-text);
   text-align: center;
 }
 
