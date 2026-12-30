@@ -221,16 +221,16 @@ watch([timerRunning, timerPaused, locale], fitButtons, { flush: 'post' });
   flex: 0 0 auto;
 }
 
-.timer-quick-controls--adaptive .timer-quick-controls__buttons {
-  /* The buttons keep the width of their labels, for it to be measured. */
-  :deep(.q-btn) {
-    flex: 0 0 auto;
-    white-space: nowrap;
-  }
+/* The buttons keep the width of their labels, for it to be measured. */
+.timer-quick-controls--adaptive .timer-quick-controls__buttons :deep(.q-btn) {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
 
+.timer-quick-controls--adaptive
+  .timer-quick-controls__buttons
   :deep(.q-btn__content) {
-    flex-wrap: nowrap;
-  }
+  flex-wrap: nowrap;
 }
 
 /* A narrow button puts its label under its icon. The icon's margin, there

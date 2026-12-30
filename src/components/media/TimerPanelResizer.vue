@@ -79,7 +79,8 @@ onBeforeUnmount(cancelDrag);
   top: 0;
   touch-action: none;
   width: 8px;
-  z-index: 1;
+  /* Above the list of parts, which would take the pointer. */
+  z-index: 10;
 }
 
 .timer-panel-resizer::before {
