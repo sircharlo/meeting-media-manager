@@ -24,49 +24,49 @@
               <legend class="media-part-label text-weight-bold q-px-sm q-pb-xs">
                 {{ getSectionLabel(section) }}
               </legend>
-              <q-btn
-                v-for="row in getRows(section)"
-                :key="row.key"
-                align="left"
-                class="place-btn full-width q-mb-xs"
-                :class="{ 'text-italic': row.edge }"
-                :data-autofocus="row.key === preselectedKey || undefined"
-                flat
-                no-caps
-                @click="selectSection(section.config.uniqueId, row.place)"
-              >
-                <span class="col text-left">{{ row.label }}</span>
-                <span class="q-ml-md text-caption text-no-wrap">
-                  {{ row.caption }}
-                </span>
-              </q-btn>
-              <form
-                v-if="section.config.uniqueId === 'wt'"
-                class="place-btn row items-center no-wrap q-px-md q-py-xs"
-                @submit.prevent="selectParagraph"
-              >
-                <label class="col" for="section-picker-paragraph">
-                  {{ t('another-paragraph') }}
-                </label>
-                <q-input
-                  v-model.number="paragraph"
-                  class="paragraph-input"
-                  dense
-                  for="section-picker-paragraph"
-                  max="99"
-                  min="1"
-                  outlined
-                  type="number"
-                />
+              <template v-for="row in getRows(section)" :key="row.key">
+                <form
+                  v-if="row.key === 'wt-end'"
+                  class="place-btn q-mb-xs row items-center no-wrap q-px-md q-py-xs"
+                  @submit.prevent="selectParagraph"
+                >
+                  <label class="col" for="section-picker-paragraph">
+                    {{ t('another-paragraph') }}
+                  </label>
+                  <q-input
+                    v-model.number="paragraph"
+                    class="paragraph-input"
+                    dense
+                    for="section-picker-paragraph"
+                    max="99"
+                    min="1"
+                    outlined
+                    type="number"
+                  />
+                  <q-btn
+                    class="q-ml-sm"
+                    color="primary"
+                    :disable="!isParagraph"
+                    flat
+                    :label="t('add')"
+                    type="submit"
+                  />
+                </form>
                 <q-btn
-                  class="q-ml-sm"
-                  color="primary"
-                  :disable="!isParagraph"
+                  align="left"
+                  class="place-btn full-width q-mb-xs"
+                  :class="{ 'text-italic': row.edge }"
+                  :data-autofocus="row.key === preselectedKey || undefined"
                   flat
-                  :label="t('add')"
-                  type="submit"
-                />
-              </form>
+                  no-caps
+                  @click="selectSection(section.config.uniqueId, row.place)"
+                >
+                  <span class="col text-left">{{ row.label }}</span>
+                  <span class="q-ml-md text-caption text-no-wrap">
+                    {{ row.caption }}
+                  </span>
+                </q-btn>
+              </template>
             </fieldset>
             <q-btn
               v-else
@@ -335,13 +335,16 @@ watch(dialogValue, (isOpen) => {
 
 <style lang="scss" scoped>
 .section-picker-card {
+  // Only the list scrolls, under the title.
+  display: flex;
+  flex-direction: column;
   margin: 16px;
   max-width: 520px;
+  overflow: hidden;
   width: 100%;
 }
 
 .section-picker-list {
-  max-height: 70vh;
   overflow-y: auto;
 }
 
@@ -355,6 +358,13 @@ watch(dialogValue, (isOpen) => {
 .place-btn {
   background: color-mix(in srgb, var(--part-color) 9%, transparent);
   border-radius: 8px;
+}
+
+// What Enter chooses.
+.place-btn:focus,
+.section-btn:focus {
+  outline: 2px solid var(--q-primary);
+  outline-offset: 1px;
 }
 
 .paragraph-input {
