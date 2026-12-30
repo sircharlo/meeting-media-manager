@@ -318,7 +318,8 @@
           </div>
           <div
             :class="{
-              'q-px-md': true,
+              'q-px-md': !isCompact,
+              'q-px-sm': isCompact,
               col: true,
               'relative-position': true,
 
@@ -335,22 +336,8 @@
               @keyup.esc="finishTitleEdit()"
             />
             <div
-              v-else-if="isTiny"
-              class="text-chip ellipsis fades-under-hover-actions"
-              @dblclick="startTitleEdit()"
-            >
-              {{ displayMediaTitle }}
-              <q-tooltip :delay="500">{{ displayMediaTitle }}</q-tooltip>
-            </div>
-            <div
               v-else
-              :class="[
-                'fades-under-hover-actions',
-                ($q.screen.gt.xs || !media.tag) &&
-                (displayMediaTitle.match(/\s/g) || []).length
-                  ? 'ellipsis-3-lines'
-                  : 'ellipsis',
-              ]"
+              :class="['fades-under-hover-actions', titleLinesClass]"
               @dblclick="startTitleEdit()"
             >
               <q-badge
@@ -367,7 +354,7 @@
               />
               <!-- eslint-disable-next-line vue/no-v-html -->
               <span v-html="highlightedDisplayMediaTitle"></span>
-              <q-tooltip v-if="!$q.screen.gt.xs" :delay="1000">
+              <q-tooltip v-if="isCompact" :delay="1000">
                 {{ displayMediaTitle }}
               </q-tooltip>
             </div>
@@ -384,7 +371,7 @@
               <!-- eslint-disable vue/no-v-html -- escaped, see highlightMediaFilterTerms -->
               <span
                 class="media-item__note-text"
-                :class="isTiny ? 'ellipsis' : 'ellipsis-2-lines'"
+                :class="isCompact ? 'ellipsis' : 'ellipsis-2-lines'"
                 v-html="highlightedNote"
               ></span>
               <!-- eslint-enable vue/no-v-html -->
@@ -1478,8 +1465,11 @@ import MediaVersionsButton from 'components/media/MediaVersionsButton.vue';
 import LiquidSpinner from 'components/ui/LiquidSpinner.vue';
 import { storeToRefs } from 'pinia';
 import { type QBtn, type QImg, type QInput, QItem, useQuasar } from 'quasar';
+import {
+  useMediaListSize,
+  useThumbnailSize,
+} from 'src/composables/useMediaListSize';
 import { useMediaSectionRepeat } from 'src/composables/useMediaSectionRepeat';
-import { TINY_SCREEN_WIDTH } from 'src/constants/general';
 import { FOOTNOTE_TARGET_PARAGRAPH } from 'src/constants/jw';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { getRendererPlatform, getThumbnailUrl } from 'src/helpers/fs';
@@ -1784,6 +1774,12 @@ const PATH_ACCESS_WARNING_THROTTLE_MS = 30_000;
 
 let lastPathAccessWarningAt = 0;
 
+// One word can't wrap: it's cut short instead, even on a single line.
+const titleLinesClass = computed(() => {
+  if (!/\s/.test(displayMediaTitle.value)) return 'ellipsis';
+  return isCompact.value ? 'ellipsis-2-lines' : 'ellipsis-3-lines';
+});
+
 const displayMediaTitle = computed(() => {
   // When editing, use the local mediaTitle to avoid reactivity delays
   if (isEditingTitle.value) {
@@ -2000,17 +1996,17 @@ const tagTypes = [
 ];
 
 const $q = useQuasar();
-const isTiny = computed(() => $q.screen.width < TINY_SCREEN_WIDTH);
-const thumbnailWidth = computed(() => (isTiny.value ? '100px' : '150px'));
-const thumbnailHeight = computed(() => (isTiny.value ? '56px' : '84px'));
+const { isCompact } = useMediaListSize();
+const { height: thumbnailHeight, width: thumbnailWidth } = useThumbnailSize();
 // Always left-aligned/vertically-centered, same as on wide screens - no
 // longer stacks full-width+centered below the `xs` breakpoint, so the tag
 // stays consistent at every width instead of jumping to a different layout.
-const mediaTagClasses = {
+const mediaTagClasses = computed(() => ({
   'col-shrink': true,
-  'q-pl-md': true,
+  'q-pl-md': !isCompact.value,
+  'q-pl-sm': isCompact.value,
   'q-pr-none': true,
-};
+}));
 
 type TagVariant = 'neutral' | 'paragraph' | 'song' | 'warn';
 

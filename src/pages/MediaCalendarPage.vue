@@ -75,6 +75,8 @@
     </q-card>
   </q-dialog>
   <q-page
+    ref="page"
+    :class="{ 'media-list--compact': isCompact }"
     padding
     @dragenter="dropActive"
     @dragover="dropActive"
@@ -252,8 +254,9 @@ import QuickStartGuide from 'components/ui/QuickStartGuide.vue';
 import DOMPurify from 'dompurify';
 import Mousetrap from 'mousetrap';
 import { storeToRefs } from 'pinia';
-import { type QInput, useMeta, useQuasar } from 'quasar';
+import { type QInput, type QPage, useMeta, useQuasar } from 'quasar';
 import { useLocale } from 'src/composables/useLocale';
+import { provideMediaListSize } from 'src/composables/useMediaListSize';
 import { useMediaSectionRepeat } from 'src/composables/useMediaSectionRepeat';
 import { useMediaUndoShortcut } from 'src/composables/useMediaUndoShortcut';
 import { useQuickStartTour } from 'src/composables/useQuickStartTour';
@@ -397,6 +400,10 @@ const { dateLocale, t } = useLocale();
 useMeta({ title: t('titles.meetingMedia') });
 
 const mediaFilter = ref<null | string | undefined>('');
+const page = useTemplateRef<QPage>('page');
+const { isCompact } = provideMediaListSize(
+  () => page.value?.$el as HTMLElement | undefined,
+);
 const mediaFilterInput = useTemplateRef<QInput>('mediaFilterInput');
 const mediaFilterMatchCount = ref(0);
 const mediaFilterMatchIndex = ref(-1);

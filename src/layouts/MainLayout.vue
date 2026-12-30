@@ -50,7 +50,7 @@
       :style="`left: calc(50% + ${islandOffset}px) !important`"
     >
       <ZoomOnTvBar />
-      <ActionIsland />
+      <ActionIsland :available-width="islandAvailableWidth" />
     </q-footer>
 
     <ConfirmDialog
@@ -276,12 +276,20 @@ const miniState = ref(true);
 // The action island is centered beside the navigation: the timer panel only
 // has to stop above it when the island reaches that far.
 const ISLAND_MARGIN = 16;
+const NARROW_NAVIGATION_OFFSET = 28;
 const islandContainer = useTemplateRef('islandContainer');
 const { width: islandWidth } = useElementSize(
   () => islandContainer.value?.$el as HTMLElement | undefined,
 );
 const { isTimerDocked, panelWidth, windowWidth } = useTimerPanel();
-const islandOffset = computed(() => (miniState.value ? 28 : 150));
+const islandOffset = computed(() =>
+  miniState.value ? NARROW_NAVIGATION_OFFSET : 150,
+);
+// Beside the navigation while it's narrow: it only opens over the window for a
+// moment in the windows that are too small for both.
+const islandAvailableWidth = computed(
+  () => windowWidth.value - 2 * (NARROW_NAVIGATION_OFFSET + ISLAND_MARGIN / 2),
+);
 const isIslandClearOfTimerPanel = computed(
   () =>
     windowWidth.value / 2 +
