@@ -1,7 +1,7 @@
 <template>
   <q-item v-if="compact">
     <q-item-section class="align-center text-dark-grey text-subtitle2">
-      <div v-if="isTiny" class="text-chip">
+      <div v-if="isCompact" class="text-chip">
         <div class="row items-center no-wrap">
           <q-icon class="q-mr-xs" name="mmm-info" size="xs" />
           <span class="col ellipsis">{{ compactMessage }}</span>
@@ -198,18 +198,16 @@ import type { DateInfo, MediaSectionIdentifier } from 'src/types';
 
 import LiquidSpinner from 'components/ui/LiquidSpinner.vue';
 import { storeToRefs } from 'pinia';
-import { useQuasar } from 'quasar';
+import { useMediaListSize } from 'src/composables/useMediaListSize';
 import { useSpecialWeek } from 'src/composables/useSpecialWeek';
-import { TINY_SCREEN_WIDTH } from 'src/constants/general';
 import { isWeMeetingDay } from 'src/helpers/date';
 import { formatDate, getDateDiff } from 'src/utils/date';
 import { useCurrentStateStore } from 'stores/current-state';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-const $q = useQuasar();
 const { t } = useI18n();
-const isTiny = computed(() => $q.screen.width < TINY_SCREEN_WIDTH);
+const { isCompact } = useMediaListSize();
 
 const props = defineProps<{
   // compact mode

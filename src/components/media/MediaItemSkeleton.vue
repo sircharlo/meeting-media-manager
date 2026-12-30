@@ -4,9 +4,9 @@
       <div class="col-shrink">
         <q-skeleton
           class="rounded-borders media-thumbnail-frame"
-          :height="isTiny ? '56px' : '84px'"
+          :height="height"
           type="rect"
-          :width="isTiny ? '100px' : '150px'"
+          :width="width"
         />
       </div>
       <div class="col q-px-md">
@@ -21,10 +21,7 @@
 </template>
 
 <script setup lang="ts">
-import { useQuasar } from 'quasar';
-import { TINY_SCREEN_WIDTH } from 'src/constants/general';
-import { computed } from 'vue';
+import { useThumbnailSize } from 'src/composables/useMediaListSize';
 
-const $q = useQuasar();
-const isTiny = computed(() => $q.screen.width < TINY_SCREEN_WIDTH);
+const { height, width } = useThumbnailSize();
 </script>

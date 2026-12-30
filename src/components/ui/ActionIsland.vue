@@ -2,12 +2,13 @@
   <div id="actionIsland" class="flex" style="justify-content: center">
     <q-chip
       class="action-island"
+      :class="`action-island--${density}`"
       color="primary"
       :ripple="false"
       rounded
       size="xl"
     >
-      <div class="flex q-gutter-x-md">
+      <div ref="buttons" class="action-island__buttons">
         <DownloadStatus v-model="downloadPopup" />
         <q-separator class="bg-semi-white-24" vertical />
         <MusicButton v-model="musicPopup" />
@@ -43,7 +44,7 @@
 </template>
 
 <script setup lang="ts">
-import { whenever } from '@vueuse/core';
+import { useResizeObserver, whenever } from '@vueuse/core';
 import DownloadStatus from 'components/media/DownloadStatus.vue';
 import MediaDisplayButton from 'components/media/MediaDisplayButton.vue';
 import MusicButton from 'components/media/MusicButton.vue';
@@ -54,8 +55,15 @@ import SubtitlesButton from 'components/media/SubtitlesButton.vue';
 import TimerButton from 'components/media/TimerButton.vue';
 import ZoomMeetingManagerButton from 'components/media/ZoomMeetingManagerButton.vue';
 import { useTimerPanel } from 'src/composables/useTimerPanel';
+import { getIslandDensity } from 'src/helpers/island-density';
 import { useZoomDisplaySetupStore } from 'stores/zoom-display-setup';
-import { defineAsyncComponent, ref, watch } from 'vue';
+import {
+  computed,
+  defineAsyncComponent,
+  ref,
+  useTemplateRef,
+  watch,
+} from 'vue';
 
 import DialogBackgroundMusicPopup from '../dialog/DialogBackgroundMusicPopup.vue';
 import DialogDisplayPopup from '../dialog/DialogDisplayPopup.vue';
@@ -76,6 +84,33 @@ const DialogDevActionsPopup = import.meta.env.DEV
       () => import('components/dev/DialogDevActionsPopup.vue'),
     )
   : null;
+
+const { availableWidth = Infinity } = defineProps<{
+  /** The width the island has to fit in. */
+  availableWidth?: number;
+}>();
+
+// Measured without the space around the buttons, which the density changes:
+// measuring what it decides could go back and forth between two of them.
+const buttons = useTemplateRef<HTMLElement>('buttons');
+const content = ref({ buttons: 0, contentWidth: 0, separators: 0 });
+
+useResizeObserver(buttons, () => {
+  if (!buttons.value) return;
+  const contents = [
+    ...buttons.value.querySelectorAll(':scope > .q-btn > .q-btn__content'),
+  ];
+  content.value = {
+    buttons: contents.length,
+    contentWidth: contents.reduce(
+      (total, element) => total + element.getBoundingClientRect().width,
+      0,
+    ),
+    separators: buttons.value.querySelectorAll(':scope > .q-separator').length,
+  };
+});
+
+const density = computed(() => getIslandDensity(availableWidth, content.value));
 
 const { isTimerDocked } = useTimerPanel();
 const zoomDisplaySetup = useZoomDisplaySetupStore();
