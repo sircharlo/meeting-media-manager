@@ -122,7 +122,7 @@
               "
               :aria-label="t('start-timer')"
               class="btn-tonal"
-              color="positive"
+              color="notice-positive"
               dense
               flat
               icon="mmm-play"

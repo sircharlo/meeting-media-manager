@@ -87,7 +87,7 @@
             <!-- eslint-disable-next-line vue/no-v-html -->
             <span v-html="sanitize(element.extractCaption || '')"></span>
             <q-badge
-              class="q-ml-sm bg-primary-semi-transparent"
+              class="q-ml-sm"
               :label="
                 hiddenChildrenCount > 0
                   ? t(

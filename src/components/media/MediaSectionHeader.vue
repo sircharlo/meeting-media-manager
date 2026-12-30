@@ -219,7 +219,7 @@
         >
           <q-btn
             :aria-label="t('stop-repeat-section')"
-            color="positive"
+            color="notice-positive"
             icon="mmm-repeat"
             round
             size="sm"

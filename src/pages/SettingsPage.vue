@@ -1507,13 +1507,11 @@ body.body--dark .settings-rail-item:hover {
 
 .settings-rail-item--active {
   background: rgb(218, 229, 251);
-  color: var(--q-primary);
+  color: var(--primary-text);
 }
 
 body.body--dark .settings-rail-item--active {
   background: rgb(60, 67, 90);
-  /* Readable on it, like .text-primary-emphasis in app.scss. */
-  color: color-mix(in srgb, var(--q-primary) 55%, white);
 }
 
 .settings-rail-item--active::before {
@@ -1546,7 +1544,7 @@ body.body--dark .settings-rail-item--active {
   align-items: center;
   background: none;
   border: none;
-  color: var(--q-primary);
+  color: var(--primary-text);
   cursor: pointer;
   display: none;
   font-weight: 700;

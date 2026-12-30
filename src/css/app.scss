@@ -311,11 +311,7 @@ body.body--light {
   }
 
   .text-accent-400 {
-    color: $accent-400;
-  }
-
-  .text-primary-emphasis {
-    color: $primary;
+    color: color-mix(in srgb, $accent-400 65%, black);
   }
 
   .list-primary .q-hoverable:hover {
@@ -349,8 +345,11 @@ body.body--dark {
   --notice-warning-strong: #{$notice-warning-dark};
   --notice-negative-strong: #{$notice-negative-dark};
   --notice-tint: 24%;
+  --primary-text: #{$primary-text-dark};
 
   background: $primary-bg-dark;
+  // Inherited by everything that scrolls, or its scrollbar would be white.
+  scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
 
   .bg-primary-light {
     background-color: $primary-bg-dark;
@@ -392,7 +391,14 @@ body.body--dark {
   // the default (already-legible) text color, so only this focused state
   // needs a dark-mode-specific override.
   .q-field--highlighted .q-field__label {
-    color: color-mix(in srgb, $primary 55%, white);
+    color: var(--primary-text);
+  }
+
+  // A field's own error icon, on the field's grey.
+  .q-field .q-icon.text-negative {
+    color: var(
+      --notice-negative-strong
+    ) !important; /* NOSONAR: overrides Quasar's !important .text-negative color */
   }
 
   .text-accent-200 {
@@ -404,16 +410,7 @@ body.body--dark {
   }
 
   .text-accent-400 {
-    color: $accent-100-dark;
-  }
-
-  // Same low-contrast-focused-label problem as the .q-field--highlighted
-  // override above, but for text that's directly `text-primary` on a
-  // dark-mode tinted background (e.g. NavDrawer's active nav item) rather
-  // than an inherited `currentColor` - same fix, brightened primary rather
-  // than the saturated brand blue tuned for light backgrounds.
-  .text-primary-emphasis {
-    color: color-mix(in srgb, $primary 55%, white);
+    color: $dark-grey-dark;
   }
 
   .text-secondary {
@@ -487,6 +484,7 @@ body {
   --notice-warning-strong: #{$notice-warning-light};
   --notice-negative-strong: #{$notice-negative-light};
   --notice-tint: 14%;
+  --primary-text: #{$primary-text};
 }
 
 $notice-solids: (
@@ -505,6 +503,31 @@ $notice-solids: (
     color: var(
       --notice-#{$type}-strong
     ) !important; /* NOSONAR: like Quasar's !important .text-* colors, so a color prop wins */
+  }
+}
+
+.text-primary-emphasis {
+  color: var(--primary-text);
+}
+
+// The brand blue is made for fills, and is hard to read as text. Only what's
+// text or an icon is listed: switches, sliders and the like use .text-primary
+// for their fill. A white button (the action island's, while its popup is
+// open) stays white in the dark theme too, so it keeps the brand blue.
+.icon-chip,
+.q-btn:not(.bg-white),
+.q-card__actions,
+.q-card__section,
+.q-icon,
+.q-item,
+.q-item__label,
+.q-tab,
+.text-semibold,
+.text-weight-bold {
+  &.text-primary {
+    color: var(
+      --primary-text
+    ) !important; /* NOSONAR: overrides Quasar's !important .text-primary color */
   }
 }
 
@@ -619,6 +642,29 @@ $notice-solids: (
 
 .body--dark .media-section .text-wt {
   color: color-mix(in srgb, var(--wt-color) 40%, white);
+}
+
+// The other sections' colors, for the ones that are too light or too dark for
+// the theme.
+body.body--light .media-section .text-ayfm {
+  color: color-mix(in srgb, $apply 65%, black);
+}
+
+.body--dark .media-section {
+  .text-lac {
+    color: color-mix(in srgb, $living 55%, white);
+  }
+
+  .text-tgw {
+    color: color-mix(in srgb, $treasures 55%, white);
+  }
+
+  .text-circuit-overseer,
+  .text-imported-media,
+  .text-pt,
+  .text-website {
+    color: color-mix(in srgb, $additional 55%, white);
+  }
 }
 
 .text-white-transparent {
@@ -875,7 +921,7 @@ $snap-command-font: ui-monospace, 'DejaVu Sans Mono', 'Ubuntu Mono', monospace;
 }
 
 a {
-  color: $primary;
+  color: var(--primary-text);
   cursor: pointer;
 }
 
@@ -1356,7 +1402,7 @@ body.body--dark .tag-type-toggle .q-btn:not(.bg-primary) {
 // are remapped for use on the page background, not on this chip's own
 // bg-accent-200 fill, and collide with it in dark mode.
 .media-tag--song .media-tag__value {
-  color: $accent-400;
+  color: color-mix(in srgb, $accent-400 55%, black);
 }
 
 body.body--dark .media-tag--song .media-tag__value {

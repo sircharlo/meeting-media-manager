@@ -239,7 +239,7 @@
               >
                 <q-btn
                   class="btn-tonal"
-                  color="positive"
+                  color="notice-positive"
                   dense
                   :disable="!!busyParticipant"
                   flat

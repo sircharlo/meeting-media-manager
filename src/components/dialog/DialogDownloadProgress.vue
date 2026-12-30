@@ -211,19 +211,13 @@ watch(showing, (isShowing, wasShowing) => {
 }
 
 .download-progress__percent {
-  color: $primary;
+  color: var(--primary-text);
   font-size: 22px;
 }
 
-/* The theme's primary blue is low-contrast against this card's dark-mode
-   background (same root cause as the focused-field-label fix in app.scss). */
 body.body--dark .download-progress {
   --liquid-back: rgba(75, 132, 237, 0.18);
   --liquid-front: rgba(75, 132, 237, 0.34);
   --liquid-bubble: rgba(255, 255, 255, 0.3);
-
-  .download-progress__percent {
-    color: color-mix(in srgb, var(--q-primary) 55%, white);
-  }
 }
 </style>

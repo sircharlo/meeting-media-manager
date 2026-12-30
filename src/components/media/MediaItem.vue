@@ -360,7 +360,7 @@
                   !fileIsAvailable &&
                   !streamIsAvailable
                 "
-                class="q-mr-sm bg-primary-semi-transparent"
+                class="q-mr-sm"
                 :label="media.pubMediaId"
                 rounded
                 text-color="white"

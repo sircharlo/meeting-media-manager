@@ -33,11 +33,11 @@
       @clear="onClear"
     >
       <template v-if="settingId === 'baseUrl'" #prepend>
-        <div class="text-subtitle2 text-accent-300">https://www.</div>
+        <div class="text-subtitle2 text-dark-grey">https://www.</div>
       </template>
       <template v-if="customSuccess || customFailure" #append>
         <q-icon
-          :color="customSuccess ? 'positive' : 'negative'"
+          :color="customSuccess ? 'notice-positive' : 'notice-negative'"
           :name="customSuccess ? 'mmm-check' : 'mmm-clear'"
         />
       </template>
