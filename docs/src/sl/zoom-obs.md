@@ -77,7 +77,7 @@ Zoomovo okno je na televizorju pripravljeno za prikaz, vendar ga prekriva multim
 
 [Preizkusi delovanje v svojem brskalniku](/zoom-display-setup-demo), da vidiš, kako to poteka.
 
-Ko je Zoom nastavljen v M³, ima vsaka točka ta gumb, tudi če nima multimedijske vsebine. Zato ga lahko uporabiš tudi za točko, ki je nisi izbral. Če v tvoji občini nihče ne predstavlja točk prek Zooma, izklopi `app:zoomDisplaySetupHelp`: gumbi se potem prikažejo samo ob dnevih, za katere si izbral točke. Če želiš izbrati točke za kateri koli dan, izberi `app:extra-media` in nato `app:zoom-parts`.
+Ko je Zoom nastavljen v M³, ima vsaka točka ta gumb, tudi če nima multimedijske vsebine. Zato ga lahko uporabiš tudi za točko, ki je nisi izbral. Če v tvoji občini nihče ne predstavlja točk prek Zooma, izklopi `app:zoomDisplaySetupHelp`. Gumbi se bodo nato prikazovali samo na dneve, za katere si izbral takšne točke. Če želiš izbrati točke za kateri koli dan, izberi `app:extra-media` in nato `app:zoom-parts`.
 
 Če se tik pred shodom izkaže, da bo govornik sodeloval prek Zooma, Zoomovo okno pa še ni pripravljeno za prikaz na televizorju, izberi `app:extra-media` in nato `app:zoom-display-setup-run-again`.
 
