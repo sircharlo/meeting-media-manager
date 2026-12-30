@@ -360,11 +360,12 @@ watch(dialogValue, (isOpen) => {
   border-radius: 8px;
 }
 
-// What Enter chooses.
+// What Enter chooses. A shadow: Quasar removes its buttons' outlines.
 .place-btn:focus,
 .section-btn:focus {
-  outline: 2px solid var(--q-primary);
-  outline-offset: 1px;
+  box-shadow:
+    inset 0 0 0 2px white,
+    0 0 0 3px var(--q-primary);
 }
 
 .paragraph-input {
