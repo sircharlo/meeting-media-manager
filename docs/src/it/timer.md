@@ -13,7 +13,7 @@ M³ può cronometrare ogni parte, su uno schermo che l'oratore vede o su un tabl
 - **Per l'adunanza infrasettimanale**, M³ prende le parti dalla guida della settimana, con i loro titoli e le loro durate. Se non riesce a leggerle, chiede quante parti ha ogni sezione e divide i minuti tra di loro.
 - **Per cambiare la durata di una parte**, usa i suoi pulsanti **+** e **−**. Un avviso ti segnala quando la somma delle parti non corrisponde alla durata della sezione.
 - **Avvia una parte** quando inizia. Per la successiva basta un clic.
-- **Per vedere sempre le parti**, attiva l'opzione [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). They then stay on the right of the window, in place of the timer button. Drag the panel's edge to change its width.
+- **Per vedere sempre le parti**, attiva l'opzione [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). Così restano a destra nella finestra, al posto del pulsante del timer. Trascina il bordo del pannello per cambiarne la larghezza.
 - **Per un programma speciale**, scegli `app:add-custom-part`.
 
 M³ conserva i tempi di ogni giorno. Puoi salvarli come rapporto PDF dallo stesso posto.
