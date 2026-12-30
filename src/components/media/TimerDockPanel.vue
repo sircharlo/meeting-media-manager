@@ -241,6 +241,9 @@ const formattedSelectedDate = computed(() => {
 }
 
 .timer-dock__list {
+  /* Its rows have a high z-index (see .q-item in app.scss), which would put
+     them over the panel's edge. */
+  isolation: isolate;
   min-height: 0;
 }
 </style>
