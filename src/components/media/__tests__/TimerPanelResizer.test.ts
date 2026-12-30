@@ -8,7 +8,7 @@ import {
   MIN_TIMER_PANEL_WIDTH,
 } from 'src/constants/timer-panel';
 import { useAppSettingsStore } from 'stores/app-settings';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
 
 import TimerPanelResizer from '../TimerPanelResizer.vue';
@@ -35,8 +35,15 @@ const width = (wrapper: VueWrapper) =>
   Number(wrapper.find('input').element.value);
 
 beforeEach(async () => {
+  // Quasar also reacts to a resize, a little later: maybe after the last test,
+  // when there's no window left.
+  vi.useFakeTimers();
   useAppSettingsStore().timerPanelWidth = DEFAULT_TIMER_PANEL_WIDTH;
   await setWindowWidth(1600);
+});
+
+afterEach(() => {
+  vi.useRealTimers();
 });
 
 describe('TimerPanelResizer', () => {
