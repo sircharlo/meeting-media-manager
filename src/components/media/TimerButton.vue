@@ -1,6 +1,6 @@
 <template>
   <q-btn
-    v-if="currentSettings?.enableTimerDisplay"
+    v-if="currentSettings?.enableTimerDisplay && !isTimerDocked"
     class="super-rounded"
     :class="classes"
     :color="color"
@@ -65,6 +65,7 @@ import {
   type IslandButtonStatus,
   useIslandButton,
 } from 'src/composables/useIslandButton';
+import { useTimerPanel } from 'src/composables/useTimerPanel';
 import { useCurrentStateStore } from 'stores/current-state';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -72,6 +73,9 @@ import { useI18n } from 'vue-i18n';
 const { t } = useI18n();
 const currentState = useCurrentStateStore();
 const { currentSettings, timerWindowVisible } = storeToRefs(currentState);
+
+// The panel has everything the button and its popup do.
+const { isTimerDocked } = useTimerPanel();
 
 const timerPopup = defineModel<boolean>({ required: true });
 

@@ -30,7 +30,12 @@
       <DialogRecordingPopup v-model="recordingPopup" />
       <DialogDisplayPopup v-model="displayPopup" dialog-id="display-popup" />
       <DialogZoomMeetingManagerPopup v-model="zoomMeetingManagerPopup" />
-      <DialogTimerPopup v-model="timerPopup" dialog-id="timer-popup" />
+      <!-- In the timer panel instead, when it's shown -->
+      <DialogTimerPopup
+        v-if="!isTimerDocked"
+        v-model="timerPopup"
+        dialog-id="timer-popup"
+      />
       <DialogRemoteViewPopup v-model="remoteViewPopup" />
       <DialogDevActionsPopup v-if="DialogDevActionsPopup" v-model="devPopup" />
     </q-chip>
@@ -48,6 +53,7 @@ import RemoteViewButton from 'components/media/RemoteViewButton.vue';
 import SubtitlesButton from 'components/media/SubtitlesButton.vue';
 import TimerButton from 'components/media/TimerButton.vue';
 import ZoomMeetingManagerButton from 'components/media/ZoomMeetingManagerButton.vue';
+import { useTimerPanel } from 'src/composables/useTimerPanel';
 import { useZoomDisplaySetupStore } from 'stores/zoom-display-setup';
 import { defineAsyncComponent, ref, watch } from 'vue';
 
@@ -71,6 +77,7 @@ const DialogDevActionsPopup = import.meta.env.DEV
     )
   : null;
 
+const { isTimerDocked } = useTimerPanel();
 const zoomDisplaySetup = useZoomDisplaySetupStore();
 
 // Popups
