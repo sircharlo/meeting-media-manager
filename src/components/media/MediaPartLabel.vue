@@ -7,7 +7,14 @@
   -->
   <div
     class="media-part-label row no-wrap items-center"
-    :class="{ 'zoom-on-tv': live }"
+    :class="{
+      'media-part-label--drop': canDrop,
+      'media-part-label--drop-over': canDrop && isDraggedOver,
+      'zoom-on-tv': live,
+    }"
+    @dragleave="onDragLeave"
+    @dragover="onDragOver"
+    @drop="onDrop"
   >
     <div class="col text-weight-bold">{{ title }}</div>
     <div v-if="minutes" class="q-ml-sm text-caption text-no-wrap">
@@ -38,14 +45,22 @@
 import type { MediaSectionIdentifier, MeetingProgramPart } from 'src/types';
 
 import { storeToRefs } from 'pinia';
+import {
+  draggedMediaIds,
+  setMediaTitleTarget,
+} from 'src/composables/useMediaDragAndDrop';
 import { FOOTNOTE_TARGET_PARAGRAPH } from 'src/constants/jw';
-import { getTitledParts, type ListedPlace } from 'src/helpers/media-place';
+import {
+  getTitledParts,
+  getTitlePlace,
+  type ListedPlace,
+} from 'src/helpers/media-place';
 import { getProgramPart } from 'src/helpers/meeting-program';
 import { canShowZoomParts } from 'src/helpers/zoom-on-tv';
 import { formatZoomPartName, type ZoomPartEntry } from 'src/helpers/zoom-parts';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useZoomOnTvStore } from 'stores/zoom-on-tv';
-import { computed } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import MediaPartMenu from './MediaPartMenu.vue';
@@ -109,5 +124,44 @@ const minutes = computed(() => {
   const { minutes: planned, part } = props.part;
   if (!getProgramPart(day, part)) return planned;
   return day?.timerPartDurations?.[part] ?? planned;
+});
+
+// ---------------------------------------------------------------------------
+// Dropping media on the title: the only way to an empty part
+// ---------------------------------------------------------------------------
+
+const canDrop = computed(
+  () => !!listedPlace.value && draggedMediaIds.value.length > 0,
+);
+const isDraggedOver = ref(false);
+
+const onDragOver = (event: DragEvent) => {
+  if (!canDrop.value) return;
+  // Allows the drop, and keeps the list as it is under the title.
+  event.preventDefault();
+  event.stopPropagation();
+  isDraggedOver.value = true;
+};
+
+const onDragLeave = ({ currentTarget, relatedTarget }: DragEvent) => {
+  const isInside =
+    currentTarget instanceof Node &&
+    relatedTarget instanceof Node &&
+    currentTarget.contains(relatedTarget);
+  if (!isInside) isDraggedOver.value = false;
+};
+
+// Not stopped: the list ends the drag, then moves the media here.
+const onDrop = (event: DragEvent) => {
+  if (!canDrop.value || !listedPlace.value) return;
+  event.preventDefault();
+  setMediaTitleTarget({
+    place: getTitlePlace(listedPlace.value),
+    sectionId: props.sectionId,
+  });
+};
+
+watch(canDrop, () => {
+  isDraggedOver.value = false;
 });
 </script>
