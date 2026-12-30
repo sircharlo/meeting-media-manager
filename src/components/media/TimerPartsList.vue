@@ -7,8 +7,14 @@
           (index === 0 ||
             meetingPartsOptions[index - 1]?.section !== part.section)
         "
-        class="q-pa-sm bg-accent-100 text-weight-bold text-uppercase text-caption"
+        class="q-pa-sm text-weight-bold text-uppercase text-caption"
+        :class="
+          getSectionStyle(part)
+            ? 'timer-parts-list__section media-part-label'
+            : 'bg-accent-100'
+        "
         header
+        :style="getSectionStyle(part)"
       >
         {{ t(part.section) }}
       </q-item-label>
@@ -24,7 +30,15 @@
         @click="openEditDialog(part)"
         @contextmenu.prevent="openEditDialog(part)"
       >
-        <q-item-section v-if="part.icon" avatar class="jw-icon text-h6">
+        <q-item-section
+          v-if="part.icon"
+          avatar
+          class="jw-icon text-h6"
+          :class="{
+            'media-part-label': getSectionStyle(part) && !part.warning,
+          }"
+          :style="getSectionStyle(part)"
+        >
           {{ part.icon }}
         </q-item-section>
         <q-item-section>
@@ -80,7 +94,7 @@
             </template>
             <span
               v-if="isCounselPart(part.value)"
-              class="timer-parts-list__duration text-caption q-px-sm"
+              class="timer-parts-list__duration"
             >
               {{
                 t('minutes-short', { minutes: partDurations[part.value] ?? 0 })
@@ -95,7 +109,6 @@
                 t('minutes-short', { minutes: partDurations[part.value] ?? 0 })
               "
               no-caps
-              size="sm"
               @click.stop="openEditDialog(part)"
             />
             <q-btn
@@ -248,8 +261,10 @@ import type { MeetingPart, MeetingPartOption } from 'src/types';
 
 import ConfirmDialog from 'components/dialog/ConfirmDialog.vue';
 import { storeToRefs } from 'pinia';
+import { useQuasar } from 'quasar';
 import useTimer from 'src/composables/useTimer';
 import { isMeetingDay } from 'src/helpers/date';
+import { getSectionAccentColor } from 'src/helpers/media-sections';
 import { isCounselPart } from 'src/helpers/meeting-parts';
 import { useCurrentStateStore } from 'stores/current-state';
 import { ref } from 'vue';
@@ -289,6 +304,20 @@ const {
 const { currentSettings, selectedDateObject } = storeToRefs(
   useCurrentStateStore(),
 );
+
+const $q = useQuasar();
+
+// The colors of the media list's sections. None for the parts outside of
+// them, and for the custom ones.
+const getSectionStyle = ({ section }: MeetingPartOption) => {
+  if (!section || section === 'custom-timer-parts') return undefined;
+  const color = getSectionAccentColor(
+    section === 'co' ? 'circuit-overseer' : section,
+    selectedDateObject.value,
+    $q.dark.isActive,
+  );
+  return { '--part-color': color };
+};
 
 // The same rules as the timer popup's custom parts: the part being timed
 // stays, and so does the last part of a day without a meeting, which needs
@@ -390,8 +419,22 @@ const getPartStatusText = (part: MeetingPart) => {
   box-shadow: inset 3px 0 0 var(--q-positive);
 }
 
-.timer-parts-list__duration {
+.timer-parts-list__section {
+  background: color-mix(in srgb, var(--part-color) 16%, transparent);
+}
+
+.body--dark .timer-parts-list__section {
+  background: color-mix(in srgb, var(--part-color) 40%, transparent);
+}
+
+/* The same for the counsel's length, which isn't a button. */
+.timer-parts-list .timer-parts-list__duration {
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  line-height: 20px;
+  min-height: 24px;
+  padding: 2px 6px;
   white-space: nowrap;
 }
 </style>

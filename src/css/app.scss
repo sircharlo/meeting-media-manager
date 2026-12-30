@@ -1470,6 +1470,12 @@ body.body--dark .media-tag--song .media-tag__value {
   cursor: pointer;
 }
 
+// Quasar keeps a drawer above the footer, however narrow the footer is. The
+// class is on the drawer's content.
+.q-drawer:has(> .timer-dock--full-height) {
+  bottom: 0 !important; /* NOSONAR: over the drawer's inline style */
+}
+
 .q-footer.fixed-bottom {
   transform: translateX(-50%);
   width: max-content;

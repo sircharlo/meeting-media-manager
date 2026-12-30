@@ -44,7 +44,7 @@ vi.mock('src/composables/useTimerReportExport', async () => {
 installQuasarPlugin();
 installPinia();
 
-const mountPanel = () =>
+const mountPanel = (props = {}) =>
   mount(TimerDockPanel, {
     global: {
       stubs: {
@@ -56,6 +56,7 @@ const mountPanel = () =>
         TimerQuickControls: true,
       },
     },
+    props,
   });
 
 beforeEach(() => {
@@ -78,11 +79,25 @@ describe('TimerDockPanel', () => {
     wrapper.unmount();
   });
 
+  it.each([true, false])(
+    'goes down to the bottom of the window only when told so: %s',
+    (fullHeight) => {
+      const wrapper = mountPanel({ fullHeight });
+
+      expect(
+        wrapper.find('.q-drawer-stub').classes('timer-dock--full-height'),
+      ).toBe(fullHeight);
+      wrapper.unmount();
+    },
+  );
+
   it('keeps resetting all timings beside it', () => {
     const wrapper = mountPanel();
 
     expect(
-      wrapper.find('button[aria-label="Reset all timings for this day"]').exists(),
+      wrapper
+        .find('button[aria-label="Reset all timings for this day"]')
+        .exists(),
     ).toBe(true);
     wrapper.unmount();
   });

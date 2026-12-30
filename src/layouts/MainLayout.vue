@@ -11,6 +11,7 @@
       v-if="
         currentSettings?.enableTimerDisplay && currentSettings?.timerDockedPanel
       "
+      :full-height="isIslandClearOfTimerPanel"
     />
 
     <DialogCongregationSwitcher />
@@ -46,10 +47,9 @@
         currentSettings?.enableMusicButton ||
         isRemoteViewOn(currentSettings)
       "
+      ref="islandContainer"
       class="q-pb-sm action-island-container"
-      :style="
-        'left: calc(50% + ' + (miniState ? '28' : '150') + 'px) !important'
-      "
+      :style="`left: calc(50% + ${islandOffset}px) !important`"
     >
       <ZoomOnTvBar />
       <ActionIsland />
@@ -109,9 +109,11 @@ import type {
 import {
   useBroadcastChannel,
   useDebounceFn,
+  useElementSize,
   useEventListener,
   useIntervalFn,
   useThrottleFn,
+  useWindowSize,
   watchDebounced,
   watchImmediate,
   whenever,
@@ -153,6 +155,7 @@ import {
   GRAPHICS_MODE_MIGRATION,
   GRAPHICS_SETTINGS_ROUTE,
 } from 'src/constants/graphics';
+import { TIMER_PANEL_WIDTH } from 'src/constants/timer-panel';
 import { ZOOM_HELPER_PLATFORMS } from 'src/constants/zoom';
 import {
   cleanCache,
@@ -259,12 +262,37 @@ import { clockState } from 'src/utils/correct-time';
 import { formatDate } from 'src/utils/date';
 import { kebabToCamelCase } from 'src/utils/general';
 import { mmmIconMapFn } from 'src/utils/icon-map';
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import {
+  computed,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  useTemplateRef,
+  watch,
+} from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 
 // Local state
 const miniState = ref(true);
+
+// The action island is centered beside the navigation: the timer panel only
+// has to stop above it when the island reaches that far.
+const ISLAND_MARGIN = 16;
+const islandContainer = useTemplateRef('islandContainer');
+const { width: islandWidth } = useElementSize(
+  () => islandContainer.value?.$el as HTMLElement | undefined,
+);
+const { width: windowWidth } = useWindowSize();
+const islandOffset = computed(() => (miniState.value ? 28 : 150));
+const isIslandClearOfTimerPanel = computed(
+  () =>
+    windowWidth.value / 2 +
+      islandOffset.value +
+      islandWidth.value / 2 +
+      ISLAND_MARGIN <=
+    windowWidth.value - TIMER_PANEL_WIDTH,
+);
 
 // Pause flag for yeartext watcher during preview
 const yeartextWatcherPaused = ref(false);
