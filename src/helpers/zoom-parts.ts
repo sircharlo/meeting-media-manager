@@ -324,7 +324,7 @@ export const hasWorkbookParts = (
 const isSongItem = (item: MediaItem | undefined) => item?.tag?.type === 'song';
 
 /** Where a section's media ends: before the songs that close it. */
-const getContentEnd = (items: MediaItem[]) => {
+export const getContentEnd = (items: MediaItem[]) => {
   let end = items.length;
   while (end > 0 && isSongItem(items[end - 1])) end--;
   // Songs only: the first one opens the section.

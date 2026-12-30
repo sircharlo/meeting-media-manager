@@ -283,17 +283,17 @@ export const getProgramPart = (
 
 /**
  * The part of the midweek meeting a media item goes with, by the paragraph of
- * the workbook it comes from. None for the songs between the parts, or for
- * media the user added.
+ * the workbook it comes from, or that the user added it to. None for the songs
+ * between the parts, or for other media the user added.
  */
 export const getMediaProgramPart = (
   day: DateInfo | null | undefined,
   item: MediaItem,
 ): MeetingProgramPart | undefined => {
-  const paragraph = item.sortOrderOriginal;
-  if (item.source !== 'dynamic' || typeof paragraph !== 'number') {
-    return undefined;
-  }
+  const paragraph =
+    item.partParagraph ??
+    (item.source === 'dynamic' ? item.sortOrderOriginal : undefined);
+  if (typeof paragraph !== 'number') return undefined;
   const programPart = day?.program?.parts?.find(
     ({ begin, end }) => paragraph >= begin && paragraph <= end,
   );
@@ -346,9 +346,42 @@ const canBeInsidePart = (item: MediaItem) =>
 const getPartBand = (
   day: DateInfo | null | undefined,
   item: MediaItem,
+  sectionId?: MediaSectionIdentifier,
 ): MediaBand | undefined => {
   const part = getMediaProgramPart(day, item);
-  return part?.title ? { key: part.part, part } : undefined;
+  if (!part?.title) return undefined;
+  // The user's own media, moved to another section, left its part.
+  const hasLeft =
+    item.partParagraph !== undefined &&
+    !!sectionId &&
+    getPartSection(part.part) !== sectionId;
+  return hasLeft ? undefined : { key: part.part, part };
+};
+
+/**
+ * The bands of the workbook's parts. The user's own media goes with the part
+ * it was added to, unless it was moved in the middle of another one's media.
+ */
+const getPartBands = (
+  day: DateInfo | null | undefined,
+  items: MediaItem[],
+  sectionId?: MediaSectionIdentifier,
+) => {
+  const bands = items.map((item) => getPartBand(day, item, sectionId));
+  const isOwn = (index: number) => items[index]?.partParagraph !== undefined;
+  const fetchedBands = bands.map((band, index) =>
+    isOwn(index) ? undefined : band,
+  );
+  const placed = new Map(
+    items.map((item, index) => {
+      const band = bands[index];
+      if (!band || !isOwn(index)) return [item, band];
+      const before = fetchedBands.slice(0, index).findLast((other) => !!other);
+      const after = fetchedBands.slice(index + 1).find((other) => !!other);
+      return [item, before && before.key === after?.key ? before : band];
+    }),
+  );
+  return (item: MediaItem) => placed.get(item);
 };
 
 const getParagraphBand = (item: MediaItem): MediaBand | undefined => {
@@ -418,7 +451,7 @@ export const getMediaPartPlaces = (
     shownItems,
     sectionId === 'wt'
       ? getStudyBand(shownItems)
-      : (item) => getPartBand(day, item),
+      : getPartBands(day, shownItems, sectionId),
   );
   const places: Record<string, MediaPartPlace> = {};
   for (const { band, items: runItems } of runs) {

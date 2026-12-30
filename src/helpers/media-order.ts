@@ -73,6 +73,8 @@ const findOrderedIndex = (items: MediaItem[], item: MediaItem) => {
   const order = getOrder(item);
   const comesLater = (other: MediaItem) => {
     if (isFetched(other)) return true;
+    // The user's own, added to a part.
+    if (other.partParagraph !== undefined) return other.partParagraph > order;
     if (other.source !== 'watched') return false;
     if (getOrder(other) !== order) return getOrder(other) > order;
     return (

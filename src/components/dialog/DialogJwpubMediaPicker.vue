@@ -155,6 +155,7 @@
 <script setup lang="ts">
 import type {
   DocumentItem,
+  MediaPlace,
   MediaSectionIdentifier,
   MultimediaItem,
 } from 'src/types';
@@ -167,6 +168,7 @@ import {
   getJwLangCode,
   resolveMultimediaPreviewPath,
 } from 'src/helpers/jw-media';
+import { addMediaInPlace } from 'src/helpers/media-place';
 import { withPendingSectionImport } from 'src/helpers/pending-section-imports';
 import { log } from 'src/shared/vanilla';
 import {
@@ -174,6 +176,7 @@ import {
   getDocumentMultimediaItems,
   getPublicationInfoFromDb,
 } from 'src/utils/sqlite';
+import { useCurrentStateStore } from 'stores/current-state';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
@@ -185,6 +188,7 @@ const props = defineProps<{
   dialogId: string;
   document: DocumentItem | undefined;
   modelValue: boolean;
+  place?: MediaPlace;
   publicationTitle?: string;
   section: MediaSectionIdentifier | undefined;
 }>();
@@ -334,17 +338,22 @@ const addSelectedItems = () => {
   // but a spinner. Closing the dialog immediately and letting the
   // section's skeleton placeholder (from withPendingSectionImport) cover
   // the wait matches every other "add media" dialog's behavior.
+  const { place, section } = props;
+  const targetSection = section ?? 'imported-media';
+  const day = useCurrentStateStore().selectedDateObject;
   void withPendingSectionImport(
-    props.section ?? 'imported-media',
+    targetSection,
     selectedMultimediaIds.length,
     () =>
-      addJwpubDocumentMediaToFiles(
-        dbPath,
-        document,
-        props.section,
-        undefined, // pubFolder
-        undefined, // meetingDate
-        selectedMultimediaIds,
+      addMediaInPlace(day, targetSection, place, () =>
+        addJwpubDocumentMediaToFiles(
+          dbPath,
+          document,
+          section,
+          undefined, // pubFolder
+          undefined, // meetingDate
+          selectedMultimediaIds,
+        ),
       ),
   );
 

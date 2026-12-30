@@ -8,7 +8,10 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 
 ### 🛠️ Improvements and Tweaks
 
-- 🛠️ **Interface**: Keep text and icons easy to read in both the light and dark themes: the midweek sections' titles, blue text and buttons, fields and their icons, the timer's buttons, and the number of items in a group.
+- 🛠️ **Media List**: Choose the part of the midweek meeting, or the paragraph of the Watchtower Study, that the media you add goes with, instead of only its section. It stays with that part, under its title. **At the beginning** and **At the end** put it before or after all the parts.
+- 🛠️ **Media List**: Show the titles of the midweek meeting's parts that have no media too, whether or not Zoom is set up.
+- 🛠️ **Media List**: Ask whether the media added to a weekend meeting is for the public talk, already selected, or the Watchtower Study.
+- 🛠️ **Interface**: Keep text and icons easy to read in both the light and dark themes: the midweek sections' titles, blue text and buttons, fields and their icons, the timer's buttons, the selected group in the Settings, and the number of items in a group.
 
 ### 🐞 Bug Fixes
 

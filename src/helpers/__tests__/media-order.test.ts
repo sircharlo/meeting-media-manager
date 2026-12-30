@@ -126,3 +126,14 @@ describe('findSectionMovedTo', () => {
     expect(findSectionMovedTo(createDay([]), moved, 'tgw')).toBeUndefined();
   });
 });
+
+describe("the user's media in a part", () => {
+  it('stays after the media fetched later for the parts before it', () => {
+    const items = [
+      media('a', 1),
+      media('mine', 'tgw-0', { partParagraph: 5, source: 'additional' }),
+    ];
+    insertMediaInOrder(items, media('b', 2));
+    expect(ids(items)).toEqual(['a', 'b', 'mine']);
+  });
+});

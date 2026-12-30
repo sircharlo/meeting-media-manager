@@ -2,8 +2,8 @@
   <!--
     What some media goes with: a workbook part ("4. Following Up", "4 min."),
     paragraphs of the study article ("Paragraph 6"), or neither ("Boxes and
-    other media"). A part also has its button to show it from Zoom, and is
-    listed without media then.
+    other media"). A part is listed without media too, and has its button to
+    show it from Zoom, once Zoom is set up.
   -->
   <div
     class="media-part-label row no-wrap items-center"
@@ -14,7 +14,9 @@
       {{ t('minutes-short', { minutes }) }}
     </div>
     <ZoomPartButton
-      v-if="zoomPart && selectedDateObject"
+      v-if="
+        zoomPart && selectedDateObject && canShowZoomParts(selectedDateObject)
+      "
       class="q-ml-sm"
       :day="selectedDateObject"
       :next="isNextZoomPart"
@@ -29,6 +31,7 @@ import type { MeetingProgramPart } from 'src/types';
 import { storeToRefs } from 'pinia';
 import { FOOTNOTE_TARGET_PARAGRAPH } from 'src/constants/jw';
 import { getProgramPart } from 'src/helpers/meeting-program';
+import { canShowZoomParts } from 'src/helpers/zoom-on-tv';
 import { formatZoomPartName, type ZoomPartEntry } from 'src/helpers/zoom-parts';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useZoomOnTvStore } from 'stores/zoom-on-tv';

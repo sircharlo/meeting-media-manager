@@ -173,6 +173,7 @@
       :dialog-id="'media-calendar-jwpub-media-picker'"
       :document="selectedDocument"
       :model-value="showMediaPicker"
+      :place="placeToAddTo"
       :publication-title="jwpubImportTitle"
       :section="sectionToAddTo"
       @cancel="onMediaPickerDismiss"
@@ -218,6 +219,7 @@ import type {
   DateInfo,
   DocumentItem,
   MediaItem,
+  MediaPlace,
   MediaPositionReport,
   MediaSectionIdentifier,
   MediaSectionWithConfig,
@@ -276,6 +278,7 @@ import {
 import { sendKeyboardShortcut } from 'src/helpers/keyboard-shortcuts';
 import { executeLocalShortcut } from 'src/helpers/keyboardShortcuts';
 import { checkMediaPlayback } from 'src/helpers/media-conversion';
+import { addMediaInPlace } from 'src/helpers/media-place';
 import {
   addSection,
   defaultAdditionalSection,
@@ -1171,12 +1174,19 @@ if (import.meta.env.DEV) {
 }
 
 const sectionToAddTo = ref<MediaSectionIdentifier | undefined>();
+// Where in that section, when the user chose it in the picker.
+const placeToAddTo = ref<MediaPlace | undefined>();
+
+const setAddTarget = (section?: MediaSectionIdentifier, place?: MediaPlace) => {
+  sectionToAddTo.value = section;
+  placeToAddTo.value = place;
+};
 
 useEventListener<CustomEvent<{ section: MediaSectionIdentifier | undefined }>>(
   globalThis,
   'openFileImportDialog',
   (e) => {
-    sectionToAddTo.value = e.detail.section;
+    setAddTarget(e.detail.section);
     // Reset progress tracking when opening the dialog
     totalFiles.value = 0;
     currentFile.value = 0;
@@ -1229,7 +1239,7 @@ useEventListener<
       pendingFiles.value = files;
       showSectionPicker.value = true;
     } else {
-      sectionToAddTo.value = event.detail?.section;
+      setAddTarget(event.detail?.section);
       // For non-WE meetings or when section is already specified, process files directly
       addToFiles(files).catch((error) => {
         errorCatcher(error);
@@ -1241,6 +1251,7 @@ useEventListener<
 useEventListener<
   CustomEvent<{
     jwPlaylistPath: string;
+    place: MediaPlace | undefined;
     section: MediaSectionIdentifier | undefined;
   }>
 >(
@@ -1256,10 +1267,12 @@ useEventListener<
     globalThis.dispatchEvent(
       new CustomEvent<{
         jwPlaylistPath: string;
+        place: MediaPlace | undefined;
         section: MediaSectionIdentifier | undefined;
       }>('openJwPlaylistPicker', {
         detail: {
           jwPlaylistPath: e.detail?.jwPlaylistPath,
+          place: e.detail?.place,
           section: e.detail?.section,
         },
       }),
@@ -1509,6 +1522,8 @@ const setDefaultSectionForImport = () => {
   if (
     !sectionToAddTo.value &&
     selectedDateObject.value &&
+    // Otherwise, the user is asked (see openJwpubMediaPicker).
+    selectedDateObject.value.mediaSections.length <= 1 &&
     isWeMeetingDay(selectedDateObject.value.date) &&
     !isCoWeek(selectedDateObject.value.date)
   ) {
@@ -1770,10 +1785,12 @@ const processJwPlaylistFile = async (filepath: string) => {
   globalThis.dispatchEvent(
     new CustomEvent<{
       jwPlaylistPath: string;
+      place: MediaPlace | undefined;
       section: MediaSectionIdentifier | undefined;
     }>('openJwPlaylistDialog', {
       detail: {
         jwPlaylistPath: stagedPlaylistPath,
+        place: placeToAddTo.value,
         section: sectionToAddTo.value,
       },
     }),
@@ -1860,18 +1877,28 @@ const finishImportedMediaItems = (mediaItemsToAdd: MediaItem[]) => {
   if (!mediaItemsToAdd.length) return;
 
   const targetSection = sectionToAddTo.value || 'imported-media'; // NOSONAR: '' means no section
-  jwStore.addToAdditionMediaMap(
-    mediaItemsToAdd,
-    targetSection,
-    currentCongregation.value,
+  addMediaInPlace(
     selectedDateObject.value,
-    isCoWeek(selectedDateObject.value?.date),
-  );
+    targetSection,
+    placeToAddTo.value,
+    () =>
+      jwStore.addToAdditionMediaMap(
+        mediaItemsToAdd,
+        targetSection,
+        currentCongregation.value,
+        selectedDateObject.value,
+        isCoWeek(selectedDateObject.value?.date),
+      ),
+  ).catch((error) => {
+    errorCatcher(error, {
+      contexts: { fn: { name: 'finishImportedMediaItems', targetSection } },
+    });
+  });
   // Forget which section this add targeted once it's actually applied,
   // rather than letting it silently carry over into the next unrelated
   // add (e.g. a later drag-and-drop, or the generic top-menu import) that
   // never explicitly specifies a section of its own.
-  sectionToAddTo.value = undefined;
+  setAddTarget();
 };
 
 /**
@@ -1985,8 +2012,11 @@ const openImportMenu = (section: MediaSectionIdentifier | undefined) => {
   );
 };
 
-const handleSectionSelected = (section: MediaSectionIdentifier) => {
-  sectionToAddTo.value = section;
+const handleSectionSelected = (
+  section: MediaSectionIdentifier,
+  place?: MediaPlace,
+) => {
+  setAddTarget(section, place);
 
   if (pendingJwpubMediaPicker.value) {
     jwpubImportDb.value = pendingJwpubMediaPicker.value.dbPath;
@@ -2013,7 +2043,7 @@ const onMediaPickerDismiss = () => {
 // A section chosen before belongs to an earlier add, unless the import dialog
 // it opened is still there.
 const forgetEarlierSection = () => {
-  if (!showFileImport.value) sectionToAddTo.value = undefined;
+  if (!showFileImport.value) setAddTarget();
 };
 
 const dropActive = (event: DragEvent) => {
@@ -2059,9 +2089,7 @@ const handleDrop = (event: DragEvent) => {
       // Show section picker if...
       if (
         !sectionToAddTo.value && // ... the dialog wasn't opened from a section's own add button AND
-        (selectedDateObject.value?.mediaSections?.length ?? 0) > 1 && // ... more than one section exists AND
-        (!isWeMeetingDay(selectedDateObject.value?.date) || // ... EITHER this is not a WE meeting
-          isCoWeek(selectedDateObject.value?.date)) // ... OR this is a CO week
+        (selectedDateObject.value?.mediaSections?.length ?? 0) > 1 // ... more than one section exists
       ) {
         pendingFiles.value = droppedStuff;
         showSectionPicker.value = true;
