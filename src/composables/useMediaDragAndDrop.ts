@@ -1,14 +1,15 @@
-import type { MediaItem } from 'src/types';
+import type { MediaItem, MediaPlace, MediaSectionIdentifier } from 'src/types';
 
 import {
   animations,
+  type DragState,
   isDragState,
   type NodeRecord,
   type ParentRecord,
   state,
 } from '@formkit/drag-and-drop';
 import { useDragAndDrop } from '@formkit/drag-and-drop/vue';
-import { onScopeDispose, ref, watch } from 'vue';
+import { onScopeDispose, readonly, ref, shallowRef, watch } from 'vue';
 
 interface UseMediaDragAndDropOptions {
   // Selector for what starts a drag - defaults to the top-level handle.
@@ -49,10 +50,68 @@ interface UseMediaDragAndDropOptions {
 // against one shared ref, removes the leak with no observable behavior
 // change.
 const isDraggingGlobal = ref(false);
-state.on('dragStarted', () => {
+
+// The group name of the sections' lists, which a media group's own isn't.
+const SECTIONS_GROUP = 'mediaList';
+
+/** What a drag that just ended moved, and the title it was dropped on. */
+export interface MediaDrop {
+  ids: string[];
+  target?: MediaTitleTarget;
+}
+
+/** The title of the list some media was dropped on. */
+export interface MediaTitleTarget {
+  place: MediaPlace;
+  sectionId: MediaSectionIdentifier;
+}
+
+// The items of the sections being dragged: none for a group's children, which
+// can't leave it.
+const draggedIds = shallowRef<string[]>([]);
+let titleTarget: MediaTitleTarget | undefined;
+let lastDrop: MediaDrop | undefined;
+
+/** The ids of the media being dragged between parts or sections. */
+export const draggedMediaIds = readonly(draggedIds);
+
+/** To call when dragged media is dropped on a title, before the drag ends. */
+export const setMediaTitleTarget = (target: MediaTitleTarget) => {
+  if (draggedIds.value.length) titleTarget = target;
+};
+
+/**
+ * What the drag that just ended moved, for the list that has it now.
+ * @param items The list's items
+ * @returns None for the other lists, or once it was taken.
+ */
+export const takeMediaDrop = (items: MediaItem[]): MediaDrop | undefined => {
+  const drop = lastDrop;
+  if (!items.some(({ uniqueId }) => uniqueId === drop?.ids[0])) {
+    return undefined;
+  }
+  lastDrop = undefined;
+  return drop;
+};
+
+const getSectionDragIds = (dragState: unknown): string[] => {
+  const { draggedNodes, initialParent } = (dragState ?? {}) as Partial<
+    Pick<DragState<MediaItem>, 'draggedNodes' | 'initialParent'>
+  >;
+  if (initialParent?.data.config.group !== SECTIONS_GROUP) return [];
+  return (draggedNodes ?? []).map(({ data }) => data.value.uniqueId);
+};
+
+state.on('dragStarted', (dragState) => {
+  titleTarget = undefined;
+  lastDrop = undefined;
+  draggedIds.value = getSectionDragIds(dragState);
   isDraggingGlobal.value = true;
 });
 state.on('dragEnded', () => {
+  const ids = draggedIds.value;
+  lastDrop = ids.length ? { ids, target: titleTarget } : undefined;
+  draggedIds.value = [];
   isDraggingGlobal.value = false;
 });
 
@@ -93,7 +152,7 @@ export function useMediaDragAndDrop(
   const {
     dragHandle = '.section-drag-handle',
     getSelectedIds,
-    group = 'mediaList',
+    group = SECTIONS_GROUP,
     multiDrag = true,
   } = options;
 

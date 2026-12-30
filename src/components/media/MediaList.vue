@@ -239,9 +239,18 @@ import type {
 import DialogAddDivider from 'components/dialog/DialogAddDivider.vue';
 import { storeToRefs } from 'pinia';
 import { useQuasar } from 'quasar';
-import { useMediaDragAndDrop } from 'src/composables/useMediaDragAndDrop';
+import {
+  type MediaDrop,
+  type MediaTitleTarget,
+  takeMediaDrop,
+  useMediaDragAndDrop,
+} from 'src/composables/useMediaDragAndDrop';
 import { useMediaSection } from 'src/composables/useMediaSection';
-import { getTitledParts } from 'src/helpers/media-place';
+import {
+  getTitledParts,
+  joinNeighborsPlace,
+  moveMediaToPlace,
+} from 'src/helpers/media-place';
 import {
   getSectionAccentColor,
   getTextColor,
@@ -524,6 +533,34 @@ function handleWatchedMediaPersistence() {
  */
 let watchedMediaPersistenceQueued = false;
 
+// Without its part, the media still stays where it was dropped.
+function joinDropPlace(items: MediaItemType[], { ids }: MediaDrop) {
+  if (!selectedDateObject.value) return;
+  const sectionId = props.mediaList.config.uniqueId;
+  try {
+    joinNeighborsPlace(selectedDateObject.value, sectionId, items, ids);
+  } catch (error) {
+    errorCatcher(error, {
+      contexts: { fn: { count: ids.length, name: 'joinDropPlace', sectionId } },
+    });
+  }
+}
+
+function moveDropToTitle(
+  { ids }: MediaDrop,
+  { place, sectionId }: MediaTitleTarget,
+) {
+  try {
+    moveMediaToPlace(selectedDateObject.value, ids, sectionId, place);
+  } catch (error) {
+    errorCatcher(error, {
+      contexts: {
+        fn: { count: ids.length, name: 'moveDropToTitle', sectionId },
+      },
+    });
+  }
+}
+
 // UX-6 (full-audit-2026-09-04.md): keyboard-accessible alternative to
 // @formkit/drag-and-drop's pointer-only handle, which has no
 // tabindex/keyboard handler and no fallback anywhere. Reassigning
@@ -620,7 +657,10 @@ function updateStoreMediaOrder(items: MediaItemType[]) {
   // A drag between two sections updates each of them here, in the same
   // update: they're recorded together, as one change to undo.
   trackMediaListChange('move', () => {
+    const drop = takeMediaDrop(items);
+    if (drop && !drop.target) joinDropPlace(items, drop);
     section.items = items;
+    if (drop?.target) moveDropToTitle(drop, drop.target);
   });
 }
 

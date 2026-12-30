@@ -18,6 +18,7 @@ import {
   getListedPlaceMedia,
   getOwnPlace,
   hasMediaPlaces,
+  joinNeighborsPlace,
   moveMediaToPlace,
   returnMediaToPlace,
   showMediaAgain,
@@ -250,6 +251,66 @@ describe('moving media to a paragraph', () => {
 
     returnMediaToPlace(day(), 'box');
     expect(items('wt').at(-1)).not.toHaveProperty('tag');
+  });
+});
+
+describe('dropping media among others', () => {
+  /** Puts items in a section in the order given, as a drag does. */
+  const drop = (sectionId: string, order: string[], dragged: string[]) => {
+    const all = day().mediaSections.flatMap((section) => section.items ?? []);
+    const list = order.flatMap(
+      (id) => all.find(({ uniqueId }) => uniqueId === id) ?? [],
+    );
+    joinNeighborsPlace(day(), sectionId, list, dragged);
+    for (const section of day().mediaSections) {
+      section.items =
+        section.config.uniqueId === sectionId
+          ? list
+          : section.items?.filter(({ uniqueId }) => !order.includes(uniqueId));
+    }
+  };
+  const partOf = (sectionId: string, id: string) =>
+    placeOf(sectionId, id)?.part?.part;
+
+  it("joins the part whose media it's dropped among", () => {
+    drop('lac', ['song', 'a', 'c', 'b'], ['c']);
+    expect(partOf('lac', 'c')).toBe('lac-1');
+  });
+
+  it('joins the part above it, between two parts', () => {
+    drop('lac', ['song', 'a', 'b', 'visit', 'c'], ['visit']);
+    expect(partOf('lac', 'visit')).toBe('lac-1');
+    expect(partOf('lac', 'c')).toBe('lac-2');
+  });
+
+  it('stays in its part when only its order there changes', () => {
+    drop('lac', ['song', 'b', 'a', 'c'], ['b']);
+    expect(partOf('lac', 'b')).toBe('lac-1');
+    expect(items('lac').some((item) => item.partParagraph !== undefined)).toBe(
+      false,
+    );
+  });
+
+  it('goes with no part above the first title', () => {
+    drop('lac', ['song', 'c', 'a', 'b'], ['c']);
+    expect(placeOf('lac', 'c')).toBeUndefined();
+    expect(partOf('lac', 'a')).toBe('lac-1');
+  });
+
+  it('changes nothing when dropped back where it was', () => {
+    drop('lac', ['song', 'a', 'b', 'c'], ['c']);
+    expect(partOf('lac', 'c')).toBe('lac-2');
+  });
+
+  it('takes the paragraph it is dropped under, but a song keeps its tag', () => {
+    setStudy();
+    drop('wt', ['p5', 'p2', 'box'], ['p2']);
+    expect(placeOf('wt', 'p2')?.paragraphs).toBe('5');
+
+    setMidweek();
+    drop('lac', ['a', 'song', 'b', 'c'], ['song']);
+    expect(items('lac')[1]?.tag?.type).toBe('song');
+    expect(items('lac')[1]?.partParagraph).toBeUndefined();
   });
 });
 

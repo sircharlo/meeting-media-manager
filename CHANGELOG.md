@@ -12,6 +12,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - 🛠️ **Media List**: Show the titles of the midweek meeting's parts that have no media too, whether or not Zoom is set up.
 - 🛠️ **Media List**: Ask whether the media added to a weekend meeting is for the public talk, already selected, or the Watchtower Study.
 - 🛠️ **Media List**: Add, move, hide or show again all the media of a part of the midweek meeting, or of a paragraph of the Watchtower Study, by right-clicking its title or with its **…** button. An item's **Move** menu moves it to any part or paragraph too, and returns the meeting's own media to where it was.
+- 🛠️ **Media List**: Drag media onto the title of a part or paragraph to move it there, even when it has no media. Media dropped among a part's media goes with that part.
 - 🛠️ **Interface**: Keep text and icons easy to read in both the light and dark themes: the midweek sections' titles, blue text and buttons, fields and their icons, the timer's buttons, the selected group in the Settings, and the number of items in a group.
 
 ### 🐞 Bug Fixes

@@ -130,16 +130,12 @@
 <script setup lang="ts">
 import type { QBtn } from 'quasar';
 import type { ZoomPartEntry } from 'src/helpers/zoom-parts';
-import type {
-  DateInfo,
-  MediaItem,
-  MediaPlace,
-  MediaSectionIdentifier,
-} from 'src/types';
+import type { DateInfo, MediaItem, MediaSectionIdentifier } from 'src/types';
 
 import { storeToRefs } from 'pinia';
 import {
   getListedPlaceMedia,
+  getTitlePlace,
   type ListedPlace,
   MOVE_MEDIA_EVENT,
   showMediaAgain,
@@ -192,18 +188,11 @@ const isPlaying = computed(
     ),
 );
 
-/** Where media added here goes: with nothing, after all the paragraphs. */
-const getPlaceToAddTo = (): MediaPlace => {
-  if (props.place.part) return { part: props.place.part };
-  if (props.place.paragraphs) return { paragraphs: props.place.paragraphs };
-  return { at: 'end' };
-};
-
 const addMedia = () => {
   globalThis.dispatchEvent(
     new CustomEvent('openImportMenu', {
       detail: {
-        place: getPlaceToAddTo(),
+        place: getTitlePlace(props.place),
         section: props.sectionId,
         title: props.title,
       },

@@ -255,6 +255,15 @@ const leavePlace = (
   }
 };
 
+const takePlace = (
+  item: MediaItem,
+  sectionId: MediaSectionIdentifier,
+  place: MediaPlace,
+) => {
+  if ('at' in place) leavePlace(item, sectionId, place.at);
+  else joinPlace(item, place);
+};
+
 const saveMovedMedia = (day: DateInfo) => {
   // The lists on screen keep their own copy: they take the day's again.
   globalThis.dispatchEvent(new CustomEvent(MEDIA_LIST_RESTORED_EVENT));
@@ -284,9 +293,14 @@ export const moveMediaToPlace = (
     uniqueIds.includes(item.uniqueId) &&
     !item.hidden &&
     item.type !== 'divider';
-  const moved = day.mediaSections.flatMap(({ items }) =>
-    (items ?? []).filter(isMoved),
-  );
+  // Once each: just after a drag, two sections can still have an item.
+  const moved = [
+    ...new Map(
+      day.mediaSections
+        .flatMap(({ items }) => (items ?? []).filter(isMoved))
+        .map((item) => [item.uniqueId, item]),
+    ).values(),
+  ];
   if (!moved.length) return 0;
 
   trackMediaListChange('move', () => {
@@ -297,8 +311,7 @@ export const moveMediaToPlace = (
     const items = [...(target.items ?? [])];
     const index = place ? getPlaceIndex(day, items, place) : items.length;
     for (const item of moved) {
-      if (place && 'at' in place) leavePlace(item, sectionId, place.at);
-      else if (place) joinPlace(item, place);
+      if (place) takePlace(item, sectionId, place);
     }
     items.splice(index, 0, ...moved);
     target.items = items;
@@ -382,6 +395,60 @@ const isSamePlace = (place: ListedPlace, other: ListedPlace | undefined) =>
   place.part?.part === other.part?.part &&
   place.paragraphs === other.paragraphs &&
   !!place.other === !!other.other;
+
+/** Where media goes to be under a title. */
+export const getTitlePlace = ({
+  paragraphs,
+  part,
+}: ListedPlace): MediaPlace => {
+  if (part) return { part };
+  if (paragraphs) return { paragraphs };
+  // With no paragraph: after all of them.
+  return { at: 'end' };
+};
+
+/**
+ * Gives dragged media the part or paragraph it was dropped in: that of the
+ * item before it, or none above the first title. An item still next to
+ * others of its own part stays in it.
+ * @param day The day, its section still as it was before the drag
+ * @param sectionId The section the media was dropped in
+ * @param items The section's items, in their new order
+ * @param draggedIds The dragged items
+ */
+export const joinNeighborsPlace = (
+  day: DateInfo,
+  sectionId: MediaSectionIdentifier,
+  items: MediaItem[],
+  draggedIds: readonly string[],
+) => {
+  if (!isDivided(day, sectionId)) return;
+  const before = findMediaSection(day.mediaSections, sectionId)?.items ?? [];
+  const isSameList =
+    before.length === items.length &&
+    before.every(({ uniqueId }, index) => uniqueId === items[index]?.uniqueId);
+  if (isSameList) return;
+
+  const places = getMediaPartPlaces(day, before, sectionId);
+  const isNeighbor = ({ hidden, uniqueId }: MediaItem) =>
+    !hidden && !draggedIds.includes(uniqueId);
+
+  items.forEach((item, index) => {
+    if (!draggedIds.includes(item.uniqueId) || item.type === 'divider') return;
+    const own = places[item.uniqueId];
+    const previous =
+      places[items.slice(0, index).findLast(isNeighbor)?.uniqueId ?? ''];
+    const next =
+      places[items.slice(index + 1).find(isNeighbor)?.uniqueId ?? ''];
+    if (own && (isSamePlace(own, previous) || isSamePlace(own, next))) return;
+
+    const isFromElsewhere = !before.some(
+      ({ uniqueId }) => uniqueId === item.uniqueId,
+    );
+    if (previous) takePlace(item, sectionId, getTitlePlace(previous));
+    else if (next || isFromElsewhere) leavePlace(item, sectionId, 'start');
+  });
+};
 
 /** The media under a title of a section, shown and hidden. */
 export const getListedPlaceMedia = (

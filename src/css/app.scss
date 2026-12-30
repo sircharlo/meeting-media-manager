@@ -205,6 +205,17 @@ body.body--dark .feature-nudge__content {
   }
 }
 
+// Media dragged in the list can be dropped on a part's title.
+.media-part-label--drop {
+  outline: 2px dashed color-mix(in srgb, var(--part-color) 60%, transparent);
+  outline-offset: -2px;
+}
+
+.media-part-heading.media-part-label--drop-over {
+  background: color-mix(in srgb, var(--part-color) 45%, transparent);
+  outline-style: solid;
+}
+
 // A part's "..." button: a right-click on its title does the same.
 @media (hover: hover) {
   .part-menu-button:not(.part-menu-button--open, :focus-visible) {
