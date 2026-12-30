@@ -13,7 +13,7 @@ M³ inaweza kupima muda wa kila sehemu, kwenye skrini ambayo mzungumzaji anaiona
 - **Kwa mkutano wa katikati ya juma**, M³ huchukua sehemu kutoka katika daftari la mkutano la juma hilo, pamoja na vichwa na muda wake. Isipoweza kuzisoma, huuliza kila sehemu kuu ina sehemu ngapi na kuzigawia dakika zilizopo.
 - **Ili kubadilisha urefu wa sehemu**, tumia vitufe vyake vya **+** na **−**. Onyo hukujulisha jumla ya muda wa sehemu isipolingana na muda uliotengwa.
 - **Anzisha sehemu** inapoanza. Inayofuata iko mbofyo mmoja tu mbele.
-- **Ili kuona sehemu wakati wote**, washa [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). They then stay on the right of the window, in place of the timer button. Drag the panel's edge to change its width.
+- **Ili kuona sehemu wakati wote**, washa [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). Kisha hubaki upande wa kulia wa dirisha, badala ya kitufe cha kipima muda. Buruta ukingo wa paneli ili kubadilisha upana wake.
 - **Kwa programu ya pekee**, chagua `app:add-custom-part`.
 
 M³ huhifadhi muda wa kila siku. Unaweza kuuhifadhi kama ripoti ya PDF kutoka mahali hapohapo.
