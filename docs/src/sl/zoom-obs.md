@@ -10,7 +10,7 @@ M³ lahko multimedijsko vsebino hkrati prikazuje na televizorju in udeležencem,
 - **OBS Studio pošilja videoposnetek iz kraljestvene dvorane v Zoom**: [poveži M³ z OBS Studiem](#obs). Ta namesto tebe preklaplja med prizori, vendar ne prenaša zvoka.
 - **Uporabljate OBS Studio, vendar se videoposnetki v Zoomu ne predvajajo tekoče ali so brez zvoka**: uporabi oba programa. [OBS Studio prikazuje slike, Zoom pa deli videoposnetke](#both).
 
-Če v kraljestveni dvorani ni nikogar, morda ničesar od tega ne potrebuješ: glej [Ko so vsi na Zoomu](/everyone-on-zoom).
+Če ni nikogar v kraljestveni dvorani, morda ne potrebuješ nobene od teh možnosti. Glej razdelek [Ko so vsi na Zoomu](/everyone-on-zoom).
 
 ## Upravitelj Zoom shodov {#zoom-manager}
 
@@ -70,16 +70,16 @@ Zoomovo okno je na televizorju pripravljeno za prikaz, vendar ga prekriva multim
 
 1. Pred shodom te M³ vpraša, ali bo kdo imel točko prek Zooma. Odgovori z da in izberi ustrezne točke.
 2. M³ prikaže Zoomovo okno na televizorju v celozaslonskem načinu.
-3. Ko se točka začne, na seznamu multimedijske vsebine poleg njenega naslova klikni `app:zoom-on-tv-show`. Pri javnem govoru in Preučevanju Stražnega stolpa je gumb poleg naslova razdelka. Televizor prikazuje Zoom, na kar opozarja oranžna vrstica na dnu okna M³.
-4. Ko se točka konča, klikni `app:show-media-display` poleg naslova ali v vrstici.
+3. Ko se točka začne, klikni `app:zoom-on-tv-show` ob njenem naslovu na seznamu multimedijske vsebine. Pri javnem govoru ali Preučevanju Stražnega stolpa je gumb ob naslovu razdelka. Na televizorju se prikaže Zoom, oranžna vrstica na dnu okna M³ pa te o tem obvesti.
+4. Ko se točka konča, klikni `app:show-media-display` ob naslovu ali v oranžni vrstici.
 
-Če predvajaš sliko ali videoposnetek te točke, ga televizor prikaže, nato pa se vrne na Zoom. Če predvajaš pesem ali multimedijsko vsebino druge točke, je točke prek Zooma konec.
+Če predvajaš sliko ali videoposnetek, ki spada k tej točki, se na televizorju prikaže ta vsebina, nato pa se znova prikaže Zoom. Če predvajaš pesem ali multimedijsko vsebino druge točke, se točka prek Zooma šteje za končano.
 
 [Preizkusi delovanje v svojem brskalniku](/zoom-display-setup-demo), da vidiš, kako to poteka.
 
-Ko je Zoom nastavljen v M³, ima ta gumb vsaka točka, tudi brez multimedijske vsebine, zato ga lahko uporabiš tudi za točko, ki je nisi izbral. Če v tvoji občini nihče ne predstavlja točk prek Zooma, izklopi `app:zoomDisplaySetupHelp`: gumbi se potem prikažejo samo ob dnevih, za katere si izbral točke. Če želiš izbrati točke za kateri koli dan, izberi `app:extra-media` in nato `app:zoom-parts`.
+Ko je Zoom nastavljen v M³, ima vsaka točka ta gumb, tudi če nima multimedijske vsebine. Zato ga lahko uporabiš tudi za točko, ki je nisi izbral. Če v tvoji občini nihče ne predstavlja točk prek Zooma, izklopi `app:zoomDisplaySetupHelp`: gumbi se potem prikažejo samo ob dnevih, za katere si izbral točke. Če želiš izbrati točke za kateri koli dan, izberi `app:extra-media` in nato `app:zoom-parts`.
 
-Če se tik pred shodom izkaže, da bo govornik sodeloval prek Zooma, Zoomovega okna pa še ni na televizorju, izberi `app:extra-media` in nato `app:zoom-display-setup-run-again`.
+Če se tik pred shodom izkaže, da bo govornik sodeloval prek Zooma, Zoomovo okno pa še ni pripravljeno za prikaz na televizorju, izberi `app:extra-media` in nato `app:zoom-display-setup-run-again`.
 
 Ta funkcija najbolje deluje z dvema Zoomovima oknoma. V nastavitvah Zooma nastavi **Meeting window view** na **Dual window**.
 
