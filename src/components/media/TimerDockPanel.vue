@@ -241,9 +241,16 @@ const formattedSelectedDate = computed(() => {
 }
 
 .timer-dock__list {
+  container: timer-dock-list / inline-size;
   /* Its rows have a high z-index (see .q-item in app.scss), which would put
      them over the panel's edge. */
   isolation: isolate;
   min-height: 0;
+}
+
+/* As wide as the panel: a scroll area's content otherwise grows with its
+   widest row, with the buttons of every row out of view. */
+.timer-dock__list :deep(.q-scrollarea__content) {
+  width: 100%;
 }
 </style>
