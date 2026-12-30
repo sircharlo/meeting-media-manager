@@ -27,6 +27,7 @@ import {
 import {
   findSectionMovedTo,
   getKeptMediaOrder,
+  getMovedPlace,
   insertMediaInOrder,
   isInFetchedOrder,
   sortFetchedMedia,
@@ -654,13 +655,17 @@ function updateMatchedDynamicItem(
   // Replace unconditionally if it's still a placeholder (fileUrl is the
   // same as pubMediaId) and has no children.
   if (existing.fileUrl === existing.pubMediaId && !existing.children?.length) {
-    items[index] = withNoteOf(existing, item);
+    items[index] = withNoteOf(existing, {
+      ...item,
+      ...getMovedPlace(existing),
+    });
   } else if (hasDynamicMediaContentChanged(existing, item)) {
     // Already resolved (e.g. downloaded), but JW.org's own data for
     // this pubMediaId has genuinely changed - adopt the new content
     // while keeping the user's hidden state and note.
     items[index] = withNoteOf(existing, {
       ...item,
+      ...getMovedPlace(existing),
       hidden: existing.hidden,
     });
   }

@@ -74,6 +74,7 @@
                 :key="part.part"
                 class="media-part-heading media-part-heading--alone"
                 :is-next-zoom-part="part.part === nextZoomPart"
+                :section-id="mediaList.config.uniqueId"
                 :style="getZoomRowStyle(part)"
                 :zoom-part="part"
               />
@@ -97,6 +98,7 @@
                 :other="partPlaces[element.uniqueId]?.other"
                 :paragraphs="partPlaces[element.uniqueId]?.paragraphs"
                 :part="partPlaces[element.uniqueId]?.part"
+                :section-id="mediaList.config.uniqueId"
                 :zoom-part="zoomParts.byItem[element.uniqueId]"
               />
               <!-- Render dividers -->
@@ -213,6 +215,7 @@
         :key="part.part"
         class="media-part-heading media-part-heading--alone"
         :is-next-zoom-part="part.part === nextZoomPart"
+        :section-id="mediaList.config.uniqueId"
         :style="getZoomRowStyle(part)"
         :zoom-part="part"
       />

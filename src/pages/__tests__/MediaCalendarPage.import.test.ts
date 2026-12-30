@@ -1,4 +1,4 @@
-import type { DateInfo } from 'src/types';
+import type { DateInfo, MediaPlace } from 'src/types';
 import type { Component } from 'vue';
 import type * as VueRouter from 'vue-router';
 
@@ -6,8 +6,10 @@ import { flushPromises, shallowMount } from '@vue/test-utils';
 import { installQuasarPlugin } from 'app/test/vitest/helpers/install-quasar-plugin';
 import { installPinia } from 'app/test/vitest/mocks/pinia';
 import DialogFileImport from 'components/dialog/DialogFileImport.vue';
+import DialogJwpubMediaPicker from 'components/dialog/DialogJwpubMediaPicker.vue';
 import DialogSectionPicker from 'components/dialog/DialogSectionPicker.vue';
 import { errorCatcher } from 'src/helpers/error-catcher';
+import { MOVE_MEDIA_EVENT } from 'src/helpers/media-place';
 import { createTemporaryNotification } from 'src/helpers/notifications';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useJwStore } from 'stores/jw';
@@ -188,6 +190,53 @@ describe('MediaCalendarPage - dropping a file on the import dialog', () => {
     await drop();
 
     expect(isSectionPickerOpen()).toBe(true);
+  });
+
+  it('keeps the part whose menu opened it, for the files chosen in it', async () => {
+    const place: MediaPlace = {
+      part: { begin: 1, end: 5, minutes: 5, part: 'lac-1', title: 'A Part' },
+    };
+    globalThis.dispatchEvent(
+      new CustomEvent('openFileImportDialog', {
+        detail: { place, section: 'lac' },
+      }),
+    );
+    await flushPromises();
+    globalThis.dispatchEvent(
+      new CustomEvent('localFiles-browsed', {
+        detail: { files: ['/downloads/notes.unsupported'], section: 'lac' },
+      }),
+    );
+    await flushPromises();
+
+    expect(isSectionPickerOpen()).toBe(false);
+    expect(
+      wrapper?.findComponent(DialogJwpubMediaPicker).props('place'),
+    ).toEqual(place);
+  });
+
+  it('moves media to the part chosen for it', async () => {
+    const day = useCurrentStateStore().selectedDateObject;
+    day?.mediaSections[0]?.items?.push({
+      source: 'additional',
+      title: 'a',
+      type: 'media',
+      uniqueId: 'a',
+    });
+    globalThis.dispatchEvent(
+      new CustomEvent(MOVE_MEDIA_EVENT, { detail: ['a'] }),
+    );
+    await flushPromises();
+    const picker = wrapper
+      ?.findAllComponents(DialogSectionPicker)
+      .find((dialog) => dialog.props('moving'));
+    expect(picker?.props('modelValue')).toBe(true);
+
+    picker?.vm.$emit('section-selected', 'lac', { at: 'end' });
+
+    expect(day?.mediaSections.map(({ items }) => items?.length)).toEqual([
+      0, 1,
+    ]);
   });
 
   it('forgets the section of an earlier add once the dialog is closed', async () => {

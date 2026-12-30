@@ -1,6 +1,7 @@
 import type {
   DateInfo,
   MediaItem,
+  MediaMovedPlace,
   MediaSectionIdentifier,
   MediaSectionWithConfig,
 } from 'src/types';
@@ -58,6 +59,8 @@ interface DayLayout {
   hidden: Set<string>;
   /** The top-level items, by uniqueId. */
   items: Map<string, MediaItem>;
+  /** What tells each top-level item's part or paragraph. */
+  places: Map<string, MediaMovedPlace>;
   /** Each section's top-level items, in order. */
   sections: Map<MediaSectionIdentifier, string[]>;
 }
@@ -72,6 +75,8 @@ interface MediaUndoEntry {
   hidden: string[];
   id: number;
   kind: MediaUndoKind;
+  /** The items it moved to another part or paragraph, with theirs before. */
+  places: Map<string, MediaMovedPlace>;
   /** The items it took off the list. */
   removed: Map<string, MediaItem>;
   /** The sections it changed, with their items before, in order. */
@@ -118,6 +123,8 @@ const isSameOrder = (before: string[], after: string[] | undefined) =>
 
 const addItemToLayout = (layout: DayLayout, item: MediaItem) => {
   layout.items.set(item.uniqueId, item);
+  const { originalTag, partParagraph, tag } = item;
+  layout.places.set(item.uniqueId, { originalTag, partParagraph, tag });
   if (item.hidden) layout.hidden.add(item.uniqueId);
   if (!item.children?.length) return;
   layout.children.set(
@@ -134,6 +141,7 @@ const captureLayout = (day: DateInfo): DayLayout => {
     children: new Map(),
     hidden: new Set(),
     items: new Map(),
+    places: new Map(),
     sections: new Map(),
   };
   for (const section of day.mediaSections ?? []) {
@@ -148,6 +156,11 @@ const captureLayout = (day: DateInfo): DayLayout => {
   }
   return layout;
 };
+
+const isSamePlace = (before: MediaMovedPlace, after: MediaMovedPlace) =>
+  before.partParagraph === after.partParagraph &&
+  before.tag?.type === after.tag?.type &&
+  before.tag?.value === after.tag?.value;
 
 /** What undoes going from `before` to `after`. */
 const getUndoChanges = (before: DayLayout, after: DayLayout) => {
@@ -173,7 +186,14 @@ const getUndoChanges = (before: DayLayout, after: DayLayout) => {
 
   const hidden = [...after.hidden].filter((id) => !before.hidden.has(id));
 
-  return { children, hidden, removed, sections };
+  const places = new Map(
+    [...before.places].filter(([id, place]) => {
+      const now = after.places.get(id);
+      return !!now && !isSamePlace(place, now);
+    }),
+  );
+
+  return { children, hidden, places, removed, sections };
 };
 
 /** Forgets every change, and closes the notification offering to undo one. */
@@ -229,6 +249,7 @@ const recordChange = ({ before, dayKey, kind }: PendingChange) => {
   const changedSomething =
     changes.sections.size > 0 ||
     changes.children.size > 0 ||
+    changes.places.size > 0 ||
     changes.hidden.length > 0;
   if (!changedSomething) return;
 
@@ -332,6 +353,23 @@ const findTopLevelItem = (day: DateInfo, uniqueId: string) => {
   }
 };
 
+/** Gives the moved items their part or paragraph again. */
+const restorePlaces = (day: DateInfo, entry: MediaUndoEntry) => {
+  for (const [id, place] of entry.places) {
+    const item = findTopLevelItem(day, id);
+    if (!item) continue;
+    delete item.originalTag;
+    delete item.partParagraph;
+    delete item.tag;
+    Object.assign(
+      item,
+      Object.fromEntries(
+        Object.entries(place).filter(([, value]) => value !== undefined),
+      ),
+    );
+  }
+};
+
 /** Puts the rearranged groups' children back in their order. */
 const restoreChildrenOrder = (day: DateInfo, entry: MediaUndoEntry) => {
   for (const [groupId, before] of entry.children) {
@@ -409,9 +447,11 @@ const applyUndo = (entry: MediaUndoEntry) => {
   }
 
   restoreSections(day, entry, now);
+  restorePlaces(day, entry);
   restoreChildrenOrder(day, entry);
   const shownCount = showItems(day, entry.hidden);
-  const rearranged = entry.sections.size > 0 || entry.children.size > 0;
+  const rearranged =
+    entry.sections.size > 0 || entry.children.size > 0 || entry.places.size > 0;
   if (!rearranged && !shownCount) {
     log('Hidden media items no longer in the list', 'mediaList', 'warn', {
       hidden: entry.hidden.length,

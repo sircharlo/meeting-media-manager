@@ -115,10 +115,16 @@ export interface MediaItem {
    */
   note?: string;
   originalSection?: MediaSectionIdentifier;
+  /**
+   * The tag of the meeting's media before the user moved it to another
+   * paragraph of the study, or null for none.
+   */
+  originalTag?: null | Tag;
   parentUniqueId?: string;
   /**
-   * The paragraph of the workbook where the part the user added this to ends,
-   * which tells the part, as sortOrderOriginal does for the meeting's media.
+   * The paragraph of the workbook where the part the user added or moved this
+   * to ends, which tells the part, as sortOrderOriginal does for the meeting's
+   * media.
    */
   partParagraph?: number;
   pubMediaId?: string;
@@ -142,6 +148,12 @@ export interface MediaItem {
    */
   versions?: MediaVersions;
 }
+
+/** What tells the part or paragraph the user moved a media item to. */
+export type MediaMovedPlace = Pick<
+  MediaItem,
+  'originalTag' | 'partParagraph' | 'tag'
+>;
 
 /** Where the user adds media in a section: see src/helpers/media-place.ts. */
 export type MediaPlace =

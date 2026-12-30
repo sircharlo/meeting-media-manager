@@ -1,5 +1,18 @@
 <template>
-  <q-item v-if="reorder || targetSections.length" clickable>
+  <q-item
+    v-if="canMoveToPlace && !reorder"
+    v-close-popup
+    clickable
+    @click="moveToPlace"
+  >
+    <q-item-section avatar>
+      <q-icon name="mmm-drag-n-drop" />
+    </q-item-section>
+    <q-item-section>
+      <q-item-label>{{ moveToPlaceLabel }}</q-item-label>
+    </q-item-section>
+  </q-item>
+  <q-item v-else-if="reorder || targetSections.length" clickable>
     <q-item-section avatar>
       <q-icon name="mmm-drag-n-drop" />
     </q-item-section>
@@ -41,7 +54,34 @@
             </q-item-section>
           </q-item>
         </template>
-        <template v-if="targetSections.length">
+        <template v-if="canMoveToPlace">
+          <q-separator />
+          <q-item v-close-popup="-1" clickable @click="moveToPlace">
+            <q-item-section avatar>
+              <q-icon name="mmm-drag-n-drop" />
+            </q-item-section>
+            <q-item-section>
+              <q-item-label>{{ moveToPlaceLabel }}</q-item-label>
+            </q-item-section>
+          </q-item>
+          <q-item
+            v-if="ownPlaceLabel"
+            v-close-popup="-1"
+            clickable
+            @click="returnToPlace"
+          >
+            <q-item-section avatar>
+              <q-icon name="mmm-reset" />
+            </q-item-section>
+            <q-item-section>
+              <q-item-label>
+                {{ t(isStudyDay ? 'return-to-place' : 'return-to-part') }}
+              </q-item-label>
+              <q-item-label caption>{{ ownPlaceLabel }}</q-item-label>
+            </q-item-section>
+          </q-item>
+        </template>
+        <template v-else-if="targetSections.length">
           <template v-if="reorder">
             <q-separator />
             <q-item-label header>{{ t('move-to-section') }}</q-item-label>
@@ -87,6 +127,13 @@ import { storeToRefs } from 'pinia';
 import { useQuasar } from 'quasar';
 import { getJwIconFromKeyword } from 'src/helpers/fonts';
 import {
+  getOwnPlace,
+  hasMediaPlaces,
+  MOVE_MEDIA_EVENT,
+  returnMediaToPlace,
+} from 'src/helpers/media-place';
+import {
+  findMediaSection,
   getDisplayedMediaSections,
   getMediaSectionLabel,
   getMoveToSectionTargets,
@@ -106,7 +153,8 @@ import { useI18n } from 'vue-i18n';
 // Move up/Move down (when `reorder` is set) and the other sections shown for
 // the day. With a multi-selection it's "Move to section" alone: a section is
 // left out only when it already holds every selected item, so mixed
-// selections can be gathered into any of their own sections too.
+// selections can be gathered into any of their own sections too. On a day
+// divided into parts or paragraphs, the section picker asks for one instead.
 const props = defineProps<{
   canMoveDown?: boolean;
   canMoveUp?: boolean;
@@ -139,6 +187,48 @@ const displayedSections = computed(() =>
 const targetSections = computed(() =>
   getMoveToSectionTargets(displayedSections.value, props.mediaIds),
 );
+
+const canMoveToPlace = computed(
+  () => props.mediaIds.length > 0 && hasMediaPlaces(selectedDateObject.value),
+);
+
+const isStudyDay = computed(() =>
+  displayedSections.value.some(({ config }) => config.uniqueId === 'wt'),
+);
+
+const moveToPlaceLabel = computed(() =>
+  t(isStudyDay.value ? 'move-to-place' : 'move-to-part'),
+);
+
+const moveToPlace = () => {
+  globalThis.dispatchEvent(
+    new CustomEvent<string[]>(MOVE_MEDIA_EVENT, {
+      detail: [...props.mediaIds],
+    }),
+  );
+};
+
+// The part, paragraph or section the meeting gives an item that isn't there.
+const ownPlaceLabel = computed(() => {
+  const [mediaId] = props.mediaIds;
+  if (!mediaId || props.mediaIds.length > 1) return '';
+  const own = getOwnPlace(selectedDateObject.value, mediaId);
+  if (!own) return '';
+  if (own.part) return own.part.title;
+  if (own.paragraphs) {
+    return /^\d+$/.test(own.paragraphs)
+      ? t('paragraph-number', { value: own.paragraphs })
+      : t('paragraph-numbers', { value: own.paragraphs });
+  }
+  return getMediaSectionLabel(
+    findMediaSection(displayedSections.value, own.sectionId)?.config,
+  );
+});
+
+const returnToPlace = () => {
+  const [mediaId] = props.mediaIds;
+  if (mediaId) returnMediaToPlace(selectedDateObject.value, mediaId);
+};
 
 // Same as the section header's avatar: the jw-icons glyph font can't load in
 // demo mode (no network), so a bundled icon stands in for it there.

@@ -2,6 +2,7 @@ import type {
   DateInfo,
   KeptMediaOrder,
   MediaItem,
+  MediaMovedPlace,
   MediaSectionIdentifier,
   MediaSectionWithConfig,
 } from 'src/types';
@@ -14,11 +15,48 @@ import { SORTER } from 'src/constants/general';
  * a file is added to the watched folder, only what's new is given a place.
  */
 
-/** The place an item has in the meeting's publication, or was saved with. */
-const getOrder = (item: MediaItem) =>
-  typeof item.sortOrderOriginal === 'number' ? item.sortOrderOriginal : 0;
+/**
+ * The place an item has in the meeting's publication, or was saved with: that
+ * of the part the user moved it to, if they did.
+ */
+const getOrder = (item: MediaItem) => {
+  if (item.partParagraph !== undefined) return item.partParagraph;
+  return typeof item.sortOrderOriginal === 'number'
+    ? item.sortOrderOriginal
+    : 0;
+};
 
 const isFetched = (item: MediaItem) => item.source === 'dynamic';
+
+/** Whether the user moved the meeting's media to another part or paragraph. */
+export const hasMovedPlace = (item: MediaItem) =>
+  isFetched(item) &&
+  (item.partParagraph !== undefined || item.originalTag !== undefined);
+
+/** The part or paragraph the user moved the meeting's media to, if any. */
+export const getMovedPlace = (item: MediaItem): MediaMovedPlace => {
+  if (!hasMovedPlace(item)) return {};
+  const place: MediaMovedPlace = {};
+  if (item.partParagraph !== undefined) {
+    place.partParagraph = item.partParagraph;
+  }
+  if (item.originalTag !== undefined) {
+    place.originalTag = item.originalTag;
+    place.tag = item.tag;
+  }
+  return place;
+};
+
+/** Gives the meeting's media its own part or paragraph again. */
+export const forgetMovedPlace = (item: MediaItem) => {
+  if (!hasMovedPlace(item)) return;
+  if (item.originalTag !== undefined) {
+    if (item.originalTag) item.tag = item.originalTag;
+    else delete item.tag;
+  }
+  delete item.originalTag;
+  delete item.partParagraph;
+};
 
 /**
  * What tells an item from the others once it's fetched again: a song can be
@@ -101,6 +139,7 @@ export const insertMediaInOrder = (
   item: MediaItem,
   kept?: KeptMediaOrder,
 ) => {
+  Object.assign(item, kept?.places?.[getMediaKey(item)]);
   const keptIndex = kept ? findKeptIndex(items, item, kept.ids) : -1;
   const index = keptIndex === -1 ? findOrderedIndex(items, item) : keptIndex;
   items.splice(index, 0, item);
@@ -127,6 +166,11 @@ export const keepMediaOrder = (day: DateInfo) => {
       {
         ids: items.map(getMediaKey),
         moved: !isInFetchedOrder(items),
+        places: Object.fromEntries(
+          items
+            .filter(hasMovedPlace)
+            .map((item) => [getMediaKey(item), getMovedPlace(item)]),
+        ),
         section: config.uniqueId,
       },
     ];

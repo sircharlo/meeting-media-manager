@@ -205,6 +205,17 @@ body.body--dark .feature-nudge__content {
   }
 }
 
+// A part's "..." button: a right-click on its title does the same.
+@media (hover: hover) {
+  .part-menu-button:not(.part-menu-button--open, :focus-visible) {
+    opacity: 0;
+  }
+
+  .media-part-heading:hover .part-menu-button {
+    opacity: 1;
+  }
+}
+
 // What the TV shows Zoom for now, instead of the media display: the part's
 // header (or its section's), and the bar above the action island.
 .zoom-on-tv,

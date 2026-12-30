@@ -1,4 +1,9 @@
-import type { MediaItem, MediaSection, MediaSectionIdentifier } from './media';
+import type {
+  MediaItem,
+  MediaMovedPlace,
+  MediaSection,
+  MediaSectionIdentifier,
+} from './media';
 import type { MeetingProgram } from './meeting-program';
 import type {
   CustomTimerPart,
@@ -64,6 +69,8 @@ export interface KeptMediaOrder {
   ids: string[];
   /** Whether the user moved some of the fetched media. */
   moved: boolean;
+  /** The parts or paragraphs the user moved some to, by their ids. */
+  places?: Record<string, MediaMovedPlace>;
   section: MediaSectionIdentifier;
 }
 

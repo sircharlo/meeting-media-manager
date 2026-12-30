@@ -22,14 +22,24 @@
       :next="isNextZoomPart"
       :part="zoomPart"
     />
+    <MediaPartMenu
+      v-if="listedPlace && selectedDateObject"
+      :day="selectedDateObject"
+      :live="live"
+      :place="listedPlace"
+      :section-id="sectionId"
+      :title="title"
+      :zoom-part="zoomPart"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
-import type { MeetingProgramPart } from 'src/types';
+import type { MediaSectionIdentifier, MeetingProgramPart } from 'src/types';
 
 import { storeToRefs } from 'pinia';
 import { FOOTNOTE_TARGET_PARAGRAPH } from 'src/constants/jw';
+import { getTitledParts, type ListedPlace } from 'src/helpers/media-place';
 import { getProgramPart } from 'src/helpers/meeting-program';
 import { canShowZoomParts } from 'src/helpers/zoom-on-tv';
 import { formatZoomPartName, type ZoomPartEntry } from 'src/helpers/zoom-parts';
@@ -38,6 +48,7 @@ import { useZoomOnTvStore } from 'stores/zoom-on-tv';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
+import MediaPartMenu from './MediaPartMenu.vue';
 import ZoomPartButton from './ZoomPartButton.vue';
 
 const props = defineProps<{
@@ -45,6 +56,7 @@ const props = defineProps<{
   other?: boolean;
   paragraphs?: string;
   part?: MeetingProgramPart;
+  sectionId: MediaSectionIdentifier;
   /** The part, when it can be shown from Zoom. */
   zoomPart?: ZoomPartEntry;
 }>();
@@ -59,6 +71,18 @@ const live = computed(
     !!selectedDateObject.value &&
     zoomOnTv.isLive(selectedDateObject.value, props.zoomPart.part),
 );
+
+// What its menu is about: none for a part the workbook doesn't name.
+const listedPlace = computed<ListedPlace | undefined>(() => {
+  const { other, paragraphs } = props;
+  if (other || paragraphs) return { other, paragraphs };
+  const part =
+    props.part ??
+    getTitledParts(selectedDateObject.value).find(
+      (titled) => titled.part === props.zoomPart?.part,
+    );
+  return part && { part };
+});
 
 const title = computed(() => {
   if (props.part) return props.part.title;
