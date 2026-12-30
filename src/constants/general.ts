@@ -12,6 +12,7 @@ export const DOWNLOAD_ROW_AUTO_COLLAPSE_MS = 4000;
 // useMediaListSize.
 export const COMPACT_MEDIA_LIST_WIDTH = 640;
 export const TINY_MEDIA_LIST_WIDTH = 420;
+export const MINIMAL_MEDIA_LIST_WIDTH = 260;
 
 // v-ripple options for a native <button>. The browser already turns Enter
 // and Space into a click, so v-ripple's own key handling (Enter by default)

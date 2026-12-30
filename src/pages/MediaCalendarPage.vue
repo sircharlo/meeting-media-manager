@@ -76,7 +76,10 @@
   </q-dialog>
   <q-page
     ref="page"
-    :class="{ 'media-list--compact': isCompact }"
+    :class="{
+      'media-list--compact': isCompact,
+      'media-list--minimal': isMinimal,
+    }"
     padding
     @dragenter="dropActive"
     @dragover="dropActive"
@@ -401,7 +404,7 @@ useMeta({ title: t('titles.meetingMedia') });
 
 const mediaFilter = ref<null | string | undefined>('');
 const page = useTemplateRef<QPage>('page');
-const { isCompact } = provideMediaListSize(
+const { isCompact, isMinimal } = provideMediaListSize(
   () => page.value?.$el as HTMLElement | undefined,
 );
 const mediaFilterInput = useTemplateRef<QInput>('mediaFilterInput');

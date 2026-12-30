@@ -1,6 +1,7 @@
 import { useElementSize, useWindowSize } from '@vueuse/core';
 import {
   COMPACT_MEDIA_LIST_WIDTH,
+  MINIMAL_MEDIA_LIST_WIDTH,
   TINY_MEDIA_LIST_WIDTH,
 } from 'src/constants/general';
 import { computed, inject, type InjectionKey, provide, type Ref } from 'vue';
@@ -13,7 +14,9 @@ const getSize = (width: Readonly<Ref<number>>) => {
   const isCompact = computed(() => width.value < COMPACT_MEDIA_LIST_WIDTH);
   /** Smaller still, for the titles to keep some room. */
   const isTiny = computed(() => width.value < TINY_MEDIA_LIST_WIDTH);
-  return { isCompact, isTiny };
+  /** No room for thumbnails: only the titles and buttons. */
+  const isMinimal = computed(() => width.value < MINIMAL_MEDIA_LIST_WIDTH);
+  return { isCompact, isMinimal, isTiny };
 };
 
 /**

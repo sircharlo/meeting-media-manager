@@ -1549,6 +1549,19 @@ body.body--dark .media-tag--song .media-tag__value {
   }
 }
 
+// Next to nothing left, as in the narrowest window with the timer panel: the
+// titles matter more than the pictures.
+.media-list--minimal .media-section {
+  .q-avatar,
+  .col-shrink:has(> .media-thumbnail-frame) {
+    display: none;
+  }
+
+  .q-btn--rounded {
+    padding: 4px 6px;
+  }
+}
+
 // Quasar keeps a drawer above the footer, however narrow the footer is. The
 // class is on the drawer's content.
 .q-drawer:has(> .timer-dock--full-height) {
