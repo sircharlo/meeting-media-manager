@@ -1,29 +1,36 @@
 <template>
   <div
-    :aria-label="t('resize-timer-panel')"
-    aria-orientation="vertical"
-    :aria-valuemax="maxWidth"
-    :aria-valuemin="MIN_TIMER_PANEL_WIDTH"
-    :aria-valuenow="panelWidth"
     class="timer-panel-resizer"
     :class="{ 'timer-panel-resizer--dragging': dragStart }"
-    role="separator"
-    tabindex="0"
-    @dblclick="resetWidth"
-    @keydown.left.prevent="setWidth(panelWidth + KEY_STEP)"
-    @keydown.right.prevent="setWidth(panelWidth - KEY_STEP)"
-    @lostpointercapture="stopDrag"
-    @pointerdown.left.prevent="startDrag"
-    @pointermove="drag"
   >
-    <q-tooltip
-      v-if="!dragStart"
-      anchor="center left"
-      :delay="700"
-      self="center right"
+    <!-- For the keyboard; the edge itself is dragged. -->
+    <input
+      :aria-label="t('resize-timer-panel')"
+      class="timer-panel-resizer__range"
+      :max="maxWidth"
+      :min="MIN_TIMER_PANEL_WIDTH"
+      :step="KEY_STEP"
+      type="range"
+      :value="panelWidth"
+      @input="onInput"
+    />
+    <div
+      aria-hidden="true"
+      class="timer-panel-resizer__edge"
+      @dblclick="resetWidth"
+      @lostpointercapture="stopDrag"
+      @pointerdown.left.prevent="startDrag"
+      @pointermove="drag"
     >
-      {{ t('resize-timer-panel') }}
-    </q-tooltip>
+      <q-tooltip
+        v-if="!dragStart"
+        anchor="center left"
+        :delay="700"
+        self="center right"
+      >
+        {{ t('resize-timer-panel') }}
+      </q-tooltip>
+    </div>
   </div>
 </template>
 
@@ -33,7 +40,6 @@ import { MIN_TIMER_PANEL_WIDTH } from 'src/constants/timer-panel';
 import { onBeforeUnmount, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-// The panel's edge: dragged, or moved with the arrow keys.
 const KEY_STEP = 20;
 
 const { t } = useI18n();
@@ -62,6 +68,10 @@ const drag = (event: PointerEvent) => {
   dragWidth(dragStart.value.width + dragStart.value.x - event.clientX);
 };
 
+const onInput = (event: Event) => {
+  setWidth(Number((event.target as HTMLInputElement).value));
+};
+
 const stopDrag = () => {
   dragStart.value = null;
   finishDrag();
@@ -73,16 +83,20 @@ onBeforeUnmount(cancelDrag);
 <style scoped>
 .timer-panel-resizer {
   bottom: 0;
-  cursor: ew-resize;
   left: 0;
   position: absolute;
   top: 0;
-  touch-action: none;
   width: 8px;
   z-index: 1;
 }
 
-.timer-panel-resizer::before {
+.timer-panel-resizer__edge {
+  cursor: ew-resize;
+  height: 100%;
+  touch-action: none;
+}
+
+.timer-panel-resizer__edge::before {
   background: var(--q-primary);
   bottom: 0;
   content: '';
@@ -94,13 +108,18 @@ onBeforeUnmount(cancelDrag);
   width: 3px;
 }
 
-.timer-panel-resizer:hover::before,
-.timer-panel-resizer:focus-visible::before,
-.timer-panel-resizer--dragging::before {
+.timer-panel-resizer:hover .timer-panel-resizer__edge::before,
+.timer-panel-resizer__range:focus-visible + .timer-panel-resizer__edge::before,
+.timer-panel-resizer--dragging .timer-panel-resizer__edge::before {
   opacity: 1;
 }
 
-.timer-panel-resizer:focus-visible {
-  outline: none;
+.timer-panel-resizer__range {
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  width: 1px;
 }
 </style>

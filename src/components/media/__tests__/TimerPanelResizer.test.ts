@@ -1,4 +1,4 @@
-import { mount } from '@vue/test-utils';
+import { mount, type VueWrapper } from '@vue/test-utils';
 import { installQuasarPlugin } from 'app/test/vitest/helpers/install-quasar-plugin';
 import { installPinia } from 'app/test/vitest/mocks/pinia';
 import { useTimerPanel } from 'src/composables/useTimerPanel';
@@ -22,14 +22,17 @@ const setWindowWidth = async (width: number) => {
   await nextTick();
 };
 
+const edge = (wrapper: VueWrapper) =>
+  wrapper.find('.timer-panel-resizer__edge');
+
 const mountResizer = () => {
   const wrapper = mount(TimerPanelResizer);
-  wrapper.element.setPointerCapture = vi.fn();
+  edge(wrapper).element.setPointerCapture = vi.fn();
   return wrapper;
 };
 
-const width = (wrapper: ReturnType<typeof mountResizer>) =>
-  Number(wrapper.attributes('aria-valuenow'));
+const width = (wrapper: VueWrapper) =>
+  Number(wrapper.find('input').element.value);
 
 beforeEach(async () => {
   useAppSettingsStore().timerPanelWidth = DEFAULT_TIMER_PANEL_WIDTH;
@@ -40,19 +43,19 @@ describe('TimerPanelResizer', () => {
   it('follows the pointer, and remembers where it was left', async () => {
     const wrapper = mountResizer();
 
-    await wrapper.trigger('pointerdown', { button: 0, clientX: 1000 });
-    await wrapper.trigger('pointermove', { clientX: 900 });
+    await edge(wrapper).trigger('pointerdown', { button: 0, clientX: 1000 });
+    await edge(wrapper).trigger('pointermove', { clientX: 900 });
     expect(width(wrapper)).toBe(DEFAULT_TIMER_PANEL_WIDTH + 100);
     expect(useAppSettingsStore().timerPanelWidth).toBe(
       DEFAULT_TIMER_PANEL_WIDTH,
     );
 
-    await wrapper.trigger('lostpointercapture');
+    await edge(wrapper).trigger('lostpointercapture');
     expect(useAppSettingsStore().timerPanelWidth).toBe(
       DEFAULT_TIMER_PANEL_WIDTH + 100,
     );
 
-    await wrapper.trigger('pointermove', { clientX: 500 });
+    await edge(wrapper).trigger('pointermove', { clientX: 500 });
     expect(width(wrapper)).toBe(DEFAULT_TIMER_PANEL_WIDTH + 100);
     wrapper.unmount();
   });
@@ -60,24 +63,21 @@ describe('TimerPanelResizer', () => {
   it('stays between the narrowest and widest', async () => {
     const wrapper = mountResizer();
 
-    await wrapper.trigger('pointerdown', { button: 0, clientX: 1000 });
-    await wrapper.trigger('pointermove', { clientX: 0 });
+    await edge(wrapper).trigger('pointerdown', { button: 0, clientX: 1000 });
+    await edge(wrapper).trigger('pointermove', { clientX: 0 });
     expect(width(wrapper)).toBe(MAX_TIMER_PANEL_WIDTH);
-    await wrapper.trigger('pointermove', { clientX: 1600 });
+    await edge(wrapper).trigger('pointermove', { clientX: 1600 });
     expect(width(wrapper)).toBe(MIN_TIMER_PANEL_WIDTH);
     wrapper.unmount();
   });
 
-  it('moves with the arrow keys, and goes back on a double-click', async () => {
+  it('can be set with the keyboard, and goes back on a double-click', async () => {
     const wrapper = mountResizer();
 
-    await wrapper.trigger('keydown', { key: 'ArrowLeft' });
-    expect(width(wrapper)).toBeGreaterThan(DEFAULT_TIMER_PANEL_WIDTH);
-    await wrapper.trigger('keydown', { key: 'ArrowRight' });
-    await wrapper.trigger('keydown', { key: 'ArrowRight' });
-    expect(width(wrapper)).toBeLessThan(DEFAULT_TIMER_PANEL_WIDTH);
+    await wrapper.find('input').setValue(400);
+    expect(useAppSettingsStore().timerPanelWidth).toBe(400);
 
-    await wrapper.trigger('dblclick');
+    await edge(wrapper).trigger('dblclick');
     expect(width(wrapper)).toBe(DEFAULT_TIMER_PANEL_WIDTH);
     wrapper.unmount();
   });

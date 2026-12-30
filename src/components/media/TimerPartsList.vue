@@ -419,6 +419,22 @@ const getPartStatusText = (part: MeetingPart) => {
   box-shadow: inset 3px 0 0 var(--q-positive);
 }
 
+.timer-parts-list :deep(.q-item__label) {
+  overflow-wrap: anywhere;
+}
+
+/* The part being timed has more buttons: below its name in a narrow panel. */
+@container timer-dock-list (max-width: 320px) {
+  .timer-parts-list__item--active {
+    flex-wrap: wrap;
+  }
+
+  .timer-parts-list__item--active :deep(.q-item__section--side:last-child) {
+    align-items: flex-end;
+    flex: 0 0 100%;
+  }
+}
+
 .timer-parts-list__section {
   background: color-mix(in srgb, var(--part-color) 16%, transparent);
 }
