@@ -13,7 +13,7 @@ Mabalin nga orasan ti M³ ti tunggal paset, iti iskrin a makita ti ispiker wenno
 - **Para iti gimong iti tengnga ti lawas**, alaen ti M³ dagiti paset manipud iti workbook iti gimong para iti dayta a lawas, agraman dagiti paulo ken kabayagda. No saanna a mabasa dagitoy, saludsodenna no mano ti paset ti tunggal seksion ken bingayenna dagiti minuto kadagitoy.
 - **Tapno baliwan ti kabayag ti paset**, usarem dagiti button-na a **+** ken **−**. Adda pakdaar a mangibaga kenka no saan a maitunos ti dagup dagiti paset iti oras ti seksion.
 - **Irugim ti paset** no mangrugin. Maysa laeng a click ti panagakar iti sumaruno.
-- **Tapno kanayon a makitam dagiti paset**, i-on-mo ti [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). Iti kasta, agtalinaed dagitoy iti kannawan ti window.
+- **Tapno kanayon a makitam dagiti paset**, i-on-mo ti [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). They then stay on the right of the window, in place of the timer button. Drag the panel's edge to change its width.
 - **Para iti espesial a programa**, piliem ti `app:add-custom-part`.
 
 Idulin ti M³ dagiti oras ti tunggal aldaw. Mabalinmo nga i-save dagitoy kas PDF a report iti isu met laeng a lugar.
