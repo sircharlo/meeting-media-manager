@@ -4,6 +4,7 @@ import { mount } from '@vue/test-utils';
 import { installQuasarPlugin } from 'app/test/vitest/helpers/install-quasar-plugin';
 import { installPinia } from 'app/test/vitest/mocks/pinia';
 import { defaultSettings } from 'src/constants/settings';
+import { MOVE_MEDIA_EVENT } from 'src/helpers/media-place';
 import {
   clearMediaUndoHistory,
   undoMediaListChange,
@@ -204,6 +205,28 @@ describe('MediaMoveMenuItem', () => {
     await openSubmenu(wrapper);
 
     expect(menuLabels()).toEqual(['Section B', 'Section C']);
+
+    wrapper.unmount();
+  });
+
+  it('asks for a part on a day divided into parts', async () => {
+    const day = useCurrentStateStore().selectedDateObject;
+    if (!day) throw new Error('No day');
+    day.mediaSections.push({ config: { uniqueId: 'wt' }, items: [] });
+    const asked = vi.fn();
+    globalThis.addEventListener(
+      MOVE_MEDIA_EVENT,
+      (event) => asked((event as CustomEvent).detail),
+      { once: true },
+    );
+    const wrapper = mount(MediaMoveMenuItem, {
+      attachTo: document.body,
+      props: { mediaIds: ['a1', 'b1'] },
+    });
+
+    expect(wrapper.text()).toContain('Move to');
+    await wrapper.get('.q-item').trigger('click');
+    expect(asked).toHaveBeenCalledWith(['a1', 'b1']);
 
     wrapper.unmount();
   });

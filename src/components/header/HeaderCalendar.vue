@@ -99,6 +99,9 @@
       @before-show="handleImportMenuBeforeShow"
     >
       <q-list class="list-primary" role="menu">
+        <q-item-label v-if="placeTitle" class="text-weight-bold" header>
+          {{ t('add-to-place', { place: placeTitle }) }}
+        </q-item-label>
         <q-item-label header>{{ t('from-jw-org') }}</q-item-label>
         <q-item
           v-close-popup
@@ -505,6 +508,7 @@ import {
   getJwMediaInfo,
   getPubMediaLinks,
 } from 'src/helpers/jw-media';
+import { forgetMovedPlace, hasMovedPlace } from 'src/helpers/media-order';
 import { addMediaInPlace } from 'src/helpers/media-place';
 import { trackMediaListChange } from 'src/helpers/media-undo';
 import { findVersionsOfVideo } from 'src/helpers/media-versions';
@@ -551,6 +555,9 @@ const {
 } = storeToRefs(currentState);
 
 const section = ref<MediaSectionIdentifier | undefined>();
+// Where in that section, when a part's own menu asked for it, and its title.
+const placeToAddTo = ref<MediaPlace | undefined>();
+const placeTitle = ref('');
 const datePickerActive = ref(false);
 
 // Screenshot reproducibility: the demo congregation's meeting day is always
@@ -640,12 +647,12 @@ const pendingImport = ref<null | PendingImport>(null);
 
 const openFileImportDialog = () => {
   globalThis.dispatchEvent(
-    new CustomEvent<{ section: MediaSectionIdentifier | undefined }>(
-      'openFileImportDialog',
-      {
-        detail: { section: section.value },
-      },
-    ),
+    new CustomEvent<{
+      place?: MediaPlace;
+      section: MediaSectionIdentifier | undefined;
+    }>('openFileImportDialog', {
+      detail: { place: placeToAddTo.value, section: section.value },
+    }),
   );
 };
 
@@ -762,7 +769,11 @@ const importMenu = useTemplateRef<QMenu>('importMenu');
 // only clear `section` in the latter case.
 let sectionExplicitlySet = false;
 
-const openImportMenu = (newSection?: MediaSectionIdentifier) => {
+const openImportMenu = (
+  newSection?: MediaSectionIdentifier,
+  place?: MediaPlace,
+  title = '',
+) => {
   // Always reflects exactly what triggered this open: a specific section's
   // own "add media" button sets it, the generic (not-tied-to-any-section)
   // trigger passes nothing and correctly clears any section left over from
@@ -770,6 +781,8 @@ const openImportMenu = (newSection?: MediaSectionIdentifier) => {
   // clearing it again on click (as this used to), is what lets a
   // specific-section open skip the redundant section-picker prompt below.
   section.value = newSection;
+  placeToAddTo.value = place;
+  placeTitle.value = title;
   sectionExplicitlySet = !!newSection;
   importMenu.value?.show();
 };
@@ -780,20 +793,29 @@ const handleImportMenuBeforeShow = () => {
     return;
   }
   section.value = undefined;
+  placeToAddTo.value = undefined;
+  placeTitle.value = '';
 };
 
 useEventListener<CustomEvent<{ section: MediaSectionIdentifier | undefined }>>(
   globalThis,
   'openSongPicker',
   (e) => {
+    placeToAddTo.value = undefined;
     openSongPicker(e.detail?.section);
   },
   { passive: true },
 );
-useEventListener<CustomEvent<{ section: MediaSectionIdentifier | undefined }>>(
+useEventListener<
+  CustomEvent<{
+    place?: MediaPlace;
+    section: MediaSectionIdentifier | undefined;
+    title?: string;
+  }>
+>(
   globalThis,
   'openImportMenu',
-  (e) => openImportMenu(e.detail?.section),
+  (e) => openImportMenu(e.detail?.section, e.detail?.place, e.detail?.title),
   { passive: true },
 );
 useEventListener<
@@ -850,7 +872,7 @@ const mediaSortCanBeReset = computed<boolean>(() => {
       }),
     ) ?? false;
 
-  if (hasSectionChange) {
+  if (hasSectionChange || allMedia.some(hasMovedPlace)) {
     return true;
   }
 
@@ -930,6 +952,7 @@ const resetDayOrder = () => {
     if (!sectionData?.items || !sectionData.config) return;
 
     sectionData.items.forEach((item) => {
+      forgetMovedPlace(item);
       // If item has originalSection and it's different from current section, it needs to be moved
       if (
         item.originalSection &&
@@ -1053,6 +1076,7 @@ const handleSectionSelected = async (
   place?: MediaPlace,
 ) => {
   section.value = selectedSection;
+  placeToAddTo.value = place;
   showSectionPicker.value = false;
 
   if (pendingImport.value) {
@@ -1133,7 +1157,7 @@ const handleImport = async (
       'imported-media';
     await processPendingImport(
       targetSection,
-      type === 'jw-playlist' ? playlistPlace : undefined,
+      type === 'jw-playlist' ? playlistPlace : placeToAddTo.value,
     );
     pendingImport.value = null;
   }
@@ -1417,6 +1441,7 @@ watchImmediate(
     // Set default section to pt (public talk) for normal WE meetings
     const isNormalWeMeeting = isWeMeetingDay(newDate) && !isCoWeek(newDate);
     section.value = isNormalWeMeeting ? 'pt' : undefined;
+    placeToAddTo.value = undefined;
   },
 );
 </script>

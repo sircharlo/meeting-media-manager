@@ -164,6 +164,13 @@
       :files="pendingFiles"
       @section-selected="handleSectionSelected"
     />
+    <DialogSectionPicker
+      v-model="showMovePicker"
+      dialog-id="move-media-picker"
+      :files="[]"
+      moving
+      @section-selected="moveMediaTo"
+    />
     <DialogPdfPageSelection
       ref="pdfPageSelectionRef"
       dialog-id="media-calendar-pdf-page-selection"
@@ -278,7 +285,11 @@ import {
 import { sendKeyboardShortcut } from 'src/helpers/keyboard-shortcuts';
 import { executeLocalShortcut } from 'src/helpers/keyboardShortcuts';
 import { checkMediaPlayback } from 'src/helpers/media-conversion';
-import { addMediaInPlace } from 'src/helpers/media-place';
+import {
+  addMediaInPlace,
+  MOVE_MEDIA_EVENT,
+  moveMediaToPlace,
+} from 'src/helpers/media-place';
 import {
   addSection,
   defaultAdditionalSection,
@@ -1182,11 +1193,44 @@ const setAddTarget = (section?: MediaSectionIdentifier, place?: MediaPlace) => {
   placeToAddTo.value = place;
 };
 
-useEventListener<CustomEvent<{ section: MediaSectionIdentifier | undefined }>>(
+// The listed media the user is choosing another part or paragraph for.
+const showMovePicker = ref(false);
+const mediaIdsToMove = ref<string[]>([]);
+
+const moveMediaTo = (section: MediaSectionIdentifier, place?: MediaPlace) => {
+  const count = moveMediaToPlace(
+    selectedDateObject.value,
+    mediaIdsToMove.value,
+    section,
+    place,
+  );
+  mediaIdsToMove.value = [];
+  log('Moved media items to a place', 'mediaSections', 'log', {
+    count,
+    section,
+  });
+};
+
+useEventListener<CustomEvent<string[]>>(
+  globalThis,
+  MOVE_MEDIA_EVENT,
+  ({ detail }) => {
+    mediaIdsToMove.value = detail;
+    showMovePicker.value = true;
+  },
+  { passive: true },
+);
+
+useEventListener<
+  CustomEvent<{
+    place?: MediaPlace;
+    section: MediaSectionIdentifier | undefined;
+  }>
+>(
   globalThis,
   'openFileImportDialog',
   (e) => {
-    setAddTarget(e.detail.section);
+    setAddTarget(e.detail.section, e.detail.place);
     // Reset progress tracking when opening the dialog
     totalFiles.value = 0;
     currentFile.value = 0;
@@ -1239,7 +1283,10 @@ useEventListener<
       pendingFiles.value = files;
       showSectionPicker.value = true;
     } else {
-      setAddTarget(event.detail?.section);
+      const section = event.detail?.section;
+      // Files chosen in the dialog go where it was opened for.
+      const isDialogTarget = !!section && section === sectionToAddTo.value;
+      setAddTarget(section, isDialogTarget ? placeToAddTo.value : undefined);
       // For non-WE meetings or when section is already specified, process files directly
       addToFiles(files).catch((error) => {
         errorCatcher(error);

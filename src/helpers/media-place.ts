@@ -8,11 +8,20 @@ import type {
 
 import { FOOTNOTE_TARGET_PARAGRAPH } from 'src/constants/jw';
 import { isCoWeek } from 'src/helpers/date';
-import { findMediaSection } from 'src/helpers/media-sections';
-import { MEDIA_LIST_RESTORED_EVENT } from 'src/helpers/media-undo';
+import { forgetMovedPlace, insertMediaInOrder } from 'src/helpers/media-order';
 import {
+  findMediaSection,
+  saveWatchedMediaLayout,
+} from 'src/helpers/media-sections';
+import {
+  MEDIA_LIST_RESTORED_EVENT,
+  trackMediaListChange,
+} from 'src/helpers/media-undo';
+import {
+  getMediaPartPlaces,
   getMediaProgramPart,
   getPartSection,
+  type MediaPartPlace,
 } from 'src/helpers/meeting-program';
 import { getContentEnd } from 'src/helpers/zoom-parts';
 import { toRaw } from 'vue';
@@ -151,11 +160,29 @@ const getPlaceIndex = (
   return place.at === 'start' ? getStartIndex(items) : getContentEnd(items);
 };
 
+/** So that the meeting's media can go back to its own paragraph. */
+const keepOriginalTag = (item: MediaItem) => {
+  if (item.source === 'dynamic' && item.originalTag === undefined) {
+    item.originalTag = item.tag ?? null;
+  }
+};
+
+/** Whether the meeting's media is moved back to the part citing it. */
+const isOwnPart = (item: MediaItem, { begin, end }: MeetingProgramPart) =>
+  item.source === 'dynamic' &&
+  typeof item.sortOrderOriginal === 'number' &&
+  item.sortOrderOriginal >= begin &&
+  item.sortOrderOriginal <= end;
+
 /** A song is between the parts, whatever part it's put next to. */
 const joinPlace = (item: MediaItem, place: MediaPlace) => {
   if (isSong(item)) return;
-  if ('part' in place) item.partParagraph = place.part.end;
+  if ('part' in place) {
+    if (isOwnPart(item, place.part)) delete item.partParagraph;
+    else item.partParagraph = place.part.end;
+  }
   if ('paragraphs' in place) {
+    keepOriginalTag(item);
     item.tag = { type: 'paragraph', value: place.paragraphs };
   }
 };
@@ -190,4 +217,206 @@ export const addMediaInPlace = async <T>(
   // The list on screen keeps its own copy: it takes the day's again.
   globalThis.dispatchEvent(new CustomEvent(MEDIA_LIST_RESTORED_EVENT));
   return result;
+};
+
+// ---------------------------------------------------------------------------
+// Moving what's listed to another part or paragraph
+// ---------------------------------------------------------------------------
+
+/** Asks where to move some media: see MediaCalendarPage. */
+export const MOVE_MEDIA_EVENT = 'moveMediaToPlace';
+
+/** Whether a section has parts or paragraphs to move media to. */
+const isDivided = (day: DateInfo, sectionId: MediaSectionIdentifier) =>
+  sectionId === 'wt' || getMediaPlaceChoices(day, sectionId).length > 0;
+
+/** Whether the day's media goes with parts or paragraphs. */
+export const hasMediaPlaces = (day: DateInfo | null | undefined) =>
+  !!day?.mediaSections?.some(({ config }) => isDivided(day, config.uniqueId));
+
+/** Before or after all the parts, an item goes with none of them. */
+const leavePlace = (
+  item: MediaItem,
+  sectionId: MediaSectionIdentifier,
+  at: 'end' | 'start',
+) => {
+  if (isSong(item)) return;
+  if (sectionId === 'wt') {
+    if (!getParagraphs(item)) return;
+    keepOriginalTag(item);
+    delete item.tag;
+    return;
+  }
+  if (item.source === 'dynamic') {
+    // The meeting's media has a part of its own otherwise.
+    item.partParagraph = at === 'start' ? 0 : Number.MAX_SAFE_INTEGER;
+  } else {
+    delete item.partParagraph;
+  }
+};
+
+const saveMovedMedia = (day: DateInfo) => {
+  // The lists on screen keep their own copy: they take the day's again.
+  globalThis.dispatchEvent(new CustomEvent(MEDIA_LIST_RESTORED_EVENT));
+  const hasWatchedMedia = day.mediaSections.some(({ items }) =>
+    items?.some((item) => item.source === 'watched'),
+  );
+  if (hasWatchedMedia) void saveWatchedMediaLayout(day.mediaSections);
+};
+
+/**
+ * Moves media to a section, in a place of it.
+ * @param day The day
+ * @param uniqueIds The items to move: a group moves whole
+ * @param sectionId The section to move them to
+ * @param place The place there, or none for after what it has
+ * @returns How many items were moved
+ */
+export const moveMediaToPlace = (
+  day: DateInfo | null | undefined,
+  uniqueIds: readonly string[],
+  sectionId: MediaSectionIdentifier,
+  place?: MediaPlace,
+): number => {
+  const target = findMediaSection(day?.mediaSections ?? [], sectionId);
+  if (!day || !target) return 0;
+  const isMoved = (item: MediaItem) =>
+    uniqueIds.includes(item.uniqueId) &&
+    !item.hidden &&
+    item.type !== 'divider';
+  const moved = day.mediaSections.flatMap(({ items }) =>
+    (items ?? []).filter(isMoved),
+  );
+  if (!moved.length) return 0;
+
+  trackMediaListChange('move', () => {
+    for (const section of day.mediaSections) {
+      if (!section.items?.some(isMoved)) continue;
+      section.items = section.items.filter((item) => !isMoved(item));
+    }
+    const items = [...(target.items ?? [])];
+    const index = place ? getPlaceIndex(day, items, place) : items.length;
+    for (const item of moved) {
+      if (place && 'at' in place) leavePlace(item, sectionId, place.at);
+      else if (place) joinPlace(item, place);
+    }
+    items.splice(index, 0, ...moved);
+    target.items = items;
+    saveMovedMedia(day);
+  });
+  return moved.length;
+};
+
+const findListedItem = (day: DateInfo | null | undefined, uniqueId: string) => {
+  for (const section of day?.mediaSections ?? []) {
+    const item = section.items?.find((media) => media.uniqueId === uniqueId);
+    if (item) return { item, section };
+  }
+};
+
+/** Where the meeting gives a place to an item the user moved. */
+export interface OwnPlace {
+  paragraphs?: string;
+  part?: MeetingProgramPart;
+  sectionId: MediaSectionIdentifier;
+}
+
+/** The section the meeting's media belongs to: a group's is its items'. */
+const getOwnSectionId = (item: MediaItem) =>
+  item.children?.[0]?.originalSection ?? item.originalSection;
+
+/**
+ * The place the meeting gives an item.
+ * @returns None when it's there already, or isn't the meeting's media.
+ */
+export const getOwnPlace = (
+  day: DateInfo | null | undefined,
+  uniqueId: string,
+): OwnPlace | undefined => {
+  const found = findListedItem(day, uniqueId);
+  if (found?.item.source !== 'dynamic') return undefined;
+  const { item, section } = found;
+  const sectionId = getOwnSectionId(item) ?? section.config.uniqueId;
+  const own = { ...item };
+  forgetMovedPlace(own);
+  const paragraphs = sectionId === 'wt' ? getParagraphs(own) : undefined;
+  const part = sectionId === 'wt' ? undefined : getMediaProgramPart(day, own);
+  const isThere =
+    sectionId === section.config.uniqueId &&
+    item.partParagraph === undefined &&
+    getParagraphs(item) === getParagraphs(own);
+  return isThere ? undefined : { paragraphs, part, sectionId };
+};
+
+/** Puts the meeting's media the user moved back with its own part. */
+export const returnMediaToPlace = (
+  day: DateInfo | null | undefined,
+  uniqueId: string,
+) => {
+  const found = findListedItem(day, uniqueId);
+  if (!day || !found) return;
+  const { item, section: from } = found;
+  const ownSection = getOwnSectionId(item);
+  const target =
+    (ownSection && findMediaSection(day.mediaSections, ownSection)) || from;
+
+  trackMediaListChange('move', () => {
+    from.items = from.items?.filter((media) => media.uniqueId !== uniqueId);
+    forgetMovedPlace(item);
+    const items = [...(target.items ?? [])];
+    insertMediaInOrder(items, item);
+    target.items = items;
+    saveMovedMedia(day);
+  });
+};
+
+// ---------------------------------------------------------------------------
+// What's under a title of the list
+// ---------------------------------------------------------------------------
+
+/** What a title of the media list is for: see MediaPartLabel. */
+export type ListedPlace = Pick<MediaPartPlace, 'other' | 'paragraphs' | 'part'>;
+
+const isSamePlace = (place: ListedPlace, other: ListedPlace | undefined) =>
+  !!other &&
+  place.part?.part === other.part?.part &&
+  place.paragraphs === other.paragraphs &&
+  !!place.other === !!other.other;
+
+/** The media under a title of a section, shown and hidden. */
+export const getListedPlaceMedia = (
+  day: DateInfo | null | undefined,
+  sectionId: MediaSectionIdentifier,
+  place: ListedPlace,
+): { hidden: MediaItem[]; shown: MediaItem[] } => {
+  const items =
+    findMediaSection(day?.mediaSections ?? [], sectionId)?.items ?? [];
+  const shownPlaces = getMediaPartPlaces(day, items, sectionId);
+  // As if nothing was hidden, not even all of a group.
+  const allPlaces = getMediaPartPlaces(
+    day,
+    items.map((item) => ({ ...item, children: undefined, hidden: false })),
+    sectionId,
+  );
+  return {
+    hidden: items.filter(
+      ({ uniqueId }) =>
+        !shownPlaces[uniqueId] && isSamePlace(place, allPlaces[uniqueId]),
+    ),
+    shown: items.filter(({ uniqueId }) =>
+      isSamePlace(place, shownPlaces[uniqueId]),
+    ),
+  };
+};
+
+/** Shows hidden media again, and all of a group. */
+export const showMediaAgain = (items: MediaItem[]) => {
+  for (const item of items) {
+    item.hidden = false;
+    // Only some of a group's items hidden: the user hid them one by one.
+    if (item.children?.some((child) => !child.hidden)) continue;
+    item.children?.forEach((child) => {
+      child.hidden = false;
+    });
+  }
 };

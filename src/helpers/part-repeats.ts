@@ -1,7 +1,12 @@
 import type { DateInfo, MediaItem, MeetingProgramPart } from 'src/types';
 
 import { isCoWeek } from 'src/helpers/date';
-import { getKeptMediaOrder, insertMediaInOrder } from 'src/helpers/media-order';
+import {
+  forgetMovedPlace,
+  getKeptMediaOrder,
+  getMovedPlace,
+  insertMediaInOrder,
+} from 'src/helpers/media-order';
 import { getOrCreateMediaSection } from 'src/helpers/media-sections';
 import { getPartSection } from 'src/helpers/meeting-program';
 
@@ -24,6 +29,7 @@ const getUserState = (item: MediaItem): Partial<MediaItem> => ({
   note: item.note,
   repeat: item.repeat,
   title: item.title,
+  ...getMovedPlace(item),
 });
 
 const createRepeat = (item: MediaItem, part: MeetingProgramPart): MediaItem => {
@@ -36,6 +42,7 @@ const createRepeat = (item: MediaItem, part: MeetingProgramPart): MediaItem => {
   };
   delete repeat.citedAt;
   delete repeat.note;
+  forgetMovedPlace(repeat);
   // A refresh finds the original by it.
   delete repeat.pubMediaId;
   return repeat;

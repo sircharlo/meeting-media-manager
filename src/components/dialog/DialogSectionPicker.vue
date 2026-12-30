@@ -48,7 +48,7 @@
                     color="primary"
                     :disable="!isParagraph"
                     flat
-                    :label="t('add')"
+                    :label="t(moving ? 'move' : 'add')"
                     type="submit"
                   />
                 </form>
@@ -151,6 +151,8 @@ const props = defineProps<{
   dialogId: string;
   files: (File | string)[];
   modelValue: boolean;
+  /** For media already listed, to move it. */
+  moving?: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -302,6 +304,7 @@ const getAccentColor = (section: MediaSectionWithConfig) =>
 const titledParts = computed(() => getTitledParts(selectedDateObject.value));
 
 const title = computed(() => {
+  if (props.moving) return t('move-media-where');
   if (isWeMeetingDay(selectedDateObject.value?.date)) {
     return t('where-does-it-go');
   }

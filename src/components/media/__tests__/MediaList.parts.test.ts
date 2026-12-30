@@ -65,6 +65,7 @@ const mountList = () => {
         EmptyState: true,
         MediaGroup: true,
         MediaItem: true,
+        MediaPartMenu: true,
         MediaSectionHeader: true,
       },
     },
