@@ -13,9 +13,13 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - 🛠️ **Media List**: Ask whether the media added to a weekend meeting is for the public talk, already selected, or the Watchtower Study.
 - 🛠️ **Media List**: Add, move, hide or show again all the media of a part of the midweek meeting, or of a paragraph of the Watchtower Study, by right-clicking its title or with its **…** button. An item's **Move** menu moves it to any part or paragraph too, and returns the meeting's own media to where it was.
 - 🛠️ **Interface**: Keep text and icons easy to read in both the light and dark themes: the midweek sections' titles, blue text and buttons, fields and their icons, the timer's buttons, the selected group in the Settings, and the number of items in a group.
+- 🛠️ **Meeting Timer**: Give the sections in the timer's list of parts the same colors as in the media list, in both the light and dark themes.
+- 🛠️ **Meeting Timer**: Show only the icons of the timer panel's buttons when their labels don't fit, with their names on hover.
 
 ### 🐞 Bug Fixes
 
+- 🐞 **Meeting Timer**: Keep the timer panel in the main window as tall as the window, and stop it above the action island only when the window is too narrow for both.
+- 🐞 **Meeting Timer**: Keep the length of the counsel the same size as the other parts' lengths.
 - 🐞 **Media List**: Keep the order you gave a meeting's media when M³ checks for it again, when you refresh it, or when a file is added to the watched folder. What's new goes where it belongs among the rest.
 - 🐞 **Media List**: Keep the section whose **+** button you used when you drop a file in the window it opens, instead of asking for the section again.
 - 🐞 **Media List**: Keep the title, tag, start and end times, or other version of the file you choose for an item inside a group.

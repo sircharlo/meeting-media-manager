@@ -3,12 +3,13 @@
     bordered
     :breakpoint="0"
     class="timer-dock"
+    :class="{ 'timer-dock--full-height': fullHeight }"
     model-value
     no-swipe-close
     no-swipe-open
     overlay-behavior="never"
     side="right"
-    :width="340"
+    :width="TIMER_PANEL_WIDTH"
   >
     <div class="timer-dock__inner column no-wrap">
       <div class="timer-dock__header q-px-md q-pt-md q-pb-sm">
@@ -48,7 +49,7 @@
       </div>
 
       <div class="q-px-md q-pb-sm">
-        <TimerQuickControls />
+        <TimerQuickControls adaptive />
         <div
           v-if="timerRunning && aheadBehindText"
           class="text-center text-caption text-dark-grey q-mt-xs"
@@ -135,9 +136,15 @@ import { storeToRefs } from 'pinia';
 import useTimer from 'src/composables/useTimer';
 import { useTimerAheadBehindText } from 'src/composables/useTimerAheadBehindText';
 import { useTimerReportExport } from 'src/composables/useTimerReportExport';
+import { TIMER_PANEL_WIDTH } from 'src/constants/timer-panel';
 import { useCurrentStateStore } from 'stores/current-state';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+
+defineProps<{
+  /** Down to the bottom of the window, the action island being elsewhere. */
+  fullHeight?: boolean;
+}>();
 
 const { locale, t } = useI18n();
 

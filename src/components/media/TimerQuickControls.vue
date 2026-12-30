@@ -1,7 +1,11 @@
 <template>
   <div
+    ref="root"
     class="timer-quick-controls"
-    :class="{ 'timer-quick-controls--dense': dense }"
+    :class="{
+      'timer-quick-controls--dense': dense,
+      'timer-quick-controls--adaptive': adaptive,
+    }"
   >
     <div class="timer-quick-controls__status">
       <div class="timer-quick-controls__part ellipsis">
@@ -21,6 +25,7 @@
       </div>
     </div>
     <div
+      ref="buttons"
       class="timer-quick-controls__buttons row no-wrap q-gutter-xs justify-center"
     >
       <q-btn
@@ -29,26 +34,26 @@
         color="notice-positive"
         :disable="!canStart"
         icon="mmm-play"
-        :label="dense ? undefined : t('start')"
+        :label="iconOnly ? undefined : t('start')"
         no-caps
-        :round="dense"
+        :round="iconOnly"
         unelevated
         @click="startCurrentPart"
       >
-        <q-tooltip v-if="dense" :delay="500">{{ t('start') }}</q-tooltip>
+        <q-tooltip v-if="iconOnly" :delay="500">{{ t('start') }}</q-tooltip>
       </q-btn>
       <template v-else>
         <q-btn
           :aria-label="timerPaused ? t('resume') : t('pause')"
           :color="timerPaused ? 'notice-positive' : 'notice-warning'"
           :icon="timerPaused ? 'mmm-play' : 'mmm-pause'"
-          :label="dense ? undefined : timerPaused ? t('resume') : t('pause')"
+          :label="iconOnly ? undefined : timerPaused ? t('resume') : t('pause')"
           no-caps
-          :round="dense"
+          :round="iconOnly"
           unelevated
           @click="togglePause"
         >
-          <q-tooltip v-if="dense" :delay="500">
+          <q-tooltip v-if="iconOnly" :delay="500">
             {{ timerPaused ? t('resume') : t('pause') }}
           </q-tooltip>
         </q-btn>
@@ -56,13 +61,13 @@
           :aria-label="t('stop')"
           color="notice-negative"
           icon="mmm-stop"
-          :label="dense ? undefined : t('stop')"
+          :label="iconOnly ? undefined : t('stop')"
           no-caps
-          :round="dense"
+          :round="iconOnly"
           unelevated
           @click="stopTimer"
         >
-          <q-tooltip v-if="dense" :delay="500">{{ t('stop') }}</q-tooltip>
+          <q-tooltip v-if="iconOnly" :delay="500">{{ t('stop') }}</q-tooltip>
         </q-btn>
       </template>
       <q-btn
@@ -72,9 +77,9 @@
         :disable="!nextPart"
         flat
         icon="mmm-right"
-        :label="dense ? undefined : t('next-part')"
+        :label="iconOnly ? undefined : t('next-part')"
         no-caps
-        :round="dense"
+        :round="iconOnly"
         @click="startNextPart"
       >
         <q-tooltip :delay="500">
@@ -88,13 +93,18 @@
 </template>
 
 <script setup lang="ts">
+import { useResizeObserver } from '@vueuse/core';
 import useTimer from 'src/composables/useTimer';
-import { computed } from 'vue';
+import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-defineProps<{ dense?: boolean }>();
+const props = defineProps<{
+  /** Icons alone when the buttons don't fit with their labels. */
+  adaptive?: boolean;
+  dense?: boolean;
+}>();
 
-const { t } = useI18n();
+const { locale, t } = useI18n();
 
 const {
   currentPart,
@@ -124,6 +134,44 @@ const startCurrentPart = () => {
   }
   startNextPart();
 };
+
+// ---------------------------------------------------------------------------
+// Buttons without their labels, in a narrow panel
+// ---------------------------------------------------------------------------
+
+const root = useTemplateRef<HTMLElement>('root');
+const buttons = useTemplateRef<HTMLElement>('buttons');
+
+// The width the buttons need with their labels, when they don't fit.
+const missingWidth = ref(0);
+const iconOnly = computed(() => props.dense || missingWidth.value > 0);
+
+const measureButtons = () => {
+  const first = buttons.value?.firstElementChild?.getBoundingClientRect();
+  const last = buttons.value?.lastElementChild?.getBoundingClientRect();
+  if (!root.value || !first || !last) return;
+  const needed = Math.ceil(last.right - first.left);
+  if (needed > root.value.clientWidth) missingWidth.value = needed;
+};
+
+// With the labels first, which tells the width they need.
+const fitButtons = async () => {
+  if (!props.adaptive || props.dense) return;
+  missingWidth.value = 0;
+  await nextTick();
+  measureButtons();
+};
+
+useResizeObserver(root, () => {
+  if (!props.adaptive || props.dense) return;
+  if (!missingWidth.value) measureButtons();
+  else if ((root.value?.clientWidth ?? 0) >= missingWidth.value) {
+    missingWidth.value = 0;
+  }
+});
+
+// Other buttons, or other labels.
+watch([timerRunning, timerPaused, locale], fitButtons, { flush: 'post' });
 </script>
 
 <style scoped>
@@ -171,6 +219,18 @@ const startCurrentPart = () => {
 
 .timer-quick-controls__buttons {
   flex: 0 0 auto;
+}
+
+.timer-quick-controls--adaptive .timer-quick-controls__buttons {
+  /* The buttons keep the width of their labels, for it to be measured. */
+  :deep(.q-btn) {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  :deep(.q-btn__content) {
+    flex-wrap: nowrap;
+  }
 }
 
 /* A narrow button puts its label under its icon. The icon's margin, there

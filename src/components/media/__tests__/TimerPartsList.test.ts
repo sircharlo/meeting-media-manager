@@ -5,6 +5,8 @@ import { installQuasarPlugin } from 'app/test/vitest/helpers/install-quasar-plug
 import { installPinia } from 'app/test/vitest/mocks/pinia';
 import { defaultSettings } from 'src/constants/settings';
 import { isMeetingDay } from 'src/helpers/date';
+import { getSectionAccentColor } from 'src/helpers/media-sections';
+import { getCounselPart } from 'src/helpers/meeting-parts';
 import { useCongregationSettingsStore } from 'stores/congregation-settings';
 import { useCurrentStateStore } from 'stores/current-state';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -101,6 +103,57 @@ describe('TimerPartsList rows', () => {
 
     expect(buttonLabels(wrapper)).toContain('Increase duration');
     expect(buttonLabels(wrapper)).toContain('Decrease duration');
+    wrapper.unmount();
+  });
+
+  it("gives a section's header its color in the media list", async () => {
+    const timer = (await import('src/composables/useTimer')).default();
+    const options = timer.meetingPartsOptions as unknown as {
+      value: MeetingPartOption[];
+    };
+    options.value = [
+      { ...part, section: 'ayfm' },
+      { label: 'Talk', section: 'co', value: 'co-service-talk' },
+      { label: 'Mine', section: 'custom-timer-parts', value: 'custom-1' },
+    ];
+
+    const wrapper = mount(TimerPartsList);
+
+    const headers = wrapper.findAll('.q-item__label--header');
+    const colors = headers.map((header) =>
+      (header.element as HTMLElement).style.getPropertyValue('--part-color'),
+    );
+    expect(colors).toEqual([
+      getSectionAccentColor('ayfm'),
+      getSectionAccentColor('circuit-overseer'),
+      '',
+    ]);
+    wrapper.unmount();
+  });
+
+  it("shows the counsel's length like the other parts'", async () => {
+    const timer = (await import('src/composables/useTimer')).default();
+    const writable = timer as unknown as Record<string, { value: unknown }>;
+    const counsel = getCounselPart('ayfm-1');
+    Object.assign(writable.meetingPartsOptions ?? {}, {
+      value: [part, { label: 'Counsel', value: counsel }],
+    });
+    Object.assign(writable.partDurations ?? {}, {
+      value: { 'ayfm-1': 4, [counsel]: 1 },
+    });
+
+    const wrapper = mount(TimerPartsList);
+
+    const lengths = wrapper.findAll('.timer-parts-list__duration');
+    expect(lengths.map((length) => length.text())).toEqual([
+      '4 min.',
+      '1 min.',
+    ]);
+    // Neither has a size of its own.
+    for (const length of lengths) {
+      expect(length.classes()).not.toContain('text-caption');
+      expect(length.attributes('style') ?? '').not.toContain('font-size');
+    }
     wrapper.unmount();
   });
 
