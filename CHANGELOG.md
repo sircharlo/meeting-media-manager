@@ -6,6 +6,13 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 
 ## UPCOMING VERSION
 
+### 🛠️ Improvements and Tweaks
+
+- 🛠️ **Media List**: Choose the part of the midweek meeting, or the paragraph of the Watchtower Study, that the media you add goes with, instead of only its section. It stays with that part, under its title. **At the beginning** and **At the end** put it before or after all the parts.
+- 🛠️ **Media List**: Show the titles of the midweek meeting's parts that have no media too, whether or not Zoom is set up.
+- 🛠️ **Media List**: Ask whether the media added to a weekend meeting is for the public talk, already selected, or the Watchtower Study.
+- 🛠️ **Settings**: Keep the selected group, and the groups' icons, easy to read in dark mode.
+
 ### 🐞 Bug Fixes
 
 - 🐞 **Media List**: Keep the order you gave a meeting's media when M³ checks for it again, when you refresh it, or when a file is added to the watched folder. What's new goes where it belongs among the rest.

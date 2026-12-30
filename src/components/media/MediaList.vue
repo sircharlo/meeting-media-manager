@@ -238,6 +238,7 @@ import { storeToRefs } from 'pinia';
 import { useQuasar } from 'quasar';
 import { useMediaDragAndDrop } from 'src/composables/useMediaDragAndDrop';
 import { useMediaSection } from 'src/composables/useMediaSection';
+import { getTitledParts } from 'src/helpers/media-place';
 import {
   getSectionAccentColor,
   getTextColor,
@@ -359,7 +360,7 @@ interface SectionZoomParts {
 }
 
 // ---------------------------------------------------------------------------
-// The section's parts that can be shown from Zoom
+// The section's parts: their titles, and their buttons once Zoom is set up
 // ---------------------------------------------------------------------------
 
 function getPartStyle(item: MediaItemType) {
@@ -400,9 +401,16 @@ const readZoomParts = (): SectionZoomParts => {
     rows: [],
     unlisted: [],
   };
-  if (!canShowZoomParts(day)) return parts;
+  if (!day) return parts;
+  const canShow = canShowZoomParts(day);
+  const titledParts = new Set<string>(
+    getTitledParts(day).map(({ part }) => part),
+  );
   parts.entries = getDayZoomParts(day).filter(
-    ({ section }) => section === props.mediaList.config?.uniqueId,
+    ({ part, section }) =>
+      section === props.mediaList.config?.uniqueId &&
+      // Without Zoom, only their titles are shown.
+      (canShow || titledParts.has(part)),
   );
   parts.section = parts.entries.find(({ wholeSection }) => wholeSection);
 
@@ -448,7 +456,9 @@ const zoomParts = computed<SectionZoomParts>(() => {
 
 const nextZoomPart = computed(() => {
   const day = selectedDateObject.value;
-  if (!zoomParts.value.entries.length || !day) return undefined;
+  if (!zoomParts.value.entries.length || !canShowZoomParts(day)) {
+    return undefined;
+  }
   return getNextZoomPart(day)?.part;
 });
 
