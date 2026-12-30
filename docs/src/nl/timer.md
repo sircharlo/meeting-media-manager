@@ -13,7 +13,7 @@ M³ kan de tijd van elk onderdeel bijhouden, op een scherm dat de spreker ziet o
 - **Voor de doordeweekse vergadering** haalt M³ de onderdelen uit het werkboek van de week, met hun titels en tijden. Als dat niet lukt, vraagt M³ hoeveel onderdelen elke sectie heeft en verdeelt het de minuten erover.
 - **Verander de duur van een onderdeel** met de knoppen **+** en **−**. Een waarschuwing laat je weten wanneer de tijden van de onderdelen in een sectie niet kloppen.
 - **Start een onderdeel** wanneer het begint. Het volgende start je met één klik.
-- **Wil je de onderdelen altijd zien**, zet dan [`app:timerDockedPanel`](/settings-guide#timer-docked-panel) aan. Ze blijven dan rechts in het venster staan.
+- **Wil je de onderdelen altijd zien**, zet dan [`app:timerDockedPanel`](/settings-guide#timer-docked-panel) aan. They then stay on the right of the window, in place of the timer button. Drag the panel's edge to change its width.
 - **Kies voor een speciaal programma** `app:add-custom-part`.
 
 M³ bewaart de tijden van elke dag. Je kunt ze op dezelfde plek opslaan als pdf-rapport.

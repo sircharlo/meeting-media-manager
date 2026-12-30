@@ -13,7 +13,7 @@ M³ 可以为每个节目计时，并显示在讲者能看到的屏幕或讲台�
 - **对于周中聚会**，M³ 会从当周的聚会手册读取各个节目，包括标题和时长。如果无法读取，M³ 会询问每个部分有几个节目，并把时间分配给这些节目。
 - **要更改节目的时长**，请使用它的 **+** 和 **−** 按钮。如果一个部分中各个节目的时间加起来不对，会出现警告。
 - 节目开始时，**启动它的计时**。只需点击一下，就能进入下一个节目。
-- **要一直看到各个节目**，请开启[`app:timerDockedPanel`](/settings-guide#timer-docked-panel)。这样，它们会一直显示在窗口右侧。
+- **要一直看到各个节目**，请开启[`app:timerDockedPanel`](/settings-guide#timer-docked-panel)。They then stay on the right of the window, in place of the timer button. Drag the panel's edge to change its width.
 - **对于特别节目**，请选择`app:add-custom-part`。
 
 M³ 会保留每天的计时记录。你可以在同一个地方把它们保存为 PDF 报告。

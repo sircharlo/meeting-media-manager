@@ -13,7 +13,7 @@ Az M³ mérni tudja az egyes programrészek idejét, és megjeleníti egy olyan 
 - **A hét közbeni összejövetelnél** az M³ a heti munkafüzetből veszi a programrészeket, a címükkel és a hosszukkal együtt. Ha nem tudja beolvasni őket, megkérdezi, hány programrész van az egyes szakaszokban, és elosztja közöttük a perceket.
 - **Egy programrész hosszának módosításához** használja a **+** és a **−** gombját. Figyelmeztetés jelzi, ha egy szakasz programrészeinek az ideje nem jön ki pontosan.
 - **Indítson el egy programrészt**, amikor elkezdődik. A következő már csak egy kattintás.
-- **Ha mindig látni szeretné a programrészeket**, kapcsolja be az [`app:timerDockedPanel`](/settings-guide#timer-docked-panel) beállítást. Ekkor az ablak jobb oldalán maradnak.
+- **Ha mindig látni szeretné a programrészeket**, kapcsolja be az [`app:timerDockedPanel`](/settings-guide#timer-docked-panel) beállítást. They then stay on the right of the window, in place of the timer button. Drag the panel's edge to change its width.
 - **Különleges programhoz** válassza az `app:add-custom-part` lehetőséget.
 
 Az M³ megőrzi az egyes napok időadatait. Ugyanitt PDF-jelentésként is mentheti őket.
