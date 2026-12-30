@@ -143,6 +143,12 @@ export interface MediaItem {
   versions?: MediaVersions;
 }
 
+/** Where the user adds media in a section: see src/helpers/media-place.ts. */
+export type MediaPlace =
+  | { at: 'end' | 'start' }
+  | { paragraphs: string }
+  | { part: MeetingProgramPart };
+
 /**
  * The media window telling the main window where its media is: `time` (in
  * seconds), read at `at` (Date.now() in the media window, the same clock).
@@ -154,12 +160,6 @@ export interface MediaPositionReport {
 
 /** What the Prepare view (MediaPrepareDialog) shows a media item as. */
 export type MediaPrepareKind = 'audio' | 'image' | 'video';
-
-/** Where the user adds media in a section: see src/helpers/media-place.ts. */
-export type MediaPlace =
-  | { at: 'end' | 'start' }
-  | { paragraphs: string }
-  | { part: MeetingProgramPart };
 
 export interface MediaSection {
   bgColor?: string;

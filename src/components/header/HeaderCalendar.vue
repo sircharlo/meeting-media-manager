@@ -505,8 +505,8 @@ import {
   getJwMediaInfo,
   getPubMediaLinks,
 } from 'src/helpers/jw-media';
-import { trackMediaListChange } from 'src/helpers/media-undo';
 import { addMediaInPlace } from 'src/helpers/media-place';
+import { trackMediaListChange } from 'src/helpers/media-undo';
 import { findVersionsOfVideo } from 'src/helpers/media-versions';
 import { withPendingSectionImport } from 'src/helpers/pending-section-imports';
 import { getSpecialWeek } from 'src/helpers/special-weeks';

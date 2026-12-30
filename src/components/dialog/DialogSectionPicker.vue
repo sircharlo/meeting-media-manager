@@ -16,15 +16,14 @@
             :key="section.config?.uniqueId"
             class="col-12 q-mt-sm"
           >
-            <div
+            <fieldset
               v-if="hasPlaces(section)"
-              :aria-label="getSectionLabel(section)"
-              role="group"
+              class="places"
               :style="{ '--part-color': getAccentColor(section) }"
             >
-              <div class="media-part-label text-weight-bold q-px-sm q-pb-xs">
+              <legend class="media-part-label text-weight-bold q-px-sm q-pb-xs">
                 {{ getSectionLabel(section) }}
-              </div>
+              </legend>
               <q-btn
                 v-for="row in getRows(section)"
                 :key="row.key"
@@ -68,7 +67,7 @@
                   type="submit"
                 />
               </form>
-            </div>
+            </fieldset>
             <q-btn
               v-else
               class="section-btn"
@@ -112,8 +111,8 @@ import type {
   MediaSectionWithConfig,
 } from 'src/types';
 
-import BaseDialog from 'components/dialog/BaseDialog.vue';
 import { useEventListener } from '@vueuse/core';
+import BaseDialog from 'components/dialog/BaseDialog.vue';
 import { storeToRefs } from 'pinia';
 import { useQuasar } from 'quasar';
 import { getMeetingSections } from 'src/constants/media';
@@ -344,6 +343,13 @@ watch(dialogValue, (isOpen) => {
 .section-picker-list {
   max-height: 70vh;
   overflow-y: auto;
+}
+
+.places {
+  border: 0;
+  margin: 0;
+  min-width: 0;
+  padding: 0;
 }
 
 .place-btn {
