@@ -239,12 +239,12 @@ describe('MediaList parts shown from Zoom', () => {
     expect(children[0]?.textContent).toMatch(/6\. No Media.*7\. A Talk/);
   });
 
-  it('leaves the list as it was without Zoom', () => {
+  it('lists every part without Zoom too, with no buttons', () => {
     settings().zoomEnable = false;
     const wrapper = mountList();
-    expect(rows(wrapper)).toEqual([]);
+    expect(rows(wrapper)).toEqual([expect.stringContaining('6. No Media')]);
     expect(wrapper.findAll('.zoom-part-button')).toHaveLength(0);
-    expect(headings(wrapper)).toHaveLength(2);
+    expect(headings(wrapper)).toHaveLength(3);
   });
 
   it("shows Zoom on the TV, then the media display again, from a part's title", async () => {
