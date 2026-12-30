@@ -13,7 +13,7 @@ E nehenehe tā M³ e fāito i te taime o te tuha’a tāta’itahi, i ni’a i t
 - **Nō te putuputura’a Orara’a ’e tāvinira’a Kerisetiano**, e rave M³ i te mau tuha’a i roto i te puta ’ohipa o te hepetoma, ’e tō rātou upo’o parau ’e te maoro. Mai te mea ’aita e ti’a ’ia tai’o i te reira, e ui ’oia e hia tuha’a i roto i te tuha’a rahi tāta’itahi ’e e ’ōpere i te mau minuti i rotopū i te reira.
 - **Nō te taui i te maoro o te hō’ē tuha’a**, ’a fa’a’ohipa i tōna nā pitopito **+** ’e **−**. E fa’a’ite te hō’ē fa’aarara’a iā ’oe ’ia ’ore te mau tuha’a e tū’ati i te taime o te tuha’a rahi.
 - **’A ha’amata i te hō’ē tuha’a** i te taime e ha’amata ai te reira. Hō’ē noa patara’a nō te haere i te tuha’a i muri nei.
-- **Nō te ’ite noa i te mau tuha’a**, ’a fa’atupu i te fa’anahora’a [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). They then stay on the right of the window, in place of the timer button. Drag the panel's edge to change its width.
+- **Nō te ’ite noa i te mau tuha’a**, ’a fa’atupu i te fa’anahora’a [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). E vai noa ïa te reira i te pae ’atau o te ha’amāramarama, ’ei mono i te pitopito taime. ’A huti i te hiti o te mātini nō te taui i tōna aano.
 - **Nō te hō’ē porotarama ta’a ’ē**, ’a mā’iti i `app:add-custom-part`.
 
 E tāpe’a M³ i te mau taime o te mahana tāta’itahi. E nehenehe tā ’oe e vaiiho i te reira ’ei tāpura taime PDF, i taua vāhi ra.

@@ -13,7 +13,7 @@ M³는 각 파트의 시간을 재서 연사가 볼 수 있는 화면이나 연�
 - **평일 집회**의 경우 M³가 그 주의 집회 교재에서 파트를 제목 및 길이와 함께 가져옵니다. 읽을 수 없으면 각 섹션에 파트가 몇 개인지 묻고 시간을 파트에 나누어 배정합니다.
 - **파트의 길이를 바꾸려면** 파트의 **+** 버튼과 **−** 버튼을 사용하십시오. 섹션의 파트 시간을 더한 값이 맞지 않으면 경고가 표시됩니다.
 - 파트가 시작되면 **타이머를 시작하십시오**. 다음 파트는 클릭 한 번으로 시작할 수 있습니다.
-- **파트를 항상 보려면** [`app:timerDockedPanel`](/settings-guide#timer-docked-panel)를 켜십시오. They then stay on the right of the window, in place of the timer button. Drag the panel's edge to change its width.
+- **파트를 항상 보려면** [`app:timerDockedPanel`](/settings-guide#timer-docked-panel)를 켜십시오. 그러면 타이머 버튼 대신 파트가 창 오른쪽에 계속 표시됩니다. 패널 가장자리를 드래그하면 너비를 변경할 수 있습니다.
 - **특별 프로그램의 경우** `app:add-custom-part`를 선택하십시오.
 
 M³는 날짜별로 시간 기록을 보관합니다. 같은 곳에서 PDF 보고서로 저장할 수 있습니다.

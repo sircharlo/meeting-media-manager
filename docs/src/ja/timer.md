@@ -13,7 +13,7 @@ M³は各パートの時間を計り，話し手に見える画面や演台の�
 - **週日の集会**では，M³がその週の集会ワークブックからパートをタイトルや長さと一緒に読み込みます。読み込めない場合は，各セクションにパートがいくつあるかを尋ね，それぞれのパートに時間を割り振ります。
 - **パートの長さを変えるには**，「**+**」と「**−**」のボタンを使います。セクションの各パートの合計時間が合わないと，警告が表示されます。
 - パートが始まったら，**タイマーを開始します**。次のパートへはワンクリックで進めます。
-- **パートをいつも表示しておくには**，[`app:timerDockedPanel`](/settings-guide#timer-docked-panel)をオンにします。They then stay on the right of the window, in place of the timer button. Drag the panel's edge to change its width.
+- **パートをいつも表示しておくには**，[`app:timerDockedPanel`](/settings-guide#timer-docked-panel)をオンにします。すると，タイマーボタンの代わりに，ウィンドウの右側にいつも表示されます。パネルの端をドラッグすると幅を変更できます。
 - **特別なプログラムの場合**は，`app:add-custom-part`を選びます。
 
 M³は毎日の記録を保存します。同じ場所から，PDFのレポートとして保存できます。

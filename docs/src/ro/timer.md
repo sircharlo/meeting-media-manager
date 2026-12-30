@@ -13,7 +13,7 @@ M³ poate cronometra fiecare parte, pe un ecran pe care îl vede vorbitorul sau 
 - **Pentru întrunirea din timpul săptămânii**, M³ ia părțile din caietul pentru întrunire al săptămânii, cu titlurile și duratele lor. Dacă nu le poate citi, întreabă câte părți are fiecare secțiune și împarte minutele între ele.
 - **Ca să schimbi durata unei părți**, folosește butoanele ei **+** și **−**. Un avertisment îți spune când duratele părților dintr-o secțiune nu corespund cu timpul prevăzut.
 - **Pornește fiecare parte** când începe. Următoarea este la un clic distanță.
-- **Ca să vezi mereu părțile**, activează opțiunea [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). They then stay on the right of the window, in place of the timer button. Drag the panel's edge to change its width.
+- **Ca să vezi mereu părțile**, activează opțiunea [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). Atunci rămân în partea dreaptă a ferestrei, în locul butonului cronometrului. Trage de marginea panoului pentru a-i schimba lățimea.
 - **Pentru un program special**, alege `app:add-custom-part`.
 
 M³ păstrează timpii din fiecare zi. Îi poți salva din același loc ca raport PDF.

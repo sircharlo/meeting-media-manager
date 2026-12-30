@@ -13,7 +13,7 @@ M³ lahko meri čas posameznih točk na zaslonu, ki ga vidi govornik, ali na tab
 - **Za shod med tednom** M³ pridobi točke iz delovnega zvezka za tekoči teden, skupaj z njihovimi naslovi in trajanjem. Če teh podatkov ne more prebrati, te vpraša, koliko točk je v posameznem razdelku, nato pa mednje enakomerno razdeli razpoložljivi čas.
 - **Če želiš spremeniti trajanje točke**, uporabi gumba **+** in **−**. Opozorilo te obvesti, kadar seštevek trajanja točk ne ustreza času, dodeljenemu razdelku.
 - **Začni meriti čas**, ko se točka začne. Na naslednjo točko lahko preideš z enim klikom.
-- **Če želiš imeti seznam točk vedno pred očmi**, vklopi [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). They then stay on the right of the window, in place of the timer button. Drag the panel's edge to change its width.
+- **Če želiš imeti seznam točk vedno pred očmi**, vklopi [`app:timerDockedPanel`](/settings-guide#timer-docked-panel). Seznam bo nato stalno prikazan na desni strani okna namesto gumba časovnika. Povleci rob panela, da spremeniš njegovo širino.
 - **Za poseben program** izberi `app:add-custom-part`.
 
 M³ shrani zabeležene čase za vsak dan posebej. Na istem mestu jih lahko izvoziš kot poročilo PDF.
