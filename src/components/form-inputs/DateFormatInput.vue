@@ -21,11 +21,13 @@
         dense
         :disable="disable"
         hide-bottom-space
+        :hint="t('date-format-custom-explain')"
         :label="formatExample(model)"
         outlined
         spellcheck="false"
       />
-      <div class="text-caption">{{ t('date-format-custom-explain') }}</div>
+      <!-- The settings page's rows are labels: a click anywhere in one also
+           clicks its first field, which would open the list. -->
       <q-expansion-item
         dense
         dense-toggle
@@ -33,6 +35,7 @@
         header-class="bg-primary text-white"
         :label="t('date-format-tokens')"
         style="border-radius: 8px; overflow: hidden"
+        @click.prevent
       >
         <div v-for="group in DATE_FORMAT_CODES" :key="group[0]">
           <q-chip
@@ -43,7 +46,7 @@
             dense
             :disable="disable"
             outline
-            @click="addToModel(code)"
+            @click.prevent="addToModel(code)"
           >
             <q-tooltip>{{ code }}</q-tooltip>
             {{ formatExample(code) }}
