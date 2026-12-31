@@ -954,38 +954,19 @@ a {
   box-shadow: 0px 4px 24px 0px rgba(48, 117, 242, 0.4);
 }
 
-// How close the action island's buttons are, for it to fit the window: the
-// numbers are those of src/helpers/island-density.ts.
+// The numbers are those of src/helpers/island-overflow.ts.
 .action-island__buttons {
   column-gap: 16px;
   display: flex;
-}
+  position: relative;
 
-.action-island--compact {
-  padding-inline: 10px;
-
-  .action-island__buttons {
-    column-gap: 6px;
-
-    > .q-btn {
-      padding-inline: 8px;
-    }
-  }
-}
-
-.action-island--tight {
-  padding-inline: 8px;
-
-  .action-island__buttons {
-    column-gap: 4px;
-
-    > .q-btn {
-      padding-inline: 4px;
-    }
-
-    > .q-separator {
-      display: none;
-    }
+  // In the "More" menu: still there, as some of the buttons do more than show
+  // (the one for OBS Studio keeps its connection), and to be measured.
+  > .action-island__overflowing {
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    visibility: hidden;
   }
 }
 

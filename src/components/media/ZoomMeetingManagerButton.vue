@@ -46,6 +46,7 @@ import { errorCatcher } from 'src/helpers/error-catcher';
 import { getRendererPlatform } from 'src/helpers/fs';
 import { getZoomMeetingState, isAroundMeetingTime } from 'src/helpers/zoom';
 import { useCurrentStateStore } from 'stores/current-state';
+import { useHandAlertStore } from 'stores/hand-alert';
 import { useZoomStateStore } from 'stores/zoom-state';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -84,6 +85,7 @@ const zoomState = useZoomStateStore();
 // Not while the check only waits for the user's go-ahead: it isn't checking
 // anything yet.
 const { automationsPaused, checkingZoom, meeting } = storeToRefs(zoomState);
+const { raisedHands } = storeToRefs(useHandAlertStore());
 
 const zoomMeetingManagerPopup = defineModel<boolean>({ required: true });
 
@@ -99,6 +101,7 @@ const zoomStatus = computed<ZoomStatus>(() => {
 const { busy, classes, color, textColor } = useIslandButton(
   () => ISLAND_STATUSES[zoomStatus.value],
   zoomMeetingManagerPopup,
+  () => raisedHands.value.length > 0,
 );
 
 const enabled = computed(

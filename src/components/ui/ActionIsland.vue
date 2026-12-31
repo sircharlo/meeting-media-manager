@@ -2,28 +2,44 @@
   <div id="actionIsland" class="flex" style="justify-content: center">
     <q-chip
       class="action-island"
-      :class="`action-island--${density}`"
       color="primary"
       :ripple="false"
       rounded
       size="xl"
     >
       <div ref="buttons" class="action-island__buttons">
-        <DownloadStatus v-model="downloadPopup" />
-        <q-separator class="bg-semi-white-24" vertical />
-        <MusicButton v-model="musicPopup" />
-        <SubtitlesButton />
-        <ObsStatus v-model="obsPopup" />
-        <RecordingStatus v-model="recordingPopup" />
-        <TimerButton v-model="timerPopup" />
-        <RemoteViewButton v-model="remoteViewPopup" />
-        <q-separator class="bg-semi-white-24" vertical />
-        <MediaDisplayButton v-model="displayPopup" />
-        <ZoomMeetingManagerButton v-model="zoomMeetingManagerPopup" />
+        <DownloadStatus v-model="downloadPopup" v-bind="attrsOf('download')" />
+        <q-separator v-if="!hasMore" class="bg-semi-white-24" vertical />
+        <MusicButton v-model="musicPopup" v-bind="attrsOf('music')" />
+        <SubtitlesButton v-bind="attrsOf('subtitles')" />
+        <ObsStatus v-model="obsPopup" v-bind="attrsOf('obs')" />
+        <RecordingStatus
+          v-model="recordingPopup"
+          v-bind="attrsOf('recording')"
+        />
+        <TimerButton v-model="timerPopup" v-bind="attrsOf('timer')" />
+        <RemoteViewButton
+          v-model="remoteViewPopup"
+          v-bind="attrsOf('remoteView')"
+        />
+        <q-separator v-if="!hasMore" class="bg-semi-white-24" vertical />
+        <MediaDisplayButton
+          v-model="displayPopup"
+          v-bind="attrsOf('display')"
+        />
+        <ZoomMeetingManagerButton
+          v-model="zoomMeetingManagerPopup"
+          v-bind="attrsOf('zoom')"
+        />
         <template v-if="DevActionsButton">
-          <q-separator class="bg-semi-white-24" vertical />
-          <DevActionsButton v-model="devPopup" />
+          <q-separator v-if="!hasMore" class="bg-semi-white-24" vertical />
+          <DevActionsButton v-model="devPopup" v-bind="attrsOf('dev')" />
         </template>
+        <IslandMoreButton
+          v-if="hasMore"
+          :buttons="overflowingButtons"
+          @choose="openOverflowingButton"
+        />
       </div>
       <DialogDownloadsPopup v-model="downloadPopup" />
       <DialogBackgroundMusicPopup v-model="musicPopup" />
@@ -44,7 +60,7 @@
 </template>
 
 <script setup lang="ts">
-import { useResizeObserver, whenever } from '@vueuse/core';
+import { whenever } from '@vueuse/core';
 import DownloadStatus from 'components/media/DownloadStatus.vue';
 import MediaDisplayButton from 'components/media/MediaDisplayButton.vue';
 import MusicButton from 'components/media/MusicButton.vue';
@@ -54,16 +70,10 @@ import RemoteViewButton from 'components/media/RemoteViewButton.vue';
 import SubtitlesButton from 'components/media/SubtitlesButton.vue';
 import TimerButton from 'components/media/TimerButton.vue';
 import ZoomMeetingManagerButton from 'components/media/ZoomMeetingManagerButton.vue';
+import { useIslandOverflow } from 'src/composables/useIslandOverflow';
 import { useTimerPanel } from 'src/composables/useTimerPanel';
-import { getIslandDensity } from 'src/helpers/island-density';
 import { useZoomDisplaySetupStore } from 'stores/zoom-display-setup';
-import {
-  computed,
-  defineAsyncComponent,
-  ref,
-  useTemplateRef,
-  watch,
-} from 'vue';
+import { defineAsyncComponent, ref, useTemplateRef, watch } from 'vue';
 
 import DialogBackgroundMusicPopup from '../dialog/DialogBackgroundMusicPopup.vue';
 import DialogDisplayPopup from '../dialog/DialogDisplayPopup.vue';
@@ -73,6 +83,7 @@ import DialogRecordingPopup from '../dialog/DialogRecordingPopup.vue';
 import DialogRemoteViewPopup from '../dialog/DialogRemoteViewPopup.vue';
 import DialogTimerPopup from '../dialog/DialogTimerPopup.vue';
 import DialogZoomMeetingManagerPopup from '../dialog/DialogZoomMeetingManagerPopup.vue';
+import IslandMoreButton from './IslandMoreButton.vue';
 
 // The Dev actions button and its popup: dev builds only. Production builds
 // leave them out altogether, since import.meta.env.DEV is false there.
@@ -90,27 +101,9 @@ const { availableWidth = Infinity } = defineProps<{
   availableWidth?: number;
 }>();
 
-// Measured without the space around the buttons, which the density changes:
-// measuring what it decides could go back and forth between two of them.
 const buttons = useTemplateRef<HTMLElement>('buttons');
-const content = ref({ buttons: 0, contentWidth: 0, separators: 0 });
-
-useResizeObserver(buttons, () => {
-  if (!buttons.value) return;
-  const contents = [
-    ...buttons.value.querySelectorAll(':scope > .q-btn > .q-btn__content'),
-  ];
-  content.value = {
-    buttons: contents.length,
-    contentWidth: contents.reduce(
-      (total, element) => total + element.getBoundingClientRect().width,
-      0,
-    ),
-    separators: buttons.value.querySelectorAll(':scope > .q-separator').length,
-  };
-});
-
-const density = computed(() => getIslandDensity(availableWidth, content.value));
+const { attrsOf, hasMore, openOverflowingButton, overflowingButtons } =
+  useIslandOverflow(buttons, () => availableWidth);
 
 const { isTimerDocked } = useTimerPanel();
 const zoomDisplaySetup = useZoomDisplaySetupStore();
