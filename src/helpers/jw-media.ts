@@ -7714,14 +7714,14 @@ export const setUrlVariables = async (baseUrl: string | undefined) => {
 
     const pageConfig = new DOMParser()
       .parseFromString(homePage, 'text/html')
-      .querySelector('div#pageConfig');
+      .querySelector<HTMLElement>('div#pageConfig');
     if (!pageConfig) {
       resetUrlVariables();
       return;
     }
 
-    const mediatorUrl = pageConfig.getAttribute('data-mediator_url');
-    const pubMediaUrl = pageConfig.getAttribute('data-pubmedia_url');
+    const mediatorUrl = pageConfig.dataset.mediator_url;
+    const pubMediaUrl = pageConfig.dataset.pubmedia_url;
 
     if (mediatorUrl && isHttpsUrl(mediatorUrl)) {
       jwStore.urlVariables.mediator = mediatorUrl;
