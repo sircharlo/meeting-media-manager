@@ -274,6 +274,7 @@ export type SettingsItemType =
   | 'button'
   | 'color'
   | 'date'
+  | 'dateFormat'
   | 'list'
   | 'mediaSections'
   | 'path'

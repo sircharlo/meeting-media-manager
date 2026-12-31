@@ -2,6 +2,7 @@ import type { DateLocale } from 'quasar';
 
 import { localeOptions } from 'src/i18n';
 import { formatDate } from 'src/utils/date';
+import { camelToKebabCase } from 'src/utils/general';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
@@ -37,10 +38,12 @@ export function useLocale() {
   // falls back to another language's names, so the app's own are used.
   const getIntlFormatter = (options: Intl.DateTimeFormatOptions) => {
     try {
-      if (!Intl.DateTimeFormat.supportedLocalesOf(i18n.locale.value).length) {
+      // The app's own codes, such as ptPt, aren't language tags.
+      const languageTag = camelToKebabCase(i18n.locale.value);
+      if (!Intl.DateTimeFormat.supportedLocalesOf(languageTag).length) {
         return undefined;
       }
-      return new Intl.DateTimeFormat(i18n.locale.value, options);
+      return new Intl.DateTimeFormat(languageTag, options);
     } catch {
       // An invalid language tag.
       return undefined;
@@ -78,6 +81,7 @@ export function useLocale() {
     formatDayMonthRange,
     formatWeekdayDate,
     getDateLocale,
+    getIntlFormatter,
     localeObject,
     t,
   };
