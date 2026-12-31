@@ -346,6 +346,12 @@
                 >
                   {{ t(run.subgroup) }}
                 </q-item-label>
+                <div
+                  v-if="run.subgroup && te(`${run.subgroup}-explain`, 'en')"
+                  class="settings-subgroup-caption text-caption"
+                >
+                  {{ t(`${run.subgroup}-explain`) }}
+                </div>
                 <template
                   v-for="[settingId, item] in run.items"
                   :key="settingId"
@@ -405,6 +411,10 @@
                           <span v-else>{{ part.text }}</span>
                         </template>
                       </q-item-label>
+                      <SettingScreenBadges
+                        v-if="item.screens"
+                        :screens="item.screens"
+                      />
                       <q-item-label
                         v-if="
                           settingId === 'obsPassword' &&
@@ -527,6 +537,7 @@ import { useRouteParams } from '@vueuse/router';
 import BaseInput from 'components/form-inputs/BaseInput.vue';
 import RemoteViewAddresses from 'components/media/RemoteViewAddresses.vue';
 import GraphicsModeSetting from 'components/settings/GraphicsModeSetting.vue';
+import SettingScreenBadges from 'components/settings/SettingScreenBadges.vue';
 import SettingsMeetingChecklists from 'components/settings/SettingsMeetingChecklists.vue';
 import SettingsPinCard from 'components/settings/SettingsPinCard.vue';
 import SettingsPinGate from 'components/settings/SettingsPinGate.vue';
@@ -585,7 +596,7 @@ import {
 } from 'vue';
 import { I18nT, useI18n } from 'vue-i18n';
 
-const { t } = useI18n();
+const { t, te } = useI18n();
 useMeta({ title: t('settings') });
 
 const $q = useQuasar();
@@ -1071,6 +1082,7 @@ const settingMatchesFilter = (
     t(group.name),
     t(group.description),
     item.subgroup ? t(item.subgroup) : '',
+    ...(item.screens ?? []).map((screen) => t(screen)),
     isSharedSetting(settingId) ? t('shared-setting') : '',
     ...listOptionLabels(item),
   ];
@@ -1365,6 +1377,16 @@ watch(betaUpdatesEnabled, (enabled) => {
   font-weight: 650;
   letter-spacing: 0.02em;
   padding: 0.75rem 1rem 0.25rem;
+}
+
+/* Lines up with the title above it and the settings below. */
+.settings-subgroup-caption {
+  color: rgba(0, 0, 0, 0.6);
+  padding: 0 1rem 0.25rem;
+}
+
+body.body--dark .settings-subgroup-caption {
+  color: rgba(255, 255, 255, 0.7);
 }
 
 /* The setting a greyed-out one needs: in the note's own color, underlined. */
