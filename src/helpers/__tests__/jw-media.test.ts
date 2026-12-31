@@ -1828,6 +1828,51 @@ describe('jw-media helpers', () => {
     });
   });
 
+  it('finds the URLs in a whole page, and decodes them', async () => {
+    jwStore.urlVariables = {};
+    vi.mocked(fetchRaw).mockResolvedValue({
+      ok: true,
+      text: () =>
+        Promise.resolve(
+          `<!DOCTYPE html><html lang="en"><head><title>Home</title>
+            <script>const html = '<div id="pageConfig"></div>';</script></head>
+            <body><p>Not closed<div id="pageConfig" class="hidden"
+              data-mediator_url="https://b.jw-cdn.org/apis/mediator?a=1&amp;b=2"
+              data-pubmedia_url='https://b.jw-cdn.org/apis/pub-media'></div>
+            </body></html>`,
+        ),
+    } as Response);
+
+    const { setUrlVariables } = await import('../jw-media');
+    await setUrlVariables('jw.org');
+
+    expect(jwStore.urlVariables).toEqual({
+      base: 'jw.org',
+      mediator: 'https://b.jw-cdn.org/apis/mediator?a=1&b=2',
+      pubMedia: 'https://b.jw-cdn.org/apis/pub-media',
+    });
+  });
+
+  it.each([
+    ['no configuration', '<html><body><p>Hello</p></body></html>'],
+    ['no URLs', '<div id="pageConfig"></div>'],
+  ])('resets the url variables when the page has %s', async (_, html) => {
+    jwStore.urlVariables = {};
+    vi.mocked(fetchRaw).mockResolvedValue({
+      ok: true,
+      text: () => Promise.resolve(html),
+    } as Response);
+
+    const { setUrlVariables } = await import('../jw-media');
+    await setUrlVariables('jw.org');
+
+    expect(jwStore.urlVariables).toEqual({
+      base: 'jw.org',
+      mediator: '',
+      pubMedia: '',
+    });
+  });
+
   it('discards a scraped mediator URL that is not https and resets url variables', async () => {
     jwStore.urlVariables = {};
     vi.mocked(fetchRaw).mockResolvedValue({
