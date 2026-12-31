@@ -941,7 +941,7 @@ const invalidSettingsByGroup = computed(() => {
 
 interface SettingRun {
   items: [keyof SettingsItems, SettingsItem][];
-  subgroup?: SettingsItem['subgroup'];
+  subgroup: SettingsItem['subgroup'];
 }
 
 // Groups a category's settings into contiguous runs sharing the same
@@ -953,9 +953,8 @@ const getGroupRuns = (groupId: SettingsGroupKey): SettingRun[] => {
   for (const entry of filteredSettingsByGroup.value[groupId] || []) {
     const subgroup = entry[1].subgroup;
     const lastRun = runs.at(-1);
-    // Entries always carry a subgroup (getSettingSubgroups falls back to ''),
-    // so with no run yet this never matches undefined === undefined.
-    if (lastRun?.subgroup === subgroup) {
+    // The first settings may have no subgroup: that isn't a match with no run.
+    if (lastRun && lastRun.subgroup === subgroup) {
       lastRun.items.push(entry);
     } else {
       runs.push({ items: [entry], subgroup });
