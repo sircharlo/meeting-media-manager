@@ -23,10 +23,9 @@
         <q-item
           v-for="button in buttons"
           :key="button.id"
-          v-close-popup
           clickable
           :disable="button.disabled"
-          @click="emit('choose', button.id)"
+          @click="choose(button.id)"
         >
           <q-item-section avatar>
             <q-icon color="primary" :name="button.icon" />
@@ -64,4 +63,11 @@ const { t } = useI18n();
 
 const open = ref(false);
 const { color, textColor } = useIslandButton('normal', open);
+
+// Not v-close-popup: the button chosen leaves the menu at once, and its item
+// is then no longer there to tell which menu to close.
+const choose = (id: IslandButtonId) => {
+  open.value = false;
+  emit('choose', id);
+};
 </script>
