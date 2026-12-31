@@ -69,7 +69,7 @@ export const settingsDefinitions: SettingsItems = {
   localDateFormat: {
     group: 'app',
     subgroup: 'interfaceDisplay',
-    type: 'text',
+    type: 'dateFormat',
   },
   darkMode: {
     group: 'app',

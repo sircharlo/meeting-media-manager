@@ -11,20 +11,14 @@
     <q-input
       v-model="model"
       class="q-pb-none bg-accent-100 error"
-      :class="settingId === 'localDateFormat' ? 'q-mb-xs' : ''"
-      :clearable="settingId === 'localDateFormat' || settingId === 'baseUrl'"
+      :clearable="settingId === 'baseUrl'"
       dense
       :disable="disable"
       :error="customError"
       hide-bottom-space
       v-bind="{
         ...$attrs,
-        label:
-          (settingId === 'localDateFormat'
-            ? model
-              ? getLocalDate(exampleDate, dateLocale, model)
-              : undefined
-            : label) || undefined,
+        label: label || undefined,
       }"
       outlined
       :rules="getRules(rules, currentSettings?.disableMediaFetching)"
@@ -43,30 +37,6 @@
       </template>
     </q-input>
   </div>
-  <q-expansion-item
-    v-if="settingId === 'localDateFormat'"
-    dense
-    dense-toggle
-    expand-icon-class="text-white"
-    header-class="bg-primary text-white"
-    :label="t('date-format-tokens')"
-    style="width: 240px; border-radius: 8px; overflow: hidden"
-  >
-    <div v-for="group in dateFormatTokenGroups" :key="group.type">
-      <q-chip
-        v-for="fmt in group.tokens"
-        :key="fmt"
-        clickable
-        color="primary"
-        dense
-        outline
-        @click="addToModel(fmt)"
-      >
-        <q-tooltip>{{ fmt }}</q-tooltip>
-        {{ getLocalDate(exampleDate, dateLocale, fmt) }}
-      </q-chip>
-    </div>
-  </q-expansion-item>
 </template>
 
 <script setup lang="ts">
@@ -77,9 +47,7 @@ import type {
 } from 'src/types';
 
 import { storeToRefs } from 'pinia';
-import { useLocale } from 'src/composables/useLocale';
 import { createTemporaryNotification } from 'src/helpers/notifications';
-import { getLocalDate } from 'src/utils/date';
 import { getRules, performActions } from 'src/utils/settings';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useJwStore } from 'stores/jw';
@@ -89,8 +57,6 @@ import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
 
-const { dateLocale } = useLocale();
-
 const obsState = useObsStateStore();
 const { obsConnectionState } = storeToRefs(obsState);
 
@@ -99,45 +65,11 @@ const { urlVariables } = storeToRefs(jwStore);
 
 const { currentSettings } = storeToRefs(useCurrentStateStore());
 
-const dateFormatTokens = [
-  'dd',
-  'ddd',
-  'dddd',
-  'D',
-  'DD',
-  'M',
-  'MM',
-  'MMM',
-  'MMMM',
-  'YY',
-  'YYYY',
-];
-
-const dateFormatTokenGroups = computed(() => {
-  const groups: Record<string, string[]> = {};
-  for (const fmt of dateFormatTokens) {
-    const match = /[A-Za-z]/.exec(fmt);
-    const key = match ? match[0] : fmt;
-    groups[key] ??= [];
-    groups[key].push(fmt);
-  }
-  return Object.entries(groups).map(([type, tokens]) => ({ tokens, type }));
-});
-
-const currentYear = new Date().getFullYear();
-const currentMonth = new Date().getMonth();
-
-const exampleDate = new Date(currentYear, currentMonth, 1);
-
 // Clearing the Website is the way back to jw.org: it's never used as a
 // fallback for a different Website, so it's set explicitly here, and
 // MainLayout's change confirmation tells the user before it applies.
 const onClear = () => {
   if (props.settingId === 'baseUrl') model.value = 'jw.org';
-};
-
-const addToModel = (value: string) => {
-  model.value = (model.value ?? '') + value;
 };
 
 const customError = computed(

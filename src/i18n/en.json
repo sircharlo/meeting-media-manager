@@ -209,6 +209,8 @@
   "dark": "Dark",
   "darkMode": "Theme preference",
   "darkMode-explain": "Force the app to use light or dark mode, or use the system default",
+  "date-format-custom": "Custom",
+  "date-format-custom-explain": "Type a date format, or click the examples to add them. The date above shows the result.",
   "date-format-tokens": "Date format examples",
   "days-long": "Sunday_Monday_Tuesday_Wednesday_Thursday_Friday_Saturday",
   "days-short": "Sun_Mon_Tue_Wed_Thu_Fri_Sat",

@@ -23,6 +23,12 @@
     :rules="item.rules"
     :setting-id="settingId"
   />
+  <DateFormatInput
+    v-else-if="item.type === 'dateFormat'"
+    v-model="model"
+    :disable="disable"
+    v-bind="$attrs"
+  />
   <FolderInput
     v-else-if="item.type === 'path'"
     v-model="model"
@@ -94,6 +100,7 @@
 import type { SettingsItem, SettingsValues } from 'src/types';
 
 import ColorInput from 'components/form-inputs/ColorInput.vue';
+import DateFormatInput from 'components/form-inputs/DateFormatInput.vue';
 import DateInput from 'components/form-inputs/DateInput.vue';
 import FolderInput from 'components/form-inputs/FolderInput.vue';
 import MediaSectionsInput from 'components/form-inputs/MediaSectionsInput.vue';
