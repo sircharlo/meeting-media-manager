@@ -79,11 +79,28 @@ describe('DateFormatInput', () => {
     expect(mounted.findComponent(QInput).exists()).toBe(true);
 
     await mounted.findComponent(QInput).find('input').setValue('YYYY ');
-    mounted
+    await mounted
       .findComponent(QExpansionItem)
       .findAllComponents(QChip)[2]
-      ?.vm.$emit('click');
-    await nextTick();
+      ?.trigger('click');
     expect(mounted.props('modelValue')).toBe('YYYY dddd');
+  });
+
+  // The settings page's rows are labels: they would click the list otherwise.
+  it('leaves the list closed when the examples are clicked', () => {
+    const examples = mountInput('D/M/YY').findComponent(QExpansionItem);
+    const click = (element: Element) => {
+      const event = new MouseEvent('click', {
+        bubbles: true,
+        cancelable: true,
+      });
+      element.dispatchEvent(event);
+      return event;
+    };
+
+    const chip = examples.findComponent(QChip);
+    expect(click(chip.element).defaultPrevented).toBe(true);
+    const header = examples.find('.q-item');
+    expect(click(header.element).defaultPrevented).toBe(true);
   });
 });
