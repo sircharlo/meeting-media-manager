@@ -982,12 +982,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@intlify/bundle-utils@npm:11.2.10":
-  version: 11.2.10
-  resolution: "@intlify/bundle-utils@npm:11.2.10"
+"@intlify/bundle-utils@npm:11.3.0":
+  version: 11.3.0
+  resolution: "@intlify/bundle-utils@npm:11.3.0"
   dependencies:
-    "@intlify/message-compiler": "npm:~11.5.0"
-    "@intlify/shared": "npm:~11.5.0"
+    "@intlify/message-compiler": "npm:~11.6.0"
+    "@intlify/shared": "npm:~11.6.0"
     acorn: "npm:^8.8.2"
     esbuild: "npm:^0.25.4 || ^0.26.0 || ^0.27.0 || ^0.28.0"
     jsonc-eslint-parser: "npm:^3.0.0"
@@ -998,7 +998,7 @@ __metadata:
       optional: true
     vue-i18n:
       optional: true
-  checksum: 10c0/df437ba16fe3e078aa609bb2304060b4efe1bfb16837d5ab7e96052793a06d8f629baa4707e1a033885502f465bd32f99958ac8ef141fd14a5e4a03acb18fa1c
+  checksum: 10c0/5efe24a06b19d5782022c97b9acb7d5ffc8d2a7f628a74976a32d17859ee890af95fc8ab37532b40c29dd8dc1c773f1bc094a380ecb38d78bff063ef88f22219
   languageName: node
   linkType: hard
 
@@ -1033,20 +1033,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@intlify/message-compiler@npm:~11.5.0":
-  version: 11.5.2
-  resolution: "@intlify/message-compiler@npm:11.5.2"
+"@intlify/message-compiler@npm:~11.6.0":
+  version: 11.6.0
+  resolution: "@intlify/message-compiler@npm:11.6.0"
   dependencies:
-    "@intlify/shared": "npm:11.5.2"
+    "@intlify/shared": "npm:11.6.0"
     source-map-js: "npm:^1.2.2"
-  checksum: 10c0/e0a7416886949fb2e16ffd8fcefb928dd250583bb330dbecbde257a9f2b9ab3ac6a4af0c804baf199f67685c913a615d682607a1c44baeb32e8a8a773b195dea
+  checksum: 10c0/361cde59dcb898b9c5f642877da1dd7295ab4750677a47e5523b543f719791f5ddf9da884c6afc93e253fa6b5e2f1f07c84474de9c64c6fd3f53a4114fa25e43
   languageName: node
   linkType: hard
 
-"@intlify/shared@npm:11.5.2, @intlify/shared@npm:~11.5.0":
-  version: 11.5.2
-  resolution: "@intlify/shared@npm:11.5.2"
-  checksum: 10c0/28c257555dab31b8843770940b5a0e2b4779603bdbf19e29c21d966aeb76ab7d97daa995801b9b0d7e1205e88b26f1ce11b6d002e0820006b115ed90fe5b8fcb
+"@intlify/shared@npm:11.6.0, @intlify/shared@npm:~11.6.0":
+  version: 11.6.0
+  resolution: "@intlify/shared@npm:11.6.0"
+  checksum: 10c0/c0e7235af22fcfa0699029d88f3c9e1812786d17bc37a35f62936e7f50fbc0dd1e5a1f3429fe1718b698bec681b2f10ae150a946c3026c4abacafb7711bc480f
   languageName: node
   linkType: hard
 
@@ -1057,12 +1057,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@intlify/unplugin-vue-i18n@npm:^11.2.10":
-  version: 11.2.10
-  resolution: "@intlify/unplugin-vue-i18n@npm:11.2.10"
+"@intlify/unplugin-vue-i18n@npm:^11.3.0":
+  version: 11.3.0
+  resolution: "@intlify/unplugin-vue-i18n@npm:11.3.0"
   dependencies:
-    "@intlify/bundle-utils": "npm:11.2.10"
-    "@intlify/shared": "npm:~11.5.0"
+    "@intlify/bundle-utils": "npm:11.3.0"
+    "@intlify/shared": "npm:~11.6.0"
     "@intlify/vue-i18n-extensions": "npm:^9.0.0"
     "@rollup/pluginutils": "npm:^5.1.0"
     debug: "npm:^4.3.3"
@@ -1083,7 +1083,7 @@ __metadata:
       optional: true
     vue-i18n:
       optional: true
-  checksum: 10c0/97e705309ee3c4f3827bc507e5c2f980ffd6454d6ba180ed120b40b20012901b593a76c9adc94ecee4f84cf5fd12ecd35602180f6625661c0b3ad0a3f14be413
+  checksum: 10c0/10c6b15461e58f36e34fc873a7e4398855e237466a55a3932237567b1b01b90759be10c736ece293c5012da4a905fa6efea9c8e74160be07b6541301d8a1ec5a
   languageName: node
   linkType: hard
 
@@ -7953,7 +7953,7 @@ __metadata:
     "@fontsource-variable/noto-serif": "npm:^6.0.0"
     "@formkit/drag-and-drop": "npm:^0.9.0"
     "@intlify/message-compiler": "npm:11.7.1"
-    "@intlify/unplugin-vue-i18n": "npm:^11.2.10"
+    "@intlify/unplugin-vue-i18n": "npm:^11.3.0"
     "@numairawan/video-duration": "npm:^1.0.0"
     "@pinia/testing": "npm:^2.0.3"
     "@quasar/app-vite": "npm:^3.11.0"
