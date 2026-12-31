@@ -13,7 +13,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - 🛠️ **Media List**: Ask whether the media added to a weekend meeting is for the public talk, already selected, or the Watchtower Study.
 - 🛠️ **Media List**: Add, move, hide or show again all the media of a part of the midweek meeting, or of a paragraph of the Watchtower Study, by right-clicking its title or with its **…** button. An item's **Move** menu moves it to any part or paragraph too, and returns the meeting's own media to where it was.
 - 🛠️ **Media List**: Drag media onto the title of a part or paragraph to move it there, even when it has no media. Media dropped among a part's media goes with that part.
-- 🛠️ **Interface**: Fit the action island in narrow windows, with its buttons closer together, so that none of them ends up outside of the window.
+- 🛠️ **Interface**: Fit the action island in narrow windows: the buttons that don't fit go in a **…** menu. The media display's button, those in use (music, a timer, a recording, a raised hand) and those used last stay in the island.
 - 🛠️ **Media List**: Make the media list more compact when it's narrow, such as beside Zoom or the timer panel, with smaller pictures and less space around them, to leave more room for the titles.
 - 🛠️ **Settings**: Choose the date format from a list of real dates, starting with the way your language writes them. **Custom** is there for any other format, and keeps the one you already use.
 - 🛠️ **Interface**: Keep text and icons easy to read in both the light and dark themes: the midweek sections' titles, blue text and buttons, fields and their icons, the timer's buttons, the selected group in the Settings, and the number of items in a group.

@@ -1,3 +1,4 @@
+import type { IslandButtonId } from 'src/constants/island-buttons';
 import type {
   GraphicsMode,
   ScreenPreferences,
@@ -39,6 +40,8 @@ interface Store {
    * default "full").
    */
   graphicsModeUserChosen: boolean;
+  /** The action island's buttons, the one used last first. */
+  islandButtonsUsed: IslandButtonId[];
   migrations: string[];
   screenPreferences: ScreenPreferences;
   /**
@@ -116,6 +119,7 @@ export const useAppSettingsStore = defineStore('app-settings', {
     graphicsMode: 'full',
     graphicsModeMigrationNotice: false,
     graphicsModeUserChosen: false,
+    islandButtonsUsed: [],
     migrations: [],
     screenPreferences: { preferredScreenNumber: 0, preferWindowed: false },
     snapConnectReminderDismissed: {},

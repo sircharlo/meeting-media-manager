@@ -79,14 +79,16 @@ const { isTimerDocked } = useTimerPanel();
 
 const timerPopup = defineModel<boolean>({ required: true });
 
+// The time of the part being timed, empty while there's none.
+const timerDisplay = ref<string>('');
+
 const { classes, color, textColor } = useIslandButton(
   computed<IslandButtonStatus>(() =>
     timerWindowVisible.value ? 'normal' : 'off',
   ),
   timerPopup,
+  () => !!timerDisplay.value,
 );
-
-const timerDisplay = ref<string>('');
 
 const hoverControlsEnabled = computed(
   () => !!currentSettings.value?.timerIslandHoverControls,

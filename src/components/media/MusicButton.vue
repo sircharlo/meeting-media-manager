@@ -71,7 +71,11 @@ const status = computed<IslandButtonStatus>(() => {
   return 'normal';
 });
 
-const { busy, classes, color, textColor } = useIslandButton(status, musicPopup);
+const { busy, classes, color, textColor } = useIslandButton(
+  status,
+  musicPopup,
+  musicPlaying,
+);
 
 // The button's content (icon-only vs icon+status text of varying length)
 // changes width whenever playback state changes - starting/playing/
