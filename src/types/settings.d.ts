@@ -191,8 +191,11 @@ export interface SettingsItem {
   order?: number;
   platforms?: string[];
   rules?: SettingsItemRule[];
+  /** The screens it affects, shown as badges beside those that affect others. */
+  screens?: SettingsItemScreen[];
   step?: number;
-  subgroup: SettingsItemSubgroup;
+  /** The title of its card, if it has one. */
+  subgroup?: SettingsItemSubgroup;
   type: SettingsItemType;
   unless?: (keyof SettingsValues)[] | keyof SettingsValues;
 }
@@ -231,6 +234,8 @@ export type SettingsItemRule =
 
 export type SettingsItems = Record<keyof SettingsValues, SettingsItem>;
 
+export type SettingsItemScreen = 'mainWindow' | 'remoteView' | 'timerWindow';
+
 export type SettingsItemSubgroup =
   | 'addMediaButton'
   | 'cache'
@@ -256,6 +261,7 @@ export type SettingsItemSubgroup =
   | 'quickActions'
   | 'remoteParticipants'
   | 'remoteViewAccess'
+  | 'remoteViewAppearance'
   | 'remoteViewDisplay'
   | 'remoteViewNetwork'
   | 'setupWizard'
@@ -263,9 +269,11 @@ export type SettingsItemSubgroup =
   | 'specialDates'
   | 'startup'
   | 'subtitles'
-  | 'timerColors'
-  | 'timerCountdown'
-  | 'timerDisplay'
+  | 'timerClock'
+  | 'timerMainWindow'
+  | 'timerParts'
+  | 'timerWindow'
+  | 'timerWindowColors'
   | 'undo'
   | 'zoomIntegration'
   | 'zoomMeetingManager';

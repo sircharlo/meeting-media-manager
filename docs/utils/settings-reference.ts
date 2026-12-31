@@ -173,7 +173,7 @@ const getCards = (
   const cards: Card[] = [];
   for (const [id, item] of Object.entries(settingsDefinitions)) {
     if (item.group !== group || item.hidden) continue;
-    for (const title of toList(item.subgroup)) {
+    for (const title of toList(item.subgroup ?? '')) {
       let card = cards.find((c) => c.title === title);
       if (!card) {
         const anchor =
