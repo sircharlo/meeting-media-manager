@@ -62,7 +62,6 @@
     "@vueuse/router": "^15.1.0",
     "buffer": "^6.0.3",
     "check-disk-space": "^4.0.0",
-    "cheerio": "^1.2.0",
     "chokidar": "^6.0.1",
     "countries-and-timezones": "^3.13.0",
     "dompurify": "^3.5.2",

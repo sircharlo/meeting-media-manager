@@ -7712,17 +7712,16 @@ export const setUrlVariables = async (baseUrl: string | undefined) => {
       return;
     }
 
-    const { load } = await import('cheerio');
-    const $ = load(homePage);
-    const div = $('div#pageConfig');
-    if (!div?.[0]?.attribs) {
+    const pageConfig = new DOMParser()
+      .parseFromString(homePage, 'text/html')
+      .querySelector('div#pageConfig');
+    if (!pageConfig) {
       resetUrlVariables();
       return;
     }
 
-    const attributes = { ...div?.[0]?.attribs };
-    const mediatorUrl = attributes['data-mediator_url'];
-    const pubMediaUrl = attributes['data-pubmedia_url'];
+    const mediatorUrl = pageConfig.getAttribute('data-mediator_url');
+    const pubMediaUrl = pageConfig.getAttribute('data-pubmedia_url');
 
     if (mediatorUrl && isHttpsUrl(mediatorUrl)) {
       jwStore.urlVariables.mediator = mediatorUrl;
