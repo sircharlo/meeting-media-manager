@@ -28,6 +28,17 @@ updates:
         applies-to: version-updates
         patterns:
           - '@sentry/*-plugin'
+      # Released together: separate PRs tested in one merge queue batch leave
+      # an outdated yarn.lock, which fails the install (#12065 and #12066).
+      # Not the major versions, as Mergify merges grouped updates by itself.
+      vue-i18n:
+        applies-to: version-updates
+        patterns:
+          - 'vue-i18n'
+          - '@intlify/*'
+        update-types:
+          - 'minor'
+          - 'patch'
     ignore:
       # TypeScript 7.x is ignored for now: 7.0 ships no JS API, which
       # typescript-eslint and vue-tsc load TypeScript through, and Quasar/Vue
