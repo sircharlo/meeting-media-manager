@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import {
-  createAudioOutputRecovery,
+  createPlaybackRecovery,
   isAudioOutputError,
-} from '../audio-output-recovery';
+} from '../playback-recovery';
 
 const AUDIO_RENDERER_ERROR = {
   code: 3,
@@ -16,7 +16,7 @@ const failedElement = (error: MediaError | null, currentTime = 42.5) =>
     load: ReturnType<typeof vi.fn>;
   };
 
-describe('audio output recovery', () => {
+describe('playback recovery', () => {
   it.each([
     [AUDIO_RENDERER_ERROR, true],
     [{ code: 3, message: 'PIPELINE_ERROR_DECODE: format error' }, false],
@@ -27,18 +27,38 @@ describe('audio output recovery', () => {
   });
 
   it('loads the element again to resume where it was, once per load', () => {
-    const recovery = createAudioOutputRecovery();
+    const recovery = createPlaybackRecovery();
     const element = failedElement(AUDIO_RENDERER_ERROR);
 
-    expect(recovery.recover(element)).toEqual({ attempt: 1, resumeAt: 42.5 });
+    expect(recovery.recover(element)).toEqual({
+      attempt: 1,
+      cause: 'audio-output',
+      resumeAt: 42.5,
+    });
     expect(element.load).toHaveBeenCalledOnce();
     expect(recovery.takeResumeTime(element)).toBe(42.5);
     // Any later load (seeking back to the start, say) starts as usual.
     expect(recovery.takeResumeTime(element)).toBeNull();
   });
 
+  // MMM-V2-3MH: the graphics process crashed while it decoded the video.
+  it.each([
+    'PipelineStatus::PIPELINE_ERROR_DISCONNECTED: video decode error!',
+    'PipelineStatus::PIPELINE_ERROR_DECODE: video decode error!',
+  ])('resumes a video whose graphics process crashed: %s', (message) => {
+    const recovery = createPlaybackRecovery();
+    const element = failedElement({ code: 3, message } as MediaError);
+
+    expect(recovery.recover(element)).toEqual({
+      attempt: 1,
+      cause: 'video-decoder',
+      resumeAt: 42.5,
+    });
+    expect(element.load).toHaveBeenCalledOnce();
+  });
+
   it('stops trying after a couple of failures of the same playback', () => {
-    const recovery = createAudioOutputRecovery();
+    const recovery = createPlaybackRecovery();
     const element = failedElement(AUDIO_RENDERER_ERROR);
 
     expect(recovery.recover(element)?.attempt).toBe(1);
@@ -53,7 +73,7 @@ describe('audio output recovery', () => {
   });
 
   it('leaves other playback errors alone', () => {
-    const recovery = createAudioOutputRecovery();
+    const recovery = createPlaybackRecovery();
     const element = failedElement({
       code: 4,
       message: 'MEDIA_ELEMENT_ERROR: Format error',

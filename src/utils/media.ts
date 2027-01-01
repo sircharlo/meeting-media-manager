@@ -22,6 +22,7 @@ import {
   ZIP_EXTENSIONS,
 } from 'src/constants/media';
 import { errorCatcher } from 'src/helpers/error-catcher';
+import { isAudioOutputError } from 'src/helpers/playback-recovery';
 import { noticeUnopenableMedia } from 'src/helpers/unopenable-media';
 import {
   isCloudStoragePath,
@@ -719,12 +720,29 @@ export const isGpuDecodeError = (
   error: null | undefined | { code?: number; message?: string },
 ) => {
   if (!error) return false;
-  if (isNoDecoderError(error)) return false;
+  if (
+    isAudioOutputError(error) ||
+    isDamagedMediaError(error) ||
+    isNoDecoderError(error)
+  ) {
+    return false;
+  }
   return (
     error.code === 3 ||
     /decode|pipeline_error_disconnected/i.test(error.message ?? '')
   );
 };
+
+/**
+ * Whether a media element ran into a part of the file whose sound can't be
+ * read ("Failed to send audio packet for decoding", MMM-V2-3MH): the file is
+ * damaged there, most likely because it was only partly downloaded or
+ * synced. Sound is always decoded in software, so the graphics settings
+ * can't help: only a good copy of the file does.
+ */
+export const isDamagedMediaError = (
+  error: null | undefined | { message?: string },
+) => /failed to send audio packet/i.test(error?.message ?? '');
 
 /**
  * Whether a media element failed because this computer has no decoder for

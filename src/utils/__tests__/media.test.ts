@@ -681,6 +681,21 @@ describe('Media Utilities', () => {
         'a network failure',
         { code: 2, message: 'PIPELINE_ERROR_NETWORK: net error' },
       ],
+      [
+        'a sound output that fails',
+        {
+          code: 3,
+          message: 'PipelineStatus::AUDIO_RENDERER_ERROR: audio render error',
+        },
+      ],
+      [
+        'a file whose sound is damaged',
+        {
+          code: 3,
+          message:
+            'PipelineStatus::PIPELINE_ERROR_DECODE: Failed to send audio packet for decoding: {timestamp=99989333 duration=21333 size=347 is_key_frame=1 encrypted=0}',
+        },
+      ],
       // MMM-V2-3NV: no decoder for the format on this machine (HEVC).
       [
         'a format this machine has no decoder for',

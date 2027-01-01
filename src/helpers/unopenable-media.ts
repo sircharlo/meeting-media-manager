@@ -6,7 +6,8 @@ import { log } from 'src/shared/vanilla';
  * Media files Chromium can't open at all (see isUnopenableMediaError): most
  * likely cut short by a download or copy that didn't finish, so nothing M³
  * can fix (MMM-V2-3CF, MMM-V2-3N6). The user is told, so there's time to
- * get the file again before the meeting, instead of Sentry.
+ * get the file again before the meeting, instead of Sentry. Also files that
+ * open but are damaged further in (see isDamagedMediaError, MMM-V2-3MH).
  */
 
 const { basename } = globalThis.electronApi;
