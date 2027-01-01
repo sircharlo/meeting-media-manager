@@ -353,6 +353,11 @@ async function waitUnlessAborted<T>(
 // individually rather than guessing at a broader pattern.
 const IGNORED_400_PUB_SYMBOLS = new Set(['cew', 'ewt', 'iut', 'jtf']);
 
+// The school videos an imported JWPUB references, under a new symbol each
+// year (kms26v, kms27v): also a 400, with an empty mediator entry
+// (MMM-V2-3KJ).
+const IGNORED_400_YEARLY_PUB_SYMBOL = /^kms\d{2}v$/;
+
 /**
  * A body that isn't JSON, read twice: as the first request got it, then
  * again from the network. Keeps the parse error's name and message (which
@@ -424,6 +429,7 @@ function isIgnored400ForPub(params?: URLSearchParams) {
   const pub = params?.get('pub');
   if (!pub) return false;
   if (IGNORED_400_PUB_SYMBOLS.has(pub)) return true;
+  if (IGNORED_400_YEARLY_PUB_SYMBOL.test(pub)) return true;
   return ['S', 'CO'].some((p) => pub.startsWith(`${p}-`));
 }
 

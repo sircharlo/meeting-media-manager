@@ -667,7 +667,7 @@ describe('fetchJson network errors', () => {
     expect(errorCatcher).not.toHaveBeenCalled();
   });
 
-  it.each(['ewt', 'cew', 'iut', 'jtf'])(
+  it.each(['ewt', 'cew', 'iut', 'jtf', 'kms26v', 'kms27v'])(
     'should not report a 400 for pub=%s, confirmed to have no media',
     async (pub) => {
       vi.spyOn(globalThis, 'fetch').mockResolvedValue(
@@ -678,6 +678,20 @@ describe('fetchJson network errors', () => {
 
       expect(result).toBeNull();
       expect(errorCatcher).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each(['kms', 'kms27', 'kms27vx', 'xkms27v'])(
+    'should still report a 400 for pub=%s, only close to a yearly symbol',
+    async (pub) => {
+      vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+        new Response(null, { status: 400 }),
+      );
+
+      const result = await fetchJson(handledUrl, new URLSearchParams({ pub }));
+
+      expect(result).toBeNull();
+      expect(errorCatcher).toHaveBeenCalledOnce();
     },
   );
 });
