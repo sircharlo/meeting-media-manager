@@ -208,6 +208,7 @@ import { createTemporaryNotification } from 'src/helpers/notifications';
 import {
   createPlaybackRecovery,
   isAudioOutputError,
+  type PlaybackRecovery,
 } from 'src/helpers/playback-recovery';
 import { log } from 'src/shared/vanilla';
 import { latestOnly, sleep } from 'src/utils/general';
@@ -848,6 +849,34 @@ const endOrLoop = () => {
   }
 };
 
+/** Tells Sentry that playback failed but resumed, grouped by what failed. */
+const reportPlaybackRecovery = (
+  recovery: PlaybackRecovery,
+  layer: 1 | 2,
+  url: string,
+) => {
+  const isDecoder = recovery.cause === 'video-decoder';
+  const message = isDecoder
+    ? 'Video decoder failed: playback resumed'
+    : 'Media audio output failed: playback resumed';
+  errorCatcher(new Error(message), {
+    contexts: {
+      fn: {
+        ...recovery,
+        layer,
+        name: 'handleMediaError',
+        url,
+      },
+    },
+    fingerprint: [
+      isDecoder
+        ? 'media-video-decoder-recovered'
+        : 'media-audio-output-recovered',
+    ],
+    level: 'warning',
+  });
+};
+
 // UX-11 (full-audit-2026-09-05.md): a corrupted file, an unsupported codec,
 // or a cache-path change invalidating the source used to fire the native
 // `error` event straight into the void - no auto-advance, no notification,
@@ -875,26 +904,7 @@ const handleMediaError = (layer: 1 | 2) => {
       ? playbackRecovery.recover(element)
       : null;
   if (recovery) {
-    const isDecoder = recovery.cause === 'video-decoder';
-    const message = isDecoder
-      ? 'Video decoder failed: playback resumed'
-      : 'Media audio output failed: playback resumed';
-    errorCatcher(new Error(message), {
-      contexts: {
-        fn: {
-          ...recovery,
-          layer,
-          name: 'handleMediaError',
-          url: layerRef.value.url,
-        },
-      },
-      fingerprint: [
-        isDecoder
-          ? 'media-video-decoder-recovered'
-          : 'media-audio-output-recovered',
-      ],
-      level: 'warning',
-    });
+    reportPlaybackRecovery(recovery, layer, layerRef.value.url);
     return;
   }
 
