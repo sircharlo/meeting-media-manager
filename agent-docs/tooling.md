@@ -29,6 +29,12 @@ availability, or work on tests' setup or the release flow.
   compares their answers with what M³ reads (`test/external-apis/checks.ts`).
   `external-apis.yml` runs it weekly and keeps an `external-api` issue up to
   date. When M³ starts to read another API or another field, add it there.
+- `yeartext-check.yml` compares, monthly, the yeartext in M³'s media window with
+  JW Library's at 1280x720, in the languages of
+  `scripts/yeartext-check/languages.json`, and keeps a `yeartext` issue up to
+  date. It only runs on GitHub: run the workflow by hand, or open a PR that
+  changes it. Its pictures are encrypted, and must not be made public:
+  `7z x yeartext-private.7z -p<ZOOM_CI_ARTIFACT_KEY>`.
 - `yarn depcheck` checks for unused/missing dependencies.
 - `yarn format` runs Prettier over everything; check with
   `yarn prettier --check <files>`.
