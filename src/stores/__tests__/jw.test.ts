@@ -1116,7 +1116,7 @@ describe('JW Store', () => {
       );
 
       expect(fontsourceUrls).toContain(store.fontUrls.NotoSansKR);
-      expect(fontsourceUrls).toContain(store.fontUrls.AbyssinicaSIL);
+      expect(fontsourceUrls).toContain(store.fontUrls['AbyssinicaSIL-Regular']);
       for (const url of fontsourceUrls) {
         expect(url).not.toContain('@latest');
         expect(url).toMatch(

@@ -1128,81 +1128,94 @@ export const useJwStore = defineStore('jw-store', {
         `https://cdn.jsdelivr.net/fontsource/fonts/${font}@${FONTSOURCE_VERSION}/${file}`;
 
       return {
-        AbyssinicaSIL: jsdelivr('abyssinica-sil', 'latin-400-normal.woff2'),
+        // The website's own fonts replace those of the yeartext below (see
+        // updateYeartextFontUrls): these are for when they can't be found.
+        'AbyssinicaSIL-Regular': jsdelivr(
+          'abyssinica-sil',
+          'ethiopic-400-normal.woff2',
+        ),
         // No hardcoded fallback here: The website rotates this asset's hash
         // periodically, so a baked-in URL inevitably goes stale and 404s.
         // jwIconsUrl is discovered dynamically via updateJwIconsUrl().
         'jw-icons-all': state.jwIconsUrl,
-        NotoNaskhArabic: jsdelivr(
-          'noto-naskh-arabic:vf',
-          'arabic-wght-normal.woff2',
+        'NotoNaskhArabic-Bold': jsdelivr(
+          'noto-naskh-arabic',
+          'arabic-700-normal.woff2',
         ),
-        NotoNastaliqUrdu: jsdelivr(
-          'noto-nastaliq-urdu:vf',
-          'arabic-wght-normal.woff2',
+        'NotoNastaliqUrdu-Bold': jsdelivr(
+          'noto-nastaliq-urdu',
+          'arabic-700-normal.woff2',
         ),
-        NotoSansBengali: jsdelivr(
-          'noto-sans-bengali:vf',
-          'bengali-wght-normal.woff2',
-        ),
-        NotoSansGurmukhi: jsdelivr(
-          'noto-sans-gurmukhi:vf',
-          'gurmukhi-wght-normal.woff2',
+        'NotoSansGurmukhi-Bold': jsdelivr(
+          'noto-sans-gurmukhi',
+          'gurmukhi-700-normal.woff2',
         ),
         // The CJK fonts are static (400) files: Fontsource only ships their
         // variable versions as ~100 unicode-range slices, not as one file.
         NotoSansKR: jsdelivr('noto-sans-kr', 'korean-400-normal.woff2'),
-        NotoSansMalayalam: jsdelivr(
-          'noto-sans-malayalam:vf',
-          'malayalam-wght-normal.woff2',
+        'NotoSansMalayalamSemiCondensed-Bold': jsdelivr(
+          'noto-sans-malayalam',
+          'malayalam-700-normal.woff2',
         ),
-        NotoSansOriya: jsdelivr(
-          'noto-sans-oriya:vf',
-          'oriya-wght-normal.woff2',
+        'NotoSansOriya-Bold': jsdelivr(
+          'noto-sans-oriya',
+          'oriya-700-normal.woff2',
         ),
         NotoSansSC: jsdelivr(
           'noto-sans-sc',
           'chinese-simplified-400-normal.woff2',
         ),
-        NotoSansTamil: jsdelivr(
-          'noto-sans-tamil:vf',
-          'tamil-wght-normal.woff2',
+        'NotoSansSC-Bold': jsdelivr(
+          'noto-sans-sc',
+          'chinese-simplified-700-normal.woff2',
+        ),
+        'NotoSansTamil-Bold': jsdelivr(
+          'noto-sans-tamil',
+          'tamil-700-normal.woff2',
         ),
         NotoSansTC: jsdelivr(
           'noto-sans-tc',
           'chinese-traditional-400-normal.woff2',
         ),
-        NotoSansTelugu: jsdelivr(
-          'noto-sans-telugu:vf',
-          'telugu-wght-normal.woff2',
+        'NotoSansTC-Bold': jsdelivr(
+          'noto-sans-tc',
+          'chinese-traditional-700-normal.woff2',
         ),
-        NotoSerifArmenian: jsdelivr(
-          'noto-serif-armenian:vf',
-          'armenian-wght-normal.woff2',
+        'NotoSansTelugu-Bold': jsdelivr(
+          'noto-sans-telugu',
+          'telugu-700-normal.woff2',
         ),
-        NotoSerifDevanagari: jsdelivr(
-          'noto-serif-devanagari:vf',
-          'devanagari-wght-normal.woff2',
+        'NotoSerifArmenian-Bold': jsdelivr(
+          'noto-serif-armenian',
+          'armenian-700-normal.woff2',
         ),
-        NotoSerifGujarati: jsdelivr(
-          'noto-serif-gujarati:vf',
-          'gujarati-wght-normal.woff2',
+        'NotoSerifBengali-Bold': jsdelivr(
+          'noto-serif-bengali',
+          'bengali-700-normal.woff2',
         ),
-        NotoSerifHebrew: jsdelivr(
-          'noto-serif-hebrew:vf',
-          'hebrew-wght-normal.woff2',
+        'NotoSerifDevanagari-Bold': jsdelivr(
+          'noto-serif-devanagari',
+          'devanagari-700-normal.woff2',
         ),
-        NotoSerifKannada: jsdelivr(
-          'noto-serif-kannada:vf',
-          'kannada-wght-normal.woff2',
+        'NotoSerifGujarati-Bold': jsdelivr(
+          'noto-serif-gujarati',
+          'gujarati-700-normal.woff2',
         ),
-        NotoSerifKhmer: jsdelivr(
-          'noto-serif-khmer:vf',
-          'khmer-wght-normal.woff2',
+        'NotoSerifHebrew-Bold': jsdelivr(
+          'noto-serif-hebrew',
+          'hebrew-700-normal.woff2',
         ),
-        NotoSerifSinhala: jsdelivr(
-          'noto-serif-sinhala:vf',
-          'sinhala-wght-normal.woff2',
+        'NotoSerifKannada-Bold': jsdelivr(
+          'noto-serif-kannada',
+          'kannada-700-normal.woff2',
+        ),
+        'NotoSerifKhmer-Bold': jsdelivr(
+          'noto-serif-khmer',
+          'khmer-700-normal.woff2',
+        ),
+        'NotoSerifSinhala-Bold': jsdelivr(
+          'noto-serif-sinhala',
+          'sinhala-700-normal.woff2',
         ),
         // No hardcoded fallback here either: these paths are versioned
         // (e.g. /1.000/, /1.029/) and the website bumps that version

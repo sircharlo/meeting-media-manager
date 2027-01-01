@@ -8,11 +8,12 @@ import {
 } from 'src/constants/jw-icons';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import { getFilesystemErrorCode } from 'src/shared/filesystem-errors';
+import { yeartextFontNames } from 'src/shared/vanilla';
 import { fetchRaw, shouldReportCaughtError } from 'src/utils/api';
 import { getFontsPath } from 'src/utils/fs';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useJwStore } from 'stores/jw';
-import { shallowRef } from 'vue';
+import { type CSSProperties, shallowRef } from 'vue';
 
 const { extname, fs, join } = globalThis.electronApi;
 const { ensureDir, pathExists, readFile, remove, writeFile } = fs;
@@ -22,236 +23,246 @@ let jwIconsGlyphMapPromise: null | Promise<void> = null;
 // used directly in templates) re-render once it finishes loading.
 const jwIconsGlyphMap = shallowRef<null | Record<string, string>>(null);
 
-// Yeartext font configuration per writing script
-interface YeartextFontConfig {
+// How the yeartext is set in a writing script
+interface YeartextScriptConfig {
   cdnFont?: FontName;
-  fontFamily: string;
+  fallback: string;
+  lineHeight?: 'normal' | number;
+  wordBreak?: 'keep-all';
 }
 
-const DEFAULT_YEARTEXT_FONT: YeartextFontConfig = {
-  fontFamily: "'Wt-ClearText-Bold', serif",
+// Latin, Cyrillic and Greek, and any script without a config below
+const DEFAULT_YEARTEXT_CONFIG: YeartextScriptConfig = {
+  cdnFont: 'Wt-ClearText-Bold',
+  fallback: 'serif',
 };
+const DEFAULT_LINE_HEIGHT = 1.5;
 
-// Maps JwLanguage.script (uppercase) to font config
-// Based on the website's jwac.ms-* CSS classes
-const YEARTEXT_FONTS: Record<string, YeartextFontConfig> = {
+// Maps JwLanguage.script (uppercase) to how the website sets it, as JW Library
+// does: its jwac.ms-* CSS classes (.jwac.ms-SCRIPT for the line height and the
+// word breaks, .jwac.ms-SCRIPT p.themeScrp for the fonts). The monthly yeartext
+// check (scripts/yeartext-check) compares some of them with JW Library.
+const YEARTEXT_SCRIPTS: Record<string, YeartextScriptConfig> = {
   ARABIC: {
-    cdnFont: 'NotoNaskhArabic',
-    fontFamily: "'NotoNaskhArabic', 'Noto Serif Variable', serif",
+    cdnFont: 'NotoNaskhArabic-Bold',
+    fallback: "'Noto Serif Variable', serif",
+    lineHeight: 1.7,
   },
   ARMENIAN: {
-    cdnFont: 'NotoSerifArmenian',
-    fontFamily: "'NotoSerifArmenian', 'Noto Serif Variable', serif",
+    cdnFont: 'NotoSerifArmenian-Bold',
+    fallback: "'Noto Serif Variable', serif",
   },
-  ASSYRIAN: { fontFamily: "'Noto Serif Variable', Georgia, serif" },
+  ASSYRIAN: {
+    fallback: "'Noto Serif Variable', Georgia, serif",
+  },
   BENGALI: {
-    cdnFont: 'NotoSansBengali',
-    fontFamily: "'NotoSansBengali', 'Noto Sans Variable', sans-serif",
+    cdnFont: 'NotoSerifBengali-Bold',
+    fallback: "'Noto Serif Variable', serif",
   },
   CAMBODIAN: {
-    cdnFont: 'NotoSerifKhmer',
-    fontFamily: "'NotoSerifKhmer', 'Noto Serif Variable', serif",
+    cdnFont: 'NotoSerifKhmer-Bold',
+    fallback: "'Noto Serif Variable', serif",
+    lineHeight: 1.6,
   },
   CHINESE: {
-    cdnFont: 'NotoSansSC',
-    fontFamily:
-      "'NotoSansSC', 'Microsoft YaHei', 'Heiti SC', 'Arial Unicode MS', sans-serif",
+    cdnFont: 'NotoSansSC-Bold',
+    fallback: "'Microsoft YaHei', 'Heiti SC', 'Arial Unicode MS', sans-serif",
   },
-  CYRILLIC: { fontFamily: "'Wt-ClearText-Bold', serif" },
   DEVANAGARI: {
-    cdnFont: 'NotoSerifDevanagari',
-    fontFamily: "'NotoSerifDevanagari', 'Noto Serif Variable', serif",
+    cdnFont: 'NotoSerifDevanagari-Bold',
+    fallback: "'Noto Serif Variable', serif",
   },
   ETHIOPIC: {
-    cdnFont: 'AbyssinicaSIL',
-    fontFamily: "'AbyssinicaSIL', sans-serif",
+    cdnFont: 'AbyssinicaSIL-Regular',
+    fallback: 'sans-serif',
   },
   GEORGIAN: {
     cdnFont: 'WTClearTextGeorgian',
-    fontFamily: "'WTClearTextGeorgian', 'Noto Serif Variable', serif",
+    fallback: "'Noto Serif Variable', serif",
   },
-  GREEK: { fontFamily: "'Wt-ClearText-Bold', serif" },
   GUJARATI: {
-    cdnFont: 'NotoSerifGujarati',
-    fontFamily: "'NotoSerifGujarati', 'Noto Serif Variable', serif",
+    cdnFont: 'NotoSerifGujarati-Bold',
+    fallback: "'Noto Serif Variable', serif",
+    lineHeight: 1.6,
   },
   GURMUKHI: {
-    cdnFont: 'NotoSansGurmukhi',
-    fontFamily: "'NotoSansGurmukhi', 'Noto Sans Variable', Raavi",
+    cdnFont: 'NotoSansGurmukhi-Bold',
+    fallback: "'Noto Sans Variable', Raavi",
+    lineHeight: 1.6,
   },
   HEBREW: {
-    cdnFont: 'NotoSerifHebrew',
-    fontFamily: "'NotoSerifHebrew', 'Noto Serif Variable', serif",
+    cdnFont: 'NotoSerifHebrew-Bold',
+    fallback: "'Noto Serif Variable', serif",
   },
   JAPANESE: {
     cdnFont: 'WTClearTextJapanese',
-    fontFamily: "'WTClearTextJapanese', serif",
+    fallback: 'serif',
+    lineHeight: 1.6,
   },
   KANNADA: {
-    cdnFont: 'NotoSerifKannada',
-    fontFamily: "'NotoSerifKannada', 'Noto Serif Variable', serif",
+    cdnFont: 'NotoSerifKannada-Bold',
+    fallback: "'Noto Serif Variable', serif",
+    lineHeight: 1.6,
   },
   KOREAN: {
     cdnFont: 'Wt-BaeumMyungjo',
-    fontFamily: "'Wt-BaeumMyungjo', serif",
+    fallback: 'serif',
+    lineHeight: 1.6,
+    wordBreak: 'keep-all',
   },
   LAOTIAN: {
     cdnFont: 'WTSetthaSpecial',
-    fontFamily: "'WTSetthaSpecial', 'Dok Champa', sans-serif",
+    fallback: "'Dok Champa', sans-serif",
+    lineHeight: 1.65,
   },
   MALAYALAM: {
-    cdnFont: 'NotoSansMalayalam',
-    fontFamily:
-      "'NotoSansMalayalam', 'Noto Sans Variable', Kartika, sans-serif",
+    cdnFont: 'NotoSansMalayalamSemiCondensed-Bold',
+    fallback: "'Noto Sans Variable', Kartika, sans-serif",
+    lineHeight: 1.6,
   },
   MONGOLIAN: {
     cdnFont: 'WTMannaSansMongolian',
-    fontFamily: "'WTMannaSansMongolian', 'NotoSansSC', 'Noto Sans Variable'",
+    fallback: "'Microsoft YaHei', 'Noto Sans Variable'",
   },
   MYANMAR: {
     cdnFont: 'WTMannaSansMyanmar',
-    fontFamily:
-      "'WTMannaSansMyanmar', 'Noto Sans Variable', 'Myanmar Sangam MN', sans-serif",
+    fallback: "'Noto Sans Variable', 'Myanmar Sangam MN', sans-serif",
+    lineHeight: 2,
   },
   ORIYA: {
-    cdnFont: 'NotoSansOriya',
-    fontFamily:
-      "'NotoSansOriya', 'Noto Sans Variable', 'Oriya Sangam MN', Kalinga, sans-serif",
+    cdnFont: 'NotoSansOriya-Bold',
+    fallback: "'Noto Sans Variable', 'Oriya Sangam MN', Kalinga, sans-serif",
   },
-  ROMAN: { fontFamily: "'Wt-ClearText-Bold', serif" },
-  SINDHI: { fontFamily: "'Noto Serif Variable', Georgia, serif" },
+  SINDHI: {
+    fallback: "'Noto Serif Variable', Georgia, serif",
+    lineHeight: 2.2,
+  },
   SINHALESE: {
-    cdnFont: 'NotoSerifSinhala',
-    fontFamily: "'NotoSerifSinhala', 'Noto Serif Variable', serif",
+    cdnFont: 'NotoSerifSinhala-Bold',
+    fallback: "'Noto Serif Variable', serif",
   },
   TAMIL: {
-    cdnFont: 'NotoSansTamil',
-    fontFamily: "'NotoSansTamil', 'Noto Sans Variable', Latha, sans-serif",
+    cdnFont: 'NotoSansTamil-Bold',
+    fallback: "'Noto Sans Variable', Latha, sans-serif",
+    lineHeight: 1.7,
   },
   TELUGU: {
-    cdnFont: 'NotoSansTelugu',
-    fontFamily: "'NotoSansTelugu', 'Noto Sans Variable', Gautami, sans-serif",
+    cdnFont: 'NotoSansTelugu-Bold',
+    fallback: "'Noto Sans Variable', Gautami, sans-serif",
+    lineHeight: 1.6,
   },
-  THAI: { cdnFont: 'WTTextNew', fontFamily: "'WTTextNew', serif" },
+  THAI: {
+    cdnFont: 'WTTextNew',
+    fallback: 'serif',
+    lineHeight: 1.6,
+  },
   TIBETAN: {
     cdnFont: 'WTMannaSansTibetan',
-    fontFamily: "'WTMannaSansTibetan', 'Noto Sans Variable', sans-serif",
+    fallback: "'Noto Sans Variable', sans-serif",
+    lineHeight: 2.2,
   },
   URDU: {
-    cdnFont: 'NotoNastaliqUrdu',
-    fontFamily:
-      "'NotoNastaliqUrdu', 'Noto Sans Variable', 'Jameel Noori Nastaleeq'",
+    cdnFont: 'NotoNastaliqUrdu-Bold',
+    fallback: "'Noto Sans Variable', 'Jameel Noori Nastaleeq'",
+    lineHeight: 2.5,
   },
 };
 
-// Language-specific overrides (script.langCode → font config)
+const ARABIC_XBZ: YeartextScriptConfig = {
+  cdnFont: 'WTXBZSpecial',
+  fallback: "'Geeza Pro', 'Simplified Arabic'",
+};
+const ARABIC_UKIJ: YeartextScriptConfig = {
+  cdnFont: 'WTUKIJSpecial',
+  fallback: 'sans-serif',
+  lineHeight: 'normal',
+};
+const CHINESE_TRADITIONAL: YeartextScriptConfig = {
+  cdnFont: 'NotoSansTC-Bold',
+  fallback: "'Microsoft YaHei', 'Heiti SC', 'Arial Unicode MS', sans-serif",
+};
+const MYANMAR_KAREN: YeartextScriptConfig = {
+  cdnFont: 'WTMannaSansKaren',
+  fallback: 'Padauk, Zawgyi, sans-serif',
+};
+
+// What a language has different from its script (script.langCode → config)
 // From the website's CSS: .jwac.ms-SCRIPT.ml-LANG rules
-const YEARTEXT_LANG_OVERRIDES: Record<string, YeartextFontConfig> = {
-  'ARABIC.AJA': {
-    cdnFont: 'WTXBZSpecial',
-    fontFamily: "'WTXBZSpecial', 'Geeza Pro', 'Simplified Arabic'",
-  },
-  'ARABIC.AZA': {
-    cdnFont: 'WTXBZSpecial',
-    fontFamily: "'WTXBZSpecial', sans-serif",
-  },
-  'ARABIC.DAR': {
-    cdnFont: 'WTXBZSpecial',
-    fontFamily: "'WTXBZSpecial', 'Geeza Pro', 'Simplified Arabic'",
-  },
-  'ARABIC.PH': {
-    cdnFont: 'WTXBZSpecial',
-    fontFamily: "'WTXBZSpecial', 'Geeza Pro', 'Simplified Arabic'",
-  },
-  'ARABIC.PR': {
-    cdnFont: 'WTXBZSpecial',
-    fontFamily: "'WTXBZSpecial', 'Geeza Pro', 'Simplified Arabic'",
-  },
-  'ARABIC.RDA': {
-    cdnFont: 'WTXBZSpecial',
-    fontFamily: "'WTXBZSpecial', 'Geeza Pro', 'Simplified Arabic'",
-  },
-  'CHINESE.CH': {
-    cdnFont: 'NotoSansTC',
-    fontFamily:
-      "'NotoSansTC', 'Microsoft YaHei', 'Heiti SC', 'Arial Unicode MS', sans-serif",
-  },
-  'CHINESE.CHC': {
-    cdnFont: 'NotoSansTC',
-    fontFamily:
-      "'NotoSansTC', 'Microsoft YaHei', 'Heiti SC', 'Arial Unicode MS', sans-serif",
-  },
-  'CHINESE.CHH': {
-    cdnFont: 'NotoSansTC',
-    fontFamily:
-      "'NotoSansTC', 'Microsoft YaHei', 'Heiti SC', 'Arial Unicode MS', sans-serif",
-  },
-  'CHINESE.CHW': {
-    cdnFont: 'NotoSansTC',
-    fontFamily:
-      "'NotoSansTC', 'Microsoft YaHei', 'Heiti SC', 'Arial Unicode MS', sans-serif",
-  },
-  'CHINESE.HSL': {
-    cdnFont: 'NotoSansTC',
-    fontFamily:
-      "'NotoSansTC', 'Microsoft YaHei', 'Heiti SC', 'Arial Unicode MS', sans-serif",
-  },
-  'CHINESE.TSL': {
-    cdnFont: 'NotoSansTC',
-    fontFamily:
-      "'NotoSansTC', 'Microsoft YaHei', 'Heiti SC', 'Arial Unicode MS', sans-serif",
-  },
-  'MYANMAR.KR': {
-    cdnFont: 'WTMannaSansKaren',
-    fontFamily: "'WTMannaSansKaren', Padauk, Zawgyi, sans-serif",
-  },
-  'MYANMAR.PK': {
-    cdnFont: 'WTMannaSansKaren',
-    fontFamily: "'WTMannaSansKaren', Padauk, Zawgyi, sans-serif",
-  },
+const YEARTEXT_LANG_OVERRIDES: Record<string, Partial<YeartextScriptConfig>> = {
+  'ARABIC.AJA': ARABIC_XBZ,
+  'ARABIC.AZA': ARABIC_UKIJ,
+  'ARABIC.DAR': ARABIC_XBZ,
+  'ARABIC.PH': ARABIC_XBZ,
+  'ARABIC.PR': ARABIC_XBZ,
+  'ARABIC.RDA': ARABIC_XBZ,
+  'ARABIC.UGA': ARABIC_UKIJ,
+  'CHINESE.CH': CHINESE_TRADITIONAL,
+  'CHINESE.CHC': CHINESE_TRADITIONAL,
+  'CHINESE.CHH': CHINESE_TRADITIONAL,
+  'CHINESE.CHW': CHINESE_TRADITIONAL,
+  'CHINESE.HSL': CHINESE_TRADITIONAL,
+  'CHINESE.TSL': CHINESE_TRADITIONAL,
+  'MYANMAR.KR': MYANMAR_KAREN,
+  'MYANMAR.PK': MYANMAR_KAREN,
+  'URDU.UD': { lineHeight: 'normal' },
 };
 
 /**
  * Load the yeartext font for a given writing script and optional language code.
- * Downloads the font from CDN (jsDelivr or JW CDN) and caches locally.
+ * Downloads the font from CDN (the website's or jsDelivr) and caches locally.
+ * @returns The yeartext's style in that script and language
  */
 export const loadYeartextFont = async (
   script?: string,
   langCode?: string,
-): Promise<string> => {
+): Promise<CSSProperties> => {
   const scriptKey = script?.toUpperCase() ?? '';
+  const langKey = `${scriptKey}.${langCode?.toUpperCase() ?? ''}`;
+  const { cdnFont, fallback, lineHeight, wordBreak } = {
+    ...(YEARTEXT_SCRIPTS[scriptKey] ?? DEFAULT_YEARTEXT_CONFIG),
+    ...YEARTEXT_LANG_OVERRIDES[langKey],
+  };
 
-  // Check language-specific override first, then fall back to script
-  const langKey = langCode
-    ? `${scriptKey}.${langCode.toUpperCase()}`
-    : undefined;
-  const config =
-    (langKey ? YEARTEXT_LANG_OVERRIDES[langKey] : undefined) ||
-    YEARTEXT_FONTS[scriptKey] ||
-    DEFAULT_YEARTEXT_FONT;
-
-  if (config.cdnFont) {
-    // For WT/JW/Manna fonts, ensure URLs are discovered first
+  if (cdnFont) {
+    // The website's own file looks as in JW Library, so it's looked for first
     const store = useJwStore();
-    const isWtFont =
-      config.cdnFont.startsWith('WT') ||
-      config.cdnFont.startsWith('Wt-') ||
-      config.cdnFont === 'AbyssinicaSIL';
-    if (isWtFont && !store.fontUrls[config.cdnFont]) {
-      await store.updateYeartextFontUrls();
-    }
-    await setElementFont(config.cdnFont);
+    if (!store.yeartextFontUrls[cdnFont]) await store.updateYeartextFontUrls();
+    await setElementFont(cdnFont);
   }
 
-  return config.fontFamily;
+  return {
+    fontFamily: cdnFont ? `'${cdnFont}', ${fallback}` : fallback,
+    lineHeight: lineHeight ?? DEFAULT_LINE_HEIGHT,
+    wordBreak: wordBreak ?? 'normal',
+  };
 };
+
+// The yeartext fonts that have a single, regular file. The browser makes their
+// letters bold, as on the website.
+const REGULAR_YEARTEXT_FONTS = new Set<FontName>([
+  'AbyssinicaSIL-Regular',
+  'Wt-BaeumMyungjo',
+  'WTClearTextJapanese',
+  'WTSetthaSpecial',
+]);
+
+/**
+ * Says that a yeartext font's file is the bold one: the browser would make its
+ * letters bolder still, as not all of these files say so themselves.
+ */
+const getFontDescriptors = (
+  fontName: FontName,
+): FontFaceDescriptors | undefined =>
+  yeartextFontNames.has(fontName) && !REGULAR_YEARTEXT_FONTS.has(fontName)
+    ? { weight: '700' }
+    : undefined;
 
 const fontFacePromises: Partial<Record<FontName, Promise<boolean>>> = {};
 const localFontPathPromises: Partial<Record<FontName, Promise<string>>> = {};
 const legacyFontFileNames: Partial<Record<FontName, string[]>> = {
   'jw-icons-all': ['JW-Icons'],
 };
-const fontExtensions = ['woff2', 'woff'] as const;
+const fontExtensions = ['woff2', 'woff', 'ttf', 'otf'] as const;
 
 const getFontExtensionFromUrl = (url = '') => {
   if (!url) return 'woff2';
@@ -378,7 +389,11 @@ export const setElementFont = async (fontName: FontName) => {
   fontFacePromises[fontName] = (async () => {
     try {
       const fontPath = await getLocalFontPath(fontName);
-      const fontFace = new FontFace(fontName, 'url("' + fontPath + '")');
+      const fontFace = new FontFace(
+        fontName,
+        'url("' + fontPath + '")',
+        getFontDescriptors(fontName),
+      );
       await fontFace.load();
       document.fonts.add(fontFace);
 
@@ -475,7 +490,11 @@ const setFallbackFont = async (
   if (!url) return false;
 
   try {
-    const fontFace = new FontFace(fontName, 'url("' + url + '")');
+    const fontFace = new FontFace(
+      fontName,
+      'url("' + url + '")',
+      getFontDescriptors(fontName),
+    );
     await fontFace.load();
     document.fonts.add(fontFace);
     return true;
@@ -518,6 +537,12 @@ class FontSourceUnreachableError extends Error {
   }
 }
 
+const getFontTimeout = (fontName: FontName, method: 'GET' | 'HEAD') => {
+  if (method === 'HEAD') return 5000;
+  // The Chinese ones are up to 9 MB
+  return yeartextFontNames.has(fontName) ? 120_000 : 30_000;
+};
+
 const resolveFontRequest = async (
   fontName: FontName,
   method: 'GET' | 'HEAD',
@@ -526,20 +551,19 @@ const resolveFontRequest = async (
   const originalUrl = store.fontUrls[fontName];
 
   const fetchFont = async (url: string) =>
-    withTimeout(method === 'HEAD' ? 5000 : 30_000, (signal) =>
+    withTimeout(getFontTimeout(fontName, method), (signal) =>
       fetchRaw(url, { method, signal }, method === 'HEAD'),
     );
 
   let resolvedUrl = originalUrl;
-  // originalUrl can be empty for jw-icons-all and the two WT yeartext fonts
-  // below (no static fallback — see jw.ts fontUrls getter), so skip
+  // originalUrl can be empty for jw-icons-all and the WT yeartext fonts
+  // (no static fallback — see jw.ts fontUrls getter), so skip
   // straight to discovering it below instead of issuing a fetch with an
   // empty URL.
   let response = resolvedUrl ? await fetchFont(resolvedUrl) : undefined;
 
   const isJwIcons = fontName === 'jw-icons-all';
-  const isDynamicYeartextFont =
-    fontName === 'Wt-BaeumMyungjo' || fontName === 'Wt-ClearText-Bold';
+  const isDynamicYeartextFont = yeartextFontNames.has(fontName);
 
   let discoveryError: unknown;
   if (!response?.ok && (isJwIcons || isDynamicYeartextFont)) {

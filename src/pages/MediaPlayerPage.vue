@@ -19,7 +19,8 @@
       <div
         id="yeartext"
         class="center"
-        :style="yeartextFontStyle"
+        :lang="currentLangSymbol"
+        :style="yeartextStyle"
         v-html="sanitize(yeartext || '')"
       />
       <div
@@ -227,6 +228,7 @@ import {
 import { useJwStore } from 'stores/jw';
 import {
   computed,
+  type CSSProperties,
   onBeforeUnmount,
   onMounted,
   ref,
@@ -1345,15 +1347,14 @@ const { data: currentScript } = useBroadcastChannel<string, string>({
 const { data: currentLang } = useBroadcastChannel<string, string>({
   name: 'current-lang',
 });
+// For the yeartext's lang attribute, as on the website: some fonts have other
+// letters or punctuation for some languages, such as the dash in Chinese.
+const { data: currentLangSymbol } = useBroadcastChannel<string, string>({
+  name: 'current-lang-symbol',
+});
 
 const jwStore = useJwStore();
-const yeartextFontFamily = ref('');
-
-const yeartextFontStyle = computed(() =>
-  yeartextFontFamily.value
-    ? { fontFamily: yeartextFontFamily.value }
-    : undefined,
-);
+const yeartextStyle = ref<CSSProperties>();
 
 const ensureElementReady = async (
   getter: () => HTMLMediaElement | null | undefined,
@@ -1722,7 +1723,11 @@ watch(
           },
         });
       }
-      yeartextFontFamily.value = await loadYeartextFont(script, lang);
+      const style = await loadYeartextFont(script, lang);
+      // A font can take a while to download: not over a later language's
+      const isCurrent =
+        script === currentScript.value && lang === currentLang.value;
+      if (isCurrent) yeartextStyle.value = style;
     }
   },
 );

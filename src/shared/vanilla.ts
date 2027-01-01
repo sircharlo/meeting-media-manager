@@ -458,9 +458,29 @@ export const findIconUrlInCss = (
   return null;
 };
 
-// Maps the CSS font-family name WOL's stylesheets use for each WT/Manna
-// yeartext font to this app's FontName identifier.
-const wtFontCssNames: Record<string, FontName> = {
+// Maps the CSS font-family name WOL's stylesheets use for each yeartext font to
+// this app's FontName identifier. The Noto ones say which file they are: some
+// were cached under their plain name in another weight, or without all of the
+// script's characters.
+const yeartextFontCssNames: Record<string, FontName> = {
+  AbyssinicaSIL: 'AbyssinicaSIL-Regular',
+  NotoNaskhArabic: 'NotoNaskhArabic-Bold',
+  NotoNastaliqUrdu: 'NotoNastaliqUrdu-Bold',
+  NotoSansGurmukhi: 'NotoSansGurmukhi-Bold',
+  NotoSansMalayalamSemiCondensed: 'NotoSansMalayalamSemiCondensed-Bold',
+  NotoSansOriya: 'NotoSansOriya-Bold',
+  NotoSansSC: 'NotoSansSC-Bold',
+  NotoSansTamil: 'NotoSansTamil-Bold',
+  NotoSansTC: 'NotoSansTC-Bold',
+  NotoSansTelugu: 'NotoSansTelugu-Bold',
+  NotoSerifArmenian: 'NotoSerifArmenian-Bold',
+  NotoSerifBengali: 'NotoSerifBengali-Bold',
+  NotoSerifDevanagari: 'NotoSerifDevanagari-Bold',
+  NotoSerifGujarati: 'NotoSerifGujarati-Bold',
+  NotoSerifHebrew: 'NotoSerifHebrew-Bold',
+  NotoSerifKannada: 'NotoSerifKannada-Bold',
+  NotoSerifKhmer: 'NotoSerifKhmer-Bold',
+  NotoSerifSinhala: 'NotoSerifSinhala-Bold',
   WTBaeumMyungjo: 'Wt-BaeumMyungjo',
   WTClearText: 'Wt-ClearText-Bold',
   WTClearTextGeorgian: 'WTClearTextGeorgian',
@@ -472,27 +492,40 @@ const wtFontCssNames: Record<string, FontName> = {
   WTMannaSansTibetan: 'WTMannaSansTibetan',
   WTSetthaSpecial: 'WTSetthaSpecial',
   WTTextNew: 'WTTextNew',
+  WTUKIJSpecial: 'WTUKIJSpecial',
   WTXBZSpecial: 'WTXBZSpecial',
 };
 
+/** The fonts only the yeartext uses, found in the website's stylesheets. */
+export const yeartextFontNames: ReadonlySet<FontName> = new Set(
+  Object.values(yeartextFontCssNames),
+);
+
+const fontFileExtensions = ['woff2', 'woff', 'ttf', 'otf'];
+
 const getFontFileUrl = (fontFaceBlock: string): string | undefined => {
-  const urlRegex = /url\(["']?(https?:\/\/[^"')]+\.woff2?)["']?\)/g;
-  let woffUrl: string | undefined;
-
-  let match;
-  while ((match = urlRegex.exec(fontFaceBlock)) !== null) {
-    const url = match[1];
-    if (!url) continue;
-    if (url.endsWith('.woff2')) return url; // prefer woff2, return immediately
-    if (!woffUrl && url.endsWith('.woff')) woffUrl = url;
+  const urls = Array.from(
+    fontFaceBlock.matchAll(/url\(["']?(https?:\/\/[^"')]+)["']?\)/g),
+    (match) => match[1] ?? '',
+  );
+  for (const extension of fontFileExtensions) {
+    const url = urls.find((candidate) => candidate.endsWith(`.${extension}`));
+    if (url) return url;
   }
+  return undefined;
+};
 
-  return woffUrl;
+/** A missing weight is a regular one, as in CSS. */
+const getFontWeight = (fontFaceBlock: string) => {
+  const weight = /font-weight:\s*(\w+)/i.exec(fontFaceBlock)?.[1];
+  if (weight === 'bold') return 700;
+  return Number(weight) || 400;
 };
 
 /**
- * Extracts each WT/Manna yeartext font's URL from WOL's CSS by matching its
- * @font-face block's font-family name against {@link wtFontCssNames}.
+ * Extracts each yeartext font's URL from WOL's CSS by matching its
+ * @font-face block's font-family name against {@link yeartextFontCssNames}.
+ * The yeartext is bold, so it's the URL of the boldest file each has.
  * @param cssText The CSS to scan
  * @returns A map of discovered font URLs, keyed by FontName
  */
@@ -500,6 +533,7 @@ export const getYeartextFontUrlsFromCss = (
   cssText: string,
 ): Partial<Record<FontName, string>> => {
   const fontUrls: Partial<Record<FontName, string>> = {};
+  const weights: Partial<Record<FontName, number>> = {};
 
   // Use [\s\S] instead of [^}]* to handle newlines, and [\s\S]*? to avoid
   // crossing block boundaries while staying SonarQube-safe
@@ -521,10 +555,14 @@ export const getYeartextFontUrlsFromCss = (
     // win over the upright weight when both share a FontName below.
     if (fontStyleRegex.test(blockContent)) continue;
 
-    const fontName = wtFontCssNames[cssName];
-    const url = getFontFileUrl(match[0]);
-    if (fontName && url) {
+    const fontName = yeartextFontCssNames[cssName];
+    const url = getFontFileUrl(blockContent);
+    if (!fontName || !url) continue;
+
+    const weight = getFontWeight(blockContent);
+    if (weight >= (weights[fontName] ?? 0)) {
       fontUrls[fontName] = url;
+      weights[fontName] = weight;
     }
   }
 

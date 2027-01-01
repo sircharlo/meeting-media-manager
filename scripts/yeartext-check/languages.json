@@ -3,60 +3,70 @@
     "code": "E",
     "name": "English",
     "script": "ROMAN",
+    "symbol": "en",
     "vernacularName": "English"
   },
   {
     "code": "G",
     "name": "Greek",
     "script": "GREEK",
+    "symbol": "el",
     "vernacularName": "Ελληνική"
   },
   {
     "code": "U",
     "name": "Russian",
     "script": "CYRILLIC",
+    "symbol": "ru",
     "vernacularName": "русский"
   },
   {
     "code": "A",
     "name": "Arabic",
     "script": "ARABIC",
+    "symbol": "ar",
     "vernacularName": "العربية"
   },
   {
     "code": "HI",
     "name": "Hindi",
     "script": "DEVANAGARI",
+    "symbol": "hi",
     "vernacularName": "हिंदी"
   },
   {
     "code": "CHS",
     "name": "Chinese (Simplified)",
     "script": "CHINESE",
+    "symbol": "cmn-hans",
     "vernacularName": "中文简体（普通话）"
   },
   {
     "code": "J",
     "name": "Japanese",
     "script": "JAPANESE",
+    "symbol": "ja",
     "vernacularName": "日本語"
   },
   {
     "code": "KO",
     "name": "Korean",
     "script": "KOREAN",
+    "symbol": "ko",
     "vernacularName": "한국어"
   },
   {
     "code": "SI",
     "name": "Thai",
     "script": "THAI",
+    "symbol": "th",
     "vernacularName": "ไทย"
   },
   {
     "code": "AM",
     "name": "Amharic",
     "script": "ETHIOPIC",
+    "symbol": "am",
     "vernacularName": "አማርኛ"
   }
 ]

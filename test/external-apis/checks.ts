@@ -36,6 +36,7 @@ import {
   normalizeOnlineMeetingSchedule,
 } from 'src/helpers/congregation-schedule';
 import { setUrlVariables } from 'src/helpers/jw-media';
+import { yeartextFontNames } from 'src/shared/vanilla';
 import {
   fetchJson,
   fetchJwLanguages,
@@ -781,7 +782,7 @@ const websiteChecks: ExternalCheck[] = [
           "No stylesheet has a @font-face for a yeartext font that M³'s code finds",
         );
       }
-      const missing = YEARTEXT_FONTS.filter((font) => !urls[font]);
+      const missing = [...yeartextFontNames].filter((font) => !urls[font]);
       context.expect(
         !missing.length,
         '@font-face',
@@ -794,21 +795,6 @@ const websiteChecks: ExternalCheck[] = [
     title: 'Yeartext fonts',
   },
 ];
-
-/** Those M³ gets from the website only (see wtFontCssNames). */
-const YEARTEXT_FONTS = [
-  'Wt-BaeumMyungjo',
-  'Wt-ClearText-Bold',
-  'WTClearTextGeorgian',
-  'WTClearTextJapanese',
-  'WTMannaSansKaren',
-  'WTMannaSansMongolian',
-  'WTMannaSansMyanmar',
-  'WTMannaSansTibetan',
-  'WTSetthaSpecial',
-  'WTTextNew',
-  'WTXBZSpecial',
-] as const;
 
 const meetingChecks: ExternalCheck[] = [
   {
@@ -1105,6 +1091,8 @@ const otherChecks: ExternalCheck[] = [
     readBy: ['src/stores/jw.ts (fontUrls)', 'src/utils/converters.ts'],
     run: async (context) => {
       const pdfParse = dependencies['pdf-parse'].replace(/^[\^~]/, '');
+      // Else the website's fonts hide those used when they can't be found.
+      useJwStore().yeartextFontUrls = {};
       await checkFiles(context, [
         ...Object.values(useJwStore().fontUrls).filter(
           (url) => URL.parse(url)?.host === 'cdn.jsdelivr.net',
