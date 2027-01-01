@@ -1,0 +1,153 @@
+name: Yeartext check
+
+# Once a month, compares the yeartext in M³'s media window with JW Library's,
+# both at 1280x720, in languages that are drawn in different ways
+# (scripts/yeartext-check/languages.json). When one looks different, it opens
+# an issue with the yeartext label, keeps it up to date and closes it once it
+# matches again.
+#
+# - JW Library is installed from the Microsoft Store on GitHub's throwaway
+#   machine, and used as a person would: jw-library.ps1. When that doesn't
+#   work (its screens changed, a download failed…), the language counts as not
+#   checked, never as different.
+# - What it shows isn't ours to publish: pictures only leave the machine
+#   encrypted. The issue, the summary and the logs hold measurements only.
+
+on:
+  schedule:
+    # The 2nd: in January, the new year's text is out everywhere.
+    - cron: '23 9 2 * *'
+  workflow_dispatch:
+  # Changes to the check itself: tries it, without touching the issue.
+  pull_request:
+    paths:
+      - '.github/workflows/yeartext-check.yml'
+      - 'scripts/lib/github-issues.mjs'
+      - 'scripts/yeartext-check/**'
+
+concurrency:
+  group: yeartext-check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Compare with JW Library
+    # Not on forks, nor for their pull requests.
+    if: >-
+      github.repository == 'sircharlo/meeting-media-manager' &&
+      (github.event_name != 'pull_request' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+      !startsWith(github.head_ref, 'mergify/merge-queue/')))
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      # Out of the repo's folder, where nothing else picks them up.
+      WORK: ${{ github.workspace }}\..\yeartext
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          cache: 'yarn'
+
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      - name: Build M³
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+        run: |
+          yarn generate:icons
+          yarn generate:logos
+          yarn build:unpacked
+
+      # Windows PowerShell: it has the UI Automation classes.
+      - name: Take JW Library's pictures
+        shell: powershell
+        timeout-minutes: 15
+        continue-on-error: true
+        run: ./scripts/yeartext-check/jw-library.ps1 -Out "$env:WORK\jw-library" -Private "$env:WORK\screens"
+
+      - name: Take M³'s pictures
+        timeout-minutes: 10
+        continue-on-error: true
+        run: node scripts/yeartext-check/m3.mjs "$env:WORK\m3"
+
+      - name: Compare them
+        id: compare
+        run: node scripts/yeartext-check/compare.mjs "$env:WORK\jw-library" "$env:WORK\m3" yeartext-report.json
+
+      - name: Encrypt the pictures
+        if: always()
+        env:
+          ZOOM_CI_ARTIFACT_KEY: ${{ secrets.ZOOM_CI_ARTIFACT_KEY }}
+        run: |
+          if (-not $env:ZOOM_CI_ARTIFACT_KEY) { '::warning::No key, so the pictures are not kept.'; exit 0 }
+          if (-not (Test-Path $env:WORK)) { exit 0 }
+          & 'C:\Program Files\7-Zip\7z.exe' a -t7z -mhe=on "-p$env:ZOOM_CI_ARTIFACT_KEY" yeartext-private.7z "$env:WORK\*" | Select-Object -Last 2
+          if ($LASTEXITCODE -ne 0) { throw "7-Zip exit code $LASTEXITCODE" }
+
+      - name: Keep them, encrypted
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: yeartext-private
+          path: yeartext-private.7z
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Keep the measurements
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: yeartext-report
+          path: yeartext-report.json
+          if-no-files-found: error
+          retention-days: 90
+
+      # Fails when no language could be checked.
+      - name: Sum up
+        env:
+          YEARTEXT_REPORT: yeartext-report.json
+        run: node scripts/yeartext-check/report.mjs summary
+
+  report:
+    name: Report
+    needs: check
+    # Only the default branch's code decides about the issue.
+    if: >-
+      needs.check.result == 'success' &&
+      github.event_name != 'pull_request' &&
+      github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+
+      - name: Get the measurements
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name yeartext-report --dir report
+
+      - name: Open, update or close the issue
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          YEARTEXT_REPORT: report/yeartext-report.json
+        run: node scripts/yeartext-check/report.mjs issue

@@ -1,0 +1,62 @@
+[
+  {
+    "code": "E",
+    "name": "English",
+    "script": "ROMAN",
+    "vernacularName": "English"
+  },
+  {
+    "code": "G",
+    "name": "Greek",
+    "script": "GREEK",
+    "vernacularName": "Ελληνική"
+  },
+  {
+    "code": "U",
+    "name": "Russian",
+    "script": "CYRILLIC",
+    "vernacularName": "русский"
+  },
+  {
+    "code": "A",
+    "name": "Arabic",
+    "script": "ARABIC",
+    "vernacularName": "العربية"
+  },
+  {
+    "code": "HI",
+    "name": "Hindi",
+    "script": "DEVANAGARI",
+    "vernacularName": "हिंदी"
+  },
+  {
+    "code": "CHS",
+    "name": "Chinese (Simplified)",
+    "script": "CHINESE",
+    "vernacularName": "中文简体（普通话）"
+  },
+  {
+    "code": "J",
+    "name": "Japanese",
+    "script": "JAPANESE",
+    "vernacularName": "日本語"
+  },
+  {
+    "code": "KO",
+    "name": "Korean",
+    "script": "KOREAN",
+    "vernacularName": "한국어"
+  },
+  {
+    "code": "SI",
+    "name": "Thai",
+    "script": "THAI",
+    "vernacularName": "ไทย"
+  },
+  {
+    "code": "AM",
+    "name": "Amharic",
+    "script": "ETHIOPIC",
+    "vernacularName": "አማርኛ"
+  }
+]
