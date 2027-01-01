@@ -24,6 +24,7 @@ on:
       - '.github/workflows/yeartext-check.yml'
       - 'scripts/lib/github-issues.mjs'
       - 'scripts/yeartext-check/**'
+      - 'test/yeartext-check/**'
 
 concurrency:
   group: yeartext-check-${{ github.event.pull_request.number || github.ref }}
@@ -67,6 +68,9 @@ jobs:
           yarn generate:icons
           yarn generate:logos
           yarn build:unpacked
+
+      - name: Test the check itself
+        run: yarn vitest run --project quasar test/yeartext-check
 
       # Windows PowerShell: it has the UI Automation classes.
       - name: Take JW Library's pictures
