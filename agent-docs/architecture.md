@@ -15,7 +15,7 @@ know where something lives.
   a second screen presents media: video/audio playback, image slideshows,
   subtitles, zoom/pan, looping, playback speed. Controlled from the main window
   through `mediaPlaying` in the `current-state` store. Includes preview
-  quality plans, audio-output recovery and unopenable-media handling.
+  quality plans, playback recovery and unopenable-media handling.
 - **Timer page + timer window**: per-part timers (countdown/count-up), meeting
   countdown, overtime indicators, timer part counts, reports; displayed on a
   second screen.
@@ -114,7 +114,7 @@ src/                         Renderer (Vue 3 + Quasar). Must NOT import src-elec
                              feature-nudges.ts, hidden-media.ts,
                              keyboardShortcuts.ts (register/dispatch),
                              keyboard-shortcuts.ts (raw robotjs sender),
-                             obs.ts, audio-output-recovery.ts,
+                             obs.ts, playback-recovery.ts,
                              electron-api-manager.ts (renderer bootstrap),
                              cache-clear-lock.ts, unopenable-media.ts,
                              dev-state.ts, dev-bus.ts, demo-mode.ts, usage.ts,

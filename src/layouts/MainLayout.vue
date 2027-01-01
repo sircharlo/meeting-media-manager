@@ -223,6 +223,7 @@ import {
   remoteViewShowsMedia,
 } from 'src/helpers/remote-view-data';
 import { remindToConnectSnapInterfaces } from 'src/helpers/snap-connections';
+import { noticeUnopenableMedia } from 'src/helpers/unopenable-media';
 import { createWatchFolderEventQueue } from 'src/helpers/watch-folder-event-queue';
 import { takeYeartextPreviewOffer } from 'src/helpers/yeartext-preview';
 import {
@@ -1287,6 +1288,14 @@ const { data: gpuDecodeFailed } = useBroadcastChannel<number, number>({
 // The computer's sound output kept failing, which ended the media.
 const { data: audioOutputFailed } = useBroadcastChannel<number, number>({
   name: 'audio-output-failed',
+});
+
+// A file the media window couldn't play to its end because it's damaged.
+const { data: damagedFile } = useBroadcastChannel<
+  { at: number; url: string },
+  { at: number; url: string }
+>({
+  name: 'media-file-damaged',
 });
 
 // A file the media window has no decoder for on this computer (HEVC on a
@@ -2522,6 +2531,11 @@ useIntervalFn(
 useEventListener(globalThis, DISK_FULL_ERROR_EVENT, notifyDiskFull);
 
 whenever(audioOutputFailed, notifyAudioOutputFailed);
+
+watch(damagedFile, (failure) => {
+  if (!failure?.url) return;
+  noticeUnopenableMedia(globalThis.electronApi.fileUrlToPath(failure.url));
+});
 
 watch(noDecoderHere, (failure) => {
   if (failure?.url) void markUnplayable(failure.url);

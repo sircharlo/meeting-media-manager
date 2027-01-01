@@ -189,10 +189,6 @@ import {
 import DOMPurify from 'dompurify';
 import { useQuasar } from 'quasar';
 import { MEDIA_STOP_FADE_DURATION_SECONDS } from 'src/constants/media';
-import {
-  createAudioOutputRecovery,
-  isAudioOutputError,
-} from 'src/helpers/audio-output-recovery';
 import { errorCatcher } from 'src/helpers/error-catcher';
 import {
   getJwIconFromKeyword,
@@ -209,11 +205,16 @@ import {
   type ZoomPanTransform,
 } from 'src/helpers/media-window-zoom-pan';
 import { createTemporaryNotification } from 'src/helpers/notifications';
+import {
+  createPlaybackRecovery,
+  isAudioOutputError,
+} from 'src/helpers/playback-recovery';
 import { log } from 'src/shared/vanilla';
 import { latestOnly, sleep } from 'src/utils/general';
 import { mmmIconMapFn } from 'src/utils/icon-map';
 import {
   isAudio,
+  isDamagedMediaError,
   isExpectedMediaAccessError,
   isGpuDecodeError,
   isImage,
@@ -252,9 +253,9 @@ $q.iconMapFn = mmmIconMapFn;
 // a genuine mid-playback failure.
 const elementsBeingCleanedUp = new WeakSet<HTMLMediaElement>();
 
-// Resumes playback when the audio output fails mid-playback (see
-// handleMediaError).
-const audioOutputRecovery = createAudioOutputRecovery();
+// Resumes playback when the audio output or the video decoder fails
+// mid-playback (see handleMediaError).
+const playbackRecovery = createPlaybackRecovery();
 
 /**
  * Robustly cleans up a media element to prevent renderer crashes.
@@ -596,6 +597,13 @@ const { post: postAudioOutputFailed } = useBroadcastChannel<number, number>({
   name: 'audio-output-failed',
 });
 
+const { post: postDamagedFile } = useBroadcastChannel<
+  { at: number; url: string },
+  { at: number; url: string }
+>({
+  name: 'media-file-damaged',
+});
+
 const { post: postNoDecoderHere } = useBroadcastChannel<
   { at: number; url: string },
   { at: number; url: string }
@@ -859,14 +867,19 @@ const handleMediaError = (layer: 1 | 2) => {
   // it must not be treated as end-of-media either.
   if (!layerRef.value.url) return;
 
-  // The audio output failed, not the file (MMM-V2-3MH): the media playing
-  // now is loaded again and carries on where it was (see playMedia).
+  // The audio output or the video decoder failed, not the file
+  // (MMM-V2-3MH): the media playing now is loaded again and carries on where
+  // it was (see playMedia).
   const recovery =
     element === currentMediaElement.value
-      ? audioOutputRecovery.recover(element)
+      ? playbackRecovery.recover(element)
       : null;
   if (recovery) {
-    errorCatcher(new Error('Media audio output failed: playback resumed'), {
+    const isDecoder = recovery.cause === 'video-decoder';
+    const message = isDecoder
+      ? 'Video decoder failed: playback resumed'
+      : 'Media audio output failed: playback resumed';
+    errorCatcher(new Error(message), {
       contexts: {
         fn: {
           ...recovery,
@@ -875,9 +888,28 @@ const handleMediaError = (layer: 1 | 2) => {
           url: layerRef.value.url,
         },
       },
-      fingerprint: ['media-audio-output-recovered'],
+      fingerprint: [
+        isDecoder
+          ? 'media-video-decoder-recovered'
+          : 'media-audio-output-recovered',
+      ],
       level: 'warning',
     });
+    return;
+  }
+
+  // The file itself is damaged, which only the user can fix: the main window
+  // says so, instead of Sentry.
+  const { url } = layerRef.value;
+  if (isDamagedMediaError(element.error) && url.startsWith('file:')) {
+    log(
+      `Damaged media file, stopped at ${element.currentTime} s of ${element.duration} s: ${element.error?.message}`,
+      'mediaPlayer',
+      'warn',
+      url,
+    );
+    postDamagedFile({ at: Date.now(), url });
+    postLastEndTimestamp(Date.now());
     return;
   }
 
@@ -1093,9 +1125,9 @@ const playMedia = () => {
       }
     };
 
-    // Loaded again after its audio output failed: where it was, not from
-    // the start.
-    const resumeAt = audioOutputRecovery.takeResumeTime(element);
+    // Loaded again after a failure (see playbackRecovery): where it was, not
+    // from the start.
+    const resumeAt = playbackRecovery.takeResumeTime(element);
     element.currentTime = resumeAt ?? customMin.value;
     if (playbackRateData.value) {
       element.playbackRate = playbackRateData.value;
