@@ -13,7 +13,7 @@ import { fetchRaw, shouldReportCaughtError } from 'src/utils/api';
 import { getFontsPath } from 'src/utils/fs';
 import { useCurrentStateStore } from 'stores/current-state';
 import { useJwStore } from 'stores/jw';
-import { shallowRef } from 'vue';
+import { type CSSProperties, shallowRef } from 'vue';
 
 const { extname, fs, join } = globalThis.electronApi;
 const { ensureDir, pathExists, readFile, remove, writeFile } = fs;
@@ -29,13 +29,6 @@ interface YeartextScriptConfig {
   fallback: string;
   lineHeight?: 'normal' | number;
   wordBreak?: 'keep-all';
-}
-
-/** The inline style the yeartext gets for its script and language. */
-interface YeartextStyle {
-  fontFamily: string;
-  lineHeight: 'normal' | number;
-  wordBreak: 'keep-all' | 'normal';
 }
 
 // Latin, Cyrillic and Greek, and any script without a config below
@@ -217,12 +210,12 @@ const YEARTEXT_LANG_OVERRIDES: Record<string, Partial<YeartextScriptConfig>> = {
 /**
  * Load the yeartext font for a given writing script and optional language code.
  * Downloads the font from CDN (the website's or jsDelivr) and caches locally.
- * @returns How to set the yeartext in that script and language
+ * @returns The yeartext's style in that script and language
  */
 export const loadYeartextFont = async (
   script?: string,
   langCode?: string,
-): Promise<YeartextStyle> => {
+): Promise<CSSProperties> => {
   const scriptKey = script?.toUpperCase() ?? '';
   const langKey = `${scriptKey}.${langCode?.toUpperCase() ?? ''}`;
   const { cdnFont, fallback, lineHeight, wordBreak } = {
