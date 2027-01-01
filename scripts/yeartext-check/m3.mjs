@@ -53,7 +53,7 @@ const createProfile = (page) =>
       document.querySelector('#q-app').__vue_app__.config.globalProperties;
     const store = (id) => $pinia._s.get(id);
     store('jw-store').jwLanguages = {
-      list: known.map(({ code, name, script, vernacularName }) => ({
+      list: known.map(({ code, name, script, symbol, vernacularName }) => ({
         altSpellings: [],
         direction: script === 'ARABIC' ? 'rtl' : 'ltr',
         hasWebContent: true,
@@ -62,7 +62,7 @@ const createProfile = (page) =>
         langcode: code,
         name,
         script,
-        symbol: code.toLowerCase(),
+        symbol,
         vernacularName,
       })),
       updated: new Date(),

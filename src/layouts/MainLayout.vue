@@ -148,6 +148,7 @@ import {
 } from 'src/composables/useGraphicsStatus';
 import useTimer from 'src/composables/useTimer';
 import { useTimerPanel } from 'src/composables/useTimerPanel';
+import { useYeartextLanguageBroadcast } from 'src/composables/useYeartextLanguageBroadcast';
 import {
   GRAPHICS_MODE_LABEL_KEYS,
   GRAPHICS_MODE_MIGRATION,
@@ -1452,16 +1453,6 @@ const checkYeartextPreview = ({ onDemand = false } = {}) => {
   }
 };
 
-// Send current writing script to the media player page for yeartext font selection
-const { post: postCurrentScript } = useBroadcastChannel<string, string>({
-  name: 'current-script',
-});
-
-// Send current language code for language-specific font overrides
-const { post: postCurrentLang } = useBroadcastChannel<string, string>({
-  name: 'current-lang',
-});
-
 // Send yeartext to the media player page using useBroadcastChannel
 const { post: postYeartext } = useBroadcastChannel<
   null | string | undefined,
@@ -1484,6 +1475,14 @@ const { data: getCurrentMediaWindowVariables } = useBroadcastChannel<
   string
 >({
   name: 'get-current-media-window-variables',
+});
+
+// Send what chooses the yeartext's font and letters to the media player page
+useYeartextLanguageBroadcast({
+  lang: () => currentSettings.value?.lang,
+  request: getCurrentMediaWindowVariables,
+  script: () => currentState.currentLangObject?.script,
+  symbol: () => currentState.currentLangObject?.symbol,
 });
 
 const { post: postHideMediaLogo } = useBroadcastChannel<
@@ -1600,20 +1599,6 @@ watchImmediate(
   () => currentSettings.value?.obsEnable,
   (newObsEnable) => {
     postObsEnabled(newObsEnable);
-  },
-);
-
-watchImmediate(
-  () => currentState.currentLangObject?.script,
-  (script) => {
-    if (script) postCurrentScript(script);
-  },
-);
-
-watchImmediate(
-  () => currentSettings.value?.lang,
-  (lang) => {
-    if (lang) postCurrentLang(lang);
   },
 );
 

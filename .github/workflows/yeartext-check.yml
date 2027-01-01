@@ -18,12 +18,14 @@ on:
     # The 2nd: in January, the new year's text is out everywhere.
     - cron: '23 9 2 * *'
   workflow_dispatch:
-  # Changes to the check itself: tries it, without touching the issue.
+  # Changes to the check itself, or to the yeartext's fonts: tries it, without
+  # touching the issue.
   pull_request:
     paths:
       - '.github/workflows/yeartext-check.yml'
       - 'scripts/lib/github-issues.mjs'
       - 'scripts/yeartext-check/**'
+      - 'src/helpers/fonts.ts'
       - 'test/yeartext-check/**'
 
 concurrency:

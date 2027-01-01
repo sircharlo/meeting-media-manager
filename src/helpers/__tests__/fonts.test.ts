@@ -165,8 +165,8 @@ describe('getLocalFontPath', () => {
 
     const { getLocalFontPath } = await import('../fonts');
 
-    await expect(getLocalFontPath('NotoSansBengali')).rejects.toThrow(
-      'Failed to download font NotoSansBengali and no local copy exists',
+    await expect(getLocalFontPath('NotoSerifBengali-Bold')).rejects.toThrow(
+      'Failed to download font NotoSerifBengali-Bold and no local copy exists',
     );
     expect(errorCatcher).not.toHaveBeenCalled();
   });
@@ -218,11 +218,158 @@ describe('getLocalFontPath', () => {
 
     const { getLocalFontPath } = await import('../fonts');
 
-    await expect(getLocalFontPath('NotoSansBengali')).rejects.toThrow(
-      'Failed to download font NotoSansBengali and no local copy exists',
+    await expect(getLocalFontPath('NotoSerifBengali-Bold')).rejects.toThrow(
+      'Failed to download font NotoSerifBengali-Bold and no local copy exists',
     );
     expect(errorCatcher).toHaveBeenCalledTimes(1);
   });
+});
+
+describe('loadYeartextFont', () => {
+  const CSS_URL = 'https://cdn.example.org/fonts';
+  const added: { family: string; weight: string | undefined }[] = [];
+  let fontsDir = '';
+
+  beforeEach(async () => {
+    vi.clearAllMocks();
+    vi.resetModules();
+    setActivePinia(createPinia());
+    registerCachePathProvider(() => undefined);
+    const appDataPath = await getAppDataPath();
+    await remove(appDataPath);
+    fontsDir = join(appDataPath, 'Fonts');
+    await emptyDir(fontsDir);
+    added.length = 0;
+
+    // happy-dom has neither FontFace nor document.fonts
+    Object.defineProperty(globalThis, 'FontFace', {
+      configurable: true,
+      value: class {
+        family: string;
+        weight: string | undefined;
+        constructor(
+          family: string,
+          _source: string,
+          descriptors?: FontFaceDescriptors,
+        ) {
+          this.family = family;
+          this.weight = descriptors?.weight;
+        }
+        async load() {
+          return this;
+        }
+      },
+    });
+    Object.defineProperty(document, 'fonts', {
+      configurable: true,
+      value: {
+        add: ({ family, weight }: FontFace) => added.push({ family, weight }),
+      },
+    });
+
+    const { fetchRaw } = await import('src/utils/api');
+    vi.mocked(fetchRaw).mockImplementation(() =>
+      Promise.resolve(
+        new Response(Uint8Array.from([1, 2, 3]), { status: 200 }),
+      ),
+    );
+  });
+
+  afterEach(() => {
+    Reflect.deleteProperty(globalThis, 'FontFace');
+    Reflect.deleteProperty(document, 'fonts');
+  });
+
+  /** As if the website's stylesheets had these fonts, or couldn't be read. */
+  const discover = (urls: Record<string, string>) => {
+    const store = useJwStore();
+    store.updateYeartextFontUrls = vi.fn(async () => {
+      store.yeartextFontUrls = { ...store.yeartextFontUrls, ...urls };
+      return undefined;
+    });
+    return store;
+  };
+
+  it("uses the website's bold file, without making it bolder", async () => {
+    const url = `${CSS_URL}/NotoNaskhArabic-Bold.ttf`;
+    discover({ 'NotoNaskhArabic-Bold': url });
+    const { fetchRaw } = await import('src/utils/api');
+    const { loadYeartextFont } = await import('../fonts');
+
+    await expect(loadYeartextFont('ARABIC', 'A')).resolves.toEqual({
+      fontFamily: "'NotoNaskhArabic-Bold', 'Noto Serif Variable', serif",
+      lineHeight: 1.7,
+      wordBreak: 'normal',
+    });
+
+    expect(fetchRaw).toHaveBeenCalledWith(
+      url,
+      expect.objectContaining({ method: 'GET' }),
+      false,
+    );
+    expect(added).toEqual([{ family: 'NotoNaskhArabic-Bold', weight: '700' }]);
+    expect(await pathExists(join(fontsDir, 'NotoNaskhArabic-Bold.ttf'))).toBe(
+      true,
+    );
+  });
+
+  it("falls back to jsDelivr's font when the website's can't be found", async () => {
+    const store = discover({});
+    const { fetchRaw } = await import('src/utils/api');
+    const { loadYeartextFont } = await import('../fonts');
+
+    await loadYeartextFont('DEVANAGARI', 'HI');
+
+    expect(store.fontUrls['NotoSerifDevanagari-Bold']).toContain(
+      'cdn.jsdelivr.net',
+    );
+    expect(fetchRaw).toHaveBeenCalledWith(
+      store.fontUrls['NotoSerifDevanagari-Bold'],
+      expect.objectContaining({ method: 'GET' }),
+      false,
+    );
+  });
+
+  it('leaves the bold to the browser for a font with a regular file only', async () => {
+    discover({ 'Wt-BaeumMyungjo': `${CSS_URL}/Wt-BaeumMyungjo-Regular.woff` });
+    const { loadYeartextFont } = await import('../fonts');
+
+    // Korean lines break between words only
+    await expect(loadYeartextFont('KOREAN', 'KO')).resolves.toEqual({
+      fontFamily: "'Wt-BaeumMyungjo', serif",
+      lineHeight: 1.6,
+      wordBreak: 'keep-all',
+    });
+    expect(added).toEqual([{ family: 'Wt-BaeumMyungjo', weight: undefined }]);
+  });
+
+  it("keeps the script's settings that a language doesn't change", async () => {
+    discover({});
+    const { loadYeartextFont } = await import('../fonts');
+
+    await expect(loadYeartextFont('ARABIC', 'PR')).resolves.toMatchObject({
+      fontFamily: "'WTXBZSpecial', 'Geeza Pro', 'Simplified Arabic'",
+      lineHeight: 1.7,
+    });
+    await expect(loadYeartextFont('URDU', 'UD')).resolves.toMatchObject({
+      fontFamily: expect.stringContaining('NotoNastaliqUrdu-Bold'),
+      lineHeight: 'normal',
+    });
+  });
+
+  it.each(['ROMAN', 'CYRILLIC', 'GREEK', 'UNKNOWN', undefined])(
+    'sets %s in ClearText',
+    async (script) => {
+      discover({});
+      const { loadYeartextFont } = await import('../fonts');
+
+      await expect(loadYeartextFont(script)).resolves.toEqual({
+        fontFamily: "'Wt-ClearText-Bold', serif",
+        lineHeight: 1.5,
+        wordBreak: 'normal',
+      });
+    },
+  );
 });
 
 describe('loadUiLocaleFont', () => {

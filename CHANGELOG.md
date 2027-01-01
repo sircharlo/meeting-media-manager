@@ -33,6 +33,8 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - 🐞 **Media Display**: Keep a song or video playing from where it was when the computer's graphics crash, instead of ending it.
 - 🐞 **Media Display**: Say that a video may be damaged or only partly downloaded when it stops for that reason, instead of suggesting a change to the graphics settings.
 - 🐞 **Media Display**: Guard against suggesting a change to the graphics settings when it's the computer's sound that isn't working.
+- 🐞 **Media Display**: Keep the yeartext looking as in JW Library in languages that don't use the Latin, Greek or Cyrillic alphabet, such as Amharic, Arabic, Chinese, Hindi, Japanese, Korean and Thai: the same letters, thickness and space between lines.
+- 🐞 **Media Display**: Keep the yeartext's font in those languages when the media window recovers from a graphics crash.
 
 ## v26.12.7
 
