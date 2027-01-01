@@ -55,7 +55,7 @@
     "@formkit/drag-and-drop": "^0.9.0",
     "@numairawan/video-duration": "^1.0.0",
     "@quasar/extras": "^2.1.0",
-    "@sentry/core": "^11.29.0",
+    "@sentry/core": "^11.30.0",
     "@sentry/electron": "^8.6.0",
     "@sentry/vue": "^11.29.0",
     "@vueuse/core": "^15.1.0",
