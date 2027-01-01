@@ -3523,9 +3523,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vitest/eslint-plugin@npm:^1.6.29":
-  version: 1.6.29
-  resolution: "@vitest/eslint-plugin@npm:1.6.29"
+"@vitest/eslint-plugin@npm:^1.6.30":
+  version: 1.6.30
+  resolution: "@vitest/eslint-plugin@npm:1.6.30"
   dependencies:
     "@typescript-eslint/scope-manager": "npm:^8.71.2"
     "@typescript-eslint/utils": "npm:^8.71.2"
@@ -3541,7 +3541,7 @@ __metadata:
       optional: true
     vitest:
       optional: true
-  checksum: 10c0/5aaa7272980cc05c2bed0a74eb7503b00270f2a648cb42ea1dd6b453021483bd0356f34cc977baa239cd2c6a561585c2cb744a7e4f59b99061a12fe389b9266e
+  checksum: 10c0/67207d8f89437f34c7decd7d0eed30fa6ba35c474962f2abdecbe85a08742d6fa8ce65dc73b5a8f6bb0b8ff3eb69701b8231e9423f96bee55260bfe35578d442
   languageName: node
   linkType: hard
 
@@ -7987,7 +7987,7 @@ __metadata:
     "@types/node": "npm:^26.6.12"
     "@types/yauzl": "npm:^3.4.0"
     "@vitejs/plugin-vue": "npm:^6.1.2"
-    "@vitest/eslint-plugin": "npm:^1.6.29"
+    "@vitest/eslint-plugin": "npm:^1.6.30"
     "@vue/compiler-dom": "npm:^3.5.48"
     "@vue/eslint-config-prettier": "npm:^10.2.0"
     "@vue/eslint-config-typescript": "npm:^14.9.0"
