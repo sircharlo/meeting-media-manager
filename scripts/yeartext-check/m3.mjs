@@ -134,7 +134,7 @@ const waitForFont = async (page, script, last) => {
 const capture = async (page, path) => {
   let before;
   for (let attempt = 0; attempt < 12; attempt++) {
-    await page.waitForTimeout(2000);
+    await sleep(2000);
     const now = await page.screenshot({ path });
     if (before?.equals(now)) return;
     before = now;

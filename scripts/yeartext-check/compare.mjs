@@ -83,7 +83,6 @@ for (const { name, problems, reason, status, stray } of report.languages) {
   const details = problems.map(
     ({ expected, found, what }) => `${what} ${expected} → ${found}`,
   );
-  console.log(
-    `${status}: ${name} ${reason ?? `(${stray?.toFixed(1)}% stray) ${details.join('; ')}`}`,
-  );
+  const measured = `(${stray?.toFixed(1)}% stray) ${details.join('; ')}`;
+  console.log(`${status}: ${name} ${reason ?? measured}`);
 }
