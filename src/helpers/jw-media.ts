@@ -66,7 +66,7 @@ import {
   fitsPublicationTimes,
 } from 'src/helpers/media-versions';
 import { createTemporaryNotification } from 'src/helpers/notifications';
-import { LAST_USED_FILENAME, updateLastUsedDate } from 'src/helpers/usage';
+import { updateLastUsedDate } from 'src/helpers/usage';
 import {
   getDatedFolderDate,
   getDatedFolderName,
