@@ -14,6 +14,9 @@ availability, or work on tests' setup or the release flow.
 - `yarn generate:jw-icons-fallbacks` / `yarn refresh:jw-icons-fallbacks`
   maintain the JW icon-font fallback map (backs
   `.github/workflows/refresh-jw-icons-fallbacks.yml`).
+- `yarn refresh:mepslangs` adds the website's new languages to the built-in
+  list (`src/constants/mepslangs.ts`), with the numbers read from its JWPUB
+  files. `refresh-mepslangs.yml` runs it monthly and opens a pull request.
 - `yarn dev` starts the Electron app in development mode (runs `fix:i18n` first).
 - `yarn build` / `yarn build:debug` / `yarn build:unpacked` build the app
   (packaged / debug / skip packaging). They run `fix:i18n`,

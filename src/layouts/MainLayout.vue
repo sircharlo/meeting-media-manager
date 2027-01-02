@@ -176,7 +176,6 @@ import { getRendererPlatform, watchExternalFolder } from 'src/helpers/fs';
 import {
   clearMeetingCheckStatusPruneTimers,
   downloadSongbookVideos,
-  getJwMepsInfo,
   isWatchedItemInFolder,
   isWatchedItemOfFile,
   setUrlVariables,
@@ -1562,7 +1561,7 @@ watchImmediate(
     postUrlVariables({ base, mediator });
     postOnline(online);
 
-    // Only get fonts and MEPS info if:
+    // Only get fonts if:
     // 1. Coming online for the first time (!prev.wasOnline && online)
     // 2. URL variables changed while online
     const shouldRun =
@@ -1570,7 +1569,6 @@ watchImmediate(
       (online && (prev.base !== base || prev.mediator !== mediator));
 
     if (shouldRun) {
-      void getJwMepsInfo();
       void setElementFont('jw-icons-all');
     }
 

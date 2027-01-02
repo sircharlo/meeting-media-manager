@@ -1,12 +1,10 @@
 import type { JwLangCode } from 'src/types';
 
-// 1. Download the windows edition from: https://www.jw.org/en/online-help/jw-library/windows/manually-install-windows/
-// 2. Unzip the file
-// 3. Rename the msixbundle to a zip extension
-// 4. Unzip it
-// 5. Same step on any of the versions inside msixbundle, preferably the suffixed with x64
-// 6. Unzip it
-// 7. The MEPS unit is available in Data folder
+/**
+ * The number (MEPS language index) publications use for each language.
+ * scripts/refresh-mepslangs.mjs adds the new ones every month, from the
+ * website's own JWPUB files. Keep the numbers in order, one per line.
+ */
 const mepslangs: Record<number, JwLangCode> = {
   0: 'E',
   1: 'S',
@@ -1433,6 +1431,34 @@ const mepslangs: Record<number, JwLangCode> = {
   1422: 'SWK',
   1423: 'KBI',
   1424: 'RMY',
+  1425: 'BTO',
+  1426: 'KBT',
+  1427: 'WCB',
+  1428: 'PJS',
+  1429: 'GLK',
+  1430: 'FCD',
+  1431: 'RDR',
+  1432: 'BGS',
+  1433: 'TGS',
+  1434: 'BNL',
+  1435: 'BFL',
+  1436: 'HTX',
+  1437: 'TMH',
+  1438: 'BNR',
+  1439: 'UKL',
+  1440: 'MSN',
+  1441: 'RSP',
+  1442: 'CLS',
+  1443: 'NTK',
+  1444: 'EWT',
+  1445: 'SRD',
+  1446: 'CAE',
+  1447: 'APS',
+  1448: 'BHN',
+  1449: 'THW',
+  1450: 'NPR',
+  1451: 'PPC',
+  1452: 'CDN',
 };
 
 export default mepslangs;

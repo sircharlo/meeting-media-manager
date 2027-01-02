@@ -69,6 +69,7 @@ export default defineConfig({
           include: [
             'src/**/*.test.ts',
             'test/external-apis/**/*.test.ts',
+            'test/refresh-mepslangs/**/*.test.ts',
             'test/yeartext-check/**/*.test.ts',
           ],
           name: 'quasar',

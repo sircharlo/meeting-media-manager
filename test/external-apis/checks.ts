@@ -918,15 +918,6 @@ const publicationChecks: ExternalCheck[] = [
     run: checkWorkbookFile,
     title: "Publications: this week's workbook, and its database",
   },
-  {
-    endpoint: `${pubMedia}?pub=jwlb&fileformat=ZIP`,
-    id: 'publication-jw-library',
-    readBy: ['src/helpers/jw-media.ts (getJwMepsInfo)'],
-    run: async (context) => {
-      await askPublication(context, { fileformat: 'ZIP', pub: 'jwlb' });
-    },
-    title: "Publications: JW Library's address (languages of publications)",
-  },
 ];
 
 const getCategory = (category: string, params: Record<string, string>) =>

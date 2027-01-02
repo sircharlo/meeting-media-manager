@@ -22,6 +22,7 @@
     "generate:jw-icons-fallbacks": "node ./scripts/update-jw-icons-fallbacks.mjs",
     "generate:logos": "node ./build/generate-logos.js",
     "refresh:jw-icons-fallbacks": "node ./scripts/refresh-jw-icons-fallbacks.mjs",
+    "refresh:mepslangs": "node ./scripts/refresh-mepslangs.mjs",
     "fix:i18n": "node scripts/fix-i18n-locales.mjs",
     "fix:docs": "node docs/utils/fix-doc-markdown.mjs",
     "dev": "node scripts/fix-i18n-locales.mjs && node scripts/build-zoom-helper-mac.mjs && quasar dev -m electron",
