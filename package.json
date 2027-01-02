@@ -58,7 +58,7 @@
     "@quasar/extras": "^2.1.0",
     "@sentry/core": "^11.30.0",
     "@sentry/electron": "^8.6.0",
-    "@sentry/vue": "^11.29.0",
+    "@sentry/vue": "^11.30.0",
     "@vueuse/core": "^15.1.0",
     "@vueuse/router": "^15.1.0",
     "buffer": "^6.0.3",
