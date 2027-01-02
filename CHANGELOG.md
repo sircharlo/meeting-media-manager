@@ -22,6 +22,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - 🛠️ **Meeting Timer**: Drag the edge of the timer panel in the main window to change its width, which M³ remembers. Double-click the edge to go back to the usual width.
 - 🛠️ **Meeting Timer**: Leave the timer button out of the action island while the timer panel is shown in the main window. The panel has a button for the hand alert, and one for the number of parts, the study's end time, the custom parts and the timer display's screen.
 - 🛠️ **Meeting Timer**: Show only the icons of the timer panel's buttons when their labels don't fit, with their names on hover.
+- 🛠️ **Downloads**: Keep background downloads smaller, and free disk space that's no longer needed.
 
 ### 🐞 Bug Fixes
 
@@ -35,6 +36,7 @@ For translations of the most important changes, see the [`./release-notes/`](./r
 - 🐞 **Media Display**: Guard against suggesting a change to the graphics settings when it's the computer's sound that isn't working.
 - 🐞 **Media Display**: Keep the yeartext looking as in JW Library in languages that don't use the Latin, Greek or Cyrillic alphabet, such as Amharic, Arabic, Chinese, Hindi, Japanese, Korean and Thai: the same letters, thickness and space between lines.
 - 🐞 **Media Display**: Keep the yeartext's font in those languages when the media window recovers from a graphics crash.
+- 🐞 **Media List**: Keep recognizing the media of the newest languages on the official website, whose list comes with M³ and is checked every month.
 
 ## v26.12.7
 

@@ -1,0 +1,59 @@
+name: Refresh built-in language list
+
+# Once a month, looks for languages the website has publications in that M³'s
+# built-in list (src/constants/mepslangs.ts) doesn't have, and opens a pull
+# request that adds them.
+
+on:
+  schedule:
+    - cron: '30 7 1 * *'
+  workflow_dispatch:
+
+jobs:
+  refresh-mepslangs:
+    runs-on: ubuntu-latest
+    if: github.repository == 'sircharlo/meeting-media-manager'
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          cache: 'yarn'
+
+      # The refresh script is plain JavaScript (yauzl), and this job holds a
+      # write token, so the dependencies' install/postinstall scripts are
+      # skipped, as in refresh-jw-icons-fallbacks.yml.
+      - name: Install dependencies
+        env:
+          YARN_ENABLE_SCRIPTS: 'false'
+        run: yarn install --immutable --mode=skip-build
+
+      - name: Look for new languages
+        run: yarn refresh:mepslangs
+
+      - name: Check for changes
+        id: diff
+        run: |
+          if git diff --quiet -- src/constants/mepslangs.ts; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open pull request with the new languages
+        if: steps.diff.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77 # v8.1.5
+        with:
+          add-paths: |
+            src/constants/mepslangs.ts
+            src/types/jw/lang.d.ts
+          body-path: mepslangs-refresh-summary.md
+          branch: chore/refresh-mepslangs
+          commit-message: 'chore: add new languages to the built-in list'
+          title: 'chore: add new languages to the built-in list'

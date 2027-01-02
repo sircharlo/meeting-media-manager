@@ -1232,9 +1232,9 @@ export const useJwStore = defineStore('jw-store', {
     afterHydrate: (ctx) => {
       restoreSavedState(ctx.store.$state as Store);
     },
-    // jwMepsLanguages stays persisted despite being refetchable: refetching
-    // it means downloading and extracting JW Library (see getJwMepsInfo),
-    // which would otherwise run on every launch instead of every few months.
+    // jwMepsLanguages is no longer updated: it's what earlier versions read
+    // from JW Library, which stopped including its language database in
+    // 26.12 (MMM-V2-3R0). The built-in list (mepslangs.ts) replaces it.
     omit: ['jwBibleFiles'],
     storage: jwStoreStorage,
   },

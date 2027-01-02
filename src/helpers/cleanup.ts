@@ -611,8 +611,6 @@ const loadFrequentlyUsedDirectories = async (): Promise<Set<string>> => {
         // Public Talk media
         getDir('S-34', 'any'),
         getDir('S-34mp', 'any'),
-        // Various publication info
-        getDir('jwlb', undefined, true),
       ])
     ).flat();
 
