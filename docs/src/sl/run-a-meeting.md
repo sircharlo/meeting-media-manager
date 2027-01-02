@@ -1,6 +1,6 @@
-# Izvedi shod {#run-a-meeting}
+# Upravljanje shoda {#run-a-meeting}
 
-Kaj narediti pred shodom, med njim in po njem, po vrsti.
+Kaj moraš narediti pred shodom, med njim in po njem, v vrstnem redu, kot si opravila sledijo.
 
 ## Pred shodom {#before}
 
